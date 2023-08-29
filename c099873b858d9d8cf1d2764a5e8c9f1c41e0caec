@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed602966_4289bed9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-29T01:47:53Z",
+      "side": 1,
+      "message": "Suggestion.\n`Siso adds cmd inputs to deps. But the cmd inputs may includes missing inputs.`\n`So, Siso should ignore missing inputs.`",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "c099873b858d9d8cf1d2764a5e8c9f1c41e0caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4a06c0_8c55c7bf",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_msvc_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-29T01:47:53Z",
+      "side": 1,
+      "message": "Thank you for adding tests for the both cases Siso native and Siso/Reproxy modes!",
+      "revId": "c099873b858d9d8cf1d2764a5e8c9f1c41e0caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
