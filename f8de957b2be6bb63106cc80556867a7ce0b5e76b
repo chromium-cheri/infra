@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f4ff6f_ec49c090",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-29T20:41:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dfa5850d_8e77d44c",
+      "revId": "f8de957b2be6bb63106cc80556867a7ce0b5e76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf8069d_01d5f35c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-25T19:41:45Z",
       "side": 0,
       "message": "this duplicates Otabek\u0027s CL: https://chromium-review.googlesource.com/c/infra/infra/+/4814169\n\nare you planning to merge this afterwards?",
+      "revId": "f8de957b2be6bb63106cc80556867a7ce0b5e76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9b34f3_ed75c477",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-08-29T20:41:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "daf8069d_01d5f35c",
       "revId": "f8de957b2be6bb63106cc80556867a7ce0b5e76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
