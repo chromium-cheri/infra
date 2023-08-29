@@ -6,7 +6,8 @@ import { screen } from '@testing-library/react';
 import { MetricType } from '../../../api/resources';
 import { Node, Test } from './TestMetricsContext';
 import { renderWithContext } from './testUtils';
-import TestMetricsTable from './TestMetricsTable';
+import TestMetricsTable, { getFormatter } from './TestMetricsTable';
+import { formatNumber, formatTime } from '../../../utils/formatUtils';
 
 const mockMetricTypeToNum: Map<MetricType, number> = new Map<MetricType, number>(
     [
@@ -91,4 +92,13 @@ describe('when rendering the ResourcesTable', () => {
         'hidden',
     );
   });
+});
+
+// Test getFormatter
+test.each([
+  [MetricType.TOTAL_RUNTIME, formatTime],
+  [MetricType.AVG_RUNTIME, formatTime],
+  [MetricType.AVG_CORES, formatNumber],
+])('.formatNumber(%p, %p)', (metricType, expected) => {
+  expect(getFormatter(metricType)).toBe(expected);
 });
