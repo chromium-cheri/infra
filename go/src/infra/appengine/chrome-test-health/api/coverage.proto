@@ -1,0 +1,29 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package test_resources;
+
+option go_package = "infra/appengine/chrome-test-health/api";
+
+message Metric {
+    // The name of the metric. Eg: 'line'
+    string name = 1;
+    // A brief description of the corresponding metric.
+    // See constants.go for the available metric options.
+    string detail = 2;
+}
+
+message PathPart {
+    // The display name of a single node
+    // in the path. Example: for path
+    // '//foo/foo1/foo2/' one of the node's
+    // name would be 'foo/'
+    string name = 1;
+    // The path till the node in question.
+    // Example: for path '//foo/foo1/foo2/'
+    // 'foo1/' will have path '//foo/foo1/'
+    string path = 2;
+}
