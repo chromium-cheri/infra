@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6cea7d9_72b6a1e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-08-29T01:48:28Z",
+      "side": 1,
+      "message": "We need to pin DEPS, otherwise those will diverge too. Moreover, gitlink is missing too.\n\nI\u0027m going to revert my change until we have a plan for this repository, as well as angle.",
+      "revId": "186c1060f51b7643dcf6967474b330a07790a97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
