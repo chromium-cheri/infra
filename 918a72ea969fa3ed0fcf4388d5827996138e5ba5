@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c84299_3b838056",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-08-29T00:01:53Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we can make the `test` field repeatable because I saw the `TestPlanForTests` and it takes args `testArgs`, `testHarness` as string and testNames as []string. Another reason is it possible different tests share the same `testArgs`?",
+      "parentUuid": "7cc931f1_9792eee1",
+      "revId": "918a72ea969fa3ed0fcf4388d5827996138e5ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a4d62365_87c015a8",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-08-28T17:23:13Z",
       "side": 1,
       "message": "leave as is for this CL, but in the future please submit a separate CL with formatting changes to make the diff easier to understand",
+      "revId": "918a72ea969fa3ed0fcf4388d5827996138e5ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8701986d_4932f140",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-08-29T00:01:53Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "a4d62365_87c015a8",
       "revId": "918a72ea969fa3ed0fcf4388d5827996138e5ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
