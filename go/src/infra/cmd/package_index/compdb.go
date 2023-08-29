@@ -11,6 +11,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 
@@ -304,9 +305,19 @@ func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDi
 	unitProto.SourceFile = append(unitProto.SourceFile, clangInfo.unit.File)
 	unitProto.WorkingDirectory = convertPathToForwardSlashes(clangInfo.unit.Directory)
 	unitProto.OutputKey = outputFile
-	unitProto.VName = &kpb.VName{
-		Corpus:   corpus,
-		Language: "c++",
+
+	re := regexp.MustCompile(`^..\/..\/ios\/.*(\.mm$|\.m$)`)
+
+	if re.MatchString(clangInfo.unit.File) {
+		unitProto.VName = &kpb.VName{
+			Corpus:   corpus,
+			Language: "objc",
+		}
+	} else {
+		unitProto.VName = &kpb.VName{
+			Corpus:   corpus,
+			Language: "c++",
+		}
 	}
 
 	// Add the build config if specified.
