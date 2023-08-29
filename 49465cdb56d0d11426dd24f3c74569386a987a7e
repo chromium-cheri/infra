@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "398b02bc_fb47ff51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-29T06:24:52Z",
+      "side": 1,
+      "message": "Don\u0027t we increment the version string first? Otherwise, there is a chance that someone lands new CLs.",
+      "parentUuid": "f9f96a3a_26455c0f",
+      "revId": "49465cdb56d0d11426dd24f3c74569386a987a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c93c606b_c1aad095",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-29T05:58:31Z",
       "side": 1,
       "message": "Bug: b/296976831",
+      "revId": "49465cdb56d0d11426dd24f3c74569386a987a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca6db68_d69a32af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-29T06:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93c606b_c1aad095",
       "revId": "49465cdb56d0d11426dd24f3c74569386a987a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
