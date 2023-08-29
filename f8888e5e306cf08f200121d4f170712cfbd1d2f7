@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79973649_f9c30370",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-29T22:47:49Z",
+      "side": 1,
+      "message": "So, question, do we want a fixed allowlist of buckets and builders?\n\nLetting people schedule literally anything seems ... too permissive. Maybe. I don\u0027t want to open up an avenue for people to rely on behavior that we\u0027re gonna have to take away.\n\nAnu what are your thoughts?",
+      "revId": "f8888e5e306cf08f200121d4f170712cfbd1d2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
