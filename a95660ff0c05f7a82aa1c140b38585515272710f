@@ -22,6 +22,30 @@
       },
       "revId": "a95660ff0c05f7a82aa1c140b38585515272710f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fea433a_8c9cb3b6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-29T21:27:54Z",
+      "side": 1,
+      "message": "Pool name will be used to fetch bot list from swarming, which return the bot_name with prefixes such as \"crossk-\" for skylab bots and for partners it is prefixed with \"\u003cpartnername\u003e-\". Since partner name is sensitive we cannot hardcode in the code",
+      "parentUuid": "00c6ef98_83a0f2c7",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "a95660ff0c05f7a82aa1c140b38585515272710f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
