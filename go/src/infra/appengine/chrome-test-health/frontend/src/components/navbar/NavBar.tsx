@@ -79,6 +79,13 @@ function NavBar() {
     }
   }, [componentCtx, setComponents]);
 
+  const handleEnter = (e) => {
+    // Key code 13 is the enter key which will trigger blur effect
+    if (e.keyCode == 13) {
+      e.target.blur();
+    }
+  };
+
   return (
     <AppBar position='relative'>
       <Toolbar>
@@ -90,6 +97,7 @@ function NavBar() {
           onChange={onComponentsChange}
           onBlur={onComponentsBlur}
           filterOptions={filterComponents}
+          onKeyDown={handleEnter}
           renderInput={(params) => (
             <TextField {...params}
               variant='standard'

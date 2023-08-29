@@ -79,7 +79,6 @@ function TestMetricsToolbar() {
   return (
     <>
       <Toolbar sx={{ mt: 0.5 }}>
-
         <TextField
           data-testid="textFieldTest"
           label="Filter"

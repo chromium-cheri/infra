@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { renderWithComponents } from '../../features/components/testUtils';
 import NavBar from './NavBar';
 
@@ -93,6 +93,24 @@ describe('when rendering the navbar', () => {
     const input = inputFields[0];
     fireEvent.change(input, { target: { value: ' A ,B,C   ' } });
     fireEvent.blur(input);
+    expect(updateMock).toBeCalled();
+    expect(updateMock).lastCalledWith(['A', 'B', 'C']);
+  });
+
+  it('should handle enter key press', () => {
+    const updateMock = jest.fn();
+    renderWithComponents(
+        <NavBar/>,
+        { api: { updateComponents: updateMock } },
+    );
+    const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
+    expect(inputFields).toHaveLength(1);
+    const input = inputFields[0];
+    act(() => {
+      input.focus();
+      fireEvent.change(input, { target: { value: ' A, B, C   ' } });
+      fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 });
+    });
     expect(updateMock).toBeCalled();
     expect(updateMock).lastCalledWith(['A', 'B', 'C']);
   });
