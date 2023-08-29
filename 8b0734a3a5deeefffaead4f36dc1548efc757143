@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "8b0734a3a5deeefffaead4f36dc1548efc757143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731b46ae_d381eb02",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-29T18:47:22Z",
+      "side": 1,
+      "message": "This test isn\u0027t great. There\u0027s roughly two ways to go with this test:\n\nOne is to provide a value for the metric and then expect a string result. So something like:\n```\n[MetricType.TOTAL_RUNTIME, 400, \"6m 40s\"]\n```\nThe benefit is that the test is fairly easy to understand, in that certain values should be rendered in certain ways. The downside is that you\u0027re specifically testing the getFormatter function, which could get refactored away and then the test needs to be rewritten.\n\nThe other approach is to flesh out a complete row and then test that various values appear in the table. So something like:\n```\nconst rows: Test[] \u003d [{\n  id: \u0027testId\u0027,\n  name: \u0027testName\u0027,\n  fileName: \u0027fileName\u0027,\n  metrics: mockMetrics,\n  isExpandable: true,\n  rows: new Map\u003cstring, Map\u003cMetricType, number\u003e\u003e([\n    [\u00272023-01-01\u0027, new Map\u003cMetricType, number\u003e([\n      [MetricType.NUM_RUNS, 1000],\n      [MetricType.NUM_FAILURES, 2000],\n    ])],\n  ]),\n}];\n```\nAnd then verify that the table renders it properly. This is more comprehensive, but slightly more brittle.",
+      "revId": "8b0734a3a5deeefffaead4f36dc1548efc757143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
