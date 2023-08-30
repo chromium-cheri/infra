@@ -6,12 +6,15 @@ package commands
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
 	"google.golang.org/protobuf/proto"
 
@@ -41,7 +44,7 @@ func (cmd *MiddleOutRequestCmd) ExtractDependencies(
 	var err error
 	switch sk := ski.(type) {
 	case *data.FilterStateKeeper:
-		err = cmd.updateFilterStateKeeper(ctx, sk)
+		err = cmd.extractDepsFromFilterStateKeeper(ctx, sk)
 
 	default:
 		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
@@ -113,15 +116,31 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Middle Out")
 	defer func() { step.End(err) }()
 
+	common.WriteProtoToStepLog(ctx, step, cmd.InternalTestPlan, "Middle out input")
+
 	// TODO (dbeckett/Aziz) figure out how to properly make this
-	cfg := distroCfg{isUnitTest: false, maxInShard: 2}
+	cfg := distroCfg{isUnitTest: true, unitTestDevices: 5, maxInShard: 2}
 
 	data, err := middleOut(cmd.InternalTestPlan, cfg)
 	if err != nil {
-		return errors.Annotate(err, "Failed to execute MiddleOPut: ").Err()
+		return errors.Annotate(err, "Failed to execute MiddleOut: ").Err()
 	}
 
 	cmd.MiddledOut = data
+
+	middleOutData, err := json.MarshalIndent(data, "", "\t")
+	if err != nil {
+		logging.Infof(
+			ctx,
+			"error during writing data to log: %s",
+			err.Error())
+	}
+	step.Log("Middle out output").Write(middleOutData)
+	logging.Infof(
+		ctx,
+		"len of data: %d",
+		len(data))
+
 	return nil
 }
 
@@ -236,7 +255,7 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 			for _, tc := range tcs {
 				lltc, ok := solverData.tcUUIDMap[tc]
 				if !ok {
-					return nil, fmt.Errorf("tc assigned but was not given, something critically wrong happened to end up here")
+					return TrRequests, fmt.Errorf("tc assigned but was not given, something critically wrong happened to end up here")
 				}
 				shardedtcs = append(shardedtcs, lltc)
 			}
@@ -247,7 +266,7 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 			TrRequests = append(TrRequests, trReq)
 		}
 	}
-	return nil, nil
+	return TrRequests, nil
 }
 
 // Given the class map, and the tc map, gather the lab loading for the devices, and make our best guess at assigning tests to HW.

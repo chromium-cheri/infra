@@ -95,13 +95,76 @@ func (cmd *FilterExecutionCmd) extractDepsFromFilterStateKeeper(
 		cmd.InputTestPlan = proto.Clone(sk.TestPlanStates[len(sk.TestPlanStates)-1]).(*testapi.InternalTestplan)
 	}
 
+	if cmd.ContainerInfo.GetKey() == "ttcp-demo" {
+		cmd.InputTestPlan = addNTests(100)
+	}
+
 	return nil
 }
 
-func (cmd *FilterExecutionCmd) updateFilterStateKeeper(
-	ctx context.Context,
-	sk *data.FilterStateKeeper) error {
+func addNTests(n int) *testapi.InternalTestplan {
+	testCases := []*testapi.CTPTestCase{}
 
+	for i := 0; i < n; i++ {
+		testCase := &testapi.CTPTestCase{
+			Name: fmt.Sprintf("test%d", i),
+			Metadata: &testapi.TestCaseMetadata{
+				TestCase: &testapi.TestCase{
+					Id: &testapi.TestCase_Id{
+						Value: fmt.Sprintf("tast.test%d", i),
+					},
+					Name: fmt.Sprintf("test%d", i),
+				},
+				TestCaseExec: &testapi.TestCaseExec{
+					TestHarness: &testapi.TestHarness{
+						TestHarnessType: &testapi.TestHarness_Tast_{},
+					},
+				},
+				TestCaseInfo: &testapi.TestCaseInfo{
+					VariantCategory: &testapi.DDDVariantCategory{
+						Value: "{\"name\": \"HWID:touchpad_field_vendor_id:distinct_values\"}",
+					},
+				},
+			},
+		}
+
+		testCases = append(testCases, testCase)
+	}
+
+	return &testapi.InternalTestplan{
+		TestCases: testCases,
+		SuiteInfo: &testapi.SuiteInfo{
+			SuiteMetadata: &testapi.SuiteMetadata{
+				Channels: []string{
+					"tot",
+				},
+				Pool: "DUT_POOL_QUOTA",
+			},
+			SuiteRequest: &testapi.SuiteRequest{
+				SuiteRequest: &testapi.SuiteRequest_TestSuite{
+					TestSuite: &testapi.TestSuite{
+						Name: "xyz_suite",
+						Spec: &testapi.TestSuite_TestCaseTagCriteria_{
+							TestCaseTagCriteria: &testapi.TestSuite_TestCaseTagCriteria{
+								Tags: []string{
+									"group:mainline",
+								},
+								TagExcludes: []string{
+									"informational",
+								},
+								TestNames: []string{
+									"example",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func (cmd *FilterExecutionCmd) updateFilterStateKeeper(ctx context.Context, sk *data.FilterStateKeeper) error {
 	if err := common.ValidateTestPlans(cmd.InputTestPlan, cmd.OutputTestPlan); err != nil {
 		return fmt.Errorf("Cmd %q failed with test plan validation: %s", cmd.GetCommandType(), err)
 	}
