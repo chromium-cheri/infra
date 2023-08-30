@@ -52,6 +52,24 @@
       "parentUuid": "a25f4280_c9b9f390",
       "revId": "f8888e5e306cf08f200121d4f170712cfbd1d2f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125ea496_c3e461b4",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-08-30T17:39:30Z",
+      "side": 1,
+      "message": "Can we put a TODO here to add more validation around the names of the bucket and builder parameters?\n\nAside from this one small thing no objections +1.",
+      "parentUuid": "d1b4fd21_dd2fd42f",
+      "revId": "f8888e5e306cf08f200121d4f170712cfbd1d2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
