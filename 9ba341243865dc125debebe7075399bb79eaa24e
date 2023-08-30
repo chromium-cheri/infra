@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "396694e6_75aca724",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-08-30T22:42:29Z",
+      "side": 1,
+      "message": "Oh interesting I wouldn\u0027t have thought of that. I would remove the existing required label. That might be out of scope for this CL though so feel free to just ack this thread",
+      "parentUuid": "e39a4c7b_8ce9678c",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baca7f20_b3f3b698",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
         "patchSetId": 4
