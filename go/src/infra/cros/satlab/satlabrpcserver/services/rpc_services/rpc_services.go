@@ -14,6 +14,7 @@ import (
 
 	run_pkg "infra/cros/satlab/common/run"
 	"infra/cros/satlab/common/site"
+	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/satlabrpcserver/platform/cpu_temperature"
 	pb "infra/cros/satlab/satlabrpcserver/proto"
 	"infra/cros/satlab/satlabrpcserver/services/bucket_services"
@@ -36,6 +37,8 @@ type SatlabRpcServiceServer struct {
 	labelParser *utils.LabelParser
 	// cpuTemperatureOrchestrator the CPU temperature orchestrator
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator
+	// commandExecutor provides an interface to run a command. It is good for testing
+	commandExecutor executor.IExecCommander
 }
 
 func New(
@@ -51,6 +54,7 @@ func New(
 		dutService:                 dutService,
 		labelParser:                labelParser,
 		cpuTemperatureOrchestrator: cpuTemperatureOrchestrator,
+		commandExecutor:            &executor.ExecCommander{},
 	}
 }
 
