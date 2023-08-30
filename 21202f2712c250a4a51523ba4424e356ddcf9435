@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0ded81_0aa63369",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-30T06:06:13Z",
+      "side": 1,
+      "message": "what is the example output?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "21202f2712c250a4a51523ba4424e356ddcf9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf737f49_ffc938bc",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-30T06:06:13Z",
+      "side": 1,
+      "message": "sort?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "21202f2712c250a4a51523ba4424e356ddcf9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d46c802_0aaa5d0a",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-30T06:06:13Z",
+      "side": 1,
+      "message": "\u0027does\u0027?",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "21202f2712c250a4a51523ba4424e356ddcf9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab59e63e_d8e813dc",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-08-30T06:06:13Z",
+      "side": 1,
+      "message": "what is fnmatch?",
+      "range": {
+        "startLine": 65,
+        "startChar": 72,
+        "endLine": 65,
+        "endChar": 79
+      },
+      "revId": "21202f2712c250a4a51523ba4424e356ddcf9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
