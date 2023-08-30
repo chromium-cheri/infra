@@ -104,6 +104,24 @@
       "parentUuid": "bc0d09f2_4adeda4e",
       "revId": "9463da363353bbd94706c3180206cd2f90bea528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d68fbf_323ce89a",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-08-30T20:37:15Z",
+      "side": 1,
+      "message": "Then I think this bug is a WontFix unfortunately. @sshrimp FYI.",
+      "parentUuid": "cc756437_e508e86a",
+      "revId": "9463da363353bbd94706c3180206cd2f90bea528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
