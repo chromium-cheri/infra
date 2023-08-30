@@ -34,6 +34,24 @@
       "parentUuid": "79973649_f9c30370",
       "revId": "f8888e5e306cf08f200121d4f170712cfbd1d2f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b4fd21_dd2fd42f",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-30T17:27:19Z",
+      "side": 1,
+      "message": "it is good point of that. Maybe we can read this information from satlab setup data where user set everything up during install. for example for partners when they install satlab we can set this data to env and read from it?",
+      "parentUuid": "a25f4280_c9b9f390",
+      "revId": "f8888e5e306cf08f200121d4f170712cfbd1d2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
