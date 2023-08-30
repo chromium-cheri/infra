@@ -499,45 +499,47 @@ def GenTests(api):
     yield test
 
   # Test pkg_name when specs are not under "3pp" directory
+  # This is allowed to specify the spec to be loaded from base path.
   yield (api.test('load-spec')
       + api.properties(GOOS='linux', GOARCH='amd64')
       + api.step_data(
           'find package specs',
-          # Since glob_paths test api sorts the file names, names the test data
-          # so that 0bar comes before 3pp.pb
-          api.file.glob_paths(['0bar/3pp.pb', '3pp.pb']))
+          api.file.glob_paths(['3pp.pb']))
       + api.step_data(
-          mk_name("load package specs", "read '0bar/3pp.pb'"),
-          api.file.read_text('create {} upload {pkg_prefix: "p_0bar"}'))
+          mk_name("load package specs", "read '3pp.pb'"),
+          api.file.read_text('''
+            create {
+              source {
+                script { name: "fetch.py" }
+              }
+            }
+            upload {pkg_prefix: "p_something"}
+          '''))
       + api.post_process(
           post_process.MustRun,
-          mk_name("load package specs", "Compute hash for 'p_0bar/0bar'"))
-      + api.expect_exception('Exception')
-      + api.post_process(post_process.ResultReasonRE,
-                         'Expecting the spec PB in a deeper folder')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+          mk_name("building p_something/package_repo.do upload.ensure_installed"))
   )
 
   # Test pkg_name when specs are under "3pp" directory
+  # This is allowed to specify the spec to be loaded from base path.
   yield (api.test('load-spec-3pp-dir')
       + api.properties(GOOS='linux', GOARCH='amd64')
       + api.step_data(
           'find package specs',
-          # Since glob_paths test api sorts the file names, names the test data
-          # so that 0bar comes before 3pp.pb
-          api.file.glob_paths(['0bar/3pp/3pp.pb', '3pp/3pp.pb']))
+          api.file.glob_paths(['3pp/3pp.pb']))
       + api.step_data(
-          mk_name("load package specs", "read '0bar/3pp/3pp.pb'"),
-          api.file.read_text('create {} upload {pkg_prefix: "p_0bar"}'))
+          mk_name("load package specs", "read '3pp/3pp.pb'"),
+          api.file.read_text('''
+            create {
+              source {
+                script { name: "fetch.py" }
+              }
+            }
+            upload {pkg_prefix: "p_something"}
+          '''))
       + api.post_process(
           post_process.MustRun,
-          mk_name("load package specs", "Compute hash for 'p_0bar/0bar'"))
-      + api.expect_exception('Exception')
-      + api.post_process(post_process.ResultReasonRE,
-                         'Expecting the spec PB in a deeper folder')
-      + api.post_process(post_process.StatusException)
-      + api.post_process(post_process.DropExpectation)
+          mk_name("building p_something/package_repo.do upload.ensure_installed"))
   )
 
   yield (api.test('empty-spec', status='FAILURE') +
