@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863b8c1c_55d7d0be",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-30T18:13:57Z",
+      "side": 1,
+      "message": "updateFilterTestStateKeeper",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "bb83e899c6a3b585746c8fd6ee8778f254184599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecace63e_3b01328b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-30T18:13:57Z",
+      "side": 1,
+      "message": "updateFilterTestStateKeeper",
+      "range": {
+        "startLine": 100,
+        "startChar": 32,
+        "endLine": 100,
+        "endChar": 58
+      },
+      "revId": "bb83e899c6a3b585746c8fd6ee8778f254184599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6df18d_baf1b08f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-30T18:13:57Z",
+      "side": 1,
+      "message": "Middle out",
+      "range": {
+        "startLine": 114,
+        "startChar": 36,
+        "endLine": 114,
+        "endChar": 61
+      },
+      "revId": "bb83e899c6a3b585746c8fd6ee8778f254184599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4f998c_b709a531",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-08-30T18:13:57Z",
+      "side": 1,
+      "message": "check err here",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "bb83e899c6a3b585746c8fd6ee8778f254184599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
