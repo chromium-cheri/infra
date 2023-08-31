@@ -17,7 +17,8 @@ import (
 )
 
 // Default filters
-var DefaultKarbonFilterNames = []string{"provision_filter", "test_finder_filter", "legacy_hw_filter"}
+// var DefaultKarbonFilterNames = []string{"provision_filter", "test_finder_filter", "legacy_hw_filter"}
+var DefaultKarbonFilterNames = []string{}
 var DefaultKoffeeFilterNames = []string{}
 
 // GetDefaultFilters constructs ctp filters for provided default filters.
@@ -102,6 +103,34 @@ func CreateContainerRequest(requestedFilter *api.CTPFilter) *skylab_test_runner.
 					},
 					// TODO (azrahman): Get binary name from new field of CTPFilter proto.
 					BinaryName: requestedFilter.GetContainer().GetName(),
+				},
+			},
+		},
+		// TODO (azrahman): figure this out (not being used right now).
+		ContainerImageKey: requestedFilter.GetContainer().GetName(),
+		Network:           "host",
+	}
+}
+
+// CreateContainerRequest creates container request from provided ctp filter.
+func CreateTTCPContainerRequest(requestedFilter *api.CTPFilter) *skylab_test_runner.ContainerRequest {
+	return &skylab_test_runner.ContainerRequest{
+		DynamicIdentifier: requestedFilter.GetContainer().GetName(),
+		Container: &api.Template{
+			Container: &api.Template_Generic{
+				Generic: &api.GenericTemplate{
+					// TODO (azrahman): Finalize the format of the this dir. Ideally, it should be /tmp/<container_name>.
+					// So keeping it as comment for now.
+					//DockerArtifactDir: fmt.Sprintf("/tmp/%s", filter.GetContainer().GetName()),
+					DockerArtifactDir: "/tmp/filters",
+					BinaryArgs: []string{
+						"-port", "0",
+						"-log", "/tmp/filters",
+						"-creds", "/creds/service_accounts/service-account-chromeos.json",
+					},
+					// TODO (azrahman): Get binary name from new field of CTPFilter proto.
+					BinaryName:        "/solver_service",
+					AdditionalVolumes: []string{"/creds/service_accounts/:/creds/service_accounts/"},
 				},
 			},
 		},
