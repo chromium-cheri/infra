@@ -22,6 +22,30 @@
       },
       "revId": "4f16ac960654978facad638cb037a19be55d4aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656c3062_1dc30370",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-08-31T16:50:02Z",
+      "side": 1,
+      "message": "Do you think we need to address it in this CL? Is it ok if we do the clean-ups in separate CL?",
+      "parentUuid": "13be7c88_34b6de83",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "revId": "4f16ac960654978facad638cb037a19be55d4aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
