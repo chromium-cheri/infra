@@ -403,6 +403,16 @@ func (s *SatlabRpcServiceServer) GetVersionInfo(ctx context.Context, _ *pb.GetVe
 	return &resp, nil
 }
 
+func addPoolsToDUT(ctx context.Context, executor executor.IExecCommander, hostname string, pools []string) error {
+	req := dut_pkg.UpdateDUT{
+		Pools:    pools,
+		Hostname: hostname,
+	}
+
+	return req.TriggerRun(ctx, executor)
+
+}
+
 func (s *SatlabRpcServiceServer) AddPool(ctx context.Context, in *pb.AddPoolRequest) (*pb.AddPoolResponse, error) {
 	IPHostMap, err := dns.ReadHostsIP(s.commandExecutor, true)
 	if err != nil {
@@ -412,18 +422,39 @@ func (s *SatlabRpcServiceServer) AddPool(ctx context.Context, in *pb.AddPoolRequ
 	for _, address := range in.GetAddresses() {
 		hostname, ok := IPHostMap[address]
 		if ok {
-			req := dut_pkg.UpdateDUT{
-				Pools:    []string{in.GetPool()},
-				Hostname: hostname,
-			}
-
-			err = req.TriggerRun(ctx, s.commandExecutor)
-			if err != nil {
+			if err = addPoolsToDUT(ctx, s.commandExecutor, hostname, []string{in.GetPool()}); err != nil {
 				return nil, err
 			}
-
 		}
 	}
 
 	return &pb.AddPoolResponse{}, nil
+}
+
+func (s *SatlabRpcServiceServer) RemovePool(ctx context.Context, in *pb.RemovePoolRequest) (*pb.RemovePoolResponse, error) {
+	IPHostMap, err := dns.ReadHostsIP(s.commandExecutor, true)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, item := range in.GetItems() {
+		hostname, ok := IPHostMap[item.GetAddress()]
+		if ok {
+			req := dut_pkg.UpdateDUT{
+				Pools:    []string{"-"},
+				Hostname: hostname,
+			}
+			err = req.TriggerRun(ctx, s.commandExecutor)
+			if err != nil {
+				return nil, err
+
+			}
+
+			if err = addPoolsToDUT(ctx, s.commandExecutor, hostname, item.GetPools()); err != nil {
+				return nil, err
+			}
+		}
+	}
+
+	return &pb.RemovePoolResponse{}, nil
 }
