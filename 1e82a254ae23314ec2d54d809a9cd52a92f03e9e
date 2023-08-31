@@ -93,6 +93,30 @@
       },
       "revId": "1e82a254ae23314ec2d54d809a9cd52a92f03e9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e757d445_b5583a8d",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-31T07:14:36Z",
+      "side": 1,
+      "message": "I think step duration is more appropriate from metrics summary point of view. \nFrom users point of view, execution or preprocess or scheduling isn\u0027t important.",
+      "parentUuid": "9cef6b7f_38af5f83",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "1e82a254ae23314ec2d54d809a9cd52a92f03e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
