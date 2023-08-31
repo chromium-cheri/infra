@@ -427,3 +427,36 @@ func (s *SatlabRpcServiceServer) AddPool(ctx context.Context, in *pb.AddPoolRequ
 
 	return &pb.AddPoolResponse{}, nil
 }
+
+func (s *SatlabRpcServiceServer) RemovePool(ctx context.Context, in *pb.RemovePoolRequest) (*pb.RemovePoolResponse, error) {
+	IPHostMap, err := dns.ReadHostsIP(s.commandExecutor, true)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, item := range in.GetItems() {
+		hostname, ok := IPHostMap[item.GetAddress()]
+		if ok {
+			req := dut_pkg.UpdateDUT{
+				Pools:    []string{"-"},
+				Hostname: hostname,
+			}
+			err = req.TriggerRun(ctx, s.commandExecutor)
+			if err != nil {
+				return nil, err
+
+			}
+
+			req = dut_pkg.UpdateDUT{
+				Pools:    item.GetPools(),
+				Hostname: hostname,
+			}
+			err = req.TriggerRun(ctx, s.commandExecutor)
+			if err != nil {
+				return nil, err
+			}
+		}
+	}
+
+	return &pb.RemovePoolResponse{}, nil
+}
