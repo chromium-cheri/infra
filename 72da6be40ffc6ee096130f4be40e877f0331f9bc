@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0e0a5f_cb2bf3ea",
+        "filename": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-31T18:59:57Z",
+      "side": 1,
+      "message": "you can simplify this with more `strings.Trim*` methods\n\nI *think* you might be able to replace the whole function with `strings.Trim(res, \"\\n \\\"\")`, but even if not, you could make individual calls to `strings.TrimPrefix`/`strings.TrimSuffix`",
+      "revId": "72da6be40ffc6ee096130f4be40e877f0331f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a32990_bdd12fd9",
+        "filename": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-31T18:59:57Z",
+      "side": 1,
+      "message": "for example here, we can just directly pass in an `IExecCommander` into `GetOsVersion` \n\n(referencing https://chromium-review.googlesource.com/c/infra/infra/+/4825827/comment/2882cea7_9e9d9a71/)",
+      "revId": "72da6be40ffc6ee096130f4be40e877f0331f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46686f03_e0d409ff",
+        "filename": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-31T18:59:57Z",
+      "side": 1,
+      "message": "this isn\u0027t what is being run\n\nalso, we should not be printing in `common` library",
+      "revId": "72da6be40ffc6ee096130f4be40e877f0331f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b9a449_df48c76c",
+        "filename": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-31T18:59:57Z",
+      "side": 1,
+      "message": "maybe comment the expected output format of command to help understand why we are transforming the data that way",
+      "revId": "72da6be40ffc6ee096130f4be40e877f0331f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
