@@ -54,7 +54,24 @@ func servoCR50EnumeratedExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// servoCR50WantCcdFactory verifies is this devices should have CCD open
+// and reset to factory settings.
+func servoCR50WantCcdFactory(ctx context.Context, info *execs.ExecInfo) error {
+	// If device is Ti50 (not cr50). We always want CCD to be open and reset
+	err := info.NewServod().Has(ctx, "ti50_version")
+	if err == nil {
+		return nil
+	}
+	// For Cr50 device, we want CCD to be the main servo device for CCD to be open
+	err = mainDeviceIsGSCExec(ctx, info)
+	if err == nil {
+		return nil
+	}
+	return errors.Reason("servo CR50 Want CCD Factory: Not Ti50 and not Cr50 with CCD as main device").Err()
+}
+
 func init() {
 	execs.Register("servo_cr50_low_sbu", servoCR50LowSBUExec)
 	execs.Register("servo_cr50_enumerated", servoCR50EnumeratedExec)
+	execs.Register("servo_cr50_want_ccd_factory", servoCR50WantCcdFactory)
 }
