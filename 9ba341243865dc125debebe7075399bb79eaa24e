@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a6dedbf_0692c6b7",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Interesting. Would it be a good idea to make a common function that takes an a field string as argument and checks if it\u0027s present or not? \n\nAnd a similar common function for regex matching?",
+      "parentUuid": "5b1840c6_2bd04fd7",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baca7f20_b3f3b698",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
         "patchSetId": 4
@@ -188,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b94fda3_f2d0f800",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Removed this as we do not require it.",
+      "parentUuid": "3b481409_71d17db2",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579e6cd7_1c645a98",
@@ -201,6 +243,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "Per this comment it\u0027s not immediately clear to me what a path part is. How is it expected to be used? What does name correspond to?",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b53a888_69d66968",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Removed this message as we do not require it.",
+      "parentUuid": "579e6cd7_1c645a98",
       "range": {
         "startLine": 102,
         "startChar": 5,
@@ -228,6 +294,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f00330_f6cea895",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdcf052_e6c47c88",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd70a66_fc5f9610",
@@ -241,6 +325,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "I\u0027d prefer that this be taken care of before landing this.\n\nSee https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/span/client.go;l\u003d1 for an example of how they\u0027ve encapsulated spanner interactions. You can likely do something similar for interactions with datastore.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b456677_f0a24e07",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Acknowledged. As discussed, would work on this once we have this CL and CL with the default config api changes. This requires some planning and having the 2 APIs would help us understand some use-cases for the datastore like what datastore APIs we are using and how.",
+      "parentUuid": "9dd70a66_fc5f9610",
       "range": {
         "startLine": 27,
         "startChar": 3,
@@ -268,6 +376,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a680bb_28222d9e",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Removed this field as it\u0027s no longer needed.",
+      "parentUuid": "252598c8_a09e0385",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a010d2_446453e7",
@@ -281,6 +407,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "Missing docstring",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacc116a_9313aa43",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed since we removed this part.",
+      "parentUuid": "18a010d2_446453e7",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -314,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e96691_7add5e0b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b6ef1a_be7bf82d",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd8e762_ba52ed84",
@@ -327,6 +501,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "I would rather have this return the contents needed to generate the response and have the client build the response based on the return value of this util.\n\nBinding a util call this way restricts it to just that response type.",
+      "range": {
+        "startLine": 92,
+        "startChar": 60,
+        "endLine": 92,
+        "endChar": 74
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a516840_8d79e146",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed since we removed this part.",
+      "parentUuid": "0fd8e762_ba52ed84",
       "range": {
         "startLine": 92,
         "startChar": 60,
@@ -360,6 +558,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d55920f_cc3e6d3a",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed since we removed this part.",
+      "parentUuid": "b80658a6_79b66916",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf141e4_65cc262b",
@@ -373,6 +595,30 @@
       "writtenOn": "2023-08-29T22:06:16Z",
       "side": 1,
       "message": "Probably worth checking this error even if it\u0027s unlikely to be anything",
+      "range": {
+        "startLine": 98,
+        "startChar": 22,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63ba633_bcca48bb",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed since we removed this part.",
+      "parentUuid": "9bf141e4_65cc262b",
       "range": {
         "startLine": 98,
         "startChar": 22,
@@ -400,6 +646,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "703144ec_77192f87",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed as we removed this part.",
+      "parentUuid": "08ca0920_b6269e7e",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82a3dbf6_b5b2265a",
@@ -423,6 +687,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e35b26_45ce737e",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed since we removed this part.",
+      "parentUuid": "82a3dbf6_b5b2265a",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 48
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "388c43bb_34a002c2",
@@ -436,6 +724,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "Why does this need to return what the user is already providing?",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 11
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386713ef_02758f02",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:41:56Z",
+      "side": 1,
+      "message": "No longer needed since we removed this part.",
+      "parentUuid": "388c43bb_34a002c2",
       "range": {
         "startLine": 178,
         "startChar": 8,
