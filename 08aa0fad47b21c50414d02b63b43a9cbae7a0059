@@ -212,6 +212,30 @@
       },
       "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ee5cc5_0006ea07",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:37:19Z",
+      "side": 1,
+      "message": "also extract partially or copy of the logic is acceptable.",
+      "parentUuid": "796f9ace_09602bb8",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
