@@ -5,117 +5,118 @@
 package main
 
 import (
+	"context"
+	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 
-	"infra/libs/cipkg/builtins"
-	"infra/tools/vpython_ng/pkg/application"
-	"infra/tools/vpython_ng/pkg/python"
-	"infra/tools/vpython_ng/pkg/wheels"
-
-	"go.chromium.org/luci/cipd/client/cipd/ensure"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/system/filesystem"
+	"infra/tools/vpython_ng/pkg/common"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
 
-func testData(filename string) string {
-	return filepath.Join("..", "..", "testdata", filename)
-}
-
-var (
-	testStorageDir string
-
-	pythonRuntime = GetPythonRuntime("2.7")
-	pythonEnv     = &python.Environment{
-		Executable: pythonRuntime.Executable,
-		CPython: &builtins.CIPDExport{
-			Name: "cpython",
-			Ensure: ensure.File{
-				PackagesBySubdir: map[string]ensure.PackageSlice{
-					"": {
-						{PackageTemplate: "infra/3pp/tools/cpython/${platform}", UnresolvedVersion: "version:2@2.7.18.chromium.44"},
-					},
-				},
-			},
-		},
-		Virtualenv: python.VirtualenvFromCIPD(pythonRuntime.Virtualenv),
-	}
+const (
+	VpythonTestReexec = "_VPYTHON_TEST_REEXEC"
+	CPythonEnsureFile = `
+@Subdir 2.7
+infra/3pp/tools/cpython/${platform} version:2@2.7.18.chromium.44
+@Subdir 3.8
+infra/3pp/tools/cpython3/${platform} version:2@3.8.10.chromium.25
+@Subdir 3.11
+infra/3pp/tools/cpython3/${platform} version:2@3.11.1.chromium.23
+`
 )
 
-func setupApp(app *application.Application) {
-	app.Arguments = append([]string{
-		"-vpython-spec",
-		testData("default.vpython3"),
-		"-vpython-root",
-		testStorageDir,
-	}, app.Arguments...)
+func setupExecutable(tb testing.TB, root string) {
+	tb.Helper()
 
-	app.Initialize()
-
-	So(app.ParseEnvs(), ShouldBeNil)
-	So(app.ParseArgs(), ShouldBeNil)
-
-	So(app.LoadSpec(), ShouldBeNil)
-}
-
-func cmd(app *application.Application, env *python.Environment) *exec.Cmd {
-	app.PythonExecutable = env.Executable
-
-	setupApp(app)
-
-	wheels, err := wheels.FromSpec(app.VpythonSpec, env.Pep425Tags())
-	So(err, ShouldBeNil)
-	venv := env.WithWheels(wheels)
-
-	So(app.BuildVENV(venv), ShouldBeNil)
-
-	// Release all the resources so the temporary vpython root directory can be
-	// removed on Windows.
-	defer app.Close()
-
-	return app.GetExecCommand()
-}
-
-func output(c *exec.Cmd) interface{} {
-	var out strings.Builder
-	c.Stdout = &out
-	c.Stderr = &out
-	if err := c.Run(); err != nil {
-		return errors.Annotate(err, out.String()).Err()
+	cmd := common.CIPDCommand("export", "-root", root, "-ensure-file", "-")
+	cmd.Stdin = strings.NewReader(CPythonEnsureFile)
+	if err := cmd.Run(); err != nil {
+		tb.Fatalf("failed to export cpython packages: %v", err)
 	}
-	return strings.TrimSpace(out.String())
+
+	self, err := os.Executable()
+	if err != nil {
+		tb.Fatalf("failed to get self: %v", err)
+	}
+	src, err := os.Open(self)
+	if err != nil {
+		tb.Fatalf("failed to open src: %v", err)
+	}
+	defer src.Close()
+	dstPath := filepath.Join(root, "vpython")
+	dst, err := os.Create(dstPath)
+	if err != nil {
+		tb.Fatalf("failed to open dst: %v", err)
+	}
+	defer dst.Close()
+	if _, err := io.Copy(dst, src); err != nil {
+		tb.Fatalf("failed to copy self: %v", err)
+	}
+	srcInfo, err := src.Stat()
+	if err != nil {
+		tb.Fatalf("failed to stat src: %v", err)
+	}
+	if err := dst.Chmod(srcInfo.Mode()); err != nil {
+		tb.Fatalf("failed to chmod dst: %v", err)
+	}
+}
+
+func generateSpec(tb testing.TB, dir, ver string) string {
+	tb.Helper()
+
+	spec := filepath.Join(dir, "test.vpython")
+	f, err := os.Create(spec)
+	defer f.Close()
+	So(err, ShouldBeNil)
+	_, err = fmt.Fprintf(f, `python_version: "%s"`, ver)
+	So(err, ShouldBeNil)
+	return spec
+}
+
+func vpython(root string, arg ...string) *exec.Cmd {
+	cmd := exec.Command(filepath.Join(root, "vpython"), arg...)
+	cmd.Env = append(os.Environ(), VpythonTestReexec+"=1")
+	return cmd
 }
 
 func TestMain(m *testing.M) {
-	var err error
-
-	if testStorageDir, err = os.MkdirTemp("", "vpython-test-"); err != nil {
-		panic(err)
-	}
-	defer func() {
-		if err = filesystem.RemoveAll(testStorageDir); err != nil {
-			panic(err)
+	if os.Getenv(VpythonTestReexec) != "" || os.Getenv("_CIPKG_EXEC_CMD") != "" {
+		if err := Main(context.Background()); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
 		}
-	}()
+	}
 
-	wheels.Init(filepath.Join(testStorageDir, "cipd"))
-
-	rc := m.Run()
-
-	os.Exit(rc)
+	os.Exit(m.Run())
 }
 
-func TestPythonFromPath(t *testing.T) {
-	Convey("Test python from path", t, func() {
-		c := cmd(&application.Application{
-			Arguments:        []string{"-c", "import sys; print(sys.version)"},
-			PythonExecutable: pythonEnv.Executable,
-		}, pythonEnv)
-		So(output(c), ShouldStartWith, "2.7")
+func TestPythonBasic(t *testing.T) {
+	root := t.TempDir()
+	setupExecutable(t, root)
+
+	Convey("main", t, func() {
+		for _, ver := range []string{"2.7", "3.8", "3.11"} {
+			spec := generateSpec(t, t.TempDir(), ver)
+
+			Convey(ver, func() {
+				Convey("ok", func() {
+					out, err := vpython(root, "-vpython-spec", spec, "-c", "print(123)").CombinedOutput()
+					So(string(out), ShouldEqual, "123\n")
+					So(err, ShouldBeNil)
+				})
+
+				Convey("help", func() {
+					out, err := vpython(root, "-vpython-spec", spec, "-help").CombinedOutput()
+					So(string(out), ShouldContainSubstring, "Usage of vpython:\n")
+					So(err, ShouldBeNil)
+				})
+			})
+		}
 	})
 }
