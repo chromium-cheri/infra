@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c81204c_816ca508",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-31T06:48:37Z",
+      "side": 1,
+      "message": "Please elaborate that this is a special entry for the total duration. So it shouldn\u0027t be included in `metrics`.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "1e82a254ae23314ec2d54d809a9cd52a92f03e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e779b5_ce152450",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-08-31T06:48:37Z",
+      "side": 1,
+      "message": "Why do you call this CPUtime? It sounds confusing. Is there a better name? e.g. accumulated time",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "1e82a254ae23314ec2d54d809a9cd52a92f03e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
