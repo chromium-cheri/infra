@@ -23,6 +23,7 @@ type clientMock struct {
 
 type coverageClientMock struct {
 	lastGetProjectDefaultConfigReq *api.GetProjectDefaultConfigRequest
+	lastGetCoverageSummaryReq      *api.GetCoverageSummaryRequest
 }
 
 func (cm *clientMock) UpdateSummary(_ context.Context, fromDate civil.Date, toDate civil.Date) error {
@@ -44,9 +45,14 @@ func (cm *clientMock) FetchDirectoryMetrics(ctx context.Context, req *api.FetchD
 	return &api.FetchDirectoryMetricsResponse{}, nil
 }
 
-func (cm *coverageClientMock) GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error) {
-	cm.lastGetProjectDefaultConfigReq = req
+func (ccm *coverageClientMock) GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error) {
+	ccm.lastGetProjectDefaultConfigReq = req
 	return &api.GetProjectDefaultConfigResponse{}, nil
+}
+
+func (ccm *coverageClientMock) GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error) {
+	ccm.lastGetCoverageSummaryReq = req
+	return &api.GetCoverageSummaryResponse{}, nil
 }
 
 func TestUpdateDailySummary(t *testing.T) {
@@ -278,6 +284,38 @@ func TestFetchFileMetrics(t *testing.T) {
 
 			So(err, ShouldErrLike, "metrics")
 			So(resp, ShouldBeNil)
+		})
+	})
+}
+
+func TestGetCoverageSummary(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("GetCoverageSummary", t, func() {
+		mock := &coverageClientMock{}
+
+		srv := &coverageServer{
+			Client: mock,
+		}
+		Convey("Valid request", func() {
+			request := &api.GetCoverageSummaryRequest{
+				GitilesHost:     "chromium.googlesource.com",
+				GitilesProject:  "chromium/src",
+				GitilesRef:      "refs/heads/main",
+				GitilesRevision: "03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a",
+				UnitTestsOnly:   false,
+				Path:            "//chrome/browser/display_capture/",
+				DataType:        "dirs",
+				Bucket:          "ci",
+				Builder:         "linux-code-coverage",
+			}
+			resp, err := srv.GetCoverageSummary(ctx, request)
+
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(mock.lastGetCoverageSummaryReq, ShouldResemble, request)
 		})
 	})
 }
