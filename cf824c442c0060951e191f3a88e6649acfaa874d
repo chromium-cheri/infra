@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022db69b_125034a9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-31T22:10:06Z",
+      "side": 1,
+      "message": "we should not be removing all pools, just removing the pools specified in `RemovePoolRequest`",
+      "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4c49b0_f874f28d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-08-31T22:10:06Z",
+      "side": 1,
+      "message": "code seems to be duplicated",
+      "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
