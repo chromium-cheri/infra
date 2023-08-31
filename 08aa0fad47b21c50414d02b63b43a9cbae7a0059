@@ -16,6 +16,178 @@
       "message": "I don\u0027t know how to test this, can you point me in the right direction?",
       "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44538d08_e33d7672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "s",
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5b9caf_38436ea7",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "any change of configs requires rerun `make trees` to regenerate trees",
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc59aae1_a988256c",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "proposal to call it as `\"Expected CCD factory settings\"`",
+      "range": {
+        "startLine": 639,
+        "startChar": 3,
+        "endLine": 639,
+        "endChar": 30
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab210e2_1896cc95",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "please keep flex condition in place of main action to more descriptive for actions.",
+      "range": {
+        "startLine": 644,
+        "startChar": 5,
+        "endLine": 644,
+        "endChar": 26
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6f024a_315bdd2c",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "that is redundant condition as all servos is servo_v4",
+      "range": {
+        "startLine": 645,
+        "startChar": 5,
+        "endLine": 645,
+        "endChar": 19
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3ecaaf_be02e0c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "please rename to `servoCR50WantCcdFactoryExec` to tell that is Exec\n\nalso can i propose the name as `servoCCDExpectedHaveFactoryResetExec` as it is for all GSC and inside specific logic for that.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3496621_7619a08e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "maybe `gsc_version` as it will provide eversion for cr50 and ti50?",
+      "range": {
+        "startLine": 61,
+        "startChar": 35,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796f9ace_09602bb8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-08-31T23:32:48Z",
+      "side": 1,
+      "message": "please do not call exec from exec, if the logic need to be shared then it can be copied to components package and then reused for both cases.",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
