@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "802f11ed_43f29145",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-31T06:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c81204c_816ca508",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "1e82a254ae23314ec2d54d809a9cd52a92f03e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94e779b5_ce152450",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-31T06:48:37Z",
       "side": 1,
       "message": "Why do you call this CPUtime? It sounds confusing. Is there a better name? e.g. accumulated time",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "1e82a254ae23314ec2d54d809a9cd52a92f03e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cef6b7f_38af5f83",
+        "filename": "go/src/infra/build/siso/subcmd/metricssummary/metricssummary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-08-31T06:56:21Z",
+      "side": 1,
+      "message": "comes from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/427f0f43ad0ceb08399561ab9cc60e45931059d3/post_build_ninja_summary.py#222\n\nbtw, we might want to use exec time?\n(but reproxy doesn\u0027t set it yet?)",
+      "parentUuid": "94e779b5_ce152450",
       "range": {
         "startLine": 110,
         "startChar": 2,
