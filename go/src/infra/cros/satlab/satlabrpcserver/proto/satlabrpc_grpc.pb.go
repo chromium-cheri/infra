@@ -35,6 +35,7 @@ const (
 	SatlabRpcService_UpdateDutsFirmware_FullMethodName        = "/satlabrpcserver.SatlabRpcService/update_duts_firmware"
 	SatlabRpcService_RunSuite_FullMethodName                  = "/satlabrpcserver.SatlabRpcService/run_suite"
 	SatlabRpcService_AddPool_FullMethodName                   = "/satlabrpcserver.SatlabRpcService/add_pool"
+	SatlabRpcService_RemovePool_FullMethodName                = "/satlabrpcserver.SatlabRpcService/remove_pool"
 )
 
 // SatlabRpcServiceClient is the client API for SatlabRpcService service.
@@ -55,6 +56,7 @@ type SatlabRpcServiceClient interface {
 	RunSuite(ctx context.Context, in *RunSuiteRequest, opts ...grpc.CallOption) (*RunSuiteResponse, error)
 	// manage DUTs
 	AddPool(ctx context.Context, in *AddPoolRequest, opts ...grpc.CallOption) (*AddPoolResponse, error)
+	RemovePool(ctx context.Context, in *RemovePoolRequest, opts ...grpc.CallOption) (*RemovePoolResponse, error)
 }
 
 type satlabRpcServiceClient struct {
@@ -173,6 +175,15 @@ func (c *satlabRpcServiceClient) AddPool(ctx context.Context, in *AddPoolRequest
 	return out, nil
 }
 
+func (c *satlabRpcServiceClient) RemovePool(ctx context.Context, in *RemovePoolRequest, opts ...grpc.CallOption) (*RemovePoolResponse, error) {
+	out := new(RemovePoolResponse)
+	err := c.cc.Invoke(ctx, SatlabRpcService_RemovePool_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SatlabRpcServiceServer is the server API for SatlabRpcService service.
 // All implementations must embed UnimplementedSatlabRpcServiceServer
 // for forward compatibility
@@ -191,6 +202,7 @@ type SatlabRpcServiceServer interface {
 	RunSuite(context.Context, *RunSuiteRequest) (*RunSuiteResponse, error)
 	// manage DUTs
 	AddPool(context.Context, *AddPoolRequest) (*AddPoolResponse, error)
+	RemovePool(context.Context, *RemovePoolRequest) (*RemovePoolResponse, error)
 	mustEmbedUnimplementedSatlabRpcServiceServer()
 }
 
@@ -233,6 +245,9 @@ func (UnimplementedSatlabRpcServiceServer) RunSuite(context.Context, *RunSuiteRe
 }
 func (UnimplementedSatlabRpcServiceServer) AddPool(context.Context, *AddPoolRequest) (*AddPoolResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddPool not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) RemovePool(context.Context, *RemovePoolRequest) (*RemovePoolResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemovePool not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) mustEmbedUnimplementedSatlabRpcServiceServer() {}
 
@@ -463,6 +478,24 @@ func _SatlabRpcService_AddPool_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SatlabRpcService_RemovePool_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemovePoolRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).RemovePool(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SatlabRpcService_RemovePool_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).RemovePool(ctx, req.(*RemovePoolRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SatlabRpcService_ServiceDesc is the grpc.ServiceDesc for SatlabRpcService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -517,6 +550,10 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "add_pool",
 			Handler:    _SatlabRpcService_AddPool_Handler,
+		},
+		{
+			MethodName: "remove_pool",
+			Handler:    _SatlabRpcService_RemovePool_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
