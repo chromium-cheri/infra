@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
+	"reflect"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
@@ -141,6 +143,8 @@ type hwInfo struct {
 	req               *api.HWRequirements
 	labLoading        *loading
 	numInCurrentShard int
+	hwValue           uint64
+	provValue         uint64
 }
 
 // Kv structs are useful for gobased sorting.
@@ -195,6 +199,7 @@ func newMiddleOutData() *middleOutData {
 
 // middleOut creates TRRequest(S) from a ctpv2 internal test plan.
 func middleOut(resp *api.InternalTestplan, cfg distroCfg) ([]*data.TrRequest, error) {
+	startTime := time.Now()
 	solverData := newMiddleOutData()
 	solverData.cfg = cfg
 	for _, tc := range resp.GetTestCases() {
@@ -205,12 +210,15 @@ func middleOut(resp *api.InternalTestplan, cfg distroCfg) ([]*data.TrRequest, er
 			Metadata: tc.GetMetadata(),
 		}
 		solverData.tcUUIDMap[tcUUID] = tcForMap
+
+		fmt.Println("BEtween cases", time.Now().Sub(startTime))
 		for _, hw := range tc.HwRequirements {
 			// Note: Each `hw` is still a repeated list of HW *options* for the test.
 			hash := addHWtohwUUIDMap(solverData.hwUUIDMap, hw)
 			for k, v := range flattenList([]*api.HWRequirements{hw}) {
 				err := addHWtoFlatHWUUIDMap(solverData.flatHWUUIDMap, k, v)
 				if err != nil {
+					fmt.Println("err", err)
 					return nil, err
 				}
 			}
@@ -220,9 +228,17 @@ func middleOut(resp *api.InternalTestplan, cfg distroCfg) ([]*data.TrRequest, er
 
 	// Goal here is to make the hwEquivalenceMap; such that when we go to distribute the hwToTCMap
 	// We can lookup what HW options are available.
+	fmt.Println("After cases before matches", time.Now().Sub(startTime))
+	t4 := time.Now()
 	for key, hwOptions := range solverData.hwUUIDMap {
+		t5 := time.Now()
 		solverData.hwEquivalenceMap[key] = findMatches(hwOptions, solverData.flatHWUUIDMap)
+
+		fmt.Println("MATCHES LOOP TIME", time.Now().Sub(t5))
+
 	}
+	fmt.Println("After matches", time.Now().Sub(startTime))
+	fmt.Println("After matches2", time.Now().Sub(t4))
 
 	return createTrRequests(greedyDistro(solverData), solverData)
 }
@@ -247,13 +263,21 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 			TrRequests = append(TrRequests, trReq)
 		}
 	}
-	return nil, nil
+	return TrRequests, nil
 }
 
 // Given the class map, and the tc map, gather the lab loading for the devices, and make our best guess at assigning tests to HW.
 func greedyDistro(solverData *middleOutData) map[uint64][][]string {
+
+	startTimeInner := time.Now()
+
 	populateLabAvalability(solverData)
+	popTime := time.Now()
+	fmt.Println("Lab Pop", popTime.Sub(startTimeInner))
+
 	orderedHw := hwSearchOrdering(solverData.hwEquivalenceMap)
+	orderedTime := time.Now()
+	fmt.Println("hw Ordered", orderedTime.Sub(startTimeInner))
 
 	// Starting with the HW classes with the least amount of  equivalent classes
 	for _, hwS := range orderedHw {
@@ -269,6 +293,10 @@ func greedyDistro(solverData *middleOutData) map[uint64][][]string {
 			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
 		}
 	}
+
+	finTime := time.Now()
+	fmt.Println("finTime", finTime.Sub(orderedTime))
+	fmt.Println("total time", finTime.Sub(startTimeInner))
 	return solverData.finalAssignments
 }
 
@@ -297,76 +325,126 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 	}
 }
 
+type helper struct {
+	hwOption       *api.SwarmingDefinition
+	hashV          uint64
+	hashProvV      uint64
+	swarmingLabels []string
+}
+
 // findMatches: find options for the given hwOption from the given flatHWUUIDMap
 func findMatches(hwOption *api.HWRequirements, flatHWUUIDMap map[uint64]*hwInfo) []uint64 {
 	matches := []uint64{}
+	cnt := 0
+
+	helperList := []*helper{}
+	for _, child := range hwOption.HwDefinition {
+		childHash, _ := hashstructure.Hash(child.DutInfo, nil)
+		childHashProv, _ := hashstructure.Hash(child.ProvisionInfo, nil)
+		h := &helper{
+			hashV:          childHash,
+			hashProvV:      childHashProv,
+			swarmingLabels: child.GetSwarmingLabels(),
+		}
+		helperList = append(helperList, h)
+	}
+
 	for sha, foundHW := range flatHWUUIDMap {
-		if isParent(foundHW.req, hwOption) {
+		t1 := time.Now()
+		if len(foundHW.req.HwDefinition) > 1 {
+			panic("bad")
+		}
+
+		if isParentv2(foundHW, helperList) {
 			matches = append(matches, sha)
 		}
+		if cnt%100 == 0 {
+			fmt.Println("LOOP TIME", time.Now().Sub(t1))
+			fmt.Println("LOOP", cnt)
+		}
+
+		cnt++
+
 	}
 	return matches
 }
 
 // isParent determines if the first is fully encompassing of the second object.
-func isParent(parentSrc *api.HWRequirements, childSrc *api.HWRequirements) bool {
+func isParentv2(parentSrc *hwInfo, childSrc []*helper) bool {
 	/*
 		In other words, if the parent has at least all of the fields of the child, it can run the child.
 	*/
-	for _, parent := range parentSrc.HwDefinition {
-		found := false
-		for _, child := range childSrc.HwDefinition {
+	// [1]
 
-			if !allItemsIn(child.GetSwarmingLabels(), parent.GetSwarmingLabels()) {
-				return false
-			}
+	// [1... 5000]
 
-			if proto.Equal(parent.DutInfo, child.DutInfo) && provisionEqual(parent.ProvisionInfo, child.ProvisionInfo) {
-				found = true
-			}
+	correct := true
+	for _, child := range childSrc {
+		childHash := child.hashV
+		childHashProv := child.hashProvV
+
+		// fmt.Println("Comparing HW", childHash, parentSrc.hwValue)
+		// fmt.Println("Comparing PROV", childHashProv, parentSrc.provValue)
+
+		// fmt.Println("Parents", parentSrc.req)
+		// fmt.Println("child", childSrc)
+		// TODO determine if the AllItemsIn check is going to be problematic and needs to be cached
+
+		if childHash == parentSrc.hwValue && childHashProv == parentSrc.provValue && allItemsIn(child.swarmingLabels, parentSrc.req.HwDefinition[0].GetSwarmingLabels()) {
+			// fmt.Println("all true son")
+			return true
 		}
-		// If a parent is not found, then this can't be a match.
-		if !found {
-			return false
-		}
+
+		correct = false
+		// if reflect.DeepEqual(parent.DutInfo, child.DutInfo) && reflect.DeepEqual(parent.ProvisionInfo, child.ProvisionInfo) {
+		// 	return true
+		// }
 
 	}
-	return true
+	// If a parent is not found, then this can't be a match.
+
+	return correct
 }
 
-func provisionEqual(parent []*api.ProvisionInfo, child []*api.ProvisionInfo) bool {
-	// Check all the parents are in all the childs
-	for _, parentProv := range parent {
-		found := false
-		for _, childProv := range child {
-			if proto.Equal(parentProv, childProv) {
-				found = true
-				break
-			}
-		}
-		if !found {
-			return false
-		}
-	}
-	// Check all the childs are in all the parents
-	for _, childProv := range child {
-		found := false
-		for _, parentProv := range parent {
-			if proto.Equal(parentProv, childProv) {
-				found = true
-				break
-			}
-		}
-		if !found {
-			return false
-		}
-	}
+// isParent determines if the first is fully encompassing of the second object.
+func isParent(parentSrc *hwInfo, childSrc *api.HWRequirements) bool {
+	/*
+		In other words, if the parent has at least all of the fields of the child, it can run the child.
+	*/
+	// [1]
 
-	return true
+	// [1... 5000]
+
+	correct := true
+	for _, child := range childSrc.HwDefinition {
+		childHash, _ := hashstructure.Hash(child.DutInfo, nil)
+		childHashProv, _ := hashstructure.Hash(child.ProvisionInfo, nil)
+
+		// fmt.Println("Comparing HW", childHash, parentSrc.hwValue)
+		// fmt.Println("Comparing PROV", childHashProv, parentSrc.provValue)
+
+		// fmt.Println("Parents", parentSrc.req)
+		// fmt.Println("child", childSrc)
+
+		if childHash == parentSrc.hwValue && childHashProv == parentSrc.provValue && allItemsIn(child.GetSwarmingLabels(), parentSrc.req.HwDefinition[0].GetSwarmingLabels()) {
+			// fmt.Println("all true son")
+			return true
+		}
+
+		correct = false
+		// if reflect.DeepEqual(parent.DutInfo, child.DutInfo) && reflect.DeepEqual(parent.ProvisionInfo, child.ProvisionInfo) {
+		// 	return true
+		// }
+
+	}
+	// If a parent is not found, then this can't be a match.
+
+	return correct
 }
 
 // Check all items from 1 are in 2
 func allItemsIn(item1 []string, item2 []string) bool {
+	// TODO squish this such that we are doing set comparions, rather than list.
 	for _, string1 := range item1 {
 		found := false
 		for _, string2 := range item2 {
@@ -379,7 +457,9 @@ func allItemsIn(item1 []string, item2 []string) bool {
 			return false
 		}
 	}
+
 	return true
+
 }
 
 // shard will device the list into a list of lists where each item in the list length of maxInShard
@@ -422,45 +502,62 @@ func populateLabAvalability(solverData *middleOutData) {
 // EG [id1=[1 || 2] || id2=[3 || 4]] needs to be [[1, 2, 3, 4]]
 // hwEquivalenceMap is like id1 = [id1, id2]
 // now needs to be like id1 = [newid1, newid2, newid3, newid4]
-func flattenEqMap(hwEquivalenceMap map[uint64][]uint64, hwUUIDMap map[uint64]*api.HWRequirements) (map[uint64][]uint64, map[uint64]*hwInfo) {
-	newHWUUIDMap := make(map[uint64]*hwInfo)
-	newHwEquivalenceMap := make(map[uint64][]uint64)
+// func flattenEqMap(hwEquivalenceMap map[uint64][]uint64, hwUUIDMap map[uint64]*api.HWRequirements) (map[uint64][]uint64, map[uint64]*hwInfo) {
+// 	newHWUUIDMap := make(map[uint64]*hwInfo)
+// 	newHwEquivalenceMap := make(map[uint64][]uint64)
 
-	for hw, results := range hwEquivalenceMap {
-		var allHw []*api.HWRequirements
-		newHwEquivalenceMap[hw] = []uint64{}
+// 	for hw, results := range hwEquivalenceMap {
+// 		var allHw []*api.HWRequirements
+// 		newHwEquivalenceMap[hw] = []uint64{}
 
-		allHw = append(allHw, hwUUIDMap[hw])
-		for _, hash := range results {
-			allHw = append(allHw, hwUUIDMap[hash])
-		}
+// 		allHw = append(allHw, hwUUIDMap[hw])
+// 		for _, hash := range results {
+// 			allHw = append(allHw, hwUUIDMap[hash])
+// 		}
 
-		// flattened is now the uuid for [newid1: obj, etc]
-		flattened := flattenList(allHw)
+// 		// flattened is now the uuid for [newid1: obj, etc]
+// 		flattened := flattenList(allHw)
 
-		for k, v := range flattened {
-			newHWUUIDMap[k] = &hwInfo{req: v}
-			newHwEquivalenceMap[hw] = append(newHwEquivalenceMap[hw], k)
-		}
-	}
-	return newHwEquivalenceMap, newHWUUIDMap
-}
+// 		for k, v := range flattened {
+// 			newHWUUIDMap[k] = &hwInfo{req: v}
+// 			newHwEquivalenceMap[hw] = append(newHwEquivalenceMap[hw], k)
+// 		}
+// 	}
+// 	return newHwEquivalenceMap, newHWUUIDMap
+// }
 
-// flattenList translates [hw.requirements=[1||2], hw.requirements=[3||4]] into [1,2,3,4]
-func flattenList(allHw []*api.HWRequirements) map[uint64]*api.HWRequirements {
-	flatHW := make(map[uint64]*api.HWRequirements)
+// flattenList translates [hw.requirements=[1||2], hw.requirements=[3||4]] into [[1],[2],[3],[4]]
+func flattenList(allHw []*api.HWRequirements) map[uint64]*hwInfo {
+
+	startTime := time.Now()
+
+	flatHW := make(map[uint64]*hwInfo)
 
 	for _, hw := range allHw {
 
 		for _, innerHW := range hw.HwDefinition {
-			flattened := proto.Clone(hw).(*api.HWRequirements)
-			flattened.HwDefinition = []*api.SwarmingDefinition{innerHW}
+
+			flattened := &api.HWRequirements{
+				HwDefinition: []*api.SwarmingDefinition{innerHW},
+			}
+			h2, _ := hashstructure.Hash(innerHW.DutInfo, nil)
+			h3, _ := hashstructure.Hash(innerHW.ProvisionInfo, nil)
 
 			h, _ := hashstructure.Hash(flattened, nil)
-			flatHW[h] = flattened
+
+			newHwInfo := &hwInfo{
+				req:       flattened,
+				hwValue:   h2,
+				provValue: h3,
+			}
+
+			flatHW[h] = newHwInfo
+
 		}
 
 	}
+	fmt.Println("flattenList", time.Now().Sub(startTime))
+
 	return flatHW
 }
 
@@ -542,13 +639,14 @@ func addHWtohwUUIDMap(hwUUIDMap map[uint64]*api.HWRequirements, hw *api.HWRequir
 }
 
 // addHWtoFlatHWUUIDMap is a helper method to inject into the map without overwriting the keys existing values.
-func addHWtoFlatHWUUIDMap(flatHWUUIDMap map[uint64]*hwInfo, k uint64, v *api.HWRequirements) error {
+func addHWtoFlatHWUUIDMap(flatHWUUIDMap map[uint64]*hwInfo, k uint64, v *hwInfo) error {
 	_, exists := flatHWUUIDMap[k]
 	// Add the HW to the lookup map if not seen before.
 	if !exists {
-		flatHWUUIDMap[k] = &hwInfo{req: v}
-	} else if !proto.Equal(flatHWUUIDMap[k].req, v) {
-		flatHWUUIDMap[k] = &hwInfo{req: v}
+		flatHWUUIDMap[k] = v
+	} else if !reflect.DeepEqual(flatHWUUIDMap[k].req, v.req) {
+		flatHWUUIDMap[k] = v
+		fmt.Println("match cehck")
 		return fmt.Errorf("mismatch")
 	}
 	return nil
