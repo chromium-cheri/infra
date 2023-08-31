@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c3f189_b7e9d8ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "The commit message likely requires some updating since the last patch.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0158eee5_2268da59",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "nit: move this comment above the message @ line 47\n\n```\n// GetCoverageSummaryRequest fetches the code coverage report\n// generated for the project at the given revision.\nmessage GetCoverageSummaryRequest {\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde574b1_1f996b99",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "```\n// Flag to fetch coverage results for unit tests only. Defaults to False, which returns all coverage results.\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7df005_a18ebdc7",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "nit: move above message\n\n```\n// GetCoverageSummaryResponse returns the code coverage summary\nmessage GetCoverageSummaryResponse {\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03476c72_a120f2a9",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "Missing unit test for boolean logic on unitTestsOnly",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1681c9f_8b03be01",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/entities/summary_coverage_data.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "Is this 0 intentional?",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3daeb8ad_67146a62",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/entities/summary_coverage_data.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "nit: can we add a comment above this that outlines the structure, maybe an example?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "6f7ce91c99c624fbf3376a0bc17623bc8d59280f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

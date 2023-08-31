@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ca9eb99_c35109c9",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T16:04:09Z",
+      "side": 1,
+      "message": "I\u0027m maybe leaning towards go/protobuf-validator for proto3. Struan, preferences?\n\nRe: regex, you can create a common function, though you could also argue since each regex is specific to the request you can just implement in the request validator.",
+      "parentUuid": "6a6dedbf_0692c6b7",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baca7f20_b3f3b698",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
         "patchSetId": 4
