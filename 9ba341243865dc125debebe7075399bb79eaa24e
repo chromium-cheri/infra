@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b1840c6_2bd04fd7",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-08-31T00:05:17Z",
+      "side": 1,
+      "message": "Yeah it was an interesting read for me too. optional doesn\u0027t seem to be supported in proto3 and just treats all fields as optional, so maybe we just want to run this validation in the service.\n\nalternatively, I\u0027ve been pointed to go/protobuf-validator to check required if we want to integrate that.",
+      "parentUuid": "396694e6_75aca724",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baca7f20_b3f3b698",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
         "patchSetId": 4
