@@ -761,6 +761,17 @@ loop:
 		// replace 2 progress lines.
 		ui.Default.PrintLines(fmt.Sprintf("%s finished: %v", name, err), "")
 	}
+	// metrics for full build session, without step_id etc.
+	var metrics StepMetric
+	metrics.BuildID = b.id
+	metrics.Duration = IntervalMetric(time.Since(started))
+	metrics.Err = err != nil
+	mb, err := json.Marshal(metrics)
+	if err != nil {
+		clog.Warningf(ctx, "metrics marshal err: %v", err)
+	} else {
+		fmt.Fprintf(b.metricsJSONWriter, "%s\n", mb)
+	}
 	clog.Infof(ctx, "%s finished: %v", name, err)
 	return err
 }
