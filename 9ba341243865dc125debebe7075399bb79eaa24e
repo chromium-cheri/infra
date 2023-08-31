@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "039899a7_0d2c7f4a",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:47:03Z",
+      "side": 1,
+      "message": "coverage.proto messages no longer needed.",
+      "parentUuid": "affa6ed7_2cfdcd61",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be130c43_d2c89a6c",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage.proto",
         "patchSetId": 4
@@ -61,6 +85,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "What are supported metric names? having it as a string seems too generic to me. Should this be an enum instead?",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247b5741_6cfc0204",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-08-31T03:47:03Z",
+      "side": 1,
+      "message": "No longer needed.",
+      "parentUuid": "be130c43_d2c89a6c",
       "range": {
         "startLine": 13,
         "startChar": 11,
