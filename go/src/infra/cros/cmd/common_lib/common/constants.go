@@ -16,7 +16,9 @@ const (
 	VmLabDutHostName                       = "vm"
 	GceProject                             = "chromeos-gce-tests"
 	GceNetwork                             = "global/networks/chromeos-gce-tests"
-	GceMachineType                         = "n2-standard-4"
+	GceMachineTypeN14                      = "n1-standard-4"
+	GceMachineTypeN18                      = "n1-standard-8"
+	GceMinCpuPlatform                      = "Intel Haswell"
 	DockerImageCacheServer                 = "us-docker.pkg.dev/cros-registry/test-services/cacheserver:prod"
 	LroSleepTime                           = 5 * time.Second
 	GcsPublishTestArtifactsDir             = "/tmp/gcs-publish-test-artifacts/"
@@ -35,6 +37,7 @@ const (
 	TkoParseScriptPath                     = "/usr/local/autotest/tko/parse"
 	DutConnectionPort                      = 22
 	VmLeaserExperimentStr                  = "chromeos.cros_infra_config.vmleaser.launch"
+	MachineTypeExperiment                  = "chromeos.cros_infra_config.vmlab.machine_type_n1"
 	// SourceMetadataPath is the path in the build output directory that
 	// details the code sources compiled into the build. The path is
 	// specified relative to the root of the build output directory.

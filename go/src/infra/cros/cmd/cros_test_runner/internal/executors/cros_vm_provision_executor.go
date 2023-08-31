@@ -134,11 +134,16 @@ func (ex *CrosVMProvisionExecutor) vmProvisionLeaseCommandExecution(
 			GceImage:                 img,
 			GceProject:               common.GceProject,
 			GceNetwork:               common.GceNetwork,
-			GceMachineType:           common.GceMachineType,
+			GceMachineType:           common.GceMachineTypeN14,
+			GceMinCpuPlatform:        common.GceMinCpuPlatform,
 			SubnetModeNetworkEnabled: true,
 			GceDiskSize:              13,
 		},
 		LeaseDuration: durationpb.New(d),
+	}
+	// If experiment is enabled then lease a VM of machineType n1-standard-8
+	if isMachineTypeExperimentEnabled(ctx, cmd.BuildState) {
+		leaseVMRequest.HostReqs.GceMachineType = common.GceMachineTypeN18
 	}
 	metadata := &anypb.Any{}
 	if err := metadata.MarshalFrom(leaseVMRequest); err != nil {
@@ -189,6 +194,21 @@ func (ex *CrosVMProvisionExecutor) vmProvisionLeaseCommandExecution(
 	logging.Infof(ctx, "completed wait for SSH")
 
 	return err
+}
+
+// isMachineTypeExperimentEnabled returns true if experiment is enabled which determines
+// gce machine type to be leased for DUT VM
+func isMachineTypeExperimentEnabled(ctx context.Context, buildState *build.State) bool {
+	if buildState == nil {
+		return false
+	}
+	experiments := buildState.Build().GetInput().GetExperiments()
+	for _, v := range experiments {
+		if v == common.MachineTypeExperiment {
+			return true
+		}
+	}
+	return false
 }
 
 // LeaseDutVM invokes the provision install endpoint of vm-provision.
