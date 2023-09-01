@@ -16,6 +16,24 @@
       "message": "we should be removing this code from the place we are moving it from, right?",
       "revId": "fe734c6ae772ea3248af7aeb99984f2ea237dddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a35f8cb_4b23d77e",
+        "filename": "go/src/infra/cros/satlab/common/commands/arg_generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-01T01:05:41Z",
+      "side": 1,
+      "message": "Sorry. I forgot to remove the old files. Thank you",
+      "parentUuid": "9cc2fde0_b3696e64",
+      "revId": "fe734c6ae772ea3248af7aeb99984f2ea237dddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
