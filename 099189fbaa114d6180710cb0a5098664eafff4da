@@ -51,6 +51,41 @@
       "parentUuid": "14bfe922_3424757e",
       "revId": "099189fbaa114d6180710cb0a5098664eafff4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7f37e3_07c51f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T21:40:04Z",
+      "side": 1,
+      "message": "I can use `mp_firmware_testing` as the pool. Why `_` instead of `-`? Most pool names seem to contain `-` instead of `_`.\n\n\nI added a extra condition for `\"Firmware validations\"` and updated `\"Pools allowed to stay in DEV mode\"` which should take care of both `\"Verify that DUT is not in DEV mode\"` and `\"Switch to secure-mode and reboot\"`",
+      "parentUuid": "3dd4a392_392e4ed9",
+      "revId": "099189fbaa114d6180710cb0a5098664eafff4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36e1edd_b607e477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T21:40:04Z",
+      "side": 1,
+      "message": "I also had to move `\"Device not in MP Signed AP FW pool\"` from `config_cros_deploy` to `config_cros_repair` so both repair and deploy could both use it.",
+      "revId": "099189fbaa114d6180710cb0a5098664eafff4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
