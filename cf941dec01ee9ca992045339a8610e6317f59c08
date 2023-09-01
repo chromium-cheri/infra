@@ -16,6 +16,29 @@
       "message": "hmmm. previous was better...\nfixing.",
       "revId": "cf941dec01ee9ca992045339a8610e6317f59c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a4ce88_26d1bbd7",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T06:14:33Z",
+      "side": 1,
+      "message": "What does `ouput-needed` mean?",
+      "range": {
+        "startLine": 169,
+        "startChar": 33,
+        "endLine": 169,
+        "endChar": 46
+      },
+      "revId": "cf941dec01ee9ca992045339a8610e6317f59c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
