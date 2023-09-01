@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "355570ed_c4d44019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T01:19:26Z",
+      "side": 1,
+      "message": "there is no bug?\n\nit\u0027s just cleanup metrics* subcommands into metrics subcommand",
+      "parentUuid": "d83c257b_1efe237d",
+      "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b7013ca5_3ec18c37",
