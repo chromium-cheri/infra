@@ -6,7 +6,6 @@ package ninja
 
 import (
 	"context"
-	"infra/build/siso/build"
 	"net"
 	"os"
 	"path/filepath"
@@ -18,6 +17,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"infra/build/siso/build"
+	"infra/build/siso/hashfs"
 	pb "infra/third_party/reclient/api/proxy"
 )
 
@@ -27,16 +28,7 @@ func TestBuild_DepsMSVC(t *testing.T) {
 
 	t.Run("first", func(t *testing.T) {
 		setupFiles(t, dir, map[string]string{
-			"build/config/siso/main.star": `
-load("@builtin//struct.star", "module")
-def init(ctx):
-  return module(
-    "config",
-    step_config = "{}",
-    filegroups = {},
-    handlers = {},
-  )
-`,
+			"build/config/siso/main.star": minMainStar,
 			"out/siso/build.ninja": `
 rule cxx
    command = python3 ../../third_party/llvm-build/Release+Asserts/bin/clang-cl.py /showIncludes:user /TP ${in} /Fo${out}
@@ -61,7 +53,7 @@ with open("foo.o", "w") as f:
 `,
 		})
 
-		opt, graph := setupBuild(ctx, t, dir)
+		opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 		opt.UnitTest = true
 
 		b, err := build.New(ctx, graph, opt)
@@ -108,7 +100,7 @@ with open("foo.o", "w") as f:
 		if err != nil {
 			t.Fatal(err)
 		}
-		opt, graph := setupBuild(ctx, t, dir)
+		opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 		opt.UnitTest = true
 
 		b, err := build.New(ctx, graph, opt)
@@ -266,7 +258,7 @@ Note: including file:   ../../base/other.h
 			},
 		})
 
-		opt, graph := setupBuild(ctx, t, dir)
+		opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 		opt.UnitTest = true
 		opt.ReproxyAddr = reproxyAddr
 
@@ -334,7 +326,7 @@ Note: including file:   ../../base/other2.h
 			},
 		})
 
-		opt, graph := setupBuild(ctx, t, dir)
+		opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 		opt.UnitTest = true
 		opt.ReproxyAddr = reproxyAddr
 
