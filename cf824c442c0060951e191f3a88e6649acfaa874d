@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "862c30d5_8407b68e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-01T02:22:51Z",
+      "side": 1,
+      "message": "From what I understand. It seems `shivas update dut` CLI doesn\u0027t provide the feature to remove a single pool. The way I implement the \n\nHere is the CLI help:\n-pools value\n    \tcomma seperated pools. These will be appended to existing pools. To clear this field and set it to empty, assign \u0027-\u0027\n\nIt seems we need to remove all the pools first and then add the pools that we want to keep.",
+      "parentUuid": "022db69b_125034a9",
+      "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab4c49b0_f874f28d",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-31T22:10:06Z",
       "side": 1,
       "message": "code seems to be duplicated",
+      "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd75b2d8_69b4131c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-01T02:22:51Z",
+      "side": 1,
+      "message": "I will make  another function to update pools",
+      "parentUuid": "ab4c49b0_f874f28d",
       "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
