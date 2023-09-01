@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d5971f_d82f0575",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-01T22:05:11Z",
+      "side": 1,
+      "message": "lets validate the error is nil here too",
+      "revId": "bdc7ff2afd8c206243155890f36926d5b5580b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3118951_835eaaeb",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-01T22:05:11Z",
+      "side": 1,
+      "message": "lets validate the response is nil",
+      "revId": "bdc7ff2afd8c206243155890f36926d5b5580b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
