@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c163ae4_a33f1267",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/metrcscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T01:23:57Z",
+      "side": 1,
+      "message": "tools\n\n```suggestion\n\t\t\t\t\tTitle: \"tools to analyze siso_metrics.json\",\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16989acc_f9f45ae3",
         "filename": "go/src/infra/build/siso/subcmd/metricscmd/metrcscmd.go",
         "patchSetId": 1
