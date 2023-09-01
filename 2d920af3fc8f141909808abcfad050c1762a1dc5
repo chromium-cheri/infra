@@ -34,6 +34,24 @@
       "parentUuid": "2882cea7_9e9d9a71",
       "revId": "2d920af3fc8f141909808abcfad050c1762a1dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ce8b55_ac5d510f",
+        "filename": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-01T21:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd948c90_4e4ef442",
+      "revId": "2d920af3fc8f141909808abcfad050c1762a1dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

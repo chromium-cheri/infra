@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840e9734_af3cea03",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/dns/delete_dns_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-01T21:51:11Z",
+      "side": 1,
+      "message": "can you replace this (and a few other places in this CL) with \n\n```\nreturn c.runCmdInjected(args, satlabcommands.GetDockerHostBoxIdentifier(\u0026executor.ExecCommander{}))\n```",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13345db_8eea8d64",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/dns/update_dns_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-01T21:51:11Z",
+      "side": 1,
+      "message": "can simplify `satlabcommands.GetDockerHostBoxIdentifier(\u0026executor.ExecCommander{})`",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8978346e_c7e422a8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-01T21:51:11Z",
+      "side": 1,
+      "message": "similar, can simplify to `satlabcommands.GetDockerHostBoxIdentifier(\u0026executor.ExecCommander{})`",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
