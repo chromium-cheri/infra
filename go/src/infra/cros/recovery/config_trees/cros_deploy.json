@@ -3707,7 +3707,7 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "Verify Cr50 detected",
+          "name": "Verify CCD GSC connection detected",
           "docs": [
             "Run basic cr50/ti50 detections checks."
           ],
@@ -7674,11 +7674,18 @@
               ],
               "conditions": [
                 {
-                  "name": "Servo main device is GSC chip",
+                  "name": "Expected CCD factory settings",
                   "docs": [
-                    "Verify that main device is c2d2/cr50/GSC"
+                    "This devices should use testlab to open CCD and reset capabilities to factory settings."
                   ],
-                  "exec_name": "servo_main_device_is_gsc",
+                  "dependencies": [
+                    {
+                      "name": "is_servo_v4",
+                      "exec_name": "is_servo_v4",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_ccd_expect_have_factory_reset",
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
@@ -7697,11 +7704,18 @@
               ],
               "conditions": [
                 {
-                  "name": "Servo main device is GSC chip",
+                  "name": "Expected CCD factory settings",
                   "docs": [
-                    "Verify that main device is c2d2/cr50/GSC"
+                    "This devices should use testlab to open CCD and reset capabilities to factory settings."
                   ],
-                  "exec_name": "servo_main_device_is_gsc",
+                  "dependencies": [
+                    {
+                      "name": "is_servo_v4",
+                      "exec_name": "is_servo_v4",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_ccd_expect_have_factory_reset",
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
@@ -8376,11 +8390,18 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Servo main device is GSC chip",
+              "name": "Expected CCD factory settings",
               "docs": [
-                "Verify that main device is c2d2/cr50/GSC"
+                "This devices should use testlab to open CCD and reset capabilities to factory settings."
               ],
-              "exec_name": "servo_main_device_is_gsc",
+              "dependencies": [
+                {
+                  "name": "is_servo_v4",
+                  "exec_name": "is_servo_v4",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_name": "servo_ccd_expect_have_factory_reset",
               "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
@@ -8701,11 +8722,18 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Servo main device is GSC chip",
+                      "name": "Expected CCD factory settings",
                       "docs": [
-                        "Verify that main device is c2d2/cr50/GSC"
+                        "This devices should use testlab to open CCD and reset capabilities to factory settings."
                       ],
-                      "exec_name": "servo_main_device_is_gsc",
+                      "dependencies": [
+                        {
+                          "name": "is_servo_v4",
+                          "exec_name": "is_servo_v4",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_ccd_expect_have_factory_reset",
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
@@ -8724,11 +8752,18 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Servo main device is GSC chip",
+                      "name": "Expected CCD factory settings",
                       "docs": [
-                        "Verify that main device is c2d2/cr50/GSC"
+                        "This devices should use testlab to open CCD and reset capabilities to factory settings."
                       ],
-                      "exec_name": "servo_main_device_is_gsc",
+                      "dependencies": [
+                        {
+                          "name": "is_servo_v4",
+                          "exec_name": "is_servo_v4",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_ccd_expect_have_factory_reset",
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
@@ -10059,25 +10094,18 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Servo main device is CCD",
+              "name": "Expected CCD factory settings",
               "docs": [
-                "Verify that main device is CCD"
+                "This devices should use testlab to open CCD and reset capabilities to factory settings."
               ],
               "dependencies": [
                 {
-                  "name": "Is servo_v4(p1) used with type-c connector",
-                  "docs": [
-                    "Verify whether servo_V4(p1) device is connect to DUT using Type-C connection."
-                  ],
-                  "exec_name": "servo_check_servod_control",
-                  "exec_args": [
-                    "command:root.dut_connection_type",
-                    "expected_string_value:type-c"
-                  ],
+                  "name": "is_servo_v4",
+                  "exec_name": "is_servo_v4",
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
-              "exec_name": "servo_main_device_is_ccd",
+              "exec_name": "servo_ccd_expect_have_factory_reset",
               "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
