@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cfa9a2_0dd8107e",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T06:19:15Z",
+      "side": 1,
+      "message": "`Warningf` would be more appropriate.",
+      "range": {
+        "startLine": 166,
+        "startChar": 10,
+        "endLine": 166,
+        "endChar": 15
+      },
+      "revId": "55f0e65db7c37aec677677309f1c3496a3926155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
