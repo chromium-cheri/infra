@@ -211,6 +211,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8e554e6_fd58ebfc",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T08:21:42Z",
+      "side": 1,
+      "message": "I mean running 2 builds should be in the same test scenario.\nWhy does it need to cleanup? In the real scenario, no cleanup happens.\n\nI actually tried to merge the two. but seems not working...\n\n```\nb5b17f ❯ go test -v -run \u0027TestBuild_RemovedArtifact\u0027 ./subcmd/ninja/...\n\u003d\u003d\u003d RUN   TestBuild_RemovedArtifact\n...\n/tmp/TestBuild_RemovedArtifact611958104/001/out/siso/output1 created\n...\n    e2e_removed_artifact_test.go:64: remove out/siso/output1 on the disk\nninja: no work to do.\n\n    e2e_removed_artifact_test.go:80: build failed for output1?: stat /tmp/TestBuild_RemovedArtifact611958104/001/out/siso/output1: no such file or directory\n--- FAIL: TestBuild_RemovedArtifact (0.07s)\nFAIL\nFAIL\tinfra/build/siso/subcmd/ninja\t0.095s\nFAIL\n```",
+      "parentUuid": "a13f81bf_60982a06",
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6abb295d_6b4ae21a",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
         "patchSetId": 1
