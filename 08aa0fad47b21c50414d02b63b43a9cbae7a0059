@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7a6c82_9ea5dc39",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T16:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5b9caf_38436ea7",
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc59aae1_a988256c",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-08-31T23:32:48Z",
       "side": 1,
       "message": "proposal to call it as `\"Expected CCD factory settings\"`",
+      "range": {
+        "startLine": 639,
+        "startChar": 3,
+        "endLine": 639,
+        "endChar": 30
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22363cba_9628339d",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T16:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc59aae1_a988256c",
       "range": {
         "startLine": 639,
         "startChar": 3,
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2045fae_008adad7",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T16:28:46Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t quite know what you are asking for here.\n\nI made these dependencies instead of conditions because I wanted `\"Expected CCD factory settings\"` to return a failure if this was a flex device (or not running servo) instead of skipping it\n\nShould I make the dependencies `is_servo_v4` like `\"Servo main device is GSC chip\"` instead? (that is what I did for now)",
+      "parentUuid": "5ab210e2_1896cc95",
+      "range": {
+        "startLine": 644,
+        "startChar": 5,
+        "endLine": 644,
+        "endChar": 26
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce6f024a_315bdd2c",
         "filename": "go/src/infra/cros/recovery/config/config_servo.go",
         "patchSetId": 1
@@ -111,6 +177,30 @@
       "writtenOn": "2023-08-31T23:32:48Z",
       "side": 1,
       "message": "that is redundant condition as all servos is servo_v4",
+      "range": {
+        "startLine": 645,
+        "startChar": 5,
+        "endLine": 645,
+        "endChar": 19
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20066bea_165061bd",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T16:28:46Z",
+      "side": 1,
+      "message": "I saw it done elsewhere but it seemed redundant to me as well.\n\nI removed the `Is not Flex device` condition now though. Let me know what you think",
+      "parentUuid": "ce6f024a_315bdd2c",
       "range": {
         "startLine": 645,
         "startChar": 5,
@@ -134,6 +224,30 @@
       "writtenOn": "2023-08-31T23:32:48Z",
       "side": 1,
       "message": "please rename to `servoCR50WantCcdFactoryExec` to tell that is Exec\n\nalso can i propose the name as `servoCCDExpectedHaveFactoryResetExec` as it is for all GSC and inside specific logic for that.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227b14f7_5090b497",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T16:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3ecaaf_be02e0c0",
       "range": {
         "startLine": 59,
         "startChar": 5,
@@ -228,6 +342,30 @@
       "side": 1,
       "message": "also extract partially or copy of the logic is acceptable.",
       "parentUuid": "796f9ace_09602bb8",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "08aa0fad47b21c50414d02b63b43a9cbae7a0059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddac86c_72c7e597",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-01T16:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ee5cc5_0006ea07",
       "range": {
         "startLine": 66,
         "startChar": 7,
