@@ -86,6 +86,24 @@
       "message": "I also had to move `\"Device not in MP Signed AP FW pool\"` from `config_cros_deploy` to `config_cros_repair` so both repair and deploy could both use it.",
       "revId": "099189fbaa114d6180710cb0a5098664eafff4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0993529b_baa70b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-01T22:10:00Z",
+      "side": 1,
+      "message": "thanks, the `-` or `_` is ok.",
+      "parentUuid": "ba7f37e3_07c51f77",
+      "revId": "099189fbaa114d6180710cb0a5098664eafff4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
