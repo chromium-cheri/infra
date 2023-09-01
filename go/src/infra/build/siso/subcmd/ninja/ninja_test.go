@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"testing"
@@ -38,7 +39,18 @@ func setupFiles(t *testing.T, dir string, files map[string]string) {
 	}
 }
 
-func setupBuild(ctx context.Context, t *testing.T, dir string) (build.Options, build.Graph) {
+const minMainStar = `
+load("@builtin//struct.star", "module")
+def init(ctx):
+  return module(
+    "config",
+    step_config = "{}",
+    filegroups = {},
+    handlers = {},
+  )
+`
+
+func setupBuild(ctx context.Context, t *testing.T, dir string, fsopt hashfs.Option) (build.Options, build.Graph) {
 	t.Helper()
 	wd, err := os.Getwd()
 	if err != nil {
@@ -58,10 +70,16 @@ func setupBuild(ctx context.Context, t *testing.T, dir string) (build.Options, b
 	if err != nil {
 		t.Fatal(err)
 	}
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, fsopt)
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() {
+		err := hashFS.Close(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+	})
 	config, err := buildconfig.New(ctx, "@config//main.star", map[string]string{}, map[string]fs.FS{
 		"config":           os.DirFS(filepath.Join(dir, "build/config/siso")),
 		"config_overrides": os.DirFS(filepath.Join(dir, ".siso_remote")),
@@ -95,9 +113,10 @@ func setupBuild(ctx context.Context, t *testing.T, dir string) (build.Options, b
 		t.Fatal(err)
 	}
 	opt := build.Options{
-		Path:   path,
-		HashFS: hashFS,
-		Cache:  cache,
+		Path:            path,
+		HashFS:          hashFS,
+		Cache:           cache,
+		FailuresAllowed: math.MaxInt,
 	}
 	return opt, graph
 }
@@ -136,16 +155,7 @@ func TestBuild_SwallowFaiulres(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, map[string]string{
-		"build/config/siso/main.star": `
-load("@builtin//struct.star", "module")
-def init(ctx):
-  return module(
-    "config",
-    step_config = "{}",
-    filegroups = {},
-    handlers = {},
-  )
-`,
+		"build/config/siso/main.star": minMainStar,
 		"out/siso/build.ninja": `
 rule fail
   command = fail
@@ -154,7 +164,7 @@ build out2: fail
 build out3: fail
 build all: phony out1 out2 out3
 `})
-	opt, graph := setupBuild(ctx, t, dir)
+	opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 	opt.UnitTest = true
 	opt.FailuresAllowed = 3
 
@@ -179,16 +189,7 @@ func TestBuild_SwallowFaiulresLimit(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, map[string]string{
-		"build/config/siso/main.star": `
-load("@builtin//struct.star", "module")
-def init(ctx):
-  return module(
-    "config",
-    step_config = "{}",
-    filegroups = {},
-    handlers = {},
-  )
-`,
+		"build/config/siso/main.star": minMainStar,
 		"out/siso/build.ninja": `
 rule fail
   command = fail
@@ -200,7 +201,7 @@ build out5: fail
 build out6: fail
 build all: phony out1 out2 out3 out4 out5 out6
 `})
-	opt, graph := setupBuild(ctx, t, dir)
+	opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 	opt.UnitTest = true
 	opt.FailuresAllowed = 11
 
@@ -225,16 +226,7 @@ func TestBuild_KeepGoing(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, map[string]string{
-		"build/config/siso/main.star": `
-load("@builtin//struct.star", "module")
-def init(ctx):
-  return module(
-    "config",
-    step_config = "{}",
-    filegroups = {},
-    handlers = {},
-  )
-`,
+		"build/config/siso/main.star": minMainStar,
 		"success.py": `
 import sys
 with open(sys.argv[1], "w") as f:
@@ -259,7 +251,7 @@ build out11: success out5
 build out12: success out6
 build all: phony out1 out2 out3 out4 out5 out6 out7 out8 out9 out10 out11 out12
 `})
-	opt, graph := setupBuild(ctx, t, dir)
+	opt, graph := setupBuild(ctx, t, dir, hashfs.Option{})
 	opt.UnitTest = true
 	opt.FailuresAllowed = 11
 	var metricsBuffer bytes.Buffer
