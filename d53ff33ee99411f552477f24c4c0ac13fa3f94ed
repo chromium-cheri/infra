@@ -245,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0797505_645ff71c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T08:27:00Z",
+      "side": 1,
+      "message": "Ah, hashFS/depsLog closes. Ack.",
+      "parentUuid": "be75e442_0a3e8d65",
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6abb295d_6b4ae21a",
