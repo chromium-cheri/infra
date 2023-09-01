@@ -46,6 +46,30 @@
       },
       "revId": "6ae57425bd5902b3e6a852b028dcf93da3ec70a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4384ba4e_a553c5ad",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T06:06:34Z",
+      "side": 1,
+      "message": "Hmm, seems not? \nhttps://chromium-review.googlesource.com/c/infra/infra/+/4835213/4..5",
+      "parentUuid": "3f59a231_cde281a8",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "6ae57425bd5902b3e6a852b028dcf93da3ec70a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
