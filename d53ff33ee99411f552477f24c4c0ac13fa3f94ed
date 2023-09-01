@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccd425a_fb111157",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T07:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed61be85_d3017a5b",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c659c68e_e4a41032",
@@ -77,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d93dd9_7a01ecb0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T07:56:01Z",
+      "side": 1,
+      "message": "ah, it is not supported here.\n\nor we drop t.Cleanup in test helper and just use closure and defer?",
+      "parentUuid": "bb3e7f6a_d958965c",
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6abb295d_6b4ae21a",
@@ -90,6 +132,30 @@
       "writtenOn": "2023-09-01T07:49:30Z",
       "side": 1,
       "message": "I thought 1 is the reasonable default. Why do you want to change it?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6efcf763_8359a652",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T07:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6abb295d_6b4ae21a",
       "range": {
         "startLine": 119,
         "startChar": 2,
