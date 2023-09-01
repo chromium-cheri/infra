@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed61be85_d3017a5b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T07:49:30Z",
+      "side": 1,
+      "message": "I wonder if test scripts can be submitted in the directory. e.g. ./subcmd/ninja/test_tools_gen.py",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c659c68e_e4a41032",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
         "patchSetId": 1
@@ -32,6 +55,29 @@
       "side": 1,
       "message": "without remove?\n\nit would just be null build?",
       "parentUuid": "c659c68e_e4a41032",
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abb295d_6b4ae21a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T07:49:30Z",
+      "side": 1,
+      "message": "I thought 1 is the reasonable default. Why do you want to change it?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 31
+      },
       "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
