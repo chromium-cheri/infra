@@ -83,8 +83,11 @@ type StepMetric struct {
 	Fallback bool `json:"fallback"`  // whether the action failed remotely and was retried locally.
 	Err      bool `json:"err"`       // whether the action failed.
 
+	// DepsTime is the time it took in calculating deps for cmd inputs.
+	DepsTime IntervalMetric `json:"deps,omitempty"`
+
 	// RunTime, QueueTime and ExecTime are measured by the execution
-	// strategies and
+	// strategies in execution metadata of result.
 
 	// RunTime is the total duration of the action execution, including
 	// overhead such as uploading / downloading files.
