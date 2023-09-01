@@ -27,6 +27,7 @@ const summaryUsage = `summarize siso_metrics.json
  $ siso metrics summary -C <dir> \
     [--step_types <types>] \
     [--elapsed_time_sorting] \
+    [--elapsed-time=run|step] \
     [--input siso_metrics.json]
 
 summarize <dir>/.siso_metrics.json (--input)
@@ -53,6 +54,7 @@ type summaryRun struct {
 	dir                string
 	input              string
 	stepTypes          string
+	elapsedTime        string
 	elapsedTimeSorting bool
 }
 
@@ -60,6 +62,7 @@ func (c *summaryRun) init() {
 	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory, where siso_metrics.json exists")
 	c.Flags.StringVar(&c.input, "input", "siso_metrics.json", "filename of siso_metrics.json to summarize")
 	c.Flags.StringVar(&c.stepTypes, "step_types", "", "semicolon separated glob patterns (go filepath.Match) for build-step grouping")
+	c.Flags.StringVar(&c.elapsedTime, "elapsed_time", "run", `metrics to use for elapsed time. "run" or "step"`)
 	c.Flags.BoolVar(&c.elapsedTimeSorting, "elapsed_time_sorting", false, "Sort output by elapsed time instead of weighted time")
 }
 
@@ -79,6 +82,12 @@ func (c *summaryRun) Run(a subcommands.Application, args []string, env subcomman
 }
 
 func (c *summaryRun) run(ctx context.Context) error {
+	switch c.elapsedTime {
+	case "run", "step":
+	default:
+		return fmt.Errorf(`wrong --elapsed_time=%s  "run" or "step". %w`, c.elapsedTime, flag.ErrHelp)
+	}
+
 	err := os.Chdir(c.dir)
 	if err != nil {
 		return err
@@ -104,7 +113,7 @@ func (c *summaryRun) run(ctx context.Context) error {
 			continue
 		}
 		m = append(m, s)
-		accumulatedDuration += time.Duration(s.Duration)
+		accumulatedDuration += c.elapsed(s)
 	}
 	metrics = m
 
@@ -112,7 +121,7 @@ func (c *summaryRun) run(ctx context.Context) error {
 	fmt.Println("    Longest build steps:")
 	if c.elapsedTimeSorting {
 		sort.Slice(metrics, func(i, j int) bool {
-			return metrics[i].Duration > metrics[j].Duration
+			return c.elapsed(metrics[i]) > c.elapsed(metrics[j])
 		})
 	} else {
 		sort.Slice(metrics, func(i, j int) bool {
@@ -128,12 +137,11 @@ func (c *summaryRun) run(ctx context.Context) error {
 		fmt.Printf("      %8s weighted to build %s (%s elapsed time)\n",
 			ui.FormatDuration(time.Duration(s.WeightedDuration)),
 			relPath(c.dir, s.Output),
-			ui.FormatDuration(time.Duration(s.Duration)))
+			ui.FormatDuration(c.elapsed(s)))
 	}
 
 	// Sum up the time by file extension/type of the output file
-	stepTypes := strings.Split(c.stepTypes, ";")
-	am, err := aggregate(metrics, stepTypes)
+	am, err := c.aggregate(metrics)
 	if err != nil {
 		return err
 	}
@@ -148,8 +156,9 @@ func (c *summaryRun) run(ctx context.Context) error {
 		})
 	}
 	// Print the slowest build target types:
-	if len(am) > longCount+len(stepTypes) {
-		am = am[:longCount+len(stepTypes)]
+	longCount += len(strings.Split(c.stepTypes, ";"))
+	if len(am) > longCount {
+		am = am[:longCount]
 	}
 	for _, s := range am {
 		fmt.Printf("      %8s weighted to generate %d %s files (%s elapsed time sum)\n",
@@ -178,7 +187,8 @@ type aggregatedMetric struct {
 	WeightedDuration time.Duration
 }
 
-func aggregate(metrics []build.StepMetric, pats []string) ([]aggregatedMetric, error) {
+func (c *summaryRun) aggregate(metrics []build.StepMetric) ([]aggregatedMetric, error) {
+	pats := strings.Split(c.stepTypes, ";")
 	am := make(map[string]aggregatedMetric)
 	for _, m := range metrics {
 		if m.StepID == "" {
@@ -191,7 +201,7 @@ func aggregate(metrics []build.StepMetric, pats []string) ([]aggregatedMetric, e
 		a := am[t]
 		a.Type = t
 		a.Count++
-		a.Duration += time.Duration(m.Duration)
+		a.Duration += c.elapsed(m)
 		a.WeightedDuration += time.Duration(m.WeightedDuration)
 		am[t] = a
 	}
@@ -200,6 +210,15 @@ func aggregate(metrics []build.StepMetric, pats []string) ([]aggregatedMetric, e
 		ret = append(ret, v)
 	}
 	return ret, nil
+}
+
+func (c *summaryRun) elapsed(m build.StepMetric) time.Duration {
+	switch c.elapsedTime {
+	case "run":
+		return time.Duration(m.RunTime)
+	case "step":
+	}
+	return time.Duration(m.Duration)
 }
 
 func relPath(base, fname string) string {
