@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dc30fe_f2e3aaa2",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/cmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T01:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9745327_39e65fe1",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "2ae3e4f50d863444a16a339a63ebbb213efd63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f3b3bc_76790706",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-01T01:27:12Z",
       "side": 1,
       "message": "Remove this",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "2ae3e4f50d863444a16a339a63ebbb213efd63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e212e1_1b3f1a5d",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T01:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f3b3bc_76790706",
       "range": {
         "startLine": 42,
         "startChar": 2,
