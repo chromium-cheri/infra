@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bfe922_3424757e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-01T20:55:25Z",
+      "side": 1,
+      "message": "I think there are a few items to address the goal fully:\n1) `\"Firmware validations\"` \n2) `\"Verify that DUT is not in DEV mode\"` to keep device in DEV mode",
+      "revId": "099189fbaa114d6180710cb0a5098664eafff4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
