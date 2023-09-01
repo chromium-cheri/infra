@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff94d6fd_be97c3cf",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T05:50:09Z",
+      "side": 1,
+      "message": "I think either of the following approaches would be better because we don\u0027t forget when it\u0027s used by other places.\n\n1) Fail for missing OutputLocal func. \n2) Set the default func at initialization like NewOption().",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "3c30209cd6b168144d670d7d1c204e6f16c31689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
