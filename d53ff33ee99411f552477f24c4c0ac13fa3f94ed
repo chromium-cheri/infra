@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb3e7f6a_d958965c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-01T07:53:33Z",
+      "side": 1,
+      "message": "I think subtest should be passed if it is ran without other tests?\n```\n$ go test -v -run \u0027TestBuild_RemovedArtifact/second\u0027 ./build/siso/subcmd/ninja/...\n\u003d\u003d\u003d RUN   TestBuild_RemovedArtifact\n    e2e_removed_artifact_test.go:86: remove out/siso/output1 on the disk\n    e2e_removed_artifact_test.go:89: remove /tmp/TestBuild_RemovedArtifact78550503/001/out/siso/output1: no such file or directory\n--- FAIL: TestBuild_RemovedArtifact (0.00s)\ntesting: warning: no tests to run\nFAIL\nFAIL    infra/build/siso/subcmd/ninja   0.034s\nFAIL\n```",
+      "parentUuid": "034f95ef_c4ee096c",
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6abb295d_6b4ae21a",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
         "patchSetId": 1
