@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63b7537_693aa837",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T01:08:05Z",
+      "side": 1,
+      "message": "nit: Don\u0027t we want to add `omitempty` basically for all fields? \nThe size of siso_metrics.json can be reduced a bit.",
+      "range": {
+        "startLine": 75,
+        "startChar": 28,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "a37f2042ee109ea376492d036773968b39a0ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a560b568_ea7f533e",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T01:08:05Z",
+      "side": 1,
+      "message": "Please add a leave TODO that Reproxy\u0027s depsscan time isn\u0027t reflected, yet.",
+      "range": {
+        "startLine": 86,
+        "startChar": 67,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "a37f2042ee109ea376492d036773968b39a0ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f431a4c3_58dc928a",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T01:08:05Z",
+      "side": 1,
+      "message": "Does it include anything other than deps scan? Can this be renamed to `DepsScan`?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "a37f2042ee109ea376492d036773968b39a0ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
