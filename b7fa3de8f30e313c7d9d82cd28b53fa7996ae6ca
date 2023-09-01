@@ -187,6 +187,30 @@
       },
       "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7fe0908_2de0df00",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/metrcscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T01:30:15Z",
+      "side": 1,
+      "message": "may not need as we pass true for subcommands.Usage here?",
+      "parentUuid": "e0dd1840_5a35c5c3",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
