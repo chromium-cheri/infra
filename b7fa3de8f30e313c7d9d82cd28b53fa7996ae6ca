@@ -51,6 +51,29 @@
       "message": "ping",
       "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16989acc_f9f45ae3",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/metrcscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-01T01:19:32Z",
+      "side": 1,
+      "message": "Ah, yeah, It wasn\u0027t clear without -advanced.\nAre advanced users going to use the commands? or only us?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
