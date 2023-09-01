@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c659c68e_e4a41032",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_removed_artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-01T07:45:29Z",
+      "side": 1,
+      "message": "What happen if we only want to run second test?",
+      "revId": "d53ff33ee99411f552477f24c4c0ac13fa3f94ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
