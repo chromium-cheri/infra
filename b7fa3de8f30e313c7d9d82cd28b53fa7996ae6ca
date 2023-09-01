@@ -97,6 +97,30 @@
       },
       "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ac2a16_aa071274",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/metrcscmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-01T01:24:02Z",
+      "side": 1,
+      "message": "advanced user may use this and subcommands of this.\n\nanyway, this comment means we need to handle -advanced for printing help for subcommands of this.\nI\u0027m not sure we need this..",
+      "parentUuid": "16989acc_f9f45ae3",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "b7fa3de8f30e313c7d9d82cd28b53fa7996ae6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
