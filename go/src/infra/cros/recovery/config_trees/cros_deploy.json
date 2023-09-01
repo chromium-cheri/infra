@@ -19554,6 +19554,17 @@
                 "invert_result:true"
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device not in MP Signed AP FW pool",
+              "docs": [
+                "Verify that DUT is not in the pool that requires MP signed AP firmware"
+              ],
+              "exec_name": "dut_not_in_pool",
+              "exec_args": [
+                "mp-ap-fw"
+              ],
+              "run_control": "RUN_ONCE"
             }
           ],
           "dependencies": [
@@ -22170,6 +22181,17 @@
                 "invert_result:true"
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device not in MP Signed AP FW pool",
+              "docs": [
+                "Verify that DUT is not in the pool that requires MP signed AP firmware"
+              ],
+              "exec_name": "dut_not_in_pool",
+              "exec_args": [
+                "mp-ap-fw"
+              ],
+              "run_control": "RUN_ONCE"
             },
             {
               "name": "Has a stable-version service",
