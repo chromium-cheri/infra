@@ -14926,7 +14926,8 @@
                         "faft-test-au",
                         "faft-test-tot",
                         "nyc-meet-lab",
-                        "satlab_faft"
+                        "satlab_faft",
+                        "mp_firmware_testing"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
@@ -18247,7 +18248,8 @@
                         "faft-test-au",
                         "faft-test-tot",
                         "nyc-meet-lab",
-                        "satlab_faft"
+                        "satlab_faft",
+                        "mp_firmware_testing"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
@@ -19554,6 +19556,17 @@
                 "invert_result:true"
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device not in MP Signed AP FW pool",
+              "docs": [
+                "Verify that DUT is not in the pool that requires MP signed AP firmware"
+              ],
+              "exec_name": "dut_not_in_pool",
+              "exec_args": [
+                "mp_firmware_testing"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
           "dependencies": [
@@ -20332,7 +20345,8 @@
                         "faft-test-au",
                         "faft-test-tot",
                         "nyc-meet-lab",
-                        "satlab_faft"
+                        "satlab_faft",
+                        "mp_firmware_testing"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
@@ -22172,6 +22186,17 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
+              "name": "Device not in MP Signed AP FW pool",
+              "docs": [
+                "Verify that DUT is not in the pool that requires MP signed AP firmware"
+              ],
+              "exec_name": "dut_not_in_pool",
+              "exec_args": [
+                "mp_firmware_testing"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
               "name": "Has a stable-version service",
               "docs": [
                 "Verify if we have access to the service provided access to the stable version"
@@ -23005,7 +23030,8 @@
                         "faft-test-au",
                         "faft-test-tot",
                         "nyc-meet-lab",
-                        "satlab_faft"
+                        "satlab_faft",
+                        "mp_firmware_testing"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
@@ -26792,7 +26818,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
@@ -31233,7 +31260,8 @@
                         "faft-test-au",
                         "faft-test-tot",
                         "nyc-meet-lab",
-                        "satlab_faft"
+                        "satlab_faft",
+                        "mp_firmware_testing"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
@@ -33453,7 +33481,8 @@
                         "faft-test-au",
                         "faft-test-tot",
                         "nyc-meet-lab",
-                        "satlab_faft"
+                        "satlab_faft",
+                        "mp_firmware_testing"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
@@ -35533,7 +35562,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -37594,7 +37624,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -39670,7 +39701,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -41731,7 +41763,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -43991,7 +44024,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -47008,7 +47042,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -52618,7 +52653,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
@@ -54884,7 +54920,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
@@ -59390,7 +59427,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -62412,7 +62450,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -67899,7 +67938,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -71773,7 +71813,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -77685,7 +77726,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -81395,7 +81437,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -85119,7 +85162,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -90028,7 +90072,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
@@ -92196,7 +92241,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
@@ -94416,7 +94462,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -96645,7 +96692,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -98729,7 +98777,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -100922,7 +100971,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -103006,7 +103056,8 @@
                                         "faft-test-au",
                                         "faft-test-tot",
                                         "nyc-meet-lab",
-                                        "satlab_faft"
+                                        "satlab_faft",
+                                        "mp_firmware_testing"
                                       ],
                                       "run_control": "RERUN_AFTER_RECOVERY"
                                     },
@@ -105197,7 +105248,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -107271,7 +107323,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -108596,6 +108649,17 @@
                     "invert_result:true"
                   ],
                   "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "Device not in MP Signed AP FW pool",
+                  "docs": [
+                    "Verify that DUT is not in the pool that requires MP signed AP firmware"
+                  ],
+                  "exec_name": "dut_not_in_pool",
+                  "exec_args": [
+                    "mp_firmware_testing"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
               "dependencies": [
@@ -109386,7 +109450,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -112971,7 +113036,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -116801,7 +116867,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -119823,7 +119890,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -125606,7 +125674,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
@@ -127730,7 +127799,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -130251,7 +130321,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         }
@@ -131042,7 +131113,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -133318,7 +133390,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             }
@@ -135368,7 +135441,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -137429,7 +137503,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -139505,7 +139580,8 @@
                                 "faft-test-au",
                                 "faft-test-tot",
                                 "nyc-meet-lab",
-                                "satlab_faft"
+                                "satlab_faft",
+                                "mp_firmware_testing"
                               ],
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
@@ -141566,7 +141642,8 @@
                                     "faft-test-au",
                                     "faft-test-tot",
                                     "nyc-meet-lab",
-                                    "satlab_faft"
+                                    "satlab_faft",
+                                    "mp_firmware_testing"
                                   ],
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
@@ -144530,7 +144607,8 @@
                             "faft-test-au",
                             "faft-test-tot",
                             "nyc-meet-lab",
-                            "satlab_faft"
+                            "satlab_faft",
+                            "mp_firmware_testing"
                           ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
