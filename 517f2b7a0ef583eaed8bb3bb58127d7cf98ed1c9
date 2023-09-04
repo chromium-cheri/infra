@@ -34,6 +34,24 @@
       "parentUuid": "e77d0f22_f81f9ff1",
       "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d316a8_a27e31b9",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-04T08:00:22Z",
+      "side": 1,
+      "message": "Discussed offline: \nCounting `STATUS_RACING_LOCAL` as fallback is misleading. So it should be remote\u003dfalse,fallback\u003dfalse. We will probably want to add `race` metric flag on Siso. I will leave a TODO about it.",
+      "parentUuid": "7b7c2103_0c015ddd",
+      "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
