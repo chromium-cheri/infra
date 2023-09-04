@@ -89,8 +89,8 @@ func (re *REProxyExec) Enabled() bool {
 	return re.connAddress != ""
 }
 
-// Run runs a cmd.
-func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
+// Run runs a cmd via Reproxy, and returns an error and fallback flag.
+func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) (error, bool) {
 	ctx, span := trace.NewSpan(ctx, "reproxy-exec")
 	defer span.Close(nil)
 
@@ -98,22 +98,22 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	// default value in rewrapper.cfg, but will be overridden
 	// by RBE_server_address (which we set in re.connAddress).
 	if !re.Enabled() {
-		return fmt.Errorf("reproxy mode is not enabled")
+		return fmt.Errorf("reproxy mode is not enabled"), false
 	}
 	if len(cmd.REProxyConfig.Labels) == 0 {
-		return fmt.Errorf("REProxy config has no labels")
+		return fmt.Errorf("REProxy config has no labels"), false
 	}
 	if len(cmd.REProxyConfig.Platform) == 0 {
-		return fmt.Errorf("REProxy config has no platform")
+		return fmt.Errorf("REProxy config has no platform"), false
 	}
 	execTimeout := defaultExecTimeout
 	if cmd.REProxyConfig.ExecTimeout != "" {
 		parsed, err := time.ParseDuration(cmd.REProxyConfig.ExecTimeout)
 		if err != nil {
-			return fmt.Errorf("failed to parse timeout %q: %w", cmd.REProxyConfig.ExecTimeout, err)
+			return fmt.Errorf("failed to parse timeout %q: %w", cmd.REProxyConfig.ExecTimeout, err), false
 		}
 		if parsed == 0 {
-			return fmt.Errorf("0 is not a valid REProxy timeout")
+			return fmt.Errorf("0 is not a valid REProxy timeout"), false
 		}
 		execTimeout = parsed
 	}
@@ -126,7 +126,7 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 		re.conn, re.connErr = DialContext(ctx, re.connAddress)
 	})
 	if re.connErr != nil {
-		return fmt.Errorf("fail to dial %s: %w", re.connAddress, re.connErr)
+		return fmt.Errorf("fail to dial %s: %w", re.connAddress, re.connErr), false
 	}
 
 	// Create REProxy client and send the request with backoff configuration above.
@@ -134,7 +134,7 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	proxy := ppb.NewCommandsClient(re.conn)
 	req, err := createRequest(ctx, cmd, execTimeout)
 	if err != nil {
-		return err
+		return err, false
 	}
 	var resp *ppb.RunResponse
 	err = retry.WithPolicy(ctx, shouldRetry, backoff, func() error {
@@ -142,11 +142,11 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 		return err
 	})
 
-	err = processResponse(ctx, cmd, resp, err)
+	err, fallback := processResponse(ctx, cmd, resp, err)
 	if err != nil {
 		clog.Warningf(ctx, "Command failed for cmd %q: %v", cmd.Desc, err)
 	}
-	return err
+	return err, fallback
 }
 
 func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout time.Duration) (*ppb.RunRequest, error) {
@@ -213,10 +213,13 @@ func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout time.Durat
 	}, nil
 }
 
-func processResponse(ctx context.Context, cmd *execute.Cmd, response *ppb.RunResponse, err error) error {
+// processResponse reflects Reproxy's RunRespnose to execute.Cmd and returns execute.ExitError and fallback flag.
+func processResponse(ctx context.Context, cmd *execute.Cmd, response *ppb.RunResponse, err error) (error, bool) {
 	if response == nil {
-		return errors.New("no response")
+		return errors.New("no response"), false
 	}
+
+	fallback := checkLocalfallback(response)
 
 	cached := response.GetResult().GetStatus() == cpb.CommandResultStatus_CACHE_HIT
 	if response.GetResult().GetExitCode() == 0 && err == nil {
@@ -246,24 +249,35 @@ func processResponse(ctx context.Context, cmd *execute.Cmd, response *ppb.RunRes
 	if d := response.GetActionLog().GetRemoteMetadata().GetActionDigest(); d != "" {
 		dg, err := digest.Parse(d)
 		if err != nil {
-			return err
+			return err, fallback
 		}
 		cmd.SetActionDigest(dg)
 	}
+
 	cmd.SetActionResult(result, cached)
+
 	err = resultErr(response)
 	if err != nil {
-		return err
+		return err, fallback
 	}
 
 	// for now, update hashfs as if this was local exec.
 	// https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/localexec/localexec.go;l=58-76;drc=f9a8d895ee9b5d51a5d5da0131de75c021b4a212
 	// TODO(b/273407069): use the hashes returned by reproxy.
 	if cmd.HashFS == nil {
-		return nil
+		return nil, fallback
 	}
 	now := time.Now()
-	return cmd.HashFS.UpdateFromLocal(ctx, cmd.ExecRoot, cmd.AllOutputs(), cmd.Restat, now, cmd.CmdHash)
+	return cmd.HashFS.UpdateFromLocal(ctx, cmd.ExecRoot, cmd.AllOutputs(), cmd.Restat, now, cmd.CmdHash), fallback
+}
+
+// checkLocalfallback checks if Reproxy did local fallback.
+// return true if local fallback happened.
+func checkLocalfallback(response *ppb.RunResponse) bool {
+	if response.GetActionLog().GetRemoteMetadata().GetResult().GetStatus() == cpb.CommandResultStatus_SUCCESS {
+		return false
+	}
+	return response.GetActionLog().GetLocalMetadata().GetResult().GetStatus() == cpb.CommandResultStatus_SUCCESS
 }
 
 func resultErr(response *ppb.RunResponse) error {
