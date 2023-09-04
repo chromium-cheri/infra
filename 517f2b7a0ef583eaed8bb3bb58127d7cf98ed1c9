@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77d0f22_f81f9ff1",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T07:04:45Z",
+      "side": 1,
+      "message": "don\u0027t we see LOCAL_EXECUTION, RACING_LOCAL, LOCAL_FAILURE ?\n\ncheck LogRecord.local_metadata exists?",
+      "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
