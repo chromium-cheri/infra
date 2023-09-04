@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a5542ba_e95c415f",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/dns/delete_dns_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-04T01:47:26Z",
+      "side": 1,
+      "message": "I make a little bit of change because if I make the change as above, it will run `satlabcommands.GetDockerHostBoxIdentifier(\u0026executor.ExecCommander{})` and get the result (string, error) as parameters.",
+      "parentUuid": "840e9734_af3cea03",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d13345db_8eea8d64",
         "filename": "go/src/infra/cros/satlab/satlab/internal/commands/dns/update_dns_cmd.go",
         "patchSetId": 7
