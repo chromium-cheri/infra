@@ -10,6 +10,7 @@ import (
 
 	log "github.com/golang/glog"
 
+	"infra/build/siso/execute/reproxyexec"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	ppb "infra/third_party/reclient/api/proxy"
@@ -38,10 +39,16 @@ func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
 		maybeDisableLocalFallback(ctx, step)
 		err := b.reproxyExec.Run(ctx, step.cmd)
 		step.setPhase(stepOutput)
+		ar, cached := step.cmd.ActionResult()
 		if err == nil {
-			step.metrics.IsRemote = true
+			fallback := ar.ExecutionMetadata.GetWorker() == reproxyexec.WorkerNameLocal
+			if fallback {
+				step.metrics.Fallback = true
+				b.stats.localFallback(ctx)
+			} else {
+				step.metrics.IsRemote = true
+			}
 		}
-		_, cached := step.cmd.ActionResult()
 		if cached {
 			b.stats.cacheHit(ctx)
 		} else {
