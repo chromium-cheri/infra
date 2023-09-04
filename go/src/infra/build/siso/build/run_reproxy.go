@@ -36,10 +36,15 @@ func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
 		clog.Infof(ctx, "step state: remote exec (via reproxy)")
 		step.setPhase(stepRemoteRun)
 		maybeDisableLocalFallback(ctx, step)
-		err := b.reproxyExec.Run(ctx, step.cmd)
+		err, fallback := b.reproxyExec.Run(ctx, step.cmd)
 		step.setPhase(stepOutput)
 		if err == nil {
-			step.metrics.IsRemote = true
+			if fallback {
+				step.metrics.Fallback = true
+				b.stats.localFallback(ctx)
+			} else {
+				step.metrics.IsRemote = true
+			}
 		}
 		_, cached := step.cmd.ActionResult()
 		if cached {
