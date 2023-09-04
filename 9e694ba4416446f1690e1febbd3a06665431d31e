@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c85ee30_75e12753",
+        "filename": "go/src/infra/build/siso/execute/proto/rusage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-04T05:27:57Z",
+      "side": 1,
+      "message": "Better to leave comment why we need to have proto for this?",
+      "revId": "9e694ba4416446f1690e1febbd3a06665431d31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
