@@ -6,10 +6,12 @@ package build
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	log "github.com/golang/glog"
 
+	"infra/build/siso/execute/reproxyexec"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	ppb "infra/third_party/reclient/api/proxy"
@@ -38,10 +40,16 @@ func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
 		maybeDisableLocalFallback(ctx, step)
 		err := b.reproxyExec.Run(ctx, step.cmd)
 		step.setPhase(stepOutput)
+		ar, cached := step.cmd.ActionResult()
 		if err == nil {
-			step.metrics.IsRemote = true
+			fallback := ar.ExecutionMetadata.GetWorker() == reproxyexec.WorkerNameLocal
+			if fallback {
+				step.metrics.Fallback = true
+				b.stats.localFallback(ctx)
+			} else {
+				step.metrics.IsRemote = true
+			}
 		}
-		_, cached := step.cmd.ActionResult()
 		if cached {
 			b.stats.cacheHit(ctx)
 		} else {
@@ -67,7 +75,7 @@ func maybeDisableLocalFallback(ctx context.Context, step *Step) {
 	// CompileErrorRatioAlert checks remote failure/local success case. So it
 	// needs to do local fallback on Reproxy side. However, all local executions
 	// need to be handled at Siso layer.
-	if experiments.Enabled("no-fallback", "") && step.cmd.REProxyConfig.ExecStrategy == ppb.ExecutionStrategy_REMOTE_LOCAL_FALLBACK.String() {
+	if experiments.Enabled("no-fallback", "") && step.cmd.REProxyConfig.ExecStrategy == strings.ToLower(ppb.ExecutionStrategy_REMOTE_LOCAL_FALLBACK.String()) {
 		if log.V(1) {
 			clog.Infof(ctx, "overriding reproxy REMOTE_LOCAL_FALLBACK to REMOTE")
 		}
