@@ -13,4 +13,10 @@ const (
 
 	// DockerPath is the path to the wrapper around docker.
 	DockerPath = "/usr/local/bin/docker"
+
+	// LeasesPath is the path to IPs
+	LeasesPath = "/var/lib/misc/dnsmasq.leases"
+
+	// Fping is the path to the wrapper around fping
+	Fping = "/usr/sbin/fping"
 )
