@@ -52,6 +52,24 @@
       "parentUuid": "7b7c2103_0c015ddd",
       "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5eb781_f1ea8d24",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-04T14:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15d316a8_a27e31b9",
+      "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
