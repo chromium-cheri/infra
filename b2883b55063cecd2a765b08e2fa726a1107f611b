@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc2310f_99b37b9e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T08:30:32Z",
+      "side": 1,
+      "message": "I prefer zero value works fine rather than requiring to use initialized data.",
+      "parentUuid": "abcb20ab_83b60afd",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 31
+      },
+      "revId": "b2883b55063cecd2a765b08e2fa726a1107f611b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd805b3_6c771ad7",

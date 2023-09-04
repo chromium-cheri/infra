@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597929e7_d1404bd4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T08:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e9af130_c4ffb208",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "21f7b813d4f477493f3815faa12820196bea50ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36647b57_1367a368",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-04T08:09:02Z",
       "side": 1,
       "message": "Is this paren necessary?",
+      "range": {
+        "startLine": 229,
+        "startChar": 28,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "21f7b813d4f477493f3815faa12820196bea50ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7b497c_8072e19b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T08:30:32Z",
+      "side": 1,
+      "message": "yeah.\notherwise, syntax error\nhttps://go.dev/play/p/Ekv6HRvn0OO",
+      "parentUuid": "36647b57_1367a368",
       "range": {
         "startLine": 229,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "434201fa_802e8920",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T08:30:32Z",
+      "side": 1,
+      "message": "no other limits may be needed, for it would be ok for now.",
+      "parentUuid": "5431021f_5a584711",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "21f7b813d4f477493f3815faa12820196bea50ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7caccd_82343677",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9598c67_a1db9712",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T08:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe7caccd_82343677",
+      "range": {
+        "startLine": 78,
+        "startChar": 53,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "21f7b813d4f477493f3815faa12820196bea50ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d116fd_e7b211e7",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-04T08:09:02Z",
       "side": 1,
       "message": "\u0027unknown\u0027 is better, also better to show known names too?",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "21f7b813d4f477493f3815faa12820196bea50ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d730c887_d310e494",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T08:30:32Z",
+      "side": 1,
+      "message": "Done\n\nit\u0027s for siso developers, so they should read code to find them.",
+      "parentUuid": "c5d116fd_e7b211e7",
       "range": {
         "startLine": 102,
         "startChar": 24,
