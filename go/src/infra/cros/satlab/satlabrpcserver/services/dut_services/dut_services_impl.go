@@ -9,10 +9,14 @@ import (
 	"errors"
 	"io"
 	"log"
+	"os/exec"
+	"strings"
 	"sync"
 
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/satlab/common/paths"
+	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/satlabrpcserver/models"
 	"infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/connector"
@@ -49,6 +53,8 @@ type DUTServicesImpl struct {
 	port string
 	// define a interface for how to connect to the host via ssh
 	clientConnector connector.ISSHClientConnector
+	// commandExecutor define a interface for executing a command
+	commandExecutor executor.IExecCommander
 }
 
 func New() (*DUTServicesImpl, error) {
@@ -65,12 +71,13 @@ func New() (*DUTServicesImpl, error) {
 		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
 		Timeout:         constants.SSHConnectionTimeout,
 	}
-	sshConnector := connector.New(constants.SSHMaxRetry, constants.SSHConnectionTimeout)
+	sshConnector := connector.New(constants.SSHMaxRetry, constants.SSHRetryDelay)
 
 	return &DUTServicesImpl{
 		config:          config,
 		port:            constants.SSHPort,
 		clientConnector: sshConnector,
+		commandExecutor: &executor.ExecCommander{},
 	}, nil
 }
 
@@ -144,6 +151,7 @@ func (d *DUTServicesImpl) RunCommandOnIPs(ctx context.Context, IPs []string, cmd
 			// log the error message.
 			if err != nil {
 				log.Printf("Run command on IP: %s failed because the connection problem: %v", IP, err)
+				ch <- &models.SSHResult{IP: IP, Value: "", Error: err}
 				return
 			}
 			ch <- out
@@ -161,4 +169,45 @@ func (d *DUTServicesImpl) RunCommandOnIPs(ctx context.Context, IPs []string, cmd
 	}
 
 	return res
+}
+
+// GetConnectedIPs get the connected IPs from `dnsmasq.lease`
+// and then check the IPs are alive.
+func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error) {
+	out, err := d.commandExecutor.Exec(exec.Command(
+		paths.DockerPath,
+		"exec",
+		"dhcp",
+		"/bin/cat",
+		paths.LeasesPath,
+	))
+
+	if err != nil {
+		return []Device{}, err
+	}
+
+	rawData := strings.Split(string(out), "\n")
+	potentialIPs := []string{}
+
+	for _, row := range rawData {
+		fields := strings.Fields(row)
+		// Handle valid data
+		if len(fields) == 5 {
+			IP := fields[2]
+			potentialIPs = append(potentialIPs, IP)
+		}
+	}
+
+	res := d.RunCommandOnIPs(ctx, potentialIPs, constants.CheckDUTIsConnectedCommand)
+
+	result := []Device{}
+	for _, r := range res {
+		if r.Error != nil {
+			result = append(result, Device{IP: r.IP, IsConnected: false})
+		} else {
+			result = append(result, Device{IP: r.IP, IsConnected: true})
+		}
+	}
+
+	return result, nil
 }
