@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bbbe61_d857b608",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-04T06:58:59Z",
+      "side": 1,
+      "message": "\u003e \"assosiate\" is a possible misspelling of \"associate\".\n\nFixed",
+      "parentUuid": "4b1fff76_e41695ba",
+      "range": {
+        "startLine": 227,
+        "startChar": 34,
+        "endLine": 227,
+        "endChar": 43
+      },
+      "revId": "99bd218b58e4970a01a42855f7688a94b3f8cbfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
