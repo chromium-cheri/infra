@@ -16,6 +16,24 @@
       "message": "usually error will be the last output parameter?\n\nor fallback\u003dtrue always comes with err\u003d\u003dnil?\nthen use some error value as fallback?",
       "revId": "febea8623d5affd37edb24c2cb5218a4ed912154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3751547e_5c744f49",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-04T05:58:58Z",
+      "side": 1,
+      "message": "Treating fallback as an error wouldn\u0027t work because there are some steps that may return error at Siso layer. e.g. `UpdateFromLocal`\n\nAlternatively, we can add `fallback` flag to `execute.Cmd` struct similar to `cachedResult`. Is this better than propagating a flag? \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/cmd.go;l\u003d206;drc\u003defb29f5edf32e6464a4cff39008c3b80ef9f7259",
+      "parentUuid": "e0bc9c4d_efb9bfc8",
+      "revId": "febea8623d5affd37edb24c2cb5218a4ed912154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
