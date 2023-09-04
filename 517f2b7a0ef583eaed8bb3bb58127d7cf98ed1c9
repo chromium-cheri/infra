@@ -16,6 +16,24 @@
       "message": "don\u0027t we see LOCAL_EXECUTION, RACING_LOCAL, LOCAL_FAILURE ?\n\ncheck LogRecord.local_metadata exists?",
       "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7c2103_0c015ddd",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-04T07:51:14Z",
+      "side": 1,
+      "message": "Summary: I think we want to include `CompletionStatus_STATUS_LOCAL_FALLBACK` and `CompletionStatus_STATUS_STATUS_RACING_LOCAL`to Siso\u0027s fallback metrics. \nWe may want to handle `STATUS_LOCAL_EXECUTION` as remote\u003dfalse, fallback\u003dfalse. But, it shouldn\u0027t happen from Siso.\n\n\n---\nPlease check below if you are interested.\n\nI tried to understand which completion status exist in Chromium builds.\nhttps://github.com/bazelbuild/reclient/blob/02c93aa083c5b8e21d68d4155ca26c4d3e3a6149/api/log/log.proto#L27\n\nThe following status have happened in the past 1 month. http://screen/6QYpzAobqTjNWGG \n\n- STATUS_CACHE_HIT\n- STATUS_REMOTE_EXECUTION\n- STATUS_LOCAL_FALLBACK\n- STATUS_LOCAL_FAILURE\n- STATUS_REMOTE_FAILURE\n- STATUS_NON_ZERO_EXIT\n- STATUS_TIMEOUT\n\n(Racing doesn\u0027t seem enabled, but let\u0027s consider it for future.)\n\nExecution completions:\n- Remote exec success -\u003e STATUS_CACHE_HIT, STATUS_REMOTE_EXECUTION\n- Local exec success -\u003e STATUS_LOCAL_EXECUTION (exec_strategy\u003dlocal or disable remote for the specific action.)\n- Remote exec failure/Local exec success -\u003e STATUS_LOCAL_FALLBACK\n- Remote exec failure/Local exec failure -\u003e STATUS_NON_ZERO_EXIT\n- Remote exec race success -\u003e STATUS_RACING_REMOET\n- Local exec race success -\u003e STATUS_RACING_LOCAL\n\nOther errors:\n- Local errors -\u003e STATUS_LOCAL_FAILURE\n- Remote errors -\u003e STATUS_REMOTE_FAILURE\n\nReferences: \n- https://github.com/bazelbuild/reclient/blob/02c93aa083c5b8e21d68d4155ca26c4d3e3a6149/internal/pkg/logger/logger.go#L249\n- https://github.com/bazelbuild/remote-apis-sdks/blob/2caea49156cca19da560a0324c2981f114b207fe/go/api/command/command.proto#L140",
+      "parentUuid": "e77d0f22_f81f9ff1",
+      "revId": "517f2b7a0ef583eaed8bb3bb58127d7cf98ed1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
