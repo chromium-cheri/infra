@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3010fa_e6fedeba",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T07:22:00Z",
+      "side": 1,
+      "message": "DefaultsLimits calculates once, so no problem to call it many times?",
+      "parentUuid": "980934f4_fd329165",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 31
+      },
+      "revId": "b2883b55063cecd2a765b08e2fa726a1107f611b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd805b3_6c771ad7",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27054bef_1349cbd7",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T07:22:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "584b5faf_5c754e30",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "b2883b55063cecd2a765b08e2fa726a1107f611b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54d085c7_9add54d0",
@@ -130,6 +178,30 @@
       "writtenOn": "2023-09-04T07:08:56Z",
       "side": 1,
       "message": "Can you add a document for example SISO_LIMITS? e.g. SISO_LIMITS\u003d\"step\u003d1024,preproc\u003d2048\" etc",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "b2883b55063cecd2a765b08e2fa726a1107f611b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cbf22c_5ef9c185",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T07:22:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d085c7_9add54d0",
       "range": {
         "startLine": 62,
         "startChar": 26,
