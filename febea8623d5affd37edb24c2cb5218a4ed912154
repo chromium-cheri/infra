@@ -34,6 +34,24 @@
       "parentUuid": "e0bc9c4d_efb9bfc8",
       "revId": "febea8623d5affd37edb24c2cb5218a4ed912154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd93ab7e_ebb85fd4",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-04T06:14:46Z",
+      "side": 1,
+      "message": "hmm.\ncan we set appropriate ExecutionMetadata in ActionResult?\n\ne.g. localexec sets \"local\" as worker.",
+      "parentUuid": "3751547e_5c744f49",
+      "revId": "febea8623d5affd37edb24c2cb5218a4ed912154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
