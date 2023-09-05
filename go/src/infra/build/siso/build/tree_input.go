@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
 
 	log "github.com/golang/glog"
 
@@ -99,12 +100,40 @@ func (st *subtree) init(ctx context.Context, b *Builder, dir string, files []str
 		}
 		// now subtree's digest is ready to use, but
 		// file's digests in subtree may not exist in CAS,
-
-		n, err := b.reapiclient.UploadAll(ctx, ds)
-		if err != nil {
-			clog.Warningf(ctx, "failed to upload subtree data %s: %v", dir, err)
+		// check subtree's root digest exist in CAS first.
+		// If so, we can assume subtree data exist in CAS.
+		// Otherwise, we need to upload subtree data to CAS.
+		rootDS := digest.NewStore()
+		data, ok := ds.Get(st.d)
+		if !ok {
+			clog.Warningf(ctx, "no tree root digest in store? %s", st.d)
 		} else {
-			clog.Infof(ctx, "upload subtree data %s %d", dir, n)
+			rootDS.Set(data)
+			ds.Delete(st.d)
 		}
+		missings, err := b.reapiclient.Missing(ctx, []digest.Digest{st.d})
+		fullUpload := func(ctx context.Context) {
+			started := time.Now()
+			// upload non-root digest first
+			n, err := b.reapiclient.UploadAll(ctx, ds)
+			if err != nil {
+				clog.Warningf(ctx, "failed to upload subtree data %s: %v", dir, err)
+				return
+			}
+			// upload root digest last.
+			m, err := b.reapiclient.UploadAll(ctx, rootDS)
+			clog.Infof(ctx, "upload subtree data %s %d+%d in %s: %v", dir, n, m, time.Since(started), err)
+		}
+		if err == nil && len(missings) == 0 {
+			clog.Infof(ctx, "subtree data is ready %s %s", dir, st.d)
+			go func() {
+				// make sure all data are uploaded in background.
+				ctx := context.WithoutCancel(ctx)
+				fullUpload(ctx)
+			}()
+			return
+		}
+		clog.Infof(ctx, "need to upload subtree data %s", dir)
+		fullUpload(ctx)
 	})
 }
