@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c0b21c_c2648c85",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-05T01:57:45Z",
+      "side": 1,
+      "message": "strings.ToUpper(step.cmd.REProxyConfig.ExecStrategy) \u003d\u003d ppb.ExecutionStrategy_REMOTE_LOCAL_FALLBACK.String() \n\n?\n\nrewrapper.go does\nhttps://github.com/bazelbuild/reclient/blob/main/internal/pkg/rewrapper/rewrapper.go#L160",
+      "revId": "e1b6aba7cfef71c64fd71c2d0426f023656db369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
