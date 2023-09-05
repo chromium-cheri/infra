@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420459cf_1fbd4e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-09-05T07:32:56Z",
+      "side": 1,
+      "message": "Hi Garry and Yang,\n\nThis CL is to expose the UFS dut_state.proto\u0027s values of AudioLatencyToolkitState to swarming and autotest. PTAL.",
+      "revId": "c6fbf4e5ad7808410ce5b980fa6e0b0244cf0326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
