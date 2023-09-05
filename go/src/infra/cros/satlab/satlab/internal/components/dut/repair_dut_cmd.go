@@ -5,9 +5,12 @@
 package dut
 
 import (
+	"context"
+	"fmt"
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/satlab/common/dut/shivas"
 	"infra/cros/satlab/common/site"
-	"infra/cros/satlab/satlab/internal/components/dut/shivas"
+	"infra/cros/satlab/common/utils/executor"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
@@ -27,6 +30,9 @@ var RepairDUTCmd = &subcommands.Command{
 // RepairDUT is the 'satlab repair dut' command. Its fields are the command line arguments.
 type repairDUT struct {
 	shivasRepairDUT
+
+	// Deep repair
+	Deep bool
 }
 
 // Run is the main entrypoint to 'satlab repair dut'.
@@ -40,16 +46,23 @@ func (c *repairDUT) Run(a subcommands.Application, args []string, env subcommand
 
 // InnerRun is the implementation of 'satlab repair {dut}'.
 func (c *repairDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-
 	dockerHostBoxIdentifier, err := getDockerHostBoxIdentifier(c.commonFlags)
 	if err != nil {
 		return errors.Annotate(err, "repair dut").Err()
 	}
 
 	qualifiedHostname := site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, args[0])
+	action := shivas.Verify
+	if c.Deep {
+		action = shivas.DeepRepair
+	}
 
-	return (&shivas.DUTRepairer{
-		Name: qualifiedHostname,
-		// ShivasArgs: makeRepairShivasFlags(c), # no additional flags to shivas for now #
-	}).Repair()
+	res, err := (&shivas.DUTRepairer{
+		Name:   qualifiedHostname,
+		Action: action,
+	}).Repair(context.Background(), &executor.ExecCommander{})
+
+	fmt.Printf("Build Link: %v\n### Batch tasks URL ###\nTask Link: %v\n", res.BuildLink, res.TaskLink)
+
+	return err
 }

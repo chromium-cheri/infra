@@ -25,4 +25,6 @@ func registerRepairShivasFlags(c *repairDUT) {
 	c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 	c.envFlags.Register(&c.Flags)
 	c.commonFlags.Register(&c.Flags)
+
+	c.Flags.BoolVar(&c.Deep, "deep", false, "Use deep-repair task when scheduling a task.")
 }
