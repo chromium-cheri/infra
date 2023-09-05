@@ -22,6 +22,30 @@
       },
       "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e546207_10f4c9fe",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_type.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-05T20:47:34Z",
+      "side": 1,
+      "message": "To replicate the existing logic. It seems a little weird to me too, but I guess if you are using only C2D2, then GSC is the main device to flash EC?",
+      "parentUuid": "3f042b17_7703148e",
+      "range": {
+        "startLine": 87,
+        "startChar": 49,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
