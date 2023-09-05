@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9873fb7_a3e98f58",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-05T08:25:48Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
+      "parentUuid": "acd857aa_e5ba4fa9",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "231ad1d343b4776970bfd46fc0e0ae44476ffe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
