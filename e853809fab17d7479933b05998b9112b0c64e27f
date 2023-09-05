@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975d709b_dd408eaf",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T14:30:57Z",
+      "side": 1,
+      "message": "nit: the fields in `DUTRepairer` vs the parameters in `DUTRepairer.Repair` seem like they could be refactored. specifically i imagine\n\n```\ntype DUTRepairer struct {\n  Name string\n  executor executor.IExecCommander\n}\n\nfunc (r *DUTRepairer) Repair(\n  ctx context.Context\n  action RepairAction \n)\n```\n\nthe reasons i suggest this organization are:\n1. for a single `DUTRepairer` instance, we should/can probably use the same executor\n2. in the future if we change how to repair a DUT, it might not use a command executor so we would have to change the repair signature",
+      "revId": "e853809fab17d7479933b05998b9112b0c64e27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbde06b5_2d06538d",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T14:30:57Z",
+      "side": 1,
+      "message": "i believe the shivas CLI has three modes (\"normal\", verify, deep). if `u.Action` is blank we should probably default to the normal repair",
+      "revId": "e853809fab17d7479933b05998b9112b0c64e27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
