@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"strings"
 	"time"
 
 	log "github.com/golang/glog"
@@ -102,6 +103,11 @@ func depsExpandInputs(ctx context.Context, b *Builder, step *Step) {
 				continue
 			}
 			seen[in] = true
+			// labels are expanded in expanded,
+			// so no need to preserve it in inputs.
+			if strings.Contains(in, ":") {
+				continue
+			}
 			inputs = append(inputs, in)
 		}
 		for _, in := range expanded {
