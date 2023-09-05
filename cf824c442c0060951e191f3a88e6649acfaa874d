@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22529a56_ee7313a6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T15:30:16Z",
+      "side": 1,
+      "message": "that makes sense, thanks for explaining",
+      "parentUuid": "862c30d5_8407b68e",
+      "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab4c49b0_f874f28d",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I will make  another function to update pools",
       "parentUuid": "ab4c49b0_f874f28d",
+      "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f722e39_471411d1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T15:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd75b2d8_69b4131c",
       "revId": "cf824c442c0060951e191f3a88e6649acfaa874d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

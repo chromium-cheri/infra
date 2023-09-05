@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d12e84_54da309a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T15:30:16Z",
+      "side": 1,
+      "message": "nit: for clarity we could make a `removeAllPoolsFromDUT` function which calls `addPoolsToDUT(ctx, s.commandExecutor, hostname, []string{\"-\"})`",
+      "revId": "e2bcdb46f4066b58d78bc189c9162d1a7821a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b62b1a_7036b032",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T15:30:16Z",
+      "side": 1,
+      "message": "indentation seems off",
+      "revId": "e2bcdb46f4066b58d78bc189c9162d1a7821a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
