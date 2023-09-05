@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b32eeb0c_0aabb4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-09-05T03:10:10Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "bc835004983f93c629aaf2a4183d55761687377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77fad804_642e0c7e",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
         "patchSetId": 1
