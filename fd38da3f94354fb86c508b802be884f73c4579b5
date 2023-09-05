@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91318b7_15c6de4d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/dns/delete_dns_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T14:41:06Z",
+      "side": 1,
+      "message": "work, works for me",
+      "parentUuid": "731f778c_8e7ddad1",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d13345db_8eea8d64",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d27fdcd_aedee413",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/dns/update_dns_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d13345db_8eea8d64",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8978346e_c7e422a8",
@@ -84,6 +120,24 @@
       "writtenOn": "2023-09-01T21:51:11Z",
       "side": 1,
       "message": "similar, can simplify to `satlabcommands.GetDockerHostBoxIdentifier(\u0026executor.ExecCommander{})`",
+      "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5489ca75_14ba6f0a",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-05T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8978346e_c7e422a8",
       "revId": "fd38da3f94354fb86c508b802be884f73c4579b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
