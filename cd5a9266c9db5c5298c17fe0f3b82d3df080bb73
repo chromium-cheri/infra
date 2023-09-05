@@ -16,6 +16,23 @@
       "message": "Hi Garry and Yang,\n\nThis is the change about the Audio Latency Toolkit, a new peripherals called \"Teensy\" we want to add into audioboxes. The proposal for this project is [here](https://docs.google.com/document/d/16SqVXlmacDF82SCezVpmn9lyBIktNj4MFiEMmR9f5cQ/edit#heading\u003dh.dud2kbkv5aam)\n\nPTAL. ATM, there is only one state we need to track which is audio_latency_toolkit_state.",
       "revId": "cd5a9266c9db5c5298c17fe0f3b82d3df080bb73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1307c65b_9940694e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-09-05T20:35:43Z",
+      "side": 1,
+      "message": "Please fix the `Next Tag` value.\n\nI\u0027m assuming you intend to add more fields to this proto?",
+      "revId": "cd5a9266c9db5c5298c17fe0f3b82d3df080bb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
