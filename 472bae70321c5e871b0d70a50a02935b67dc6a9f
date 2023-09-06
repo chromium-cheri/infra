@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba48016_fa889cb5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-06T17:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be90c2b5_d8c45ebb",
+      "range": {
+        "startLine": 661,
+        "startChar": 16,
+        "endLine": 661,
+        "endChar": 45
+      },
+      "revId": "472bae70321c5e871b0d70a50a02935b67dc6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfb5776c_9adcd79f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d62c90b_87e74cf1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-06T17:34:52Z",
+      "side": 1,
+      "message": "Rewrote to handle it.",
+      "parentUuid": "bfb5776c_9adcd79f",
+      "range": {
+        "startLine": 679,
+        "startChar": 18,
+        "endLine": 679,
+        "endChar": 53
+      },
+      "revId": "472bae70321c5e871b0d70a50a02935b67dc6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23280fe1_0c6e22af",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-06T17:04:51Z",
       "side": 1,
       "message": "should be able to simplify with anypb.New(androidProvisionRequestMetadata) I believe",
+      "range": {
+        "startLine": 682,
+        "startChar": 1,
+        "endLine": 685,
+        "endChar": 2
+      },
+      "revId": "472bae70321c5e871b0d70a50a02935b67dc6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd17e8b_b486dcd9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-06T17:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23280fe1_0c6e22af",
       "range": {
         "startLine": 682,
         "startChar": 1,
