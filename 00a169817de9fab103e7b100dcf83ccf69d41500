@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141f3aeb_960600cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T04:25:56Z",
+      "side": 1,
+      "message": "Please add b/299049271",
+      "revId": "00a169817de9fab103e7b100dcf83ccf69d41500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98293b25_4db9de15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T04:25:56Z",
+      "side": 1,
+      "message": "(Testing if this suppresses the warning messages.)",
+      "revId": "00a169817de9fab103e7b100dcf83ccf69d41500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
