@@ -20,6 +20,15 @@ var (
 		field.String("project"),
 	)
 
+	// Measures how many instance leases are current in a GCP project.
+	currentLeaseCount = metric.NewInt(
+		"vmlab/vm_leaser/leases/current_count",
+		"The total number of current leases, by GCP project.",
+		&types.MetricMetadata{Units: "leases"},
+		// The GCP Project where the leases are created.
+		field.String("project"),
+	)
+
 	// Measures how many instance leases are currently managed in a GCP project.
 	totalLeaseCount = metric.NewInt(
 		"vmlab/vm_leaser/leases/total_count",
