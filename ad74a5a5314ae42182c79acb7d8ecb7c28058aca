@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580027c1_c01eb2f2",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:53:58Z",
+      "side": 1,
+      "message": "Why are these assignments still necessary?",
+      "range": {
+        "startLine": 813,
+        "startChar": 4,
+        "endLine": 815,
+        "endChar": 0
+      },
+      "revId": "ad74a5a5314ae42182c79acb7d8ecb7c28058aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5decbb9c_42266a96",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:53:58Z",
+      "side": 1,
+      "message": "Why don\u0027t you call `os.Chtimes` here?",
+      "range": {
+        "startLine": 1345,
+        "startChar": 4,
+        "endLine": 1345,
+        "endChar": 46
+      },
+      "revId": "ad74a5a5314ae42182c79acb7d8ecb7c28058aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
