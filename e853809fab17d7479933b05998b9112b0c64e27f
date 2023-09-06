@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b52ba99_1cd52f66",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a376a27_d64638fb",
+      "revId": "e853809fab17d7479933b05998b9112b0c64e27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbde06b5_2d06538d",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The default behaviour seems to not pass `-verify` and `-deep` flags to the CLI. So I make a normal to an empty string here. Thank you for pointing out this. I didn\u0027t consider this situation before.\n\n```\nusage:  shivas repair-duts\n  -deep\n    \tUse deep-repair task when scheduling a task.\n  -dev\n    \tRun in dev environment.\n  -latest\n    \tUse latest version of CIPD when scheduling. By default use prod.\n  -namespace string\n    \tnamespace where data resides. Users can also set os env SHIVAS_NAMESPACE. Valid namespaces: [browser, os, os-partner]\n  -service-account-json string\n    \tPath to JSON file with service account credentials to use. Or specify \":gce\" to use GCE\u0027s default service account.\n  -verify\n    \tRun only verify actions.\n```",
       "parentUuid": "dbde06b5_2d06538d",
+      "revId": "e853809fab17d7479933b05998b9112b0c64e27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba4c44e_0a5df429",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut_repairer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45828c81_3877559e",
       "revId": "e853809fab17d7479933b05998b9112b0c64e27f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
