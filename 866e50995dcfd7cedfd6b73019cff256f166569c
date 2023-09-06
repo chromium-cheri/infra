@@ -69,6 +69,29 @@
       },
       "revId": "866e50995dcfd7cedfd6b73019cff256f166569c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92be78aa_e36d1a55",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:13:29Z",
+      "side": 1,
+      "message": "I guess this doesn\u0027t return unexpanded labels and non-existent files?  \nThey should already be checked somewhere else.",
+      "range": {
+        "startLine": 177,
+        "startChar": 20,
+        "endLine": 177,
+        "endChar": 35
+      },
+      "revId": "866e50995dcfd7cedfd6b73019cff256f166569c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
