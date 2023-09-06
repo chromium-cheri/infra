@@ -22,6 +22,30 @@
       },
       "revId": "d19749b93d03e15837667316b30fb703421843d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a1b72f_bdf319df",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-06T02:32:10Z",
+      "side": 1,
+      "message": "it is not bad to use labels in rule\u0027s inputs,\nso warning/info would be too much, I think.",
+      "parentUuid": "1ec748fc_b50f4b55",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "d19749b93d03e15837667316b30fb703421843d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
