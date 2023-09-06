@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5317d54_18179e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-06T21:01:25Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "e877139fbf52aecb97765b2db4d7246b963e445e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29ad736_0ff0800d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-06T21:01:25Z",
+      "side": 1,
+      "message": "nit: can we get it to var and then read from it?",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "e877139fbf52aecb97765b2db4d7246b963e445e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
