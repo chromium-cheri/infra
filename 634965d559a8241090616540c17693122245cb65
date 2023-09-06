@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6819d2de_ae6b9fe4",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-06T08:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a843aa3_f4e976ca",
+      "range": {
+        "startLine": 813,
+        "startChar": 4,
+        "endLine": 813,
+        "endChar": 23
+      },
+      "revId": "634965d559a8241090616540c17693122245cb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77b2b6b1_db3b7ae2",
         "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2023-09-06T08:32:35Z",
       "side": 1,
       "message": "It wasn\u0027t easy to understand the test cases.\ngo/tott/598 \"Tests Too DRY? Make Them DAMP!\" might be a useful read to improve it.",
+      "revId": "634965d559a8241090616540c17693122245cb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e3c2dd_4a3532d5",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-06T08:53:21Z",
+      "side": 1,
+      "message": "I know that, but it would be more easier to understand what is actual test\nif understands the test setups, I think.",
+      "parentUuid": "77b2b6b1_db3b7ae2",
       "revId": "634965d559a8241090616540c17693122245cb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8fdafc_57579219",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-06T08:53:21Z",
+      "side": 1,
+      "message": "yeah, but may fail when flush.",
+      "parentUuid": "323b3f8d_65df9d19",
+      "range": {
+        "startLine": 1112,
+        "startChar": 6,
+        "endLine": 1113,
+        "endChar": 23
+      },
+      "revId": "634965d559a8241090616540c17693122245cb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cc2cb51_43c1eae7",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-09-06T08:32:35Z",
       "side": 1,
       "message": "Does this test case exist?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 8,
+        "endLine": 1277,
+        "endChar": 10
+      },
+      "revId": "634965d559a8241090616540c17693122245cb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b2c326_180618a2",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-06T08:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cc2cb51_43c1eae7",
       "range": {
         "startLine": 1277,
         "startChar": 8,
