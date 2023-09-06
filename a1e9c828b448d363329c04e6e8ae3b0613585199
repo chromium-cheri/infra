@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a9804d_74f1d764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-06T17:50:39Z",
+      "side": 1,
+      "message": "Can you please run led with these changes?\n1. With the android provision infos\n2. without the android provision infos (regular ones)",
+      "revId": "a1e9c828b448d363329c04e6e8ae3b0613585199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7a60cb_6cfdab5b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-06T17:50:39Z",
+      "side": 1,
+      "message": "For my knowledge: one of these are required. But a request can also have both. Am I correct? What happens when both are provided? Which info does provision use? Does it use both?",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 2
+      },
+      "revId": "a1e9c828b448d363329c04e6e8ae3b0613585199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
