@@ -16,6 +16,23 @@
       "message": "Why does this function get label in inputs?\nThose should be expanded in caller?",
       "revId": "a0f066e7aafbfee0a4459542c32dab2a5b9db9c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98b416b_0ed24d6d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-06T04:35:31Z",
+      "side": 1,
+      "message": "Why not make this error in siso layer?",
+      "revId": "a0f066e7aafbfee0a4459542c32dab2a5b9db9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
