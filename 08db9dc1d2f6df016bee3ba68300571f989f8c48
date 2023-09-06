@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d96a72e_536a1a4e",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:01:04Z",
+      "side": 1,
+      "message": "\u003e make expnad function returns inputs without labels\n\nIt already excludes labels. The issue comes from a config issue. https://crrev.com/c/4845588",
+      "parentUuid": "e028755a_45584224",
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475b801a_24cd2945",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:01:04Z",
+      "side": 1,
+      "message": "After https://crrev.com/c/4845588, we don\u0027t need this check anymore?",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e424cfb_b486f547",
         "filename": "go/src/infra/build/siso/build/step_test.go",
         "patchSetId": 3
