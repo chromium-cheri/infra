@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e028755a_45584224",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-06T04:40:53Z",
+      "side": 1,
+      "message": "Is it better to make expnad function returns inputs without labels in addition to expanded and re-assign that to input list?",
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e424cfb_b486f547",
+        "filename": "go/src/infra/build/siso/build/step_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-06T04:40:53Z",
+      "side": 1,
+      "message": "f? or inconsistent with L62?",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
