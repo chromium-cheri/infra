@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f16da8f9_1d21ced4",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-06T15:51:10Z",
+      "side": 1,
+      "message": "i asked to add flex to make it clear that we do not support it for flex servos",
+      "parentUuid": "3d991c0f_23935e81",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 706,
+        "endChar": 26
+      },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b9cb69d_83d684b9",
         "filename": "go/src/infra/cros/recovery/config/config_servo.go",
         "patchSetId": 8
@@ -177,6 +201,30 @@
       "side": 1,
       "message": "@otabek@chromium.org , Do you know what this check is supposed to be?",
       "parentUuid": "4e546207_10f4c9fe",
+      "range": {
+        "startLine": 87,
+        "startChar": 49,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67879018_55ba43a1",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_type.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-06T15:51:10Z",
+      "side": 1,
+      "message": "i think logic came from autotest when we extend it for c2d2 http://cs/h/chromium/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/cros/servo/servo.py?l\u003d1499",
+      "parentUuid": "79512891_eb402036",
       "range": {
         "startLine": 87,
         "startChar": 49,
