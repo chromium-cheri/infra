@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67e7aee9_b59b9043",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:10:12Z",
+      "side": 1,
+      "message": "Btw, why is `step.cmd.Inputs` necessary in addition to `step.def.ExpandedInputs()`?",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e028755a_45584224",
         "filename": "go/src/infra/build/siso/build/deps.go",
         "patchSetId": 3
