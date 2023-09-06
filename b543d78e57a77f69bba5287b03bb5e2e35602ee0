@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6913bc71_fee2b4ce",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T07:42:43Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to extract this function anymore.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 12
+      },
+      "revId": "b543d78e57a77f69bba5287b03bb5e2e35602ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
