@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9352494_905d822c",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T06:20:46Z",
+      "side": 1,
+      "message": "Btw, Isn\u0027t the `cmd.HashFS.Stat` check enough to not pass non-existent files?",
+      "parentUuid": "563ea4f5_b539596d",
+      "revId": "a0f066e7aafbfee0a4459542c32dab2a5b9db9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d98b416b_0ed24d6d",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 2
