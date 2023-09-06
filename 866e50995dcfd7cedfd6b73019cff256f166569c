@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9bd55eb_9b8b12c9",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T06:58:58Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4845588 fixes including labels. So we don\u0027t need this anymore?",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "866e50995dcfd7cedfd6b73019cff256f166569c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdb4415_6271db03",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-06T06:58:58Z",
+      "side": 1,
+      "message": "I don\u0027t know if we still need to pass this. But let\u0027s keep this as is.",
+      "range": {
+        "startLine": 172,
+        "startChar": 20,
+        "endLine": 172,
+        "endChar": 44
+      },
+      "revId": "866e50995dcfd7cedfd6b73019cff256f166569c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
