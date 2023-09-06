@@ -158,13 +158,33 @@ func (re *REProxyExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 }
 
 func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout time.Duration) (*ppb.RunRequest, error) {
+	var inputs []string
+	// don't pass labels or err-file as inputs to reproxy
+	checkInputs := func(in string) bool {
+		if strings.Contains(in, ":") {
+			return false
+		}
+		_, err := cmd.HashFS.Stat(ctx, cmd.ExecRoot, in)
+		return err == nil
+	}
+	for _, in := range cmd.REProxyConfig.Inputs {
+		if checkInputs(in) {
+			inputs = append(inputs, in)
+		}
+	}
+	for _, in := range cmd.AllInputs() {
+		if checkInputs(in) {
+			inputs = append(inputs, in)
+		}
+	}
+
 	c := &cpb.Command{
 		Identifiers: &cpb.Identifiers{
 			CommandId: cmd.ID,
 		},
 		ExecRoot: cmd.ExecRoot,
 		Input: &cpb.InputSpec{
-			Inputs: append(cmd.REProxyConfig.Inputs, cmd.AllInputs()...),
+			Inputs: inputs,
 		},
 		Output: &cpb.OutputSpec{
 			OutputFiles: cmd.AllOutputs(),
