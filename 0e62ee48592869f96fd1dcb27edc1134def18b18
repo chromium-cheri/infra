@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83e40a0_6dcbeaec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-09-06T15:04:03Z",
+      "side": 1,
+      "message": "Is this the last serialname from the last good servo setup?",
+      "range": {
+        "startLine": 740,
+        "startChar": 22,
+        "endLine": 740,
+        "endChar": 31
+      },
+      "revId": "0e62ee48592869f96fd1dcb27edc1134def18b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
