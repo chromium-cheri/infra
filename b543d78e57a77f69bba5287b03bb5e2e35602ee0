@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12176038_f8f62a3c",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-06T07:53:14Z",
+      "side": 1,
+      "message": "labels are needed to expand inputs.\n\nbut what was wrong here is that reproxy.star adds the inputs to reproxy_config as is.\n(and it was already fixed in https://chromium-review.googlesource.com/c/chromium/src/+/4845588 )",
+      "parentUuid": "ca2e744a_91b3e6bc",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 128
+      },
+      "revId": "b543d78e57a77f69bba5287b03bb5e2e35602ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6913bc71_fee2b4ce",
