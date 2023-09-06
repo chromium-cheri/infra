@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da82cf28_935ad5f3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199b4f04_e12d278d",
+      "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afba1a2e_3f0fd33a",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Sorry, I make a mistake here.",
       "parentUuid": "afba1a2e_3f0fd33a",
+      "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a4b22d_65a49b54",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:39:49Z",
+      "side": 1,
+      "message": "no worries, thats what review is for 😊",
+      "parentUuid": "44cf1b96_3f4e4375",
       "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "012dbe6e_2e314508",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb58570_33329ea9",
+      "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff89179c_07801384",
@@ -154,6 +208,24 @@
       "side": 1,
       "message": "For the performance to run the `fping` command. we set some parameters to make it retries faster.\n\n-tn\nInitial target timeout in milliseconds (default 500). In the default mode, this is the amount of time that fping waits for a response to its first request. Successive timeouts are multiplied by the backoff factor.  \n\n-Bn\nIn the default mode, fping sends several requests to a target before giving up, waiting longer for a reply on each successive request. This parameter is the value by which the wait time is multiplied on each successive request; it must be entered as a floating-point number (x.y). The default is 1.5. \n\n-rn\nRetry limit (default 3). This is the number of times an attempt at pinging a target will be made, not including the first try. \n\nHere is the doc (https://linux.die.net/man/8/fping)",
       "parentUuid": "ff89179c_07801384",
+      "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7dec33_9b349b3a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:39:49Z",
+      "side": 1,
+      "message": "thats helpful, thank you!",
+      "parentUuid": "d946c5db_0c282e35",
       "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +278,24 @@
       "side": 1,
       "message": "The idea is\n1. We get all potential IP addresses from leases file.\n2. We ping all potential IP addresses by `fping` to make sure which IPs are alive. But this doesn\u0027t mean we can establish ssh connection to the DUT\n3. We send the command to get the `/etc/lib-release`\n4. We check the command response that the DUTs are installed test image not stable image but open the ssh port by themselves.",
       "parentUuid": "51f8033f_42340c5c",
+      "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11be549d_2d90300b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-06T13:39:49Z",
+      "side": 1,
+      "message": "Thanks! Makes sense to me",
+      "parentUuid": "df2c4ac5_3b503266",
       "revId": "82fb837bf1c330b5d84af46a42f5294b7e54e2c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
