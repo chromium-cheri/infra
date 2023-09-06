@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7ef98f_ed5ed5f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-06T15:53:44Z",
+      "side": 1,
+      "message": "I left a comment in servo_cr50_exec.go where the change should include all ti50 devices",
+      "parentUuid": "0763399c_9d2a42e7",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b504ff_424ab4d8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa374c97_5f147927",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-06T15:53:44Z",
+      "side": 1,
+      "message": "Yes, but you cannot express an or condition so I had to make an exec for it. The or condition happen here.",
+      "parentUuid": "50b504ff_424ab4d8",
+      "range": {
+        "startLine": 641,
+        "startChar": 5,
+        "endLine": 641,
+        "endChar": 25
+      },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4128f18c_aedc9a2f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-06T15:13:05Z",
       "side": 1,
       "message": "I don\u0027t think this should be touched.",
+      "range": {
+        "startLine": 651,
+        "startChar": 6,
+        "endLine": 651,
+        "endChar": 35
+      },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f033184a_3f618ff5",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-06T15:53:44Z",
+      "side": 1,
+      "message": "This is just expanding when the step runs to also include all ti50 devices. That is the purpose of this change",
+      "parentUuid": "4128f18c_aedc9a2f",
       "range": {
         "startLine": 651,
         "startChar": 6,
@@ -231,6 +303,23 @@
         "endLine": 87,
         "endChar": 53
       },
+      "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495ff2fe_c33f5e0d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2023-09-06T15:53:44Z",
+      "side": 1,
+      "message": "This is where all ti50 based devices get included in the CCD open and factory reset",
       "revId": "1e0ccba3c4dc0275a0a40b07ab42bb50158542c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
