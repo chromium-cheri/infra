@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58841146_a3a9f136",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T04:24:32Z",
+      "side": 1,
+      "message": "step.cmd.Inputs is actually used for cmd.\n\nstep may not use step.def.ExpandedInputs() i.e. deps\u003dgcc.",
+      "parentUuid": "67e7aee9_b59b9043",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e028755a_45584224",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c5a6e1_5638ba57",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T04:24:32Z",
+      "side": 1,
+      "message": "step.def.ExpandedInputs may not guarantee to include current step.cmd.Inputs,\nso it would be safer to include step.cmd.Inputs here.",
+      "parentUuid": "5d96a72e_536a1a4e",
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475b801a_24cd2945",
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b01845_76d0a4f6",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T04:24:32Z",
+      "side": 1,
+      "message": "yeah, but this CL makes sure depsExpandInputs won\u0027t return label or non-existing file as result.",
+      "parentUuid": "475b801a_24cd2945",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e424cfb_b486f547",
@@ -95,6 +161,30 @@
       "writtenOn": "2023-09-06T04:40:53Z",
       "side": 1,
       "message": "f? or inconsistent with L62?",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "08db9dc1d2f6df016bee3ba68300571f989f8c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede4b2fd_1ccb1574",
+        "filename": "go/src/infra/build/siso/build/step_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T04:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e424cfb_b486f547",
       "range": {
         "startLine": 51,
         "startChar": 6,
