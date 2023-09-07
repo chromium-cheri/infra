@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc270bbf_96462304",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_executors/container_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "There were cases when it would show up out of order in the build list. This just ensures it remains consistent.",
+      "parentUuid": "e8ce8960_7119450b",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 14
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1af35b7b_5b1d9b01",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9345946_e77794ba",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "That value only seems to be checked for whether to use cros-test-cq-light with VM testing. I haven\u0027t stamped VM as good to go with these changes yet so I won\u0027t be able to translate it in yet so this value isn\u0027t being used",
+      "parentUuid": "1af35b7b_5b1d9b01",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 6
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddbe9142_a1992018",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-07T19:08:28Z",
       "side": 1,
       "message": "do we need these anymore?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 72
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abee9dc_8dc59e5f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "The gcs-url and stainless-url are being used for sure, I think the botDims are being used in Rdb publising, but the req is just for seeing what can be called by dynamic dependencies.",
+      "parentUuid": "ddbe9142_a1992018",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b985f1c_1fdc4a50",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "Think I\u0027m confused on this, could you expand?",
+      "parentUuid": "36bb8b38_b7284352",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "220d6989_cabec36f",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
         "patchSetId": 3
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-07T19:08:28Z",
       "side": 1,
       "message": "in another cl let\u0027s try to create common funcs to share code as much as possible between these 2 execution flow.",
+      "range": {
+        "startLine": 162,
+        "startChar": 5,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f02da85_c93b8906",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "Agreed, I also plan on a future CL to bring some dynamic dependency values in the common constants file.",
+      "parentUuid": "220d6989_cabec36f",
       "range": {
         "startLine": 162,
         "startChar": 5,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e53076e_11542099",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "Mentioned in an above reply, will def do",
+      "parentUuid": "516981dc_869cecc8",
+      "range": {
+        "startLine": 219,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 38
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1866f441_e5fc72e1",
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57c23fd_9918ec8d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_provision_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "1866f441_e5fc72e1",
+      "range": {
+        "startLine": 126,
+        "startChar": 41,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a82a3a8_bbf3eb03",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-09-07T19:08:28Z",
       "side": 1,
       "message": "lets create a new test case where v2 input is not nil",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34094bf_0e3c9557",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-07T20:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a82a3a8_bbf3eb03",
       "range": {
         "startLine": 21,
         "startChar": 2,
