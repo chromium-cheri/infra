@@ -1968,6 +1968,24 @@ func updateRecoveryPeripheralServo(p *chromeosLab.Peripherals, labData *ufsAPI.C
 	servo.UsbDrive = labData.GetServoUsbDrive()
 }
 
+// updateCellularModemInfo updates the cellular modem info.
+func UpdateCellularModemInfo(ctx context.Context, m *chromeosLab.ModemInfo, labData *ufsAPI.ChromeOsRecoveryData_LabData) {
+	// Cellular cannot be nil, if it is then return to make sure we don't somehow clear anything.
+	if m == nil {
+		return
+	}
+
+	labDataModemInfo := labData.GetModemInfo()
+	// If lab modem info is not provided -> nothing to do
+	if labDataModemInfo == nil {
+		return
+	}
+
+	if labDataModemInfo.ModelVariant != "" {
+		m.ModelVariant = labDataModemInfo.ModelVariant
+	}
+}
+
 // updateRecoveryPeripheralWifi edits peripherals Wifi
 func updateRecoveryPeripheralWifi(ctx context.Context, p *chromeosLab.Peripherals, labData *ufsAPI.ChromeOsRecoveryData_LabData) {
 	// Wifi cannot be nil for valid DUT
