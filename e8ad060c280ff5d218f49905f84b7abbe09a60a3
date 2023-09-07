@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f40ea230_a546a5f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T05:33:22Z",
+      "side": 1,
+      "message": "It\u0027s not clear your goal with this CL. \nAre you trying to implement Build Event Protocol or try to generate .ninja_log?",
+      "parentUuid": "de7ab6d1_0644a7df",
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "636ca5a2_8f0ea54b",
         "filename": "go/src/infra/build/siso/build/metrics.go",
         "patchSetId": 1
