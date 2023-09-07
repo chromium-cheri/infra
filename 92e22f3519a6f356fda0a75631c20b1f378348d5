@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fa15b3_bf131b9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T06:21:25Z",
+      "side": 1,
+      "message": "Ah, I missed that there are two build logs.",
+      "parentUuid": "4965d64d_8f09fef0",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bb5f898_594dca12",
@@ -286,6 +310,24 @@
       "side": 1,
       "message": "probably not, but just make sure all blobs are updated asynchronously.\n\notherwise, if root digest was uploaded but some blobs were not, it may not be recovered easily and would keep build failing.",
       "parentUuid": "aa6b0df7_6e493a81",
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6482ce3d_73284511",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T06:21:25Z",
+      "side": 1,
+      "message": "Can `fullUpload` return `n` and `m` to see if there were unexpected uploads?",
+      "parentUuid": "82fdd79e_652297bd",
       "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
