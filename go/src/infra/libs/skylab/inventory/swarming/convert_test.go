@@ -178,6 +178,7 @@ siminfo: [{
 // so we are omitting the reverters for servo topology and component.
 const revertedFullTextProto = `
 variant: "somevariant"
+"cellular-variant": "somecellularvariant"
 test_coverage_hints {
   usb_detect: true
   use_lid: true
@@ -439,6 +440,7 @@ var fullDimensions = Dimensions{
 	"label-usb_detect":            {"True"},
 	"label-use_lid":               {"True"},
 	"label-variant":               {"somevariant"},
+	"label-cellular-variant":      {"somecellularvariant"},
 	"label-video_acceleration": {
 		"VIDEO_ACCELERATION_ENC_VP9",
 		"VIDEO_ACCELERATION_ENC_VP9_2",
