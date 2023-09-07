@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb4c19a2_5c13db62",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-07T00:13:26Z",
+      "side": 1,
+      "message": "Yes, It can increase the code readability and improve the code health.",
+      "parentUuid": "6af6fc50_1ca22e00",
+      "revId": "c43e66843f7c169d8c94ba0f8706cc21bbbc1e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0274283e_662c6cc3",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-06T13:39:49Z",
       "side": 1,
       "message": "nit: maybe more readable like this in order to a) make it more clear we are checking for test image and b) remove an if statement which makes it easier to understand how we connect `IsConnected` to `hasTestImage`\n\n```\nhasTestImage :\u003d strings.Contains(strings.ToLower(r.Value), constants.ChromeosTestImageReleaseTrack)\n\nresult \u003d append(result, Device{IP: r.IP, IsConnected: hasTestImage}\n```",
+      "revId": "c43e66843f7c169d8c94ba0f8706cc21bbbc1e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d3d9ca_c8e19dcd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-07T00:13:26Z",
+      "side": 1,
+      "message": "Yes. It is a good idea.",
+      "parentUuid": "0274283e_662c6cc3",
       "revId": "c43e66843f7c169d8c94ba0f8706cc21bbbc1e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
