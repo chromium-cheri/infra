@@ -18,7 +18,7 @@ func TestGenerateHwConfigs(t *testing.T) {
 	t.Parallel()
 	Convey("GenerateHwConfigs", t, func() {
 		ctx := context.Background()
-		hwConfigs := GenerateHwConfigs(ctx, nil)
+		hwConfigs := GenerateHwConfigs(ctx, nil, nil)
 
 		So(hwConfigs, ShouldNotBeNil)
 		So(hwConfigs.MainConfigs, ShouldNotBeNil)
