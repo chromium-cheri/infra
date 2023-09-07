@@ -92,8 +92,11 @@ func GetCmdExecPair(pair_base *common_configs.CommandExecutorPairedConfig, requi
 }
 
 // GenerateHwConfigs generates hw tests execution for lab environment.
-func GenerateHwConfigs(ctx context.Context, cftHwStepsConfig *tpcommon.HwTestConfig) *common_configs.Configs {
+func GenerateHwConfigs(ctx context.Context, cftHwStepsConfig *tpcommon.HwTestConfig, inputV2 *skylab_test_runner.CrosTestRunnerRequest) *common_configs.Configs {
 	platform := common.GetBotProvider()
+	if inputV2 != nil {
+		return hwConfigsForPlatformV2(cftHwStepsConfig, inputV2, platform)
+	}
 	return hwConfigsForPlatform(cftHwStepsConfig, platform)
 }
 
@@ -232,6 +235,60 @@ func GeneratePreLocalConfigs(ctx context.Context) *common_configs.Configs {
 	// in main configs. If any of the cleanup cmd is already executed,
 	// they will be skipped.
 	cleanupConfigs := []*common_configs.CommandExecutorPairedConfig{}
+
+	return &common_configs.Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}
+}
+
+func hwConfigsForPlatformV2(cftHwStepsConfig *tpcommon.HwTestConfig, inputV2 *skylab_test_runner.CrosTestRunnerRequest, platform common.SwarmingBotProvider) *common_configs.Configs {
+	mainConfigs := []*common_configs.CommandExecutorPairedConfig{}
+	cleanupConfigs := []*common_configs.CommandExecutorPairedConfig{}
+
+	// Overwrite configs that don't apply to VM test
+	if platform == common.BotProviderGce {
+		if cftHwStepsConfig == nil {
+			cftHwStepsConfig = &tpcommon.HwTestConfig{}
+		}
+		// Skip DutTopology and Provision steps, as those are done in the
+		// non-skippable Starting Dut Service step
+		cftHwStepsConfig.SkipLoadingDutTopology = true
+		cftHwStepsConfig.SkipProvision = true
+	}
+
+	mainConfigs = append(mainConfigs,
+		InputValidation_NoExecutor,
+		ParseEnvInfo_NoExecutor)
+
+	if !cftHwStepsConfig.GetSkipLoadingDutTopology() {
+		mainConfigs = append(mainConfigs,
+			InvServiceStart_InvExecutor,
+			LoadDutTopology_InvExecutor,
+			InvServiceStop_InvExecutor,
+			ParseDutTopology_NoExecutor)
+	}
+
+	// Start CTR and gcloud auth commands
+	mainConfigs = append(mainConfigs,
+		CtrStartAsync_CtrExecutor,
+		GcloudAuth_CtrExecutor,
+		ContainerReadLogs_ContainerExecutor)
+
+	// Add task configs
+	mainConfigs = append(mainConfigs, generateTaskConfigs(inputV2).MainConfigs...)
+
+	// Stop CTR and result processing commands
+	if platform == common.BotProviderGce {
+		mainConfigs = append(mainConfigs,
+			GetCmdExecPair(VMProvisionRelease_CrosVMProvisionExecutor, true),
+			GetCmdExecPair(ContainerCloseLogs_ContainerExecutor, true),
+			GetCmdExecPair(CtrStop_CtrExecutor, true),
+			GetCmdExecPair(ProcessResults_NoExecutor, true))
+	} else {
+		mainConfigs = append(mainConfigs,
+			GetCmdExecPair(ContainerCloseLogs_ContainerExecutor, true),
+			GetCmdExecPair(CtrStop_CtrExecutor, true),
+			GetCmdExecPair(UpdateDutState_NoExecutor, true),
+			GetCmdExecPair(ProcessResults_NoExecutor, true))
+	}
 
 	return &common_configs.Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}
 }
