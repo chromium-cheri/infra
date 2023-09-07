@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039249cb_d5b356ff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-07T16:31:07Z",
+      "side": 1,
+      "message": "nit: i think we can replace with single if for readability\n```\nif mv :\u003d labData.GetModemInfo().GetModelVariant(); mv !\u003d \"\" {\n\tm.ModelVariant \u003d mv\n}\n```",
+      "range": {
+        "startLine": 1980,
+        "startChar": 1,
+        "endLine": 1986,
+        "endChar": 2
+      },
+      "revId": "ecad7ee55846146982775ece4696b86d4143dbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
