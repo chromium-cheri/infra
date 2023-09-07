@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dcfd8f0_09b2f734",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T05:21:58Z",
+      "side": 1,
+      "message": "Shall we file a tracking bug for metrics related works?",
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "636ca5a2_8f0ea54b",
         "filename": "go/src/infra/build/siso/build/metrics.go",
         "patchSetId": 1
@@ -65,6 +82,29 @@
         "startChar": 4,
         "endLine": 98,
         "endChar": 9
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d484cc_7ebba2df",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T05:21:58Z",
+      "side": 1,
+      "message": "Hmm, actually this isn\u0027t a real start time. We need to retrieve it from the RunResult. Or please leave a TODO at least.",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 66
       },
       "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
