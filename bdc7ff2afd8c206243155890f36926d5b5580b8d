@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096f5b21_cfad86e9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-07T13:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8b0c56_66e90793",
+      "revId": "bdc7ff2afd8c206243155890f36926d5b5580b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3118951_835eaaeb",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Thank you, I will change it",
       "parentUuid": "d3118951_835eaaeb",
+      "revId": "bdc7ff2afd8c206243155890f36926d5b5580b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7616233_b1695921",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-07T13:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6654fc_c27df99c",
       "revId": "bdc7ff2afd8c206243155890f36926d5b5580b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
