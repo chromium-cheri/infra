@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6032de0d_7ff790e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:45:16Z",
+      "side": 1,
+      "message": "yeah, it would ~5 secs difference.\n\nit would mainly for incremental build.",
+      "parentUuid": "c4c1db22_4164d728",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bb5f898_594dca12",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-07T05:41:17Z",
       "side": 1,
       "message": "What is this log for?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9054253_43b8016d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:45:16Z",
+      "side": 1,
+      "message": "incremental build case in the bug link https://b.corp.google.com/issues/298572636#comment11",
+      "parentUuid": "9bb5f898_594dca12",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -77,6 +125,24 @@
       "writtenOn": "2023-09-07T05:41:01Z",
       "side": 1,
       "message": "Do we need to upload in this case?",
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fdd79e_652297bd",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:45:16Z",
+      "side": 1,
+      "message": "probably not, but just make sure all blobs are updated asynchronously.\n\notherwise, if root digest was uploaded but some blobs were not, it may not be recovered easily and would keep build failing.",
+      "parentUuid": "aa6b0df7_6e493a81",
       "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
