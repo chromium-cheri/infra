@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be18aea_1e1f5fd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-07T14:37:58Z",
+      "side": 1,
+      "message": "LGTM but we should add `fping` to the container this will run in or it will cause breakage",
+      "revId": "e9c8db5dc349644416d51b2b9b4e3ad1dc243f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
