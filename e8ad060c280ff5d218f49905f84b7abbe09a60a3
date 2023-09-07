@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4802247a_760a7dad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0e04b4d_3800a992",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dcfd8f0_09b2f734",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de7ab6d1_0644a7df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:27:37Z",
+      "side": 1,
+      "message": "can we set any meaningful closing criteria for the bug?",
+      "parentUuid": "8dcfd8f0_09b2f734",
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "636ca5a2_8f0ea54b",
         "filename": "go/src/infra/build/siso/build/metrics.go",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2023-09-07T05:19:57Z",
       "side": 1,
       "message": "What does this mean?",
+      "range": {
+        "startLine": 67,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2d8407_944d25de",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636ca5a2_8f0ea54b",
       "range": {
         "startLine": 67,
         "startChar": 32,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb837ad3_c50fc2fb",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92f0a65f_3b47e0be",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72d484cc_7ebba2df",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-09-07T05:21:58Z",
       "side": 1,
       "message": "Hmm, actually this isn\u0027t a real start time. We need to retrieve it from the RunResult. Or please leave a TODO at least.",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 66
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ae9b89_bbb58028",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:27:37Z",
+      "side": 1,
+      "message": "it would be different, I think.\n\nit\u0027s more like start_time in .ninja_log (i.e. invoke rewrapper)",
+      "parentUuid": "72d484cc_7ebba2df",
       "range": {
         "startLine": 47,
         "startChar": 15,
