@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec5e3c3_749ee255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-07T13:17:13Z",
+      "side": 1,
+      "message": "Lgtm. One quick question. If we were to sort by name, I\u0027d assume it would pick up the test_id as the name if test_name were empty right?",
+      "revId": "c28e1105ac37fd220ebf7bbd0e05e14beaad6be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f89c5bf_5e94afcc",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-07T13:17:13Z",
+      "side": 1,
+      "message": "Do we need these IFNULLS ?  Does it not return empty string if null?",
+      "revId": "c28e1105ac37fd220ebf7bbd0e05e14beaad6be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
