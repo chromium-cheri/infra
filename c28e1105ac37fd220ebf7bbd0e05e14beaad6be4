@@ -33,6 +33,24 @@
       "message": "Do we need these IFNULLS ?  Does it not return empty string if null?",
       "revId": "c28e1105ac37fd220ebf7bbd0e05e14beaad6be4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7000afd8_27b6f0d4",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/testmetrics/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-09-07T16:05:12Z",
+      "side": 1,
+      "message": "It does return an empty string if these are null but if any of them are null concat() will toss out all the valid values and return null. If they\u0027re empty strings it will still concatenate the valid values. So if a test was missing a file name it wouldn\u0027t show up if we filtered for it\u0027s test name since this would return null",
+      "parentUuid": "7f89c5bf_5e94afcc",
+      "revId": "c28e1105ac37fd220ebf7bbd0e05e14beaad6be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
