@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b56db4_cef03339",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-07T05:36:12Z",
+      "side": 1,
+      "message": "to make it easy to compare with .ninja_log?",
+      "parentUuid": "f40ea230_a546a5f7",
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "636ca5a2_8f0ea54b",
