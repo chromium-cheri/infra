@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8723f314_ff82c8d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T05:55:14Z",
+      "side": 1,
+      "message": "Ah, can you compare this in incremental builds?",
+      "parentUuid": "6032de0d_7ff790e9",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bb5f898_594dca12",
@@ -97,6 +121,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8595bb83_cbd69f9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T05:55:14Z",
+      "side": 1,
+      "message": "I see. Can you put a comment? \ne.g. # Confirm incremental build",
+      "parentUuid": "e9054253_43b8016d",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4d02e118_ce64d9dd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -108,6 +156,29 @@
       "writtenOn": "2023-09-07T04:20:12Z",
       "side": 1,
       "message": "ping",
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c2e309_be5b1690",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T05:55:14Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this function return error?",
+      "range": {
+        "startLine": 70,
+        "startChar": 136,
+        "endLine": 70,
+        "endChar": 137
+      },
       "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
