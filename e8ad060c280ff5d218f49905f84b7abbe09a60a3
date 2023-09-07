@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e04b4d_3800a992",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-07T05:19:57Z",
+      "side": 1,
+      "message": "\u0027action\u0027 might be more understandable than \u0027run\u0027?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636ca5a2_8f0ea54b",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-07T05:19:57Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 67,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f0a65f_3b47e0be",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-07T05:19:57Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "e8ad060c280ff5d218f49905f84b7abbe09a60a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
