@@ -33,6 +33,24 @@
       "message": "Please fix the `Next Tag` value.\n\nI\u0027m assuming you intend to add more fields to this proto?",
       "revId": "cd5a9266c9db5c5298c17fe0f3b82d3df080bb73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e2944d_e9a35396",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-09-07T08:08:03Z",
+      "side": 1,
+      "message": "Thanks Yang, I previously made other fields. But now they are removed and I forgot to change the \"next tag\". You\u0027ve got a keen eye 😄",
+      "parentUuid": "1307c65b_9940694e",
+      "revId": "cd5a9266c9db5c5298c17fe0f3b82d3df080bb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
