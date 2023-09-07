@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a01993f_72a8af86",
+        "filename": "go/src/infra/vm_leaser/internal/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-09-07T00:50:12Z",
+      "side": 1,
+      "message": "Is subtraction logic correct? Are the expired VMs alive at this point?",
+      "revId": "747ad706cf642daac02134bd9a3d02410f8b9de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
