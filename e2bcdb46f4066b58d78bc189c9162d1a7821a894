@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "026debfd_9efb12d4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-07T00:33:16Z",
+      "side": 1,
+      "message": "Thank you. It can increase the code readability",
+      "parentUuid": "86d12e84_54da309a",
+      "revId": "e2bcdb46f4066b58d78bc189c9162d1a7821a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4b62b1a_7036b032",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-05T15:30:16Z",
       "side": 1,
       "message": "indentation seems off",
+      "revId": "e2bcdb46f4066b58d78bc189c9162d1a7821a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dddac1e_8ee6eeac",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-07T00:33:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4b62b1a_7036b032",
       "revId": "e2bcdb46f4066b58d78bc189c9162d1a7821a894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
