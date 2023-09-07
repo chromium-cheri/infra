@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8cc775_3da61eae",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-07T06:29:03Z",
+      "side": 1,
+      "message": "Why not moving this before scheduling or passing the started time from `subcmd/ninja/ninja.go`?\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/subcmd/ninja/ninja.go;l\u003d138;drc\u003da65b8a1476a84afc26a49c9ffd5897bdc964dde0",
+      "range": {
+        "startLine": 401,
+        "startChar": 1,
+        "endLine": 401,
+        "endChar": 21
+      },
+      "revId": "9d7d9f77ede86d48bb33b689e317849d20ca00d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
