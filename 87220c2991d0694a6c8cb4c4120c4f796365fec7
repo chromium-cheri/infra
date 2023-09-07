@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592cdc6f_85260494",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut_repairer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-07T13:55:32Z",
+      "side": 1,
+      "message": "that makes sense to me, nice catch. we can probably try to use `CommandContext` wherever possible in `common` and RPC code with that reasoning",
+      "parentUuid": "42929735_c0a23352",
+      "revId": "87220c2991d0694a6c8cb4c4120c4f796365fec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dcc38ba_62315d6c",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Thank you, I will change it.",
       "parentUuid": "4dcc38ba_62315d6c",
+      "revId": "87220c2991d0694a6c8cb4c4120c4f796365fec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0535435_c85d66bb",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/repair_dut_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-07T13:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82a0461_38f73b24",
       "revId": "87220c2991d0694a6c8cb4c4120c4f796365fec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
