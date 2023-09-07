@@ -330,6 +330,24 @@
       "parentUuid": "82fdd79e_652297bd",
       "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c70738_f3c94305",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-07T07:13:54Z",
+      "side": 1,
+      "message": "If we really take care of such case, it is better to wait of upload somewhere?",
+      "parentUuid": "6482ce3d_73284511",
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
