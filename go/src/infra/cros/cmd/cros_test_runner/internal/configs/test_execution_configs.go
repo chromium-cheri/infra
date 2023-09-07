@@ -59,7 +59,7 @@ func (trv2cfg *Trv2ExecutionConfig) GenerateConfig(ctx context.Context) error {
 
 	switch configType := trv2cfg.GetConfigType(); configType {
 	case HwTestExecutionConfigType:
-		trv2cfg.Configs = GenerateHwConfigs(ctx, trv2cfg.cftStepsConfig.GetHwTestConfig())
+		trv2cfg.Configs = GenerateHwConfigs(ctx, trv2cfg.cftStepsConfig.GetHwTestConfig(), trv2cfg.StateKeeper.(*data.HwTestStateKeeper).CrosTestRunnerRequest)
 	case LocalTestExecutionConfigType:
 		trv2cfg.Configs = GenerateLocalConfigs(ctx, trv2cfg.StateKeeper.(*data.LocalTestStateKeeper))
 	case PreLocalTestExecutionConfigType:
