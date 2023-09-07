@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ce8960_7119450b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_executors/container_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "what is this for? Has there been cases when the step is not visible in the build?",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 14
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af35b7b_5b1d9b01",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "this seems to be lost in the new flow. Don\u0027t we need this anymore?",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 6
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbe9142_a1992018",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "do we need these anymore?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 72
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bb8b38_b7284352",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "Let\u0027s do a cleanup cl to clean these up later",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220d6989_cabec36f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "in another cl let\u0027s try to create common funcs to share code as much as possible between these 2 execution flow.",
+      "range": {
+        "startLine": 162,
+        "startChar": 5,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516981dc_869cecc8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "Let\u0027s create a new file in common package \u0027injectables_keys\u0027 and store everything there as const. Then the usage of these keys will be less error-prone.",
+      "range": {
+        "startLine": 219,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 38
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1866f441_e5fc72e1",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_provision_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "if this is a proto field lets getify it",
+      "range": {
+        "startLine": 126,
+        "startChar": 41,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a82a3a8_bbf3eb03",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-09-07T19:08:28Z",
+      "side": 1,
+      "message": "lets create a new test case where v2 input is not nil",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "019469054bb2c0a796a51c1fbc754c8034a6f19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
