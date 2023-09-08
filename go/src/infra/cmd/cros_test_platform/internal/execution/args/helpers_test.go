@@ -142,3 +142,10 @@ func setSecondaryDevice(p *test_platform.Request_Params, board, model, cros_buil
 func setRunViaCft(p *test_platform.Request_Params, run_via_cft bool) {
 	p.RunViaCft = run_via_cft
 }
+
+func setTestUploadVisibility(p *test_platform.Request_Params, mode test_platform.Request_Params_ResultsUploadConfig_TestResultsUploadVisibility) {
+	if p.Results == nil {
+		p.Results = &test_platform.Request_Params_ResultsUploadConfig{}
+	}
+	p.Results.Mode = mode
+}
