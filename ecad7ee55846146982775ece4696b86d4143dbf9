@@ -56,6 +56,30 @@
       },
       "revId": "ecad7ee55846146982775ece4696b86d4143dbf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81781421_984591bb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-08T20:53:21Z",
+      "side": 1,
+      "message": "Is there a risk that ModemInfo is null and we could panic if, for example, a mismatched proto didn\u0027t populate the field?",
+      "parentUuid": "039249cb_d5b356ff",
+      "range": {
+        "startLine": 1980,
+        "startChar": 1,
+        "endLine": 1986,
+        "endChar": 2
+      },
+      "revId": "ecad7ee55846146982775ece4696b86d4143dbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
