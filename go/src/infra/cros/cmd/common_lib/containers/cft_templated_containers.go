@@ -9,6 +9,13 @@ import (
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 )
 
+func NewAndroidProvisionTemplatedContainer(
+	containerImage string,
+	ctr *crostoolrunner.CrosToolRunner) interfaces.ContainerInterface {
+
+	return NewContainer(AndroidProvisionTemplatedContainerType, "android-provision", containerImage, ctr, true)
+}
+
 func NewCrosDutTemplatedContainer(
 	containerImage string,
 	ctr *crostoolrunner.CrosToolRunner) interfaces.ContainerInterface {

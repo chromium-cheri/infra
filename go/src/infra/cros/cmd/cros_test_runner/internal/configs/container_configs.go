@@ -56,6 +56,13 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 	key := containers.GetContainerImageKeyFromContainerType(contType)
 	// Get container based on container type.
 	switch contType {
+	case containers.AndroidProvisionTemplatedContainerType:
+		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+		}
+		cont = containers.NewAndroidProvisionTemplatedContainer(containerImage, cfg.Ctr)
+
 	case containers.CrosDutTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
