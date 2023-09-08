@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73e8739_f65a0677",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-08T17:35:02Z",
+      "side": 1,
+      "message": "Yes, we just want to run a single time. It\u0027s a HW property that we\u0027re checking so the actual value shouldn\u0027t change. Initially we will trigger the action as part of a custom plan for DUTs with missing/mismatched labels in swarming, but might move to part of repair later if we need.",
+      "parentUuid": "113bb902_c1a44a75",
+      "range": {
+        "startLine": 1339,
+        "startChar": 3,
+        "endLine": 1339,
+        "endChar": 35
+      },
+      "revId": "96a7524f5f451d827e03da69498577458144c514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6782a3_91328a35",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "171aacef_ff11961d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-08T17:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6782a3_91328a35",
+      "range": {
+        "startLine": 1340,
+        "startChar": 3,
+        "endLine": 1342,
+        "endChar": 5
+      },
+      "revId": "96a7524f5f451d827e03da69498577458144c514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52addfbe_a7982036",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-09-07T16:17:54Z",
       "side": 1,
       "message": "please log error as debug message to understand if something going wrong.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "96a7524f5f451d827e03da69498577458144c514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295b356f_d24e59d0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-08T17:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52addfbe_a7982036",
       "range": {
         "startLine": 40,
         "startChar": 4,
