@@ -235,7 +235,7 @@ func FindMostStableBuild(ctx context.Context, moblabClient MoblabClient, board s
 		return nil, err
 	}
 	milestone := strings.Split(resp.GetBuild().GetMilestone(), "/")[1]
-	os := "R" + milestone + "-" + resp.Build.GetBuildVersion()
+	os := fmt.Sprintf("%s-release/R%s-%s", board, milestone, resp.Build.GetBuildVersion())
 	fw := resp.Build.GetRwFirmwareVersion()
 
 	listMilestonesRequest := &moblabpb.ListBuildsRequest{
