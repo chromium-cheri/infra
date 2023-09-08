@@ -52,6 +52,24 @@
       "parentUuid": "fe491b14_12dbfe66",
       "revId": "9233890f3e622c5bab69b92f4aa882a38e40bdfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238bafbb_576a89ff",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-09-08T04:59:38Z",
+      "side": 1,
+      "message": "`weighted (by number of runs) sum of average`",
+      "parentUuid": "aeba0b02_b070ffbd",
+      "revId": "9233890f3e622c5bab69b92f4aa882a38e40bdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
