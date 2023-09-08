@@ -348,6 +348,24 @@
       "parentUuid": "6482ce3d_73284511",
       "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e49b6e_2c19984e",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-08T00:01:40Z",
+      "side": 1,
+      "message": "fullUpload logs n and m\n\nI think it may not need to wait. it may cause build fail at worst case, but it would rarely happen when root digest exists in CAS.",
+      "parentUuid": "e4c70738_f3c94305",
+      "revId": "92e22f3519a6f356fda0a75631c20b1f378348d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
