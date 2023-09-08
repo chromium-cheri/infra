@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34f6d90_2d0c789a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-09-08T04:21:47Z",
+      "side": 1,
+      "message": "pref concept seems confusing?\n\nI understand the rule priority concept is described in initGlobals but I don\u0027t understand what this number is supposed to indicate? Why does rulePref return len(gnTargetsRulePrefs) if the rule is not found instead of eg -1?",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "e974c1890d4ca01767315cb8224275f06a0db067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
