@@ -45,6 +45,52 @@
       },
       "revId": "e974c1890d4ca01767315cb8224275f06a0db067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a868b43_b41cee5c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-08T05:15:54Z",
+      "side": 1,
+      "message": "Is this inference GN or Chromium specific?",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 20
+      },
+      "revId": "e974c1890d4ca01767315cb8224275f06a0db067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21422969_73357abe",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-08T05:15:54Z",
+      "side": 1,
+      "message": "Can you also add real examples?",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 51
+      },
+      "revId": "e974c1890d4ca01767315cb8224275f06a0db067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
