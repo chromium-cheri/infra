@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed283901_b4f474d3",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-08T08:15:49Z",
+      "side": 1,
+      "message": "GN has any preference, but my heuristics is that\n\n gn creates phony rule for final artifacts of the rule.\n gn would create stamp rule for action/group rule.\n gn would include dependency as input for link/alink/solink rule. link would depends on solink/alink.\n \nso,\n phony is most closest to gn target.\n stamp is next.\n alink/solink would be closer than link.",
+      "parentUuid": "73a52cbc_991593e0",
+      "range": {
+        "startLine": 232,
+        "startChar": 48,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "c1b980dfa7fbfdd77d885342a7975225536342f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eec4921_a4bac9a5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-08T07:34:32Z",
       "side": 1,
       "message": "Just curious, how many gn tagets does Chromium have now? \nDoes it take long time to compute all?",
+      "range": {
+        "startLine": 294,
+        "startChar": 43,
+        "endLine": 294,
+        "endChar": 53
+      },
+      "revId": "c1b980dfa7fbfdd77d885342a7975225536342f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2184de1_8a2cd54b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-08T08:15:49Z",
+      "side": 1,
+      "message": "gn_targets\u003d19173 edges\u003d93064 in 72.262811ms",
+      "parentUuid": "8eec4921_a4bac9a5",
       "range": {
         "startLine": 294,
         "startChar": 43,
