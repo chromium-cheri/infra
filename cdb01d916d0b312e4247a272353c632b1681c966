@@ -22,6 +22,29 @@
       },
       "revId": "cdb01d916d0b312e4247a272353c632b1681c966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1beee94_63d0e95c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-09-08T21:22:23Z",
+      "side": 1,
+      "message": "Change this accordingly with https://chrome-internal-review.googlesource.com/c/chromeos/chromeos-admin/+/6437330, it should contain only bucket\n\nGCS_IMAGE_STORAGE_SERVER env is only used by Satlab, so for mainlab this env var is not set. Please make sure if Env is not set, then set this to default.",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 56
+      },
+      "revId": "cdb01d916d0b312e4247a272353c632b1681c966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
