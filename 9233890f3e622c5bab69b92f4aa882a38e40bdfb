@@ -70,6 +70,24 @@
       "parentUuid": "aeba0b02_b070ffbd",
       "revId": "9233890f3e622c5bab69b92f4aa882a38e40bdfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cf0fe7_44a59982",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-08T14:28:19Z",
+      "side": 1,
+      "message": "Okay. updated!",
+      "parentUuid": "238bafbb_576a89ff",
+      "revId": "9233890f3e622c5bab69b92f4aa882a38e40bdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
