@@ -7,6 +7,7 @@ package cros
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -16,11 +17,9 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
-const (
-	// gsCrOSImageBucket is the base URL for the Google Storage bucket for
-	// ChromeOS image archives.
-	gsCrOSImageBucket = "gs://chromeos-image-archive"
-)
+// gsCrOSImageBucket is the base URL for the Google Storage bucket for
+// ChromeOS image archives.
+var gsCrOSImageBucket string
 
 // updateProvisionedInfoExec updated provision info.
 // Data which included:
@@ -53,5 +52,9 @@ func updateProvisionedInfoExec(ctx context.Context, info *execs.ExecInfo) error 
 }
 
 func init() {
+	gsCrOSImageBucket = fmt.Sprintf("gs://%s", os.Getenv("DRONE_AGENT_GCS_IMAGE_STORAGE_SERVER"))
+	if gsCrOSImageBucket == "" {
+		gsCrOSImageBucket = "gs://chromeos-image-archive"
+	}
 	execs.Register("cros_update_provision_info", updateProvisionedInfoExec)
 }
