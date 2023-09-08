@@ -30,6 +30,7 @@ var CtrStartAsync_CtrExecutor = &common_configs.CommandExecutorPairedConfig{Comm
 var CtrStop_CtrExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.CtrServiceStopCmdType, ExecutorType: common_executors.CtrExecutorType}
 var GcloudAuth_CtrExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.GcloudAuthCmdType, ExecutorType: common_executors.CtrExecutorType}
 var DutServerStart_CrosDutExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.DutServiceStartCmdType, ExecutorType: executors.CrosDutExecutorType}
+var AndroidProvisionServerStart_AndroidProvisionExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.AndroidProvisionServiceStartCmdType, ExecutorType: executors.AndroidProvisionExecutorType}
 var ProvisionServerStart_CrosProvisionExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.ProvisionServiceStartCmdType, ExecutorType: executors.CrosProvisionExecutorType}
 var ProvisionInstall_CrosProvisionExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.ProvisonInstallCmdType, ExecutorType: executors.CrosProvisionExecutorType}
 var TestServerStart_CrosTestExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.TestServiceStartCmdType, ExecutorType: executors.CrosTestExecutorType}
@@ -92,15 +93,15 @@ func GetCmdExecPair(pair_base *common_configs.CommandExecutorPairedConfig, requi
 }
 
 // GenerateHwConfigs generates hw tests execution for lab environment.
-func GenerateHwConfigs(ctx context.Context, cftHwStepsConfig *tpcommon.HwTestConfig) *common_configs.Configs {
-	platform := common.GetBotProvider()
-	return hwConfigsForPlatform(cftHwStepsConfig, platform)
+func GenerateHwConfigs(ctx context.Context, cftHwStepsConfig *tpcommon.HwTestConfig, isAndroidProvisionRequired bool) *common_configs.Configs {
+	//platform := common.GetBotProvider()
+	return hwConfigsForPlatform(cftHwStepsConfig, common.BotProviderUnknown, isAndroidProvisionRequired)
 }
 
 // hwConfigsForPlatform generates platform-specific configs.
 // GCE platform will get configs for VM test on GCE.
 // Non-GCE platforms (Drone and Unknown) will get configs for HW test on Drone.
-func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, platform common.SwarmingBotProvider) *common_configs.Configs {
+func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, platform common.SwarmingBotProvider, isAndroidProvisionRequired bool) *common_configs.Configs {
 	// Overwrite configs that don't apply to VM test
 	if platform == common.BotProviderGce {
 		if cftHwStepsConfig == nil {
@@ -120,14 +121,14 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, platform comm
 		InputValidation_NoExecutor,
 		ParseEnvInfo_NoExecutor)
 
-	// Dut topology commands
-	if !cftHwStepsConfig.GetSkipLoadingDutTopology() {
-		mainConfigs = append(mainConfigs,
-			InvServiceStart_InvExecutor,
-			LoadDutTopology_InvExecutor,
-			InvServiceStop_InvExecutor,
-			ParseDutTopology_NoExecutor)
-	}
+	// // Dut topology commands
+	// if !cftHwStepsConfig.GetSkipLoadingDutTopology() {
+	// 	mainConfigs = append(mainConfigs,
+	// 		InvServiceStart_InvExecutor,
+	// 		LoadDutTopology_InvExecutor,
+	// 		InvServiceStop_InvExecutor,
+	// 		ParseDutTopology_NoExecutor)
+	// }
 
 	// Start CTR and gcloud auth commands
 	mainConfigs = append(mainConfigs,
@@ -145,16 +146,20 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, platform comm
 				DutVmCacheServerStart_CacheServerExecutor,
 				DutServiceStart_CrosDutVmExecutor)
 		} else {
-			mainConfigs = append(mainConfigs,
-				DutServerStart_CrosDutExecutor)
+			// mainConfigs = append(mainConfigs,
+			// 	DutServerStart_CrosDutExecutor)
 		}
 	}
 
 	// Provision commands
 	if !cftHwStepsConfig.GetSkipProvision() {
-		mainConfigs = append(mainConfigs,
-			ProvisionServerStart_CrosProvisionExecutor,
-			ProvisionInstall_CrosProvisionExecutor)
+		// mainConfigs = append(mainConfigs,
+		// 	ProvisionServerStart_CrosProvisionExecutor,
+		// 	ProvisionInstall_CrosProvisionExecutor)
+		if isAndroidProvisionRequired {
+			mainConfigs = append(mainConfigs,
+				AndroidProvisionServerStart_AndroidProvisionExecutor)
+		}
 	}
 
 	// Test execution commands

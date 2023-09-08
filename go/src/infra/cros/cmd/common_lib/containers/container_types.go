@@ -10,6 +10,7 @@ import "infra/cros/cmd/common_lib/interfaces"
 const (
 	// For testing purposes only
 	UnsupportedContainerType               interfaces.ContainerType = "UnsupportedContainer"
+	AndroidProvisionTemplatedContainerType interfaces.ContainerType = "AndroidProvisionTemplatedContainer"
 	CacheServerTemplatedContainerType      interfaces.ContainerType = "CacheServerTemplatedContainer"
 	CrosProvisionTemplatedContainerType    interfaces.ContainerType = "CrosProvisionTemplatedContainer"
 	CrosVMProvisionTemplatedContainerType  interfaces.ContainerType = "CrosVMProvisionTemplatedContainer"
@@ -27,6 +28,8 @@ func GetContainerImageKeyFromContainerType(containerType interfaces.ContainerTyp
 	switch containerType {
 	case UnsupportedContainerType:
 		return ""
+	case AndroidProvisionTemplatedContainerType:
+		return "android-provision"
 	case CacheServerTemplatedContainerType:
 		return "cache-server"
 	case CrosProvisionTemplatedContainerType:
