@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daba3612_c330a399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-08T23:26:42Z",
+      "side": 1,
+      "message": "Note: I suspect 32 bit windows will be borked... but also I don\u0027t think we care? I can\u0027t find evidence that we have any 32bit machines in the fleet which run recipes.",
+      "revId": "fc5c0abe61ea2aa2c5d7eef9378c2fe99885ac5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
