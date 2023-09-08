@@ -9,8 +9,11 @@ test.each([
   ['987654', '11d 10h'],
   ['10000', '2h 46m'],
   ['500', '8m 20s'],
-  ['0', '0.0s'],
-  ['1', '1.0s'],
+  ['0', '0s'],
+  ['1', '1s'],
+  ['.056', '0.06s'],
+  ['.0000566', '<0.01s'],
+  ['62.2', '1m 2s'],
 ])('.formatTime(%p, %p)', (seconds, expected) => {
   expect(formatTime(Number(seconds))).toBe(expected);
 });

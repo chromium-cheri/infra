@@ -22,9 +22,18 @@ export function formatTime(seconds: number) {
     result += ` ${min.toFixed(0)}m`;
   }
 
-  const sec = Math.floor(seconds % 60);
+  const sec = seconds % 60;
   if (hour < 1) {
-    result += ` ${sec.toPrecision(2)}s`;
+    if (sec === 0) {
+      result += '0';
+    } else if (sec < 0.01) {
+      result += ' <0.01';
+    } else if (sec % 1 != 0 && min < 1) {
+      result += ` ${sec.toFixed(2)}`;
+    } else {
+      result += ` ${sec.toFixed(0)}`
+    }
+    result += 's';
   }
 
   return result.trimStart();
