@@ -81,6 +81,13 @@ func (cfg *ContainerConfig) GetContainer(contType interfaces.ContainerType) (int
 		}
 		cont = containers.NewCrosTestTemplatedContainer(containerImage, cfg.Ctr)
 
+	case containers.AndroidProvisionTemplatedContainerType:
+		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+		}
+		cont = containers.NewGenericTemplatedContainer(containerImage, "android-provision", cfg.Ctr)
+
 	case containers.CrosTestFinderTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {

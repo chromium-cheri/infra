@@ -67,5 +67,5 @@ func NewGenericTemplatedContainer(
 	containerImage string,
 	ctr *crostoolrunner.CrosToolRunner) interfaces.ContainerInterface {
 
-	return NewContainer(CacheServerTemplatedContainerType, namePrefix, containerImage, ctr, true)
+	return NewContainer(AndroidProvisionTemplatedContainerType, namePrefix, containerImage, ctr, true)
 }

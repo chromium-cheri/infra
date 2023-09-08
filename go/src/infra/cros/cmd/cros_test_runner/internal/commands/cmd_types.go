@@ -48,12 +48,14 @@ const (
 	DutVmCacheServerStartCmdType interfaces.CommandType = "DutVmCacheServerStart"
 
 	// Provision service related commands
-	ProvisionServiceStartCmdType   interfaces.CommandType = "ProvisionServiceStart"
-	ProvisonInstallCmdType         interfaces.CommandType = "ProvisonInstall"
-	VMProvisionServiceStartCmdType interfaces.CommandType = "VMProvisionServiceStart"
-	VMProvisionLeaseCmdType        interfaces.CommandType = "VMProvisionLease"
-	VMProvisionReleaseCmdType      interfaces.CommandType = "VMProvisionRelease"
-	GenericProvisionCmdType        interfaces.CommandType = "GenericProvision"
+
+	AndroidProvisionServiceStartCmdType interfaces.CommandType = "AndroidProvisionServiceStart"
+	ProvisionServiceStartCmdType        interfaces.CommandType = "ProvisionServiceStart"
+	ProvisonInstallCmdType              interfaces.CommandType = "ProvisonInstall"
+	VMProvisionServiceStartCmdType      interfaces.CommandType = "VMProvisionServiceStart"
+	VMProvisionLeaseCmdType             interfaces.CommandType = "VMProvisionLease"
+	VMProvisionReleaseCmdType           interfaces.CommandType = "VMProvisionRelease"
+	GenericProvisionCmdType             interfaces.CommandType = "GenericProvision"
 
 	// Test Finder service related commands
 	TestFinderServiceStartCmdType interfaces.CommandType = "TestFinderServiceStart"
