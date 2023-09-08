@@ -7,6 +7,7 @@ package cros
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -16,10 +17,10 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
-const (
+var (
 	// gsCrOSImageBucket is the base URL for the Google Storage bucket for
 	// ChromeOS image archives.
-	gsCrOSImageBucket = "gs://chromeos-image-archive"
+	gsCrOSImageBucket = os.Getenv("GCS_IMAGE_STORAGE_SERVER")
 )
 
 // updateProvisionedInfoExec updated provision info.
