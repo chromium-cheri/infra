@@ -47,6 +47,32 @@ type globals struct {
 	accumulates    map[string][]string
 	caseSensitives map[string][]string
 	phony          map[string]bool
+
+	// edge will be associated with the gn target.
+	gnTargets map[*ninjautil.Edge]gnTarget
+}
+
+type gnTarget struct {
+	target string
+	rule   string
+	pref   int
+}
+
+var gnTargetsRulePrefs = []string{"phony", "stamp", "solink", "alink", "link"}
+
+func rulePref(rule string) int {
+	r := strings.Split(rule, "_")
+	rule = r[len(r)-1]
+	for i, p := range gnTargetsRulePrefs {
+		if p == rule {
+			return i
+		}
+	}
+	return len(gnTargetsRulePrefs)
+}
+
+func (g gnTarget) String() string {
+	return g.target
 }
 
 // NewGraph creates new Graph from fname (usually "build.ninja") with stepConfig.
@@ -90,6 +116,7 @@ func NewGraph(ctx context.Context, fname string, config *buildconfig.Config, p *
 			accumulates:    make(map[string][]string),
 			caseSensitives: make(map[string][]string),
 			phony:          make(map[string]bool),
+			gnTargets:      make(map[*ninjautil.Edge]gnTarget),
 		},
 	}
 	err = graph.UpdateFilegroups(ctx)
@@ -176,12 +203,82 @@ func (g *Graph) load(ctx context.Context) error {
 	return nil
 }
 
-func (g *Graph) initGlobals() {
+func (g *Graph) initGlobals(ctx context.Context) {
 	// initialize caseSensitives.
 	for _, f := range g.globals.stepConfig.CaseSensitiveInputs {
 		cif := strings.ToLower(f)
 		g.globals.caseSensitives[cif] = append(g.globals.caseSensitives[cif], f)
 	}
+
+	// infer gn target.
+	// gn target will be node that is phony target and contains ":"
+	// in its name.
+	// e.g.
+	//
+	//   build x$:y: phony target  # x:y is gn target.
+	//   build target: <rule> <inputs> | .. # gn_target = "x:y"
+	//
+	// A edge generating the `target` will have gn target `x:y`.
+	// Also explicit inputs of the edge also have the gn target.
+	//
+	// If there are several paths from gn targets, choose based on
+	// rule's preference.
+	//
+	// e.g.
+	//   build a$:b: phony target.stamp
+	//   build target.stamp: stamp input1 .. # gn_target = "a:b"
+	//
+	//   build a$:c: phony target
+	//   build target: link input1  # gn_target = "a:c"
+	//
+	//   build input1: action yyy   # "a:b" or "a:c" ?
+	//
+	// stamp for target.stamp: gn target = a:b
+	// action for input1:      gn target = a:b (prefer stamp over link)
+	// link for target:        gn target = a:c
+	nGNTargets := 0
+	for _, p := range g.nstate.PhonyNodes() {
+		target := p.Path()
+		if !strings.Contains(target, ":") {
+			continue
+		}
+		e, ok := p.InEdge()
+		if !ok {
+			continue
+		}
+		nGNTargets++
+		// gnTarget's phony inputs will use the gn target.
+		for _, n := range e.Ins() {
+			ne, ok := n.InEdge()
+			if !ok {
+				continue
+			}
+			g.globals.gnTargets[ne] = gnTarget{
+				target: target,
+				rule:   "phony",
+				pref:   0,
+			}
+
+			rule := ne.Rule().Name()
+			pref := rulePref(rule)
+			for _, cn := range ne.Ins() {
+				ce, ok := cn.InEdge()
+				if !ok {
+					continue
+				}
+				gt, ok := g.globals.gnTargets[ce]
+				if ok && gt.pref <= pref {
+					continue
+				}
+				g.globals.gnTargets[ce] = gnTarget{
+					target: target,
+					rule:   rule,
+					pref:   pref,
+				}
+			}
+		}
+	}
+	clog.Infof(ctx, "gn_targets=%d edges=%d", nGNTargets, len(g.globals.gnTargets))
 }
 
 func (g *Graph) init(ctx context.Context) error {
@@ -191,7 +288,7 @@ func (g *Graph) init(ctx context.Context) error {
 			g.initErr = err
 			return
 		}
-		g.initGlobals()
+		g.initGlobals(ctx)
 	})
 	return g.initErr
 }
