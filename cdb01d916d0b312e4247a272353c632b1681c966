@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34199a69_ca81ad42",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-09-08T21:22:03Z",
+      "side": 1,
+      "message": "We want to keep a default value here for the mainlab.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "cdb01d916d0b312e4247a272353c632b1681c966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
