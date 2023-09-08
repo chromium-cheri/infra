@@ -16,6 +16,24 @@
       "message": "I wonder if it\u0027s better to do it this way, or rather default the test_name to test_id on materialization. I feel like it adds a bunch of gotchas when writing SQL that don\u0027t need to be there.",
       "revId": "29f6674ed73a627f051d197b1f7295ce2cba9c58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ee7413_e7de0313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-09-08T18:49:42Z",
+      "side": 1,
+      "message": "Yeah I really wanted to avoid another backfill but you\u0027re right. Opened https://crrev.com/c/4854221",
+      "parentUuid": "e683f3b3_58ea6051",
+      "revId": "29f6674ed73a627f051d197b1f7295ce2cba9c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
