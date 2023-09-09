@@ -62,10 +62,9 @@ func NewCrosPublishTemplatedContainer(
 	return NewContainer(contType, "cros-publish", containerImage, ctr, true)
 }
 
-func NewGenericTemplatedContainer(
-	namePrefix string,
+func NewAndroidProvisionTemplatedContainer(
 	containerImage string,
 	ctr *crostoolrunner.CrosToolRunner) interfaces.ContainerInterface {
 
-	return NewContainer(CacheServerTemplatedContainerType, namePrefix, containerImage, ctr, true)
+	return NewContainer(AndroidProvisionTemplatedContainerType, "android-provision", containerImage, ctr, true)
 }

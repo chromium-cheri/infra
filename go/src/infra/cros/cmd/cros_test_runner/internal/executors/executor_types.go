@@ -10,6 +10,7 @@ import (
 
 // All supported executor types.
 const (
+	AndroidProvisionExecutorType interfaces.ExecutorType = "AndroidProvisionExecutor"
 	InvServiceExecutorType       interfaces.ExecutorType = "InvServiceExecutor"
 	CacheServerExecutorType      interfaces.ExecutorType = "CacheServerExecutor"
 	CrosDutExecutorType          interfaces.ExecutorType = "CrosDutExecutor"
