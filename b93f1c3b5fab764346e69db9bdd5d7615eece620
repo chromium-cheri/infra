@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663366d0_5ae73545",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-09-09T22:17:20Z",
+      "side": 1,
+      "message": "When DRONE_AGENT_GCS_IMAGE_STORAGE_SERVER is not set, gsCrOSImageBucket will still be set to gs://%s and this condition will never pass.\n\nMay be something like below?\ngcsBucket :\u003d os.Getenv(\"DRONE_AGENT_GCS_IMAGE_STORAGE_SERVER\")\nif gcsBucket \u003d\u003d \"\" {\n   gsCrOSImageBucket \u003d \"gs://chromeos-image-archive\"\n} else {\n    gsCrOSImageBucket \u003d fmt.Sprintf(\"gs://%s\",gcsBucket)\n}",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "b93f1c3b5fab764346e69db9bdd5d7615eece620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
