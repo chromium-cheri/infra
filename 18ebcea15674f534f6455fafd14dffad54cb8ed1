@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "18ebcea15674f534f6455fafd14dffad54cb8ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3d36f0_edc95903",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/utils/formatUtils.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-09-11T22:27:10Z",
+      "side": 1,
+      "message": "There\u0027s a couple of cases that are causing issues and not being adequately handled. For example, I\u0027m pretty sure that 1d 2h 5m 5s is being shown as \"1d 2h 5s\" which is wrong.\n\nThis test could be structured slightly differently. Something like:\n\n```\nconst M \u003d 60;\nconst H \u003d 60 * M;\nconst D \u003d 24 * H;\n\ntest.each([\n  [(11 * D + 10 * H).toString(), \u002711d 10h\u0027],\n  [(2 * H + 46 * M + 40).toString(), \u00272h 46m\u0027],\n  [(8 * M + 20).toString(), \u00278m 20s\u0027],\n```\n\nI\u0027m pretty sure something like:\n```\n  [(1 * D + 2 * H + 3 * M + 4), \u00271d 2h\u0027]\n```\nWill fail.",
+      "revId": "18ebcea15674f534f6455fafd14dffad54cb8ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
