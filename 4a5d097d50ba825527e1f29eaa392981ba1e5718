@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a57191_bf7145a2",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T04:19:09Z",
+      "side": 1,
+      "message": "drop `s` because this is an single event.",
+      "range": {
+        "startLine": 254,
+        "startChar": 15,
+        "endLine": 254,
+        "endChar": 16
+      },
+      "revId": "4a5d097d50ba825527e1f29eaa392981ba1e5718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
