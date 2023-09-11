@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c9e429_e31d4d84",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T01:28:56Z",
+      "side": 1,
+      "message": "This case doesn\u0027t return an error. Is it inconsistent with L1102-L1109?",
+      "range": {
+        "startLine": 1079,
+        "startChar": 3,
+        "endLine": 1079,
+        "endChar": 13
+      },
+      "revId": "5292b496da65c62878d13f4526b9b2f32cadbdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a6e775_dba8798d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T01:28:56Z",
+      "side": 1,
+      "message": "It seems like always returning the error if it\u0027s dir. Is it expected?\nWhen `err` at L1101 isn\u0027t nil, does it also return an error?",
+      "range": {
+        "startLine": 1102,
+        "startChar": 2,
+        "endLine": 1110,
+        "endChar": 3
+      },
+      "revId": "5292b496da65c62878d13f4526b9b2f32cadbdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
