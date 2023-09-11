@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ea4eb4_58692baa",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/cft_templated_containers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-11T13:53:54Z",
+      "side": 1,
+      "message": "This shouldn\u0027t change from the GenericTemplatedContainer. You can just pass in \"android-provision\" as the namePrefix argument. But the type going into `NewContainer` should be GenericTemplatedContainerType, since we\u0027re passing in a GenericTemplate to cros-tool-runner",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "b61b0b8ab0dc8e6bba7bf6f3bcbedb369c3d572a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e880af9d_dc999347",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-11T13:53:54Z",
+      "side": 1,
+      "message": "Is this supposed to be generating with VMs?",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "b61b0b8ab0dc8e6bba7bf6f3bcbedb369c3d572a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dff949e_7d3bcff1",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/test_execution_configs_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-11T13:53:54Z",
+      "side": 1,
+      "message": "While this check is valid, we should use a switch statement against `provisionMetadata.(type)` rather than comparing to a string representation of the typeUrl",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "b61b0b8ab0dc8e6bba7bf6f3bcbedb369c3d572a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1672dfcb_fdf33629",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/android_provision_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-11T13:53:54Z",
+      "side": 1,
+      "message": "Android-provision is sending its log.txt to /tmp/provision\n```suggestion\n\t\t\tDockerArtifactDir: \"/tmp/provision\",\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 23,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "b61b0b8ab0dc8e6bba7bf6f3bcbedb369c3d572a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
