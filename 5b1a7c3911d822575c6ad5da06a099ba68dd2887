@@ -52,6 +52,24 @@
       "parentUuid": "9c9fda70_0e14c423",
       "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcd7412_a4163c6d",
+        "filename": "go/src/infra/appengine/test-resources/sql/validation/total_runtime_swarming_time_corr.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-09-11T19:49:59Z",
+      "side": 1,
+      "message": "I created this dashboard to validate data https://dashboards.corp.google.com/edit/_ec8af1d8_7f64_492c_bc53_fd91db80d476 Going to close this CL",
+      "parentUuid": "fa07a4a9_a7184e24",
+      "revId": "5b1a7c3911d822575c6ad5da06a099ba68dd2887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
