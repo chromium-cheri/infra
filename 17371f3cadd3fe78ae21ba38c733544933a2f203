@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "668f9d4f_6481dc9c",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-11T04:18:48Z",
+      "side": 1,
+      "message": "RunTime is duration for local execution / remote execution call.\n\nDuration is full duration of the step in siso (including preproc, waiting resources etc)",
+      "parentUuid": "5ebee102_74159ef0",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 40
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a5b0c0_fe5a34f3",
@@ -131,6 +155,30 @@
       "writtenOn": "2023-09-11T04:16:13Z",
       "side": 1,
       "message": "Why does this need to be different from `ActionStartTime`?",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 58
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fd71c6_e9bd6291",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-11T04:18:48Z",
+      "side": 1,
+      "message": "step duration starts since after this ready+start.\n\nActionStartTime would be in middle in the Duration",
+      "parentUuid": "02a5b0c0_fe5a34f3",
       "range": {
         "startLine": 121,
         "startChar": 11,
