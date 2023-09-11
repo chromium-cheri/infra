@@ -117,6 +117,30 @@
       },
       "revId": "5292b496da65c62878d13f4526b9b2f32cadbdb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f420b6ea_aac58ec4",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-11T05:12:17Z",
+      "side": 1,
+      "message": "probably, build rule / config should remove the dir hierarchy first before writing a file for such case.\n\nThis is the same if output is a directory.\ne.g.\nukai@ukago ...out/x/r % touch foo.cc                              \nukai@ukago ...out/x/r % rmdir foo.o\nukai@ukago ...out/x/r % touch foo.cc\nukai@ukago ...out/x/r % mkdir foo.o\nukai@ukago ...out/x/r % cat build.ninja\nrule cxx\n  command \u003d  ~/src/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang -c ${in} -o ${out}\n  description \u003d CXX ${out}\n\nbuild foo.o: cxx foo.cc\n  \nukai@ukago ...out/x/r % ~/src/chromium/src/third_party/ninja/ninja\n[1/1] CXX foo.o\nFAILED: foo.o                                 \n~/src/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang -c foo.cc -o foo.o\nerror: unable to open output file \u0027foo.o\u0027: \u0027Is a directory\u0027\n1 error generated.\nninja: build stopped: subcommand failed.\nukai@ukago ...out/x/r % ~/src/chromium/src/third_party/ninja/ninja\n[1/1] CXX foo.o\nFAILED: foo.o \n~/src/chromium/src/third_party/llvm-build/Release+Asserts/bin/clang -c foo.cc -o foo.o\nerror: unable to open output file \u0027foo.o\u0027: \u0027Is a directory\u0027\n1 error generated.\nninja: build stopped: subcommand failed.",
+      "parentUuid": "2218f332_ce9650be",
+      "range": {
+        "startLine": 1102,
+        "startChar": 2,
+        "endLine": 1110,
+        "endChar": 3
+      },
+      "revId": "5292b496da65c62878d13f4526b9b2f32cadbdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
