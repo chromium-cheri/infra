@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7af096_2e9ab49a",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-11T04:09:48Z",
+      "side": 1,
+      "message": "undersocre?",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b3ef0a_802eb7d4",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-11T04:09:48Z",
+      "side": 1,
+      "message": "what is the difference between run and step?",
+      "range": {
+        "startLine": 64,
+        "startChar": 93,
+        "endLine": 64,
+        "endChar": 106
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
