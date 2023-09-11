@@ -80,6 +80,30 @@
       },
       "revId": "ecad7ee55846146982775ece4696b86d4143dbf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02047c29_69b5dc6f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-11T21:05:14Z",
+      "side": 1,
+      "message": "no. resk as the code will be build with proto changes and if protos is not there then it will fail all tests.",
+      "parentUuid": "81781421_984591bb",
+      "range": {
+        "startLine": 1980,
+        "startChar": 1,
+        "endLine": 1986,
+        "endChar": 2
+      },
+      "revId": "ecad7ee55846146982775ece4696b86d4143dbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
