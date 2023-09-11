@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8c673d_1851194d",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-11T06:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef8123e_a66ad5f7",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "b77fe466f1ea795130796d998a60ebf5c0431317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4d933e_a28ea127",
