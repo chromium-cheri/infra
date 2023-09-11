@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86547ecd_24c7660c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-11T17:38:16Z",
+      "side": 1,
+      "message": "please keep init closer for variable",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "6af017c75adde7f9dde51508ac38283cc39bd5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e5ab5cd_2a71058f",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "writtenOn": "2023-09-08T23:23:05Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "4e5ab5cd_2a71058f",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "6af017c75adde7f9dde51508ac38283cc39bd5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3b997e_546cb756",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-11T17:38:16Z",
+      "side": 1,
+      "message": "+1 please add check and add gs if missed.",
       "parentUuid": "4e5ab5cd_2a71058f",
       "range": {
         "startLine": 55,
