@@ -22,6 +22,29 @@
       },
       "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f155c71d_3565f00b",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-11T09:16:55Z",
+      "side": 1,
+      "message": "Why do we need to use interface{} instead of actual type used in map key?",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
