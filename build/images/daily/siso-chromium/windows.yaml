@@ -1,0 +1,7 @@
+name: rbe/siso-chromium/windows
+extends: ../../rbe_base.yaml
+dockerfile: ../../../../rbe/images/siso-chromium/windows/Dockerfile
+deterministic: false
+
+cloudbuild:
+  builder: windows
