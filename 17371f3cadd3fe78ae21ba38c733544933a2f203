@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f68109cc_40438ee3",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-11T04:37:27Z",
+      "side": 1,
+      "message": "Could you add such explanation in flag description?",
+      "parentUuid": "a31bb5bc_2f687023",
+      "range": {
+        "startLine": 64,
+        "startChar": 93,
+        "endLine": 64,
+        "endChar": 106
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ebee102_74159ef0",
         "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
         "patchSetId": 5
