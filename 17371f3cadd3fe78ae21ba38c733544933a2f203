@@ -93,6 +93,52 @@
       },
       "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebee102_74159ef0",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T04:16:13Z",
+      "side": 1,
+      "message": "What is the difference of `RunTime` and `Duration`? duration for preprocess?\n\n```\n// Duration is the time it took for the action to do its job, measured\n// from start of work until it is completed.\n// It includes siso-overhead (preproc etc) and command executon\n// (RunTime).\n// for full build metric, it\u0027s duration to process all scheduled steps.\nDuration IntervalMetric `json:\"duration\"`\n```\n```\n// RunTime is the total duration of the action execution, including\n// overhead such as uploading / downloading files.\nRunTime IntervalMetric `json:\"run,omitempty\"`\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 40
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a5b0c0_fe5a34f3",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T04:16:13Z",
+      "side": 1,
+      "message": "Why does this need to be different from `ActionStartTime`?",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 58
+      },
+      "revId": "17371f3cadd3fe78ae21ba38c733544933a2f203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
