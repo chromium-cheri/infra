@@ -118269,17 +118269,6 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "Set state: ready",
-          "docs": [
-            "The action set devices with state ready for the testing."
-          ],
-          "exec_name": "dut_set_state",
-          "exec_args": [
-            "state:ready"
-          ],
-          "run_control": "RUN_ONCE"
-        },
-        {
           "name": "Update special device labels",
           "docs": [
             "Read special labels everytime as part of repair process."
@@ -129754,6 +129743,35 @@
           ],
           "exec_name": "dut_reset_state_reason",
           "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Set state: ready",
+          "docs": [
+            "The action set devices with state ready for the testing."
+          ],
+          "dependencies": [
+            {
+              "name": "All repair-requests resolved",
+              "docs": [
+                "Checks if all repair requests are resolved"
+              ],
+              "exec_name": "dut_has_no_repair_requests",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Reset DUT-state reason",
+              "docs": [
+                "Reset DUT-state-reason for good DUT as it becomes stale."
+              ],
+              "exec_name": "dut_reset_state_reason",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "exec_name": "dut_set_state",
+          "exec_args": [
+            "state:ready"
+          ],
+          "run_control": "RUN_ONCE"
         }
       ]
     },
