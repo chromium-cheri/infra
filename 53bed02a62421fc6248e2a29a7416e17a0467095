@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87088610_8b7ee518",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T04:41:28Z",
+      "side": 1,
+      "message": "Please add a reference to the original implementation because it has more comments.\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/HEAD/post_build_ninja_summary.py#228",
+      "revId": "53bed02a62421fc6248e2a29a7416e17a0467095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c9b711_9138ee7b",
+        "filename": "go/src/infra/build/siso/subcmd/metricscmd/summary.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T04:41:28Z",
+      "side": 1,
+      "message": "Can you compare the actual total duration vs the sum of the weighted duration? like this\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/HEAD/post_build_ninja_summary.py#272",
+      "revId": "53bed02a62421fc6248e2a29a7416e17a0467095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
