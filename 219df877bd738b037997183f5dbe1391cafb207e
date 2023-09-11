@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f146be_ae8fdf94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-11T23:30:06Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "219df877bd738b037997183f5dbe1391cafb207e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c96a6a_8462b1d5",
+        "filename": "3pp/win_adk_winpe/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-11T23:30:06Z",
+      "side": 1,
+      "message": "This may not be needed. Also is there ADK that can run on arm64?",
+      "range": {
+        "startLine": 2,
+        "startChar": 31,
+        "endLine": 2,
+        "endChar": 36
+      },
+      "revId": "219df877bd738b037997183f5dbe1391cafb207e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
