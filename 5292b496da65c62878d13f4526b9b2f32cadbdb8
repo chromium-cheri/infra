@@ -93,6 +93,30 @@
       },
       "revId": "5292b496da65c62878d13f4526b9b2f32cadbdb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2218f332_ce9650be",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-11T04:56:12Z",
+      "side": 1,
+      "message": "Ah, this is an error for a dir exists when writing a file to the same destination. \nShould `flush` remove the existing directory? Otherwise, Siso keeps failing?",
+      "parentUuid": "420ae8ad_bf2c7977",
+      "range": {
+        "startLine": 1102,
+        "startChar": 2,
+        "endLine": 1110,
+        "endChar": 3
+      },
+      "revId": "5292b496da65c62878d13f4526b9b2f32cadbdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
