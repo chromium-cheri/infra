@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b19b910_8f37ffc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-11T03:03:46Z",
+      "side": 1,
+      "message": "PTAL\n\nuse action_start_time and calculate weighted time as same as post_build_ninja_summary.py",
+      "revId": "e69a095f26b16caa7205f1dd50f84bd7a3494b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
