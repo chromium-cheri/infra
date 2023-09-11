@@ -101,6 +101,20 @@ func (cfg *CommandConfig) GetCommand(
 		}
 		cmd = commands.NewDutVmReleaseCmd(exec)
 
+	case commands.AndroidProvisionServiceStartCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = commands.NewAndroidProvisionServiceStartCmd(exec)
+
+	case commands.AndroidProvisionInstallCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = commands.NewAndroidProvisionInstallCmd(exec)
+
 	case commands.DutVmGetImageCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
