@@ -188,6 +188,30 @@
       },
       "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9d83f1_76503eaa",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-12T02:07:08Z",
+      "side": 1,
+      "message": "\u003e type assertion overhead is negligible.\n\nAck.",
+      "parentUuid": "15f9c5a9_ea2fe6b1",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
