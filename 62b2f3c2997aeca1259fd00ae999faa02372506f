@@ -16,6 +16,24 @@
       "message": "We still need to be compatible with go1.20 since large chunk of the code is deployed to appengine using go1.20 runtime. Switch to go1.21 was blocked on b/296947907 which was \"fixed\" just today. We need to wait until it is deployed, then switch GAE apps to go1.21 and then we can bump the version in go.mod.",
       "revId": "62b2f3c2997aeca1259fd00ae999faa02372506f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a045c54d_d19611c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-12T05:35:50Z",
+      "side": 1,
+      "message": "I see. Thank you for the reference. Will you handle the version when fix is deployed then?",
+      "parentUuid": "27f8bed3_983240bf",
+      "revId": "62b2f3c2997aeca1259fd00ae999faa02372506f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
