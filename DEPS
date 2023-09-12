@@ -33,7 +33,7 @@ deps = {
 
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "e34a8c8e14b1e37c570e6418e0743b08ff639198",
+     "ba00c95c43ea45bd64198bd8ccb73e28fb5ef203",
 
   # TODO(crbug.com/1415507): remove this once infra_superproject is in
   # OSS codesearch. In the meantime, no need to add a gitlink for this.
@@ -47,15 +47,15 @@ deps = {
 
   "go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "9a7990bdd14d0e14ac263d39878017041604a355",
+     "db2ee7abef67cdaf9cee4e8946810936cb82a09f",
 
   "go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
-     "ba4d9a9470216359aed4bade9cdc62fe48e89a10",
+     "6c5580d791c83b7ffa099a24a2148fd10f432a22",
 
   "go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "f7034a2dcc401a761354fe026d5707e1cf9a5277",
+     "38f0ea89ad666aea7bfc2afd16c61d523ef76e83",
 
   # Appengine third_party DEPS
   "appengine/third_party/bootstrap":
@@ -136,7 +136,7 @@ deps = {
       },
 
       {
-        'package': 'infra/3pp/tools/cloud-tasks-emulator/${{platform=linux-amd64}}',
+        'package': 'infra/3pp/tools/cloud-tasks-emulator/${{os=linux,mac}}-${{arch}}',
         'version': 'version:2@1.1.1',
       },
 

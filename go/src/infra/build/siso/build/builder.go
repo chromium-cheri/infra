@@ -370,7 +370,7 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		return err
 	}
 	b.plan = sched.plan
-	b.stats = sched.stats
+	b.stats = newStats(sched.total)
 
 	stat := b.Stats()
 	if stat.Total == 0 {
@@ -564,8 +564,6 @@ loop:
 				select {
 				case <-ctx.Done():
 				case errch <- err:
-				default:
-					clog.Warningf(ctx, "failed to send err channel: %v", err)
 				}
 			}()
 			defer done(nil)
@@ -594,6 +592,7 @@ loop:
 			step.metrics.Rule = step.def.RuleName()
 			step.metrics.Action = step.def.ActionName()
 			step.metrics.Output = step.def.Outputs()[0]
+			step.metrics.GNTarget = step.def.Binding("gn_target")
 			step.metrics.PrevStepID = step.prevStepID
 			step.metrics.PrevStepOut = step.prevStepOut
 			step.metrics.Ready = IntervalMetric(step.readyTime.Sub(b.start))
@@ -614,6 +613,9 @@ loop:
 			if next := step.def.Next(); next != nil {
 				span.SetAttr("next_id", step.def.Next().String())
 			}
+			if step.metrics.GNTarget != "" {
+				span.SetAttr("gn_target", step.metrics.GNTarget)
+			}
 			span.SetAttr("backtraces", stepBacktraces(step))
 			err = b.runStep(sctx, step)
 			st, ok := status.FromError(err)
@@ -633,7 +635,7 @@ loop:
 				step.metrics.Err = err != nil
 				b.recordMetrics(ctx, step.metrics)
 			}
-
+			b.stats.update(ctx, &step.metrics, step.def.IsPhony() || step.cmd.Pure)
 			select {
 			case <-ctx.Done():
 				return
@@ -919,7 +921,6 @@ func (b *Builder) phonyDone(ctx context.Context, step *Step) error {
 	if log.V(1) {
 		clog.Infof(ctx, "step phony %s", step)
 	}
-	b.stats.done(true)
 	b.plan.done(ctx, step, step.def.Outputs())
 	return nil
 }
@@ -961,7 +962,6 @@ func (b *Builder) done(ctx context.Context, step *Step) error {
 		}
 		outputs = append(outputs, out)
 	}
-	b.stats.done(step.cmd.Pure)
 	b.plan.done(ctx, step, outputs)
 	return nil
 }

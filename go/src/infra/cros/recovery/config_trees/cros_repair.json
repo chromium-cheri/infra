@@ -118269,17 +118269,6 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "Set state: ready",
-          "docs": [
-            "The action set devices with state ready for the testing."
-          ],
-          "exec_name": "dut_set_state",
-          "exec_args": [
-            "state:ready"
-          ],
-          "run_control": "RUN_ONCE"
-        },
-        {
           "name": "Update special device labels",
           "docs": [
             "Read special labels everytime as part of repair process."
@@ -129754,6 +129743,65 @@
           ],
           "exec_name": "dut_reset_state_reason",
           "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Servo is in WORKING state",
+          "docs": [
+            "Some pool requires servo on WORKING state.",
+            "This action does not have any recovery actions."
+          ],
+          "conditions": [
+            {
+              "name": "Pools require Servo in WORKING state",
+              "docs": [
+                "List of pools that require a good servo."
+              ],
+              "exec_name": "dut_is_in_pool",
+              "exec_args": [
+                "faft-cr50",
+                "faft-cr50-debug",
+                "faft-cr50-tot",
+                "faft-experimental",
+                "faft-test",
+                "satlab_faft"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "exec_name": "servo_match_state",
+          "exec_args": [
+            "state:WORKING"
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Set state: ready",
+          "docs": [
+            "The action set devices with state ready for the testing."
+          ],
+          "dependencies": [
+            {
+              "name": "All repair-requests resolved",
+              "docs": [
+                "Checks if all repair requests are resolved"
+              ],
+              "exec_name": "dut_has_no_repair_requests",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Reset DUT-state reason",
+              "docs": [
+                "Reset DUT-state-reason for good DUT as it becomes stale."
+              ],
+              "exec_name": "dut_reset_state_reason",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "exec_name": "dut_set_state",
+          "exec_args": [
+            "state:ready"
+          ],
+          "run_control": "RUN_ONCE"
         }
       ]
     },

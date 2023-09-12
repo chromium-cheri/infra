@@ -60,7 +60,6 @@ func crosRepairCriticalActions(skipRepairFailState bool) []string {
 		"Check CBI",
 		"Update provisioned info",
 		"Is crosid readbable",
-		"Set state: ready",
 		"Update special device labels",
 		"Collect dmesg logs from DUT",
 		"Disable verbose network logging for cellular DUTs",
@@ -69,6 +68,8 @@ func crosRepairCriticalActions(skipRepairFailState bool) []string {
 		"Record type C status",
 		"All repair-requests resolved",
 		"Reset DUT-state reason",
+		"Servo is in WORKING state",
+		"Set state: ready",
 	}
 	if skipRepairFailState {
 		return actions[1:]
@@ -81,6 +82,10 @@ func crosRepairActions() map[string]*Action {
 		"Set state: ready": {
 			Docs: []string{
 				"The action set devices with state ready for the testing.",
+			},
+			Dependencies: []string{
+				"All repair-requests resolved",
+				"Reset DUT-state reason",
 			},
 			ExecName: "dut_set_state",
 			ExecExtraArgs: []string{
@@ -995,6 +1000,19 @@ func crosRepairActions() map[string]*Action {
 		"Servo state is working": {
 			Docs: []string{
 				"check the servo's state is WORKING.",
+			},
+			ExecName: "servo_match_state",
+			ExecExtraArgs: []string{
+				"state:WORKING",
+			},
+		},
+		"Servo is in WORKING state": {
+			Docs: []string{
+				"Some pool requires servo on WORKING state.",
+				"This action does not have any recovery actions.",
+			},
+			Conditions: []string{
+				"Pools require Servo in WORKING state",
 			},
 			ExecName: "servo_match_state",
 			ExecExtraArgs: []string{
@@ -2670,6 +2688,20 @@ func crosRepairActions() map[string]*Action {
 				"mp_firmware_testing",
 			},
 		},
+		"Pools require Servo in WORKING state": {
+			Docs: []string{
+				"List of pools that require a good servo.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"faft-cr50",
+				"faft-cr50-debug",
+				"faft-cr50-tot",
+				"faft-experimental",
+				"faft-test",
+				"satlab_faft",
+			},
+		},
 		"Pools required to be in Secure mode": {
 			Docs: []string{
 				"Verify that DUT need to be in Secure mode.",
@@ -3765,7 +3797,8 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Reset DUT-state-reason for good DUT as it becomes stale.",
 			},
-			ExecName: "dut_reset_state_reason",
+			ExecName:      "dut_reset_state_reason",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Is crosid present": {
 			Docs: []string{
