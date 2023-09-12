@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19eb444d_2f60cf30",
+        "filename": "appengine/monorail/mrproto/tracker_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-12T18:50:15Z",
+      "side": 1,
+      "message": "Do you also need to rebuild protos and include those?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 69
+      },
+      "revId": "b4663723a4afa3caa53b070a11eef632bc783325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
