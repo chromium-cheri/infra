@@ -241,14 +241,19 @@ func (c *Cmd) RemoteArgs() ([]string, error) {
 		return nil, errors.New("0 args")
 	}
 	// Cross-compile Windows builds on Linux workers.
-	if runtime.GOOS == "windows" && c.Platform["OSFamily"] != "Windows" {
+	// This condition relies on "OSFamily" in the RBE's platform properties.
+	// So it should not drop the property.
+	// The following processes should not avoid the original args for local fallback.
+	windowsCrossCompile := runtime.GOOS == "windows" && (c.Platform["OSFamily"] != "Windows" || c.REProxyConfig.Platform["OSFamily"] != "Windows")
+	if windowsCrossCompile {
 		args[0] = filepath.ToSlash(args[0])
+		// Drop ".exe" on Linux worker. e.g. python3.exe -> python3
+		args[0] = strings.TrimSuffix(args[0], ".exe")
 	}
 	if c.RemoteWrapper != "" {
 		args = append([]string{c.RemoteWrapper}, args...)
 	}
 	if c.RemoteCommand != "" {
-		// Replace the first args. But don't modify the Cmd.Args for fallback.
 		args = append([]string{c.RemoteCommand}, args[1:]...)
 	}
 	return args, nil
