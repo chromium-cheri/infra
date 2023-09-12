@@ -16,6 +16,46 @@
       "message": "Hi Otabek, PTAL WYGAC updated test, was missing initialization of a new ModemInfo var",
       "revId": "6149ec73343f5d172dabf252fed7a4ac54318880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbbb644_1a044afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-12T01:50:15Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6149ec73343f5d172dabf252fed7a4ac54318880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f9b513_35268590",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/modeminfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-12T01:50:15Z",
+      "side": 1,
+      "message": "remove? (deu code?)",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "6149ec73343f5d172dabf252fed7a4ac54318880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
