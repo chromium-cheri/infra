@@ -24,6 +24,7 @@ const (
 	GcsPublishTestArtifactsDir             = "/tmp/gcs-publish-test-artifacts/"
 	TKOPublishTestArtifactsDir             = "/tmp/tko-publish-test-artifacts/"
 	CpconPublishTestArtifactsDir           = "/tmp/cpcon-publish-test-artifacts/"
+	RdbPublishTestArtifactDir              = "/tmp/rdb-publish-test-artifacts/"
 	StainlessUrlPrefix                     = "https://stainless.corp.google.com/browse/"
 	TesthausUrlPrefix                      = "https://cros-test-analytics.appspot.com/p/chromeos/logs/browse/"
 	GcsUrlPrefix                           = "https://pantheon.corp.google.com/storage/browser/"
@@ -53,4 +54,14 @@ const (
 	// GROUP: Read
 	// OTHER: Read
 	FilePermission = 0644
+)
+
+// Constants relating to dynamic dependency storage.
+const (
+	CrosProvision    = "cros-provision"
+	CrosDut          = "cros-dut"
+	CrosTest         = "cros-test"
+	CrosPublish      = "cros-publish"
+	PrimaryDevice    = "primaryDevice"
+	CompanionDevices = "companionDevices"
 )
