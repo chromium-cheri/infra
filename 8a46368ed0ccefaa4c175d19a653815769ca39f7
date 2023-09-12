@@ -45,6 +45,30 @@
       },
       "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8747927_6d917cf9",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-12T01:45:41Z",
+      "side": 1,
+      "message": "I have the same question, here.",
+      "parentUuid": "f155c71d_3565f00b",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
