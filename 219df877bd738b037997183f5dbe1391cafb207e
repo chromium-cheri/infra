@@ -39,6 +39,30 @@
       },
       "revId": "219df877bd738b037997183f5dbe1391cafb207e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74fc37a_07730133",
+        "filename": "3pp/win_adk_winpe/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-09-12T17:51:03Z",
+      "side": 1,
+      "message": "Since the ADK is run on the OS and not in WinPE, the amd64 emulator should allow for it to be executed.",
+      "parentUuid": "e8c96a6a_8462b1d5",
+      "range": {
+        "startLine": 2,
+        "startChar": 31,
+        "endLine": 2,
+        "endChar": 36
+      },
+      "revId": "219df877bd738b037997183f5dbe1391cafb207e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
