@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6db741_3fd5ce34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-12T01:29:23Z",
+      "side": 1,
+      "message": "Hi Otabek, PTAL WYGAC updated test, was missing initialization of a new ModemInfo var",
+      "revId": "6149ec73343f5d172dabf252fed7a4ac54318880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
