@@ -38,9 +38,7 @@ func (b *Builder) runRemote(ctx context.Context, step *Step) error {
 		}
 		_, cached := step.cmd.ActionResult()
 		if cached {
-			b.stats.cacheHit(ctx)
-		} else {
-			b.stats.remoteDone(ctx, err)
+			step.metrics.Cached = true
 		}
 		step.metrics.RunTime = IntervalMetric(time.Since(started))
 		step.metrics.done(ctx, step)
