@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf7fa4d6_0134e170",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-12T02:01:43Z",
+      "side": 1,
+      "message": "Doe the key of `phony` map still need to be string?",
+      "range": {
+        "startLine": 398,
+        "startChar": 18,
+        "endLine": 398,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f155c71d_3565f00b",
         "filename": "go/src/infra/build/siso/build/plan.go",
         "patchSetId": 1
@@ -85,6 +108,30 @@
       "side": 1,
       "message": "build should not depend on ninjautil or ninjabuild.",
       "parentUuid": "f8747927_6d917cf9",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ac8f3c_c98c8a34",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-12T02:01:43Z",
+      "side": 1,
+      "message": "It looks like `build` can depend on `ninjautil`. Is there any overhead on the type assertion?",
+      "parentUuid": "fac77a3d_890d5e89",
       "range": {
         "startLine": 38,
         "startChar": 12,
