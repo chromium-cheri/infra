@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bf06bf_e3e646cd",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-12T02:04:40Z",
+      "side": 1,
+      "message": "yeah. \nand phony is not used so much in normal build process.",
+      "parentUuid": "cf7fa4d6_0134e170",
+      "range": {
+        "startLine": 398,
+        "startChar": 18,
+        "endLine": 398,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f155c71d_3565f00b",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "It looks like `build` can depend on `ninjautil`. Is there any overhead on the type assertion?",
       "parentUuid": "fac77a3d_890d5e89",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "8a46368ed0ccefaa4c175d19a653815769ca39f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f9c5a9_ea2fe6b1",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-12T02:04:40Z",
+      "side": 1,
+      "message": "it\u0027s by design not depend on ninjautil implementation in build.\n\ntype assertion overhead is negligible.",
+      "parentUuid": "66ac8f3c_c98c8a34",
       "range": {
         "startLine": 38,
         "startChar": 12,
