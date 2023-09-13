@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e650398_4223ef98",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T08:04:02Z",
+      "side": 1,
+      "message": "Done in https://chromium-review.googlesource.com/c/infra/infra/+/4861071\n\nbtw, can we have presubmit check for this?",
+      "parentUuid": "922bd19b_24531bf0",
+      "revId": "412571deccd76eb54f681963ca14e13c3efc63e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d152f4c_520f72c6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-13T04:43:24Z",
       "side": 1,
       "message": "why not use t.Cleanup?",
+      "revId": "412571deccd76eb54f681963ca14e13c3efc63e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a29a2f_8b761a09",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T08:04:02Z",
+      "side": 1,
+      "message": "because it is the same with subcmd/ninja\u0027s fake.\n\nfactor out https://chromium-review.googlesource.com/c/infra/infra/+/4861071",
+      "parentUuid": "1d152f4c_520f72c6",
       "revId": "412571deccd76eb54f681963ca14e13c3efc63e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
