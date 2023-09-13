@@ -16,6 +16,24 @@
       "message": "Could you elaborate more?",
       "revId": "8513ec86561bc6b77f38735a623f4a2cc785a7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b548044b_7e043462",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T07:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6d1bd9_1c4520d3",
+      "revId": "8513ec86561bc6b77f38735a623f4a2cc785a7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
