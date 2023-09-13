@@ -33,6 +33,24 @@
       "message": "why?\n\nmay get permission denied error if dir is not writable?",
       "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f8aceb_1c0e053c",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/exporter/exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T07:20:42Z",
+      "side": 1,
+      "message": "maybe, better to MkdirAll \u0026 Chdir to dir in Export\nand start from \".\" as dir?",
+      "parentUuid": "d3e36648_bcb40e81",
+      "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
