@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239b9867_468bf6be",
+        "filename": "rbe/images/siso-chromium/windows/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-13T05:13:22Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this anymore.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 130
+      },
+      "revId": "213ae0fc25584882ea407eefa6e47138b7eed3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
