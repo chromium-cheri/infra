@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c608249f_efe65957",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-13T15:00:42Z",
+      "side": 1,
+      "message": "Suppose we do like this\n```\ns.swarmingService \u003d swarmingService\n```\n\nAt line 475, the problem is other person want to check the `swarmingService` need to do reflect to get the value.\n```\nif s.swarmingService \u003d\u003d nil // this check always false\n```",
+      "parentUuid": "1d0d1340_d6f71338",
+      "revId": "9c16bcda4d5d7323bf94672103b745e3f3beb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d38efe2_190060f3",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-13T14:35:24Z",
       "side": 1,
       "message": "nit/maybe in a separate CL- i think we have done this sort of operation a few times now (get the IPHostMap, lookup the hostname). could be nice to wrap in a function",
+      "revId": "9c16bcda4d5d7323bf94672103b745e3f3beb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2697a165_fcf6bc43",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-13T15:00:42Z",
+      "side": 1,
+      "message": "One thing I\u0027m wondering is\n\nAssume we have the \n```\nfunc getHostnameByIP(IP string) string, err {\n  // call get dns.ReadHostsToIPMap\n  // return the hostname\n}\n```\n\nIf someone use the getHostnameByIP in a for loop. It may read the dns file multiple times. I think the alternative way I can do a cache for this? What do you think?",
+      "parentUuid": "0d38efe2_190060f3",
       "revId": "9c16bcda4d5d7323bf94672103b745e3f3beb24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
