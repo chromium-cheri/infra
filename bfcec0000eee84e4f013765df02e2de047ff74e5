@@ -16,6 +16,23 @@
       "message": "I\u0027m not sure what the \".chromium1\" part of the previous version was and how to preserve whatever we patched into that release. Please let me know if this is OK or not. :)",
       "revId": "bfcec0000eee84e4f013765df02e2de047ff74e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edb65b8_0aeece9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-13T06:14:14Z",
+      "side": 1,
+      "message": "Huh.. looks like the new Go version is not available on CIPD yet. In previous version updates this always just worked fine?\n\nCan you explain how to fix it, so I know how to do it in the future? :)",
+      "revId": "bfcec0000eee84e4f013765df02e2de047ff74e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
