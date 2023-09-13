@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279d3f2c_dc07ac90",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-13T21:15:55Z",
+      "side": 1,
+      "message": "nit: comments should begin with exact function name",
+      "revId": "dc3f7353aa9c29bdbdc68284a83e62027169d5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6813f1_7044e9bd",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-13T21:15:55Z",
+      "side": 1,
+      "message": "nit: comments should begin with exact function name",
+      "revId": "dc3f7353aa9c29bdbdc68284a83e62027169d5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbc6750_57bee383",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-13T21:15:55Z",
+      "side": 1,
+      "message": "nit: i feel like we should be printing/surfacing the error, which should make this redundant",
+      "revId": "dc3f7353aa9c29bdbdc68284a83e62027169d5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
