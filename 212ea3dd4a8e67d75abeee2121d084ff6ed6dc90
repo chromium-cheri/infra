@@ -87,6 +87,24 @@
       "parentUuid": "a9f8aceb_1c0e053c",
       "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640fcddb_fcfbb336",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/exporter/exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T07:42:58Z",
+      "side": 1,
+      "message": "it fails if user set umask\u003d222 or so.",
+      "parentUuid": "78ad81ad_982ce783",
+      "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
