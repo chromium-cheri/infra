@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c288722_391c47e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-13T06:08:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the \".chromium1\" part of the previous version was and how to preserve whatever we patched into that release. Please let me know if this is OK or not. :)",
+      "revId": "bfcec0000eee84e4f013765df02e2de047ff74e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
