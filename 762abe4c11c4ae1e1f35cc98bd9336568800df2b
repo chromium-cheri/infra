@@ -22,6 +22,30 @@
       },
       "revId": "762abe4c11c4ae1e1f35cc98bd9336568800df2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981435b9_52f6139a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxytest/reproxytest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T08:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14484d21_2e894963",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "762abe4c11c4ae1e1f35cc98bd9336568800df2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
