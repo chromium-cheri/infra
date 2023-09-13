@@ -22,6 +22,52 @@
       },
       "revId": "d44acf324bdbc14fa005bde225c814fde76c9fa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e37124_2dd52973",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_repair.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 10212,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-09-13T17:32:53Z",
+      "side": 1,
+      "message": "gsc testlab open",
+      "range": {
+        "startLine": 10212,
+        "startChar": 23,
+        "endLine": 10212,
+        "endChar": 39
+      },
+      "revId": "d44acf324bdbc14fa005bde225c814fde76c9fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e5bc76_9ba189aa",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_repair.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 10214,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-09-13T17:32:53Z",
+      "side": 1,
+      "message": "ccd testlab open will enable access to things like cr50_reboot, cold_reset, and warm_reset.",
+      "range": {
+        "startLine": 10214,
+        "startChar": 65,
+        "endLine": 10214,
+        "endChar": 98
+      },
+      "revId": "d44acf324bdbc14fa005bde225c814fde76c9fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
