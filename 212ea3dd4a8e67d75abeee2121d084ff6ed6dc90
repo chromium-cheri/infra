@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbd2f22_643a7b17",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/exporter/exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T07:18:12Z",
+      "side": 1,
+      "message": "not work on windows?",
+      "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e36648_bcb40e81",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/exporter/exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-13T07:18:12Z",
+      "side": 1,
+      "message": "why?\n\nmay get permission denied error if dir is not writable?",
+      "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
