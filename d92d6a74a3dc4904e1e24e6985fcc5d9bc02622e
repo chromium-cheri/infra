@@ -105,6 +105,24 @@
       "parentUuid": "5ebc9da0_f539ac37",
       "revId": "d92d6a74a3dc4904e1e24e6985fcc5d9bc02622e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beda9c8e_3ff6d53e",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-13T15:14:17Z",
+      "side": 1,
+      "message": "Ok, I will remove it.",
+      "parentUuid": "044dba66_928e62aa",
+      "revId": "d92d6a74a3dc4904e1e24e6985fcc5d9bc02622e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
