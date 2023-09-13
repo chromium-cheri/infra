@@ -105,6 +105,24 @@
       "parentUuid": "78ad81ad_982ce783",
       "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753cdaab_4c13ebf7",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/exporter/exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-13T07:45:57Z",
+      "side": 1,
+      "message": "In that case, user should fix umask of that directory?",
+      "parentUuid": "640fcddb_fcfbb336",
+      "revId": "212ea3dd4a8e67d75abeee2121d084ff6ed6dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
