@@ -69,6 +69,24 @@
       "parentUuid": "203dfc2f_82137e33",
       "revId": "d92d6a74a3dc4904e1e24e6985fcc5d9bc02622e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebc9da0_f539ac37",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-13T14:51:46Z",
+      "side": 1,
+      "message": "Maybe one usage is to show the it that we query the detail at that time.",
+      "parentUuid": "69e9dac3_2ebcf999",
+      "revId": "d92d6a74a3dc4904e1e24e6985fcc5d9bc02622e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
