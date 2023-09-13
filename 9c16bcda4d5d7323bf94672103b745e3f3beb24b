@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af713e5d_4e78f200",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-13T15:10:09Z",
+      "side": 1,
+      "message": "does changing the param in `New` to a `*services.ISwarmingService` remove the need for this check?",
+      "parentUuid": "c608249f_efe65957",
+      "revId": "9c16bcda4d5d7323bf94672103b745e3f3beb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d38efe2_190060f3",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "One thing I\u0027m wondering is\n\nAssume we have the \n```\nfunc getHostnameByIP(IP string) string, err {\n  // call get dns.ReadHostsToIPMap\n  // return the hostname\n}\n```\n\nIf someone use the getHostnameByIP in a for loop. It may read the dns file multiple times. I think the alternative way I can do a cache for this? What do you think?",
       "parentUuid": "0d38efe2_190060f3",
+      "revId": "9c16bcda4d5d7323bf94672103b745e3f3beb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484e158d_446aabf4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-13T15:10:09Z",
+      "side": 1,
+      "message": "Thats a good point. I don\u0027t think it\u0027s worth introducing a cache for that, it would be very complex.\n\nBased on what you point out, I think it\u0027s fine to leave as is/not create a function",
+      "parentUuid": "2697a165_fcf6bc43",
       "revId": "9c16bcda4d5d7323bf94672103b745e3f3beb24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
