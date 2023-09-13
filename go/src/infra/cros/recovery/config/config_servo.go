@@ -685,6 +685,7 @@ func servoRepairPlan() *Plan {
 				},
 				Dependencies: []string{
 					"Set state:CCD_TESTLAB_ISSUE",
+					"Open gsc testlab",
 				},
 				ExecName: "servo_check_servod_control",
 				ExecExtraArgs: []string{

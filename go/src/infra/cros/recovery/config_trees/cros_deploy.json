@@ -10207,6 +10207,55 @@
                 "state:CCD_TESTLAB_ISSUE"
               ],
               "run_control": "ALWAYS_RUN"
+            },
+            {
+              "name": "Open gsc testlab",
+              "docs": [
+                "If servo uses c2d2/cr50/gsc to control the DUT, open testlab will allowed to work (cr50_reboot, cold_reset, warm_reset)"
+              ],
+              "conditions": [
+                {
+                  "name": "Is not Flex device",
+                  "docs": [
+                    "Verify that device is belong Reven models"
+                  ],
+                  "exec_name": "dut_check_board",
+                  "exec_args": [
+                    "string_values:aurora,reven",
+                    "invert_result:true"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "Expected CCD factory settings",
+                  "docs": [
+                    "This devices should use testlab to open CCD and reset capabilities to factory settings."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Is not Flex device",
+                      "docs": [
+                        "Verify that device is belong Reven models"
+                      ],
+                      "exec_name": "dut_check_board",
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:true"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_ccd_expect_have_factory_reset",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_name": "servo_set",
+              "exec_args": [
+                "command:cr50_testlab",
+                "string_value:open"
+              ],
+              "allow_fail_after_recovery": true,
+              "run_control": "ALWAYS_RUN"
             }
           ],
           "exec_name": "servo_check_servod_control",
