@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c4d983_b154fbac",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-09-13T20:45:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9f37e9_0034bdb8",
+      "revId": "d3bcec1db373a72a8420e9483ae30acfa3e2f856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2238578e_b08130ac",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-13T17:38:00Z",
       "side": 1,
       "message": "https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/satlab/common/run/run.go;l\u003d163\n\nwe do really similar things here, is it worth pulling out a common function?",
+      "revId": "d3bcec1db373a72a8420e9483ae30acfa3e2f856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5c8b38_5fe3f98e",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-09-13T20:45:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2238578e_b08130ac",
       "revId": "d3bcec1db373a72a8420e9483ae30acfa3e2f856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
