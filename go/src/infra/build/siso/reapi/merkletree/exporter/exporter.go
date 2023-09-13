@@ -120,9 +120,17 @@ func mkdirAll(dir string) error {
 	for _, elem := range elems {
 		dirs = append(dirs, elem)
 		d := filepath.Join(dirs...)
+		if strings.HasPrefix(dir, "/") {
+			// prepend "/" if dir is absolute path.
+			d = "/" + d
+		}
 		err := os.Mkdir(d, 0755)
-		if err != nil && !errors.Is(err, fs.ErrExist) {
-			return err
+		if errors.Is(err, fs.ErrExist) {
+			// do not modify umask of existing dir.
+			continue
+		}
+		if err != nil {
+			return fmt.Errorf("failed to create dir %q: %w", d, err)
 		}
 		err = os.Chmod(d, 0755)
 		if err != nil {
