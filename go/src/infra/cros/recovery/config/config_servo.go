@@ -685,6 +685,7 @@ func servoRepairPlan() *Plan {
 				},
 				Dependencies: []string{
 					"Set state:CCD_TESTLAB_ISSUE",
+					"Enable gsc testlab",
 				},
 				ExecName: "servo_check_servod_control",
 				ExecExtraArgs: []string{
@@ -697,6 +698,22 @@ func servoRepairPlan() *Plan {
 					"Try fake disconnect and stop",
 					"Toggle CC line and stop",
 				},
+			},
+			"Enable gsc testlab": {
+				Docs: []string{
+					"Enable testlab mode on GSC through servo command. This only works for servo device that can access power button.",
+				},
+				Conditions: []string{
+					"Is not Flex device",
+					"Expected CCD factory settings",
+				},
+				ExecExtraArgs: []string{
+					"command:cr50_testlab",
+					"string_value:on",
+				},
+				ExecName:               "servo_set",
+				RunControl:             RunControl_ALWAYS_RUN,
+				AllowFailAfterRecovery: true,
 			},
 			"Open gsc testlab": {
 				Docs: []string{
