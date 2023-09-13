@@ -10,9 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path"
 	"strconv"
-	"strings"
 	"time"
 
 	"cloud.google.com/go/storage"
@@ -99,19 +97,14 @@ func (c *Run) TriggerRun(ctx context.Context) (string, error) {
 		return "", err
 	}
 
-	moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
-	if err != nil {
-		return "", errors.Annotate(err, "satlab new moblab api build client").Err()
-	}
-
-	link, err := c.triggerRunWithClients(ctx, moblabClient, bbClient, site.GetGCSImageBucket())
+	link, err := c.triggerRunWithClients(ctx, bbClient, site.GetGCSImageBucket())
 	if err != nil {
 		return "", errors.Annotate(err, "triggerRunWithClients").Err()
 	}
 	return link, nil
 }
 
-func (c *Run) triggerRunWithClients(ctx context.Context, moblabClient MoblabClient, bbClient BuildbucketClient, gcsBucket string) (string, error) {
+func (c *Run) triggerRunWithClients(ctx context.Context, bbClient BuildbucketClient, gcsBucket string) (string, error) {
 
 	// There is no explicit check on whether staging of the image is successful or not
 	// There are 2 reasons for this:
@@ -122,7 +115,6 @@ func (c *Run) triggerRunWithClients(ctx context.Context, moblabClient MoblabClie
 	// 2. Latency: Waiting for the copying to take place is not a good user experience and
 	// is not necessary anyway in this case. Although copying is fairly quick, it is left to
 	// be handled by server in the background
-	_, _ = c.StageImageToBucket(ctx, moblabClient, gcsBucket)
 
 	link, err := ScheduleBuild(ctx, bbClient)
 	if err != nil {
@@ -160,52 +152,6 @@ func (c *Run) createTestPlan() (*test_platform.Request_TestPlan, error) {
 	return tp, nil
 }
 
-func (c *Run) StageImageToBucket(ctx context.Context, moblabClient MoblabClient, bucket string) (string, error) {
-	if bucket == "" {
-		fmt.Println("GCS_BUCKET not found")
-		return "", errors.New("GCS_BUCKET not found")
-	}
-	if c.Model == "" {
-		c.Model = "~"
-	}
-	if c.Image != "" && c.Build == "" {
-		c.Build = strings.Split(c.Image, "/")[1]
-		c.Build = strings.Split(c.Build, "-")[1]
-	}
-	buildTarget := buildTargetParent(c.Board, c.Model)
-	artifactName := fmt.Sprintf("%s/builds/%s/artifacts/%s", buildTarget, c.Build, bucket)
-	stageReq := &moblabpb.StageBuildRequest{
-		Name: artifactName,
-	}
-
-	_, err := moblabClient.StageBuild(ctx, stageReq)
-	if err != nil {
-		return "", err
-	}
-	var stageStatus *moblabpb.CheckBuildStageStatusResponse
-	count := 10
-	for {
-		count--
-		req := &moblabpb.CheckBuildStageStatusRequest{
-			Name: artifactName,
-		}
-		stageStatus, err = moblabClient.CheckBuildStageStatus(ctx, req)
-		if err != nil {
-			return "", err
-		}
-		if stageStatus.IsBuildStaged {
-			break
-		}
-		if count == 0 {
-			return "", fmt.Errorf("stage not completed within 10 retries")
-		}
-	}
-	destPath := stageStatus.StagedBuildArtifact.Path
-
-	fmt.Printf("Artifacts staged to %s", path.Join(bucket, destPath))
-	return destPath, nil
-}
-
 // / ScheduleBuild register a build. If it successes, it returns a link of build. Otherwise,
 // / return an error.
 func ScheduleBuild(ctx context.Context, bbClient BuildbucketClient) (string, error) {
@@ -230,11 +176,6 @@ func (c *Run) getDroneTarget() (string, error) {
 		satlabTarget = fmt.Sprintf("satlab-%s", localSatlab)
 	}
 	return satlabTarget, nil
-}
-
-func buildTargetParent(board string, model string) string {
-	artifactName := fmt.Sprintf("buildTargets/%s/models/%s", board, model)
-	return artifactName
 }
 
 // BuildbucketClient interface provides subset of Buildbucket methods relevant to Satlab CLI

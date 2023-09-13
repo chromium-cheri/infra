@@ -7,12 +7,17 @@ package run
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/option"
 
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/satlab/common/google.golang.org/google/chromeos/moblab"
 	common_run "infra/cros/satlab/common/run"
+	"infra/cros/satlab/common/site"
+	"infra/cros/satlab/satlab/internal/stableversion"
 )
 
 // RunCmd is the implementation of the "satlab run" command.
@@ -51,6 +56,13 @@ func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env)
 // InnerRun is the implementation of the run command.
 func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env subcommands.Env) error {
 	ctx := context.Background()
+
+	moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
+	if err != nil {
+		return errors.Annotate(err, "satlab new moblab api build client").Err()
+	}
+	c.stageImage(ctx, moblabClient)
+
 	r := &common_run.Run{
 		Image:         c.image,
 		Model:         c.model,
@@ -113,6 +125,21 @@ func (c *run) validateArgs() error {
 	}
 	if _, ok := c.addedDims["drone"]; ok {
 		return errors.Reason("-dims cannot include drone (control via -satlabId instead)").Err()
+	}
+	return nil
+}
+
+func (c *run) stageImage(ctx context.Context, moblabClient *moblab.BuildClient) error {
+	if c.model == "" {
+		c.model = "~"
+	}
+	if c.image != "" && c.build == "" {
+		c.build = strings.Split(c.image, "/")[1]
+		c.build = strings.Split(c.build, "-")[1]
+	}
+	err := stableversion.StageImageToBucket(ctx, moblabClient, c.board, c.model, c.build)
+	if err != nil {
+		return errors.Annotate(err, "stage stable version image to bucket").Err()
 	}
 	return nil
 }
