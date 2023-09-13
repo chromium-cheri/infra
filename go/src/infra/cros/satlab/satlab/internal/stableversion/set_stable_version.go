@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path"
 	"strings"
 
 	"github.com/googleapis/gax-go/v2"
@@ -123,9 +124,8 @@ func innerRunBoardModel(ctx context.Context, a subcommands.Application, args []s
 
 	// Count how many of OS, FW or FW Image are provided
 	numArgs := validateStableVersionArgs(rv.OsImage, rv.FwVersion, rv.FwImage)
-
+	moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
 	if numArgs == 0 { // If none provided, use board/model to fetch arbitrary version
-		moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
 		if err != nil {
 			return errors.Annotate(err, "satlab new moblab api build client").Err()
 		}
@@ -136,9 +136,12 @@ func innerRunBoardModel(ctx context.Context, a subcommands.Application, args []s
 	} else if numArgs < 3 { // If partial args provided, throw an error
 		return fmt.Errorf("Please provide all or none of the following: -os, -fw, -fwImage")
 	}
-
+	err = StageStableVersionImageToBucket(ctx, moblabClient, rv, site.GetGCSImageBucket())
+	if err != nil {
+		return errors.Annotate(err, "stage stable version image to bucket").Err()
+	}
 	// Save recovery version in local directory
-	err := WriteLocalStableVersion(rv, site.RecoveryVersionDirectory)
+	err = WriteLocalStableVersion(rv, site.RecoveryVersionDirectory)
 	if err != nil {
 		return errors.Annotate(err, "write local stable version").Err()
 	}
@@ -220,6 +223,48 @@ func WriteLocalStableVersion(recovery_version *models.RecoveryVersion, path stri
 	}
 	fmt.Println("Recovery Version written locally: ", string(rv))
 
+	return nil
+}
+
+// Stage stable version image to bucket for use by repair
+func StageStableVersionImageToBucket(ctx context.Context, moblabClient MoblabClient, rv *models.RecoveryVersion, bucket string) error {
+	if bucket == "" {
+		fmt.Println("GCS_BUCKET not found")
+		return errors.New("GCS_BUCKET not found")
+	}
+
+	buildVersion := strings.Split(rv.OsImage, "-")[1]
+	buildTarget := fmt.Sprintf("buildTargets/%s/models/%s", rv.Board, rv.Model)
+	artifactName := fmt.Sprintf("%s/builds/%s/artifacts/%s", buildTarget, buildVersion, bucket)
+	stageReq := &moblabpb.StageBuildRequest{
+		Name: artifactName,
+	}
+
+	_, err := moblabClient.StageBuild(ctx, stageReq)
+	if err != nil {
+		return err
+	}
+	var stageStatus *moblabpb.CheckBuildStageStatusResponse
+	count := 10
+	for {
+		count--
+		req := &moblabpb.CheckBuildStageStatusRequest{
+			Name: artifactName,
+		}
+		stageStatus, err = moblabClient.CheckBuildStageStatus(ctx, req)
+		if err != nil {
+			return err
+		}
+		if stageStatus.IsBuildStaged {
+			break
+		}
+		if count == 0 {
+			return fmt.Errorf("stage not completed within 10 retries")
+		}
+	}
+	destPath := stageStatus.StagedBuildArtifact.Path
+
+	fmt.Printf("\nArtifacts staged to %s\n\n", path.Join(bucket, destPath))
 	return nil
 }
 
@@ -342,4 +387,6 @@ func (c *setStableVersionRun) produceRequest(ctx context.Context, a subcommands.
 type MoblabClient interface {
 	FindMostStableBuild(ctx context.Context, req *moblabpb.FindMostStableBuildRequest, opts ...gax.CallOption) (*moblabpb.FindMostStableBuildResponse, error)
 	ListBuilds(ctx context.Context, req *moblabpb.ListBuildsRequest, opts ...gax.CallOption) *moblab.BuildIterator
+	StageBuild(ctx context.Context, req *moblabpb.StageBuildRequest, opts ...gax.CallOption) (*moblab.StageBuildOperation, error)
+	CheckBuildStageStatus(ctx context.Context, req *moblabpb.CheckBuildStageStatusRequest, opts ...gax.CallOption) (*moblabpb.CheckBuildStageStatusResponse, error)
 }

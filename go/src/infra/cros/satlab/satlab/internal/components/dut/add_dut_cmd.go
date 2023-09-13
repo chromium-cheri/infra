@@ -115,6 +115,10 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		if err != nil {
 			return errors.Annotate(err, "add dut - find most stable build").Err()
 		}
+		err = stableversion.StageStableVersionImageToBucket(ctx, moblabClient, recovery_version, site.GetGCSImageBucket())
+		if err != nil {
+			return errors.Annotate(err, "stage stable version image to bucket").Err()
+		}
 		err = stableversion.WriteLocalStableVersion(recovery_version, site.RecoveryVersionDirectory)
 		if err != nil {
 			return errors.Annotate(err, "add dut - write local stable version").Err()
