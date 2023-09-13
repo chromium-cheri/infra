@@ -123,6 +123,23 @@
       "parentUuid": "044dba66_928e62aa",
       "revId": "d92d6a74a3dc4904e1e24e6985fcc5d9bc02622e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ad8a1d_6c218f6f",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-13T16:59:39Z",
+      "side": 1,
+      "message": "lets make this return `ISwarmingService`, this should clear up the issue we are discussing",
+      "revId": "d92d6a74a3dc4904e1e24e6985fcc5d9bc02622e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
