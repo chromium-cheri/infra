@@ -1,18 +1,16 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 package run
 
 import (
 	"context"
 	"fmt"
+	"infra/cmdsupport/cmdlib"
+	common_run "infra/cros/satlab/common/run"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmdsupport/cmdlib"
-	common_run "infra/cros/satlab/common/run"
 )
 
 // RunCmd is the implementation of the "satlab run" command.
@@ -40,7 +38,6 @@ func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env)
 		cmdlib.PrintError(a, err)
 		return 1
 	}
-
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
 		return 1
@@ -71,7 +68,6 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 	buildLink, err := r.TriggerRun(ctx)
 	fmt.Printf("\n\n-- BUILD LINK --\n%s\n\n", buildLink)
 	return err
-
 }
 
 func (c *run) validateArgs() error {
