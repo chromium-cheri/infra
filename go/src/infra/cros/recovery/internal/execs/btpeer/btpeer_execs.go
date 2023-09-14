@@ -1,4 +1,4 @@
-// Copyright 2021 The Chromium Authors
+// Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,10 +6,13 @@ package btpeer
 
 import (
 	"context"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
-
+	"infra/cros/recovery/internal/components/btpeer"
+	"infra/cros/recovery/internal/components/btpeer/chameleond"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/wifirouter/ssh"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 )
@@ -52,8 +55,162 @@ func getDetectedStatusesExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// fetchInstalledChameleondBundleCommitExec retrieves the chameleond commit of
+// the currently installed chameleond version from a log file on the btpeer and
+// stores it in the btpeer exec state for later reference.
+func fetchInstalledChameleondBundleCommitExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerExecState, err := getBtpeerExecState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get btpeer exec state").Err()
+	}
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	installedCommit, err := chameleond.FetchInstalledChameleondBundleCommit(ctx, sshRunner)
+	if err != nil {
+		return errors.Annotate(err, "failed to fetch installed chameleond bundle commit from btpeer").Err()
+	}
+	btpeerExecState.Chameleond.InstalledCommit = installedCommit
+	return nil
+}
+
+// fetchBtpeerChameleondReleaseConfigExec retrieves the production btpeer
+// chameleond config from GCS and stores it in the exec state for later reference.
+func fetchBtpeerChameleondReleaseConfigExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerExecState, err := getBtpeerExecState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get btpeer exec state").Err()
+	}
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	config, err := chameleond.FetchBtpeerChameleondReleaseConfig(ctx, sshRunner, info.GetAccess(), info.GetActiveResource())
+	if err != nil {
+		return errors.Annotate(err, "failed to fetch btpeer chameleond release config").Err()
+	}
+	btpeerExecState.Chameleond.ReleaseConfig = config
+	return nil
+}
+
+// identifyExpectedChameleondReleaseBundleExec Identifies the expected
+// chameleond release bundle based off of the chameleond config and DUT host.
+// The config of the expected bundle is stored in the exec state for later
+// reference.
+//
+// Note: For now this step ignores the DUT host and always selects the latest,
+// non-next bundle.
+func identifyExpectedChameleondReleaseBundleExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerExecState, err := getBtpeerExecState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get btpeer exec state").Err()
+	}
+	if btpeerExecState.GetChameleond().GetReleaseConfig() == nil {
+		return errors.Reason("invalid exec state: BluetoothPeerExecState.Chameleond.ReleaseConfig is nil").Err()
+	}
+	// For now, we always want repair to select the highest non-next version, so
+	// a very high version is used for selection to force this behavior.
+	crosVersion := "999999999"
+	expectedBundleConfig, err := chameleond.SelectChameleondBundleByCrosReleaseVersion(btpeerExecState.Chameleond.ReleaseConfig, crosVersion)
+	if err != nil {
+		return errors.Annotate(err, "failed to select highest non-next chameleond bundle for btpeer").Err()
+	}
+	btpeerExecState.Chameleond.ExpectedBundleConfig = expectedBundleConfig
+	return nil
+}
+
+// assertBtpeerHasExpectedChameleondReleaseBundleInstalledExec checks if the
+// installed chameleond commit matches the expected chameleond bundle commit and
+// returns a non-nil error if it does not match.
+func assertBtpeerHasExpectedChameleondReleaseBundleInstalledExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerExecState, err := getBtpeerExecState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get btpeer exec state").Err()
+	}
+	if btpeerExecState.GetChameleond().GetInstalledCommit() == "" {
+		return errors.Reason("invalid exec state: BluetoothPeerExecState.Chameleond.InstalledCommit is empty").Err()
+	}
+	if btpeerExecState.GetChameleond().GetExpectedBundleConfig() == nil {
+		return errors.Reason("invalid exec state: BluetoothPeerExecState.Chameleond.ExpectedBundleConfig is nil").Err()
+	}
+	if !strings.EqualFold(btpeerExecState.Chameleond.InstalledCommit, btpeerExecState.Chameleond.ExpectedBundleConfig.ChameleondCommit) {
+		return errors.Reason(
+			"chameleond bundle installed on btpeer (commit %q) does not match expected bundle (commit %q)",
+			btpeerExecState.Chameleond.InstalledCommit,
+			btpeerExecState.Chameleond.ExpectedBundleConfig.ChameleondCommit,
+		).Err()
+	}
+	return nil
+}
+
+// installExpectedChameleondReleaseBundleExec Installs/updates chameleond on the
+// btpeer with the expected chameleond bundle.
+//
+// The expected bundle archive is downloaded from GCS to the btpeer through the
+// cache, extracted, and installed via make.
+func installExpectedChameleondReleaseBundleExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerExecState, err := getBtpeerExecState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "failed to get btpeer exec state").Err()
+	}
+	if btpeerExecState.GetChameleond().GetExpectedBundleConfig() == nil {
+		return errors.Reason("invalid exec state: BluetoothPeerExecState.Chameleond.ExpectedBundleConfig is nil").Err()
+	}
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	// Prepare install dir.
+	if err := chameleond.PrepareEmptyInstallDir(ctx, sshRunner); err != nil {
+		return errors.Annotate(err, "failed to prepare empty install dir on btpeer").Err()
+	}
+	// Download bundle to btpeer.
+	localBundleLocation, err := chameleond.DownloadChameleondBundle(ctx, sshRunner, info.GetAccess(), info.GetActiveResource(), btpeerExecState.Chameleond.ExpectedBundleConfig)
+	if err != nil {
+		return errors.Annotate(err, "failed to download expected chameleond bundle (commit %q) to btpeer", btpeerExecState.Chameleond.ExpectedBundleConfig.ChameleondCommit).Err()
+	}
+	// Install bundle.
+	if err := chameleond.InstallChameleondBundle(ctx, sshRunner, localBundleLocation); err != nil {
+		return errors.Annotate(err, "failed to install expected chameleond bundle (commit %q) on btpeer", btpeerExecState.Chameleond.ExpectedBundleConfig.ChameleondCommit).Err()
+	}
+	// Clean install dir.
+	if err := chameleond.RemoveInstallDir(ctx, sshRunner); err != nil {
+		return errors.Annotate(err, "failed to remove install dir on btpeer").Err()
+	}
+	// Validate installed bundle matches expected commit.
+	installedCommit, err := chameleond.FetchInstalledChameleondBundleCommit(ctx, sshRunner)
+	if err != nil {
+		return errors.Annotate(err, "failed to fetch installed chameleond bundle commit from btpeer").Err()
+	}
+	btpeerExecState.Chameleond.InstalledCommit = installedCommit
+	if !strings.EqualFold(installedCommit, btpeerExecState.Chameleond.ExpectedBundleConfig.ChameleondCommit) {
+		return errors.Annotate(err, "newly installed bundle (commit %q) does not match expected bundle (commit %q)", installedCommit, btpeerExecState.Chameleond.ExpectedBundleConfig.ChameleondCommit).Err()
+	}
+	return nil
+}
+
+// rebootExec reboots the device over ssh and waits for the device to become
+// ssh-able again.
+func rebootExec(ctx context.Context, info *execs.ExecInfo) error {
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	if err := ssh.Reboot(ctx, sshRunner); err != nil {
+		return errors.Annotate(err, "failed to reboot btpeer").Err()
+	}
+	return nil
+}
+
+// assertChameleondServiceIsRunningExec checks the status of the chameleond
+// service on the device to see if it is running. Returns a non-nil error if the
+// service is not running.
+func assertChameleondServiceIsRunningExec(ctx context.Context, info *execs.ExecInfo) error {
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	if err := chameleond.AssertChameleondServiceIsRunning(ctx, sshRunner); err != nil {
+		return errors.Annotate(err, "failed to assert that chameleond is running").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("btpeer_state_broken", setStateBrokenExec)
 	execs.Register("btpeer_state_working", setStateWorkingExec)
 	execs.Register("btpeer_get_detected_statuses", getDetectedStatusesExec)
+	execs.Register("btpeer_fetch_installed_chameleond_bundle_commit", fetchInstalledChameleondBundleCommitExec)
+	execs.Register("btpeer_fetch_btpeer_chameleond_release_config", fetchBtpeerChameleondReleaseConfigExec)
+	execs.Register("btpeer_identify_expected_chameleond_release_bundle", identifyExpectedChameleondReleaseBundleExec)
+	execs.Register("btpeer_assert_btpeer_has_expected_chameleond_release_bundle_installed", assertBtpeerHasExpectedChameleondReleaseBundleInstalledExec)
+	execs.Register("btpeer_install_expected_chameleond_release_bundle", installExpectedChameleondReleaseBundleExec)
+	execs.Register("btpeer_reboot", rebootExec)
+	execs.Register("btpeer_assert_chameleond_service_is_running", assertChameleondServiceIsRunningExec)
 }
