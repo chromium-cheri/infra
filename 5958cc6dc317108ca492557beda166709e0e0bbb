@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b65f097_ced59cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-14T17:24:56Z",
+      "side": 1,
+      "message": "nits",
+      "revId": "5958cc6dc317108ca492557beda166709e0e0bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7058bd_4c472ba5",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-14T17:24:56Z",
+      "side": 1,
+      "message": "please rearrange imports",
+      "revId": "5958cc6dc317108ca492557beda166709e0e0bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
