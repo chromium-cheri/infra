@@ -65,3 +65,12 @@ func ConvertSwarmingRpcsBotInfo(i *swarmingv1.SwarmingRpcsBotInfo) *swarmingv2.B
 		Deleted:         i.Deleted,
 	}
 }
+
+// ConvertSwarmingRpcsBotInfos converts an array of bot infos.
+func ConvertSwarmingRpcsBotInfos(p []*swarmingv1.SwarmingRpcsBotInfo) []*swarmingv2.BotInfo {
+	out := []*swarmingv2.BotInfo{}
+	for _, v := range p {
+		out = append(out, ConvertSwarmingRpcsBotInfo(v))
+	}
+	return out
+}
