@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cc1401_164f6642",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-09-14T17:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa564f4b_54fe836a",
+      "revId": "f2e942598eaa8149442cd82f28e8af8a3d3397cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf174512_97114a20",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-09-14T17:05:48Z",
       "side": 1,
       "message": "`string hive \u003d 11;`",
+      "revId": "f2e942598eaa8149442cd82f28e8af8a3d3397cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba015cfa_84ecdacc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-09-14T17:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf174512_97114a20",
       "revId": "f2e942598eaa8149442cd82f28e8af8a3d3397cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
