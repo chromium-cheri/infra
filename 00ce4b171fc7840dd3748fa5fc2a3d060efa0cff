@@ -16,6 +16,24 @@
       "message": "nit: maybe change the `migration_modified_timestamp` in issue object be `migration_modified`? so its the same as column name in DB",
       "revId": "00ce4b171fc7840dd3748fa5fc2a3d060efa0cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a075897_d0b93a64",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-14T18:18:34Z",
+      "side": 1,
+      "message": "Thanks! It\u0027s a good idea, but this convention is the same as what\u0027s used in other timestamp fields in issue: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/mrproto/tracker_pb2.py;l\u003d128 - so I think it makes sense for these fields to be consistently named with each other as long as that\u0027s the convention.",
+      "parentUuid": "cc1731dd_b51229d7",
+      "revId": "00ce4b171fc7840dd3748fa5fc2a3d060efa0cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
