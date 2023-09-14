@@ -16,6 +16,24 @@
       "message": "Attempted to deploy in monorail-dev, got this:\n```\nmysql\u003e ALTER TABLE CommentContent DROP COLUMN comment_id;\nQuery OK, 0 rows affected (6 min 44.03 sec)\nRecords: 0  Duplicates: 0  Warnings: 0\nmysql\u003e ALTER TABLE Comment MODIFY commentcontent_id INT NOT NULL;\nERROR 1832 (HY000): Cannot change column \u0027commentcontent_id\u0027: used in a foreign key constraint \u0027Comment_ibfk_3\u0027\n```\n6m 44s is long enough to not risk deploying to prod for now",
       "revId": "605f156cffab0e6e6ab872a8b5799b204c6f21ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e6ffd0_3bdb0917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-14T18:32:11Z",
+      "side": 1,
+      "message": "However, there was no downtime afaict and comments still posted correctly during the change.",
+      "parentUuid": "f3be36f4_6be98447",
+      "revId": "605f156cffab0e6e6ab872a8b5799b204c6f21ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
