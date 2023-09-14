@@ -8,6 +8,7 @@ import (
 	"context"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -60,7 +61,7 @@ func CatFile(ctx context.Context, sshRunner Runner, remoteFilePath string) (stri
 
 // Reboot runs `reboot` on the host and then waits for the reboot to
 // complete. The reboot is seen as finished when the device is ssh-able again.
-func Reboot(ctx context.Context, sshRunner Runner) error {
+func Reboot(ctx context.Context, sshRunner Runner, reconnectDelay time.Duration, reconnectInterval time.Duration, reconnectTimeout time.Duration) error {
 	// Start reboot over ssh.
 	log.Debugf(ctx, "Rebooting host over ssh")
 	if err := sshRunner.RunInBackground(ctx, 0, "reboot"); err != nil {
@@ -68,10 +69,10 @@ func Reboot(ctx context.Context, sshRunner Runner) error {
 	}
 
 	// Wait to give it time to shut down ssh until verifying it is back up.
-	log.Debugf(ctx, "Waiting 10s for host to start rebooting before reconnecting")
-	time.Sleep(10 * time.Second)
-	log.Debugf(ctx, "Attempting to reconnect to host after reboot")
-	return cros.WaitUntilSSHable(ctx, 3*time.Minute, 10*time.Second, sshRunner.Run, log.Get(ctx))
+	log.Debugf(ctx, "Waiting %s for host to start rebooting before reconnecting", reconnectDelay)
+	time.Sleep(reconnectDelay)
+	log.Debugf(ctx, "Attempting to reconnect to host after reboot (%s interval, %s timeout)", reconnectInterval, reconnectTimeout)
+	return cros.WaitUntilSSHable(ctx, reconnectTimeout, reconnectInterval, sshRunner.Run, log.Get(ctx))
 }
 
 // TryAccess will attempt to run a simple bash command, `true`, on the host over
@@ -133,4 +134,24 @@ func RecreateDir(ctx context.Context, sshRunner Runner, remoteDirPath string) er
 		return errors.Annotate(err, "failed to create new remote dir %q", remoteDirPath).Err()
 	}
 	return nil
+}
+
+// Uptime parses the system uptime from /proc/uptime and returns it as a
+// duration. The uptime precision is provided at 1/100th of a second on most
+// systems.
+//
+// Note: This does not run the "uptime" command, as parsing its output is more
+// complex than just parsing the source of the same data.
+func Uptime(ctx context.Context, sshRunner Runner) (time.Duration, error) {
+	const procUptimeFilePath = "/proc/uptime"
+	procUptimeContents, err := CatFile(ctx, sshRunner, "/proc/uptime")
+	if err != nil {
+		return 0, errors.Annotate(err, "uptime: failed to read contents of %q", procUptimeFilePath).Err()
+	}
+	uptimeInSecondsStr := strings.Split(procUptimeContents, " ")[0]
+	seconds, err := strconv.ParseFloat(uptimeInSecondsStr, 64)
+	if err != nil {
+		return 0, errors.Annotate(err, "uptime: failed to parse float from uptime seconds %q", uptimeInSecondsStr).Err()
+	}
+	return time.Duration(int64(seconds * float64(time.Second))), nil
 }
