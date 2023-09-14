@@ -26,6 +26,20 @@ import (
 // all wifi-related ChromeOS connectivity test artifact GCS objects.
 const wifiRouterArtifactsGCSBasePath = "gs://chromeos-connectivity-test-artifacts/wifi_router"
 
+const (
+	// defaultPostRebootSshDelay is the default amount of time to wait after
+	// triggering a reboot to start trying to connect to the device over ssh.
+	defaultPostRebootSshDelay = 10 * time.Second
+
+	// defaultPostRebootSshInterval is the default amount of time to wait
+	// after a failed post-reboot ssh attempt before retrying.
+	defaultPostRebootSshInterval = 10 * time.Second
+
+	// defaultPostRebootSshTimeout is the default overall timeout for post-reboot
+	// ssh connection attempts.
+	defaultPostRebootSshTimeout = 3 * time.Minute
+)
+
 // invalidDeviceNameCharacterRegex matches one or more invalid device name
 // characters and underscores so that they may be replaced with a single
 // underscore.
