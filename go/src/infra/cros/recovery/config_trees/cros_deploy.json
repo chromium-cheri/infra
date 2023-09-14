@@ -146166,6 +146166,156 @@
           "run_control": "ALWAYS_RUN"
         },
         {
+          "name": "Chameleond version is up to date",
+          "docs": [
+            "Checks if the chameleond version on the btpeer is outdated and updates it if it is."
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch btpeer chameleond release config from GCS",
+              "docs": [
+                "Retrieves the production btpeer chameleond config from GCS and stores it in the exec state for later reference."
+              ],
+              "exec_name": "btpeer_fetch_btpeer_chameleond_release_config",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Identify expected chameleond release bundle",
+              "docs": [
+                "Identifies the expected chameleond release bundle based off of the config and DUT host.",
+                "Note: For now this step ignores the DUT host and always selects the latest, non-next bundle."
+              ],
+              "exec_name": "btpeer_identify_expected_chameleond_release_bundle",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Fetch installed chameleond bundle commit from btpeer",
+              "docs": [
+                "Retrieves the chameleond commit of the currently installed chameleond version from a log file on the btpeer.",
+                "If it fails to retrieve the commit we assume the chameleond version is too old to have the needed log file and we recover by installing the expected chameleond bundle."
+              ],
+              "exec_name": "btpeer_fetch_installed_chameleond_bundle_commit",
+              "recoveries": [
+                {
+                  "name": "Install expected chameleond release bundle and then reboot device",
+                  "docs": [
+                    "Installs/updates chameleond on the btpeer and then reboots the device."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Install expected chameleond release bundle",
+                      "docs": [
+                        "Installs/updates chameleond on the btpeer with the expected chameleond bundle.",
+                        "The expected bundle archive is downloaded from GCS to the btpeer through the cache, extracted, and installed via make."
+                      ],
+                      "exec_name": "btpeer_install_expected_chameleond_release_bundle",
+                      "timeout": "15m0s",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Reboot device",
+                      "docs": [
+                        "Reboots the device over ssh and waits for the device to become ssh-able again."
+                      ],
+                      "exec_name": "btpeer_reboot",
+                      "timeout": "5m0s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "run_control": "ALWAYS_RUN"
+            },
+            {
+              "name": "Btpeer has expected chameleond bundle installed",
+              "docs": [
+                "Checks if the installed chameleond commit matches the expected chameleond bundle commit.",
+                "If the check fails, it attempts to recover by updating chameleond with the expected bundle."
+              ],
+              "exec_name": "btpeer_assert_btpeer_has_expected_chameleond_release_bundle_installed",
+              "recoveries": [
+                {
+                  "name": "Install expected chameleond release bundle and then reboot device",
+                  "docs": [
+                    "Installs/updates chameleond on the btpeer and then reboots the device."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Install expected chameleond release bundle",
+                      "docs": [
+                        "Installs/updates chameleond on the btpeer with the expected chameleond bundle.",
+                        "The expected bundle archive is downloaded from GCS to the btpeer through the cache, extracted, and installed via make."
+                      ],
+                      "exec_name": "btpeer_install_expected_chameleond_release_bundle",
+                      "timeout": "15m0s",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Reboot device",
+                      "docs": [
+                        "Reboots the device over ssh and waits for the device to become ssh-able again."
+                      ],
+                      "exec_name": "btpeer_reboot",
+                      "timeout": "5m0s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "exec_name": "sample_pass",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Chameleond service is running",
+          "docs": [
+            "Checks the status of the chameleond service on the device to see if it is running.",
+            "Fails if the service is not running and attempts recovery by rebooting."
+          ],
+          "exec_name": "btpeer_assert_chameleond_service_is_running",
+          "recoveries": [
+            {
+              "name": "Reboot device",
+              "docs": [
+                "Reboots the device over ssh and waits for the device to become ssh-able again."
+              ],
+              "exec_name": "btpeer_reboot",
+              "timeout": "5m0s",
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "run_control": "ALWAYS_RUN"
+        },
+        {
+          "name": "Device has been rebooted recently",
+          "docs": [
+            "Checks the device's uptime and fails if it is not less than one day.",
+            "Recovers by rebooting the device."
+          ],
+          "exec_name": "btpeer_assert_uptime_is_less_than_duration",
+          "exec_args": [
+            "duration_min:1440"
+          ],
+          "recoveries": [
+            {
+              "name": "Reboot device",
+              "docs": [
+                "Reboots the device over ssh and waits for the device to become ssh-able again."
+              ],
+              "exec_name": "btpeer_reboot",
+              "timeout": "5m0s",
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
           "name": "Set state: WORKING",
           "docs": [
             "The device state WORKING."
