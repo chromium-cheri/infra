@@ -33,6 +33,24 @@
       "message": "Huh.. looks like the new Go version is not available on CIPD yet. In previous version updates this always just worked fine?\n\nCan you explain how to fix it, so I know how to do it in the future? :)",
       "revId": "bfcec0000eee84e4f013765df02e2de047ff74e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5addea_946076c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-14T19:46:28Z",
+      "side": 1,
+      "message": "You can look up available versions in e.g. https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/go/linux-amd64 (bootstrap.py has reference to this package path).\n\nThe latest one when I write this is \"version:2@1.21.1.chromium1\" and this \".chromium1\" thing is a carry over from fixing a mishap when 1.21.0 was released. It was supposed to be removed. It is being removed now https://chromium-review.googlesource.com/c/infra/infra/+/4865636 . It will make \"version:2@1.21.1\" appear, after which I\u0027ll land this CL.",
+      "parentUuid": "1edb65b8_0aeece9a",
+      "revId": "bfcec0000eee84e4f013765df02e2de047ff74e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
