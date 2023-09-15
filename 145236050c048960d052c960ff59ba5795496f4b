@@ -16,6 +16,24 @@
       "message": "I\u0027m worried we\u0027re just setting up an outage here. I don\u0027t know of work that will reduce the duration of these tests or the number.",
       "revId": "145236050c048960d052c960ff59ba5795496f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c9b17d_4ef719c2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/suite_limit_exceptions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-09-15T17:49:51Z",
+      "side": 1,
+      "message": "I put the expiration date really far out so that it\u0027ll live longer than this code. With CTPv2 and Scheduke incoming we will move this logic and configuration before 2025. I could also add in a never expire flag if that helps but this time range functionally fulfills thats.",
+      "parentUuid": "ff98367d_0a7ea11c",
+      "revId": "145236050c048960d052c960ff59ba5795496f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
