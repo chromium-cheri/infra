@@ -268,6 +268,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807abd78_cfc7e5ab",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-15T01:19:45Z",
+      "side": 1,
+      "message": "As discussed with Sean, \"net/proto2/contrib/validator/annotations.proto\" which is used by go/protobuf-validator is an external dependency - exists in a different repo and we need some repeatable process for installing it wherever it needs to be built. \n\nFor now adding the validations in the service itself.",
+      "parentUuid": "67a1c429_b1d36601",
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baca7f20_b3f3b698",
@@ -281,6 +299,30 @@
       "writtenOn": "2023-08-29T22:29:36Z",
       "side": 1,
       "message": "Please update documentation to reflect what buildbucket defines as you had done for \nGetProjectDefaultConfigRequest.\n\n // Bucket name, e.g. \"try\". Unique within the project.\n  // Regex: ^[a-z0-9\\-_.]{1,100}$\n  // Together with project, defines an ACL.\n  string bucket \u003d 2 [ (buildbucket.v2.required_by_rpc) \u003d \"SetBuilderHealth\" ];\n  \nYou\u0027ll also require validation based on that regex. Please do the same for the remaining values.",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "revId": "9ba341243865dc125debebe7075399bb79eaa24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7237cc24_f49c86f9",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-15T01:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baca7f20_b3f3b698",
       "range": {
         "startLine": 80,
         "startChar": 9,
