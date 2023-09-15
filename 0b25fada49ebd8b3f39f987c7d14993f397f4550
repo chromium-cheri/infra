@@ -16,6 +16,24 @@
       "message": "goSrc.project is always \"go\" by definition (and now documented), so the error can\u0027t happen (unless we have a bug somewhere causing inconsistency, but then this isn\u0027t the place to detect that). But maybe it was meant to checking something else? I deleted for now because I couldn\u0027t think of what else would make sense to check here.",
       "revId": "0b25fada49ebd8b3f39f987c7d14993f397f4550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af0828f_dedad3da",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-15T22:42:57Z",
+      "side": 0,
+      "message": "I believe this is just a copypasta error or something. I\u0027m fine with deleting it.",
+      "parentUuid": "22266b0b_6ac389f9",
+      "revId": "0b25fada49ebd8b3f39f987c7d14993f397f4550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
