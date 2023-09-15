@@ -26,8 +26,6 @@ type MultipleCommandsExecutor struct {
 	outs []*io.PipeWriter
 	// res final result buffer
 	res *bytes.Buffer
-	// executor that used for executing the command
-	executor executor.IExecCommander
 }
 
 // New the function used for creating an `MultipleCommandsExecutor`
@@ -58,32 +56,29 @@ func New(cmds ...*exec.Cmd) *MultipleCommandsExecutor {
 	cmds[lastIdx].Stdout = &outBuffer
 
 	return &MultipleCommandsExecutor{
-		cmds:     cmds,
-		outs:     outs,
-		res:      &outBuffer,
-		executor: &executor.ExecCommander{},
+		cmds: cmds,
+		outs: outs,
+		res:  &outBuffer,
 	}
 }
 
 // Exec start executing the commands and waiting for the result.
 // We will close all the `io.PipeWriter` after finished.
-func (c *MultipleCommandsExecutor) Exec() (*bytes.Buffer, error) {
+func (c *MultipleCommandsExecutor) Exec(executor executor.IExecCommander) (*bytes.Buffer, error) {
 	// Start all commands
 	for _, cmd := range c.cmds {
-		if err := c.executor.Start(cmd); err != nil {
+		if err := executor.Start(cmd); err != nil {
 			return nil, err
 		}
 	}
 
+	lastIdx := len(c.cmds) - 1
 	// Wait for the commands' result
-	for _, cmd := range c.cmds {
-		if err := c.executor.Wait(cmd); err != nil {
+	for idx := 0; idx < lastIdx; idx++ {
+		if err := executor.Wait(c.cmds[idx]); err != nil {
 			return nil, err
 		}
-	}
 
-	// Close all `io.PipeWriter`
-	for idx := 0; idx < len(c.cmds)-1; idx++ {
 		if err := c.outs[idx].Close(); err != nil {
 			// if we face closing pipe problem.
 			// As closing pipe doesn't affect the result.
@@ -91,6 +86,11 @@ func (c *MultipleCommandsExecutor) Exec() (*bytes.Buffer, error) {
 			log.Printf("Close the `io.PipeWriter` failed, got an error: {%v}", err)
 			break
 		}
+	}
+
+	err := executor.Wait(c.cmds[lastIdx])
+	if err != nil {
+		return nil, err
 	}
 
 	return c.res, nil
