@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "abe26684_8cb9c1b4",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1324403
+      },
+      "writtenOn": "2023-09-15T18:12:19Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "5066728c_7ee4c041",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 35
+      },
+      "revId": "77e413a1b93b75fbfbe249628d3f00320e738eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "642ea8ff_b8548993",
         "filename": "recipes/recipes/infra_repo_trybot.expected/predator.json",
         "patchSetId": 1
