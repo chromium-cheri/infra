@@ -9,16 +9,14 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"infra/cros/satlab/satlabrpcserver/fake"
+	"infra/cros/satlab/common/utils/executor"
 )
 
 func TestExecuteMultipleCommandShouldSuccess(t *testing.T) {
 	cmd1 := exec.Command("cmd1")
 	cmd2 := exec.Command("cmd2")
 	commandsExecutor := New(cmd1, cmd2)
-	commandsExecutor.executor = &fake.FakeCommander{CmdOutput: "cmd1 out"}
-
-	result, err := commandsExecutor.Exec()
+	result, err := commandsExecutor.Exec(&executor.FakeCommander{CmdOutput: "cmd1 out"})
 
 	if err != nil {
 		t.Errorf("execute multiple commands should success, got an {%v}", err)
