@@ -1252,7 +1252,7 @@ def _write_json_blob(encoded_value, pipeline_id=None):
   file_name = posixpath.join(*path_components)
 
   client = storage.Client()
-  blob = Blob.from_string(file_name)
+  blob = Blob.from_string("gs:/" + file_name)
   blob.upload_from_string(
       encoded_value, content_type='application/json', client=client)
 
