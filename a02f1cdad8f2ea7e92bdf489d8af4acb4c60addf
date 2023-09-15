@@ -91,6 +91,29 @@
       "parentUuid": "dcbeb675_e3b6e606",
       "revId": "a02f1cdad8f2ea7e92bdf489d8af4acb4c60addf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1319582e_daf6a675",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-15T23:04:35Z",
+      "side": 1,
+      "message": "I think it might be possible to reduce the scope of the GoCommit input property by moving it into these two, since it should only be needed for those two modes.\n\nSince GoCommit seems to fit fairly neatly next to GoBranch, and can be processed in deriveBuildSpec, this doesn\u0027t seem like a big enough improvement so far and so I\u0027ll probably not pursue it further. Mentioning it anyway.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "a02f1cdad8f2ea7e92bdf489d8af4acb4c60addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
