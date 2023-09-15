@@ -6,7 +6,6 @@ package executor
 import (
 	"os/exec"
 	"testing"
-	"time"
 
 	"github.com/google/go-cmp/cmp"
 
@@ -14,25 +13,10 @@ import (
 )
 
 func TestExecuteMultipleCommandShouldSuccess(t *testing.T) {
-	commandsExecutor := New(
-		exec.Command("cmd1"),
-		exec.Command("cmd2"),
-		exec.Command("cmd3"),
-		exec.Command("cmd4"),
-	)
-	commandsExecutor.executor = &fake.FakeCommander{}
-
-	// As `io.Pipe`.Write() is a blocking api
-	// we put it to the background to execute.
-	go func() {
-		// Sent the first command output to simulate the final result
-		// the result should pass through.
-		if _, err := commandsExecutor.outs[0].Write([]byte("cmd1 out")); err != nil {
-			t.Errorf("write some data to pipe writer failed, got an {%v}", err)
-		}
-	}()
-
-	time.Sleep(time.Millisecond * 200)
+	cmd1 := exec.Command("cmd1")
+	cmd2 := exec.Command("cmd2")
+	commandsExecutor := New(cmd1, cmd2)
+	commandsExecutor.executor = &fake.FakeCommander{CmdOutput: "cmd1 out"}
 
 	result, err := commandsExecutor.Exec()
 

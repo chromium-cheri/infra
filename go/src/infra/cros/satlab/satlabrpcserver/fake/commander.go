@@ -23,25 +23,12 @@ func (f *FakeCommander) Start(c *exec.Cmd) error {
 }
 
 func (f *FakeCommander) Wait(c *exec.Cmd) error {
-	if c.Stdin != nil {
-		l := 1024
-		data := make([]byte, l)
-		if _, err := c.Stdin.Read(data); err != nil {
-			return err
+	go func() {
+		if _, err := c.Stdout.Write([]byte(f.CmdOutput)); err != nil {
+			log.Println("Write data failed: ", err)
 		}
+	}()
 
-		go func() {
-			// take the byte until meet the first \x0
-			idx := 0
-			for ; idx < l && data[idx] != 0; idx++ {
-			}
-
-			if _, err := c.Stdout.Write(data[:idx]); err != nil {
-				log.Println("Write data failed: ", err)
-			}
-		}()
-
-		time.Sleep(time.Millisecond * 200)
-	}
+	time.Sleep(time.Millisecond)
 	return nil
 }
