@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b0a8c4_4276347a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/executor/multiple_commands_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-15T14:15:48Z",
+      "side": 1,
+      "message": "nit: prefer to keep return type as ([]byte, error) in order to keep consistent with IExecCommander",
+      "revId": "95fc66a0a9193364f6fafc2c18c21d36a56af436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
