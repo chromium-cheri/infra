@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635fb89c_35315292",
+        "filename": "recipes/recipes/infra_continuous.expected/public-ci-linux.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:44:49Z",
+      "side": 1,
+      "message": "this is the reviewable part; looks like this is going to be correct: https://chromium.googlesource.com/infra/infra/+/HEAD/appengine/predator/",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 54
+      },
+      "revId": "77e413a1b93b75fbfbe249628d3f00320e738eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5066728c_7ee4c041",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:44:49Z",
+      "side": 1,
+      "message": "fwiw, this is not great recipe code - embedding this sort of \"if builder \u003d\u003d A: run specific/path/script\" is tightly coupled in multiple ways that make refactoring difficult. That said, this is consistent with existing uses in this function. Just something to be aware of.",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 35
+      },
+      "revId": "77e413a1b93b75fbfbe249628d3f00320e738eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642ea8ff_b8548993",
+        "filename": "recipes/recipes/infra_repo_trybot.expected/predator.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T17:44:49Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 293,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 3
+      },
+      "revId": "77e413a1b93b75fbfbe249628d3f00320e738eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
