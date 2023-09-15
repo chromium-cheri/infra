@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d913d4b9_0d03a1ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-09-15T17:56:53Z",
+      "side": 1,
+      "message": "Pushing the CL so that we can get the exemption in ASAP and resolve the bug. If a follow up CL is needed for a more permanent exemption then I\u0027ll make a new CL with the fixes.",
+      "revId": "145236050c048960d052c960ff59ba5795496f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff98367d_0a7ea11c",
