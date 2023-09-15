@@ -417,3 +417,18 @@ func sourceForBranch(ctx context.Context, auth *auth.Authenticator, project, bra
 		},
 	}, nil
 }
+
+// sourceForGoBranchAndCommit produces a sourceSpec representing
+// the specified branch and commit in the main Go repo.
+func sourceForGoBranchAndCommit(branch, commit string) *sourceSpec {
+	return &sourceSpec{
+		project: "go",
+		branch:  branch,
+		commit: &bbpb.GitilesCommit{
+			Host:    goHost,
+			Project: "go",
+			Id:      commit,
+			Ref:     "refs/heads/" + branch,
+		},
+	}
+}

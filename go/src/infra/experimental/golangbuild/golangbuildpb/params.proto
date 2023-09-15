@@ -18,6 +18,12 @@ message Inputs {
   // (the "refs/heads/" prefix is omitted).
   string go_branch = 2;
 
+  // GoCommit optionally specifies a commit on GoBranch branch to use.
+  // If it isn't provided, it means it's fine to use the tip of the GoBranch branch (a moving target).
+  // It can be set and applies only when project != "go".
+  // Its value is a commit ID like "4368e1cdfd37cbcdbc7a4fbcc78ad61139f7ba90".
+  string go_commit = 19;
+
   // BootstrapVersion specifies the version of Go to use as the bootstrap
   // toolchain when needed.
   string bootstrap_version = 16;
