@@ -28,6 +28,7 @@ build.presubmit(
     cq_group = "build",
     repo_name = "build",
     timeout_s = 600,
+    os = "Ubuntu-22.04",
 )
 
 # Trybot that launches a task via 'led' to verify updated recipes work.
@@ -35,6 +36,7 @@ recipes.led_recipes_tester(
     name = "Build Recipes Tester",
     cq_group = "build",
     repo_name = "build",
+    os = "Ubuntu-22.04",
 )
 
 # Recipes ecosystem.
@@ -43,6 +45,7 @@ recipes.simulation_tester(
     project_under_test = "build",
     triggered_by = build.poller(),
     console_view = "build",
+    os = "Ubuntu-22.04",
 )
 
 # External testers (defined in another projects) for recipe rolls.
