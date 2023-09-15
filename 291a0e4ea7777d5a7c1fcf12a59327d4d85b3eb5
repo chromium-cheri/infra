@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2894f380_bf9147a3",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-15T23:16:43Z",
+      "side": 0,
+      "message": "note: py3_only is a deprecated option which does nothing.",
+      "revId": "291a0e4ea7777d5a7c1fcf12a59327d4d85b3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
