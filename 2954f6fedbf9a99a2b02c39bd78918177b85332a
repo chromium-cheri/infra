@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc529d3_fb8647cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-18T23:46:59Z",
+      "side": 1,
+      "message": "lgtm w/ nit",
+      "revId": "2954f6fedbf9a99a2b02c39bd78918177b85332a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcde2b4_14ad6d1a",
+        "filename": "recipes/recipes/gae_tarball_uploader.expected/build-failure.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-18T23:46:59Z",
+      "side": 1,
+      "message": "bikeshed: I wonder if the path \u0027.../cache/npmcache/npm\u0027 would be better as \u0027.../cache/node/npm\u0027?",
+      "revId": "2954f6fedbf9a99a2b02c39bd78918177b85332a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
