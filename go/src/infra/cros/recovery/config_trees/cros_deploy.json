@@ -124154,7 +124154,7 @@
                       ],
                       "exec_name": "cros_run_shell_command",
                       "exec_args": [
-                        "flashrom -p host -i RW_VPD -E"
+                        "flashrom -p internal -i RW_VPD -E"
                       ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
