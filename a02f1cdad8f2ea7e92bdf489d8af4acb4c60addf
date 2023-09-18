@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0795a452_40dd4e33",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-18T19:58:30Z",
+      "side": 1,
+      "message": "Done. Updated docs so the behavior matches.",
+      "parentUuid": "d2cd0bf7_3a74df9c",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "a02f1cdad8f2ea7e92bdf489d8af4acb4c60addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97eb70aa_12a9a318",
@@ -89,6 +113,24 @@
       "side": 1,
       "message": "I think it\u0027s fine too. in that case, I have a slight preference for inlining this function, just because it only has one use and it makes it more obvious that no validation is performed. a comment explaining why validation isn\u0027t useful would be helpful also.",
       "parentUuid": "dcbeb675_e3b6e606",
+      "revId": "a02f1cdad8f2ea7e92bdf489d8af4acb4c60addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f555798_45d7d43c",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-18T19:58:30Z",
+      "side": 1,
+      "message": "Tried inlining, it didn\u0027t feel good to move this further away from lines 409-418 above. Added some local validation instead. Someone may invoke a build manually via bb (i.e., for testing/development, etc.) and accidentally pass in an abbreviated commit or so, better to avoid confusion by reporting a clear error, and the rest of the codebase won\u0027t have to worry about the possibility of an abbreviated commit.",
+      "parentUuid": "e985875e_73943857",
       "revId": "a02f1cdad8f2ea7e92bdf489d8af4acb4c60addf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
