@@ -84,6 +84,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55f2b875_5001d0be",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-18T21:30:21Z",
+      "side": 1,
+      "message": "Seems okay:\n\n\u003e Otherwise, a flag value must have name\u003dvalue form. If the property value is valid JSON, then it is parsed as JSON; otherwise treated as a string. \n\u003e Different property names can be specified multiple times.",
+      "parentUuid": "97eb70aa_12a9a318",
+      "revId": "a02f1cdad8f2ea7e92bdf489d8af4acb4c60addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dcbeb675_e3b6e606",
         "filename": "go/src/infra/experimental/golangbuild/fetch.go",
         "patchSetId": 1
