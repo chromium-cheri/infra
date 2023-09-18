@@ -160,7 +160,7 @@ func deriveBuildSpec(ctx context.Context, cwd, toolsRoot string, experiments map
 		}
 		for _, cmd := range [...]string{"unshare", "ip", "sh"} {
 			if _, err := exec.LookPath(cmd); err != nil {
-				return nil, fmt.Errorf("NoNetwork needs %s in $PATH: %v", cmd, err)
+				return nil, fmt.Errorf("NoNetwork needs %s in $PATH: %w", cmd, err)
 			}
 		}
 	}
