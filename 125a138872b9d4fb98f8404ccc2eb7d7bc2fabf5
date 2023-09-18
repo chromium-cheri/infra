@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b1bb6c_36750a06",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastore/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-09-18T17:53:55Z",
+      "side": 1,
+      "message": "I think it\u0027s better to have this as a static function that returns a new Client object. That way when you are creating an instance of this struct, you can simply call datastore.NewDataStoreClient(ctx, cloudProject) instead of creating an empty struct first.\n\n```suggestion\nfunc NewDataStoreClient(ctx context.Context, cloudProject string) Client, error {\n\tdatastoreClient, err :\u003d datastore.NewClient(ctx, cloudProject)\n\tif err !\u003d nil {\n\t\tlogging.Errorf(ctx, \"Datastore connection cannot be established: %s\", err)\n\t\treturn ConnectionError\n\t}\n\tc \u003d Client {\n\t        datastoreClient \u003d datastoreClient\n\t}\n\treturn c\n}\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "125a138872b9d4fb98f8404ccc2eb7d7bc2fabf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e97b9c4_b30b10bc",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastore/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-09-18T17:53:55Z",
+      "side": 1,
+      "message": "Maybe have their default values as nil in the function?",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 57
+      },
+      "revId": "125a138872b9d4fb98f8404ccc2eb7d7bc2fabf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42de61ee_7f397fde",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastore/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-09-18T17:53:55Z",
+      "side": 1,
+      "message": "This still feels a bit tied to Datastore. I\u0027d recommend the following.\n\n1. Create an interface say, IDataClient that has a Get method.\n2. The Get method should as for (ctx, dataType string, key string, ancestorType string, ancestorKey string)\n3. You can either have a separate method for the int keys or cast the string to an int to see if it\u0027s an int key. Let the function signature define the type of key clearly though.\n3. Have the data store client implement IDataClient interface.\n4. When you use it, get a reference of IDataClient in the calling code (let it create an instance of the datastore one).",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 149
+      },
+      "revId": "125a138872b9d4fb98f8404ccc2eb7d7bc2fabf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992fde4e_44c8c175",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastore/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-09-18T17:53:55Z",
+      "side": 1,
+      "message": "What is dst?",
+      "range": {
+        "startLine": 41,
+        "startChar": 132,
+        "endLine": 41,
+        "endChar": 135
+      },
+      "revId": "125a138872b9d4fb98f8404ccc2eb7d7bc2fabf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
