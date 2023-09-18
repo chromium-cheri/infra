@@ -134,7 +134,7 @@ func (cmd *ParseDutTopologyCmd) extractDepsFromHwTestStateKeeper(ctx context.Con
 	}
 	cmd.DutTopology = sk.DutTopology
 
-	companionBoards := common.GetValueFromRequestKeyvals(ctx, nil, sk.CrosTestRunnerRequest, "companion-boards")
+	companionBoards := common.GetValueFromRequestKeyvals(ctx, sk.CftTestRequest, sk.CrosTestRunnerRequest, "companion-boards")
 	if companionBoards == "" {
 		logging.Infof(ctx, "Cmd %s missing non-required dependency: companion-boards", cmd.GetCommandType())
 	}
