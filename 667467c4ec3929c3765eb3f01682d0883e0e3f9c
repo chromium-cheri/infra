@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6fa8d4d_2e3b402a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_companion_dut_service_start_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-18T17:31:24Z",
+      "side": 1,
+      "message": "Want to use the CompanionDevices from the state keepers. In addition, be sure to add \"companion-boards\" to the keyvals in the hw_execution.go file with it having \"pixel6\" or any other build_target",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 11
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe038c9e_721085ca",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_provision_install_cmd.go",
         "patchSetId": 6
