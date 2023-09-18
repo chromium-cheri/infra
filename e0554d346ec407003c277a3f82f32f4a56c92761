@@ -22,6 +22,30 @@
       },
       "revId": "e0554d346ec407003c277a3f82f32f4a56c92761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7712e04_6191d910",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-18T20:52:49Z",
+      "side": 1,
+      "message": "I can\u0027t find an explicit example for documenting each of the parameters in turn. I\u0027ll ask about it, and update the example here if I find an authoritative reference for how to do it.",
+      "parentUuid": "3d7e3fcf_4616e2d3",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 119
+      },
+      "revId": "e0554d346ec407003c277a3f82f32f4a56c92761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
