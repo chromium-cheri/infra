@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "594c4b64_21925489",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_companion_dut_service_start_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-18T20:39:58Z",
+      "side": 1,
+      "message": "Keeping as is",
+      "parentUuid": "02c8d733_78af4ec8",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 85
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6fa8d4d_2e3b402a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-18T17:31:24Z",
       "side": 1,
       "message": "Want to use the CompanionDevices from the state keepers. In addition, be sure to add \"companion-boards\" to the keyvals in the hw_execution.go file with it having \"pixel6\" or any other build_target",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 11
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4291d27_98b18625",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_companion_dut_service_start_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-18T20:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6fa8d4d_2e3b402a",
       "range": {
         "startLine": 135,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e80deb_d0b235a7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_provision_install_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-18T20:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe038c9e_721085ca",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c10de4e3_bc5350d1",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-18T17:23:19Z",
       "side": 1,
       "message": "Implementation pseudo\n```suggestion\n\tif cmd.ProvisionResp !\u003d nil {\n\t        responses :\u003d sk.ProvisionResponses[\u003candroid_build_target_here\u003e]\n\t        if responses \u003d\u003d nil {\n\t                responses \u003d []*testapi.InstallResponse{}\n\t        }\n\t        responses \u003d append(responses, cmd.ProvisionResp)\n\t        sk.ProvisionResponses[\u003candroid_build_target_here\u003e] \u003d responses\n        }\n\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fbbcd1_b96a3ff2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_provision_install_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-18T20:39:58Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "c10de4e3_bc5350d1",
       "range": {
         "startLine": 93,
         "startChar": 1,
