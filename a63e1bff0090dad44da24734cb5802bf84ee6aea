@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6599e9a6_e4cd3f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-09-18T23:58:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a63e1bff0090dad44da24734cb5802bf84ee6aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a89e112_5e7624c4",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-09-18T23:58:31Z",
+      "side": 1,
+      "message": "nit: break this up across multiple lines",
+      "revId": "a63e1bff0090dad44da24734cb5802bf84ee6aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
