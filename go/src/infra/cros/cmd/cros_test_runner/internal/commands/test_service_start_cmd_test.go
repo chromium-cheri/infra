@@ -41,7 +41,7 @@ func TestTestServiceStartCmd_NoUpdates(t *testing.T) {
 		exec := executors.NewCrosTestExecutor(cont)
 		cmd := commands.NewTestServiceStartCmd(exec)
 		sk := &data.HwTestStateKeeper{}
-		err := cmd.ExtractDependencies(ctx, sk)
+		err := cmd.UpdateStateKeeper(ctx, sk)
 		So(err, ShouldBeNil)
 	})
 }
