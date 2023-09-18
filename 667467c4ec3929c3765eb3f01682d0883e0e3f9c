@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c8d733_78af4ec8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_companion_dut_service_start_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-18T17:23:19Z",
+      "side": 1,
+      "message": "Still not a fan of using a hardcoded TypeUrl. Considering your observation that a switch wouldn\u0027t work since its an Any, how about using the UnmarshalTo method on the Any object. Of course, this is just a suggestion and isn\u0027t critical, this logic is still sound.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 85
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe038c9e_721085ca",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_provision_install_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-18T17:23:19Z",
+      "side": 1,
+      "message": "Update should remain the testapi.InstallResponse, similar to cros-provision. Don\u0027t want to break away from Generics",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10de4e3_bc5350d1",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/android_provision_install_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-18T17:23:19Z",
+      "side": 1,
+      "message": "Implementation pseudo\n```suggestion\n\tif cmd.ProvisionResp !\u003d nil {\n\t        responses :\u003d sk.ProvisionResponses[\u003candroid_build_target_here\u003e]\n\t        if responses \u003d\u003d nil {\n\t                responses \u003d []*testapi.InstallResponse{}\n\t        }\n\t        responses \u003d append(responses, cmd.ProvisionResp)\n\t        sk.ProvisionResponses[\u003candroid_build_target_here\u003e] \u003d responses\n        }\n\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "667467c4ec3929c3765eb3f01682d0883e0e3f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
