@@ -187,6 +187,30 @@
       },
       "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131d206c_1d60425e",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-19T21:26:09Z",
+      "side": 1,
+      "message": "Acknowledged. Let me see in the next few CLs what I can do to make it less redundant.",
+      "parentUuid": "827e49cf_e8386c82",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
