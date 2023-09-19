@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c302ae39_142d1769",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-09-19T21:49:28Z",
+      "side": 1,
+      "message": "Where is this type used? If it\u0027s not part of the request or response, it should be removed.",
+      "revId": "567f0c40b09c3096633d2fff4d30783f0333ed70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81431bf_9096bac4",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-09-19T21:49:28Z",
+      "side": 1,
+      "message": "Don\u0027t copy the code here. Just move prpcClient to a different file (maybe `client.ts`) and then import it.",
+      "revId": "567f0c40b09c3096633d2fff4d30783f0333ed70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
