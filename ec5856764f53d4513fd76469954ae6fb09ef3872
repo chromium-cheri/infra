@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2269595e_f9dc95f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-19T04:47:39Z",
+      "side": 1,
+      "message": "tast.go does not need to be updated as it is already setting the FailureReason.Errors collection and nothing else needs to be done at this time.\n\nskylab_test_runner.go - now updated to exclude failure reason upload for passed results (shouldn\u0027t be happening anyway).",
+      "parentUuid": "29d1be7e_79a38430",
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f2435a_5cf23478",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97c0a9c0_3a593e5c",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-19T04:47:39Z",
+      "side": 1,
+      "message": "IIRC passed results with reasons (i.e. WARN status) aren\u0027t being uploaded already -- so this is not breaking anything that currently exists. WARN is a new feature being plumbed through, so if Testhaus is being modified to show it, can it look at the `reason` field under properties instead?",
+      "parentUuid": "d2f2435a_5cf23478",
+      "range": {
+        "startLine": 93,
+        "startChar": 48,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "193a00e6_cf867d77",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2023-09-19T04:23:47Z",
       "side": 1,
       "message": "nit: typo \"TestHaus\" -\u003e \"Testhaus\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 55,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4770bc76_ca2c7716",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-19T04:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193a00e6_cf867d77",
       "range": {
         "startLine": 94,
         "startChar": 55,
