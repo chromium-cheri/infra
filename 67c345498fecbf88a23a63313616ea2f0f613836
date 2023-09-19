@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4351d106_ef487b91",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-19T15:07:57Z",
+      "side": 1,
+      "message": "Okay. Thank you",
+      "parentUuid": "7265cc7a_bd752ad4",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a46a2020_81ed2ab0",
         "filename": "go/src/infra/cros/satlab/common/dut/get.go",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bd7b402_495524ae",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-19T15:07:57Z",
+      "side": 1,
+      "message": "Okay, I will create a function to do this.",
+      "parentUuid": "a46a2020_81ed2ab0",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d36cbebb_55b64a29",
         "filename": "go/src/infra/cros/satlab/common/dut/get.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-19T13:43:05Z",
       "side": 1,
       "message": "same comment as the `GetDut` comment- i *think* if we run the command with `-json` we should be able to parse it into `[]*Asset` or something similar, which is preferable",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dfc49d_7f7aa6d3",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-19T15:07:57Z",
+      "side": 1,
+      "message": "Thank you, I will make a change",
+      "parentUuid": "d36cbebb_55b64a29",
       "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
