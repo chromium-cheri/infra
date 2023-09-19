@@ -74,7 +74,7 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context, testMetadataFile string
 			Status:       status,
 			TestMetadata: &pb.TestMetadata{},
 		}
-		if c.HumanReadableSummary != "" {
+		if c.HumanReadableSummary != "" && status != pb.TestStatus_PASS {
 			// Limits the maximum size of the summary html message with an offset for the additional html tags.
 			summaryHtmlFormat := "<pre>%s</pre>"
 			tr.SummaryHtml = fmt.Sprintf(summaryHtmlFormat, truncateString(html.EscapeString(c.HumanReadableSummary), maxSummaryHtmlBytes-len(summaryHtmlFormat)))
