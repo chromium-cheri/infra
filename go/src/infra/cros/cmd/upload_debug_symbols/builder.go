@@ -587,8 +587,10 @@ func getDebugFileInformation(filepath string) (*filterSymbolFileInfo, error) {
 	return nil, nil
 }
 
-// generateKernelDebugId will take a file path and generate debugId containing board and version info.
-func generateKernelDebugId(filepath string) (string, error) {
+// generateReleaseKernelDebugId will take a file path and generate debugId
+// containing board and version info from a release builder. If the path is not
+// from a release builder, return a null string.
+func generateReleaseKernelDebugId(filepath string) (string, error) {
 	kernelApiFormat := regexp.MustCompile(`(?P<platform>[a-z\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
 	if !kernelApiFormat.MatchString(filepath) {
 		return "", fmt.Errorf("Invalid filepath %s", filepath)
@@ -969,10 +971,10 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 			return 1
 		}
 
-		debugId, err := generateKernelDebugId(b.gsPath)
+		debugId, err := generateReleaseKernelDebugId(b.gsPath)
 		if err != nil {
-			LogErr(&crash, err.Error())
-			return 1
+			LogOut("%s. Not from release builder. Nothing to upload", err.Error())
+			return 0
 		}
 
 		LogOut("Parsing kernel symbol debugId %s", debugId)

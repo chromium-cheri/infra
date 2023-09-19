@@ -561,11 +561,20 @@ func TestCleanErrorMessage(t *testing.T) {
 	}
 }
 
-// TestGenerateKernelDebugId tests parsing kernel debugId.
-func TestGenerateKernelDebugId(t *testing.T) {
+// TestGenerateReleaseKernelDebugId tests parsing kernel debugId.
+func TestGenerateReleaseKernelDebugId(t *testing.T) {
 	mockPath := "gs://chromeos-image-archive/brya-release/R117-15544.0.0/vmlinuz.tar.xz"
-	_, err := generateKernelDebugId(mockPath)
+	debugId, err := generateReleaseKernelDebugId(mockPath)
 	if err != nil {
 		t.Error("error: " + err.Error())
+	}
+	if debugId != "brya-R117-15544.0.0" {
+		t.Error("error: debugId unexpected.")
+	}
+
+	mockPath = "gs://chromeos-image-archive/staging-brya-release-main/R117-15544.0.0/vmlinuz.tar.xz"
+	debugId, err = generateReleaseKernelDebugId(mockPath)
+	if debugId != "" {
+		t.Error("error: expect nil string on non release build")
 	}
 }
