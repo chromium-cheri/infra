@@ -61,7 +61,7 @@ func getStubSingletonDroneQueenClient(ctx context.Context) (dronequeenapi.Invent
 
 // TestPushToDroneQueenNamespaces creates DUTs in three namespaces, and then
 // verifies correct behavior wrt which namespaces we push DUTs for
-func TestPushToDroneQueenNamesapces(t *testing.T) {
+func TestPushToDroneQueenNamespaces(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
 	droneQueenGenerator = getStubSingletonDroneQueenClient
