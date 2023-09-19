@@ -16,6 +16,24 @@
       "message": "Matching format here",
       "revId": "5a26c9af54b7951b3f3553fa1c873d3f75974d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce09244b_e1a17746",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-19T20:59:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "befbc843_88d88e9a",
+      "revId": "5a26c9af54b7951b3f3553fa1c873d3f75974d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
