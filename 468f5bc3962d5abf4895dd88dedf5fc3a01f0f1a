@@ -51,6 +51,42 @@
       "parentUuid": "8bbe7785_03b63a25",
       "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a5b4dd_ec891ef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-09-19T20:39:54Z",
+      "side": 1,
+      "message": "what about release builds that should upload vmlinux but do not match the pattern? should that be a legitimate failure?",
+      "parentUuid": "1dcb3a18_c8ce51e7",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dee2a6a_545987b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-09-19T20:39:54Z",
+      "side": 1,
+      "message": "I think it depends on the approach we pick in the other thread. I could see filtering at the recipes level if we want to distinguish between legitimate failures and situations where we shouldn\u0027t have attempted to upload in the first place",
+      "parentUuid": "aeae3865_a1d1b4e4",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
