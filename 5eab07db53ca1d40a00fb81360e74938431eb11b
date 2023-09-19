@@ -163,6 +163,30 @@
       },
       "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827e49cf_e8386c82",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-19T21:21:05Z",
+      "side": 1,
+      "message": "Yeah, you could have a method that smoothens out the response so it fits the consolidated version. IMO the two interfaces are repetitive. `Summary` acts like the `head` but actually has the same properties as `SummaryNode`.\n\nBUTTTTTT, up to you. If you think it\u0027s easier to work with later on go for it :)",
+      "parentUuid": "dac77ae5_56554314",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
