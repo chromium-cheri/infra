@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e02ae1d_939dd8bf",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/cft_templated_containers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-19T19:31:17Z",
+      "side": 1,
+      "message": "IT should be cros-dut, it\u0027s basically key for fetching cros-dut container which will be used to spin up a container for Android device",
+      "parentUuid": "c6b67683_467c196f",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "21e44d73381cddc4c4dfc20cee5c3b5a98219dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60b6c7b_e0bef8b1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-19T19:03:32Z",
       "side": 1,
       "message": "Is there any chance of this conversion failing?",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 20,
+        "endChar": 82
+      },
+      "revId": "21e44d73381cddc4c4dfc20cee5c3b5a98219dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83d917a_adebd5fd",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/test_execution_configs_helper.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-09-19T19:31:17Z",
+      "side": 1,
+      "message": "Good catch, It\u0027d fail fro localcft. Added logic to handle both.",
+      "parentUuid": "d60b6c7b_e0bef8b1",
       "range": {
         "startLine": 20,
         "startChar": 57,
