@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeae3865_a1d1b4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-19T18:53:06Z",
+      "side": 1,
+      "message": "this can also be filtered out at infra/recipes/recipe_modules/debug_symbols/api.py, I\u0027m not sure which way is preferred.",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
