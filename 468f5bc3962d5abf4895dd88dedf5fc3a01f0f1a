@@ -33,6 +33,24 @@
       "message": "where was the filtering added in this CL? I only see changes to comments / logging.",
       "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcb3a18_c8ce51e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-19T20:25:18Z",
+      "side": 1,
+      "message": "the function allowlist for release builder path only. Other will be returned with null string instead and the main function will just return directly.",
+      "parentUuid": "8bbe7785_03b63a25",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
