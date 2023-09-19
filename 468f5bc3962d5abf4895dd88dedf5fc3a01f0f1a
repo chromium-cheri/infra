@@ -16,6 +16,23 @@
       "message": "this can also be filtered out at infra/recipes/recipe_modules/debug_symbols/api.py, I\u0027m not sure which way is preferred.",
       "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbe7785_03b63a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-09-19T18:55:35Z",
+      "side": 1,
+      "message": "where was the filtering added in this CL? I only see changes to comments / logging.",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
