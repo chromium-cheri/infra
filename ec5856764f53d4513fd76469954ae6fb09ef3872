@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d1be7e_79a38430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-19T04:23:47Z",
+      "side": 1,
+      "message": "The cros_test_result.go is just the adapter for the CFT test results uploaded by the CrosPublish.\n\nFor ChromeOS (non-CFT and CFT) test results uploaded by recipes (e.g. test_runner), they are converted by the tast.go (Tast adapter) and skylab_test_runner.go (Tauto adapter), so you will also update those two as well.\n\nNot sure if other adapters (probably for Chrome results) would need to be updated or not.",
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f2435a_5cf23478",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-19T04:23:47Z",
+      "side": 1,
+      "message": "This one is not required because the `WARN` status will be marked as PASS upstream.\n\nI think we cannot exclude the WARN status \u0026 reason here until Testhaus UI migration is done.",
+      "range": {
+        "startLine": 93,
+        "startChar": 48,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193a00e6_cf867d77",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-19T04:23:47Z",
+      "side": 1,
+      "message": "nit: typo \"TestHaus\" -\u003e \"Testhaus\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 55,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
