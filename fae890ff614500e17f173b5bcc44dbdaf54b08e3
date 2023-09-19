@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709012f3_91965778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-19T17:45:09Z",
+      "side": 1,
+      "message": "\u003e \"cleints\" is a possible misspelling of \"clients\".\n\nPlease fix.",
+      "parentUuid": "78fcda51_21a936f2",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "fae890ff614500e17f173b5bcc44dbdaf54b08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
