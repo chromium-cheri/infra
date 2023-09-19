@@ -178,3 +178,111 @@ func (g *GetDUT) TriggerRun(
 
 	return res, nil
 }
+
+type GetAsset struct {
+	Namespace string
+
+	// Zone value Name(s) of a zone to filter by.
+	Zones []string
+	// Rack Name(s) of a rack to filter by.
+	Racks []string
+	// Tags Name(s) of a tag to filter by.
+	Tags []string
+	// boards Name(s) of a build target/board to filter by.
+	Boards []string
+	// Models Name(s) of a model to filter by..
+	Models []string
+	// AssetTypes Name(s) of a assettype to filter by.
+	AssetTypes []string
+}
+
+type Asset struct {
+	Name      string `json:"name"`
+	AssetType string `json:"type"`
+	Model     string `json:"model"`
+	// UpdateTime is RFC3339 format
+	// We can use `time.Parse(time.RFC3339, t)` to parse it.
+	UpdateTime string   `json:"updateTime"`
+	Realm      string   `json:"realm"`
+	Tags       []string `json:"tags"`
+
+	Info AssetInfo `json:"info"`
+}
+
+type AssetInfo struct {
+	AssetTag     string `json:"assetTag"`
+	SerialNumber string `json:"serialNumber"`
+	Model        string `json:"model"`
+	Board        string `json:"buildTarget"`
+}
+
+func makeGetAssetShivasFlags(in *GetAsset) Flagmap {
+	out := make(Flagmap)
+
+	if in.Namespace != "" {
+		out["namespace"] = []string{in.Namespace}
+	} else {
+		flags := site.EnvFlags{}
+		out["namespace"] = []string{flags.GetNamespace()}
+	}
+
+	if len(in.Zones) != 0 {
+		out["zone"] = in.Zones
+	}
+
+	if len(in.Racks) != 0 {
+		out["rack"] = in.Racks
+	}
+
+	if len(in.Tags) != 0 {
+		out["tag"] = in.Tags
+	}
+
+	if len(in.Boards) != 0 {
+		out["board"] = in.Boards
+	}
+
+	if len(in.Models) != 0 {
+		out["model"] = in.Models
+	}
+
+	if len(in.AssetTypes) != 0 {
+		out["assettype"] = in.AssetTypes
+	}
+
+	// Default flags
+	out["namespace"] = []string{site.GetNamespace(in.Namespace)}
+	out["json"] = []string{}
+
+	return out
+}
+
+// TriggerRun trigger `shivas get asset` CLI to get the asset information.
+func (g *GetAsset) TriggerRun(
+	ctx context.Context,
+	executor executor.IExecCommander,
+) ([]*Asset, error) {
+	var err error
+
+	flags := makeGetAssetShivasFlags(g)
+
+	args := (&commands.CommandWithFlags{
+		Commands: []string{paths.ShivasCLI, "get", "asset"},
+		Flags:    flags,
+	}).ToCommand()
+	command := exec.CommandContext(ctx, args[0], args[1:]...)
+	out, err := executor.Exec(command)
+
+	if err != nil {
+		return nil, errors.Annotate(err, "get asset - exec command failed").Err()
+	}
+
+	var res []*Asset
+
+	err = json.Unmarshal(out, &res)
+	if err != nil {
+		return nil, errors.Annotate(err, "get asset - decode to json failed").Err()
+	}
+
+	return res, nil
+}
