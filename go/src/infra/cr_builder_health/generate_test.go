@@ -8,12 +8,11 @@ import (
 	"context"
 	"testing"
 
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
+	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc"
 
-	. "github.com/smartystreets/goconvey/convey"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 type bbClientMock struct {

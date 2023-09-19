@@ -7,9 +7,9 @@ package dns
 import (
 	"testing"
 
-	"infra/cros/satlab/common/utils/executor"
-
 	"github.com/google/go-cmp/cmp"
+
+	"infra/cros/satlab/common/utils/executor"
 )
 
 func TestReadHostsToIPMapShouldSuccess(t *testing.T) {

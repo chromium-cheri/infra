@@ -28,8 +28,6 @@ import (
 	"strings"
 	"time"
 
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-
 	"github.com/golang/protobuf/ptypes/duration"
 	"google.golang.org/protobuf/types/known/durationpb"
 
@@ -39,6 +37,8 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth"
+
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 )
 
 const (

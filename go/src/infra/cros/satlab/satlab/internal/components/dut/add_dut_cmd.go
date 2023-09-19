@@ -11,8 +11,9 @@ import (
 	"regexp"
 
 	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/common/errors"
 	"google.golang.org/api/option"
+
+	"go.chromium.org/luci/common/errors"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/satlab/common/google.golang.org/google/chromeos/moblab"

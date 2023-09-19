@@ -9,7 +9,6 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"infra/cros/internal/cmd"
 	"io"
 	"os"
 	"strings"
@@ -17,8 +16,11 @@ import (
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/mount"
 	"github.com/pkg/errors"
+
 	"go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/luci/common/logging"
+
+	"infra/cros/internal/cmd"
 )
 
 func generateMountArgs(mounts []mount.Mount) ([]string, error) {

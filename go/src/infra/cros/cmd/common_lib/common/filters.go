@@ -9,11 +9,12 @@ import (
 	"context"
 	"encoding/json"
 
+	"golang.org/x/exp/slices"
+
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/luci/common/errors"
-	"golang.org/x/exp/slices"
 )
 
 // Default filters

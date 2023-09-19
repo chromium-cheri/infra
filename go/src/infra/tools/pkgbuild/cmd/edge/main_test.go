@@ -9,20 +9,22 @@ import (
 	"embed"
 	"errors"
 	"fmt"
+	"io/fs"
+	"net/url"
+	"testing"
+
+	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/cipd/client/cipd/platform"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/gologger"
+
 	"infra/libs/cipkg"
 	"infra/libs/cipkg/builtins"
 	"infra/libs/cipkg/utilities"
 	. "infra/libs/cipkg/utilities/testing"
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
-	"io/fs"
-	"net/url"
-	"testing"
-
-	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/cipd/client/cipd/platform"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/logging/gologger"
 )
 
 //go:embed tests

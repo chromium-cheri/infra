@@ -5,12 +5,13 @@
 package dns
 
 import (
-	"infra/cros/satlab/common/paths"
-	"infra/cros/satlab/common/utils/executor"
 	"os/exec"
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/satlab/common/paths"
+	"infra/cros/satlab/common/utils/executor"
 )
 
 // ReadContents gets the content of a DNS file.

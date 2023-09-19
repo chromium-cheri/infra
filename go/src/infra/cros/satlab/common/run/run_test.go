@@ -8,9 +8,10 @@ import (
 	"testing"
 
 	"github.com/googleapis/gax-go/v2"
+	moblabpb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
+
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	moblabpb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 
 	"infra/cros/satlab/common/google.golang.org/google/chromeos/moblab"
 )

@@ -12,6 +12,7 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
+
 	"go.chromium.org/luci/common/bq"
 
 	apibq "infra/appengine/cros/lab_inventory/api/bigquery"

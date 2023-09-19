@@ -13,13 +13,14 @@ import (
 	"path/filepath"
 	"strings"
 
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/reflect/protoreflect"
+
+	"go.chromium.org/luci/common/logging"
+
 	"infra/libs/cipkg_new/base/actions"
 	"infra/libs/cipkg_new/base/generators"
 	"infra/libs/cipkg_new/core"
-
-	"go.chromium.org/luci/common/logging"
-	"google.golang.org/protobuf/encoding/protojson"
-	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 type PreExecuteHook func(ctx context.Context, pkg actions.Package) error

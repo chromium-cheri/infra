@@ -9,6 +9,7 @@ import (
 	"os"
 
 	"github.com/maruel/subcommands"
+
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/satlab/common/dns"
