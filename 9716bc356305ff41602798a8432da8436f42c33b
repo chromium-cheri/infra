@@ -16,6 +16,24 @@
       "message": "Any bug for perf improvement?",
       "revId": "9716bc356305ff41602798a8432da8436f42c33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d601c4ac_f79d6c56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-19T04:03:17Z",
+      "side": 1,
+      "message": "no bug.\n\nit\u0027s more semantic fix as we don\u0027t need to use RWMutex\nif it never uses RLock?",
+      "parentUuid": "36953e29_59014b02",
+      "revId": "9716bc356305ff41602798a8432da8436f42c33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
