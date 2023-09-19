@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d8f80c_b13f17a5",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/cft_templated_containers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-09-19T19:40:25Z",
+      "side": 1,
+      "message": "containerImage has already been found by this point. This value is just for naming and could certainly be changed to \"android-dut\"",
+      "parentUuid": "9e02ae1d_939dd8bf",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "21e44d73381cddc4c4dfc20cee5c3b5a98219dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60b6c7b_e0bef8b1",
