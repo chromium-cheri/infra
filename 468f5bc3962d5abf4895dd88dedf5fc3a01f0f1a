@@ -87,6 +87,42 @@
       "parentUuid": "aeae3865_a1d1b4e4",
       "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b1da9c_ed125a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-19T21:31:46Z",
+      "side": 1,
+      "message": "Then the regex should be fixed for better matching release builds, or is it possible that the release build name would be different sometimes?\n\nBut moving the regex match to recipe still can\u0027t catch this issue that the release builds name would alter. There\u0027s a is_staging flag we can use, but I\u0027m not sure if it is_staging includes -release-rubik, -slim-cq builds... If not, we still have to use regex in recipe. Does this sounds reasonable?",
+      "parentUuid": "d5a5b4dd_ec891ef8",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac57933_282ab4b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-19T21:31:46Z",
+      "side": 1,
+      "message": "Okay, then it seems better to filter at the recipe to let the go blob fail on non matching case.",
+      "parentUuid": "4dee2a6a_545987b8",
+      "revId": "468f5bc3962d5abf4895dd88dedf5fc3a01f0f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
