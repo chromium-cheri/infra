@@ -177,3 +177,102 @@ func ParseMachineListOutput(output string) ([]GetDUTCLIResponse, error) {
 
 	return result, nil
 }
+
+type GetAsset struct {
+	Namespace string
+
+	// Zone value Name(s) of a zone to filter by.
+	// Valid zone filters: [cros_googler_desk, mtv1950_testing, mtv97, chromeos3, chromeos15, chromeos2, sfo36_browser, atlanta, chromeos4, sfp_2, sfo36_network, sfp_6, unspecified, mtv96, satlab, iad65_os, chromeos6, chromeos1, chromeos7, sfp_crostest, sfp_sfptest, fuchsia, atl97, browser_googler_desk, chromeos5, sfo36_os, jetstream_b946, iad97, sfo36_os_chromium]
+	Zones []string
+	// Rack Name(s) of a rack to filter by.
+	Racks []string
+	// Tags Name(s) of a tag to filter by.
+	Tags []string
+	// boards Name(s) of a build target/board to filter by.
+	Boards []string
+	// Models Name(s) of a model to filter by..
+	Models []string
+	// AssetTypes Name(s) of a assettype to filter by.
+	AssetTypes []string
+
+	// OutputFlags decide which format which we want to be.
+	OutputFlags site.OutputFlags
+}
+
+func makeGetAssetShivasFlags(in *GetAsset) Flagmap {
+	out := make(Flagmap)
+
+	if in.Namespace != "" {
+		out["namespace"] = []string{in.Namespace}
+	} else {
+		flags := site.EnvFlags{}
+		out["namespace"] = []string{flags.GetNamespace()}
+	}
+
+	if in.OutputFlags.JSON() {
+		out["json"] = []string{}
+	}
+
+	if in.OutputFlags.Tsv() {
+		out["tsv"] = []string{}
+	}
+
+	if in.OutputFlags.Full() {
+		out["full"] = []string{}
+	}
+
+	if in.OutputFlags.NoEmit() {
+		out["noemit"] = []string{}
+	}
+
+	if len(in.Zones) != 0 {
+		out["zone"] = in.Zones
+	}
+
+	if len(in.Racks) != 0 {
+		out["rack"] = in.Racks
+	}
+
+	if len(in.Tags) != 0 {
+		out["tag"] = in.Tags
+	}
+
+	if len(in.Boards) != 0 {
+		out["board"] = in.Boards
+	}
+
+	if len(in.Models) != 0 {
+		out["model"] = in.Models
+	}
+
+	if len(in.AssetTypes) != 0 {
+		out["assettype"] = in.AssetTypes
+	}
+
+	return out
+}
+
+// TriggerRun trigger `shivas get dut` CLI to get the machines information.
+func (g *GetAsset) TriggerRun(ctx context.Context, executor executor.IExecCommander) (string, error) {
+	var err error
+
+	if g.Namespace == "" {
+		flags := site.EnvFlags{}
+		g.Namespace = flags.GetNamespace()
+	}
+
+	flags := makeGetAssetShivasFlags(g)
+
+	args := (&commands.CommandWithFlags{
+		Commands: []string{paths.ShivasCLI, "get", "asset"},
+		Flags:    flags,
+	}).ToCommand()
+	command := exec.CommandContext(ctx, args[0], args[1:]...)
+	out, err := executor.Exec(command)
+
+	if err != nil {
+		return "", errors.Annotate(err, "get dut - exec command failed").Err()
+	}
+
+	return string(out), nil
+}
