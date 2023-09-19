@@ -92,7 +92,7 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 		swarmingClient: sc,
 		metricsClient:  metricsClient,
 	}
-	return p.pushBotsForAdminTasksImpl(ctx, req)
+	return p.pushBotsForAdminTasksImpl(ctx, req, false)
 }
 
 // PushBotsForAdminAuditTasks implements the fleet.Tracker.pushBotsForAdminTasks() method.

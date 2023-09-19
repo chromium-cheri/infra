@@ -41,7 +41,7 @@ func TestPushBotsForAdminTasksImplSmokeTest(t *testing.T) {
 	}
 	_, err := (&adminTaskBotPusher{
 		swarmingClient: tf.MockSwarming,
-	}).pushBotsForAdminTasksImpl(ctx, req)
+	}).pushBotsForAdminTasksImpl(ctx, req, false)
 
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
@@ -102,7 +102,7 @@ func TestPushBotsForAdminTasksWithUFSClient(t *testing.T) {
 		swarmingClient: tf.MockSwarming,
 		ufsClient:      tf.MockUFS,
 		metricsClient:  tf.MockKarte,
-	}).pushBotsForAdminTasksImpl(ctx, req)
+	}).pushBotsForAdminTasksImpl(ctx, req, false)
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
@@ -275,7 +275,7 @@ func TestPushBotsForAdminTasksWithPoolCfg(t *testing.T) {
 		req := &fleet.PushBotsForAdminTasksRequest{
 			TargetDutState: fleet.DutState_NeedsRepair,
 		}
-		_, err := (&adminTaskBotPusher{swarmingClient: tf.MockSwarming, ufsClient: tf.MockUFS, metricsClient: tf.MockKarte}).pushBotsForAdminTasksImpl(ctx, req)
+		_, err := (&adminTaskBotPusher{swarmingClient: tf.MockSwarming, ufsClient: tf.MockUFS, metricsClient: tf.MockKarte}).pushBotsForAdminTasksImpl(ctx, req, false)
 		if err != nil {
 			t.Errorf("unexpected error: %s", err)
 		}
@@ -387,7 +387,7 @@ func TestPushBotsForAdminTasksWithPoolCfgSkipError(t *testing.T) {
 			swarmingClient: tf.MockSwarming,
 			ufsClient:      tf.MockUFS,
 			metricsClient:  tf.MockKarte,
-		}).pushBotsForAdminTasksImpl(ctx, req)
+		}).pushBotsForAdminTasksImpl(ctx, req, false)
 		if err != nil {
 			if !strings.Contains(err.Error(), "Fake Error") {
 				t.Errorf("unexpected error: %s", err)
