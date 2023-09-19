@@ -194,7 +194,8 @@ type StepRule struct {
 	// REProxyConfig specifies configuration options for using reproxy.
 	REProxyConfig *execute.REProxyConfig `json:"reproxy_config,omitempty"`
 
-	// Timeout specifies time duration for the step.
+	// Timeout specifies time duration for the remote execution call of the step.
+	// // It will also be set to RBE Action's timeout.
 	Timeout string `json:"timeout,omitempty"` // duration format
 
 	// Handler name.
