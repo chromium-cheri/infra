@@ -10,12 +10,13 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
+	"go.opentelemetry.io/otel"
+	"google.golang.org/grpc/metadata"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
-	"go.opentelemetry.io/otel"
-	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/appengine/drone-queen/internal/config"

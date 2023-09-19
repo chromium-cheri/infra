@@ -8,12 +8,14 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"infra/appengine/chrome-test-health/internal/coverage/entities"
 
 	"cloud.google.com/go/datastore"
-	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/iterator"
+
+	"go.chromium.org/luci/common/logging"
+
 	"infra/appengine/chrome-test-health/api"
+	"infra/appengine/chrome-test-health/internal/coverage/entities"
 )
 
 var (

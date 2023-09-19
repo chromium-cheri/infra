@@ -9,11 +9,12 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 
 	bqlib "infra/cros/lab_inventory/bq"
 	"infra/unifiedfleet/app/cron"

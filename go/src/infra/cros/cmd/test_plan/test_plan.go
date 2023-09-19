@@ -21,19 +21,6 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 	protov2 "google.golang.org/protobuf/proto"
 
-	"infra/cros/internal/cmd"
-	igerrit "infra/cros/internal/gerrit"
-	"infra/cros/internal/manifestutil"
-	"infra/cros/internal/shared"
-	"infra/cros/internal/testplan"
-	"infra/cros/internal/testplan/computemapping"
-	"infra/cros/internal/testplan/coveragerules"
-	"infra/cros/internal/testplan/migrationstatus"
-	"infra/cros/lib/buildbucket"
-	"infra/tools/dirmd"
-	"infra/tools/dirmd/cli/updater"
-	dirmdpb "infra/tools/dirmd/proto"
-
 	"go.chromium.org/chromiumos/config/go/test/plan"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -48,6 +35,19 @@ import (
 	cvpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+
+	"infra/cros/internal/cmd"
+	igerrit "infra/cros/internal/gerrit"
+	"infra/cros/internal/manifestutil"
+	"infra/cros/internal/shared"
+	"infra/cros/internal/testplan"
+	"infra/cros/internal/testplan/computemapping"
+	"infra/cros/internal/testplan/coveragerules"
+	"infra/cros/internal/testplan/migrationstatus"
+	"infra/cros/lib/buildbucket"
+	"infra/tools/dirmd"
+	"infra/tools/dirmd/cli/updater"
+	dirmdpb "infra/tools/dirmd/proto"
 )
 
 var logCfg = gologger.LoggerConfig{

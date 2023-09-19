@@ -11,8 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc"
+
+	"go.chromium.org/luci/common/errors"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cros/recovery/docker"

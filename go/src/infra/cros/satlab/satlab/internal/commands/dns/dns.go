@@ -11,12 +11,12 @@ import (
 	"sort"
 	"strings"
 
+	"go.chromium.org/luci/common/errors"
+
 	"infra/cros/satlab/common/dns"
 	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/utils/executor"
-
-	"go.chromium.org/luci/common/errors"
 )
 
 // A classifier takes a line and determines whether to keep, remove, or modify it.

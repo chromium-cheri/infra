@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/maruel/subcommands"
+
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/satlab/common/satlabcommands"

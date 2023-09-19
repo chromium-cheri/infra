@@ -12,13 +12,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"infra/libs/cipkg_new/core"
-	"infra/libs/cipkg_new/testutils"
+	. "github.com/smartystreets/goconvey/convey"
+	"github.com/spf13/afero"
 
 	"go.chromium.org/luci/common/system/environ"
 
-	. "github.com/smartystreets/goconvey/convey"
-	"github.com/spf13/afero"
+	"infra/libs/cipkg_new/core"
+	"infra/libs/cipkg_new/testutils"
 )
 
 func TestProcessCopy(t *testing.T) {

@@ -7,10 +7,11 @@ package dumper
 import (
 	"context"
 
+	"google.golang.org/api/iterator"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/api/iterator"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/model/inventory"

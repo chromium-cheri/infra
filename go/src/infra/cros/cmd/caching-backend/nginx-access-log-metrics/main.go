@@ -15,12 +15,13 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"google.golang.org/api/option"
+
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/target"
-	"google.golang.org/api/option"
 
 	"infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader"
 	"infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer"

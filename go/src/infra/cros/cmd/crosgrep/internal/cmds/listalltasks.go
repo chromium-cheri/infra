@@ -9,9 +9,10 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
+	"google.golang.org/api/iterator"
+
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-	"google.golang.org/api/iterator"
 
 	"infra/cros/cmd/crosgrep/internal/base"
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"

@@ -10,8 +10,9 @@ import (
 	"os/exec"
 	"regexp"
 
-	"go.chromium.org/chromiumos/config/go/build/api"
 	"google.golang.org/protobuf/encoding/protojson"
+
+	"go.chromium.org/chromiumos/config/go/build/api"
 )
 
 // FetchImageData fetches container image metadata from provided gcs path

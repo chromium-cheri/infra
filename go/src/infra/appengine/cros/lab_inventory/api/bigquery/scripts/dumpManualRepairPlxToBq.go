@@ -18,6 +18,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"github.com/golang/protobuf/ptypes/timestamp"
+
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/logging"
 

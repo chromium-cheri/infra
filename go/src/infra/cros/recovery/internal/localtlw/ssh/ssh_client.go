@@ -8,8 +8,9 @@ import (
 	"log"
 	"net"
 
-	"go.chromium.org/luci/common/errors"
 	"golang.org/x/crypto/ssh"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // SSHClient provides base API to work with SSH client.

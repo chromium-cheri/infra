@@ -7,14 +7,16 @@ package commands
 import (
 	"context"
 	"fmt"
+
+	"google.golang.org/protobuf/proto"
+
+	testapi "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/common/errors"
+
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
 	ctpv2_data "infra/cros/cmd/ctpv2/data"
-
-	testapi "go.chromium.org/chromiumos/config/go/test/api"
-	"go.chromium.org/luci/common/errors"
-	"google.golang.org/protobuf/proto"
 )
 
 // FilterExecutionCmd represents test execution cmd.
