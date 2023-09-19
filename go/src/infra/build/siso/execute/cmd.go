@@ -351,6 +351,7 @@ func (c *Cmd) Digest(ctx context.Context, ds *digest.Store) (digest.Digest, erro
 
 	var timeout *durationpb.Duration
 	if c.Timeout > 0 {
+		// TODO(b/301018763): introduce different timeout of exec?
 		timeout = durationpb.New(c.Timeout)
 	}
 
