@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce27836c_00f1f753",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-19T21:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1985f15_404e99d0",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 115
+      },
+      "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "901e1e33_26f807d1",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-09-19T20:42:20Z",
       "side": 1,
       "message": "We should delete DirectoryNodeType and MetricType. They aren\u0027t being used in any requests/responses so they shouldn\u0027t be here.\nSame for GetProjectDefaultConfigResponse and GetProjectDefaultConfigRequest and anything else that isn\u0027t being used.\n\nI would just add that in when we have an API that needs it to avoid overlap in cls.",
+      "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d985ca0d_45882f77",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-19T21:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "901e1e33_26f807d1",
       "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "320b8b76_bcebc94b",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-19T21:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c59efd9_ec7281f7",
+      "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a11a6a_727d370a",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-09-19T20:42:20Z",
       "side": 1,
       "message": "I think you could just consolidate these two interfaces and just do this.\n```\nexport interface SummaryNode {\n  name: string,\n  path: string,\n  isDir: boolean,\n  nodes: SummaryNode[],\n  summaries: CoverageMetric[]\n}\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "5eab07db53ca1d40a00fb81360e74938431eb11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac77ae5_56554314",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-19T21:02:14Z",
+      "side": 1,
+      "message": "The reason I\u0027ve kept it separate from SummaryNode is because the API response is of the format mentioned in the \"Summary\" interface.\n\nUsing the same interface would require additional processing of the response. Lmk if it makes sense.",
+      "parentUuid": "f0a11a6a_727d370a",
       "range": {
         "startLine": 22,
         "startChar": 0,
