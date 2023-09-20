@@ -16,6 +16,24 @@
       "message": "Nice, thank you.",
       "revId": "e38381da105a0842f90ea2709af41f634148029d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe80df6_f2321ef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-20T03:56:51Z",
+      "side": 1,
+      "message": "CR+1 was removed after rebase. PTAL again?",
+      "parentUuid": "5035b9be_9518fd80",
+      "revId": "e38381da105a0842f90ea2709af41f634148029d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
