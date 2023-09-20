@@ -12,13 +12,14 @@ import (
 	"infra/cros/cmd/common_lib/common"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 )
 
 func TestGenerateHwConfigs(t *testing.T) {
 	t.Parallel()
 	Convey("GenerateHwConfigs", t, func() {
 		ctx := context.Background()
-		hwConfigs := GenerateHwConfigs(ctx, nil, false)
+		hwConfigs := GenerateHwConfigs(ctx, nil, nil, false)
 
 		So(hwConfigs, ShouldNotBeNil)
 		So(hwConfigs.MainConfigs, ShouldNotBeNil)
@@ -27,8 +28,34 @@ func TestGenerateHwConfigs(t *testing.T) {
 		So(len(hwConfigs.CleanupConfigs), ShouldBeGreaterThan, 0)
 	})
 
+	Convey("GenerateHwConfigs with CrosTestRunnerRequest", t, func() {
+		ctx := context.Background()
+		req := &skylab_test_runner.CrosTestRunnerRequest{
+			OrderedTasks: []*skylab_test_runner.CrosTestRunnerRequest_Task{
+				{
+					OrderedContainerRequests: []*skylab_test_runner.ContainerRequest{
+						{
+							DynamicIdentifier: "container",
+						},
+					},
+					Task: &skylab_test_runner.CrosTestRunnerRequest_Task_Provision{
+						Provision: &skylab_test_runner.ProvisionRequest{},
+					},
+				},
+			},
+		}
+		hwConfigs := GenerateHwConfigs(ctx, nil, req, false)
+
+		So(hwConfigs, ShouldNotBeNil)
+		So(hwConfigs.MainConfigs, ShouldNotBeNil)
+		So(hwConfigs.CleanupConfigs, ShouldNotBeNil)
+		So(len(hwConfigs.MainConfigs), ShouldBeGreaterThan, 0)
+		So(hwConfigs.MainConfigs, ShouldContain, GenericProvision_GenericProvisionExecutor)
+		So(len(hwConfigs.CleanupConfigs), ShouldEqual, 0)
+	})
+
 	Convey("hwConfigsForPlatform for VM", t, func() {
-		hwConfigs := hwConfigsForPlatform(nil, common.BotProviderGce, false)
+		hwConfigs := hwConfigsForPlatform(nil, common.BotProviderGce, nil, false)
 
 		So(hwConfigs.MainConfigs, ShouldContain, VMProvisionRelease_CrosVMProvisionExecutor)
 		So(hwConfigs.CleanupConfigs, ShouldContain, VMProvisionRelease_CrosVMProvisionExecutor)
@@ -38,7 +65,7 @@ func TestGenerateHwConfigs(t *testing.T) {
 	})
 
 	Convey("hwConfigsForPlatform for HW", t, func() {
-		hwConfigs := hwConfigsForPlatform(nil, common.BotProviderDrone, false)
+		hwConfigs := hwConfigsForPlatform(nil, common.BotProviderDrone, nil, false)
 
 		So(hwConfigs.MainConfigs, ShouldContain, DutServerStart_CrosDutExecutor)
 		So(hwConfigs.MainConfigs, ShouldContain, UpdateDutState_NoExecutor)
