@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f4bf8f_242d374b",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T17:14:15Z",
+      "side": 1,
+      "message": "Hopefully the chance of it would be no higher than us accidentally passing an odd number of name/URL pairs.",
+      "range": {
+        "startLine": 150,
+        "startChar": 17,
+        "endLine": 150,
+        "endChar": 42
+      },
+      "revId": "b34897ad0cbcc9130e8a6f5c19da8b4b3b79633a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

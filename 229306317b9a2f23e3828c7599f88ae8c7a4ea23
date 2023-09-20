@@ -33,6 +33,24 @@
       "message": "(minor) Have you considered handling a nil error here with `err \u003d fmt.Errorf(\"attachLinks: nil error\")` or so, so that an accidental `attachLinks(err, \"some text\", \"some URL\")` call that has links but a nil error would result in \"[some text](some URL)\" showing up rather than being silently dropped? (Since this only makes a difference if we make a mistake elsewhere, it doesn\u0027t matter much and whatever you pick is fine.)",
       "revId": "229306317b9a2f23e3828c7599f88ae8c7a4ea23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958c0fea_10dce46d",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T17:14:15Z",
+      "side": 1,
+      "message": "\u003e Have you considered [...]\n\nI can tell from PS 3 that you have, thanks.",
+      "parentUuid": "4ebabaa6_08707803",
+      "revId": "229306317b9a2f23e3828c7599f88ae8c7a4ea23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
