@@ -131,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b03de3_4e122fc4",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-20T02:48:48Z",
+      "side": 1,
+      "message": "\u003e I also realized that reclient_timeout config isn\u0027t reflected in the Reproxy request.\n\nI made https://crrev.com/c/4875901\n\n\u003e which value do we use if bothe siso timeout and reclient_timeout is set?\n\nFor the actions that are configured by rewrapper.cfg, it respects the configs for now.\nFor the actions that are configured by Siso config, it should use Siso\u0027s timeout. \n\nI will do that in Siso config for now.\n\nAfter removing rewrapper http://b/297953907, there will be only Siso config. The situation will be much easier.",
+      "parentUuid": "d79684db_fad28d12",
+      "range": {
+        "startLine": 197,
+        "startChar": 77,
+        "endLine": 197,
+        "endChar": 78
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de590342_a86aa163",
