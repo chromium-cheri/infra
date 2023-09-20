@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17f5141_32829316",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-20T17:48:14Z",
+      "side": 1,
+      "message": "This logic is a little bit tricky, can we put the get the hive + fall back to getting the hive from the name logic inside the util method and then just call that?",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "ec9e394746c23493ef95c322e70e09d0112c9a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
