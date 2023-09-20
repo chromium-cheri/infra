@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1efdea6_23ad1298",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-20T04:51:52Z",
+      "side": 1,
+      "message": "Ah, sorry. I forgot to add that back. While working on this, I tried to grab resource stats from Docker directly after the container had exited, and to do that I needed to prevent automatic deletion. However, this doesn\u0027t work reliably, because Docker forgets the stats when the process exits[1][2]. So I resorted to using /usr/bin/time instead.\n\n[1] https://github.com/moby/moby/issues/18166\n[2] https://stackoverflow.com/questions/57038560/docker-container-stats-empty-after-exit",
+      "parentUuid": "1391da02_adb478d7",
+      "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40dcdc35_b8db605d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc62bd8_2ab8dcb7",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-20T04:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40dcdc35_b8db605d",
+      "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e72db2e6_fab74f08",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-20T04:38:52Z",
       "side": 1,
       "message": "nit: it may not work if container uses different glibc version?",
+      "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14294b1_5b5d5606",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-20T04:51:52Z",
+      "side": 1,
+      "message": "I added a note to the help message about this.",
+      "parentUuid": "e72db2e6_fab74f08",
       "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
