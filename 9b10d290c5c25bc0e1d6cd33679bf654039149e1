@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ad3ba2_bb408fa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-20T04:54:10Z",
+      "side": 1,
+      "message": "Can we make it so that specifying the \"console\" pool automatically causes actions to run locally, even if the config would allow them to run remotely?",
+      "revId": "9b10d290c5c25bc0e1d6cd33679bf654039149e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
