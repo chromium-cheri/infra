@@ -46,6 +46,29 @@
       },
       "revId": "ec9e394746c23493ef95c322e70e09d0112c9a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95892cc5_05980c6f",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-20T18:21:56Z",
+      "side": 1,
+      "message": "I believe that Hive index is set from the proto, right?. Why are we reading the index and setting the proto?. Like is there a situation where we have Hive in index, but not proto?, How does this happen?\n\nCan there be a mismatch between the two?",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 550,
+        "endChar": 3
+      },
+      "revId": "ec9e394746c23493ef95c322e70e09d0112c9a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
