@@ -22,6 +22,30 @@
       },
       "revId": "ec9e394746c23493ef95c322e70e09d0112c9a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a77513_2575cbda",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-09-20T18:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b17f5141_32829316",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "ec9e394746c23493ef95c322e70e09d0112c9a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
