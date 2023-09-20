@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c891e9_d7ea5490",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-20T14:29:10Z",
+      "side": 1,
+      "message": "nit: suggest moving `asset` logic to its own file (`common/asset/get.go`), Assets and DUTs are separate concepts, and this matches conventions elsewhere in our code base",
+      "revId": "db9f8fca949df3f7a5f2384e7854eb71d9ab54a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e104989_28ad9df5",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-20T14:29:10Z",
+      "side": 1,
+      "message": "lets add some testing",
+      "revId": "db9f8fca949df3f7a5f2384e7854eb71d9ab54a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

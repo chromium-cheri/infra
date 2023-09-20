@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0c9388_c7542ed8",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-20T14:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4351d106_ef487b91",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46a2020_81ed2ab0",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ccb91d_94418e0e",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-20T14:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd7b402_495524ae",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36cbebb_55b64a29",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Thank you, I will make a change",
       "parentUuid": "d36cbebb_55b64a29",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c5c295_379f24c6",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-20T14:29:10Z",
+      "side": 1,
+      "message": "sorry- same comment as before, we can use an already defined Asset struct, generated from proto: https://chromium.googlesource.com/infra/infra.git/+/main/go/src/infra/unifiedfleet/api/v1/models/asset.pb.go",
+      "parentUuid": "06dfc49d_7f7aa6d3",
       "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
