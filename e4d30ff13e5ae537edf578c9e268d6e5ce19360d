@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd97899_7b5329c9",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-20T17:30:10Z",
+      "side": 1,
+      "message": "Deferring this decision to the next CL.",
+      "parentUuid": "b11af3d9_82adbc97",
+      "range": {
+        "startLine": 60,
+        "startChar": 89,
+        "endLine": 60,
+        "endChar": 93
+      },
+      "revId": "e4d30ff13e5ae537edf578c9e268d6e5ce19360d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5df3b1c6_5ad1756b",

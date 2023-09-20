@@ -16,6 +16,24 @@
       "message": "nit: go doesn\u0027t usually use the I prefix naming convention for interface types",
       "revId": "1612881e27a0446102cc86fd3d4c5af8b31d232f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300e0c18_93fa3ee1",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-20T17:30:10Z",
+      "side": 1,
+      "message": "Acknowledged. Most suggested names for an interface ends with an \"er\" suffix. Will think of some more meaningful name before using this in code.",
+      "parentUuid": "70196f7a_18449b1e",
+      "revId": "1612881e27a0446102cc86fd3d4c5af8b31d232f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
