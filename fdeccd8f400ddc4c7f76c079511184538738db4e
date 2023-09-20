@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05436c1a_4e015485",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:01:59Z",
+      "side": 1,
+      "message": "please move it close to other states `OpenWrtRouterControllerState` and specify that \"Used only as internal state for scope. Do not use for store data.`\n\nAlso can we update name to specify usage for scope `BluetoothPeerScopeState`?",
+      "range": {
+        "startLine": 478,
+        "startChar": 8,
+        "endLine": 478,
+        "endChar": 30
+      },
+      "revId": "fdeccd8f400ddc4c7f76c079511184538738db4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
