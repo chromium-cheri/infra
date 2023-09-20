@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b6775e_359723a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-09-20T07:34:16Z",
+      "side": 1,
+      "message": "Sounds good. As I understand it, creating fake CFT protos for those other result types is currently just a proposal -- I am open to various options here but the discussion seems not settled yet.\n\nI agree that excluding the other result_adapter types from this CL is the most practical option that allows us to keep making progress for now.",
+      "parentUuid": "ee09130e_d5504237",
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f2435a_5cf23478",
