@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d39f19_8e0056bc",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "`select chameleon bundle by next commit: next commit is empty`",
+      "range": {
+        "startLine": 36,
+        "startChar": 29,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf87e23_08839e28",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "`select chameleon bundle by next commit`",
+      "range": {
+        "startLine": 40,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 81
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3eed3b_92926e50",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "`select chameleond bundle by release version`",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8353c87b_c6017b71",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "`select chameleond bundle by release version` the version will be in err so no need to repeat here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 95
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cd21fa_d8304449",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "please getter to avoid nil errors",
+      "range": {
+        "startLine": 62,
+        "startChar": 36,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a94d18_6311ba28",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "use getter here and other places",
+      "range": {
+        "startLine": 62,
+        "startChar": 61,
+        "endLine": 62,
+        "endChar": 84
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcea58c_6cc5d5ed",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "`select chameleond bundle by release version: parse for config.Bundles[%d].MinDutReleaseVersion`",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 93
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610c963b_4a51fcdc",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "`select chameleond bundle by release version:...`",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66216b2_810c45e5",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "please annotate",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1a08b5_117ed8ac",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "not need new line as it already covered by logger",
+      "range": {
+        "startLine": 150,
+        "startChar": 130,
+        "endLine": 150,
+        "endChar": 132
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40565748_8829e179",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-20T01:30:50Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 156,
+        "startChar": 72,
+        "endLine": 156,
+        "endChar": 74
+      },
+      "revId": "cee16ae25fb8e02015d9166289c655a49dfbd0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
