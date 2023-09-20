@@ -104,6 +104,30 @@
       },
       "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36394fd_5aaea2d7",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T02:13:43Z",
+      "side": 1,
+      "message": "we might want to have longer exec_timeout than timeout\nso that siso may give up long call, but future build may benefit from cache hit for the long execution on RBE?",
+      "parentUuid": "de590342_a86aa163",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 60
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
