@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4310f818_1af69bd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "If it makes sense, consider also adding a bullet point to the guidelines, in the \"## Contributing\" section of the package comment in main.go.",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0707cf5d_ed31749a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "In general this approach looks good to me. Thanks. See minor inline comments.",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171a11d9_3a656738",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "failures is declared as a slice of errors, yet the slice length is never more than 1 element, and so it could alternatively be `var failures error` instead (where len(failures) \u003d\u003d 0 would be nil error, and len(failures) \u003d\u003d 1 would be a non-nil error). Is that working as you intended it?",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3740c93_5db18094",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "(trivial style nit) parseOutputProperties is used on line 320, and its output is passed to errorFromOutputProperties which is called afterwards (line 324). But they are declared in the inverse order. It might be easier to read and follow along if errorFromOutputProperties is declared after parseOutputProperties. (It\u0027s fine to leave them as they are if there\u0027s a reason for this order.)",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c429e18_2e882664",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "(nit)\n\n```suggestion\n  // Human-friendly failure description.\n```",
+      "range": {
+        "startLine": 170,
+        "startChar": 40,
+        "endLine": 170,
+        "endChar": 42
+      },
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb55838_f6d37e19",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "Is the format well specified? Plain text, Markdown, HTML?",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a580721_9b484084",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "(trivial nit) If you want.\n\nSince wrapperTree is used in one place, you can avoid having to come up with a name for it by inlining it.\n\n```suggestion\n\t\tw, ok :\u003d e.(interface{ Unwrap() []error }):\n```\n\nSimilar to https://cs.opensource.google/go/go/+/refs/tags/go1.21.1:src/errors/wrap.go;l\u003d63;drc\u003dfc5c590d8dac4edb7b87b6c943948033a3920266.",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cb1c17_036511d9",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "At a high level, I understand this is implementing something similar to errors.As, except it aggregates all the links along the error tree instead of stopping at the first one found (otherwise we could just use errors.As).",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70975b2_5011b681",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-09-20T15:11:08Z",
+      "side": 1,
+      "message": "It seems you need to decide whether the err field in errLinks is is permitted to be nil or not.\n\nOne possible choice is to disallow it. That is, you\u0027d document the type invariant that the err field is non-nil:\n\n```suggestion\n\terr   error // non-nil\n```\n\nAnd modify attachLinks to not accept a nil error as the first argument.\n\nAnother possible choice is to allow it to be nil, if you think that is meaningful and worthwhile supporting such a use case. In that case, at minimum the errLinks.Error method needs to be modified otherwise it\u0027ll panic due to a nil pointer dereference when e.err is nil.",
+      "revId": "9f0a3f0ff2346e0b3957530b9ab37c20a16f675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
