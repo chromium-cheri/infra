@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77d8ed5_e4494772",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-20T02:20:09Z",
+      "side": 1,
+      "message": "Hmm, can we avoid having different configs in Reproxy and Native mode? \nIt\u0027s better for them to behave as similar as possible. \n\nI also realized that `reclient_timeout` config isn\u0027t reflected in the Reproxy request.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go;l\u003d225;drc\u003d412571deccd76eb54f681963ca14e13c3efc63e1",
+      "parentUuid": "4d5c568e_c345cc55",
+      "range": {
+        "startLine": 197,
+        "startChar": 77,
+        "endLine": 197,
+        "endChar": 78
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de590342_a86aa163",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "we might want to have longer exec_timeout than timeout\nso that siso may give up long call, but future build may benefit from cache hit for the long execution on RBE?",
       "parentUuid": "de590342_a86aa163",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 60
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6355394b_ea57d5e8",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-20T02:20:09Z",
+      "side": 1,
+      "message": "I see. That\u0027s a good point.\nIn that case, how about not setting execution timeout?",
+      "parentUuid": "d36394fd_5aaea2d7",
       "range": {
         "startLine": 354,
         "startChar": 2,
