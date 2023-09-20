@@ -16,6 +16,24 @@
       "message": "wonder if we need it and what is blocking us from usage of `HostAccess interface`",
       "revId": "c40eb815795b4e2d365eb4602417de305814220b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee875f3_5cfc9db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-20T23:22:22Z",
+      "side": 1,
+      "message": "I wanted to use the other ssh run utils I made that required the ssh runner. Mostly need it right now to be able to get both the full output and exit code from the runner.\n\nI opted to just use it as-is now and will refactor it later as the refactoring will be a larger effort.",
+      "parentUuid": "3635822c_774169cb",
+      "revId": "c40eb815795b4e2d365eb4602417de305814220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
