@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b3bda5_46445bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T02:11:36Z",
+      "side": 1,
+      "message": "not sure.\n\nreproxy uses reclient_timeout set in rewrapper cfg?",
+      "parentUuid": "6762361c_79312b03",
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607dcf1e_6ca047f2",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-19T08:39:36Z",
       "side": 1,
       "message": "```suggestion\n\t// Timeout specifies time duration for the remote execution/reproxy call of the step.\n\t// It will also be set to RBE Action\u0027s timeout.\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 77,
+        "endLine": 197,
+        "endChar": 78
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5c568e_c345cc55",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T02:11:36Z",
+      "side": 1,
+      "message": "ah, it won\u0027t specify reproxy call. use reclient_timeout in reproxy config instead.",
+      "parentUuid": "607dcf1e_6ca047f2",
       "range": {
         "startLine": 197,
         "startChar": 77,
