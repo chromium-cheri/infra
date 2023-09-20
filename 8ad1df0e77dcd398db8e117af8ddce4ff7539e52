@@ -34,6 +34,54 @@
       "parentUuid": "f09479e5_a79db334",
       "revId": "8ad1df0e77dcd398db8e117af8ddce4ff7539e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29c932d_6f993896",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-20T06:43:16Z",
+      "side": 1,
+      "message": "\u003e Error return value of `results.ConvertFromJSON` is not checked\n\nPlease fix.",
+      "parentUuid": "e46c2397_ca8ad45e",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 0
+      },
+      "revId": "8ad1df0e77dcd398db8e117af8ddce4ff7539e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3bcff7_eb64d4cd",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-20T06:43:16Z",
+      "side": 1,
+      "message": "\u003e Error return value is not checked\n\nPlease fix.",
+      "parentUuid": "b98bcf8e_aa37df24",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "8ad1df0e77dcd398db8e117af8ddce4ff7539e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
