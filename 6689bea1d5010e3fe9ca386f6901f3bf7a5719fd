@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599768d9_8e2feda3",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1158025
+      },
+      "writtenOn": "2023-09-20T05:00:27Z",
+      "side": 1,
+      "message": "I\u0027ll also remove this, because I only needed it during the \"grab stats from Docker\" experiment.",
+      "range": {
+        "startLine": 419,
+        "startChar": 35,
+        "endLine": 419,
+        "endChar": 36
+      },
+      "revId": "6689bea1d5010e3fe9ca386f6901f3bf7a5719fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
