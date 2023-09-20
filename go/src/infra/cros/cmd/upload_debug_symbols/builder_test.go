@@ -564,8 +564,20 @@ func TestCleanErrorMessage(t *testing.T) {
 // TestGenerateKernelDebugId tests parsing kernel debugId.
 func TestGenerateKernelDebugId(t *testing.T) {
 	mockPath := "gs://chromeos-image-archive/brya-release/R117-15544.0.0/vmlinuz.tar.xz"
-	_, err := generateKernelDebugId(mockPath)
+	debugId, err := generateKernelDebugId(mockPath)
 	if err != nil {
 		t.Error("error: " + err.Error())
+	}
+	if debugId != "brya-R117-15544.0.0" {
+		t.Error("error: debugId unexpected.")
+	}
+
+	mockPath = "gs://chromeos-image-archive/staging-octopus-release-main/R119-15617.0.0-8769921230775617745/vmlinuz.tar.xz"
+	debugId, err = generateKernelDebugId(mockPath)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+	if debugId != "octopus-R119-15617.0.0-8769921230775617745" {
+		t.Error("error: debugId unexpected.")
 	}
 }
