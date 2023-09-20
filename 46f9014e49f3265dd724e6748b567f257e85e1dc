@@ -157,6 +157,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1e13d55b_4e9f1a98",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-20T02:55:45Z",
+      "side": 1,
+      "message": "\u003e I will do that in Siso config for now.\n\nI made https://crrev.com/c/4875859",
+      "parentUuid": "92b03de3_4e122fc4",
+      "range": {
+        "startLine": 197,
+        "startChar": 77,
+        "endLine": 197,
+        "endChar": 78
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de590342_a86aa163",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 1
@@ -240,6 +264,30 @@
       "side": 1,
       "message": "bad/malicious request may keep running on worker (so reduce RBE capacity?)",
       "parentUuid": "6355394b_ea57d5e8",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 60
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7860a9e8_b6d82d7d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-20T02:55:45Z",
+      "side": 1,
+      "message": "What about timeout * 2 or something arbitral value?",
+      "parentUuid": "49e95011_4e2dcc24",
       "range": {
         "startLine": 354,
         "startChar": 2,
