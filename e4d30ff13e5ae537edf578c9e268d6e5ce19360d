@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "392c5d8b_73c2b6e0",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-20T06:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285aa851_f01930e5",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "e4d30ff13e5ae537edf578c9e268d6e5ce19360d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0984ef7e_8583cf6b",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b11af3d9_82adbc97",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-20T06:08:31Z",
+      "side": 1,
+      "message": "Sg. Should the key be string or interface{} though? That\u0027s because the key might be a namekey or an id key. If we plan to parse a string to a number it might cause a problem if the namekey is composed of numbers only. \n\nHaving it as interface{} gives us the flexibility to check the type (string or int64) and return an error if the type is not one of them. \n\nWhat do you think?",
+      "parentUuid": "0984ef7e_8583cf6b",
+      "range": {
+        "startLine": 60,
+        "startChar": 89,
+        "endLine": 60,
+        "endChar": 93
+      },
+      "revId": "e4d30ff13e5ae537edf578c9e268d6e5ce19360d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df3b1c6_5ad1756b",
         "filename": "go/src/infra/appengine/chrome-test-health/datastorage/storage.go",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2023-09-19T23:51:18Z",
       "side": 1,
       "message": "Add doc header to this function",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "e4d30ff13e5ae537edf578c9e268d6e5ce19360d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b802549_33e7007c",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/storage.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-20T06:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df3b1c6_5ad1756b",
       "range": {
         "startLine": 11,
         "startChar": 1,
