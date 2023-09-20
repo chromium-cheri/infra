@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee09130e_d5504237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-20T06:43:01Z",
+      "side": 1,
+      "message": "As we discussed in the chat, we will need to dump the non-failing reason to the `property` field for both `tast.go` and `skylab_test_runner.go` and update Testhaus side to read the `property` field first before adding the `status !\u003d pb.TestStatus_PASS` exclusion. \n\nI\u0027ve proposed 2 approaches in the bug. Once I got the approval from Jason, I will update Testhaus side.\n\nFYI @jkusuma@google.com",
+      "parentUuid": "2269595e_f9dc95f2",
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f2435a_5cf23478",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
         "patchSetId": 2
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "IIRC passed results with reasons (i.e. WARN status) aren\u0027t being uploaded already -- so this is not breaking anything that currently exists. WARN is a new feature being plumbed through, so if Testhaus is being modified to show it, can it look at the `reason` field under properties instead?",
       "parentUuid": "d2f2435a_5cf23478",
+      "range": {
+        "startLine": 93,
+        "startChar": 48,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e132a7_f38a4d85",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-20T06:43:01Z",
+      "side": 1,
+      "message": "Checked Testhaus data and we don\u0027t have any WARN CFT results yet, so this change should be fine. I will also modify Testhaus side soon to fetch reason from the `property` field.",
+      "parentUuid": "97c0a9c0_3a593e5c",
       "range": {
         "startLine": 93,
         "startChar": 48,

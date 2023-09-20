@@ -16,6 +16,24 @@
       "message": "LGTM from a code perspective, I\u0027ll let Allen have the final say though.",
       "revId": "8ad1df0e77dcd398db8e117af8ddce4ff7539e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d982f2a5_3283172c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-20T06:43:01Z",
+      "side": 1,
+      "message": "Added comment above to point out the TODOs for `tast.go` and `skylab_test_runner.go`.\n\nThe changes in `cros_test_result.go` are fine. I think we can exclude the changes in `tast.go` and `skylab_test_runner.go` for this CL and only submit the changes in `cros_test_result.go`.",
+      "parentUuid": "f09479e5_a79db334",
+      "revId": "8ad1df0e77dcd398db8e117af8ddce4ff7539e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
