@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1391da02_adb478d7",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T04:38:52Z",
+      "side": 1,
+      "message": "why it dropped --rm ?",
+      "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dcdc35_b8db605d",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T04:38:52Z",
+      "side": 1,
+      "message": "https://cloud.google.com/compute/docs/disks/performance#zonal-persistent-disks\n?",
+      "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72db2e6_fab74f08",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T04:38:52Z",
+      "side": 1,
+      "message": "nit: it may not work if container uses different glibc version?",
+      "revId": "3cb053f44897cd50fa3c1ad31388ecbb1f0ba882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
