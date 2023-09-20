@@ -52,6 +52,24 @@
       "parentUuid": "c1d7c231_45362fb2",
       "revId": "64d6ba6745365ab20447e99acc1d6785624175be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0e0463_1a3dd4be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T09:37:09Z",
+      "side": 1,
+      "message": "never observed locally.\n\n% CGO_ENABLED\u003d0 go test -run TestBuild_Restat  -count\u003d100 ./subcmd/ninja/...\nok      infra/build/siso/subcmd/ninja   29.280s",
+      "parentUuid": "a5c1de47_1e4b0269",
+      "revId": "64d6ba6745365ab20447e99acc1d6785624175be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
