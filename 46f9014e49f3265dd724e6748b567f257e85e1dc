@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79684db_fad28d12",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T02:32:28Z",
+      "side": 1,
+      "message": "which value do we use if bothe siso timeout and reclient_timeout is set?",
+      "parentUuid": "a77d8ed5_e4494772",
+      "range": {
+        "startLine": 197,
+        "startChar": 77,
+        "endLine": 197,
+        "endChar": 78
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de590342_a86aa163",
@@ -168,6 +192,30 @@
       "side": 1,
       "message": "I see. That\u0027s a good point.\nIn that case, how about not setting execution timeout?",
       "parentUuid": "d36394fd_5aaea2d7",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 60
+      },
+      "revId": "46f9014e49f3265dd724e6748b567f257e85e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e95011_4e2dcc24",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-20T02:32:28Z",
+      "side": 1,
+      "message": "bad/malicious request may keep running on worker (so reduce RBE capacity?)",
+      "parentUuid": "6355394b_ea57d5e8",
       "range": {
         "startLine": 354,
         "startChar": 2,
