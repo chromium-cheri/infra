@@ -51,6 +51,24 @@
       "parentUuid": "4ebabaa6_08707803",
       "revId": "229306317b9a2f23e3828c7599f88ae8c7a4ea23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7d751a_bf8555e4",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-09-20T17:17:41Z",
+      "side": 1,
+      "message": "interesting. I think that\u0027s reasonable, though it has the downside that attaching links to a nil error makes it non-nil, which may make things crash. but perhaps it\u0027s better to catch that mistake? I dunno.\n\nI just left a TODO to consider this further.",
+      "parentUuid": "4ebabaa6_08707803",
+      "revId": "229306317b9a2f23e3828c7599f88ae8c7a4ea23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
