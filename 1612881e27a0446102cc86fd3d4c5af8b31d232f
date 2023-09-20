@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70196f7a_18449b1e",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-09-20T16:22:47Z",
+      "side": 1,
+      "message": "nit: go doesn\u0027t usually use the I prefix naming convention for interface types",
+      "revId": "1612881e27a0446102cc86fd3d4c5af8b31d232f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
