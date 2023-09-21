@@ -16,6 +16,23 @@
       "message": "Can you re-review? CR+1 was lost due to the changes.",
       "revId": "015c9551ba7c71dd631f61eac47c2de7aa01d2eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9044952_a8d739bd",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-21T06:10:05Z",
+      "side": 1,
+      "message": "nit: remove the extra line?",
+      "revId": "015c9551ba7c71dd631f61eac47c2de7aa01d2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
