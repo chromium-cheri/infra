@@ -52,6 +52,24 @@
       "parentUuid": "fd76b379_a396dcc0",
       "revId": "8da70f9ea80a1fe5d687865c5fd88899c253f0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa325ce_654a0363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-21T07:48:34Z",
+      "side": 1,
+      "message": "hmm. what differs between try and ci, then?",
+      "parentUuid": "8a53e051_593f5a25",
+      "revId": "8da70f9ea80a1fe5d687865c5fd88899c253f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
