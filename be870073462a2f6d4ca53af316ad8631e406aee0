@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d890a26f_b66dcaed",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-09-21T17:41:12Z",
+      "side": 1,
+      "message": "i\u0027m not following this line - why are we setting with a key of `\"\"` ?",
+      "revId": "be870073462a2f6d4ca53af316ad8631e406aee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662bc60d_77ef2fb2",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-09-21T17:41:12Z",
+      "side": 1,
+      "message": "nit: remove print?",
+      "revId": "be870073462a2f6d4ca53af316ad8631e406aee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
