@@ -16,6 +16,24 @@
       "message": "The test case will fail. We use the `jsonpb` lib to decode the json. But it seems can not decode an `Enum` field.\n\nThe error message\n```\nunknown value \"DUT\" for enum unifiedfleet.api.v1.models.AssetType\n```",
       "revId": "515a554b4a1c730a8562b1b7705c9fd05e7bc6d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e7db3b_0348e47a",
+        "filename": "go/src/infra/cros/satlab/common/asset/get_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-21T08:00:17Z",
+      "side": 1,
+      "message": "I use the wrong lib (\"github.com/gogo/protobuf/jsonpb\").",
+      "parentUuid": "9a1f6d9f_39493455",
+      "revId": "515a554b4a1c730a8562b1b7705c9fd05e7bc6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
