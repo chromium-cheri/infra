@@ -176,6 +176,24 @@
       "parentUuid": "a5c5c295_379f24c6",
       "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61734980_a0eb7a1b",
+        "filename": "go/src/infra/cros/satlab/common/dut/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-21T14:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ed1de7_68776661",
+      "revId": "67c345498fecbf88a23a63313616ea2f0f613836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
