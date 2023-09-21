@@ -587,14 +587,14 @@ func getDebugFileInformation(filepath string) (*filterSymbolFileInfo, error) {
 	return nil, nil
 }
 
-// generateKernelDebugId will take a file path and generate debugId containing board and version info.
-func generateKernelDebugId(filepath string) (string, error) {
-	kernelApiFormat := regexp.MustCompile(`(?P<platform>[a-z\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
-	if !kernelApiFormat.MatchString(filepath) {
+// generateKernelDebugID will take a file path and generate debugId containing board and version info.
+func generateKernelDebugID(filepath string) (string, error) {
+	kernelAPIFormat := regexp.MustCompile(`(staging-)?(?P<platform>[a-z\-]+)-release([a-z\-]+)?/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
+	if !kernelAPIFormat.MatchString(filepath) {
 		return "", fmt.Errorf("Invalid filepath %s", filepath)
 	}
-	submatch := kernelApiFormat.FindStringSubmatch(filepath)
-	return submatch[kernelApiFormat.SubexpIndex("platform")] + "-" + submatch[kernelApiFormat.SubexpIndex("release")], nil
+	submatch := kernelAPIFormat.FindStringSubmatch(filepath)
+	return submatch[kernelAPIFormat.SubexpIndex("platform")] + "-" + submatch[kernelAPIFormat.SubexpIndex("release")], nil
 }
 
 // generateConfigs will take a list of strings with containing the paths to the
@@ -969,14 +969,14 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 			return 1
 		}
 
-		debugId, err := generateKernelDebugId(b.gsPath)
+		debugID, err := generateKernelDebugID(b.gsPath)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1
 		}
 
-		LogOut("Parsing kernel symbol debugId %s", debugId)
-		tasks, err := generateKernelConfigs(ctx, kernelSymbolFile, debugId, b.retryQuota, b.dryRun, crash)
+		LogOut("Parsing kernel symbol debugId %s", debugID)
+		tasks, err := generateKernelConfigs(ctx, kernelSymbolFile, debugID, b.retryQuota, b.dryRun, crash)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1
