@@ -40,6 +40,30 @@
       },
       "revId": "99df3fb7929482103ac14aa3cdb3d3241638d11b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b29832_fb821e38",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-09-21T00:56:35Z",
+      "side": 1,
+      "message": "\u003e \u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\u003e \n\u003e Please fix.",
+      "parentUuid": "9ab21775_5cdc4b3b",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "99df3fb7929482103ac14aa3cdb3d3241638d11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
