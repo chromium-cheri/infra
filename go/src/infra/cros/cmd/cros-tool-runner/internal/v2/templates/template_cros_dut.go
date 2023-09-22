@@ -6,11 +6,14 @@ package templates
 
 import (
 	"fmt"
+	"os"
+	"strings"
+
+	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 )
 
 type crosDutProcessor struct {
@@ -44,6 +47,7 @@ func (p *crosDutProcessor) Process(request *api.StartTemplatedContainerRequest) 
 		Network: request.Network,
 		Expose:  expose,
 		Volume:  []string{volume},
+		Env:     additionalEnvs(),
 	}
 	startCommand := []string{
 		"cros-dut",
@@ -57,4 +61,19 @@ func (p *crosDutProcessor) Process(request *api.StartTemplatedContainerRequest) 
 func (p *crosDutProcessor) discoverPort(request *api.StartTemplatedContainerRequest) (*api.Container_PortBinding, error) {
 	// delegate to default impl, any template-specific logic should be implemented here.
 	return defaultDiscoverPort(p.cmdExecutor, request)
+}
+
+func additionalEnvs() []string {
+	var env []string
+	bbidArr := strings.Split(os.Getenv("LOGDOG_STREAM_PREFIX"), "/")
+	bbid := bbidArr[len(bbidArr)-1]
+	if bbid != "" {
+		env = append(env, fmt.Sprintf("BUILD_BUCKET_ID=%s", bbid))
+	}
+
+	swarmingTaskID := os.Getenv("SWARMING_TASK_ID")
+	if swarmingTaskID != "" {
+		env = append(env, fmt.Sprintf("SWARMING_TASK_ID=%s", swarmingTaskID))
+	}
+	return env
 }
