@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0ddbd8f3_68e8931b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-22T18:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "737df93c_4ed969e4",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "5cd596e352b824e0736c66df0b7deeba1bdfc509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9fa03d92_36e5078f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-22T18:04:16Z",
       "side": 1,
       "message": "s//Is not in/",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 702,
+        "endChar": 10
+      },
+      "revId": "5cd596e352b824e0736c66df0b7deeba1bdfc509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541f4703_6b2562f8",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-22T18:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c226b1c_bb746d10",
       "range": {
         "startLine": 702,
         "startChar": 4,
