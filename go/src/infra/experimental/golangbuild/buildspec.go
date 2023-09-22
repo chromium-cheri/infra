@@ -222,6 +222,8 @@ func (b *buildSpec) setEnv(ctx context.Context) context.Context {
 	if b.inputs.LongTest {
 		env.Set("GO_TEST_SHORT", "0") // Tell 'dist test' to operate in longtest mode. See go.dev/issue/12508.
 	}
+	// Add go_GOOS_GOARCH_exec programs in GOROOT/misc/wasm to PATH.
+	env.Set("PATH", fmt.Sprintf("%v%c%v", filepath.Join(b.goroot, "misc/wasm"), os.PathListSeparator, env.Get("PATH")))
 	// Use our tools before the system tools. Notably, use raw Git rather than the Chromium wrapper.
 	env.Set("PATH", fmt.Sprintf("%v%c%v", filepath.Join(b.toolsRoot, "bin"), os.PathListSeparator, env.Get("PATH")))
 
