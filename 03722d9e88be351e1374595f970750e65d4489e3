@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae22d50f_b5234de6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "nit: any reason this needs to be `EnrolledDut`? wondering if `Dut` is better naming since its more general",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05d14ac_56c440b4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "nit (and sorry i didnt catch this earlier)- i dont think there is a ton of value in renaming the import here since `asset` is fairly clear, and it could be inconsistent with other uses",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9718d16_15a37487",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "nit: rename to `satlabID`, acronym in variable name should maintain consistent case",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edcd08f_aabe239f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "nit: a bit unclear - rename to `satlabRackFilter` or clarify the comment below (\"Find DUTs by using the rack which is always derived from the Satlab ID\")",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e894a822_d6c225d2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "nit: fix formatting",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2af621_2a4a249a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "maybe `duts`?",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28216613_e25b9d98",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "nit: `for _, asset :\u003d range assets {`",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de1e3ff_8400fa57",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "for our purposes, we can assume that `DUT.Machines` always has one item in it (so we can simplify this for loop)",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8516c3d_0b3f93a2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-22T15:55:46Z",
+      "side": 1,
+      "message": "maybe pull out this into a helper function (`s.commandExecutor \u003d shivasTestHelper()`)",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
