@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbc6025_59916979",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T03:49:41Z",
+      "side": 1,
+      "message": "Let\u0027s keep it like this. At the end of all these CLs, the old swarming will be gone.",
+      "parentUuid": "7304f143_546355e8",
+      "range": {
+        "startLine": 470,
+        "startChar": 5,
+        "endLine": 470,
+        "endChar": 22
+      },
+      "revId": "c2a3704bf703a691f100e8739c9cc11825cb0a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd5d2b8c_2bb1a56e",
@@ -38,6 +62,30 @@
       "side": 1,
       "message": "\u003e func `flattenAndDedpulicateBotsV2` is unused\n\nPlease fix.",
       "parentUuid": "bc383a1c_edcedaed",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "c2a3704bf703a691f100e8739c9cc11825cb0a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49e0d45_24df731b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-22T03:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5d2b8c_2bb1a56e",
       "range": {
         "startLine": 224,
         "startChar": 0,
