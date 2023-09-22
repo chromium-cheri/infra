@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure how these are used.\nIs it possible to add test for these?",
       "revId": "bbe1daee39a98d30612c3fd7af59dd88338d643c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c490b2_90cef29b",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-22T13:04:30Z",
+      "side": 1,
+      "message": "Added `TestConfigHandler` and modified `testdata/linux.star` for it.\n\nPTAL",
+      "parentUuid": "17947710_3357b423",
+      "revId": "bbe1daee39a98d30612c3fd7af59dd88338d643c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
