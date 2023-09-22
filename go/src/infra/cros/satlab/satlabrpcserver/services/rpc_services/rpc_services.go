@@ -14,6 +14,7 @@ import (
 
 	"github.com/hashicorp/go-version"
 
+	asset_pkg "infra/cros/satlab/common/asset"
 	"infra/cros/satlab/common/dns"
 	dut_pkg "infra/cros/satlab/common/dut"
 	run_pkg "infra/cros/satlab/common/run"
@@ -583,4 +584,63 @@ func (s *SatlabRpcServiceServer) ListDutEvents(ctx context.Context, in *pb.ListD
 		Cursor: r.Cursor,
 		Events: events,
 	}, nil
+}
+
+func (s *SatlabRpcServiceServer) ListEnrolledDuts(ctx context.Context, in *pb.ListEnrolledDutsRequest) (*pb.ListEnrolledDutsResponse, error) {
+	satlabId, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+	racks := []string{site.MaybePrepend(site.Satlab, satlabId, "rack")}
+	d := dut_pkg.GetDUT{
+		// Use rack and satlab id to filter
+		Racks: racks,
+	}
+	a := asset_pkg.GetAsset{
+		Racks: racks,
+  }
+
+	HostMap, err := dns.ReadHostsToHostMap(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	DUTs, err := d.TriggerRun(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	assets, err := a.TriggerRun(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	res := []*pb.EnrolledDut{}
+
+	for _, DUT := range DUTs {
+		e := &pb.EnrolledDut{
+			Name:     DUT.Name,
+			Hostname: DUT.Hostname,
+			Pools:    DUT.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools,
+		}
+
+		address := HostMap[DUT.Hostname]
+		e.Address = address
+
+	outer:
+		for _, info := range assets {
+			// We get the first match machine to model and board information
+			for _, m := range DUT.Machines {
+				if info.Name == m {
+					e.Model = info.Model
+					e.Board = info.Info.BuildTarget
+					break outer
+				}
+			}
+		}
+
+		res = append(res, e)
+	}
+
+	return &pb.ListEnrolledDutsResponse{Duts: res}, nil
 }
