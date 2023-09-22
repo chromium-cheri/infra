@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97b1abc_7074112f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-09-22T19:13:36Z",
+      "side": 1,
+      "message": "I don\u0027t love that we\u0027re adding things for specific builders to golangbuild, but I guess it makes sense in this case since it\u0027s just part of the Go distribution.\n\nI wonder if we should support this in properties instead... I noticed that the Swarming protocol has a map named something like env_additions, which are prepended to environment variables. If we had that would you have used it here?\n\nOr maybe it should be part of the Docker image somehow?\n\nMeh.",
+      "revId": "4fbe641050cd76004542f9d83d5006930317bb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
