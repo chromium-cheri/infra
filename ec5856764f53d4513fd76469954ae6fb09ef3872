@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee52838b_fcf05836",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-09-22T00:24:58Z",
+      "side": 1,
+      "message": "FYT, I\u0027ve added the support to fetch non-failing reason from the `properties` field for new CFT results uploaded by cros_test_result.go.\n\nhttps://crrev.com/i/6480852",
+      "parentUuid": "a1e132a7_f38a4d85",
+      "range": {
+        "startLine": 93,
+        "startChar": 48,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "ec5856764f53d4513fd76469954ae6fb09ef3872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193a00e6_cf867d77",
