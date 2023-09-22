@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8902d6f_4cbe2e84",
+        "filename": "go/src/infra/tricium/appengine/frontend/ui/src/tricium-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-09-22T02:19:45Z",
+      "side": 1,
+      "message": "shit, looks like my code editor auto-formats imports\nplease don\u0027t make me redo this CL because of this 😭",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "e760b8d7933d83c222e79b2f779c9be1b2d6ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
