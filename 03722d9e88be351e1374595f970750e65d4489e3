@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee6c8ed1_7343cf38",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Yes, good naming. I will change it. Thank you",
+      "parentUuid": "ae22d50f_b5234de6",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f05d14ac_56c440b4",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-22T15:55:46Z",
       "side": 1,
       "message": "nit (and sorry i didnt catch this earlier)- i dont think there is a ton of value in renaming the import here since `asset` is fairly clear, and it could be inconsistent with other uses",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a232a945_d762ddc6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Okay, got it",
+      "parentUuid": "f05d14ac_56c440b4",
       "revId": "03722d9e88be351e1374595f970750e65d4489e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c7b7f1e_ad4508d6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "a9718d16_15a37487",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5edcd08f_aabe239f",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2023-09-22T15:55:46Z",
       "side": 1,
       "message": "nit: a bit unclear - rename to `satlabRackFilter` or clarify the comment below (\"Find DUTs by using the rack which is always derived from the Satlab ID\")",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e70fa33_403623ba",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Thank you, got it.",
+      "parentUuid": "5edcd08f_aabe239f",
       "revId": "03722d9e88be351e1374595f970750e65d4489e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba51fdf9_f06851e0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "e894a822_d6c225d2",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d2af621_2a4a249a",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -99,6 +189,24 @@
       "writtenOn": "2023-09-22T15:55:46Z",
       "side": 1,
       "message": "maybe `duts`?",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72f1281_99d8fb85",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Thank you, I will rename it.",
+      "parentUuid": "3d2af621_2a4a249a",
       "revId": "03722d9e88be351e1374595f970750e65d4489e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de7ca0da_50e68698",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "28216613_e25b9d98",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de1e3ff_8400fa57",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -139,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd8a01fe_bd6ea876",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Thank you. I will change it.",
+      "parentUuid": "3de1e3ff_8400fa57",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8516c3d_0b3f93a2",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
         "patchSetId": 3
@@ -150,6 +294,24 @@
       "writtenOn": "2023-09-22T15:55:46Z",
       "side": 1,
       "message": "maybe pull out this into a helper function (`s.commandExecutor \u003d shivasTestHelper()`)",
+      "revId": "03722d9e88be351e1374595f970750e65d4489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08372431_bd986672",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-23T00:21:03Z",
+      "side": 1,
+      "message": "Good idea. Thank you.",
+      "parentUuid": "a8516c3d_0b3f93a2",
       "revId": "03722d9e88be351e1374595f970750e65d4489e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
