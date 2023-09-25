@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadf8d86_99a78325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Thank you for resolving my comments! This LGTM with a few more comments. \n\nPlease resolve the new comments before submitting this CL.",
+      "revId": "3689cbd14c9b28d3370181ec1eb4620cecbfe07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009508ee_99769347",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "There could be more than one project we want to freeze labels in - I would recommend making this a set() rather than a single integer.",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 23
+      },
+      "revId": "3689cbd14c9b28d3370181ec1eb4620cecbfe07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

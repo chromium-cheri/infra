@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33f1224_0339f861",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Note: you can mark comments in Gerrit as \"Resolved\" when you respond to them to mark them as resolved.",
+      "parentUuid": "1f00266b_b1c42929",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a01949d_af15fb0e",
@@ -100,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0735c57_5529aff6",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Marking as \"Resolved\"",
+      "parentUuid": "34e9b08c_6a592a4a",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 79
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff9425c_2c3b8ff2",
@@ -131,6 +173,24 @@
       "side": 1,
       "message": "No, this is intentionally left for testing. I tried to update the fake lookup ID to return `None` instead of `1`, that caused a lot of dependent tests to fail and I didn\u0027t want to update a lot of unrelated tests in this CL. I can look into refactoring that later.",
       "parentUuid": "3ff9425c_2c3b8ff2",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebceb4a0_348fc1ed",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Thank you for explaining. Could you add a TODO explaining why we added this here?",
+      "parentUuid": "06508126_7c1b3065",
       "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -199,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20407c23_1fb3a399",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Marking as \"Resolved\"",
+      "parentUuid": "8945a5ab_03d3ee74",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 56
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58820e05_10b1a877",
@@ -246,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7bffd6_c8c252fd",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Marking as \"Resolved\"",
+      "parentUuid": "904628c9_e4cfb1ed",
+      "range": {
+        "startLine": 297,
+        "startChar": 39,
+        "endLine": 297,
+        "endChar": 59
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a621843_5131a549",
@@ -277,6 +385,24 @@
       "side": 1,
       "message": "Updated.",
       "parentUuid": "0a621843_5131a549",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a60df6_88fed648",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "(Marking as \"Resolved\")",
+      "parentUuid": "05f03075_b701f631",
       "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -318,6 +444,30 @@
       "side": 1,
       "message": "Updated. Using \" instead of \u0027.",
       "parentUuid": "da64cdd7_53ba1ee7",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 61
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d231e5_a0df5dcf",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T23:18:20Z",
+      "side": 1,
+      "message": "Sorry, I had linked the wrong link here by accident. \n\nThe right style guide entry is here: https://google.github.io/styleguide/pyguide.html#310-strings \n\nI think an additional style guide recommendation here would be to use str.format() to improve readability.",
+      "parentUuid": "80e4394a_36d44e17",
       "range": {
         "startLine": 307,
         "startChar": 0,
