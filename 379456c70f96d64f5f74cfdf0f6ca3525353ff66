@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49270eaf_41ccca41",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T17:48:59Z",
+      "side": 1,
+      "message": "When deleted, users are expunged from issue history as well, including places where users where references in added_user_id and deleted_user_id in the IssueUpdate table.",
+      "parentUuid": "409a8000_5e9a5eaf",
+      "revId": "379456c70f96d64f5f74cfdf0f6ca3525353ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a9d3a59_397b2a08",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-25T16:47:13Z",
       "side": 1,
       "message": "nit: deduped_issue_ids",
+      "revId": "379456c70f96d64f5f74cfdf0f6ca3525353ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53080bb_cb8d9f35",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T17:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9d3a59_397b2a08",
       "revId": "379456c70f96d64f5f74cfdf0f6ca3525353ff66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
