@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f3d055_d991c5d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-25T16:07:32Z",
+      "side": 1,
+      "message": "Just noting that I\u0027ve tested https://59897-0a73e97-tainted-mahimajm-label-freeze-dot-monorail-dev.appspot.com/ and have been able to confirm: \n\n- I can still add new labels in projects besides Chromium\n- New labels are blocked when editing an issue: https://screenshot.googleplex.com/BbKCw7W8FeLCHCe\n- New labels are blocked when filing an issue: https://screenshot.googleplex.com/Bn7ZmiEo78AwEtp \n- New labels are blocked in bulk editing. \n- Different-cased versions of existing labels are blocked.",
+      "revId": "ff0d30d0f043ed0e617d5518a6dad4698763cedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
