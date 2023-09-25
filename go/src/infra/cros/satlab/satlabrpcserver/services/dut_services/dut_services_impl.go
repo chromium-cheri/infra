@@ -174,7 +174,7 @@ func (d *DUTServicesImpl) RunCommandOnIPs(ctx context.Context, IPs []string, cmd
 
 var subnetSearchRe = regexp.MustCompile(`(?P<IP>192\.168\.231\.[0-9][0-9]*[0-9]*).*`)
 
-func (d *DUTServicesImpl) fetchLeasesFile() ([]string, error) {
+func (d *DUTServicesImpl) fetchLeasesFile() (map[string]string, error) {
 	// List all IPs that we applied.
 	out, err := d.commandExecutor.Exec(exec.Command(
 		paths.DockerPath,
@@ -185,19 +185,21 @@ func (d *DUTServicesImpl) fetchLeasesFile() ([]string, error) {
 	))
 
 	if err != nil {
-		return []string{}, err
+		return nil, err
 	}
 
 	rawData := strings.Split(string(out), "\n")
-	potentialIPs := []string{}
+	potentialIPs := map[string]string{}
 
 	dnsmasqIPIndex := 2
+	dnsmasqMACAddressIndex := 1
 	for _, row := range rawData {
 		fields := strings.Fields(row)
 		// Handle valid data
 		if len(fields) == 5 {
 			IP := fields[dnsmasqIPIndex]
-			potentialIPs = append(potentialIPs, IP)
+			Mac := fields[dnsmasqMACAddressIndex]
+			potentialIPs[IP] = Mac
 		}
 	}
 
@@ -245,7 +247,11 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 	}
 
 	// Try to ping the IPs and get the active IPs
-	activeIPs, err := d.pingDUTs(ctx, potentialIPs)
+	IPs := []string{}
+	for IP := range potentialIPs {
+		IPs = append(IPs, IP)
+	}
+	activeIPs, err := d.pingDUTs(ctx, IPs)
 	if err != nil {
 		return []Device{}, err
 	}
@@ -256,13 +262,14 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 
 	result := []Device{}
 	for _, r := range res {
+		MACAddress := potentialIPs[r.IP]
 		if r.Error != nil {
-			result = append(result, Device{IP: r.IP, IsConnected: false})
+			result = append(result, Device{IP: r.IP, IsConnected: false, MACAddress: MACAddress})
 		} else {
 			// we check the some DUTs which install the stable image but they can
 			// open the ssh connection.
 			hasTestImage := strings.Contains(strings.ToLower(r.Value), constants.ChromeosTestImageReleaseTrack)
-			result = append(result, Device{IP: r.IP, IsConnected: hasTestImage})
+			result = append(result, Device{IP: r.IP, IsConnected: hasTestImage, MACAddress: MACAddress})
 		}
 	}
 

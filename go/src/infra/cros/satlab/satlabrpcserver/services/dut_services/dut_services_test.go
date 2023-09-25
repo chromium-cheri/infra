@@ -214,7 +214,11 @@ func TestFetchLeasesShouldWork(t *testing.T) {
 		t.Errorf("Expected should succes, but got an error: %v\n", err)
 	}
 
-	expectedActiveIPs := []string{"192.168.231.221", "192.168.231.213", "192.168.231.163", "192.168.231.201"}
+	expectedActiveIPs := map[string]string{}
+	expectedActiveIPs["192.168.231.221"] = "00:14:3d:14:c4:02"
+	expectedActiveIPs["192.168.231.213"] = "e8:9f:80:83:3d:c8"
+	expectedActiveIPs["192.168.231.163"] = "88:54:1f:0f:5f:dd"
+	expectedActiveIPs["192.168.231.201"] = "e8:9f:80:83:74:fe"
 
 	if diff := cmp.Diff(expectedActiveIPs, res); diff != "" {
 		t.Errorf("Expected %v, got %v\n", expectedActiveIPs, res)
