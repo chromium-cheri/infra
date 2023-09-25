@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0e73fbc_dbcbe349",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Because, we use `list_enrolled_duts` for running a suite. and `list_connected_duts` for partner to enrolled the duts or view the duts that have been enrolled. I think we can separate two APIs. Another reason is `list_connected_duts` fetches more information that running a suite doesn\u0027t need. It can save some performance for this.",
+      "parentUuid": "b3a7ce95_d8e4948c",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "621bb71c_c1c3f75a",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-25T15:09:50Z",
       "side": 1,
       "message": "nit: in this context (fetching list of ip/mac address from file), these are not really \"potential\", and this is actually a map of ip to mac. would recommend naming like `ipToMAC`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca169f5_d982e5d9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Okay, I will rename it thank you.",
+      "parentUuid": "621bb71c_c1c3f75a",
       "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60fa0bda_2b564312",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "08616c42_3e190e68",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11230e4f_3afe4bb5",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
         "patchSetId": 1
@@ -65,6 +119,24 @@
       "writtenOn": "2023-09-25T15:09:50Z",
       "side": 1,
       "message": "similar to above comment- lets call this something like `potentialIPMap`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468b94eb_b771636e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Okay, got it.",
+      "parentUuid": "11230e4f_3afe4bb5",
       "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac3686f6_d07c37b6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "29a79575_bbcbf514",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "665826fa_d8a5bc91",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
         "patchSetId": 1
@@ -99,6 +189,24 @@
       "writtenOn": "2023-09-25T15:09:50Z",
       "side": 1,
       "message": "nit: `macAddress`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ae78ac_d0fc46f0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "got it. Thank you",
+      "parentUuid": "665826fa_d8a5bc91",
       "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c064598c_26578f3c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Okay, I will rename it. Thank you.",
+      "parentUuid": "8203cb56_b00955ed",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "868adb46_b60cf9c3",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 1
@@ -150,6 +276,24 @@
       "writtenOn": "2023-09-25T15:09:50Z",
       "side": 1,
       "message": "nit- this line is complex- would recommend splitting logic over a couple of lines\n\n```\n  unenrolledDevices :\u003d utils.Subtract(connectedDevices, enrolledIPs, func(a dut_services.Device, b string) bool {\n    return a.IP \u003d\u003d b\n  }\n  \n  for _, device :\u003d range unenrolledDevices {\n```",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "366c017f_45c8a881",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Sorry to make this too complicated.",
+      "parentUuid": "868adb46_b60cf9c3",
       "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce0a728a_aad17671",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "I will add more testcases and it is good for the system health. Thank you.",
+      "parentUuid": "048a9917_43c6dd90",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ece239d_9e3b68af",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
         "patchSetId": 1
@@ -184,6 +346,24 @@
       "writtenOn": "2023-09-25T15:09:50Z",
       "side": 1,
       "message": "please add a test",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9631798b_7b65bbf1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-09-25T16:03:14Z",
+      "side": 1,
+      "message": "Okay. I will add test case on it.",
+      "parentUuid": "8ece239d_9e3b68af",
       "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
