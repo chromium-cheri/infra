@@ -16,6 +16,24 @@
       "message": "Does all DUTs in a SU uses a same carrier in this case?",
       "revId": "36f376075451a99790ca020d9124c3bc916a0024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf015dd_cee0b297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-25T20:00:36Z",
+      "side": 1,
+      "message": "Yes, they should all be the same.",
+      "parentUuid": "08ac7b8f_96a3cb41",
+      "revId": "36f376075451a99790ca020d9124c3bc916a0024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
