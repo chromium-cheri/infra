@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58363104_021a2fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T08:06:21Z",
+      "side": 1,
+      "message": "This error comes from `build/config/siso/config.star` when this is called from a handler.\nhttps://source.chromium.org/chromium/chromium/src/+/main:build/config/siso/config.star;l\u003d15;drc\u003dbe52db1176485908f753720e376f4939fd92e333\n\nHandler call comes from `Handle()` in `build/buildconfig` package, which I fixes in this CL.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/build/buildconfig/config.go;l\u003d189;drc\u003d2b0e63e73df5e02ffd89bd48df47602fffa635ec",
+      "parentUuid": "89dc80f0_9e2cd7d4",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eafaa7e2_67b93042",
         "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
         "patchSetId": 8
