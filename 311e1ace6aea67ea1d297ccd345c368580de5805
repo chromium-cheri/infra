@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a7ce95_d8e4948c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "dont think i have all of the context here (so asking, rather than suggesting)- why two separate RPCs (`list_enrolled_duts` vs `list_connected_duts`) vs one RPC that has some flag to indicate the state of DUTs?",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621bb71c_c1c3f75a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "nit: in this context (fetching list of ip/mac address from file), these are not really \"potential\", and this is actually a map of ip to mac. would recommend naming like `ipToMAC`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08616c42_3e190e68",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "nit: `mac`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11230e4f_3afe4bb5",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "similar to above comment- lets call this something like `potentialIPMap`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a79575_bbcbf514",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "lets call *this* `potentialIPs`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665826fa_d8a5bc91",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "nit: `macAddress`",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533a825d_69dcb739",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "nice refactor!",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8203cb56_b00955ed",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "if we have a DUT that is somehow enrolled but not connected, this function will return this DUT but with `IsConnected: False`. this seems a bit confusing given the function name is `getConnectedDuts`. is this intended?",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868adb46_b60cf9c3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "nit- this line is complex- would recommend splitting logic over a couple of lines\n\n```\n  unenrolledDevices :\u003d utils.Subtract(connectedDevices, enrolledIPs, func(a dut_services.Device, b string) bool {\n    return a.IP \u003d\u003d b\n  }\n  \n  for _, device :\u003d range unenrolledDevices {\n```",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048a9917_43c6dd90",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "we should ideally be testing the following cases\n- connected, enrolled DUT\n- disconnected, enrolled DUT\n- connected, unenrolled DUT\n- disconnected, unenrolled DUT\n\nThere is a lot of complexity in how these cases come together, so I think being precise with coverage will help us in the future",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ece239d_9e3b68af",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-09-25T15:09:50Z",
+      "side": 1,
+      "message": "please add a test",
+      "revId": "311e1ace6aea67ea1d297ccd345c368580de5805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
