@@ -110,6 +110,29 @@
       },
       "revId": "5234ca7278cdcb5245735fab2ad064c50534be63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87f7188_556092ad",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-09-25T18:34:39Z",
+      "side": 1,
+      "message": "do we need to append this to the env when there isn\u0027t one found? This will be common in partner/pvs flows for example",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "5234ca7278cdcb5245735fab2ad064c50534be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
