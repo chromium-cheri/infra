@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc75c99_38c64598",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T13:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eafaa7e2_67b93042",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1e0f6c2_e2e04c55",
@@ -158,6 +182,30 @@
       "side": 1,
       "message": "\u003e Error return value of `fs.Close` is not checked\n\nPlease fix.",
       "parentUuid": "a0105bed_e5cfc579",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "debefff5_7d87c763",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T13:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e0f6c2_e2e04c55",
       "range": {
         "startLine": 89,
         "startChar": 0,
