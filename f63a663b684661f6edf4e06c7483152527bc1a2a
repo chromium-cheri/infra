@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498bc8a9_6a4b7197",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T07:55:01Z",
+      "side": 1,
+      "message": "Where does this fail?",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafaa7e2_67b93042",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T07:55:01Z",
+      "side": 1,
+      "message": "\u003e Error return value of `fs.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "afa9646f_9f6306d4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e0f6c2_e2e04c55",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T07:55:01Z",
+      "side": 1,
+      "message": "\u003e Error return value of `fs.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "a0105bed_e5cfc579",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
