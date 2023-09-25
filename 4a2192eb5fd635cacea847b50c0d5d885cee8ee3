@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f00266b_b1c42929",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "Added a test.",
+      "parentUuid": "e65dbce7_af046c50",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a01949d_af15fb0e",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 6
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34e9b08c_6a592a4a",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "0a01949d_af15fb0e",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 79
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ff9425c_2c3b8ff2",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 6
@@ -71,6 +113,24 @@
       "writtenOn": "2023-09-20T22:10:46Z",
       "side": 1,
       "message": "What is this hardcoded \u0027freeze_new_label\u0027 value here for? Was this a hardcoded label left behind from testing by any chance?",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06508126_7c1b3065",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "No, this is intentionally left for testing. I tried to update the fake lookup ID to return `None` instead of `1`, that caused a lot of dependent tests to fail and I didn\u0027t want to update a lot of unrelated tests in this CL. I can look into refactoring that later.",
+      "parentUuid": "3ff9425c_2c3b8ff2",
       "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8945a5ab_03d3ee74",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "ade7dc42_8ef839ce",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 56
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58820e05_10b1a877",
         "filename": "appengine/monorail/tracker/field_helpers.py",
         "patchSetId": 6
@@ -128,6 +212,30 @@
       "writtenOn": "2023-09-20T22:10:46Z",
       "side": 1,
       "message": "We need to make sure this functionality isn\u0027t deployed to prod until we\u0027ve tested it and coordinated the time for deployment with benhenry@ (who is responsible for communicating this change to users). \n\nWe should probably remove the `monorail-prod` configuration for this for now.",
+      "range": {
+        "startLine": 297,
+        "startChar": 39,
+        "endLine": 297,
+        "endChar": 59
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904628c9_e4cfb1ed",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "58820e05_10b1a877",
       "range": {
         "startLine": 297,
         "startChar": 39,
@@ -157,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05f03075_b701f631",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "0a621843_5131a549",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da64cdd7_53ba1ee7",
         "filename": "appengine/monorail/tracker/field_helpers.py",
         "patchSetId": 6
@@ -168,6 +294,30 @@
       "writtenOn": "2023-09-20T22:10:46Z",
       "side": 1,
       "message": "From the Google Python style guide: \n\nPrefer \"\"\" for multi-line strings rather than \u0027\u0027\u0027. Projects may choose to use \u0027\u0027\u0027 for all non-docstring multi-line strings if and only if they also use \u0027 for regular strings. Docstrings must use \"\"\" regardless.\n\n- https://www.w3schools.com/python/gloss_python_multi_line_strings.asp",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 61
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e4394a_36d44e17",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-25T23:06:37Z",
+      "side": 1,
+      "message": "Updated. Using \" instead of \u0027.",
+      "parentUuid": "da64cdd7_53ba1ee7",
       "range": {
         "startLine": 307,
         "startChar": 0,
