@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409a8000_5e9a5eaf",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-09-25T16:47:13Z",
+      "side": 1,
+      "message": "its a bit confused for me here waht is added_user_id used for?",
+      "revId": "379456c70f96d64f5f74cfdf0f6ca3525353ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9d3a59_397b2a08",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2023-09-25T16:47:13Z",
+      "side": 1,
+      "message": "nit: deduped_issue_ids",
+      "revId": "379456c70f96d64f5f74cfdf0f6ca3525353ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
