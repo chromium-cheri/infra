@@ -591,9 +591,16 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		if hmr := chromeos.GetHumanMotionRobot(); hmr != nil {
 			state.HmrState = convertHumanMotionRobotStateToUFS(hmr.GetState())
 		}
+		if len(chromeos.GetBluetoothPeers()) > 0 {
+			state.PeripheralBtpeerState = ufslab.PeripheralState_WORKING
+		} else {
+			state.PeripheralBtpeerState = ufslab.PeripheralState_NOT_APPLICABLE
+		}
 		for _, btph := range chromeos.GetBluetoothPeers() {
 			if btph.GetState() == tlw.BluetoothPeer_WORKING {
 				state.WorkingBluetoothBtpeer += 1
+			} else {
+				state.PeripheralBtpeerState = ufslab.PeripheralState_BROKEN
 			}
 		}
 		if chromeos.GetAudio().GetLoopbackState() == tlw.DUTAudio_LOOPBACK_WORKING {
