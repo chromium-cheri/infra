@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6ee118_c63332e3",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T05:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b82c0a4_8a03cd82",
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6164f601_867dd303",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-25T05:26:30Z",
       "side": 1,
       "message": "Why this is linux only?",
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfeeb89e_627c6c69",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T05:36:16Z",
+      "side": 1,
+      "message": "The test data for mac and win doesn\u0027t exist, yet.",
+      "parentUuid": "6164f601_867dd303",
       "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b802e5c3_4e42e5e1",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T05:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22e44540_41c3d691",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a9ef1b_66c143b6",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-09-25T05:26:30Z",
       "side": 1,
       "message": "Is this related to to this CL?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f80c53_36a94cdd",
+        "filename": "go/src/infra/build/siso/build/buildconfig/testdata/main.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T05:36:16Z",
+      "side": 1,
+      "message": "Yeah, this was missing for `cfg.Init()` to run on Mac and Windows. \n(`TestConfig` should have run `cfg.Init()`. But, it was missed unexpectedly.)",
+      "parentUuid": "b5a9ef1b_66c143b6",
       "range": {
         "startLine": 21,
         "startChar": 0,
