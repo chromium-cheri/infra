@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b82c0a4_8a03cd82",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T05:26:30Z",
+      "side": 1,
+      "message": "move this to different import block?",
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6164f601_867dd303",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T05:26:30Z",
+      "side": 1,
+      "message": "Why this is linux only?",
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e44540_41c3d691",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T05:26:30Z",
+      "side": 1,
+      "message": "Close this?",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a9ef1b_66c143b6",
+        "filename": "go/src/infra/build/siso/build/buildconfig/testdata/main.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-25T05:26:30Z",
+      "side": 1,
+      "message": "Is this related to to this CL?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "71c376ff7ef83684d996d08828b04f384fe3bf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
