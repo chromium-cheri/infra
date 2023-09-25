@@ -16,6 +16,23 @@
       "message": "This is the way 🙈",
       "revId": "0f5a373a3b2936275b5547c23f521a5d863e5947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e630e10_dfaa736c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-25T23:10:10Z",
+      "side": 1,
+      "message": "When handling a recent P0, we rolled back UFS and that resulted in some unreadable records.\n\nThere are two potential sources of unreadable records in the UFS code: one is through the datastore ORM. And the other is unmarshaling base64 (or however they\u0027re encoded) protos in UFS.\n\nThis CL addresses one of those potential sources of unreadable records.",
+      "revId": "0f5a373a3b2936275b5547c23f521a5d863e5947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
