@@ -2,7 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import import_utils
+
+import_utils.FixImports()
+
 from flask import Flask
+from google.appengine.api import wrap_wsgi_app
 
 import gae_ts_mon
 
@@ -62,6 +67,8 @@ frontend_web_pages_handler_mappings += [
 ]
 
 frontend_app = Flask(__name__)
+frontend_app.wsgi_app = wrap_wsgi_app(frontend_app.wsgi_app)
+
 for url, endpoint, view_func, methods in frontend_web_pages_handler_mappings:
   frontend_app.add_url_rule(
       url, endpoint=endpoint, view_func=view_func, methods=methods)

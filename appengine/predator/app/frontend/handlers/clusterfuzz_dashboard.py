@@ -5,9 +5,9 @@
 from collections import OrderedDict
 
 from analysis.type_enums import CrashClient
+from common.base_handler import Permission
 from common.model.clusterfuzz_analysis import ClusterfuzzAnalysis
 from frontend.handlers.dashboard import DashBoard
-from app.common.base_handler import Permission
 
 
 class ClusterfuzzDashBoard(DashBoard):
