@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac71905_95b8d4bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-25T07:57:41Z",
+      "side": 1,
+      "message": "It fails like this.\n\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8769270324396915745/+/u/compile__with_patch_/raw_io.output_text_failure_summary_\n\n\u003e  error: failed to run handler for f20191da-7ac7-4c5b-83cf-73bf2299f8e3: failed to run rewrite_rewrapper: \"ctx\" struct has no .flags attribute",
+      "parentUuid": "498bc8a9_6a4b7197",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "f63a663b684661f6edf4e06c7483152527bc1a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eafaa7e2_67b93042",
