@@ -230,6 +230,7 @@ func (cfg *Config) Handle(ctx context.Context, handler string, bpath *build.Path
 		var eerr *starlark.EvalError
 		if errors.As(err, &eerr) {
 			clog.Warningf(ctx, "stacktrace:\n%s", eerr.Backtrace())
+			return fmt.Errorf("failed to run %s: %w\nstacktrace:\n%s", handler, err, eerr.Backtrace())
 		}
 		return fmt.Errorf("failed to run %s: %w", handler, err)
 	}
