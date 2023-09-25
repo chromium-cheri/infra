@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a5b20c_34525c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-25T22:27:42Z",
+      "side": 1,
+      "message": "LGTM \n\npush to prod depend from shivas and drone pushes which can take a month.\n\nAlso if specifal states used then it requires update public protos of Peripheral states https://chromium.googlesource.com/chromiumos/infra/proto/+/4b5a99618c0c/go/lab/dut_state.pb.go#28",
+      "revId": "8398237115f92880184d72ea7c9e6646f730e1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
