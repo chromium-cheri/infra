@@ -16,6 +16,24 @@
       "message": "LGTM \n\npush to prod depend from shivas and drone pushes which can take a month.\n\nAlso if specifal states used then it requires update public protos of Peripheral states https://chromium.googlesource.com/chromiumos/infra/proto/+/4b5a99618c0c/go/lab/dut_state.pb.go#28",
       "revId": "8398237115f92880184d72ea7c9e6646f730e1e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e8ce26_86d78ebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-25T22:31:44Z",
+      "side": 1,
+      "message": "No special states are used, and we\u0027ve got conversions handled here so we are good.\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go?q\u003dstate.WifiPeripheralState",
+      "parentUuid": "99a5b20c_34525c7a",
+      "revId": "8398237115f92880184d72ea7c9e6646f730e1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
