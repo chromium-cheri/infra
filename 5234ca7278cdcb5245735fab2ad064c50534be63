@@ -158,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7005a06f_cc92b813",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-09-26T19:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d5148f6_83c4cfa8",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "5234ca7278cdcb5245735fab2ad064c50534be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b87f7188_556092ad",
@@ -171,6 +195,30 @@
       "writtenOn": "2023-09-25T18:34:39Z",
       "side": 1,
       "message": "do we need to append this to the env when there isn\u0027t one found? This will be common in partner/pvs flows for example",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "5234ca7278cdcb5245735fab2ad064c50534be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93584945_989893ca",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-09-26T19:18:05Z",
+      "side": 1,
+      "message": "Uploaded a new patchset so we only append the env vars when it has a value.",
+      "parentUuid": "b87f7188_556092ad",
       "range": {
         "startLine": 74,
         "startChar": 1,
