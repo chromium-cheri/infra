@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24b3ca9_1a555af3",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-26T03:26:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "553205f5_d9faa140",
+      "revId": "ea698ca72a1b05826fa8f43c64a9bfac53bd5d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0cfd33_68c76a2f",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "589ebc97_41016658",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-26T03:26:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c0919e94_da09ae44",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 23
+      },
+      "revId": "ea698ca72a1b05826fa8f43c64a9bfac53bd5d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f8337d_ece50fa6",
@@ -95,6 +137,30 @@
       "writtenOn": "2023-09-26T02:24:06Z",
       "side": 1,
       "message": "Nit: I would recommend recreating the set rather than adding to it here - the reason why is because `monorail-dev` is not likely to have a set of IDs we use here that we expect to interact with IDs for other environments. So it seems to make more sense to me to override the default rather than add to it.",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 35
+      },
+      "revId": "ea698ca72a1b05826fa8f43c64a9bfac53bd5d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e067191_6a4ac646",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-26T03:26:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "29f8337d_ece50fa6",
       "range": {
         "startLine": 330,
         "startChar": 4,
