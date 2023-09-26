@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "366caa62_234eed95",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T00:31:10Z",
+      "side": 1,
+      "message": "can we avoid change of the loop and keep logic outside to be clear or expectations\n```\nfor _, btph :\u003d range chromeos.GetBluetoothPeers() {\n\tif btph.GetState() \u003d\u003d tlw.BluetoothPeer_WORKING {\n\t\tstate.WorkingBluetoothBtpeer +\u003d 1\n\t}\n}\nswitch {\n\tcase len(chromeos.GetBluetoothPeers()) \u003d\u003d 0:\n\tstate.PeripheralBtpeerState \u003d ufslab.PeripheralState_NOT_APPLICABLE\t\ncase len(chromeos.GetBluetoothPeers()) \u003d\u003d state.WorkingBluetoothBtpeer:\n        state.PeripheralBtpeerState \u003d ufslab.PeripheralState_WORKING\ndefault:\n        state.PeripheralBtpeerState \u003d ufslab.PeripheralState_BROKEN\n}\n```",
+      "range": {
+        "startLine": 594,
+        "startChar": 2,
+        "endLine": 605,
+        "endChar": 3
+      },
+      "revId": "d0488db31699225f40604f5471f1ca289ec6d9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
