@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40cccaa3_1acd08de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-26T17:18:13Z",
+      "side": 1,
+      "message": "That doesn\u0027t really work in our case because we deploy too infrequently.\n\nIncreasing the deploy cadence is like ... the third rail of UFS management so I\u0027m trying to route around it for the time being.",
+      "parentUuid": "fb8579c3_5951cb3b",
+      "revId": "3e49653ac027a003d9ef6cf89068acbf28f5bd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257d2f49_5e0eb714",
