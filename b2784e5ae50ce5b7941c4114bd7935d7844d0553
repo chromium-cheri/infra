@@ -274,6 +274,23 @@
       "message": "please log commin data to the debug logs",
       "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd836f8f_960636d1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T23:01:51Z",
+      "side": 1,
+      "message": "i think the reboot need to be in background and then we need pass timeout for how long to wait to be able to ssh to the device.\n\nanother alternative is to split action in the plan to \n1) reboot (background)\n2) wait for ssh ability with timeout.",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
