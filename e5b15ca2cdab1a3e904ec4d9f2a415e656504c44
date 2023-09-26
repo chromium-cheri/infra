@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641f3d4f_132eace7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-09-26T20:42:26Z",
+      "side": 1,
+      "message": "You need to change this https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/satlab/common/run/run.go;l\u003d72 inorder to skip appending drone dims when pool is avaialble. and https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go;l\u003d109",
+      "revId": "e5b15ca2cdab1a3e904ec4d9f2a415e656504c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
