@@ -145,7 +145,7 @@ func DeleteSchedulingUnit(ctx context.Context, name string) error {
 	return ufsds.Delete(ctx, &ufspb.SchedulingUnit{Name: name}, newSchedulingUnitEntity)
 }
 
-// ListSchedulingUnits lists the SchedulingUnits. also
+// ListSchedulingUnits lists the SchedulingUnits. also this
 //
 // Does a query over SchedulingUnit entities. Returns up to pageSize entities, plus non-nil cursor (if
 // there are more results). pageSize must be positive.
