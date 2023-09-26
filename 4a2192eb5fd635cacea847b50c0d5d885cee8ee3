@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7a46bc_b2a791a6",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-26T01:01:38Z",
+      "side": 1,
+      "message": "I really thought the resolved box was checked. But looks like it was not. 🙈",
+      "parentUuid": "d33f1224_0339f861",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a01949d_af15fb0e",
@@ -191,6 +209,24 @@
       "side": 1,
       "message": "Thank you for explaining. Could you add a TODO explaining why we added this here?",
       "parentUuid": "06508126_7c1b3065",
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6eb05f_86619b2a",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-26T01:01:38Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "ebceb4a0_348fc1ed",
       "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -468,6 +504,30 @@
       "side": 1,
       "message": "Sorry, I had linked the wrong link here by accident. \n\nThe right style guide entry is here: https://google.github.io/styleguide/pyguide.html#310-strings \n\nI think an additional style guide recommendation here would be to use str.format() to improve readability.",
       "parentUuid": "80e4394a_36d44e17",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 61
+      },
+      "revId": "4a2192eb5fd635cacea847b50c0d5d885cee8ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8aad603_bc2e5ecf",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-26T01:01:38Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "c7d231e5_a0df5dcf",
       "range": {
         "startLine": 307,
         "startChar": 0,
