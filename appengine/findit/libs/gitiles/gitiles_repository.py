@@ -85,7 +85,7 @@ class GitilesRepository(GitRepository):
     params['format'] = 'json'
 
     # Gerrit prepends )]}' to json-formatted response.
-    prefix = ')]}\'\n'
+    prefix = b')]}\'\n'
 
     status_code, content, _response_headers = self.http_client.Get(
         url, params, headers=_GetAccessTokenHeader())
