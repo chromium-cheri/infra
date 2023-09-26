@@ -1,5 +1,4 @@
 .PHONY: test
-WCT_PATH = ./node_modules/web-component-tester/bin/wct
 VULCANIZE_PATH = ./node_modules/vulcanize/bin/vulcanize
 INFRA_ROOT = ../../../../..
 DEVSERVER_PY = python2 $(INFRA_ROOT)/cipd/gcloud/bin/dev_appserver.py
