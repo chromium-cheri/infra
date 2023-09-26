@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f312b0a4_0aa4beac",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "not needed as second condition will cover both cases.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2987d047_bdf45c8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please print the config to debug logs",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b85188c_1fe4af55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please read it from action args with defult value of `999999999`, it will allowes to update the value if requires for testing later",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bbee2c_96fe3d05",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please print the config to debug logs",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b65d48_14677f77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 132,
+        "startChar": 117,
+        "endLine": 132,
+        "endChar": 133
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5e5e40_ea23579d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please use getters",
+      "range": {
+        "startLine": 132,
+        "startChar": 51,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2999ffa_73329a67",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please use getters to read values.",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89453aff_f9b70c33",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "can we print commit to the debug logs?",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94c6a65_12bdac72",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "there is often that directory can already exist and good to recrease instead just create. (try to remove and then create)",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75b54cc_53c937e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please use getters",
+      "range": {
+        "startLine": 161,
+        "startChar": 142,
+        "endLine": 161,
+        "endChar": 173
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b91437_439b6752",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 163,
+        "startChar": 150,
+        "endLine": 163,
+        "endChar": 166
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e9dea4_3cbf31b4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 167,
+        "startChar": 149,
+        "endLine": 167,
+        "endChar": 165
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723a95ea_9b5e24ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-26T22:59:08Z",
+      "side": 1,
+      "message": "please log commin data to the debug logs",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
