@@ -16,6 +16,24 @@
       "message": "what does \"we should round-trip the fields not ignore them\" mean? why we cannot ignore them for now",
       "revId": "f514fa0a665601a6b517b8d3698e65cee52848fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffd2dae_f1904151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-26T17:11:38Z",
+      "side": 1,
+      "message": "I addressed this here:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4892807\n\n\nRobbie\u0027s comment means that the `_extra` field in https://chromium-review.googlesource.com/c/infra/infra/+/4892664 *discards* rather than *absorbing* fields that we don\u0027t understand.\n\nWe want to make sure that reading a record with new fields after a rollback and writing it back does not discard the new information.",
+      "parentUuid": "cb4a0f2d_76efce00",
+      "revId": "f514fa0a665601a6b517b8d3698e65cee52848fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
