@@ -118,6 +118,30 @@
       },
       "revId": "f7c25a6bb3dde4e25a081e33053322fb46990ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5926e3bb_8ec4168d",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-26T05:24:53Z",
+      "side": 1,
+      "message": "I don\u0027t think so much.",
+      "parentUuid": "064142a7_9edcd341",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 215
+      },
+      "revId": "f7c25a6bb3dde4e25a081e33053322fb46990ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
