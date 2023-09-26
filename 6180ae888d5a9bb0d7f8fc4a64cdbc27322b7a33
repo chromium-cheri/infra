@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0794801f_f8dcb912",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-26T06:20:53Z",
+      "side": 1,
+      "message": "Is it easy to have a test for this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "6180ae888d5a9bb0d7f8fc4a64cdbc27322b7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5baa5d_7d4aeb5f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-26T06:20:53Z",
+      "side": 1,
+      "message": "nit: typo here.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 37,
+        "endLine": 1386,
+        "endChar": 43
+      },
+      "revId": "6180ae888d5a9bb0d7f8fc4a64cdbc27322b7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
