@@ -1402,6 +1402,13 @@ func resolveNextDir(ctx context.Context, d *directory, next func(context.Context
 	for i = 0; i < maxSymlinks; i++ {
 		nextDir, target, ok := next(ctx, d, pe, elem)
 		if target != "" {
+			if filepath.IsAbs(target) {
+				resolved := filepath.ToSlash(target)
+				if log.V(1) {
+					clog.Infof(ctx, "resolve symlink -> %s", resolved)
+				}
+				return nil, resolved, false
+			}
 			if len(pe.elems) != pe.n {
 				// reconstruct elems for lookup
 				pe.elems = make([]string, 0, pe.n+1)
