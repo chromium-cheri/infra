@@ -166,6 +166,30 @@
       },
       "revId": "f7c25a6bb3dde4e25a081e33053322fb46990ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02904499_0bf8b290",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-26T06:05:19Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong preference on this. So, I respect CL owner.  \nIt would be useful to have a link to the ninja file as a reference. But unfortunately, Ninja files aren\u0027t indexed at this moment.",
+      "parentUuid": "05dadc11_eecd5f2b",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 215
+      },
+      "revId": "f7c25a6bb3dde4e25a081e33053322fb46990ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
