@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257d2f49_5e0eb714",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-09-26T05:05:19Z",
+      "side": 1,
+      "message": "do note that this means that when you switch from new-\u003eold, the old code would actively remove the newly written elements. This would also apply during a rollout from old-\u003enew, since the old version will still be running for a bit of time.\n\nIf you want the old code to round-trip the fields, you can rename _extra to e.g. Extra and remove the \"-\".",
+      "revId": "3e49653ac027a003d9ef6cf89068acbf28f5bd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
