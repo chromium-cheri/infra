@@ -106,8 +106,8 @@ func (c *run) validateArgs() error {
 			return errors.Reason("-build must be specified if -image is not provided").Err()
 		}
 	}
-	if c.pool == "" {
-		return errors.Reason("-pool not specified").Err()
+	if c.pool != "" && c.addedDims["drone"] != "" {
+		return errors.Reason("-dims cannot include drone when pool is provided").Err()
 	}
 	if _, ok := c.addedDims["drone"]; ok {
 		return errors.Reason("-dims cannot include drone (control via -satlabId instead)").Err()
