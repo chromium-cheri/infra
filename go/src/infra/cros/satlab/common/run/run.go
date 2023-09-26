@@ -220,6 +220,8 @@ func (c *Run) getDroneTarget(ctx context.Context) (string, error) {
 	var satlabTarget string
 	if c.SatlabId != "" {
 		satlabTarget = fmt.Sprintf(c.SatlabId)
+	} else if c.Pool != "" { // If no user-provided satlab, but pool provided, run on all drones with pool
+		satlabTarget = ""
 	} else { // get id of local satlab if one is not provided
 		localSatlab, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, &executor.ExecCommander{})
 		if err != nil {
