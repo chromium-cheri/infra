@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e544a7_a312ba93",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f312b0a4_0aa4beac",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2987d047_bdf45c8f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-26T22:59:08Z",
       "side": 1,
       "message": "please print the config to debug logs",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c2b348_469a9717",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done. I made it log it as JSON and added a marshalling function to handle that part.",
+      "parentUuid": "2987d047_bdf45c8f",
       "range": {
         "startLine": 88,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b3c0c5_9f47c177",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b85188c_1fe4af55",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bbee2c_96fe3d05",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-09-26T22:59:08Z",
       "side": 1,
       "message": "please print the config to debug logs",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510eb41a_5ed3f854",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bbee2c_96fe3d05",
       "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +223,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997a8460_514a7a8d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done. Refactored it a little bit so the values are stored in vars so we don\u0027t have to repeatedly call the same functions and making it easier to read.",
+      "parentUuid": "0c5e5e40_ea23579d",
+      "range": {
+        "startLine": 132,
+        "startChar": 51,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038ee488_297de98d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b65d48_14677f77",
+      "range": {
+        "startLine": 132,
+        "startChar": 117,
+        "endLine": 132,
+        "endChar": 133
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2999ffa_73329a67",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-09-26T22:59:08Z",
       "side": 1,
       "message": "please use getters to read values.",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d71d7f4_e46f779a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2999ffa_73329a67",
       "range": {
         "startLine": 135,
         "startChar": 3,
@@ -173,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd11159_613a8fb4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89453aff_f9b70c33",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94c6a65_12bdac72",
@@ -190,6 +370,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27077a25_74d7b399",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "This does do that, it\u0027s not just a create. It calls the RecreateDir ssh utility that will delete the dir (and any contents) if the directory already exists before creating it again.\n\n```\n// PrepareEmptyInstallDir prepares the temporary install directory on the\n// host that is used for chameleond installation. Deletes and recreates the dir\n// if it already exists on the host.\n```",
+      "parentUuid": "e94c6a65_12bdac72",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75b54cc_53c937e1",
@@ -203,6 +401,30 @@
       "writtenOn": "2023-09-26T22:59:08Z",
       "side": 1,
       "message": "please use getters",
+      "range": {
+        "startLine": 161,
+        "startChar": 142,
+        "endLine": 161,
+        "endChar": 173
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b262d03c_3a09251b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Fixed. Did the refactor thing again to use vars instead.\n\nOld habits die hard...",
+      "parentUuid": "f75b54cc_53c937e1",
       "range": {
         "startLine": 161,
         "startChar": 142,
@@ -236,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e60cef_48b2c942",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b91437_439b6752",
+      "range": {
+        "startLine": 163,
+        "startChar": 150,
+        "endLine": 163,
+        "endChar": 166
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e9dea4_3cbf31b4",
@@ -249,6 +495,30 @@
       "writtenOn": "2023-09-26T22:59:08Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 167,
+        "startChar": 149,
+        "endLine": 167,
+        "endChar": 165
+      },
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446fd1df_6c359aff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e9dea4_3cbf31b4",
       "range": {
         "startLine": 167,
         "startChar": 149,
@@ -276,6 +546,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "effe8809_77645152",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "723a95ea_9b5e24ea",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd836f8f_960636d1",
@@ -289,6 +577,24 @@
       "writtenOn": "2023-09-26T23:01:51Z",
       "side": 1,
       "message": "i think the reboot need to be in background and then we need pass timeout for how long to wait to be able to ssh to the device.\n\nanother alternative is to split action in the plan to \n1) reboot (background)\n2) wait for ssh ability with timeout.",
+      "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efc1762_17c75064",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:00Z",
+      "side": 1,
+      "message": "It is technically doing this already as part of the ssh.Reboot command.\n\nThough it did not have the ability to set the timeout (was just set to 3m) so I added that as a param. Update usage to reflect the param and added it to logging.\n\n```\n// Reboot runs `reboot` on the host and then waits for the reboot to\n// complete. The reboot is seen as finished when the device is ssh-able again.\n```",
+      "parentUuid": "bd836f8f_960636d1",
       "revId": "b2784e5ae50ce5b7941c4114bd7935d7844d0553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
