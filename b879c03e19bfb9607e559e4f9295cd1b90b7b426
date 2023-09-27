@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944ba11a_9d750a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-27T01:15:36Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b879c03e19bfb9607e559e4f9295cd1b90b7b426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7995e5e_32e64382",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-27T01:15:36Z",
+      "side": 1,
+      "message": "it is duplicate of line 548. please remove this one.",
+      "revId": "b879c03e19bfb9607e559e4f9295cd1b90b7b426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
