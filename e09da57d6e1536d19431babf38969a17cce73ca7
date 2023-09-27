@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546af8d6_4908f3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-27T21:17:52Z",
+      "side": 1,
+      "message": "Somehow gerrit created a new CL(with a new change-ID for this patch even it with same change-ID on my local. I\u0027ll drop the original one.",
+      "revId": "e09da57d6e1536d19431babf38969a17cce73ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
