@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d0dd96_5134b590",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-27T22:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d61c286_24cafb5d",
+      "revId": "3f3c483d4fa3ac3739bd52c4ce5bd247e2badeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "778dc23a_9e7f1110",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee6825a_d0e89dda",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-27T22:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778dc23a_9e7f1110",
+      "revId": "3f3c483d4fa3ac3739bd52c4ce5bd247e2badeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f761d2d_50b7d4e9",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-27T20:09:11Z",
       "side": 1,
       "message": "Since we use hardcoded `-2*time.Minute` and `1*time.Minute`, suggest to add a comment to clarify the reason behind it. (E.g. the cron job for needs_repair runs every two minutes).",
+      "revId": "3f3c483d4fa3ac3739bd52c4ce5bd247e2badeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbdcff4_50808ad3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-27T22:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f761d2d_50b7d4e9",
       "revId": "3f3c483d4fa3ac3739bd52c4ce5bd247e2badeeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

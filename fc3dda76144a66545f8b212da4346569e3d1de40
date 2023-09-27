@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997df303_cd95cfe2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-27T22:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8538d7c4_e7fecde6",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "fc3dda76144a66545f8b212da4346569e3d1de40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbf46a3d_69acb644",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-27T20:09:11Z",
       "side": 1,
       "message": "How about `repairDutsWithRecentLabstationReboot`, also the function docstring needs to be updated.",
+      "range": {
+        "startLine": 97,
+        "startChar": 29,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "fc3dda76144a66545f8b212da4346569e3d1de40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7e6f61_be2f613b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-27T22:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf46a3d_69acb644",
       "range": {
         "startLine": 97,
         "startChar": 29,
