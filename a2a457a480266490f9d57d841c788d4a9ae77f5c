@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10026911_3c3e6c26",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-27T22:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6405de7_39ba5581",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc2668f7_035173ae",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b206674_20cbd75d",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-27T22:27:55Z",
+      "side": 1,
+      "message": "Good point, added latest option but I think still run prod as default.",
+      "parentUuid": "cc2668f7_035173ae",
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4c39d1_0225caa2",
@@ -72,6 +114,24 @@
       "writtenOn": "2023-09-27T02:54:44Z",
       "side": 1,
       "message": "that is legacy plan and we need move it to recovery as others to keep track of them in one place and verify that new changes are not affect it.",
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11585c6f_99ff8bc1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-27T22:27:55Z",
+      "side": 1,
+      "message": "Could you elaborate more about `move it to recovery`? Do you mean create the plan in recovery and refer it in here?",
+      "parentUuid": "bf4c39d1_0225caa2",
       "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
