@@ -123107,6 +123107,15 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
+              "name": "Check audio latency toolkit state",
+              "docs": [
+                "Check the state of audio latency toolkit."
+              ],
+              "exec_name": "cros_update_audio_latency_toolkit_state",
+              "allow_fail_after_recovery": true,
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
               "name": "Login UI is up",
               "docs": [
                 "Check the command 'stop ui' won't crash the DUT."
