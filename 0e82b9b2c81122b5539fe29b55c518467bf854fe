@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5970c904_3607a118",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-27T06:43:54Z",
+      "side": 1,
+      "message": "it may add allocations.\n\nanyway, it would be issue when symlink, so add warning when it hits.",
+      "parentUuid": "0f12c3f1_21591dc8",
+      "range": {
+        "startLine": 1238,
+        "startChar": 1,
+        "endLine": 1238,
+        "endChar": 27
+      },
+      "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d92863_d5e18805",
@@ -132,6 +156,30 @@
       "writtenOn": "2023-09-27T06:37:52Z",
       "side": 1,
       "message": "nit: Should it use non-nil command to not pass check unexpectedly?",
+      "range": {
+        "startLine": 899,
+        "startChar": 18,
+        "endLine": 899,
+        "endChar": 21
+      },
+      "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6685a97e_b30ff74b",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-27T06:43:54Z",
+      "side": 1,
+      "message": "why non-nil?\nit\u0027s just prefix for hash.\nhttps://pkg.go.dev/hash#Hash",
+      "parentUuid": "d0d92863_d5e18805",
       "range": {
         "startLine": 899,
         "startChar": 18,
