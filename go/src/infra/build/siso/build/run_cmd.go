@@ -19,39 +19,41 @@ import (
 
 // runCmdWithCache checks and returns the ActionResult cache,
 // or runs the command if the cache doesn't exist.
-func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFallback bool) error {
-	dedupInputs(ctx, step.cmd)
-	if b.cache != nil && step.cmd.Pure && b.reCacheEnableRead && !step.useReclient() {
-		err := b.cacheSema.Do(ctx, func(ctx context.Context) error {
-			start := time.Now()
-			step.metrics.ActionStartTime = IntervalMetric(start.Sub(b.start))
-			err := b.cache.GetActionResult(ctx, step.cmd)
-			if err != nil {
-				return err
+func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFallback, isRemote, useReproxy bool) error {
+	if isRemote {
+		dedupInputs(ctx, step.cmd)
+		if b.cache != nil && step.cmd.Pure && b.reCacheEnableRead && !step.useReclient() {
+			err := b.cacheSema.Do(ctx, func(ctx context.Context) error {
+				start := time.Now()
+				step.metrics.ActionStartTime = IntervalMetric(start.Sub(b.start))
+				err := b.cache.GetActionResult(ctx, step.cmd)
+				if err != nil {
+					return err
+				}
+				err = b.outputs(ctx, step)
+				if err != nil {
+					return err
+				}
+				b.progressStepCacheHit(ctx, step)
+				step.metrics.RunTime = IntervalMetric(time.Since(start))
+				step.metrics.done(ctx, step)
+				step.metrics.Cached = true
+				// need to update deps for cache hit for deps=gcc, msvc.
+				// even if cache hit, deps should be updated with gcc depsfile,
+				// or with msvc showIncludes outputs.
+				err = b.updateDeps(ctx, step)
+				if err != nil {
+					clog.Warningf(ctx, "failed to update deps %s: %v", step, err)
+				}
+				return nil
+			})
+			if err == nil {
+				return nil
 			}
-			err = b.outputs(ctx, step)
-			if err != nil {
-				return err
-			}
-			b.progressStepCacheHit(ctx, step)
-			step.metrics.RunTime = IntervalMetric(time.Since(start))
-			step.metrics.done(ctx, step)
-			step.metrics.Cached = true
-			// need to update deps for cache hit for deps=gcc, msvc.
-			// even if cache hit, deps should be updated with gcc depsfile,
-			// or with msvc showIncludes outputs.
-			err = b.updateDeps(ctx, step)
-			if err != nil {
-				clog.Warningf(ctx, "failed to update deps %s: %v", step, err)
-			}
-			return nil
-		})
-		if err == nil {
-			return nil
+			clog.Infof(ctx, "cmd cache miss: %v", err)
 		}
-		clog.Infof(ctx, "cmd cache miss: %v", err)
 	}
-	err := b.runCmd(ctx, step, allowLocalFallback)
+	err := b.runCmd(ctx, step, allowLocalFallback, isRemote, useReproxy)
 	if err != nil {
 		if !allowLocalFallback {
 			clog.Warningf(ctx, "step fail->!localFallback")
@@ -63,24 +65,29 @@ func (b *Builder) runCmdWithCache(ctx context.Context, step *Step, allowLocalFal
 	return b.outputs(ctx, step)
 }
 
-// runCmd runs the command remotely if step is remote executable and remoteexec is configured,
-// or locally if step is not remote executable, remoteexec is not configured or failed and allowLocalFallback is true.
-func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback bool) error {
-	ctx, span := trace.NewSpan(ctx, "run")
-	defer span.Close(nil)
-	if log.V(1) {
-		clog.Infof(ctx, "run %s [allow-localfallback=%t]", step.cmd.Desc, allowLocalFallback)
-	}
+// isRemoteStep returns true if the step should run remotely.
+func (b *Builder) checkRemoteStep(step *Step) (bool, bool) {
 	// Criteria for remote executable:
 	// - Allow remote if available and command has platform container-image property.
 	// - Allow reproxy if available and command has reproxy config set.
 	// If the command doesn't meet either criteria, fallback to local.
 	// Any further validation should be done in the exec handler, not here.
-	allowRemote := b.remoteExec != nil && len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != ""
-	allowREProxy := b.reproxyExec.Enabled() && step.cmd.REProxyConfig != nil
-	if step.cmd.Pure && (allowRemote || allowREProxy) {
+	allowRunRmote := b.remoteExec != nil && len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != ""
+	allowRunREProxy := b.reproxyExec.Enabled() && step.cmd.REProxyConfig != nil
+	return step.cmd.Pure && (allowRunRmote || allowRunREProxy), allowRunREProxy
+}
+
+// runCmd runs the command remotely if step is remote executable and remoteexec is configured,
+// or locally if step is not remote executable, remoteexec is not configured or failed and allowLocalFallback is true.
+func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback, isRemote, useReproxy bool) error {
+	ctx, span := trace.NewSpan(ctx, "run")
+	defer span.Close(nil)
+	if log.V(1) {
+		clog.Infof(ctx, "run %s [allow-localfallback=%t]", step.cmd.Desc, allowLocalFallback)
+	}
+	if isRemote {
 		var err error
-		if allowREProxy {
+		if useReproxy {
 			err = b.runReproxy(ctx, step)
 		} else {
 			err = b.runRemote(ctx, step)
@@ -95,7 +102,7 @@ func (b *Builder) runCmd(ctx context.Context, step *Step, allowLocalFallback boo
 		if errors.Is(err, reapi.ErrBadPlatformContainerImage) {
 			return err
 		}
-		if allowREProxy {
+		if useReproxy {
 			// TODO: b/297807325 - Siso relies on Reproxy's local fallback for
 			// monitoring at this moment. So, Siso shouldn't try local fallback.
 			return fmt.Errorf("reproxy error: %w", err)

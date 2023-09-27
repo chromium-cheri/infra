@@ -135,12 +135,15 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 			return err
 		}
 	}
-	step.setPhase(stepPreproc)
-	b.preprocSema.Do(ctx, func(ctx context.Context) error {
-		preprocCmd(ctx, b, step)
-		return nil
-	})
-	err = b.runCmdWithCache(ctx, step, true)
+	isRemote, useReproxy := b.checkRemoteStep(step)
+	if isRemote {
+		step.setPhase(stepPreproc)
+		b.preprocSema.Do(ctx, func(ctx context.Context) error {
+			preprocCmd(ctx, b, step)
+			return nil
+		})
+	}
+	err = b.runCmdWithCache(ctx, step, true, isRemote, useReproxy)
 	clog.Infof(ctx, "done err=%v", err)
 	if err != nil {
 		if !errors.Is(err, context.Canceled) {
@@ -174,7 +177,8 @@ func (b *Builder) tryFastStep(ctx context.Context, step, fastStep *Step) (bool, 
 	// i.e. don't run local fallback due to remote exec failure
 	// because it might be bad fast-deps.
 	fctx, fastSpan := trace.NewSpan(ctx, "fast-deps-run")
-	err := b.runCmdWithCache(fctx, fastStep, b.remoteExec == nil)
+	isRemote, useReproxy := b.checkRemoteStep(step)
+	err := b.runCmdWithCache(fctx, fastStep, b.remoteExec == nil, isRemote, useReproxy)
 	fastSpan.Close(nil)
 	if err == nil {
 		step.metrics = fastStep.metrics
