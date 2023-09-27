@@ -22197,6 +22197,63 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
+              "name": "Collect HWID into inventory",
+              "docs": [
+                "Collect DUT hwid and update it into inventory info."
+              ],
+              "dependencies": [
+                {
+                  "name": "Read HWID from DUT",
+                  "conditions": [
+                    {
+                      "name": "Not Satlab device",
+                      "docs": [
+                        "Verify that DUT name is not belong Satlab."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Is Satlab device",
+                          "docs": [
+                            "Verify that DUT name is belong Satlab."
+                          ],
+                          "exec_name": "dut_regex_name_match",
+                          "exec_args": [
+                            "regex:^satlab"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "sample_fail",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "cros_update_hwid_to_inventory",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Read HWID from DUT (Satlab)",
+                  "conditions": [
+                    {
+                      "name": "Is Satlab device",
+                      "docs": [
+                        "Verify that DUT name is belong Satlab."
+                      ],
+                      "exec_name": "dut_regex_name_match",
+                      "exec_args": [
+                        "regex:^satlab"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "cros_update_hwid_to_inventory",
+                  "allow_fail_after_recovery": true,
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "exec_name": "sample_pass",
+              "run_control": "RUN_ONCE"
+            },
+            {
               "name": "Device not in MP Signed AP FW pool",
               "docs": [
                 "Verify that DUT is not in the pool that requires MP signed AP firmware"
