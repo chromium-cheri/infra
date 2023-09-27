@@ -16,6 +16,24 @@
       "message": "Hello Riley,",
       "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7e969a_25307f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-27T19:23:23Z",
+      "side": 1,
+      "message": "I\u0027ve also generalized the SummaryNode interface and followed few other suggestions in the last CL your reviewed.",
+      "parentUuid": "0270955b_c4aae1b7",
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
