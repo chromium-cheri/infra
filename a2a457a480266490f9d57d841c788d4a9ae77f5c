@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a9cc55_734c8dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-27T02:54:44Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nif tool need now feel free to create ibug for refactoring and link to cl and merge the cl.",
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6405de7_39ba5581",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-27T02:54:44Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) -s prefix(infra) --custom-order\n\nPlease fix.",
+      "parentUuid": "180add4f_affb7a67",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2668f7_035173ae",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-27T02:54:44Z",
+      "side": 1,
+      "message": "do you think we need option latest or run this task always on latest version?",
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4c39d1_0225caa2",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-27T02:54:44Z",
+      "side": 1,
+      "message": "that is legacy plan and we need move it to recovery as others to keep track of them in one place and verify that new changes are not affect it.",
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
