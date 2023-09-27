@@ -18,7 +18,7 @@ import (
 )
 
 const containerVolume = "default_cache"
-const name = "us-docker.pkg.dev/chromeos-partner-moblab/satlab-for-partners/nginx:stable"
+const name = "nginx"
 
 var PruneCmd = &subcommands.Command{
 	UsageLine: `prune_cache`,
@@ -60,7 +60,7 @@ func cleanVolume() error {
 	}
 
 	// Shell command to clean folder contents.
-	command := []string{"sh", "-c", "rm -rf /_data/*"}
+	command := []string{"sh", "-c", "rm -rf /data/*"}
 
 	// Creating a container and binding it to data folder present in default_cache.
 	resp, err := cli.ContainerCreate(context.Background(),
@@ -69,7 +69,7 @@ func cleanVolume() error {
 			Cmd:   command,
 		},
 		&container.HostConfig{
-			Binds: []string{fmt.Sprintf("%s:/_data", containerVolume)},
+			Binds: []string{fmt.Sprintf("%s:/data", containerVolume)},
 		},
 		nil, nil, "",
 	)
