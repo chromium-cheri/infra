@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2f168f_939cb02c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-27T06:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd51862e_55c8aac9",
+      "range": {
+        "startLine": 1214,
+        "startChar": 1,
+        "endLine": 1214,
+        "endChar": 7
+      },
+      "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b529a845_b61451ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-27T06:31:17Z",
       "side": 1,
       "message": "Does this mean this method is expected to run from the root directory?",
+      "range": {
+        "startLine": 1238,
+        "startChar": 1,
+        "endLine": 1238,
+        "endChar": 27
+      },
+      "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "154127fa_8198ae66",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-09-27T06:34:04Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "b529a845_b61451ff",
       "range": {
         "startLine": 1238,
         "startChar": 1,
