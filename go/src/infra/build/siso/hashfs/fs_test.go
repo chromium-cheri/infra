@@ -771,7 +771,8 @@ func TestUpdateFromLocal_AbsSymlink(t *testing.T) {
 	}
 
 	setupFile(t, "cache/xcode/x.app/Info.plist", "")
-	setupSymlink(t, "out/siso/sdk/xcode_links", filepath.Join(dir2, "cache/xcode"))
+	symlinkTarget := filepath.Join(dir2, "cache/xcode")
+	setupSymlink(t, "out/siso/sdk/xcode_links", symlinkTarget)
 	opt := hashfs.Option{}
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
@@ -796,6 +797,7 @@ func TestUpdateFromLocal_AbsSymlink(t *testing.T) {
 	if err != nil {
 		t.Errorf("UpdateFromLocal(ctx, %q, {%q}, %v, cmdhash)=%v, want nil err", dir, outname, now, err)
 	}
+	stats := hfs.IOMetrics.Stats()
 	fi, err := hfs.Stat(ctx, dir, outname)
 	if err != nil {
 		t.Fatalf("Stat(ctx, %q, %q)=_, %v; want nil err", dir, outname, err)
@@ -807,6 +809,14 @@ func TestUpdateFromLocal_AbsSymlink(t *testing.T) {
 	if !bytes.Equal(cmdhash, fi.CmdHash()) {
 		t.Errorf("fi.CmdHash=%q; want=%q", fi.CmdHash(), cmdhash)
 	}
+	if !now.Equal(fi.UpdatedTime()) {
+		t.Errorf("fi.UpdatedTime=%v; want=%v", fi.UpdatedTime(), now)
+	}
+	nstats := hfs.IOMetrics.Stats()
+	if stats != nstats {
+		t.Errorf("Stat access fs? old=%#v new=%#v", stats, nstats)
+	}
+
 	m := hashfs.StateMap(hfs.State(ctx))
 	hfs = nil
 	realfullname := filepath.Join(dir2, "cache/xcode/x.app/Info.plist")
@@ -825,6 +835,23 @@ func TestUpdateFromLocal_AbsSymlink(t *testing.T) {
 	if !bytes.Equal(e.CmdHash, cmdhash) {
 		t.Errorf("entry cmdhash=%q want=%q", hex.EncodeToString(e.CmdHash), hex.EncodeToString(cmdhash))
 	}
+	if e.UpdatedTime != now.UnixNano() {
+		t.Errorf("entry updated_time=%v; want=%v", e.UpdatedTime, now.UnixNano())
+	}
+	symlinkname := filepath.Join(dir, "out/siso/sdk/xcode_links")
+	e, ok = m[symlinkname]
+	if !ok {
+		var keys []string
+		for k := range m {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		t.Fatalf("symlnk entry for %s not found: %q", symlinkname, keys)
+	}
+	if e.Target != symlinkTarget {
+		t.Errorf("target=%q; want=%q", e.Target, symlinkTarget)
+	}
+
 }
 
 func TestUpdateFromLocal_NonLocalSymlink(t *testing.T) {
@@ -872,12 +899,12 @@ func TestUpdateFromLocal_NonLocalSymlink(t *testing.T) {
 
 	setupFile(t, "cache/xcode/x.app/Info.plist", "")
 	target := filepath.Join(dir2, "cache/xcode")
-	relPath, err := filepath.Rel(filepath.Join(dir, "out/siso/sdk"), target)
+	symlinkTarget, err := filepath.Rel(filepath.Join(dir, "out/siso/sdk"), target)
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("symlink relpath: %s", relPath)
-	setupSymlink(t, "out/siso/sdk/xcode_links", relPath)
+	t.Logf("symlink relpath: %s", symlinkTarget)
+	setupSymlink(t, "out/siso/sdk/xcode_links", symlinkTarget)
 	opt := hashfs.Option{}
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
@@ -906,12 +933,20 @@ func TestUpdateFromLocal_NonLocalSymlink(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Stat(ctx, %q, %q)=_, %v; want nil err", dir, outname, err)
 	}
+	stats := hfs.IOMetrics.Stats()
 	if fi.IsUpdated() {
 		// restat=true, so no update
 		t.Errorf("fi.IsUpdated()=%t; want false", fi.IsUpdated())
 	}
 	if !bytes.Equal(cmdhash, fi.CmdHash()) {
 		t.Errorf("fi.CmdHash=%q; want=%q", fi.CmdHash(), cmdhash)
+	}
+	if !now.Equal(fi.UpdatedTime()) {
+		t.Errorf("fi.UpdatedTime=%v; want=%v", fi.UpdatedTime(), now)
+	}
+	nstats := hfs.IOMetrics.Stats()
+	if stats != nstats {
+		t.Errorf("Stat access fs? old=%#v new=%#v", stats, nstats)
 	}
 	m := hashfs.StateMap(hfs.State(ctx))
 	hfs = nil
@@ -931,6 +966,23 @@ func TestUpdateFromLocal_NonLocalSymlink(t *testing.T) {
 	if !bytes.Equal(e.CmdHash, cmdhash) {
 		t.Errorf("entry cmdhash=%q want=%q", hex.EncodeToString(e.CmdHash), hex.EncodeToString(cmdhash))
 	}
+	if e.UpdatedTime != now.UnixNano() {
+		t.Errorf("entry updated_time=%v; want=%v", e.UpdatedTime, now.UnixNano())
+	}
+	symlinkname := filepath.Join(dir, "out/siso/sdk/xcode_links")
+	e, ok = m[symlinkname]
+	if !ok {
+		var keys []string
+		for k := range m {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		t.Fatalf("symlnk entry for %s not found: %q", symlinkname, keys)
+	}
+	if e.Target != symlinkTarget {
+		t.Errorf("target=%q; want=%q", e.Target, symlinkTarget)
+	}
+
 }
 
 func TestSymlinkDir(t *testing.T) {
