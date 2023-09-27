@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b2f5cf_0d7c903c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/update_scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-27T16:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc194199_3c5cf7a6",
+      "revId": "3d779c51a6eb56179725b3ac4c4dee506c7e5712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c2012aa_f94ebcf8",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-25T23:41:34Z",
       "side": 1,
       "message": "Assuming you meant to be `c.carrier`?",
+      "range": {
+        "startLine": 202,
+        "startChar": 15,
+        "endLine": 202,
+        "endChar": 28
+      },
+      "revId": "3d779c51a6eb56179725b3ac4c4dee506c7e5712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8179bb_6a03e077",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/update_scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-09-27T16:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2012aa_f94ebcf8",
       "range": {
         "startLine": 202,
         "startChar": 15,
