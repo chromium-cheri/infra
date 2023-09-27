@@ -39,6 +39,30 @@
       },
       "revId": "1116ba4612ad50510a676da590b45a15975556bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e798ea4d_fa2bab26",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-09-27T12:49:02Z",
+      "side": 1,
+      "message": "I\u0027m thinking this was needed in servod, because we want to ignore some errors due to heavy traffic.\n\nIn our case, there\u0027s no such traffic. We could simply `defer f.Close()` and catch the error. Does that make sense?",
+      "parentUuid": "96f88f18_36d94069",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "1116ba4612ad50510a676da590b45a15975556bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
