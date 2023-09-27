@@ -22,6 +22,30 @@
       },
       "revId": "d0488db31699225f40604f5471f1ca289ec6d9b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f014bcae_64250cc0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-27T00:27:21Z",
+      "side": 1,
+      "message": "Separated the logic as suggested (used if\u0027s instead of a switch as I liked it more) and added comments describing each state decision for verbosity.",
+      "parentUuid": "366caa62_234eed95",
+      "range": {
+        "startLine": 594,
+        "startChar": 2,
+        "endLine": 605,
+        "endChar": 3
+      },
+      "revId": "d0488db31699225f40604f5471f1ca289ec6d9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
