@@ -93,6 +93,53 @@
       },
       "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f12c3f1_21591dc8",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-27T06:37:52Z",
+      "side": 1,
+      "message": "In that case, should it return error if it\u0027s not root, or leave a warning log at least?",
+      "parentUuid": "154127fa_8198ae66",
+      "range": {
+        "startLine": 1238,
+        "startChar": 1,
+        "endLine": 1238,
+        "endChar": 27
+      },
+      "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d92863_d5e18805",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-09-27T06:37:52Z",
+      "side": 1,
+      "message": "nit: Should it use non-nil command to not pass check unexpectedly?",
+      "range": {
+        "startLine": 899,
+        "startChar": 18,
+        "endLine": 899,
+        "endChar": 21
+      },
+      "revId": "0e82b9b2c81122b5539fe29b55c518467bf854fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
