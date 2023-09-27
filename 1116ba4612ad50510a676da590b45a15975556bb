@@ -16,6 +16,29 @@
       "message": "Hi team, added port-forwarding for the xmlrpc api call. Please check 1..3 for the port-forwarding logic 😎\n\nAlso thanks for earlier implementation of callServodLabstation() in `servod/servod_call.go` as my reference.",
       "revId": "1116ba4612ad50510a676da590b45a15975556bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f88f18_36d94069",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-09-27T10:21:20Z",
+      "side": 1,
+      "message": "following [this](https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go;drc\u003deba6f4b7c13aca1a7b28b9b0b9977d35ca35636a;l\u003d107)",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "1116ba4612ad50510a676da590b45a15975556bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
