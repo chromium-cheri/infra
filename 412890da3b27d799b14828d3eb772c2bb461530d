@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ef1aea0_1658587f",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-28T23:55:18Z",
+      "side": 1,
+      "message": "My thought behind going with regex is that because we have a list of allowlisted labels, we will have to perform the `str.startswith` operation against each one of them, which was adding a bit of complexity in the code. In terms of performance, they should be similar, so I don\u0027t mind using any. What do you think?",
+      "parentUuid": "cfbc2751_cc777d1d",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca43bc19_2a946695",
         "filename": "appengine/monorail/tracker/field_helpers.py",
         "patchSetId": 4
