@@ -91,11 +91,16 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return errors.Annotate(err, "add dut").Err()
 	}
-
+	satlabName := fmt.Sprintf("%s-%s", site.Satlab, dockerHostBoxIdentifier)
 	// Set Satlab identifier as default pool if not  given".
 	if len(c.pools) == 0 {
-		defaultPool := fmt.Sprintf("%s-%s", site.Satlab, dockerHostBoxIdentifier)
+		defaultPool := satlabName
 		c.pools = append(c.pools, defaultPool)
+	}
+
+	// If hive is not provided, satlab name (satlab-[SATLAB-ID]) is used as default.
+	if c.hive == "" {
+		c.hive = satlabName
 	}
 
 	// The qualified name of a rack if no information is given is "satlab-...-rack".
