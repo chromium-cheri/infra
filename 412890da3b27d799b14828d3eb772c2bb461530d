@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbc2751_cc777d1d",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-28T20:28:29Z",
+      "side": 1,
+      "message": "A regex seems a bit complicated for this use case - since it\u0027s prefixes alone, we could probably get away with something simpler like str.startswith()",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca43bc19_2a946695",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-28T20:28:29Z",
+      "side": 1,
+      "message": "Could we add a test for this case?\n\nNote that you can update settings entries directly in tests to test them like so: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/framework/test/permissions_test.py;l\u003d1716",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
