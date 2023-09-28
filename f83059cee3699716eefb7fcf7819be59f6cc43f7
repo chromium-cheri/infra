@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65389c88_3b026b2e",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-28T21:47:55Z",
+      "side": 1,
+      "message": "`file`",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 16
+      },
+      "revId": "f83059cee3699716eefb7fcf7819be59f6cc43f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07672ee_abe3a711",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-28T21:47:55Z",
+      "side": 1,
+      "message": "Okay sorry for not saying this before but you can also just move this into another helper function and reuse this code/comments since it\u0027s being used twice.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "f83059cee3699716eefb7fcf7819be59f6cc43f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af72a7f2_b925074b",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-28T21:47:55Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "f96220ed_3f34cd3d",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76104bb3_a8869f14",
@@ -184,6 +208,24 @@
       "side": 1,
       "message": "I thought of an edge case where a dir might be present in multiple components. For which we decided that we do not count that path multiple times.",
       "parentUuid": "76104bb3_a8869f14",
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0af558d_b5612276",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-28T21:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f49a81_e5961489",
       "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
