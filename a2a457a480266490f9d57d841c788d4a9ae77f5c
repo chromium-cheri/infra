@@ -152,6 +152,24 @@
       "parentUuid": "11585c6f_99ff8bc1",
       "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09343b9_c2aadc15",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-28T01:05:26Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like something can be quick fix in here since we need to inject extra args in here. We can revisit and clean up later.",
+      "parentUuid": "9ce849c8_a5f6985b",
+      "revId": "a2a457a480266490f9d57d841c788d4a9ae77f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
