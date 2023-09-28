@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20d4355e_c710a2a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-28T06:21:08Z",
+      "side": 1,
+      "message": "https://www.grammarly.com/blog/capitalization-rules/#:~:text\u003dEnglish%20capitalization%20rules%20require%20that%20certain%20words%2C%20like%20proper%20nouns%20and%20the%20first%20word%20in%20a%20sentence%2C%20start%20with%20a%20capital%20letter.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "7eb55ab45820a8778fa843a19ac873c76560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "821bde32_81f75fc2",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 4
@@ -14,6 +37,52 @@
       "writtenOn": "2023-09-28T06:20:07Z",
       "side": 1,
       "message": "Would it be worth leaving a log?",
+      "revId": "7eb55ab45820a8778fa843a19ac873c76560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67d0e37_fc7a618c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-28T06:21:08Z",
+      "side": 1,
+      "message": "This could unlock not locked mu?",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 252,
+        "endChar": 16
+      },
+      "revId": "7eb55ab45820a8778fa843a19ac873c76560f52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b4337e_3bc9c22a",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-28T06:21:08Z",
+      "side": 1,
+      "message": "better to use\nhttps://pkg.go.dev/crypto/sha256#Sum256\n?",
+      "range": {
+        "startLine": 502,
+        "startChar": 12,
+        "endLine": 502,
+        "endChar": 22
+      },
       "revId": "7eb55ab45820a8778fa843a19ac873c76560f52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
