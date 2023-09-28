@@ -223,6 +223,30 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (FileInfo, erro
 		if e.err != nil {
 			return FileInfo{}, e.err
 		}
+		if e.directory != nil {
+			// directory's mtime has been updated locally
+			// where hashfs doesn't know. e.g. add new file
+			// in the directory by local run.
+			fullname := filepath.Join(root, fname)
+			lfi, err := os.Lstat(fullname)
+			switch {
+			case errors.Is(err, fs.ErrNotExist):
+				// virtually created dir in hashfs,
+				// so no need to update mtime.
+			case err != nil:
+				clog.Warningf(ctx, "unexpected dir stat fail %s: %v", fullname, err)
+				return FileInfo{}, err
+			default:
+				mtime := lfi.ModTime()
+				e.mu.Lock()
+				e.mtime = mtime
+				if e.updatedTime.Before(mtime) {
+					clog.Warningf(ctx, "unexpected update dir mtime %v; updated_time=%v", mtime, e.updatedTime)
+					e.updatedTime = mtime
+				}
+			}
+			e.mu.Unlock()
+		}
 		return FileInfo{root: root, fname: fname, e: e}, nil
 	}
 	fname = filepath.Join(root, fname)
