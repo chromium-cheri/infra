@@ -16,6 +16,23 @@
       "message": "Looks alright, but I\u0027ll defer to Garry",
       "revId": "be73a7ca60c729c191043a4fab98ef7267785e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155ff62a_7166e281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-28T23:23:30Z",
+      "side": 1,
+      "message": "SGTM, once it landed latest PARIS will automatically build(~10 minutes), you should be able to use `shivas repair -latest $HOSTNAME` to try it out.",
+      "revId": "be73a7ca60c729c191043a4fab98ef7267785e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
