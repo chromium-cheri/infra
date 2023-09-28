@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be86818_2621113c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-28T21:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f17e7e4_5cec4f6c",
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c2e8a4_e93cca35",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-09-28T17:04:02Z",
       "side": 1,
       "message": "Add a small comment on what the slices are accomplishing here.",
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46c6696_e84ba64d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-28T21:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c2e8a4_e93cca35",
       "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f96220ed_3f34cd3d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-28T21:03:53Z",
+      "side": 1,
+      "message": "IIUC For this example the structure will be like:\n\na\na  b\na  b\nb  a\n\nwhile traversing a/b/a/b it will return false after reaching till a/b since b only has b as a child in the tree but we are trying to find a. Lmk if this makes any sense.",
+      "parentUuid": "b8a446b6_8c5d0e26",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76104bb3_a8869f14",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
         "patchSetId": 3
@@ -106,6 +166,24 @@
       "writtenOn": "2023-09-28T17:04:02Z",
       "side": 1,
       "message": "Why would the path not be present in the first place?",
+      "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f49a81_e5961489",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-28T21:03:53Z",
+      "side": 1,
+      "message": "I thought of an edge case where a dir might be present in multiple components. For which we decided that we do not count that path multiple times.",
+      "parentUuid": "76104bb3_a8869f14",
       "revId": "a03d4ccd2ecf30abcc944c536b489f429a0daf54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
