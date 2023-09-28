@@ -43,7 +43,9 @@ USING (
   ), dir_nodes AS (
     SELECT
       node_name,
-      node_name = f.file_name as is_file,
+      -- null node names means it isn't a proper directory path to have been
+      -- expanded into directory nodes
+      IFNULL(node_name = f.file_name, true) as is_file,
       f.*,
     FROM file_summaries AS f, UNNEST(directories(f.file_name)) AS node_name
   )
