@@ -16,6 +16,95 @@
       "message": "Added uptime check to the reboots not meant for recovery steps.",
       "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4edac3_696d2f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T22:26:19Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0ea273_40908393",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T22:26:19Z",
+      "side": 1,
+      "message": "\u003e ST1003: const defaultPostRebootSshDelay should be defaultPostRebootSSHDelay\n\nPlease fix.",
+      "parentUuid": "2ab7d605_9c128e24",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3291904f_1ed67bac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T22:26:19Z",
+      "side": 1,
+      "message": "\u003e ST1003: const defaultPostRebootSshInterval should be defaultPostRebootSSHInterval\n\nPlease fix.",
+      "parentUuid": "2ab685d6_2ed2cc13",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a974dbaa_08cad727",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T22:26:19Z",
+      "side": 1,
+      "message": "\u003e ST1003: const defaultPostRebootSshTimeout should be defaultPostRebootSSHTimeout\n\nPlease fix.",
+      "parentUuid": "09a2fe8f_d180c5a1",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
