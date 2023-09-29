@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7481583b_24c7a323",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-29T05:57:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d consider calling this something like label_prefix_allowlist to make it obvious these are prefixes for labels, not entire labels.",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfbc2751_cc777d1d",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 4
@@ -50,6 +67,24 @@
       "side": 1,
       "message": "The Regex might be as easy to write but it\u0027s harder to read and it implies that the code is being built to support much more flexibility than we want to support. I would strongly prefer switching away from Regex for this case even if it requires adding iteration code elsewhere.",
       "parentUuid": "0ef1aea0_1658587f",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90d9e14_5613b894",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-09-29T05:57:07Z",
+      "side": 1,
+      "message": "To explain a bit more: Another reason I\u0027m concerned about this approach is that it feels fragile. For example, because we\u0027re dynamically generating a Regex, there could be issues with this characters inside of our prefix allowlist containing characters that are interpreted as Regex characters, causing subtle bugs. These bugs could be very difficult to catch but cause our allowlist to fail. \n\nUltimately I feel that this might be a case of an approach which feels a bit \"too clever\" even if it looks elegant in code. Even though the code is short and only two lines, it feels like it would be difficult to change without potentially introducing new bugs. \n\nOne possible suggestion if your goal is to keep code simple for downstream callers could be to create a helper function in settings.py \n\nFor example, you could do: \n\n```\nlabel_prefix_allowlist \u003d [...]\n\ndef is_label_allowed(label):\n  return any([label.startswith(prefix) for prefix in label_prefix_allowlist])\n```\n\nThen you could call `settings.is_label_allowed()` from caller code.",
+      "parentUuid": "9b399e55_45cf7ea8",
       "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
