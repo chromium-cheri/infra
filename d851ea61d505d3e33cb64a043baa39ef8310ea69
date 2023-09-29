@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e28c314c_1407db20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T23:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0ea273_40908393",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3291904f_1ed67bac",
@@ -83,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775efbc1_42c16287",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T23:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3291904f_1ed67bac",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a974dbaa_08cad727",
@@ -97,6 +145,30 @@
       "side": 1,
       "message": "\u003e ST1003: const defaultPostRebootSshTimeout should be defaultPostRebootSSHTimeout\n\nPlease fix.",
       "parentUuid": "09a2fe8f_d180c5a1",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "d851ea61d505d3e33cb64a043baa39ef8310ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05ba44f_292c7871",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T23:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a974dbaa_08cad727",
       "range": {
         "startLine": 40,
         "startChar": 0,
