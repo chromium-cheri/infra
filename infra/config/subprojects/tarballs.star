@@ -90,7 +90,6 @@ luci.notifier(
         "thomasanderson@chromium.org",
     ],
     notified_by = [
-        "Build From Tarball",
         "publish_tarball",
     ],
 )
