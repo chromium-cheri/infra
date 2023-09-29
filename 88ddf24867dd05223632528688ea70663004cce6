@@ -52,6 +52,23 @@
       "parentUuid": "b51bdba1_558364cb",
       "revId": "88ddf24867dd05223632528688ea70663004cce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27df8e4_23f6d479",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-09-29T07:58:12Z",
+      "side": 1,
+      "message": "A debug logging here might be useful to troubleshooting things at roll out stage.",
+      "revId": "88ddf24867dd05223632528688ea70663004cce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
