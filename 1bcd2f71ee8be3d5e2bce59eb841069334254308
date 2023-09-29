@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d06c127_494f1743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-29T22:08:29Z",
+      "side": 1,
+      "message": "Great job!",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f010b39e_10e02139",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummary.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-29T22:08:29Z",
+      "side": 1,
+      "message": "Will there be more MetricTypes in the future? We don\u0027t need a Map\u003cMetricType, MetricData\u003e if we aren\u0027t adding anymore.",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4410f465_ad8d1a81",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummary.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-29T22:08:29Z",
+      "side": 1,
+      "message": "If this is tied directly to the enum maybe we could do MetricType.LINE and get the lowercase form? Just so we don\u0027t decouple these.",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab58a229_14bbc9eb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummaryTest.test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-29T22:08:29Z",
+      "side": 1,
+      "message": "This import `\u0027@/api/coverage\u0027` works?",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6520e2bf_f90f4715",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/mockSummaryData.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-29T22:08:29Z",
+      "side": 1,
+      "message": "I think just move the test objects into the test file so we can see their properties within that test file. We don\u0027t really need to put it in a separate file unless there are a bunch of files using the same mock data.",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd0e457_b5490564",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/mockSummaryData.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-09-29T22:08:29Z",
+      "side": 1,
+      "message": "Not used.",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
