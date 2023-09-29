@@ -274,7 +274,10 @@ func MaybePrepend(prefix string, satlabID string, content string) string {
 	if prefix == "" || satlabID == "" {
 		return content
 	}
-	satlabPrefix := fmt.Sprintf("%s-%s", prefix, satlabID)
+	satlabPrefix := prefix
+	if prefix != satlabID {
+		satlabPrefix = fmt.Sprintf("%s-%s", satlabPrefix, satlabID)
+	}
 	if strings.HasPrefix(content, satlabPrefix) {
 		return content
 	}
