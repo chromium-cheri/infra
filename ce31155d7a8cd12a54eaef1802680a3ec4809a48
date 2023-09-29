@@ -93,6 +93,30 @@
       },
       "revId": "ce31155d7a8cd12a54eaef1802680a3ec4809a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4eb05ea_da40281b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-29T22:10:52Z",
+      "side": 1,
+      "message": "Fair point. @echoyang@chromium.org",
+      "parentUuid": "96d365b4_3daae469",
+      "range": {
+        "startLine": 218,
+        "startChar": 32,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "ce31155d7a8cd12a54eaef1802680a3ec4809a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
