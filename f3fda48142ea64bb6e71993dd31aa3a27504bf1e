@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f83955c_0e9555fd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T22:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e0f427_e53463df",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3413af63_2e076058",
@@ -73,6 +97,30 @@
       "side": 1,
       "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) -s prefix(infra) --custom-order\n\nPlease fix.",
       "parentUuid": "2aa9de05_109f94c9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f11442_f7bb3a8b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T22:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3413af63_2e076058",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -106,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad60b5cb_e5407380",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T22:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0f9ddc_1b4f9cc9",
+      "range": {
+        "startLine": 167,
+        "startChar": 37,
+        "endLine": 167,
+        "endChar": 82
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96431bb3_fe97799e",
@@ -129,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11618be2_7157cd57",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/chromeos_gale.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T22:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96431bb3_fe97799e",
+      "range": {
+        "startLine": 85,
+        "startChar": 37,
+        "endLine": 85,
+        "endChar": 82
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24a4285_b6dcf40b",
@@ -142,6 +238,30 @@
       "writtenOn": "2023-09-29T00:34:27Z",
       "side": 1,
       "message": "better to convert as const with names and then pass for readability.",
+      "range": {
+        "startLine": 129,
+        "startChar": 37,
+        "endLine": 129,
+        "endChar": 82
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed8de79_2b9853e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T22:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b24a4285_b6dcf40b",
       "range": {
         "startLine": 129,
         "startChar": 37,
