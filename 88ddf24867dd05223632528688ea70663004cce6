@@ -69,6 +69,24 @@
       "message": "A debug logging here might be useful to troubleshooting things at roll out stage.",
       "revId": "88ddf24867dd05223632528688ea70663004cce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f651e4_f050de3a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-09-29T17:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27df8e4_23f6d479",
+      "revId": "88ddf24867dd05223632528688ea70663004cce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
