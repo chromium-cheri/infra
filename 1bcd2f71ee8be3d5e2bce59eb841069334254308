@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3c5695_4ce93cfe",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummary.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-29T22:22:54Z",
+      "side": 1,
+      "message": "Yes we might need to show branch coverage on the dashboard that\u0027s why I kept it.",
+      "parentUuid": "f010b39e_10e02139",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4410f465_ad8d1a81",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-29T22:08:29Z",
       "side": 1,
       "message": "If this is tied directly to the enum maybe we could do MetricType.LINE and get the lowercase form? Just so we don\u0027t decouple these.",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0ebf52_3872297b",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummary.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-29T22:22:54Z",
+      "side": 1,
+      "message": "I like this idea.",
+      "parentUuid": "4410f465_ad8d1a81",
       "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b3be42_80f5a27d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummaryTest.test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-29T22:22:54Z",
+      "side": 1,
+      "message": "I guess VSCode\u0027s auto import changed this last minute. Fixed.",
+      "parentUuid": "ab58a229_14bbc9eb",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6520e2bf_f90f4715",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6205440_c62dfd66",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/mockSummaryData.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-29T22:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6520e2bf_f90f4715",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd0e457_b5490564",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-09-29T22:08:29Z",
       "side": 1,
       "message": "Not used.",
+      "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5bf05e_c48673c3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/mockSummaryData.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-09-29T22:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd0e457_b5490564",
       "revId": "1bcd2f71ee8be3d5e2bce59eb841069334254308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
