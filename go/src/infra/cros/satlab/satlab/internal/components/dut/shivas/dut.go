@@ -58,7 +58,7 @@ func (d *DUT) CheckAndAdd() error {
 	return nil
 }
 
-// Check checks for the existnce of a UFS DUT.
+// Check checks for the existence of a UFS DUT.
 func (d *DUT) check() (string, error) {
 	flags := map[string][]string{
 		"namespace": {d.Namespace},
