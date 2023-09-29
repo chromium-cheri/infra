@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e3d69b_9f10add0",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-29T21:30:29Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "5741630d_946ae255",
+      "range": {
+        "startLine": 525,
+        "startChar": 13,
+        "endLine": 525,
+        "endChar": 14
+      },
+      "revId": "b61fef30b3c78d9a880a9c44af62e71fc977856d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78aaa828_a37629b3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-29T21:25:43Z",
       "side": 1,
       "message": "Labels",
+      "range": {
+        "startLine": 1277,
+        "startChar": 27,
+        "endLine": 1277,
+        "endChar": 33
+      },
+      "revId": "b61fef30b3c78d9a880a9c44af62e71fc977856d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08daed0c_5285a197",
+        "filename": "appengine/monorail/tracker/test/field_helpers_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-29T21:30:29Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "78aaa828_a37629b3",
       "range": {
         "startLine": 1277,
         "startChar": 27,
