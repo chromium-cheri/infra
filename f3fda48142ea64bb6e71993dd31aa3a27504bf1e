@@ -16,6 +16,140 @@
       "message": "Address comments. Will re-verify with a local repair run once approved, but did run tests successfully.",
       "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02ac95b_b978d124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T00:34:27Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e0f427_e53463df",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T00:34:27Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) -s prefix(infra) --custom-order\n\nPlease fix.",
+      "parentUuid": "6b2d36c4_86348db5",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3413af63_2e076058",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T00:34:27Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) -s prefix(infra) --custom-order\n\nPlease fix.",
+      "parentUuid": "2aa9de05_109f94c9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0f9ddc_1b4f9cc9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/asuswrt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T00:34:27Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 167,
+        "startChar": 37,
+        "endLine": 167,
+        "endChar": 82
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96431bb3_fe97799e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/chromeos_gale.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T00:34:27Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 85,
+        "startChar": 37,
+        "endLine": 85,
+        "endChar": 82
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24a4285_b6dcf40b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-09-29T00:34:27Z",
+      "side": 1,
+      "message": "better to convert as const with names and then pass for readability.",
+      "range": {
+        "startLine": 129,
+        "startChar": 37,
+        "endLine": 129,
+        "endChar": 82
+      },
+      "revId": "f3fda48142ea64bb6e71993dd31aa3a27504bf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
