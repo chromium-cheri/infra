@@ -334,9 +334,8 @@ else:
     domain_to_default_project = domain_to_default_project_dev
     # Use replicas created when testing the restore procedures on 2021-02-24
     db_replica_prefix = 'replica-2'
-    # Project ID for Chromium in DEV
-    label_freeze_project_ids = set([16])
 
+    label_freeze_project_ids = {16}
     config_freeze_project_ids = {16}
 
   elif app_id == 'monorail-prod':
@@ -347,6 +346,7 @@ else:
     branded_domains = branded_domains_prod
     domain_to_default_project = domain_to_default_project_prod
 
+    label_freeze_project_ids = {16}
     config_freeze_project_ids = set()
 
 if local_mode:
@@ -509,3 +509,17 @@ pubsub_topic_id = 'projects/%s/topics/issue-updates' % pubsub_project
 # All users in the following domains will have API access.
 # Important: the @ symbol must be included.
 api_allowed_email_domains = ('@google.com')
+
+label_prefix_allowlist = [
+    'CVE-',
+    'reward_to-',
+    'merge-merge-',
+    'migrated-to-b-',
+    'copybara-migration-complete-',
+    'cob-migrated-to-b-',
+    'incident-id-',
+]
+
+
+def is_label_allowed(label):
+  return any(label.startswith(prefix) for prefix in label_prefix_allowlist)
