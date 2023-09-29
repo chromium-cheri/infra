@@ -45,6 +45,30 @@
       },
       "revId": "ce31155d7a8cd12a54eaef1802680a3ec4809a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb58b6b1_1d465cbf",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-09-29T20:30:06Z",
+      "side": 1,
+      "message": "If HaRT has no info (\"\"). Isn\u0027t this a nop (no-operation)",
+      "parentUuid": "6c868f91_7406c346",
+      "range": {
+        "startLine": 218,
+        "startChar": 32,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "ce31155d7a8cd12a54eaef1802680a3ec4809a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
