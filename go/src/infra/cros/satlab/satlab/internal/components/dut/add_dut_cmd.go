@@ -91,11 +91,16 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return errors.Annotate(err, "add dut").Err()
 	}
-
+	satlabName := fmt.Sprintf("%s-%s", site.Satlab, dockerHostBoxIdentifier)
 	// Set Satlab identifier as default pool if not  given".
 	if len(c.pools) == 0 {
-		defaultPool := fmt.Sprintf("%s-%s", site.Satlab, dockerHostBoxIdentifier)
+		defaultPool := satlabName
 		c.pools = append(c.pools, defaultPool)
+	}
+
+	// If hive is not provided, satlab name (satlab-[SATLAB-ID]) is used as default.
+	if c.hive == "" {
+		c.hive = satlabName
 	}
 
 	// The qualified name of a rack if no information is given is "satlab-...-rack".
@@ -120,9 +125,9 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		}
 	}
 
-	c.qualifiedHostname = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)
-	c.qualifiedRack = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.rack)
-	c.setupServoArguments(dockerHostBoxIdentifier)
+	c.qualifiedHostname = site.MaybePrepend(site.Satlab, site.GetUFSZone(), c.hostname)
+	c.qualifiedRack = site.MaybePrepend(site.Satlab, site.GetUFSZone(), c.rack)
+	c.setupServoArguments(site.GetUFSZone())
 
 	if c.zone == "" {
 		c.zone = site.GetUFSZone()
@@ -204,8 +209,8 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 // setupServoArguments updates servo-host and container name based on data.
 // Returns flag if servo is count as detected based on data.
-func (c *addDUT) setupServoArguments(dockerHostBoxIdentifier string) bool {
-	// Fro easy track we check if servo is expected to be supported.
+func (c *addDUT) setupServoArguments(ufsZone string) bool {
+	// For easy track we check if servo is expected to be supported.
 	if c.servo == "" && c.servoSerial == "" {
 		fmt.Fprintf(os.Stderr, "setup is creating without servo.\n")
 		c.qualifiedServo = ""
@@ -217,7 +222,7 @@ func (c *addDUT) setupServoArguments(dockerHostBoxIdentifier string) bool {
 		// the docker_servod configuration
 		c.qualifiedServo = site.MaybePrepend(
 			site.Satlab,
-			dockerHostBoxIdentifier,
+			ufsZone,
 			fmt.Sprintf(
 				"%s-%s",
 				c.hostname,
@@ -227,7 +232,7 @@ func (c *addDUT) setupServoArguments(dockerHostBoxIdentifier string) bool {
 		if c.servoDockerContainerName == "" {
 			c.servoDockerContainerName = site.MaybePrepend(
 				site.Satlab,
-				dockerHostBoxIdentifier,
+				ufsZone,
 				fmt.Sprintf(
 					"%s-%s",
 					c.hostname,
@@ -236,7 +241,7 @@ func (c *addDUT) setupServoArguments(dockerHostBoxIdentifier string) bool {
 			)
 		}
 	} else {
-		c.qualifiedServo = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.servo)
+		c.qualifiedServo = site.MaybePrepend(site.Satlab, ufsZone, c.servo)
 	}
 	return true
 }
