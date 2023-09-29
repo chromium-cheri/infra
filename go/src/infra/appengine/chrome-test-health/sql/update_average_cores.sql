@@ -16,12 +16,12 @@ USING (
     target_platform,
     builder,
     test_suite,
-    -- Total runtime in seconds divided by the seconds in the time window
-    total_runtime / (LEAST(
+    -- Total runtime in seconds (corrected to swarming time) divided by the
+    -- seconds in the time window
+    corrected_total_runtime / (LEAST(
         TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), TIMESTAMP(`date`, "PST8PDT"), SECOND),
-        60 * 60 * 24
-        )) AS avg_cores
-  FROM {project}.{dataset}.raw_metrics
+        60 * 60 * 24)) AS avg_cores
+  FROM {project}.{dataset}.raw_metrics AS m
   WHERE `date` BETWEEN @from_date AND @to_date
   ) AS S
 ON
@@ -55,12 +55,13 @@ USING (
     builder,
     bucket,
     test_suite,
-    -- Total runtime in seconds divided by the seconds in the time window
-    total_runtime / (LEAST(
+    -- Total runtime in seconds (corrected to swarming time) divided by the
+    -- seconds in the time window
+    corrected_total_runtime / (LEAST(
         TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), TIMESTAMP(`date`, "PST8PDT"), SECOND),
         60 * 60 * 24
         )) AS avg_cores
-  FROM {project}.{dataset}.daily_test_metrics
+  FROM {project}.{dataset}.daily_test_metrics AS m
   WHERE `date` BETWEEN @from_date AND @to_date
   ) AS S
 ON
@@ -91,12 +92,13 @@ USING (
     builder,
     bucket,
     test_suite,
-    -- Total runtime in seconds divided by the seconds in the time window
-    total_runtime / (LEAST(
+    -- Total runtime in seconds (corrected to swarming time) divided by the
+    -- seconds in the time window
+    corrected_total_runtime / (LEAST(
         TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), TIMESTAMP(DATE_TRUNC(`date`, WEEK), "PST8PDT"), SECOND),
         60 * 60 * 24 * 7
         )) AS avg_cores
-  FROM {project}.{dataset}.weekly_test_metrics
+  FROM {project}.{dataset}.weekly_test_metrics AS m
   WHERE `date` BETWEEN
     DATE_TRUNC(DATE(@from_date), WEEK) AND
     DATE_ADD(DATE_TRUNC(DATE(@to_date), WEEK), INTERVAL 6 DAY)
@@ -124,12 +126,13 @@ USING (
     repo,
     component,
     node_name,
-    -- Total runtime in seconds divided by the seconds in the time window
-    total_runtime / (LEAST(
+    -- Total runtime in seconds (corrected to swarming time) divided by the
+    -- seconds in the time window
+    corrected_total_runtime / (LEAST(
         TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), TIMESTAMP(`date`, "PST8PDT"), SECOND),
         60 * 60 * 24
         )) AS avg_cores
-  FROM {project}.{dataset}.daily_file_metrics
+  FROM {project}.{dataset}.daily_file_metrics AS m
   WHERE `date` BETWEEN @from_date AND @to_date
   ) AS S
 ON
@@ -150,12 +153,13 @@ USING (
     repo,
     component,
     node_name,
-    -- Total runtime in seconds divided by the seconds in the time window
-    total_runtime / (LEAST(
+    -- Total runtime in seconds (corrected to swarming time) divided by the
+    -- seconds in the time window
+    corrected_total_runtime / (LEAST(
         TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), TIMESTAMP(DATE_TRUNC(`date`, WEEK), "PST8PDT"), SECOND),
         60 * 60 * 24 * 7
         )) AS avg_cores
-  FROM {project}.{dataset}.weekly_file_metrics
+  FROM {project}.{dataset}.weekly_file_metrics AS m
   WHERE `date` BETWEEN
     DATE_TRUNC(DATE(@from_date), WEEK) AND
     DATE_ADD(DATE_TRUNC(DATE(@to_date), WEEK), INTERVAL 6 DAY)
