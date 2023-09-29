@@ -33,6 +33,24 @@
       "message": "it is duplicate of line 548. please remove this one.",
       "revId": "b879c03e19bfb9607e559e4f9295cd1b90b7b426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d8ef68_0a07e26c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-09-29T01:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7995e5e_32e64382",
+      "revId": "b879c03e19bfb9607e559e4f9295cd1b90b7b426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
