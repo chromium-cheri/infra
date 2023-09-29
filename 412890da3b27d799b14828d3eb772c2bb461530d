@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "120582c7_b5220ef9",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-29T21:00:56Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "7481583b_24c7a323",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfbc2751_cc777d1d",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac92f9e0_6f93bb6b",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-29T21:00:56Z",
+      "side": 1,
+      "message": "Got it, updated the code.",
+      "parentUuid": "b90d9e14_5613b894",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca43bc19_2a946695",
@@ -102,6 +138,24 @@
       "writtenOn": "2023-09-28T20:28:29Z",
       "side": 1,
       "message": "Could we add a test for this case?\n\nNote that you can update settings entries directly in tests to test them like so: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/framework/test/permissions_test.py;l\u003d1716",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889f85f7_b55bec7d",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-09-29T21:00:56Z",
+      "side": 1,
+      "message": "Added some tests.",
+      "parentUuid": "ca43bc19_2a946695",
       "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
