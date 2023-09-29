@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b399e55_45cf7ea8",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1173764
+      },
+      "writtenOn": "2023-09-29T01:51:06Z",
+      "side": 1,
+      "message": "The Regex might be as easy to write but it\u0027s harder to read and it implies that the code is being built to support much more flexibility than we want to support. I would strongly prefer switching away from Regex for this case even if it requires adding iteration code elsewhere.",
+      "parentUuid": "0ef1aea0_1658587f",
+      "revId": "412890da3b27d799b14828d3eb772c2bb461530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca43bc19_2a946695",
         "filename": "appengine/monorail/tracker/field_helpers.py",
         "patchSetId": 4
