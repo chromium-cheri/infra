@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d890e4_8a19e096",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-01T08:43:32Z",
+      "side": 1,
+      "message": "local address should be specified with port",
+      "revId": "51b4e72bafcfc59722b07a0c7524c4a48c59f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef1773d_cdc07421",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-01T08:43:32Z",
+      "side": 1,
+      "message": "validate the address parser and add logging",
+      "revId": "51b4e72bafcfc59722b07a0c7524c4a48c59f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
