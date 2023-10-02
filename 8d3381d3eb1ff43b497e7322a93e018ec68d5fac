@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efeb9768_0666e2ff",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/audio_latency_toolkit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-10-02T09:40:20Z",
+      "side": 1,
+      "message": "Thanks! Fixed in [3..4](https://chromium-review.googlesource.com/c/infra/infra/+/4904317/3..4)",
+      "parentUuid": "e82f985f_7b695483",
+      "range": {
+        "startLine": 70,
+        "startChar": 33,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "8d3381d3eb1ff43b497e7322a93e018ec68d5fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30fd1cf0_eb3aba07",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-02T08:55:10Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "8d3381d3eb1ff43b497e7322a93e018ec68d5fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fff6817_9fc616d1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/audio_latency_toolkit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-10-02T09:40:20Z",
+      "side": 1,
+      "message": "Thanks! Fixed in [3..4](https://chromium-review.googlesource.com/c/infra/infra/+/4904317/3..4)",
+      "parentUuid": "30fd1cf0_eb3aba07",
       "range": {
         "startLine": 80,
         "startChar": 32,
