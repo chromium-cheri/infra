@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84154c1b_457b426e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-02T17:24:15Z",
+      "side": 1,
+      "message": "SGTM % a logging comment.",
+      "revId": "9c813ce3faa05bb4a5395d47a3a4411cc8b2b264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b021e3_a927711b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-02T17:24:15Z",
+      "side": 1,
+      "message": "Sorry wasn\u0027t noticed this earlier but for `errors.Annotate` we just need to add current function name in a human readable way, this way we can avoid duplicated content in errors and we can assume details are already included in the inner level of errors.\n\nSee other usage example of `errors.Annotate` in this repo, https://source.corp.google.com/search?q\u003derrors.Annotate\u0026sq\u003drepo:chromium%2Finfra%2Finfra_superproject%20file:infra%2Fgo%2Fsrc%2Finfra%2Fcros%2Frecovery%2F%20branch:main",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "9c813ce3faa05bb4a5395d47a3a4411cc8b2b264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
