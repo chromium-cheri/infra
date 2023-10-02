@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1650f418_a01c0c4e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/translate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7894c42_70469bc2",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "482f84e8_50b1fe01",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-30T00:32:17Z",
       "side": 1,
       "message": "could put these in sub methods, and either pass in `ctr` or make the entire file a struct, and `ctr` as part of the struct",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cabc91b2_c6cd1aa0",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/translate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482f84e8_50b1fe01",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7e08b4_69fdcfc9",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/translate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37764b6c_4847c7aa",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55c77c7_dd8587a6",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-30T00:32:17Z",
       "side": 1,
       "message": "\u003cmethod\u003e\n\nRather than me commenting this across the entire file, I think you can see what I am working towards",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f00ff47_f8d5775f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/translate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55c77c7_dd8587a6",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7002de30_8906292b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/translate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee5d9ba_92485c1c",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f78acdf1_fec87862",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-09-30T00:32:17Z",
       "side": 1,
       "message": "nit, for clarity can we add a comment to each statement. eg\n```\n// If the request is a CrosTestRunner dynamic request...\nif input.CrosTestRunnerRequest !\u003d nil {\n\n// CrostTestRunner non-dynamic request...\nelse if input.Cft....\n// Test Runner V1 request...\nelse...\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db26d4c9_77300893",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78acdf1_fec87862",
       "range": {
         "startLine": 55,
         "startChar": 12,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c6631e_dce7675e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a217ea_8706b6ee",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4832bfc8_4ae0d172",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-09-30T00:32:17Z",
       "side": 1,
       "message": "style nits\n\n\nAre these validations the same for all flows?\n\nIf so, then make it a common validation method\n\nIf not, still i\u0027d move the validate step into its own method for readability sakes",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7846f1a_b596e42e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4832bfc8_4ae0d172",
       "range": {
         "startLine": 180,
         "startChar": 0,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55530b3_b398d3fc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "`_ \u003d` is idiomatic when ignoring an error. Dropping it will have complaints from the automated format checker. However, these should likely have their errors logged but these shouldn\u0027t be blocking I believe for execution.",
+      "parentUuid": "ea3e85cf_97de53ee",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 3
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401a4746_eb6fb7c3",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-09-30T00:32:17Z",
       "side": 1,
       "message": "can you toss a quick comment on for this line",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 265,
+        "endChar": 50
+      },
+      "revId": "eedeec5c767ff7a707a725c393a101ce76d19769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db07a37_02747f74",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-02T19:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "401a4746_eb6fb7c3",
       "range": {
         "startLine": 265,
         "startChar": 1,
