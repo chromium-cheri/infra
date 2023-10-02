@@ -16,6 +16,23 @@
       "message": "Waiting on permissions for ufs dev to verify before submitting.",
       "revId": "fe3f89acd32bf5235d71aea00d14641f54f5738a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d2bd15_e2a3e80c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-02T22:35:09Z",
+      "side": 1,
+      "message": "See b:299974255 comment #5 for result of test.",
+      "revId": "fe3f89acd32bf5235d71aea00d14641f54f5738a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
