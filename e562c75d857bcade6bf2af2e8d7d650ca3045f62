@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00b9343_0fabf91d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T07:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d8585f_dc38dd04",
+      "revId": "e562c75d857bcade6bf2af2e8d7d650ca3045f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad357eb0_557c3edd",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-02T05:22:13Z",
       "side": 1,
       "message": "Actually I think pointer and reference on int seems not necessary here, `addressParser` can just return `int` instead of `*int`? And for all case when `err !\u003d nil` inside `addressParser` you may just return `\"\", 0, errors.Annotate(...)` as host and port won\u0027t be matter in that case.",
+      "range": {
+        "startLine": 103,
+        "startChar": 79,
+        "endLine": 103,
+        "endChar": 87
+      },
+      "revId": "e562c75d857bcade6bf2af2e8d7d650ca3045f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ed2d3e_7c1bffeb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T07:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad357eb0_557c3edd",
       "range": {
         "startLine": 103,
         "startChar": 79,
