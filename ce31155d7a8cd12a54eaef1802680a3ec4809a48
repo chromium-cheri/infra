@@ -117,6 +117,30 @@
       },
       "revId": "ce31155d7a8cd12a54eaef1802680a3ec4809a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461a8d45_0990f2b1",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-02T21:27:22Z",
+      "side": 1,
+      "message": "Follow-up here: https://crrev.com/c/4907954",
+      "parentUuid": "d4eb05ea_da40281b",
+      "range": {
+        "startLine": 218,
+        "startChar": 32,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "ce31155d7a8cd12a54eaef1802680a3ec4809a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
