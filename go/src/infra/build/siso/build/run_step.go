@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"runtime"
 	"strings"
+	"time"
 
 	log "github.com/golang/glog"
 
@@ -92,6 +93,8 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 	b.progressStepStarted(ctx, step)
 	defer b.progressStepFinished(ctx, step)
 	depsExpandInputs(ctx, b, step)
+
+	started := time.Now()
 	err = b.handleStep(ctx, step)
 	if err != nil {
 		if !experiments.Enabled("keep-going-handle-error", "handle %s failed: %v", step, err) {
@@ -108,6 +111,8 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 			clog.Infof(ctx, "outputs[handler] %d", len(step.cmd.Outputs))
 			err = b.hashFS.Flush(ctx, step.cmd.ExecRoot, step.cmd.Outputs)
 			if err == nil {
+				step.metrics.ActionStartTime = IntervalMetric(started.Sub(b.start))
+				step.metrics.RunTime = IntervalMetric(time.Since(started))
 				step.metrics.NoExec = true
 				return b.done(ctx, step)
 			}
