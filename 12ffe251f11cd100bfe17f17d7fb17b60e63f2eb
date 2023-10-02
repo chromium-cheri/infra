@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5afa1799_b182202b",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-02T05:30:55Z",
+      "side": 1,
+      "message": "Is it slightly better set these metrics in `handleStep`? \n`handleStep` can also return `existed` boolean flag to indicate the action completed by handler.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "12ffe251f11cd100bfe17f17d7fb17b60e63f2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
