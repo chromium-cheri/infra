@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e526a1_da04c867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-10-02T22:26:55Z",
+      "side": 1,
+      "message": "The generated config is ~40MB which is similar size to the chromeos one.",
+      "revId": "6df3cffa5abd94c4414c67113462e863101f9a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
