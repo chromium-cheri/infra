@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a577b3_16da3a1e",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-02T03:21:42Z",
+      "side": 1,
+      "message": "Is it ok to not store the entry in hashfs?",
+      "range": {
+        "startLine": 504,
+        "startChar": 2,
+        "endLine": 507,
+        "endChar": 0
+      },
+      "revId": "d4d93224b4540c2f4aba4d8dbd8ae34fed08b987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
