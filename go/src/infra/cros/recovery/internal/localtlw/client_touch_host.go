@@ -71,31 +71,7 @@ func callTouchHostd(ctx context.Context, req *tlw.CallTouchHostdRequest, sp ssh.
 	}
 
 	// port forwarding
-	newAddressStr, err := getForwardedAddress(ctx, req.GetResource(), sp)
-	if err != nil {
-		return nil, errors.Annotate(err, "unable to establish port forwarding").Err()
-	}
-	newAddress, newPort, err := addressParser(*newAddressStr)
-	if err != nil {
-		return nil, errors.Annotate(err, "unable to parse address").Err()
-	}
-
-	// prepare the XMLRPC call
-	callTimeout := 30 * time.Second
-	if req.GetTimeout().GetSeconds() > 0 {
-		callTimeout = req.GetTimeout().AsDuration()
-	}
-	client := xmlrpc.New(newAddress, *newPort)
-	val, err := callXMLRpc(ctx, client, callTimeout, req.Method, req.GetArgs())
-	if err != nil {
-		return nil, errors.Annotate(err, "unable to call touchhost with hostname: %s, port %q", newAddress, *newPort).Err()
-	}
-	return val, nil
-}
-
-// getForwardedAddress make port forwarding and return the address of forwarder.
-func getForwardedAddress(ctx context.Context, hostname string, sp ssh.SSHProvider) (*string, error) {
-	host := localproxy.BuildAddr(hostname)
+	host := localproxy.BuildAddr(req.GetResource())
 
 	sc, err := sp.Get(host)
 	if err != nil {
@@ -103,10 +79,8 @@ func getForwardedAddress(ctx context.Context, hostname string, sp ssh.SSHProvide
 	}
 	defer func() {
 		if err := sc.Close(); err != nil {
-			// TODO(b:270462604): Delete the log after finish migration.
 			log.Debugf(ctx, "SSH client closed with error: %s", err)
 		} else {
-			// TODO(b:270462604): Delete the log after finish migration.
 			log.Debugf(ctx, "SSH client closed!")
 		}
 	}()
@@ -120,8 +94,25 @@ func getForwardedAddress(ctx context.Context, hostname string, sp ssh.SSHProvide
 	}
 	defer f.Close()
 
-	newAddr := f.LocalAddr().String()
-	return &newAddr, nil
+	newAddressStr := f.LocalAddr().String()
+	log.Debugf(ctx, "new address: %s", newAddressStr)
+	newAddress, newPort, err := addressParser(newAddressStr)
+	if err != nil {
+		return nil, errors.Annotate(err, "unable to parse address").Err()
+	}
+	log.Debugf(ctx, "new address after parsed - host: %s , port: %d", newAddress, *newPort)
+
+	// prepare the XMLRPC call
+	callTimeout := 30 * time.Second
+	if req.GetTimeout().GetSeconds() > 0 {
+		callTimeout = req.GetTimeout().AsDuration()
+	}
+	client := xmlrpc.New(newAddress, *newPort)
+	val, err := callXMLRpc(ctx, client, callTimeout, req.Method, req.GetArgs())
+	if err != nil {
+		return nil, errors.Annotate(err, "unable to call touchhost with hostname: %s, port %d", newAddress, *newPort).Err()
+	}
+	return val, nil
 }
 
 // addressParser parses address into host and port
