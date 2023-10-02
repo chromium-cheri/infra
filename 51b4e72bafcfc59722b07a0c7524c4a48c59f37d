@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18dbae76_5bef65f5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T02:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae935f8_1826eb63",
+      "revId": "51b4e72bafcfc59722b07a0c7524c4a48c59f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6cad65_28542ed3",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-01T09:21:27Z",
       "side": 1,
       "message": "use %d",
+      "range": {
+        "startLine": 91,
+        "startChar": 86,
+        "endLine": 91,
+        "endChar": 87
+      },
+      "revId": "51b4e72bafcfc59722b07a0c7524c4a48c59f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1ef999_c76f7550",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T02:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c6cad65_28542ed3",
       "range": {
         "startLine": 91,
         "startChar": 86,
@@ -89,6 +131,24 @@
       "writtenOn": "2023-10-01T08:43:32Z",
       "side": 1,
       "message": "validate the address parser and add logging",
+      "revId": "51b4e72bafcfc59722b07a0c7524c4a48c59f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad84590f_6437fd37",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T02:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef1773d_cdc07421",
       "revId": "51b4e72bafcfc59722b07a0c7524c4a48c59f37d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
