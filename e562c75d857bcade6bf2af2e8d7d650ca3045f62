@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb754025_c2b5e6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T03:07:39Z",
+      "side": 1,
+      "message": "Hi team, this CL is to fix the ssh tunnel that getting closed before XMLRPC call. PTAL when you\u0027re available 😎",
+      "revId": "e562c75d857bcade6bf2af2e8d7d650ca3045f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1c43ff_c77416de",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_touch_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2023-10-02T03:07:39Z",
+      "side": 1,
+      "message": "changed from %q to %d",
+      "range": {
+        "startLine": 113,
+        "startChar": 86,
+        "endLine": 113,
+        "endChar": 87
+      },
+      "revId": "e562c75d857bcade6bf2af2e8d7d650ca3045f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
