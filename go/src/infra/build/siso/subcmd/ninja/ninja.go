@@ -615,8 +615,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		c.buildPprof = filepath.Join(c.logDir, c.buildPprof)
 	}
 
-	// TODO(b/288826281): produce ninja log in the valid format.
-	ninjaLogWriter, err := os.OpenFile(ninjaLogName, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	ninjaLogWriter, err := ninjautil.OpenNinjaLog(ctx)
 	if err != nil {
 		return stats, err
 	}
