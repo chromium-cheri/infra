@@ -22,6 +22,30 @@
       },
       "revId": "4d7d3c9b89e644d3ca525e804450b6452b96b42b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451676bf_14030013",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-02T03:57:44Z",
+      "side": 1,
+      "message": "yeah.go/go/performance#memory-optimizations",
+      "parentUuid": "50b23c1f_6b123f50",
+      "range": {
+        "startLine": 1429,
+        "startChar": 10,
+        "endLine": 1429,
+        "endChar": 16
+      },
+      "revId": "4d7d3c9b89e644d3ca525e804450b6452b96b42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
