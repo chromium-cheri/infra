@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce5598dc_99048588",
+        "filename": "infra/config/generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-10-03T09:28:15Z",
+      "side": 0,
+      "message": "PTAL at patchset v2: I\u0027ve split the notification settings for the two bots so that \"Build From Tarball\" only emails you and thestig@ when the status changes, while the settings for the \"publish_tarball\" bot remain the same.",
+      "parentUuid": "60d9c1e6_6d7399f1",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "6e939d518ec8770b0b8548ca64699a24231e10cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60ef0cb0_15d62162",
         "filename": "infra/config/generated/luci-notify.cfg",
         "patchSetId": 1
