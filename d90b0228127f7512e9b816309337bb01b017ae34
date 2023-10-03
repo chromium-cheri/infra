@@ -16,6 +16,115 @@
       "message": "+chanli@ - for dirmd extensions.",
       "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8139f24_e8262fb1",
+        "filename": "go/src/infra/tools/dirmd/inheritance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T23:42:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in apply() below?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633cece2_941e33c2",
+        "filename": "go/src/infra/tools/dirmd/inheritance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T23:42:56Z",
+      "side": 1,
+      "message": "This is the same as applyFileMixins(), did you forget to remove it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9b5cb2_6763f4e3",
+        "filename": "go/src/infra/tools/dirmd/inheritance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T23:42:56Z",
+      "side": 1,
+      "message": "I think this should be above excludeSame, just in case there are redundant info to remove.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc9a6ed_b83ab681",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T23:42:56Z",
+      "side": 1,
+      "message": "You\u0027ll need to re-generate the proto for this change.",
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651bbeb8_8ea441da",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-03T23:42:56Z",
+      "side": 1,
+      "message": "nit: delete?",
+      "range": {
+        "startLine": 499,
+        "startChar": 16,
+        "endLine": 499,
+        "endChar": 22
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
