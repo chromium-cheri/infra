@@ -91,7 +91,7 @@ func TestCreateInstance(t *testing.T) {
 					GceDiskSize:    100,
 				},
 			}
-			err := CreateInstance(ctx, client, "dev", "test-id", leaseReq)
+			err := CreateInstance(ctx, client, "dev", "test-id", map[string]string{"k": "v"}, leaseReq)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "unable to create instance")
 		})
@@ -111,7 +111,7 @@ func TestCreateInstance(t *testing.T) {
 					GceDiskSize:    100,
 				},
 			}
-			err := CreateInstance(ctx, client, "dev", "test-id", leaseReq)
+			err := CreateInstance(ctx, client, "dev", "test-id", map[string]string{"k": "v"}, leaseReq)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "no operation returned for waiting")
 		})
@@ -131,7 +131,7 @@ func TestCreateInstance(t *testing.T) {
 					GceDiskSize:    100,
 				},
 			}
-			err := CreateInstance(ctx, client, "dev", "test-id", leaseReq)
+			err := CreateInstance(ctx, client, "dev", "test-id", map[string]string{"k": "v"}, leaseReq)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "failed to get network interface")
 		})
