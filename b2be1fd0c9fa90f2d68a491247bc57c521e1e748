@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8daacd46_c12bc428",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-03T15:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9deea233_44fd2240",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 53
+      },
+      "revId": "b2be1fd0c9fa90f2d68a491247bc57c521e1e748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de3f397_97b97cc8",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-02T22:37:10Z",
       "side": 1,
       "message": "btw that is duplicate :) line 193",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "b2be1fd0c9fa90f2d68a491247bc57c521e1e748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38d0db7_5e0adff6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-03T15:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de3f397_97b97cc8",
       "range": {
         "startLine": 213,
         "startChar": 1,
