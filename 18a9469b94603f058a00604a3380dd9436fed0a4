@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd729edd_e4e87f08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-03T01:37:52Z",
+      "side": 1,
+      "message": "need to fix autoninja.py first ?\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/HEAD/autoninja.py#131",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
