@@ -16,6 +16,23 @@
       "message": "need to fix autoninja.py first ?\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/HEAD/autoninja.py#131",
       "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b67488f_e20b8d89",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-03T01:44:50Z",
+      "side": 1,
+      "message": "step.endTime \u003d stepStart + duration\n\n(or need step.endTime?)",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
