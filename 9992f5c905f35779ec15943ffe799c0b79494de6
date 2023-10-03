@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ffd416_c57ee400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-03T17:49:25Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "9992f5c905f35779ec15943ffe799c0b79494de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430b9ed6_cbdc3656",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-03T17:49:25Z",
+      "side": 1,
+      "message": "should the user provide abc123 or `satlab-abc123` ? we can clarify in this message.",
+      "revId": "9992f5c905f35779ec15943ffe799c0b79494de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
