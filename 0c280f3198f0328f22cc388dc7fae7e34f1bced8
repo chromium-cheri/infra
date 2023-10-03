@@ -16,6 +16,24 @@
       "message": "Is it possible to have test for this?",
       "revId": "0c280f3198f0328f22cc388dc7fae7e34f1bced8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e843a354_973ebde6",
+        "filename": "go/src/infra/build/siso/build/buildconfig/lib/gn.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-03T09:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997ff6b3_bb818aff",
+      "revId": "0c280f3198f0328f22cc388dc7fae7e34f1bced8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
