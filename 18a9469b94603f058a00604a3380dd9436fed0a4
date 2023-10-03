@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ebcda5_2e50d756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-03T02:02:11Z",
+      "side": 1,
+      "message": "Before fixing it, we should merge Philipp\u0027s refactoring first https://crrev.com/c/4881800 to avoid further conflicts.",
+      "parentUuid": "bd729edd_e4e87f08",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b67488f_e20b8d89",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-03T01:44:50Z",
       "side": 1,
       "message": "step.endTime \u003d stepStart + duration\n\n(or need step.endTime?)",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8635b680_d367a65a",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-03T02:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b67488f_e20b8d89",
       "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4e108f_4924d4da",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-03T02:02:11Z",
+      "side": 1,
+      "message": "Ah, `int()` was for float64 value from Seconds(). But it\u0027s not necessary anymore.",
+      "parentUuid": "c3a21346_e01fcfa3",
+      "range": {
+        "startLine": 717,
+        "startChar": 10,
+        "endLine": 717,
+        "endChar": 13
+      },
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0957cbc0_aad6f050",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-10-03T01:45:46Z",
       "side": 1,
       "message": "better to add comment that it would not be fully compatible with ninja ?",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c97d2a1_be62d431",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/ninja_log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-03T02:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0957cbc0_aad6f050",
       "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
