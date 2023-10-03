@@ -61,7 +61,7 @@ func CheckIdempotencyKey(ctx context.Context, client computeInstancesClient, pro
 }
 
 // CreateInstance sends an instance creation request to the Compute Engine API and waits for it to complete.
-func CreateInstance(parentCtx context.Context, client computeInstancesClient, env, leaseID string, r *api.LeaseVMRequest) error {
+func CreateInstance(parentCtx context.Context, client computeInstancesClient, env, leaseID string, labels map[string]string, r *api.LeaseVMRequest) error {
 	// Implement a 180 second deadline for creating the instance
 	ctx, cancel := context.WithTimeout(parentCtx, 180*time.Second)
 	defer cancel()
@@ -96,6 +96,7 @@ func CreateInstance(parentCtx context.Context, client computeInstancesClient, en
 			MachineType:       proto.String(fmt.Sprintf("zones/%s/machineTypes/%s", zone, hostReqs.GetGceMachineType())),
 			Metadata:          metadata,
 			NetworkInterfaces: networkInterfaces,
+			Labels:            labels,
 		},
 	}
 
