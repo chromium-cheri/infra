@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e974791_635d0cce",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-04T12:03:00Z",
+      "side": 1,
+      "message": "I think this repeats in many tests. It would be useful to have a test util.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "77dd4663bbd56602d245f738aab5e280c4779436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
