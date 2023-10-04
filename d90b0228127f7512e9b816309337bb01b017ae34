@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a449f1_7bd778c3",
+        "filename": "go/src/infra/tools/dirmd/inheritance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-04T20:52:48Z",
+      "side": 1,
+      "message": "Moved into applyFileMixins and forgot to remove.",
+      "parentUuid": "a8139f24_e8262fb1",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "633cece2_941e33c2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-03T23:42:56Z",
       "side": 1,
       "message": "This is the same as applyFileMixins(), did you forget to remove it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c3c793_73f92c88",
+        "filename": "go/src/infra/tools/dirmd/inheritance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-04T20:52:48Z",
+      "side": 1,
+      "message": "Yes, forgot to remove after adding in. Removed.",
+      "parentUuid": "633cece2_941e33c2",
       "range": {
         "startLine": 48,
         "startChar": 14,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bacd144_55237b2e",
+        "filename": "go/src/infra/tools/dirmd/inheritance.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-04T20:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9b5cb2_6763f4e3",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dc9a6ed_b83ab681",
@@ -106,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "858b0b97_395c08c7",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-04T20:52:48Z",
+      "side": 1,
+      "message": "go generate ./... is throwing a ton of errors for me locally. any chance you run into the same? (I get them without this patchset too 😞)",
+      "parentUuid": "9dc9a6ed_b83ab681",
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "651bbeb8_8ea441da",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 2
@@ -117,6 +207,30 @@
       "writtenOn": "2023-10-03T23:42:56Z",
       "side": 1,
       "message": "nit: delete?",
+      "range": {
+        "startLine": 499,
+        "startChar": 16,
+        "endLine": 499,
+        "endChar": 22
+      },
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d021cd8_c599dc85",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-04T20:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651bbeb8_8ea441da",
       "range": {
         "startLine": 499,
         "startChar": 16,
