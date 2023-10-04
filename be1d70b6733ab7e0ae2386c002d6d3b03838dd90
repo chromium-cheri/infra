@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a53e17_8fca0cac",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-04T05:30:47Z",
+      "side": 1,
+      "message": "`Update()` tries to download files from CAS. Since Siso doesn\u0027t authenticate in Reproxy mode, this function doesn\u0027t work as expected.\n\nThe DataSource should be local data source instead of `cmd.HashFS.DataSource()`.",
+      "range": {
+        "startLine": 349,
+        "startChar": 20,
+        "endLine": 349,
+        "endChar": 26
+      },
+      "revId": "be1d70b6733ab7e0ae2386c002d6d3b03838dd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
