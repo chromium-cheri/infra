@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10db0031_0ed35f00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Noted",
+      "parentUuid": "bb88ace9_f393a630",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "991420ad_f21dfffe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf5cc89_cef033eb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50271563_599e1a95",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24095b0_0164cddf",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-04T16:32:14Z",
       "side": 1,
       "message": "`return filteredPlatforms.length \u003e 0 ? filteredPlatforms[0] : null;`\n\nOr maybe even \n`return availablePlatforms.filter((p) \u003d\u003e p.platform \u003d\u003d\u003d platform).length \u003e 0 ? filteredPlatforms[0] : null;`",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057bdf61_5309bbde",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c24095b0_0164cddf",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7f6c53_10efac27",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd39f14_644a4879",
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b4c4ab6_f4902cba",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-10-04T16:32:14Z",
       "side": 1,
       "message": "use your filterPlatform function?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9295e68_6bdeb6a5",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4c4ab6_f4902cba",
       "range": {
         "startLine": 145,
         "startChar": 0,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b64127d9_06ea329f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "While auth is required, an empty revision is ok as we send a default revision in the API and thereby the config associated with it.",
+      "parentUuid": "54a136ca_3e9bbb0c",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 20
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceef2cbc_1f06fbe8",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
         "patchSetId": 1
@@ -175,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f94d74b4_b9f862eb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Yes it breaks because Node implicitly doesn\u0027t have loaded and path properties. It\u0027s due to this function that node is typecasted into Path which has the required properties used inside if block.",
+      "parentUuid": "ceef2cbc_1f06fbe8",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 20
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b8a03c1_80fdbba4",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
         "patchSetId": 1
@@ -186,6 +348,30 @@
       "writtenOn": "2023-10-04T16:32:14Z",
       "side": 1,
       "message": "Honestly the data dispatch types should also probably be enums because we\u0027re using them in various locations and they\u0027re also limited",
+      "range": {
+        "startLine": 285,
+        "startChar": 19,
+        "endLine": 285,
+        "endChar": 29
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c25f79_cdd760ca",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-04T22:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8a03c1_80fdbba4",
       "range": {
         "startLine": 285,
         "startChar": 19,
