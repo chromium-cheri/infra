@@ -3,6 +3,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c0d28bc_523bd872",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "all the struct, interface, arguments names can be without the prefix \u0027CrosTestRunner\u0027. Will be easy to read.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed733a1_b31f44fc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "I would prefer to keep interfaces inside interface package. Common should not be a place where interfaces live.",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aed16f7_74bb69cd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "nit: rename to cftTestRequest",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb6657e_36e4dc76",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "this is an implementation of an interface. It should live close to where it will be used. As this is very cros-test-runner specific, it should live there. Feel free create new folder/package for it though.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f813bc18_b68118fa",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "nit: redundant check",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e15138_cfd90c1d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "nit: create a local variable for this here and re-use",
+      "range": {
+        "startLine": 47,
+        "startChar": 73,
+        "endLine": 47,
+        "endChar": 104
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35cba86d_c4590f38",
         "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
         "patchSetId": 14
@@ -168,6 +306,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff42e044_f5d56056",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be done inside the if above?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 3
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0ef243f_01843893",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
         "patchSetId": 14
@@ -208,6 +369,29 @@
         "startChar": 3,
         "endLine": 109,
         "endChar": 26
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209c563f_8bd4829b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-04T18:11:14Z",
+      "side": 1,
+      "message": "would we be using this config if new dynamic input is provided?",
+      "range": {
+        "startLine": 265,
+        "startChar": 5,
+        "endLine": 265,
+        "endChar": 21
       },
       "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
