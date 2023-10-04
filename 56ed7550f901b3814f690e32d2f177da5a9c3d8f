@@ -68,6 +68,29 @@
       },
       "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ef243f_01843893",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-10-04T16:59:45Z",
+      "side": 1,
+      "message": "if there is no primary board... should we do anything special? Infra failure? clear error? I feel like there might be some weird cascade of events in this case",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
