@@ -178,6 +178,10 @@ func needPathClean(names ...string) bool {
 }
 
 func (hfs *HashFS) dirLookup(ctx context.Context, root, fname string) (*entry, *directory, bool) {
+	if filepath.IsAbs(fname) {
+		clog.Infof(ctx, "dirLookup abs %s", fname)
+		return hfs.directory.lookup(ctx, filepath.ToSlash(fname))
+	}
 	if needPathClean(root, fname) {
 		return hfs.directory.lookup(ctx, filepath.ToSlash(filepath.Join(root, fname)))
 	}
@@ -254,7 +258,9 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (FileInfo, erro
 		}
 		return FileInfo{root: root, fname: fname, e: e}, nil
 	}
-	fname = filepath.Join(root, fname)
+	if !filepath.IsAbs(fname) {
+		fname = filepath.Join(root, fname)
+	}
 	fname = filepath.ToSlash(fname)
 	e = newLocalEntry()
 	e.init(ctx, fname, hfs.IOMetrics)

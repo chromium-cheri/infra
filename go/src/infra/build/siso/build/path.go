@@ -73,6 +73,10 @@ func (p *Path) FromWD(path string) (string, error) {
 		if err != nil {
 			return "", err
 		}
+		if !filepath.IsLocal(rel) {
+			// use abs path for out of exec root
+			return path, err
+		}
 		rel = filepath.ToSlash(rel)
 		rel = p.intern.Intern(rel)
 		v, _ = p.m.LoadOrStore(path, rel)
@@ -90,6 +94,9 @@ func (p *Path) FromWD(path string) (string, error) {
 func (p *Path) MustToWD(path string) string {
 	if path == "" {
 		return ""
+	}
+	if filepath.IsAbs(path) {
+		return path
 	}
 	rel, err := filepath.Rel(p.Dir, path)
 	if err != nil {
