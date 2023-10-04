@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35cba86d_c4590f38",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-10-04T16:58:30Z",
+      "side": 1,
+      "message": "adding in a new one hopefully is easy? and not a crazy amount of work llike AP was? (As in, all we should have to do until generic configs is to add a `if IsFirmwareProv` ?)\n\n\nFirmware, lacros, and ash provision are slated to be coming soon",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 3
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9a886d_7806b137",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-10-04T16:58:30Z",
+      "side": 1,
+      "message": "\u003cfor now\u003e: this is only when `isCqRun` and suite in (`bvt-tast-cq`, `bvt-tast-cq-hw-agnostic`, `bvt-tast-cq-hw`) \u0026\u0026 `board \u003d\u003d betty`",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3353d234_94d45c1a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-10-04T16:58:30Z",
+      "side": 1,
+      "message": "should there be \n```\n\t\t\t\tKey:   key + \".inputRequest.dutServer\",\n\t\t\t\tValue: CrosDut + \"-\" + deviceId,\n\t\t\t},\n```\n?",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 5
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
