@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c08078a_ef5894c4",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-04T17:15:24Z",
+      "side": 1,
+      "message": "Yes, as long as there is a clear indication for firmware, lacros, and ash, would be just adding the check and filling in the fields.",
+      "parentUuid": "35cba86d_c4590f38",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 3
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae9a886d_7806b137",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-04T16:58:30Z",
       "side": 1,
       "message": "\u003cfor now\u003e: this is only when `isCqRun` and suite in (`bvt-tast-cq`, `bvt-tast-cq-hw-agnostic`, `bvt-tast-cq-hw`) \u0026\u0026 `board \u003d\u003d betty`",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cd2d83_05f0f07a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-04T17:15:24Z",
+      "side": 1,
+      "message": "Good catch, will update to address this",
+      "parentUuid": "ae9a886d_7806b137",
       "range": {
         "startLine": 306,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8399a91f_55b75249",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-04T17:15:24Z",
+      "side": 1,
+      "message": "Nah, dutServer is apart of the lab dut proto, so thats captured with `PrimaryDevice` and `CompanionDevices`",
+      "parentUuid": "3353d234_94d45c1a",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 5
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ef243f_01843893",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-04T16:59:45Z",
       "side": 1,
       "message": "if there is no primary board... should we do anything special? Infra failure? clear error? I feel like there might be some weird cascade of events in this case",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafa2702_0b8904ff",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/parse_dut_topology_cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-04T17:15:24Z",
+      "side": 1,
+      "message": "Not sure we need to do anything special. Lack of a primary board when it should be present is user error and would appear as an error for anything that attempts to use the PrimaryDevice, such as provisioning or testing. If you or Aziz think differently, would be simple to mark as an error",
+      "parentUuid": "b0ef243f_01843893",
       "range": {
         "startLine": 109,
         "startChar": 3,
