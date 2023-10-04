@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74179e9f_0841ef45",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-10-04T02:04:36Z",
+      "side": 1,
+      "message": "Why is this function called \"Must\"?",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "c7a6c7142f9ce603fd6e38709757e677dab5237b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
