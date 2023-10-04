@@ -63,6 +63,8 @@ type addDUT struct {
 	qualifiedServo string
 	// QualifiedRack is the rack with the satlab ID prepended.
 	qualifiedRack string
+	// IsPartner is true if user is an external SfP user
+	isPartner bool
 }
 
 // Run adds a DUT and returns an exit status.
@@ -77,6 +79,9 @@ func (c *addDUT) Run(a subcommands.Application, args []string, env subcommands.E
 // InnerRun is the implementation of run.
 func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
 	ctx := cli.GetContext(a, c, env)
+	if os.Getenv("UFS_NAMESPACE") == "os-partner" {
+		c.isPartner = true
+	}
 	if err := validateHostname(c.hostname); err != nil {
 		return errors.Annotate(err, "bad hostname").Err()
 	}
@@ -103,20 +108,30 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		c.rack = "rack"
 	}
 
-	// Check if board/model are provided and stable version not yet created.
-	if c.board != "" && c.model != "" && shouldCreateStableVersion(c.board, c.model) {
-		// Fetch an arbitrary stable version and save locally.
-		moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
-		if err != nil {
-			return errors.Annotate(err, "add dut - satlab new moblab api build client").Err()
+	// If Satlab for Partners user, then stage and write local stable version
+	if c.isPartner {
+		fmt.Println("Satlab for Partners user detected...")
+		// Check if board/model are provided and stable version not yet created.
+		if c.board == "" {
+			return errors.Reason("Please provide -board").Err()
 		}
-		recovery_version, err := stableversion.FindMostStableBuild(ctx, moblabClient, c.board, c.model)
-		if err != nil {
-			return errors.Annotate(err, "add dut - find most stable build").Err()
+		if c.model == "" {
+			return errors.Reason("Please provide -model").Err()
 		}
-		err = stableversion.StageAndWriteLocalStableVersion(ctx, moblabClient, recovery_version)
-		if err != nil {
-			return errors.Annotate(err, "stage and write local stable version").Err()
+		if shouldCreateStableVersion(c.board, c.model) {
+			// Fetch an arbitrary stable version and save locally.
+			moblabClient, err := moblab.NewBuildClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
+			if err != nil {
+				return errors.Annotate(err, "add dut - satlab new moblab api build client").Err()
+			}
+			recovery_version, err := stableversion.FindMostStableBuild(ctx, moblabClient, c.board, c.model)
+			if err != nil {
+				return errors.Annotate(err, "add dut - find most stable build").Err()
+			}
+			err = stableversion.StageAndWriteLocalStableVersion(ctx, moblabClient, recovery_version)
+			if err != nil {
+				return errors.Annotate(err, "stage and write local stable version").Err()
+			}
 		}
 	}
 
