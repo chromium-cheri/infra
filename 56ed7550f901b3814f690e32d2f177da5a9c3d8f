@@ -395,6 +395,30 @@
       },
       "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c4ed65_1bfef2a6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-04T18:41:18Z",
+      "side": 1,
+      "message": "Realistically, it should never be used. Can consider debt for now",
+      "parentUuid": "209c563f_8bd4829b",
+      "range": {
+        "startLine": 265,
+        "startChar": 5,
+        "endLine": 265,
+        "endChar": 21
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
