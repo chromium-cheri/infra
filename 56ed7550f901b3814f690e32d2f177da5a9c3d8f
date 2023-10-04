@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcc00e1_c1bbd257",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/builder_helper.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-10-04T17:27:40Z",
+      "side": 1,
+      "message": "isCqRun and platform \u003d\u003d GCE is how it is currently setup for V2.1. Updated to match that. If there is need for specifically matching only those suites then I can update there too",
+      "parentUuid": "f2cd2d83_05f0f07a",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "56ed7550f901b3814f690e32d2f177da5a9c3d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3353d234_94d45c1a",
