@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd640e5_2f3b03d8",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-04T06:56:55Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "adee2215_7c094786",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 0
+      },
+      "revId": "4c644e8fd2e20b3c909b984988efcdf87a6b6087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
