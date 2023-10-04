@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbfef06_c86f38fd",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Move this above to be the second block of imports.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b8bd66_61c57cc7",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/lease_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Move as second block.",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf123032_5368a922",
+        "filename": "go/src/infra/vm_leaser/internal/controller/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Need validation for empty map. Why not add to `LeaseVMRequest`?",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe284ba_0b33ef72",
+        "filename": "go/src/infra/vm_leaser/internal/controller/controller_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Need test for empty map.",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2caa543b_63819440",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Is this email field only used for filtering or what else?",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75aab1f_dc4d5a51",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Use `status.Errorf`",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a94fb6_17af0891",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-04T00:56:19Z",
+      "side": 1,
+      "message": "Use `status.Errorf`",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
