@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed2a98c_f6fd567a",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cbfef06_c86f38fd",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb3c26c1_723b6e94",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-10-04T01:13:10Z",
       "side": 1,
       "message": "Just thinking about the case when we have too many images. Is it possible to filter/sort through ListImages API call rather than retrieving all the results and then choosing the latest?",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f8a428_40fe5ae0",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "It\u0027s not possible. Using filter and sort at the same time is not supported by GCP API:\n```\ngoogleapi: Error 400: Invalid value for field \u0027orderBy\u0027: \u0027creationTimestamp desc\u0027. Specifying both a list filter and sort order is not currently supported\n```",
+      "parentUuid": "fb3c26c1_723b6e94",
       "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66d4271_24ecf6c4",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/lease_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b8bd66_61c57cc7",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf123032_5368a922",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-10-04T00:56:19Z",
       "side": 1,
       "message": "Need validation for empty map. Why not add to `LeaseVMRequest`?",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b03232_95440f15",
+        "filename": "go/src/infra/vm_leaser/internal/controller/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Added to LeaseVMRequest and moved label creation to the client. Also added validation for labels in vm_leaser for crosfleet client.\n\nWhy do we need to validate empty map here? VM creation without labels will not fail and labels should be empty for non-crosfleet clients.",
+      "parentUuid": "bf123032_5368a922",
       "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0416942b_7c610dcc",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "It\u0027s only used for filtering. Implementing \"vm leases\" command to list all leases for a user requires this.",
+      "parentUuid": "2caa543b_63819440",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e75aab1f_dc4d5a51",
@@ -143,6 +239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1818678_572c0823",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75aab1f_dc4d5a51",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a94fb6_17af0891",
@@ -156,6 +270,24 @@
       "writtenOn": "2023-10-04T00:56:19Z",
       "side": 1,
       "message": "Use `status.Errorf`",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f960fd0_7265e25c",
+        "filename": "go/src/infra/vm_leaser/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-04T06:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a94fb6_17af0891",
       "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
