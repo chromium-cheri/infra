@@ -47,7 +47,7 @@ export interface Path extends Node {
 export interface Params {
   host: string,
   project: string,
-  ref: string,
+  gitilesRef: string,
   revision: string,
   unitTestsOnly: boolean,
   platform: string,
@@ -145,7 +145,7 @@ export function loadSummary(
   const request: GetSummaryCoverageRequest = {
     gitiles_host: params.host,
     gitiles_project: params.project,
-    gitiles_ref: params.ref,
+    gitiles_ref: params.gitilesRef,
     gitiles_revision: params.revision,
     path: path,
     unit_tests_only: params.unitTestsOnly,
@@ -171,7 +171,7 @@ export function loadSummaryByComponents(
   const request: GetSummaryByComponentRequest = {
     gitiles_host: params.host,
     gitiles_project: params.project,
-    gitiles_ref: params.ref,
+    gitiles_ref: params.gitilesRef,
     gitiles_revision: params.revision,
     components,
     unit_tests_only: params.unitTestsOnly,
