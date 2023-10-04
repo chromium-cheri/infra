@@ -16,6 +16,63 @@
       "message": "(still lacks documents)",
       "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2f4019_00305370",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-04T00:38:40Z",
+      "side": 1,
+      "message": "later: should we switch to pulling these dynamically into the vpython root instead? It\u0027s going to get silly with 3.12 and future versions...",
+      "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8307af_b28ba2bd",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-04T00:38:40Z",
+      "side": 1,
+      "message": "new flag?",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd4545e_fc8a87b9",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/python.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-04T00:38:40Z",
+      "side": 1,
+      "message": "sidenote: if we control the interpreter, we could also directly include a listing of these with the cipd package for the interpreter, too?",
+      "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
