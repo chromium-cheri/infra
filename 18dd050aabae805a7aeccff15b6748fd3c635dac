@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b94234_5af5d873",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-04T07:00:31Z",
+      "side": 1,
+      "message": "Do we have tests for this?",
+      "range": {
+        "startLine": 177,
+        "startChar": 11,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "18dd050aabae805a7aeccff15b6748fd3c635dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
