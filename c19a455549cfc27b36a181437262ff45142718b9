@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb88ace9_f393a630",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "As a rule of thumb, no ending periods in commit message body headers",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "991420ad_f21dfffe",
@@ -14,6 +37,161 @@
       "writtenOn": "2023-10-04T15:03:17Z",
       "side": 1,
       "message": "Hello Riley,\n\nThis CL contains context files and related unit tests needed for the coverage frontend to work. Could you review this from a react point of view and suggest changes if any?",
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50271563_599e1a95",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "why type instead of interface?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24095b0_0164cddf",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "`return filteredPlatforms.length \u003e 0 ? filteredPlatforms[0] : null;`\n\nOr maybe even \n`return availablePlatforms.filter((p) \u003d\u003e p.platform \u003d\u003d\u003d platform).length \u003e 0 ? filteredPlatforms[0] : null;`",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd39f14_644a4879",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "NIT: newline to split the immutable strings",
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4c4ab6_f4902cba",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "use your filterPlatform function?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a136ca_3e9bbb0c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "So essentially based off the auth and the revision we would get different project configs per user. Out of curiosity what is an empty revision and empty user(outside of google with no auth) supposed to return?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 20
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceef2cbc_1f06fbe8",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "Actually kind of curious if we need this check here. Does removing it break?",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 20
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8a03c1_80fdbba4",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-04T16:32:14Z",
+      "side": 1,
+      "message": "Honestly the data dispatch types should also probably be enums because we\u0027re using them in various locations and they\u0027re also limited",
+      "range": {
+        "startLine": 285,
+        "startChar": 19,
+        "endLine": 285,
+        "endChar": 29
+      },
       "revId": "c19a455549cfc27b36a181437262ff45142718b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
