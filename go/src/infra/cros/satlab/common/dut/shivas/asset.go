@@ -12,9 +12,9 @@ import (
 
 	"infra/cros/satlab/common/commands"
 	"infra/cros/satlab/common/paths"
-	"infra/cros/satlab/common/satlabcommands"
 	e "infra/cros/satlab/common/utils/errors"
 	"infra/cros/satlab/common/utils/executor"
+	"infra/cros/satlab/common/utils/misc"
 )
 
 // Asset is a group of parameters needed to add an asset to UFS.
@@ -56,15 +56,15 @@ func (a *Asset) check(executor executor.IExecCommander) (string, error) {
 		},
 	}).ToCommand()
 
-  var b bytes.Buffer
+	var b bytes.Buffer
 	command := exec.Command(args[0], args[1:]...)
-  command.Stderr = &b
+	command.Stderr = &b
 	assetMsgBytes, err := executor.Exec(command)
 
 	if err != nil {
 		return "", errors.Annotate(err, "check asset - %s", b.String()).Err()
 	}
-	assetMsg := satlabcommands.TrimOutput(assetMsgBytes)
+	assetMsg := misc.TrimOutput(assetMsgBytes)
 
 	return assetMsg, nil
 }
@@ -85,9 +85,9 @@ func (a *Asset) add(executor executor.IExecCommander) (string, error) {
 		},
 	}).ToCommand()
 
-  var b bytes.Buffer
+	var b bytes.Buffer
 	command := exec.Command(args[0], args[1:]...)
-  command.Stderr = &b
+	command.Stderr = &b
 	out, err := executor.Exec(command)
 	if err != nil {
 		return "", errors.Annotate(err, "add asset - %s", b.String()).Err()

@@ -12,9 +12,9 @@ import (
 
 	"infra/cros/satlab/common/commands"
 	"infra/cros/satlab/common/paths"
-	"infra/cros/satlab/common/satlabcommands"
 	e "infra/cros/satlab/common/utils/errors"
 	"infra/cros/satlab/common/utils/executor"
+	"infra/cros/satlab/common/utils/misc"
 )
 
 // Rack is a group of arguments for adding a rack.
@@ -47,16 +47,16 @@ func (r *Rack) check(executor executor.IExecCommander) (string, error) {
 			"namespace": {r.Namespace},
 		},
 	}).ToCommand()
-  var b bytes.Buffer
+	var b bytes.Buffer
 
 	command := exec.Command(args[0], args[1:]...)
-  command.Stderr = &b
+	command.Stderr = &b
 	rackMsgBytes, err := executor.Exec(command)
 
 	if err != nil {
 		return "", errors.Annotate(err, "check rack - %s", b.String()).Err()
 	}
-	rackMsg := satlabcommands.TrimOutput(rackMsgBytes)
+	rackMsg := misc.TrimOutput(rackMsgBytes)
 
 	return rackMsg, nil
 }
@@ -73,9 +73,9 @@ func (r *Rack) add(executor executor.IExecCommander) (string, error) {
 		},
 	}).ToCommand()
 
-  var b bytes.Buffer
+	var b bytes.Buffer
 	command := exec.Command(args[0], args[1:]...)
-  command.Stderr = &b
+	command.Stderr = &b
 	out, err := executor.Exec(command)
 	if err != nil {
 		return "", errors.Annotate(err, "add rack - %s", b.String()).Err()
