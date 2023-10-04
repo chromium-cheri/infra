@@ -86,8 +86,8 @@ message Metadata {
   // apply to files within the directory specified, and cannot be inherited,
   // meaning that it only applies to the files directly specified in the
   // directory. For example, overrides in a/*.txt will not apply to files in
-  // a/b/*.txt. Values for Metadata specified in these ovrrides should follow
-  // the same rules. Mixins defined under overrides are not supported.
+  // a/b/*.txt. Values for Metadata specified in these overrides should follow
+  // the same rules.
   repeated MetadataOverride overrides = 11;
 }
 
