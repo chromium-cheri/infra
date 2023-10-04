@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b553d48_792891a1",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-04T03:16:45Z",
+      "side": 1,
+      "message": "Yes...have discussed with Brian about some possible solutions in the future for having the source of truth version for bundled python(s) in the code instead of build.py spec (which we can\u0027t access from unit tests).",
+      "parentUuid": "6c2f4019_00305370",
+      "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb8307af_b28ba2bd",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1b097c_1bb56ed6",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-04T03:16:45Z",
+      "side": 1,
+      "message": "Technically `-B` is not for isolation (it prevents creating .pyc). Moving it to check_call.",
+      "parentUuid": "bb8307af_b28ba2bd",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fd4545e_fc8a87b9",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-10-04T00:38:40Z",
       "side": 1,
       "message": "sidenote: if we control the interpreter, we could also directly include a listing of these with the cipd package for the interpreter, too?",
+      "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38db3268_1e0dcb9e",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/python.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-04T03:16:45Z",
+      "side": 1,
+      "message": "I think pep425tags is also affected by the host system especially on Mac. Though it\u0027s only used by `match_tag` so if we avoid using pep425tags (we do plan to) for `match_tag` we can remove it here.",
+      "parentUuid": "6fd4545e_fc8a87b9",
       "revId": "ab9a11cd2c241a0d392dd896f0a868386a8a7e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
