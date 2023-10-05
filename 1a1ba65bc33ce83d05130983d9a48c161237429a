@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f428f5_9d948274",
+        "filename": "go/src/infra/vm_leaser/internal/controller/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:06:06Z",
+      "side": 1,
+      "message": "Makes sense. Please merge the proto change and let the lint errors resolve first. Merging this will deploy to staging. Let me know when you want to push these changes into production.",
+      "parentUuid": "83b03232_95440f15",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fe284ba_0b33ef72",
@@ -183,6 +201,24 @@
       "writtenOn": "2023-10-04T00:56:19Z",
       "side": 1,
       "message": "Need test for empty map.",
+      "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753d5b2d_2bcaa310",
+        "filename": "go/src/infra/vm_leaser/internal/controller/controller_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe284ba_0b33ef72",
       "revId": "1a1ba65bc33ce83d05130983d9a48c161237429a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
