@@ -288,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "654ed61d_1f562929",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-05T15:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64127d9_06ea329f",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 20
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceef2cbc_1f06fbe8",
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "Yes it breaks because Node implicitly doesn\u0027t have loaded and path properties. It\u0027s due to this function that node is typecasted into Path which has the required properties used inside if block.",
       "parentUuid": "ceef2cbc_1f06fbe8",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 20
+      },
+      "revId": "c19a455549cfc27b36a181437262ff45142718b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d86b8b_658e27ee",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-05T15:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94d74b4_b9f862eb",
       "range": {
         "startLine": 228,
         "startChar": 8,
