@@ -16,6 +16,24 @@
       "message": "mtime may be also not compatible with Ninja/Windows?",
       "revId": "8d9b55fddb3f21b767a1c5230082f5e601f7253e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e943c84b_7797622a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/ninja_log.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-05T07:15:01Z",
+      "side": 1,
+      "message": "Hmm, Windows uses a different timestamp format? \nI added a TODO.",
+      "parentUuid": "864ff52c_050cb24c",
+      "revId": "8d9b55fddb3f21b767a1c5230082f5e601f7253e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
