@@ -166,10 +166,12 @@ var errDirty = errors.New("dirty")
 func inputMtime(ctx context.Context, b *Builder, step *Step) (string, time.Time, error) {
 	var inmtime time.Time
 	lastIn := ""
-	ins, err := step.def.TriggerInputs(ctx)
+	triggerIns := step.def.TriggerInputs(ctx)
+	depsIns, err := step.def.DepInputs(ctx)
 	if err != nil {
 		return "", inmtime, fmt.Errorf("failed to load deps %s: %v", step, err)
 	}
+	ins := uniqueFiles(triggerIns, depsIns)
 	for _, in := range ins {
 		fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, in)
 		if err != nil {

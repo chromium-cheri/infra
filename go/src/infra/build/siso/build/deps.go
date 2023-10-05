@@ -186,9 +186,12 @@ func depsCmd(ctx context.Context, b *Builder, step *Step) error {
 		var stepInputs []string
 		switch step.cmd.Deps {
 		case "gcc", "msvc":
-			// Inputs may contains unnecessary inputs.
-			// just needs ToolInputs for deps=gcc, msvc.
-			stepInputs = step.cmd.ToolInputs
+			// Inputs may contains unnecessary inputs (e.g. stamp)
+			// as order-only.
+			// needs TriggerInputs (may include *.prof)
+			// and ToolInputs for deps=gcc, msvc.
+			stepInputs = append([]string(nil), step.def.TriggerInputs(ctx)...)
+			stepInputs = append(stepInputs, step.cmd.ToolInputs...)
 		default:
 			stepInputs = step.def.Inputs(ctx) // use ToolInputs?
 		}
