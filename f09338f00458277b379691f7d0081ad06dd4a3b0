@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd4bbac_53814a34",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:15:46Z",
+      "side": 1,
+      "message": "Swap with second block.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abef0510_5d607e3f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:15:46Z",
+      "side": 1,
+      "message": "IMO this command is too similar to `lease` in name. Would `list` be a better command name? Could avoid confusion.",
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be953ad_38e1ff80",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:15:46Z",
+      "side": 1,
+      "message": "`client.LocalConfig()` only works with local deployment. Might want to consider something like [this](https://chromium.googlesource.com/infra/infra.git/+/refs/heads/main/go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser.go#37).",
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
