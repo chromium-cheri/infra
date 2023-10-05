@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181e70cb_8473507b",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-10-05T17:10:11Z",
+      "side": 1,
+      "message": "sg updated",
+      "parentUuid": "02da2526_ea9b87e6",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 12
+      },
+      "revId": "166ee032fcb6a600567a324e82a62e9bbe4acab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7810a2cf_bdf0726b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-05T16:54:26Z",
       "side": 1,
       "message": "Should this still consider the patch for the exact match?",
+      "range": {
+        "startLine": 556,
+        "startChar": 6,
+        "endLine": 556,
+        "endChar": 36
+      },
+      "revId": "166ee032fcb6a600567a324e82a62e9bbe4acab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324299a3_4c39cfc3",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-10-05T17:10:11Z",
+      "side": 1,
+      "message": "it should be fine here because the later comparison would eliminate any duplicates `strings.EqualFold(runtimeBuildOnCipd, runtime.Build)`. Though I think using only the later condition should be sufficient enough... Updated to keep only the later condition",
+      "parentUuid": "7810a2cf_bdf0726b",
       "range": {
         "startLine": 556,
         "startChar": 6,
