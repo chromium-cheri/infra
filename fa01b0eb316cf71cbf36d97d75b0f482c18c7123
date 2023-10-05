@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e0d2ce_1986edaa",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/abandon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:40:10Z",
+      "side": 1,
+      "message": "Swap with second block.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "fa01b0eb316cf71cbf36d97d75b0f482c18c7123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d3e385_81624d48",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/abandon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-05T21:40:10Z",
+      "side": 1,
+      "message": "See comment on other CL. May need to use different env config.",
+      "revId": "fa01b0eb316cf71cbf36d97d75b0f482c18c7123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
