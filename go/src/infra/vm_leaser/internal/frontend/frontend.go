@@ -236,6 +236,14 @@ func (s *Server) ListLeases(ctx context.Context, r *api.ListLeasesRequest) (*api
 			logging.Warningf(ctx, "instance %s does not have a network interface", in.GetName())
 		}
 
+		var expirationTime string
+		for _, i := range in.GetMetadata().GetItems() {
+			if i.GetKey() == "expiration_time" {
+				expirationTime = i.GetValue()
+				break
+			}
+		}
+
 		vms = append(vms, &api.VM{
 			Id:        in.GetName(),
 			GceRegion: in.GetZone(),
@@ -245,6 +253,7 @@ func (s *Server) ListLeases(ctx context.Context, r *api.ListLeasesRequest) (*api
 				// Temporarily hardcode as port 22.
 				Port: 22,
 			},
+			ExpirationTime: expirationTime,
 		})
 	}
 
