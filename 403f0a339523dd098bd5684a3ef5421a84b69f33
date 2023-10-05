@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d16823f_5227c68b",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-05T05:37:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tstepInputs \u003d append(step.def.TriggerInputs(ctx), step.cmd.ToolInputs)\n```",
+      "range": {
+        "startLine": 193,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "403f0a339523dd098bd5684a3ef5421a84b69f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
