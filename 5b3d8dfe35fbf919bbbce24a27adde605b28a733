@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e36e4ef_2a4fc0d6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-10-05T23:04:03Z",
+      "side": 1,
+      "message": "I\u0027d recommend not adding major changes like this without a fair bit of warning. I defer to echoyang@ to make the call as the area owner.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
