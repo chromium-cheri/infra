@@ -22,6 +22,30 @@
       },
       "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177080b1_7626653c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-05T23:20:36Z",
+      "side": 1,
+      "message": "I made a user group to discuss this change and other future changes with our users.\n\nAnd I\u0027ve put in a request for links to scripts that use `./shivas` so I can check them for bad usage.",
+      "parentUuid": "5e36e4ef_2a4fc0d6",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
