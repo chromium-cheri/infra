@@ -22,6 +22,30 @@
       },
       "revId": "05b3d57cd628ee57937a0d61d918d41fa2129bf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d1e02d_7039feea",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-10-05T18:37:14Z",
+      "side": 1,
+      "message": "it was always optional though we instructed internal users to provide it in the manual, my change made it mandatory for partner users but now I\u0027ll just make it mandatory in general.",
+      "parentUuid": "b83c2673_8e0d0ebb",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "05b3d57cd628ee57937a0d61d918d41fa2129bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
