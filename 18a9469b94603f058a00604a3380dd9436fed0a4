@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e907933_1def9cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-05T07:16:11Z",
+      "side": 1,
+      "message": "@philwo@chromium.org Do you want to land your refactoring CL first? or I can change the autoninja.py to land this ninja_log CL?",
+      "parentUuid": "f7ebcda5_2e50d756",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b67488f_e20b8d89",
