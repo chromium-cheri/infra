@@ -170,6 +170,7 @@ type shivasAddDUT struct {
 	pools                    []string
 	rpm                      string
 	rpmOutlet                string
+	hive                     string
 
 	ignoreUFS        bool
 	deployTags       []string
@@ -222,6 +223,7 @@ func registerAddShivasFlags(c *addDUT) {
 	// Asset location fields
 	c.Flags.StringVar(&c.zone, "zone", site.GetUFSZone(), "Zone that the asset is in. "+cmdhelp.ZoneFilterHelpText)
 	c.Flags.StringVar(&c.rack, "rack", "", "Rack that the asset is in.")
+	c.Flags.StringVar(&c.hive, "hive", "", "Hive or Satlab name that the DUT belongs to. Skip if you are adding DUT to local Satlab. Example: satlab-abc123")
 
 	// DUT/MachineLSE common fields
 	c.Flags.StringVar(&c.hostname, "name", "", "hostname of the DUT.")
