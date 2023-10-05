@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "027adc66_e20edadf",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-05T06:20:00Z",
+      "side": 1,
+      "message": "I added handling this in another file.",
+      "parentUuid": "f088c199_15f6cd0b",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "3304d4d0536479fc4909916b2372f62adc7703e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb07d418_869ec702",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5a79a5_21e95da0",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-05T06:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb07d418_869ec702",
+      "range": {
+        "startLine": 322,
+        "startChar": 44,
+        "endLine": 322,
+        "endChar": 45
+      },
+      "revId": "3304d4d0536479fc4909916b2372f62adc7703e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e5638d_6c47531f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-05T06:09:26Z",
       "side": 1,
       "message": "Add this to bug label in description?",
+      "range": {
+        "startLine": 380,
+        "startChar": 14,
+        "endLine": 380,
+        "endChar": 23
+      },
+      "revId": "3304d4d0536479fc4909916b2372f62adc7703e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93fed8b_1fd58e1c",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-05T06:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e5638d_6c47531f",
       "range": {
         "startLine": 380,
         "startChar": 14,
