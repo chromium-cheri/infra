@@ -22,6 +22,30 @@
       },
       "revId": "86a93ada572078475edb0f54c0bec517be3bfe53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe868a0_690be38d",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2023-10-06T18:15:24Z",
+      "side": 0,
+      "message": "cronent_package_android is not a visible build target. It is built when the \"all\" target is being compiled and is_cronet_build is set to true. I recently found out we can compile cronet_package_android by compiling the cronet_package build target and the platform is set to android. Also when I try to compile cronet_package_android by compiling \"all\", the compilation fails. The compilation succeeds when I compile cronet_package.",
+      "parentUuid": "75a8dd7e_0fc3989a",
+      "range": {
+        "startLine": 265,
+        "startChar": 37,
+        "endLine": 265,
+        "endChar": 59
+      },
+      "revId": "86a93ada572078475edb0f54c0bec517be3bfe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
