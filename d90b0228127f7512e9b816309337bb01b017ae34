@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23e1f87c_94ee5f80",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-06T19:55:27Z",
+      "side": 1,
+      "message": "I did. There seems to be dependent errors between protos on my machine. Trying on another one.",
+      "parentUuid": "b64f1c95_fb60227e",
+      "revId": "d90b0228127f7512e9b816309337bb01b017ae34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "651bbeb8_8ea441da",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 2
