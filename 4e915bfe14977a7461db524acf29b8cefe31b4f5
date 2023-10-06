@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c8c116_ba5e133b",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-10-06T16:20:28Z",
+      "side": 1,
+      "message": "Might be time to handle PATH additions more generically rather than duplicating this dance everywhere.\n\nAlso maybe this could be unconditional? I\u0027m getting worried about all the if statements proliferating.",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a794d1a6_191f8fd5",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-10-06T16:20:28Z",
+      "side": 1,
+      "message": "FWIW I\u0027ve started to think we should just dump everything in tools/. Then we don\u0027t have to mess with PATH at all...",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
