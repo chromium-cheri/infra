@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c168b2_9c8ba11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-06T15:53:54Z",
+      "side": 1,
+      "message": "Next time use `git cl issue` to point the upstream to this cl so we can preserve the previous comments/revisions",
+      "revId": "194180e642161b7710b0f728207e60e7ac44d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de90a254_6ae0cec0",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryToolbar.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-06T15:53:54Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "revId": "194180e642161b7710b0f728207e60e7ac44d8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
