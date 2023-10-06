@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1565194_7e7e1c6f",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-10-06T16:46:40Z",
+      "side": 1,
+      "message": "At least I\u0027m consistent, I guess.\n\nmisc/wasm is for both, right? Of course node won\u0027t be, but I was kinda hoping to get rid of it per the other suggestion :)\n\nEither way this can all be figured out later, I at least will have a clearer perspective by then.",
+      "parentUuid": "ac624f29_00c6f1bd",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a794d1a6_191f8fd5",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I am a little worried about possible conflicts. The node package isn\u0027t just binaries in bin, it has other folders and files.",
       "parentUuid": "a794d1a6_191f8fd5",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b49b09_9a09296f",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-10-06T16:46:40Z",
+      "side": 1,
+      "message": "I\u0027d assume that all of this stuff can be installed to /usr, and so it better not be conflict prone. Looking at the file list that seems mostly true, though that README.md is a little suspect. Shrug.",
+      "parentUuid": "85fa6f5a_d71e64aa",
       "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
