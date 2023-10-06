@@ -7,6 +7,7 @@ package cli
 
 import (
 	"flag"
+	"infra/cros/cmd/ctpv2/executions"
 
 	"log"
 	"strings"
@@ -20,7 +21,10 @@ type CLICommand struct {
 
 type argsStruct struct {
 	// Common input params.
-	inputPath string
+	logPath        string
+	inputPath      string
+	ctrCipdVersion string
+	dockerKeyFile  string
 }
 
 func NewCLICommand() *CLICommand {
@@ -42,7 +46,10 @@ func (cc *CLICommand) Name() string {
 func (cc *CLICommand) Init(args []string) error {
 	a := argsStruct{}
 	cc.args = &a
+	cc.flagSet.StringVar(&a.logPath, "log-path", "/tmp", "specify the path to build logs")
 	cc.flagSet.StringVar(&a.inputPath, "input", "/tmp/test/ctp2Request", "specify the ctp2 request json input file")
+	cc.flagSet.StringVar(&a.ctrCipdVersion, "ctr-version", "prod", "specify the cipd label for cros-tool-runner")
+	cc.flagSet.StringVar(&a.dockerKeyFile, "docker-key", "None", "specify the docker key file location")
 
 	err := cc.flagSet.Parse(args)
 	if err != nil {
@@ -54,8 +61,8 @@ func (cc *CLICommand) Init(args []string) error {
 
 // Run runs the commands to publish test results
 func (cc *CLICommand) Run() error {
-	log.Printf("Running CLI Mode: %s", cc.args.inputPath)
-	// TODO: implement local execution flow
-	//_, err := internal.Execute(cc.args.inputPath, false)
+	log.Printf("Running CLI Mode: %s %s %s", cc.args.ctrCipdVersion, cc.args.inputPath, cc.args.dockerKeyFile)
+	executions.LocalBuildExecution(cc.args.logPath, cc.args.inputPath, cc.args.ctrCipdVersion, cc.args.dockerKeyFile)
+
 	return nil
 }

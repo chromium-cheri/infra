@@ -16,7 +16,7 @@ import (
 
 // FetchImageData fetches container image metadata from provided gcs path
 func FetchImageData(ctx context.Context, board string, gcsPath string) (map[string]*api.ContainerImageInfo, error) {
-	gsutil := exec.CommandContext(ctx, "gsutil", "ls", "-l", gcsPath)
+	gsutil := exec.CommandContext(ctx, "gsutil", "ls", "-l", gcsPath+"/metadata")
 	sort := exec.CommandContext(ctx, "sort", "-k", "2")
 
 	gPipe, err := gsutil.StdoutPipe()
@@ -34,7 +34,7 @@ func FetchImageData(ctx context.Context, board string, gcsPath string) (map[stri
 		return nil, err
 	}
 
-	regContainerEx := regexp.MustCompile(`gs://.*.jsonpb`)
+	regContainerEx := regexp.MustCompile(`gs://.*containers.jsonpb`)
 	containerImages := regContainerEx.FindAllStringSubmatch(string(imageDataRaw), -1)
 
 	if len(containerImages) == 0 {

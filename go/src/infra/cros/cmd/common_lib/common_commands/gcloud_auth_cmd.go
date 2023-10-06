@@ -85,6 +85,10 @@ func (cmd *GcloudAuthCmd) extractDepsFromFilterStateKeeper(
 		return fmt.Errorf("Cmd %q missing dependency: DockerKeyFileLocation", cmd.GetCommandType())
 	}
 	cmd.DockerKeyFileLocation = sk.DockerKeyFileLocation
+	if cmd.DockerKeyFileLocation == "None" {
+		logging.Infof(ctx, "Warning: cmd %q missing non-critical dependency: DockerKeyFileLocation", cmd.GetCommandType())
+		cmd.DockerKeyFileLocation = ""
+	}
 
 	return nil
 }

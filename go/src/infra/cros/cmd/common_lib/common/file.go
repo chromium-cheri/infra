@@ -24,6 +24,8 @@ import (
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 var GlobalTempDir = os.Getenv("TEMPDIR")
@@ -364,4 +366,22 @@ func LocateFile(candidates []string) (string, error) {
 		}
 	}
 	return "", fmt.Errorf("failed to locate file from all candidates %v", candidates)
+}
+
+// UnmarshalProtoFromJsonFile should be given a json file path and the desired
+// proto message, and it will read and unmarshal to the proto.
+func UnmarshalProtoFromJsonFile(ctx context.Context, filePath string, proto protoreflect.ProtoMessage) error {
+	if err := CheckIfFileExists(filePath); err != nil {
+		return errors.Annotate(err, "Could not find file at: %s", filePath).Err()
+	}
+
+	json_bytes, err := os.ReadFile(filePath)
+	if err != nil {
+		return errors.Annotate(err, "Failed to read file, %s: %s", filePath, err).Err()
+	}
+
+	if err := protojson.Unmarshal(json_bytes, proto); err != nil {
+		return errors.Annotate(err, "Failed to unmarshal %s: %s", filePath, err).Err()
+	}
+	return nil
 }
