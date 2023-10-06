@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac624f29_00c6f1bd",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-06T16:31:18Z",
+      "side": 1,
+      "message": "Sure, I can simplify the path additions after also taking care of GOOS\u003dwasip1. I\u0027d rather not worry about it too much before because I want to first confirm that the cipd path is even viable.\n\nFor doing this unconditionally, it\u0027s certainly possible (that was what I started with in [crrev.com/c/4885539](https://chromium-review.googlesource.com/c/infra/infra/+/4885539/comments/e97b1abc_7074112f)), but I\u0027m not sure it\u0027s better? It seems better to make it more obvious these are the js/wasm-specific extra dependencies. The js/wasip1 ones will be different. All other ports can be successfully tested without GOROOT/misc/wasm in PATH, so it\u0027s nice to confirm that\u0027s actually the case here. I\u0027m open to changing it but prefer to leave it for now; let me know what you think.",
+      "parentUuid": "e6c8c116_ba5e133b",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a794d1a6_191f8fd5",
         "filename": "go/src/infra/experimental/golangbuild/tools.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-06T16:20:28Z",
       "side": 1,
       "message": "FWIW I\u0027ve started to think we should just dump everything in tools/. Then we don\u0027t have to mess with PATH at all...",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fa6f5a_d71e64aa",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-06T16:31:18Z",
+      "side": 1,
+      "message": "I am a little worried about possible conflicts. The node package isn\u0027t just binaries in bin, it has other folders and files.",
+      "parentUuid": "a794d1a6_191f8fd5",
       "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
