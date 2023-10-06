@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a8dd7e_0fc3989a",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-10-06T18:04:24Z",
+      "side": 0,
+      "message": "This comment is mentioning `cronet_package_android` target instead of `cronet_package`. Was the comment out of date? Or the comment was not related to this change?",
+      "range": {
+        "startLine": 265,
+        "startChar": 37,
+        "endLine": 265,
+        "endChar": 59
+      },
+      "revId": "86a93ada572078475edb0f54c0bec517be3bfe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
