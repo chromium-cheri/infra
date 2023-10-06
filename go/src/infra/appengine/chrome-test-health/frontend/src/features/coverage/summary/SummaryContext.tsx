@@ -117,7 +117,7 @@ export const SummaryContextProvider = (props: SummaryContextProviderProps) => {
 
   const LUCI_PROJECT = 'chromium';
   const MODIFIER_ID = '0';
-
+  
   const [host, setHost] = useState('');
   const [project, setProject] = useState('');
   const [gitilesRef, setGitilesRef] = useState('');
