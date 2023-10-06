@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2cd57f_e5308eed",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-10-06T20:53:26Z",
+      "side": 1,
+      "message": "Ah I see. Then that\u0027s ok. Better to keep the naming consistent in the tool.",
+      "parentUuid": "3c28553b_11191d75",
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be953ad_38e1ff80",
