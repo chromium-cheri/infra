@@ -16,6 +16,24 @@
       "message": "I think you wang use `\"screebo4es\": \"screebo4es\"` in here as the board name in b/295697592 is actually `screebo4es`.",
       "revId": "7a5a4bb98d382b4ad7855e8e77769d7c244820bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e23646_8253ddc3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-06T21:40:57Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4919818 to address comment",
+      "parentUuid": "e1cc5e13_6ffd2e27",
+      "revId": "7a5a4bb98d382b4ad7855e8e77769d7c244820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
