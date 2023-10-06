@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cc5e13_6ffd2e27",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-06T18:46:01Z",
+      "side": 1,
+      "message": "I think you wang use `\"screebo4es\": \"screebo4es\"` in here as the board name in b/295697592 is actually `screebo4es`.",
+      "revId": "7a5a4bb98d382b4ad7855e8e77769d7c244820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
