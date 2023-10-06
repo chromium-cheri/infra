@@ -34,6 +34,24 @@
       "parentUuid": "60e2c146_e8620858",
       "revId": "d11d772e4866c0be291146fd20582d80adccb72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa07452_89bc5bf9",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-10-06T18:55:05Z",
+      "side": 1,
+      "message": "As in, -test was initially for individual test execution. Wondering why we\u0027re using tests [] string for it now. Do we expect users to run multiple tests this way?",
+      "parentUuid": "645c9940_c8a15d82",
+      "revId": "d11d772e4866c0be291146fd20582d80adccb72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
