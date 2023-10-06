@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "636a0600_960e0a1e",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/tunnel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-06T07:05:24Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be changed in foreseeable future. We can scale up the bastion VM if it becomes the bottleneck in the connection without recreation. It can go up to 100Gbps in bandwidth.",
+      "parentUuid": "9413c9ef_b0d91131",
+      "revId": "6b90d0f5aaaf5f6b1beee7d8c54b2580f9620847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46b0903_dc1d01ea",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-05T21:43:03Z",
       "side": 1,
       "message": "What does this do / ensure?",
+      "revId": "6b90d0f5aaaf5f6b1beee7d8c54b2580f9620847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98608688_065ca39f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/tunnel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-06T07:05:24Z",
+      "side": 1,
+      "message": "This makes sure that `corp-ssh-helper` is successfully started. It takes about 0.5 second to check corp ssh certificate (from `gcert`). 3 seconds should be safe. Added comments.",
+      "parentUuid": "b46b0903_dc1d01ea",
       "revId": "6b90d0f5aaaf5f6b1beee7d8c54b2580f9620847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
