@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac1c401_143489be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2023-10-06T17:55:05Z",
+      "side": 1,
+      "message": "Hi Chan\n\nThis CL updates the compile target for the codesearch bot. It changes it to cronet_package. PTAL.\n\nBest Regards\nRakib Hasan",
+      "revId": "4bf88001d9737d2abf2322f1024b64240ed558b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
