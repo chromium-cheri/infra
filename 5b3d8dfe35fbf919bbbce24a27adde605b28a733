@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c062db29_0ed6ad4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-06T20:02:50Z",
+      "side": 1,
+      "message": "Running the latest dev version of shivas again prod can run into issues when the dev environment has proto updates that are not present in prod.\n\nThat said, we could consider for the sake of this (hopefully) one-time breaking change.",
+      "parentUuid": "458e56cf_1e605f3f",
+      "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e36e4ef_2a4fc0d6",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I made a user group to discuss this change and other future changes with our users.\n\nAnd I\u0027ve put in a request for links to scripts that use `./shivas` so I can check them for bad usage.",
       "parentUuid": "5e36e4ef_2a4fc0d6",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50a04d0_7562a13c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-06T20:02:50Z",
+      "side": 1,
+      "message": "Seems okay. Since this may be breaking, can we try announcing early + pushing soon after merge so we don\u0027t develop a backlog on top?",
+      "parentUuid": "177080b1_7626653c",
       "range": {
         "startLine": 230,
         "startChar": 0,
