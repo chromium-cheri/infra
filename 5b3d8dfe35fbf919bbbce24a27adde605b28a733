@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458e56cf_1e605f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-10-06T19:16:31Z",
+      "side": 1,
+      "message": "It appears that changes to shivas are auto rolled to its latest pkg in CIPD with manual promotion to stable. Anyone that cares enough will catch issues in latest prior to them going to stable. If you communicate the change that are currently in latest and when you plan to promote a set of them to stable, then you should be find to make changes to shivas.\n\nSorry if im just reiterating the existing release process for shivas.",
+      "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e36e4ef_2a4fc0d6",
