@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c4853b_3b024d02",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-06T23:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e6cd00_5c3f2566",
+      "range": {
+        "startLine": 129,
+        "startChar": 50,
+        "endLine": 129,
+        "endChar": 56
+      },
+      "revId": "8b7f109789346cae0174b54a9da1e563f3075a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74384692_cce143bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-06T22:40:53Z",
       "side": 1,
       "message": "Should this be `tabletModelSuffix`?",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "8b7f109789346cae0174b54a9da1e563f3075a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecf15c9_f14100bc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-06T23:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74384692_cce143bf",
       "range": {
         "startLine": 130,
         "startChar": 6,
