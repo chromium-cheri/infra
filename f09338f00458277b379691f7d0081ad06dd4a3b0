@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fe543d_8642103d",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-06T07:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd4bbac_53814a34",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abef0510_5d607e3f",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c28553b_11191d75",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-06T07:04:17Z",
+      "side": 1,
+      "message": "Crosfleet for DUT also uses `lease` and `leases`:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/crosfleet/internal/dut/;drc\u003deb5e7465c217a49ca28fa2621e957fa6185d9fbb\n\nI think using `leases` here matches user expectation better. They will use the same sets of commands for both DUT and VM. WDYT?",
+      "parentUuid": "abef0510_5d607e3f",
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6be953ad_38e1ff80",
         "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
         "patchSetId": 1
@@ -54,6 +96,24 @@
       "writtenOn": "2023-10-05T21:15:46Z",
       "side": 1,
       "message": "`client.LocalConfig()` only works with local deployment. Might want to consider something like [this](https://chromium.googlesource.com/infra/infra.git/+/refs/heads/main/go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser.go#37).",
+      "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efa9573_2b7ed698",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/leases.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1368301
+      },
+      "writtenOn": "2023-10-06T07:04:17Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll add a flag to switch environment in a follow-up CL to all commands since this series is still WIP.",
+      "parentUuid": "6be953ad_38e1ff80",
       "revId": "f09338f00458277b379691f7d0081ad06dd4a3b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
