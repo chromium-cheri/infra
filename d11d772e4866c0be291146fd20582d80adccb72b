@@ -16,6 +16,24 @@
       "message": "this fixes the immediate problem but i think a better fix might be:\n- make this check `else if c.Tests !\u003d nil`\n- when constructing the `Run` object in `run_suite_cmd.go` (https://chromium.googlesource.com/infra/infra.git/+/main/go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go#61) only create a non-nil value for `Tests` if there is user input\n\nWhy I prefer that\n- With the logic in this CL, if I submit `[]string{}` or `nil` as `c.Tests`, there will be a null pointer exception, which could cause a similar bug in the future (I would have to pay close attention to submit `[]string{\"\"}`\n- It makes our checks more consistent- now we are always looking for non-zero values for `c.Suite`, `c.Testplan`, `c.Tests`. suite, testplan are strings, so the zero value is `\"\"`, while the zero value for `c.Tests` is nil (https://yourbasic.org/golang/default-zero-value/)",
       "revId": "d11d772e4866c0be291146fd20582d80adccb72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645c9940_c8a15d82",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-10-06T18:44:29Z",
+      "side": 1,
+      "message": "Makes sense, wondering why we support Tests at all",
+      "parentUuid": "60e2c146_e8620858",
+      "revId": "d11d772e4866c0be291146fd20582d80adccb72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
