@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7434a3e_09aaf12a",
+        "filename": "go/src/infra/build/siso/build/tree_input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-06T04:23:42Z",
+      "side": 1,
+      "message": "nit: would be good to have the same reference link with the one in fs.go.",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "017d9b125ae1e86169f9145b36251234fa9338d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
