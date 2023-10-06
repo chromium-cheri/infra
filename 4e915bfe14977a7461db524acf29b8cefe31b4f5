@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d19d08d_12a91fdb",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-06T16:59:13Z",
+      "side": 1,
+      "message": "Yep, SG.",
+      "parentUuid": "c1565194_7e7e1c6f",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a794d1a6_191f8fd5",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I\u0027d assume that all of this stuff can be installed to /usr, and so it better not be conflict prone. Looking at the file list that seems mostly true, though that README.md is a little suspect. Shrug.",
       "parentUuid": "85fa6f5a_d71e64aa",
+      "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6c805f_5c3a8b66",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-06T16:59:13Z",
+      "side": 1,
+      "message": "At least on my computer, node is installed in a node-specific directory, and only a symlink to the binaries are in /usr-equivalent dir.\n\nFor simpler binary-only packages I\u0027ll aim to put them in tools/bin by default, but for multi-file ones, if something goes weird, I\u0027d rather not have to manually verify it\u0027s not due to accidental overlap. If it\u0027s worthwhile, it\u0027ll be easier to simplify this once all the pieces are in place.",
+      "parentUuid": "53b49b09_9a09296f",
       "revId": "4e915bfe14977a7461db524acf29b8cefe31b4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
