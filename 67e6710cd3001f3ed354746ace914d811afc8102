@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff6331c_78e6751f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-09T15:10:02Z",
+      "side": 1,
+      "message": "should render loading screen when isLoading is true",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 54
+      },
+      "revId": "67e6710cd3001f3ed354746ace914d811afc8102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6a29c4_754abdde",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-09T15:10:02Z",
+      "side": 1,
+      "message": "Comment what these colors are and simplify the if statements\n```\n if (percentage \u003c 50) {\n    return \u0027#FC8D7E\u0027; // Red\n  } else if (percentage \u003c 70) {\n    return \u0027#FAC687\u0027; // Blue\n  } else if (percentage \u003c 90) {\n    return \u0027#F5F57D\u0027; // Green\n  } else if (percentage \u003e\u003d 90) {\n    return \u0027#A6F5A6\u0027;\n```\n\nAlso it\u0027s impossible to return white here given that we have an actual number? So last if statement can just be an else.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "67e6710cd3001f3ed354746ace914d811afc8102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82c3a0e_14bb0029",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-09T15:10:02Z",
+      "side": 1,
+      "message": "Do we want to default to 100% covered if there is no data? Or should we display `-`?\n\nI think it\u0027s more intuitive to notify the user that there\u0027s no data somehow but it\u0027s up to you on how you want to handle it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "67e6710cd3001f3ed354746ace914d811afc8102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
