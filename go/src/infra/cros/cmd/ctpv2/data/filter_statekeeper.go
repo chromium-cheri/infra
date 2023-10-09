@@ -12,6 +12,7 @@ import (
 
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/luciexe/build"
 )
 
 // PreLocalTestStateKeeper represents all the data pre local test execution flow requires.
@@ -23,6 +24,9 @@ type FilterStateKeeper struct {
 	InitialInternalTestPlan *testapi.InternalTestplan
 	TestPlanStates          []*testapi.InternalTestplan
 
+	// Build related
+	BuildState *build.State
+
 	// Container info queue
 	ContainerInfoQueue *list.List
 
@@ -33,5 +37,5 @@ type FilterStateKeeper struct {
 	Ctr                   *crostoolrunner.CrosToolRunner
 	DockerKeyFileLocation string
 
-	MiddleOut []*TrRequest
+	MiddledOutResp *MiddleOutResponse
 }
