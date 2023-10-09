@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a0b7b0_a9f901d0",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-09T21:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff6331c_78e6751f",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 54
+      },
+      "revId": "67e6710cd3001f3ed354746ace914d811afc8102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf6a29c4_754abdde",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679e1741_887a15ce",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-09T21:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6a29c4_754abdde",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "67e6710cd3001f3ed354746ace914d811afc8102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f82c3a0e_14bb0029",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-09T15:10:02Z",
       "side": 1,
       "message": "Do we want to default to 100% covered if there is no data? Or should we display `-`?\n\nI think it\u0027s more intuitive to notify the user that there\u0027s no data somehow but it\u0027s up to you on how you want to handle it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "67e6710cd3001f3ed354746ace914d811afc8102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa56d9d7_ce7a3af3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-09T21:52:57Z",
+      "side": 1,
+      "message": "I believe there are 2 different things in this:\n\n1) Where metric data is missing. It makes sense to show a hyphen for this.\n2) The covered/total is 0/0 which is undefined but practically it\u0027s 100% covered.\n\nChanged the code to handle this.",
+      "parentUuid": "f82c3a0e_14bb0029",
       "range": {
         "startLine": 49,
         "startChar": 0,
