@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb551fe_1b6c5de8",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-10T16:48:05Z",
+      "side": 1,
+      "message": "Couldn\u0027t we just add components to the list of supported params in GetCoverageSummary() as an optional arg and return summaries for those components if provided?\n\nI don\u0027t see the need to create an entire additional API call for this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "5431ee24938057964044751486a16d0ca0b474b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
