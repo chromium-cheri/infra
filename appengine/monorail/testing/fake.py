@@ -1271,8 +1271,7 @@ class ConfigService(object):
       return None
     return 'label_%d_%d' % (project_id, label_id)
 
-  def LookupLabelID(
-      self, cnxn, project_id, label, autocreate=True, case_sensitive=False):
+  def LookupLabelID(self, cnxn, project_id, label, autocreate=True):
     if label in self.label_to_id:
       return self.label_to_id[label]
     # TODO: The condition here is specifically added to return 'None' and
