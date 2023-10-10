@@ -297,9 +297,9 @@ def ValidateLabels(cnxn, services, project_id, labels, ezt_errors=None):
   """
   if settings.unit_test_mode or project_id in settings.label_freeze_project_ids:
     new_labels = [
-        l for l in labels if services.config.LookupLabelID(
-            cnxn, project_id, l, autocreate=False, case_sensitive=True) is None
-        and not settings.is_label_allowed(l)
+        l for l in labels
+        if services.config.LookupLabelID(cnxn, project_id, l, autocreate=False)
+        is None and not settings.is_label_allowed(l)
     ]
     if len(new_labels) > 0:
       err_msg = (
