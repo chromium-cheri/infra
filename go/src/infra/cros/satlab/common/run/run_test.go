@@ -75,7 +75,15 @@ func TestRun(t *testing.T) {
 	}
 }
 
-var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{})
+var ignoreOpts = cmpopts.IgnoreUnexported(
+	auth.Options{},
+	buildbucketpb.BuilderID{},
+	test_platform.Request_TestPlan{},
+	test_platform.Request_Suite{},
+	test_platform.Request_Test{},
+	test_platform.Request_Test_Autotest{},
+	test_platform.Request_Params_ResultsUploadConfig{},
+)
 
 // TestCreateCTPBuilder tests the CTPBuilder struct contains the correct fields
 // given an input command.
@@ -183,6 +191,35 @@ func TestCreateCTPBuilder(t *testing.T) {
 				ImageBucket: "chromeos-image-archive",
 				Model:       "gumboz",
 				TestPlan:    builder.TestPlanForSuites([]string{"rlz"}),
+			},
+		},
+		{
+			&Run{ // suite run with dims
+				Suite:     "rlz",
+				Board:     "zork",
+				Model:     "gumboz",
+				Milestone: "111",
+				Build:     "15329.6.0",
+				ResultsUploadConfig: &test_platform.Request_Params_ResultsUploadConfig{
+					Mode: test_platform.Request_Params_ResultsUploadConfig_TEST_RESULTS_VISIBILITY_CUSTOM_REALM,
+				},
+			},
+			&builder.CTPBuilder{
+				AuthOptions: &site.DefaultAuthOptions,
+				Board:       "zork",
+				BuilderID: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "cros_test_platform",
+					Builder: "cros_test_platform",
+				},
+				Dimensions:  map[string]string{},
+				Image:       "zork-release/R111-15329.6.0",
+				ImageBucket: "chromeos-image-archive",
+				Model:       "gumboz",
+				TestPlan:    builder.TestPlanForSuites([]string{"rlz"}),
+				ResultsUploadConfig: &test_platform.Request_Params_ResultsUploadConfig{
+					Mode: test_platform.Request_Params_ResultsUploadConfig_TEST_RESULTS_VISIBILITY_CUSTOM_REALM,
+				},
 			},
 		},
 	}

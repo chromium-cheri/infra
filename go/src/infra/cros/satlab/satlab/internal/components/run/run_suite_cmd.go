@@ -13,6 +13,7 @@ import (
 
 	"infra/cmdsupport/cmdlib"
 	common_run "infra/cros/satlab/common/run"
+	"infra/cros/satlab/common/site"
 )
 
 // RunCmd is the implementation of the "satlab run" command.
@@ -50,6 +51,15 @@ func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env)
 // InnerRun is the implementation of the run command.
 func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env subcommands.Env) error {
 	ctx := context.Background()
+
+	r := c.createRun()
+	buildLink, err := r.TriggerRun(ctx)
+	fmt.Printf("\n\n-- BUILD LINK --\n%s\n\n", buildLink)
+	return err
+}
+
+// create configs passed to trigger the run
+func (c *run) createRun() *common_run.Run {
 	var tests []string
 	if c.test != "" {
 		tests = append(tests, c.test)
@@ -72,9 +82,15 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		Local:         c.local,
 		AddedDims:     c.addedDims,
 	}
-	buildLink, err := r.TriggerRun(ctx)
-	fmt.Printf("\n\n-- BUILD LINK --\n%s\n\n", buildLink)
-	return err
+
+	// by default publish partner results privately
+	if site.IsPartner() {
+		if !c.public {
+			r.ResultsUploadConfig = site.PrivateRealmConfig()
+		}
+	}
+
+	return r
 }
 
 func (c *run) validateArgs() error {

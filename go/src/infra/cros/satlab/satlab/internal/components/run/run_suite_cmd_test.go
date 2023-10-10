@@ -5,6 +5,13 @@ package run
 
 import (
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+
+	common_run "infra/cros/satlab/common/run"
+	"infra/cros/satlab/common/site"
 )
 
 func TestValidateArgs(t *testing.T) {
@@ -106,6 +113,66 @@ func TestValidateArgs(t *testing.T) {
 		err := tc.inputCommand.validateArgs()
 		if err == nil {
 			t.Errorf("Expected command to error")
+		}
+	}
+}
+
+// TestCreateRun tests that we appropriately parse the input to create a run
+// object.
+func TestCreateRun(t *testing.T) {
+	type test struct {
+		name         string
+		inputCommand *run
+		env          map[string]string
+		expected     *common_run.Run
+	}
+
+	tests := []test{
+		{
+			name: "partner private sets result config",
+			inputCommand: &run{
+				runFlags{
+					public: false,
+				},
+			},
+			// partner
+			env: map[string]string{site.UFSNamespaceEnv: "os-partner"},
+			expected: &common_run.Run{
+				ResultsUploadConfig: site.PrivateRealmConfig(),
+			},
+		},
+		{
+			name: "partner public doesn't set results config",
+			inputCommand: &run{
+				runFlags{
+					public: true,
+				},
+			},
+			// partner
+			env:      map[string]string{site.UFSNamespaceEnv: "os-partner"},
+			expected: &common_run.Run{},
+		},
+		{
+			name: "internal users don't set results config",
+			inputCommand: &run{
+				runFlags{
+					public: false,
+				},
+			},
+			// internal
+			env:      map[string]string{site.UFSNamespaceEnv: "os"},
+			expected: &common_run.Run{},
+		},
+	}
+
+	for _, tc := range tests {
+		for k, v := range tc.env {
+			t.Setenv(k, v)
+		}
+
+		got := tc.inputCommand.createRun()
+		if diff := cmp.Diff(got, tc.expected, cmpopts.IgnoreUnexported(test_platform.Request_Params_ResultsUploadConfig{})); diff != "" {
+			t.Errorf("diff in run cfg: %s", diff)
 		}
 	}
 }

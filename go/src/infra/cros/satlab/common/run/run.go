@@ -48,7 +48,8 @@ type Run struct {
 	CFT           bool
 	Local         bool
 	// Any configs related to results upload for this test run.
-	AddedDims map[string]string
+	AddedDims           map[string]string
+	ResultsUploadConfig *test_platform.Request_Params_ResultsUploadConfig
 }
 
 // TriggerRun triggers the Run with the given information
@@ -105,16 +106,17 @@ func (c *Run) createCTPBuilder(ctx context.Context) (*builder.CTPBuilder, error)
 		c.Image = fmt.Sprintf("%s-release/R%s-%s", c.Board, c.Milestone, c.Build)
 	}
 	bbClient := &builder.CTPBuilder{
-		Image:       c.Image,
-		Board:       c.Board,
-		Model:       c.Model,
-		Pool:        c.Pool,
-		CFT:         c.CFT,
-		TestPlan:    tp,
-		BuilderID:   builderId,
-		Dimensions:  dims,
-		ImageBucket: site.GetGCSImageBucket(),
-		AuthOptions: &site.DefaultAuthOptions,
+		Image:               c.Image,
+		Board:               c.Board,
+		Model:               c.Model,
+		Pool:                c.Pool,
+		CFT:                 c.CFT,
+		TestPlan:            tp,
+		BuilderID:           builderId,
+		Dimensions:          dims,
+		ImageBucket:         site.GetGCSImageBucket(),
+		AuthOptions:         &site.DefaultAuthOptions,
+		ResultsUploadConfig: c.ResultsUploadConfig,
 		// TRV2:        true,
 	}
 
