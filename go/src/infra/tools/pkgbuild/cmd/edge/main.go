@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"path"
 	"path/filepath"
 	"time"
 
@@ -20,7 +19,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
-	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/provenance/api/snooperpb/v1"
 	"go.chromium.org/luci/provenance/client"
@@ -107,23 +105,11 @@ func upload(ctx context.Context, experimental bool, pkgs []actions.Package) erro
 		return errors.Annotate(err, "failed to create provenance client").Err()
 	}
 
-	tmp, err := os.MkdirTemp("", "pkgbuild-")
-	if err != nil {
-		return errors.Annotate(err, "failed to create tmp dir").Err()
-	}
-	defer filesystem.RemoveAll(tmp)
-
 	for _, pkg := range pkgs {
 		metadata := pkg.Action.Metadata
 		logging.Infof(ctx, "creating cipd package %s:%s", metadata.Cipd.Name, metadata.Cipd.Version)
 
-		name := metadata.Cipd.Name
-		if experimental {
-			name = path.Join("experimental", name)
-		}
-
-		out := filepath.Join(tmp, pkg.DerivationID+".cipd")
-		Iid, err := createCIPD(name, pkg.Handler.OutputDirectory(), out)
+		result, err := inspectPkg(filepath.Join(pkg.Handler.OutputDirectory(), "cipdpkg", "pkg.cipd"))
 		if err != nil {
 			return errors.Annotate(err, "failed to build cipd package").Err()
 		}
@@ -131,8 +117,8 @@ func upload(ctx context.Context, experimental bool, pkgs []actions.Package) erro
 		// Report package info to server to trigger provenance generation.
 		if _, err := clt.ReportCipd(ctx, &snooperpb.ReportCipdRequest{
 			CipdReport: &snooperpb.CipdReport{
-				PackageName: name,
-				Iid:         Iid,
+				PackageName: result.Result.Package,
+				Iid:         result.Result.InstanceID,
 				EventTs:     timestamppb.New(time.Now()),
 			},
 		}); err != nil {
@@ -144,36 +130,38 @@ func upload(ctx context.Context, experimental bool, pkgs []actions.Package) erro
 	return nil
 }
 
-func createCIPD(name, src, dst string) (Iid string, err error) {
-	resultFile := dst + ".json"
-	cmd := CIPDCommand("pkg-build",
-		"-name", name,
-		"-in", src,
-		"-out", dst,
-		"-json-output", resultFile,
+type cipdOutput struct {
+	Result struct {
+		Package    string
+		InstanceID string `json:"instance_id"`
+	}
+}
+
+func inspectPkg(pkg string) (cipdOutput, error) {
+	f, err := os.CreateTemp("", "pkgbuild-")
+	if err != nil {
+		return cipdOutput{}, err
+	}
+	defer func() {
+		_ = f.Close()
+		_ = os.Remove(f.Name())
+	}()
+
+	cmd := CIPDCommand("pkg-inspect",
+		"-json-output", f.Name(),
+		pkg,
 	)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		return "", err
+		return cipdOutput{}, err
 	}
 
-	f, err := os.Open(resultFile)
-	if err != nil {
-		return "", err
-	}
-	defer f.Close()
-
-	var result struct {
-		Result struct {
-			Package    string
-			InstanceID string `json:"instance_id"`
-		}
-	}
+	var result cipdOutput
 	if err := json.NewDecoder(f).Decode(&result); err != nil {
-		return "", err
+		return cipdOutput{}, err
 	}
 
-	return result.Result.InstanceID, nil
+	return result, nil
 }

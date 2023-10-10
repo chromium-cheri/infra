@@ -142,18 +142,25 @@ func (l *SpecLoader) FromSpec(fullName, buildCipdPlatform, hostCipdPlatform stri
 	if err := create.ParseBuilder(); err != nil {
 		return nil, err
 	}
+	if err := create.ParseVerifier(); err != nil {
+		return nil, err
+	}
 	if err := create.LoadDependencies(buildCipdPlatform, l); err != nil {
 		return nil, err
 	}
 
 	plat := generators.PlatformFromCIPD(hostCipdPlatform)
 
+	cipdName := def.CIPDPath(l.cipdPackagePrefix, hostCipdPlatform)
+
 	env := create.Enviroments.Clone()
 	env.Set("patches", strings.Join(create.Patches, string(os.PathListSeparator)))
 	env.Set("fromSpecInstall", create.Installer)
+	env.Set("fromSpecTest", create.Tester)
 	env.Set("_3PP_DEF", fmt.Sprintf("{{.%s}}", defDerivation.Name))
 	env.Set("_3PP_PLATFORM", hostCipdPlatform)
 	env.Set("_3PP_TOOL_PLATFORM", buildCipdPlatform)
+	env.Set("_3PP_CIPD_NAME", cipdName)
 
 	// TODO: These should be moved to go package
 	env.Set("GOOS", plat.OS())
@@ -165,9 +172,23 @@ func (l *SpecLoader) FromSpec(fullName, buildCipdPlatform, hostCipdPlatform stri
 		Dependencies: append([]generators.Dependency{
 			{Type: generators.DepsBuildHost, Generator: defDerivation},
 			{Type: generators.DepsBuildHost, Generator: l.supportFiles},
+
+			// See https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/verify.py
+			// Ensure cipd & vpython for verify script.
+			{Type: generators.DepsBuildHost, Generator: &generators.CIPDExport{
+				Name: "from_spec_tools",
+				Ensure: ensure.File{
+					PackagesBySubdir: map[string]ensure.PackageSlice{
+						"bin": {
+							{PackageTemplate: path.Join("infra/tools/cipd", buildCipdPlatform), UnresolvedVersion: "latest"},
+							{PackageTemplate: path.Join("infra/tools/luci/vpython", buildCipdPlatform), UnresolvedVersion: "latest"},
+						},
+					},
+				},
+			}},
 		}, create.Dependencies...),
 		Env:      env,
-		CIPDName: def.CIPDPath(l.cipdPackagePrefix, hostCipdPlatform),
+		CIPDName: cipdName,
 		Version:  create.Version,
 	}
 
@@ -190,6 +211,7 @@ type createParser struct {
 	Version      string
 	Patches      []string
 	Installer    string
+	Tester       string
 	Dependencies []generators.Dependency
 	Enviroments  environ.Env
 
@@ -387,6 +409,23 @@ func (p *createParser) ParseBuilder() error {
 		return err
 	}
 	p.Installer = string(installer)
+
+	return nil
+}
+
+func (p *createParser) ParseVerifier() error {
+	verify := p.create.GetVerify()
+
+	testArgs := verify.GetTest()
+	if len(testArgs) == 0 {
+		return nil
+	}
+
+	tester, err := json.Marshal(testArgs)
+	if err != nil {
+		return err
+	}
+	p.Tester = string(tester)
 
 	return nil
 }

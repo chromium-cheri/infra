@@ -45,6 +45,29 @@ def build_phase(exe) -> None:
 def install_phase(_) -> None:
   return
 
+
+def dist_phase(exe) -> None:
+  import os
+
+  exe.execute_cmd('cipd', 'pkg-build',
+      '-in', exe.env['out'],
+      '-out', os.path.join(exe.env['out'], 'cipdpkg', 'pkg.cipd'),
+      '-name', exe.env['_3PP_CIPD_NAME'],
+  )
+
+
+def dist_check_phase(exe) -> None:
+  import json
+  import os
+  import shutil
+
+  args = json.loads(exe.env['fromSpecTest'])
+  _, ext = os.path.splitext(args[0])
+  args.insert(0, 'python3' if ext == 'py' else 'bash')
+
+  exe.execute_cmd(args)
+
+
 #############################################################################
 # Hooks
 #############################################################################
