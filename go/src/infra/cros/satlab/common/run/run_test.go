@@ -75,7 +75,15 @@ func TestRun(t *testing.T) {
 	}
 }
 
-var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{})
+var ignoreOpts = cmpopts.IgnoreUnexported(
+	auth.Options{},
+	buildbucketpb.BuilderID{},
+	test_platform.Request_TestPlan{},
+	test_platform.Request_Suite{},
+	test_platform.Request_Test{},
+	test_platform.Request_Test_Autotest{},
+	test_platform.Request_Params_ResultsUploadConfig{},
+)
 
 // TestCreateCTPBuilder tests the CTPBuilder struct contains the correct fields
 // given an input command.

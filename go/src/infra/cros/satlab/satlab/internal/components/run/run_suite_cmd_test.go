@@ -5,6 +5,11 @@ package run
 
 import (
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+
+	common_run "infra/cros/satlab/common/run"
+	"infra/cros/satlab/common/site"
 )
 
 func TestValidateArgs(t *testing.T) {
@@ -106,6 +111,54 @@ func TestValidateArgs(t *testing.T) {
 		err := tc.inputCommand.validateArgs()
 		if err == nil {
 			t.Errorf("Expected command to error")
+		}
+	}
+}
+
+// TestCreateRun tests that we appropriately parse the input to create a run
+// object.
+func TestCreateRun(t *testing.T) {
+	type test struct {
+		name         string
+		inputCommand *run
+		env          map[string]string
+		expected     *common_run.Run
+	}
+
+	tests := []test{
+		{
+			name: "basic command translates correctly",
+			inputCommand: &run{
+				runFlags{
+					image:     "R111-15329.6.0",
+					model:     "gumboz",
+					board:     "zork",
+					pool:      "eli",
+					suite:     "rlz",
+					addedDims: map[string]string{"foo": "bar"},
+				},
+			},
+			// internal
+			env: map[string]string{site.UFSNamespaceEnv: "os"},
+			expected: &common_run.Run{
+				Image:     "R111-15329.6.0",
+				Model:     "gumboz",
+				Board:     "zork",
+				Pool:      "eli",
+				Suite:     "rlz",
+				AddedDims: map[string]string{"foo": "bar"},
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		for k, v := range tc.env {
+			t.Setenv(k, v)
+		}
+
+		got := tc.inputCommand.createRun()
+		if diff := cmp.Diff(got, tc.expected); diff != "" {
+			t.Errorf("diff in run cfg: %s", diff)
 		}
 	}
 }

@@ -47,8 +47,7 @@ type Run struct {
 	SatlabId      string
 	CFT           bool
 	Local         bool
-	// Any configs related to results upload for this test run.
-	AddedDims map[string]string
+	AddedDims     map[string]string
 }
 
 // TriggerRun triggers the Run with the given information
