@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c016fa8d_984dde13",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-10T19:09:38Z",
+      "side": 1,
+      "message": "Fair point. I was in a fix too since it was making the api a little too long in terms of code. But now that you mention, I\u0027m thinking of a better way to deal with it. Maybe we can just loop out on components list or an array of single dir/file path. I believe that way we could save a lot of duplicate code. Lmk what you think.",
+      "parentUuid": "fcb551fe_1b6c5de8",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "5431ee24938057964044751486a16d0ca0b474b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8edba06f_afb92785",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-10T16:49:18Z",
       "side": 1,
       "message": "This is to return all teams? Will we need the capability at some point to return teams for just one user?",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "5431ee24938057964044751486a16d0ca0b474b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744c7e49_3bf07e5e",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-10T19:09:38Z",
+      "side": 1,
+      "message": "For now yes it\u0027ll be all teams. In case we need to return teams specific to a user, I\u0027ll edit the request proto to handle per user team list. As of now I\u0027m unclear on what criteria we\u0027d filter the teams therefore left this req proto empty. Thoughts?",
+      "parentUuid": "8edba06f_afb92785",
       "range": {
         "startLine": 137,
         "startChar": 8,
