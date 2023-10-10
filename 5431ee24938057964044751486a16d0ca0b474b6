@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "825fd8b1_02ab98b0",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-10T19:33:37Z",
+      "side": 1,
+      "message": "See comment below.",
+      "parentUuid": "c016fa8d_984dde13",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "5431ee24938057964044751486a16d0ca0b474b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8edba06f_afb92785",
         "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "For now yes it\u0027ll be all teams. In case we need to return teams specific to a user, I\u0027ll edit the request proto to handle per user team list. As of now I\u0027m unclear on what criteria we\u0027d filter the teams therefore left this req proto empty. Thoughts?",
       "parentUuid": "8edba06f_afb92785",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "5431ee24938057964044751486a16d0ca0b474b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e261ed_c342da57",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-10T19:33:37Z",
+      "side": 1,
+      "message": "It\u0027s probably worth your time to spec these out and consider all the use-cases before hopping to implementation.",
+      "parentUuid": "744c7e49_3bf07e5e",
       "range": {
         "startLine": 137,
         "startChar": 8,
