@@ -341,6 +341,325 @@ func (x *GetCoverageSummaryResponse) GetSummary() *structpb.Struct {
 	return nil
 }
 
+type GetCoverageSummaryByComponentsRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The Gitiles hostname, e.g. "chromium.googlesource.com"
+	GitilesHost string `protobuf:"bytes,1,opt,name=gitiles_host,json=gitilesHost,proto3" json:"gitiles_host,omitempty"`
+	// The Gitiles project name, e.g. "chromium/src"
+	GitilesProject string `protobuf:"bytes,2,opt,name=gitiles_project,json=gitilesProject,proto3" json:"gitiles_project,omitempty"`
+	// The Gitiles ref, e.g. "refs/heads/main"
+	GitilesRef string `protobuf:"bytes,3,opt,name=gitiles_ref,json=gitilesRef,proto3" json:"gitiles_ref,omitempty"`
+	// The commit hash of the revision
+	GitilesRevision string `protobuf:"bytes,4,opt,name=gitiles_revision,json=gitilesRevision,proto3" json:"gitiles_revision,omitempty"`
+	// A list of monorail components
+	Components []string `protobuf:"bytes,5,rep,name=components,proto3" json:"components,omitempty"`
+	// Flag to fetch coverage results for unit tests only.
+	// Defaults to False, which returns all coverage results.
+	UnitTestsOnly bool `protobuf:"varint,6,opt,name=unit_tests_only,json=unitTestsOnly,proto3" json:"unit_tests_only,omitempty"`
+	// Bucket name, e.g. "try". Unique within the project.
+	// Regex: ^[a-z0-9\-_.]{1,100}$
+	// Together with project, defines an ACL.
+	// See https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/builder_common.proto for additional details.
+	Bucket string `protobuf:"bytes,7,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	// Builder name, e.g. "linux-rel". Unique within the bucket.
+	// Regex: ^[a-zA-Z0-9\-_.\(\) ]{1,128}$
+	// See https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/builder_common.proto for additional details.
+	Builder string `protobuf:"bytes,8,opt,name=builder,proto3" json:"builder,omitempty"`
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) Reset() {
+	*x = GetCoverageSummaryByComponentsRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCoverageSummaryByComponentsRequest) ProtoMessage() {}
+
+func (x *GetCoverageSummaryByComponentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCoverageSummaryByComponentsRequest.ProtoReflect.Descriptor instead.
+func (*GetCoverageSummaryByComponentsRequest) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetGitilesHost() string {
+	if x != nil {
+		return x.GitilesHost
+	}
+	return ""
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetGitilesProject() string {
+	if x != nil {
+		return x.GitilesProject
+	}
+	return ""
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetGitilesRef() string {
+	if x != nil {
+		return x.GitilesRef
+	}
+	return ""
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetGitilesRevision() string {
+	if x != nil {
+		return x.GitilesRevision
+	}
+	return ""
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetComponents() []string {
+	if x != nil {
+		return x.Components
+	}
+	return nil
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetUnitTestsOnly() bool {
+	if x != nil {
+		return x.UnitTestsOnly
+	}
+	return false
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *GetCoverageSummaryByComponentsRequest) GetBuilder() string {
+	if x != nil {
+		return x.Builder
+	}
+	return ""
+}
+
+// GetCoverageSummaryByComponentsResponse returns the code coverage summary
+// for each component.
+type GetCoverageSummaryByComponentsResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Summary []*structpb.Struct `protobuf:"bytes,1,rep,name=summary,proto3" json:"summary,omitempty"`
+}
+
+func (x *GetCoverageSummaryByComponentsResponse) Reset() {
+	*x = GetCoverageSummaryByComponentsResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetCoverageSummaryByComponentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCoverageSummaryByComponentsResponse) ProtoMessage() {}
+
+func (x *GetCoverageSummaryByComponentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCoverageSummaryByComponentsResponse.ProtoReflect.Descriptor instead.
+func (*GetCoverageSummaryByComponentsResponse) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetCoverageSummaryByComponentsResponse) GetSummary() []*structpb.Struct {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+type Team struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// A unique identifier for the team
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Name of the team
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// List of monorail components owned by the team
+	Components []string `protobuf:"bytes,3,rep,name=components,proto3" json:"components,omitempty"`
+}
+
+func (x *Team) Reset() {
+	*x = Team{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *Team) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Team) ProtoMessage() {}
+
+func (x *Team) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Team.ProtoReflect.Descriptor instead.
+func (*Team) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Team) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Team) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Team) GetComponents() []string {
+	if x != nil {
+		return x.Components
+	}
+	return nil
+}
+
+type GetTeamsRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *GetTeamsRequest) Reset() {
+	*x = GetTeamsRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetTeamsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTeamsRequest) ProtoMessage() {}
+
+func (x *GetTeamsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTeamsRequest.ProtoReflect.Descriptor instead.
+func (*GetTeamsRequest) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescGZIP(), []int{7}
+}
+
+// GetTeamsResponse returns a list of teams with relevant info like their
+// id, name and the monorail components they own.
+type GetTeamsResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Teams []*Team `protobuf:"bytes,1,rep,name=teams,proto3" json:"teams,omitempty"`
+}
+
+func (x *GetTeamsResponse) Reset() {
+	*x = GetTeamsResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetTeamsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTeamsResponse) ProtoMessage() {}
+
+func (x *GetTeamsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTeamsResponse.ProtoReflect.Descriptor instead.
+func (*GetTeamsResponse) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetTeamsResponse) GetTeams() []*Team {
+	if x != nil {
+		return x.Teams
+	}
+	return nil
+}
+
 var File_infra_appengine_chrome_test_health_api_coverage_service_proto protoreflect.FileDescriptor
 
 var file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDesc = []byte{
@@ -392,25 +711,75 @@ var file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDesc =
 	0x31, 0x0a, 0x07, 0x73, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b,
 	0x32, 0x17, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62,
 	0x75, 0x66, 0x2e, 0x53, 0x74, 0x72, 0x75, 0x63, 0x74, 0x52, 0x07, 0x73, 0x75, 0x6d, 0x6d, 0x61,
-	0x72, 0x79, 0x32, 0xf3, 0x01, 0x0a, 0x08, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x12,
-	0x7a, 0x0a, 0x17, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x44, 0x65, 0x66,
-	0x61, 0x75, 0x6c, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x2e, 0x2e, 0x74, 0x65, 0x73,
-	0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x50,
-	0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x43, 0x6f, 0x6e,
-	0x66, 0x69, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x65, 0x73,
-	0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x50,
-	0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x43, 0x6f, 0x6e,
-	0x66, 0x69, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6b, 0x0a, 0x12, 0x47,
-	0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72,
-	0x79, 0x12, 0x29, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63,
-	0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x53, 0x75,
-	0x6d, 0x6d, 0x61, 0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74,
-	0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65,
-	0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x28, 0x5a, 0x26, 0x69, 0x6e, 0x66, 0x72,
-	0x61, 0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x63, 0x68, 0x72, 0x6f,
-	0x6d, 0x65, 0x2d, 0x74, 0x65, 0x73, 0x74, 0x2d, 0x68, 0x65, 0x61, 0x6c, 0x74, 0x68, 0x2f, 0x61,
-	0x70, 0x69, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x72, 0x79, 0x22, 0xb9, 0x02, 0x0a, 0x25, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61,
+	0x67, 0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x42, 0x79, 0x43, 0x6f, 0x6d, 0x70, 0x6f,
+	0x6e, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x21, 0x0a, 0x0c,
+	0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x5f, 0x68, 0x6f, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x0b, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x48, 0x6f, 0x73, 0x74, 0x12,
+	0x27, 0x0a, 0x0f, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x5f, 0x70, 0x72, 0x6f, 0x6a, 0x65,
+	0x63, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65,
+	0x73, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x1f, 0x0a, 0x0b, 0x67, 0x69, 0x74, 0x69,
+	0x6c, 0x65, 0x73, 0x5f, 0x72, 0x65, 0x66, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x67,
+	0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x66, 0x12, 0x29, 0x0a, 0x10, 0x67, 0x69, 0x74,
+	0x69, 0x6c, 0x65, 0x73, 0x5f, 0x72, 0x65, 0x76, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x18, 0x04, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x0f, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x76, 0x69,
+	0x73, 0x69, 0x6f, 0x6e, 0x12, 0x1e, 0x0a, 0x0a, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e,
+	0x74, 0x73, 0x18, 0x05, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0a, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e,
+	0x65, 0x6e, 0x74, 0x73, 0x12, 0x26, 0x0a, 0x0f, 0x75, 0x6e, 0x69, 0x74, 0x5f, 0x74, 0x65, 0x73,
+	0x74, 0x73, 0x5f, 0x6f, 0x6e, 0x6c, 0x79, 0x18, 0x06, 0x20, 0x01, 0x28, 0x08, 0x52, 0x0d, 0x75,
+	0x6e, 0x69, 0x74, 0x54, 0x65, 0x73, 0x74, 0x73, 0x4f, 0x6e, 0x6c, 0x79, 0x12, 0x16, 0x0a, 0x06,
+	0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x18, 0x07, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x62, 0x75,
+	0x63, 0x6b, 0x65, 0x74, 0x12, 0x18, 0x0a, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x18,
+	0x08, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x22, 0x5b,
+	0x0a, 0x26, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x53, 0x75, 0x6d,
+	0x6d, 0x61, 0x72, 0x79, 0x42, 0x79, 0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x73,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x31, 0x0a, 0x07, 0x73, 0x75, 0x6d, 0x6d,
+	0x61, 0x72, 0x79, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x67, 0x6f, 0x6f, 0x67,
+	0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x53, 0x74, 0x72, 0x75,
+	0x63, 0x74, 0x52, 0x07, 0x73, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x22, 0x4a, 0x0a, 0x04, 0x54,
+	0x65, 0x61, 0x6d, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x02, 0x69, 0x64, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x1e, 0x0a, 0x0a, 0x63, 0x6f, 0x6d, 0x70, 0x6f,
+	0x6e, 0x65, 0x6e, 0x74, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0a, 0x63, 0x6f, 0x6d,
+	0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x73, 0x22, 0x11, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x54, 0x65,
+	0x61, 0x6d, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x22, 0x3e, 0x0a, 0x10, 0x47, 0x65,
+	0x74, 0x54, 0x65, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x2a,
+	0x0a, 0x05, 0x74, 0x65, 0x61, 0x6d, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x14, 0x2e,
+	0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x54,
+	0x65, 0x61, 0x6d, 0x52, 0x05, 0x74, 0x65, 0x61, 0x6d, 0x73, 0x32, 0xd4, 0x03, 0x0a, 0x08, 0x43,
+	0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x12, 0x7a, 0x0a, 0x17, 0x47, 0x65, 0x74, 0x50, 0x72,
+	0x6f, 0x6a, 0x65, 0x63, 0x74, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x43, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x12, 0x2e, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72,
+	0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x44, 0x65,
+	0x66, 0x61, 0x75, 0x6c, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72,
+	0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x44, 0x65,
+	0x66, 0x61, 0x75, 0x6c, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x6b, 0x0a, 0x12, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61,
+	0x67, 0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x12, 0x29, 0x2e, 0x74, 0x65, 0x73, 0x74,
+	0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x6f,
+	0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f,
+	0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67,
+	0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x8f, 0x01, 0x0a, 0x1e, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65,
+	0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x42, 0x79, 0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65,
+	0x6e, 0x74, 0x73, 0x12, 0x35, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75,
+	0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65,
+	0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x42, 0x79, 0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65,
+	0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x36, 0x2e, 0x74, 0x65, 0x73,
+	0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e, 0x47, 0x65, 0x74, 0x43,
+	0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x53, 0x75, 0x6d, 0x6d, 0x61, 0x72, 0x79, 0x42, 0x79,
+	0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x4d, 0x0a, 0x08, 0x47, 0x65, 0x74, 0x54, 0x65, 0x61, 0x6d, 0x73, 0x12, 0x1f,
+	0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73, 0x2e,
+	0x47, 0x65, 0x74, 0x54, 0x65, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x20, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x73,
+	0x2e, 0x47, 0x65, 0x74, 0x54, 0x65, 0x61, 0x6d, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x42, 0x28, 0x5a, 0x26, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e,
+	0x67, 0x69, 0x6e, 0x65, 0x2f, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2d, 0x74, 0x65, 0x73, 0x74,
+	0x2d, 0x68, 0x65, 0x61, 0x6c, 0x74, 0x68, 0x2f, 0x61, 0x70, 0x69, 0x62, 0x06, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x33,
 }
 
 var (
@@ -425,25 +794,36 @@ func file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescG
 	return file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDescData
 }
 
-var file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_infra_appengine_chrome_test_health_api_coverage_service_proto_goTypes = []interface{}{
-	(*GetProjectDefaultConfigRequest)(nil),  // 0: test_resources.GetProjectDefaultConfigRequest
-	(*GetProjectDefaultConfigResponse)(nil), // 1: test_resources.GetProjectDefaultConfigResponse
-	(*GetCoverageSummaryRequest)(nil),       // 2: test_resources.GetCoverageSummaryRequest
-	(*GetCoverageSummaryResponse)(nil),      // 3: test_resources.GetCoverageSummaryResponse
-	(*structpb.Struct)(nil),                 // 4: google.protobuf.Struct
+	(*GetProjectDefaultConfigRequest)(nil),         // 0: test_resources.GetProjectDefaultConfigRequest
+	(*GetProjectDefaultConfigResponse)(nil),        // 1: test_resources.GetProjectDefaultConfigResponse
+	(*GetCoverageSummaryRequest)(nil),              // 2: test_resources.GetCoverageSummaryRequest
+	(*GetCoverageSummaryResponse)(nil),             // 3: test_resources.GetCoverageSummaryResponse
+	(*GetCoverageSummaryByComponentsRequest)(nil),  // 4: test_resources.GetCoverageSummaryByComponentsRequest
+	(*GetCoverageSummaryByComponentsResponse)(nil), // 5: test_resources.GetCoverageSummaryByComponentsResponse
+	(*Team)(nil),             // 6: test_resources.Team
+	(*GetTeamsRequest)(nil),  // 7: test_resources.GetTeamsRequest
+	(*GetTeamsResponse)(nil), // 8: test_resources.GetTeamsResponse
+	(*structpb.Struct)(nil),  // 9: google.protobuf.Struct
 }
 var file_infra_appengine_chrome_test_health_api_coverage_service_proto_depIdxs = []int32{
-	4, // 0: test_resources.GetCoverageSummaryResponse.summary:type_name -> google.protobuf.Struct
-	0, // 1: test_resources.Coverage.GetProjectDefaultConfig:input_type -> test_resources.GetProjectDefaultConfigRequest
-	2, // 2: test_resources.Coverage.GetCoverageSummary:input_type -> test_resources.GetCoverageSummaryRequest
-	1, // 3: test_resources.Coverage.GetProjectDefaultConfig:output_type -> test_resources.GetProjectDefaultConfigResponse
-	3, // 4: test_resources.Coverage.GetCoverageSummary:output_type -> test_resources.GetCoverageSummaryResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	9, // 0: test_resources.GetCoverageSummaryResponse.summary:type_name -> google.protobuf.Struct
+	9, // 1: test_resources.GetCoverageSummaryByComponentsResponse.summary:type_name -> google.protobuf.Struct
+	6, // 2: test_resources.GetTeamsResponse.teams:type_name -> test_resources.Team
+	0, // 3: test_resources.Coverage.GetProjectDefaultConfig:input_type -> test_resources.GetProjectDefaultConfigRequest
+	2, // 4: test_resources.Coverage.GetCoverageSummary:input_type -> test_resources.GetCoverageSummaryRequest
+	4, // 5: test_resources.Coverage.GetCoverageSummaryByComponents:input_type -> test_resources.GetCoverageSummaryByComponentsRequest
+	7, // 6: test_resources.Coverage.GetTeams:input_type -> test_resources.GetTeamsRequest
+	1, // 7: test_resources.Coverage.GetProjectDefaultConfig:output_type -> test_resources.GetProjectDefaultConfigResponse
+	3, // 8: test_resources.Coverage.GetCoverageSummary:output_type -> test_resources.GetCoverageSummaryResponse
+	5, // 9: test_resources.Coverage.GetCoverageSummaryByComponents:output_type -> test_resources.GetCoverageSummaryByComponentsResponse
+	8, // 10: test_resources.Coverage.GetTeams:output_type -> test_resources.GetTeamsResponse
+	7, // [7:11] is the sub-list for method output_type
+	3, // [3:7] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_infra_appengine_chrome_test_health_api_coverage_service_proto_init() }
@@ -500,6 +880,66 @@ func file_infra_appengine_chrome_test_health_api_coverage_service_proto_init() {
 				return nil
 			}
 		}
+		file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*GetCoverageSummaryByComponentsRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*GetCoverageSummaryByComponentsResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*Team); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*GetTeamsRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_chrome_test_health_api_coverage_service_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*GetTeamsResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -507,7 +947,7 @@ func file_infra_appengine_chrome_test_health_api_coverage_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_appengine_chrome_test_health_api_coverage_service_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -533,13 +973,23 @@ const _ = grpc.SupportPackageIsVersion6
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type CoverageClient interface {
-	// GetProjectDefaultConfig gets the default configuration stored in the datastore
-	// required to fetch Code Coverage statistics.
+	// GetProjectDefaultConfig gets the default configuration stored in the
+	// datastore required to fetch Code Coverage statistics
 	GetProjectDefaultConfig(ctx context.Context, in *GetProjectDefaultConfigRequest, opts ...grpc.CallOption) (*GetProjectDefaultConfigResponse, error)
 	// GetCoverageSummary takes in the config fetched using the
 	// GetProjectDefaultConfig rpc call to get the code coverage
-	// lines/percentages along with the directory structure of the project.
+	// lines/percentages along with the directory structure of the project
 	GetCoverageSummary(ctx context.Context, in *GetCoverageSummaryRequest, opts ...grpc.CallOption) (*GetCoverageSummaryResponse, error)
+	// GetCoverageSummaryByComponents takes in the config fetched using the
+	// GetProjectDefaultConfig rpc call along with a list of monorail components
+	// and returns coverage summary for each of those components if present
+	GetCoverageSummaryByComponents(ctx context.Context, in *GetCoverageSummaryByComponentsRequest, opts ...grpc.CallOption) (*GetCoverageSummaryByComponentsResponse, error)
+	// GetTeams fetches a list of teams. Each team owns a set of monorail
+	// components. This ownership mapping is stored in project chrome-metadata's
+	// BigQquery table called monorail_component_owners.
+	// See https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/tools/dirmd/README.md
+	// for more details
+	GetTeams(ctx context.Context, in *GetTeamsRequest, opts ...grpc.CallOption) (*GetTeamsResponse, error)
 }
 type coveragePRPCClient struct {
 	client *prpc.Client
@@ -561,6 +1011,24 @@ func (c *coveragePRPCClient) GetProjectDefaultConfig(ctx context.Context, in *Ge
 func (c *coveragePRPCClient) GetCoverageSummary(ctx context.Context, in *GetCoverageSummaryRequest, opts ...grpc.CallOption) (*GetCoverageSummaryResponse, error) {
 	out := new(GetCoverageSummaryResponse)
 	err := c.client.Call(ctx, "test_resources.Coverage", "GetCoverageSummary", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coveragePRPCClient) GetCoverageSummaryByComponents(ctx context.Context, in *GetCoverageSummaryByComponentsRequest, opts ...grpc.CallOption) (*GetCoverageSummaryByComponentsResponse, error) {
+	out := new(GetCoverageSummaryByComponentsResponse)
+	err := c.client.Call(ctx, "test_resources.Coverage", "GetCoverageSummaryByComponents", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coveragePRPCClient) GetTeams(ctx context.Context, in *GetTeamsRequest, opts ...grpc.CallOption) (*GetTeamsResponse, error) {
+	out := new(GetTeamsResponse)
+	err := c.client.Call(ctx, "test_resources.Coverage", "GetTeams", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -593,15 +1061,43 @@ func (c *coverageClient) GetCoverageSummary(ctx context.Context, in *GetCoverage
 	return out, nil
 }
 
+func (c *coverageClient) GetCoverageSummaryByComponents(ctx context.Context, in *GetCoverageSummaryByComponentsRequest, opts ...grpc.CallOption) (*GetCoverageSummaryByComponentsResponse, error) {
+	out := new(GetCoverageSummaryByComponentsResponse)
+	err := c.cc.Invoke(ctx, "/test_resources.Coverage/GetCoverageSummaryByComponents", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coverageClient) GetTeams(ctx context.Context, in *GetTeamsRequest, opts ...grpc.CallOption) (*GetTeamsResponse, error) {
+	out := new(GetTeamsResponse)
+	err := c.cc.Invoke(ctx, "/test_resources.Coverage/GetTeams", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CoverageServer is the server API for Coverage service.
 type CoverageServer interface {
-	// GetProjectDefaultConfig gets the default configuration stored in the datastore
-	// required to fetch Code Coverage statistics.
+	// GetProjectDefaultConfig gets the default configuration stored in the
+	// datastore required to fetch Code Coverage statistics
 	GetProjectDefaultConfig(context.Context, *GetProjectDefaultConfigRequest) (*GetProjectDefaultConfigResponse, error)
 	// GetCoverageSummary takes in the config fetched using the
 	// GetProjectDefaultConfig rpc call to get the code coverage
-	// lines/percentages along with the directory structure of the project.
+	// lines/percentages along with the directory structure of the project
 	GetCoverageSummary(context.Context, *GetCoverageSummaryRequest) (*GetCoverageSummaryResponse, error)
+	// GetCoverageSummaryByComponents takes in the config fetched using the
+	// GetProjectDefaultConfig rpc call along with a list of monorail components
+	// and returns coverage summary for each of those components if present
+	GetCoverageSummaryByComponents(context.Context, *GetCoverageSummaryByComponentsRequest) (*GetCoverageSummaryByComponentsResponse, error)
+	// GetTeams fetches a list of teams. Each team owns a set of monorail
+	// components. This ownership mapping is stored in project chrome-metadata's
+	// BigQquery table called monorail_component_owners.
+	// See https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/tools/dirmd/README.md
+	// for more details
+	GetTeams(context.Context, *GetTeamsRequest) (*GetTeamsResponse, error)
 }
 
 // UnimplementedCoverageServer can be embedded to have forward compatible implementations.
@@ -613,6 +1109,12 @@ func (*UnimplementedCoverageServer) GetProjectDefaultConfig(context.Context, *Ge
 }
 func (*UnimplementedCoverageServer) GetCoverageSummary(context.Context, *GetCoverageSummaryRequest) (*GetCoverageSummaryResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCoverageSummary not implemented")
+}
+func (*UnimplementedCoverageServer) GetCoverageSummaryByComponents(context.Context, *GetCoverageSummaryByComponentsRequest) (*GetCoverageSummaryByComponentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCoverageSummaryByComponents not implemented")
+}
+func (*UnimplementedCoverageServer) GetTeams(context.Context, *GetTeamsRequest) (*GetTeamsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTeams not implemented")
 }
 
 func RegisterCoverageServer(s prpc.Registrar, srv CoverageServer) {
@@ -655,6 +1157,42 @@ func _Coverage_GetCoverageSummary_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Coverage_GetCoverageSummaryByComponents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCoverageSummaryByComponentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoverageServer).GetCoverageSummaryByComponents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/test_resources.Coverage/GetCoverageSummaryByComponents",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoverageServer).GetCoverageSummaryByComponents(ctx, req.(*GetCoverageSummaryByComponentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Coverage_GetTeams_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTeamsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoverageServer).GetTeams(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/test_resources.Coverage/GetTeams",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoverageServer).GetTeams(ctx, req.(*GetTeamsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _Coverage_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "test_resources.Coverage",
 	HandlerType: (*CoverageServer)(nil),
@@ -666,6 +1204,14 @@ var _Coverage_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCoverageSummary",
 			Handler:    _Coverage_GetCoverageSummary_Handler,
+		},
+		{
+			MethodName: "GetCoverageSummaryByComponents",
+			Handler:    _Coverage_GetCoverageSummaryByComponents_Handler,
+		},
+		{
+			MethodName: "GetTeams",
+			Handler:    _Coverage_GetTeams_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

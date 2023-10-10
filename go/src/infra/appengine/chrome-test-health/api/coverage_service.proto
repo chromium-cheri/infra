@@ -13,14 +13,26 @@ import "google/api/field_behavior.proto";
 import "google/protobuf/struct.proto";
 
 service Coverage {
-  // GetProjectDefaultConfig gets the default configuration stored in the datastore
-  // required to fetch Code Coverage statistics.
+  // GetProjectDefaultConfig gets the default configuration stored in the
+  // datastore required to fetch Code Coverage statistics
   rpc GetProjectDefaultConfig(GetProjectDefaultConfigRequest) returns (GetProjectDefaultConfigResponse);
 
   // GetCoverageSummary takes in the config fetched using the
   // GetProjectDefaultConfig rpc call to get the code coverage
-  // lines/percentages along with the directory structure of the project.
+  // lines/percentages along with the directory structure of the project
   rpc GetCoverageSummary(GetCoverageSummaryRequest) returns (GetCoverageSummaryResponse);
+
+  // GetCoverageSummaryByComponents takes in the config fetched using the
+  // GetProjectDefaultConfig rpc call along with a list of monorail components
+  // and returns coverage summary for each of those components if present
+  rpc GetCoverageSummaryByComponents(GetCoverageSummaryByComponentsRequest) returns (GetCoverageSummaryByComponentsResponse);
+
+  // GetTeams fetches a list of teams. Each team owns a set of monorail
+  // components. This ownership mapping is stored in project chrome-metadata's
+  // BigQuery table called monorail_component_owners.
+  // See https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/tools/dirmd/README.md
+  // for more details
+  rpc GetTeams(GetTeamsRequest) returns (GetTeamsResponse);
 }
 
 message GetProjectDefaultConfigRequest {
@@ -80,4 +92,52 @@ message GetCoverageSummaryRequest {
 message GetCoverageSummaryResponse {
   // Code Coverage summary containing lines/percentage of code covered.
   google.protobuf.Struct summary = 1;
+}
+
+message GetCoverageSummaryByComponentsRequest {
+  // The Gitiles hostname, e.g. "chromium.googlesource.com"
+  string gitiles_host = 1;
+  // The Gitiles project name, e.g. "chromium/src"
+  string gitiles_project = 2;
+  // The Gitiles ref, e.g. "refs/heads/main"
+  string gitiles_ref = 3;
+  // The commit hash of the revision
+  string gitiles_revision = 4;
+  // A list of monorail components
+  repeated string components = 5;
+  // Flag to fetch coverage results for unit tests only.
+  // Defaults to False, which returns all coverage results.
+  bool unit_tests_only = 6;
+  // Bucket name, e.g. "try". Unique within the project.
+  // Regex: ^[a-z0-9\-_.]{1,100}$
+  // Together with project, defines an ACL.
+  // See https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/builder_common.proto for additional details.
+  string bucket = 7;
+  // Builder name, e.g. "linux-rel". Unique within the bucket.
+  // Regex: ^[a-zA-Z0-9\-_.\(\) ]{1,128}$
+  // See https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/builder_common.proto for additional details.
+  string builder = 8;
+}
+
+// GetCoverageSummaryByComponentsResponse returns the code coverage summary
+// for each component.
+message GetCoverageSummaryByComponentsResponse {
+  repeated google.protobuf.Struct summary = 1;
+}
+
+message Team {
+  // A unique identifier for the team
+  string id = 1;
+  // Name of the team
+  string name = 2;
+  // List of monorail components owned by the team
+  repeated string components = 3;
+}
+
+message GetTeamsRequest {}
+
+// GetTeamsResponse returns a list of teams with relevant info like their
+// id, name and the monorail components they own.
+message GetTeamsResponse {
+  repeated Team teams = 1;
 }
