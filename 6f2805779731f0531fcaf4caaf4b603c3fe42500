@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4471aa8d_bac5212c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-10T15:09:45Z",
+      "side": 1,
+      "message": "We believe this was causing test flakiness since maps have no guaranteed order.",
+      "revId": "6f2805779731f0531fcaf4caaf4b603c3fe42500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9f4e4b_84c3d008",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-10T15:09:45Z",
+      "side": 1,
+      "message": "The easiest path forward may be to sort ala `slices.Sort(servoComponents)` where needed.",
+      "revId": "6f2805779731f0531fcaf4caaf4b603c3fe42500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
