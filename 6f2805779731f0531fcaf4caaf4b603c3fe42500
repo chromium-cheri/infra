@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "84dea5d1_26800c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-10T19:01:24Z",
+      "side": 1,
+      "message": "the last change done by b/206485276 with todo as plan was to keep UFS as simple as possible and keep any calculation outside of it.\n\nI think paris is right place for that and UFS only for store and distribute.\n\nLet split as list of tasks\n1) add field for servo_components to unifiedfleet/api/v1/rpc/fleet.proto;l\u003d1815 \n2) add new fields which need to be saved\n3) add logic to generate all data for new fields  /recovery/internal/localtlw/dutinfo/dutinfo.go;l\u003d493\n4) push prsis to prod to provide data\n5) add logic to UFS to accept new fields and save to storage.",
+      "parentUuid": "85f07b2d_cf791237",
+      "revId": "6f2805779731f0531fcaf4caaf4b603c3fe42500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4471aa8d_bac5212c",
