@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fe7f1b_c7f1f551",
+        "filename": "infra/config/generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-10-10T21:38:22Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ce5598dc_99048588",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "6e939d518ec8770b0b8548ca64699a24231e10cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ef0cb0_15d62162",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-10-02T18:33:08Z",
       "side": 0,
       "message": "chromium-packagers@ should probably be removed form the recipient list.",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 51
+      },
+      "revId": "6e939d518ec8770b0b8548ca64699a24231e10cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d1e249_3abaa76a",
+        "filename": "infra/config/generated/luci-notify.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2023-10-10T21:38:22Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "60ef0cb0_15d62162",
       "range": {
         "startLine": 181,
         "startChar": 6,
