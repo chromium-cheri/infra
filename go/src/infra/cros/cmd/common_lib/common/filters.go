@@ -17,7 +17,8 @@ import (
 )
 
 // Default filters
-var DefaultKarbonFilterNames = []string{"provision_filter", "test_finder_filter", "legacy_hw_filter"}
+// var DefaultKarbonFilterNames = []string{"provision_filter", "test_finder_filter", "legacy_hw_filter"}
+var DefaultKarbonFilterNames = []string{"test_finder_filter", "ttcp-demo"}
 var DefaultKoffeeFilterNames = []string{}
 
 // GetDefaultFilters constructs ctp filters for provided default filters.
