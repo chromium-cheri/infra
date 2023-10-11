@@ -51,6 +51,24 @@
       "parentUuid": "29bfb7a9_57a59248",
       "revId": "a1349928053225e69d7599f390f8ef91cdca5f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a3b0a5_93587906",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-10-11T21:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028a12e0_5fe1162d",
+      "revId": "a1349928053225e69d7599f390f8ef91cdca5f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
