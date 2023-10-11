@@ -80034,6 +80034,89 @@
               "exec_name": "cros_match_dev_tpm_firmware_version",
               "recoveries": [
                 {
+                  "name": "Quick provision OS",
+                  "docs": [
+                    "Install stable OS on the device."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Recovery version has OS image path",
+                      "docs": [
+                        "Verify that recovery version has OS image path."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Has a stable-version service",
+                          "docs": [
+                            "Verify if we have access to the service provided access to the stable version"
+                          ],
+                          "exec_name": "has_stable_version_service_path",
+                          "run_control": "RUN_ONCE"
+                        }
+                      ],
+                      "exec_name": "has_stable_version_cros_image",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Device is SSHable",
+                      "docs": [
+                        "Verify that device is reachable by SSH.",
+                        "Limited to 15 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "15s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Internal storage is responsive",
+                      "docs": [
+                        "Verify that internal storage is responsive"
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Device is SSHable",
+                          "docs": [
+                            "Verify that device is reachable by SSH.",
+                            "Limited to 15 seconds."
+                          ],
+                          "exec_name": "cros_ssh",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "cros_is_file_system_writable",
+                      "exec_args": [
+                        "paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Call provision for DUT",
+                      "docs": [
+                        "Call provision OS of the DUT."
+                      ],
+                      "exec_name": "cros_provision",
+                      "timeout": "1h0m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove PROVISION repair-request",
+                      "docs": [
+                        "Remove a PROVISION repair-request."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
                   "name": "ChromeOS TMP recovery (not critical)",
                   "docs": [
                     "Run chromeos-tpm-recovery on DUT to reset TPM.",
@@ -80699,6 +80782,115 @@
                   ],
                   "exec_name": "sample_pass",
                   "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Repair by powerwash",
+                  "docs": [
+                    "Install the stable test image designated for the DUT."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Device is SSHable",
+                      "docs": [
+                        "Verify that device is reachable by SSH.",
+                        "Limited to 15 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "15s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Internal storage is responsive",
+                      "docs": [
+                        "Verify that internal storage is responsive"
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Device is SSHable",
+                          "docs": [
+                            "Verify that device is reachable by SSH.",
+                            "Limited to 15 seconds."
+                          ],
+                          "exec_name": "cros_ssh",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "cros_is_file_system_writable",
+                      "exec_args": [
+                        "paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Write factory-install-reset to file system",
+                      "exec_name": "cros_run_shell_command",
+                      "exec_args": [
+                        "echo \"fast safe\" \u003e /mnt/stateful_partition/factory_install_reset"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Simple reboot",
+                      "docs": [
+                        "Simple un-blocker reboot."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Device is SSHable",
+                          "docs": [
+                            "Verify that device is reachable by SSH.",
+                            "Limited to 15 seconds."
+                          ],
+                          "exec_name": "cros_ssh",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "cros_run_command",
+                      "exec_args": [
+                        "host:dut",
+                        "command:reboot",
+                        "background:true"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Wait to be SSHable (normal boot)",
+                      "docs": [
+                        "Try to wait device to be sshable after the device being rebooted.",
+                        "Waiting time 150 seconds."
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "2m30s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Call provision for DUT",
+                      "docs": [
+                        "Call provision OS of the DUT."
+                      ],
+                      "exec_name": "cros_provision",
+                      "timeout": "1h0m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Remove PROVISION repair-request",
+                      "docs": [
+                        "Remove a PROVISION repair-request."
+                      ],
+                      "exec_name": "dut_remove_repair_requests",
+                      "exec_args": [
+                        "requests:PROVISION"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_name": "sample_pass",
+                  "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
               "run_control": "RERUN_AFTER_RECOVERY"
