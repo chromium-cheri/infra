@@ -395,11 +395,36 @@ func (b *buildSpec) wrapTestCmd(cmd *exec.Cmd) *exec.Cmd {
 		}
 	}
 
+	// Compute all the test tags and variants we want to send to ResultDB.
+	rdbArgs := []string{
+		"-var", fmt.Sprintf("goos:%s", b.targetPort.GOOS),
+		"-var", fmt.Sprintf("goarch:%s", b.targetPort.GOARCH),
+		"-var", fmt.Sprintf("builder:%s", b.builderName),
+		"-var", fmt.Sprintf("go_branch:%s", b.inputs.GoBranch),
+		"-tag", fmt.Sprintf("bootstrap_version:%s", b.inputs.BootstrapVersion),
+	}
+	if b.inputs.RaceMode {
+		rdbArgs = append(rdbArgs, "-tag", "run_mod:race")
+	}
+	if b.inputs.LongTest {
+		rdbArgs = append(rdbArgs, "-tag", "run_mod:longtest")
+	}
+	if b.inputs.XcodeVersion != "" {
+		rdbArgs = append(rdbArgs, "-tag", "xcode_version:"+b.inputs.XcodeVersion)
+	}
+	if b.inputs.NodeVersion != "" {
+		rdbArgs = append(rdbArgs, "-tag", "node_version:"+b.inputs.NodeVersion)
+	}
+
+	// Assemble args.
+	args := []string{cmd.Path, "stream"}
+	args = append(args, rdbArgs...)
+	args = append(args, "--", b.toolPath("result_adapter"), "go", "--")
+	args = append(args, cmd.Args...)
+
+	// Update the command.
 	cmd.Path = b.toolPath("rdb")
-	cmd.Args = append([]string{
-		cmd.Path, "stream", "--",
-		b.toolPath("result_adapter"), "go", "--",
-	}, cmd.Args...)
+	cmd.Args = args
 	return cmd
 }
 
