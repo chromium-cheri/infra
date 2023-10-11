@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e91b83a_cd9e815e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T20:17:19Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "640387a144e514ed41ae5a85a0095658061c5a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861c3cb4_ba9ca5bf",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T20:17:19Z",
+      "side": 1,
+      "message": "Not a big deal, but consider updating your local version to avoid reverting to an older one.",
+      "revId": "640387a144e514ed41ae5a85a0095658061c5a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6a6d4d_a54aa9a8",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T20:17:19Z",
+      "side": 1,
+      "message": "Style nit: I think when \u0027err\u0027 stops being handled in the immediate line or the one after, it\u0027s a good time to consider giving it a more specific name. For example, \u0027runError` to mean \"the error that run returned\".",
+      "revId": "640387a144e514ed41ae5a85a0095658061c5a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cef3d35_4d369afc",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T20:17:19Z",
+      "side": 1,
+      "message": "Optional: perhaps `needNL` or `writeNL` might work slightly better as the name in this context? Might also not matter much to worry about.",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "640387a144e514ed41ae5a85a0095658061c5a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
