@@ -86,6 +86,144 @@
       "parentUuid": "9be867ee_86fddbc1",
       "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a34fcb_b87083c1",
+        "filename": "go/src/infra/build/siso/build/deps_gcc_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-11T08:08:44Z",
+      "side": 1,
+      "message": "pre allocate?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7a7260_23ef632f",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-11T08:08:44Z",
+      "side": 1,
+      "message": "better to preallocate for L334 in if scope?",
+      "range": {
+        "startLine": 327,
+        "startChar": 5,
+        "endLine": 327,
+        "endChar": 12
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e8cedb_1e68532b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-11T08:08:44Z",
+      "side": 1,
+      "message": "better to declare this after if scope with preallocation?",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 9
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b214c613_f552447f",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-11T08:08:44Z",
+      "side": 1,
+      "message": "preallocate?",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 10
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93ad561_21b2c32f",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-11T08:08:44Z",
+      "side": 1,
+      "message": "any?",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c895acc5_bf02f66b",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-11T08:08:44Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 155,
+        "startChar": 13,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
