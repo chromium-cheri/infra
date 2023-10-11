@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7113a636_40b2b02a",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T23:00:03Z",
+      "side": 1,
+      "message": "This comment says FAKEBUILD a few times. Is that a shorthand for the LUCIEXE_FAKEBUILD env var that\u0027s a [part of luciexe](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/build/main.go;l\u003d88-90;drc\u003d30d7e2ed6511693d1a81036095f66c6e32c453aa) or a related concept that\u0027s slightly different? If the latter, perhaps \"a fake build\" would be more clear.",
+      "range": {
+        "startLine": 441,
+        "startChar": 31,
+        "endLine": 441,
+        "endChar": 40
+      },
+      "revId": "435806d411f3e368ec23590c65fd1284b891ac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
