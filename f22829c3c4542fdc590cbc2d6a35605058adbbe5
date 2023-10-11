@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34301d62_1833204d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-11T00:53:08Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f22829c3c4542fdc590cbc2d6a35605058adbbe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ff053b_01912704",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-11T00:53:08Z",
+      "side": 1,
+      "message": "\u003e \"interupt\" is a possible misspelling of \"interrupt\".\n\nPlease fix.",
+      "parentUuid": "00924c25_0eb2ed3c",
+      "range": {
+        "startLine": 153,
+        "startChar": 86,
+        "endLine": 153,
+        "endChar": 94
+      },
+      "revId": "f22829c3c4542fdc590cbc2d6a35605058adbbe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
