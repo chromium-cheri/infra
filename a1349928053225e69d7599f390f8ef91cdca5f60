@@ -69,6 +69,24 @@
       "parentUuid": "028a12e0_5fe1162d",
       "revId": "a1349928053225e69d7599f390f8ef91cdca5f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6e5e5f_5d10a1b7",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T21:43:39Z",
+      "side": 1,
+      "message": "Thanks.\n\n\u003e js/wasm still wants a linux/amd64 prebuilt Go!\n\nYeah, it just needs the binaries to be available for the host, but it indeed doesn\u0027t actually need binaries built for the target.\n\nTo expand on that a bit, mostly for posterity: either of these two ways of building a toolchain on a Linux machine is sufficient to run js/wasm tests:\n\n```\n(1) GOOS\u003dlinux GOARCH\u003damd64 GOHOSTOS\u003dlinux GOHOSTARCH\u003damd64 ./make.bash\n(2) GOOS\u003djs    GOARCH\u003dwasm  GOHOSTOS\u003dlinux GOHOSTARCH\u003damd64 ./make.bash\n```\n\nReusing (1), a normal prebuilt linux/amd64 toolchain, means building fewer toolchains for each Go commit. Doing these (2) js/wasm-specific toolchains isn\u0027t strictly required but in theory can catch some failure that only happens during building the toolchain that way. (The same goes for any other port that is tested on a host OS/arch that isn\u0027t \u003d\u003d target OS/arch.)",
+      "parentUuid": "a5a3b0a5_93587906",
+      "revId": "a1349928053225e69d7599f390f8ef91cdca5f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
