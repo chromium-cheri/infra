@@ -142,20 +142,22 @@ func main() {
 
 		// Populate output properties.
 		var outpb golangbuildpb.Outputs
-		outpb.Failure = new(golangbuildpb.FailureSummary)
-		outpb.Failure.Description = runErr.Error()
-		for _, link := range links {
-			outpb.Failure.Links = append(outpb.Failure.Links, &golangbuildpb.Link{
-				Name: link.name,
-				Url:  link.url,
-			})
-		}
-		if spec != nil {
-			if spec.goSrc != nil {
-				outpb.Sources = []*golangbuildpb.Source{spec.goSrc.asSource()}
+		if runErr != nil {
+			outpb.Failure = new(golangbuildpb.FailureSummary)
+			outpb.Failure.Description = runErr.Error()
+			for _, link := range links {
+				outpb.Failure.Links = append(outpb.Failure.Links, &golangbuildpb.Link{
+					Name: link.name,
+					Url:  link.url,
+				})
 			}
-			if spec.subrepoSrc != nil {
-				outpb.Sources = append(outpb.Sources, spec.subrepoSrc.asSource())
+			if spec != nil {
+				if spec.goSrc != nil {
+					outpb.Sources = []*golangbuildpb.Source{spec.goSrc.asSource()}
+				}
+				if spec.subrepoSrc != nil {
+					outpb.Sources = append(outpb.Sources, spec.subrepoSrc.asSource())
+				}
 			}
 		}
 		writeOutputProps(&outpb)
