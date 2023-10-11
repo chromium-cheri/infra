@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806f4948_be74964a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-11T20:10:23Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "d3e22f6b3df4dbc0ef250847d49f5810117062af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a83a02_e9facee1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-11T20:10:23Z",
+      "side": 1,
+      "message": "i think we do not need both of them. only one\n```\n\"Quick provision OS\",\n\"ChromeOS TMP recovery (not critical)\",\n\"Install OS in recovery mode by booting from servo USB-drive\",\n\"Install OS in DEV mode by USB-drive\",\n```",
+      "range": {
+        "startLine": 1374,
+        "startChar": 4,
+        "endLine": 1378,
+        "endChar": 42
+      },
+      "revId": "d3e22f6b3df4dbc0ef250847d49f5810117062af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
