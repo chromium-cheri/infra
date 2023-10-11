@@ -6,7 +6,9 @@ package stableversion
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -17,6 +19,7 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/recovery/models"
 	"infra/cros/satlab/common/site"
 )
 
@@ -70,6 +73,26 @@ func (c *getStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 		return errors.Annotate(err, "get stable version").Err()
 	}
 	c.hostname = newHostname
+
+	if site.IsPartner() {
+		if c.board == "" {
+			return errors.Reason("Please provide -board").Err()
+		}
+		if c.model == "" {
+			return errors.Reason("Please provide -model").Err()
+		}
+		fmt.Println("Fetching local stable version...")
+		fname := fmt.Sprintf("%s%s-%s.json", site.RecoveryVersionDirectory, c.board, c.model)
+		f, err := os.ReadFile(fname)
+		if err != nil {
+			return err
+		}
+		localStableVersion := models.RecoveryVersion{}
+		_ = json.Unmarshal([]byte(f), &localStableVersion)
+
+		fmt.Println(localStableVersion.String())
+		return nil
+	}
 
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
