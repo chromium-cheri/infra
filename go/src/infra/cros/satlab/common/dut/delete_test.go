@@ -7,16 +7,19 @@ package dut
 import (
 	"context"
 	"fmt"
-	ufsModels "infra/unifiedfleet/api/v1/models"
-	ufsApi "infra/unifiedfleet/api/v1/rpc"
-	ufspb "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	"os/exec"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/grpc"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
+
+	"infra/cros/satlab/common/utils/executor"
+	ufsModels "infra/unifiedfleet/api/v1/models"
+	ufsApi "infra/unifiedfleet/api/v1/rpc"
+	ufspb "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 type mockDeleteClient struct {
@@ -50,10 +53,10 @@ func (c *mockDeleteClient) GetMachineLSE(ctx context.Context, req *ufsApi.GetMac
 	}, nil
 }
 
-func Test_innerRunWithClients(t *testing.T) {
+func Test_TriggerRun(t *testing.T) {
 	tests := []struct {
 		name                 string
-		cmd                  *deleteDUT
+		cmd                  *DeleteDUT
 		dutNames             []string
 		wantGetCalls         []*ufsApi.GetMachineLSERequest
 		wantDeleteLSECalls   []*ufsApi.DeleteMachineLSERequest
@@ -62,7 +65,7 @@ func Test_innerRunWithClients(t *testing.T) {
 	}{
 		{
 			name:     "delete calls ufs for duts passed in",
-			cmd:      &deleteDUT{},
+			cmd:      &DeleteDUT{},
 			dutNames: []string{"dut1", "dut2"},
 			wantGetCalls: []*ufsApi.GetMachineLSERequest{
 				{Name: "machineLSEs/dut1"},
@@ -75,7 +78,7 @@ func Test_innerRunWithClients(t *testing.T) {
 		},
 		{
 			name:     "deletes called for duts, assets, and racks for -full",
-			cmd:      &deleteDUT{full: true},
+			cmd:      &DeleteDUT{Full: true},
 			dutNames: []string{"dut1", "dut2"},
 			wantGetCalls: []*ufsApi.GetMachineLSERequest{
 				{Name: "machineLSEs/dut1"},
@@ -95,12 +98,19 @@ func Test_innerRunWithClients(t *testing.T) {
 			},
 		},
 	}
+
+	fakeCommander := &executor.FakeCommander{
+		FakeFn: func(_ *exec.Cmd) ([]byte, error) {
+			return []byte(""), nil
+		},
+	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ufs := &mockDeleteClient{}
 
-			if err := innerRunWithClients(context.Background(), tt.cmd, tt.dutNames, ufs); err != nil {
-				t.Errorf("innerRunWithClients() error = %v", err)
+			_, err := tt.cmd.TriggerRun(context.Background(), fakeCommander, ufs, tt.dutNames)
+			if err != nil {
+				t.Errorf("TriggerRun() error = %v", err)
 			}
 
 			if diff := cmp.Diff(tt.wantGetCalls, ufs.getMachineLSECalls, cmpopts.IgnoreUnexported(ufsApi.GetMachineLSERequest{})); diff != "" {
