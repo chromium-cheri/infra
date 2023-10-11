@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d7129e_7b45e7e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-10-11T17:00:00Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "be9635923f487729274b42197cfe7f61666b4108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232e5e75_492d9758",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-10-11T17:00:00Z",
+      "side": 1,
+      "message": "Is this file added back intentionally?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "be9635923f487729274b42197cfe7f61666b4108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
