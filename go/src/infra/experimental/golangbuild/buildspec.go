@@ -438,6 +438,15 @@ func (b *buildSpec) wrapTestCmd(cmd *exec.Cmd) *exec.Cmd {
 		rdbArgs = append(rdbArgs, "-tag", "node_version:"+b.inputs.NodeVersion)
 	}
 
+	// Create a new invocation in FAKEBUILD so we can still test this locally
+	// without any modifications.
+	//
+	// TODO(mknyszek): This is a hack. golangbuild should not be aware of FAKEBUILD
+	// and FAKEBUILD should set up a dummy invocation in LUCI_CONTEXT.
+	if os.Getenv("LUCIEXE_FAKEBUILD") != "" {
+		rdbArgs = append(rdbArgs, "-new", "-realm", "golang:try")
+	}
+
 	// Assemble args.
 	args := []string{cmd.Path, "stream"}
 	args = append(args, rdbArgs...)
