@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddc0b7c_be9a1535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T20:54:58Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "a1349928053225e69d7599f390f8ef91cdca5f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bfb7a9_57a59248",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-11T20:54:58Z",
+      "side": 1,
+      "message": "I\u0027ll point out that I don\u0027t think b.targetPort is the target port in all cases yet. In some cases, the target port is actually overwritten via b.inputs.Env\u0027s GOOS and GOARCH.\n\nI think we should eventually do the internal refactor such that b.targetPort is what its name suggests. I think it\u0027s fine to leave that for later. Up to you if you\u0027d like to incorporate the complexity of checking env here when setting the goos:%s and goarch:%s values, or just let it be wrong for affected ports (i.e., js/wasm).\n\n(As a side note, I\u0027d like to see the host OS and host GOARCH too.)",
+      "revId": "a1349928053225e69d7599f390f8ef91cdca5f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
