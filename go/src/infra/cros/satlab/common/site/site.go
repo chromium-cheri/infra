@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
@@ -353,4 +354,12 @@ func prpcOptionWithUserAgent(userAgent string) *prpc.Options {
 
 func GetBotPrefix() string {
 	return os.Getenv(BotPrefix)
+}
+
+// PrivateRealmConfig is an instance of ResultsUploadConfig that will result
+// in publishing to custom partner realm.
+func PrivateRealmConfig() *test_platform.Request_Params_ResultsUploadConfig {
+	return &test_platform.Request_Params_ResultsUploadConfig{
+		Mode: test_platform.Request_Params_ResultsUploadConfig_TEST_RESULTS_VISIBILITY_CUSTOM_REALM,
+	}
 }

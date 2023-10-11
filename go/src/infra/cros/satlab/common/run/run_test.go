@@ -193,6 +193,35 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestPlan:    builder.TestPlanForSuites([]string{"rlz"}),
 			},
 		},
+		{
+			&Run{ // results upload config
+				Suite:     "rlz",
+				Board:     "zork",
+				Model:     "gumboz",
+				Milestone: "111",
+				Build:     "15329.6.0",
+				ResultsUploadConfig: &test_platform.Request_Params_ResultsUploadConfig{
+					Mode: test_platform.Request_Params_ResultsUploadConfig_TEST_RESULTS_VISIBILITY_CUSTOM_REALM,
+				},
+			},
+			&builder.CTPBuilder{
+				AuthOptions: &site.DefaultAuthOptions,
+				Board:       "zork",
+				BuilderID: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "cros_test_platform",
+					Builder: "cros_test_platform",
+				},
+				Dimensions:  map[string]string{},
+				Image:       "zork-release/R111-15329.6.0",
+				ImageBucket: "chromeos-image-archive",
+				Model:       "gumboz",
+				TestPlan:    builder.TestPlanForSuites([]string{"rlz"}),
+				ResultsUploadConfig: &test_platform.Request_Params_ResultsUploadConfig{
+					Mode: test_platform.Request_Params_ResultsUploadConfig_TEST_RESULTS_VISIBILITY_CUSTOM_REALM,
+				},
+			},
+		},
 	}
 
 	for _, tc := range tests {

@@ -7,6 +7,8 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 
 	common_run "infra/cros/satlab/common/run"
 	"infra/cros/satlab/common/site"
@@ -149,6 +151,37 @@ func TestCreateRun(t *testing.T) {
 				AddedDims: map[string]string{"foo": "bar"},
 			},
 		},
+		{
+			name: "partner private sets result config",
+			inputCommand: &run{
+				runFlags{
+					private: true,
+				},
+			},
+			// partner
+			env: map[string]string{site.UFSNamespaceEnv: "os-partner"},
+			expected: &common_run.Run{
+				ResultsUploadConfig: site.PrivateRealmConfig(),
+			},
+		},
+		{
+			name:         "partner public doesn't set results config by default",
+			inputCommand: &run{},
+			// partner
+			env:      map[string]string{site.UFSNamespaceEnv: "os-partner"},
+			expected: &common_run.Run{},
+		},
+		{
+			name: "internal users don't set results config",
+			inputCommand: &run{
+				runFlags{
+					private: true,
+				},
+			},
+			// internal
+			env:      map[string]string{site.UFSNamespaceEnv: "os"},
+			expected: &common_run.Run{},
+		},
 	}
 
 	for _, tc := range tests {
@@ -157,7 +190,7 @@ func TestCreateRun(t *testing.T) {
 		}
 
 		got := tc.inputCommand.createRun()
-		if diff := cmp.Diff(got, tc.expected); diff != "" {
+		if diff := cmp.Diff(got, tc.expected, cmpopts.IgnoreUnexported(test_platform.Request_Params_ResultsUploadConfig{})); diff != "" {
 			t.Errorf("diff in run cfg: %s", diff)
 		}
 	}
