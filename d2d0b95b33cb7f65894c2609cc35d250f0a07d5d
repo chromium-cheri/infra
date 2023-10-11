@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6977ec1_1b81d6f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-11T14:29:28Z",
+      "side": 1,
+      "message": "The code change looks good. Will wait answer for the performance difference.",
+      "parentUuid": "27070f4f_c1b7d558",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "45628648_eddb021a",
@@ -107,6 +131,23 @@
       "side": 1,
       "message": "diff from patchset 1 ?",
       "parentUuid": "9be867ee_86fddbc1",
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f487973a_ed1d6918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-11T14:29:28Z",
+      "side": 1,
+      "message": "The code change looks good. Still",
       "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
