@@ -7,6 +7,7 @@ package stableversion
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -69,6 +70,22 @@ func (c *deleteStableVersionRun) innerRun(ctx context.Context, a subcommands.App
 		return errors.Annotate(err, "set stable version").Err()
 	}
 	c.hostname = newHostname
+
+	if site.IsPartner() {
+		if c.board == "" {
+			return errors.Reason("Please provide -board").Err()
+		}
+		if c.model == "" {
+			return errors.Reason("Please provide -model").Err()
+		}
+		fname := fmt.Sprintf("%s%s-%s.json", site.RecoveryVersionDirectory, c.board, c.model)
+		err := os.Remove(fname)
+		if err != nil {
+			return err
+		}
+		fmt.Println("Successfully deleted local stable version!")
+		return nil
+	}
 
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
