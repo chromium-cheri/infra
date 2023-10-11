@@ -7,10 +7,31 @@ package datastorage
 
 import "context"
 
+type QueryFilter struct {
+	Field    string
+	Operator string
+	Value    interface{}
+}
+
 // IDataClient interface has necessary data related functions that need
 // to be implemented by the struct using it. For example, a datastore
 // client struct implementing this interface would need to have datastore
 // specific implementation of the functions mentioned in this interface.
 type IDataClient interface {
-	Get(ctx context.Context, result interface{}, dataType string, key interface{}, options ...interface{}) error
+	Get(
+		ctx context.Context,
+		result interface{},
+		dataType string,
+		key interface{},
+		options ...interface{},
+	) error
+
+	QueryOne(
+		ctx context.Context,
+		result interface{},
+		dataType string,
+		queryFilters []QueryFilter,
+		order interface{},
+		options ...interface{},
+	) error
 }
