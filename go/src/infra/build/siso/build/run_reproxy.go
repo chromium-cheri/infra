@@ -7,6 +7,7 @@ package build
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -34,6 +35,10 @@ func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
 	if err != nil && !experiments.Enabled("ignore-missing-local-inputs", "step %s missing inputs: %v", step, err) {
 		return err
 	}
+	err = b.prepareLocalIncludeDirs(ctx, step)
+	if err != nil {
+		return err
+	}
 	err = b.prepareLocalOutdirs(ctx, step)
 	if err != nil {
 		return err
@@ -58,7 +63,7 @@ func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
 			// TODO(b/299233189): add remote stdout/stderr for fallback
 			msgs := cmdOutput(ctx, "FALLBACK", step.cmd, step.def.Binding("command"), step.def.RuleName(), errors.New("fallback in reproxy"))
 			b.logOutput(ctx, msgs, false)
-		case reproxyexec.WorkerNameRacingLocal:
+		case reproxyexec.WorkerNameLocal, reproxyexec.WorkerNameRacingLocal:
 			// TODO: Siso may want to have `racing`flag in the step metrics.
 			step.metrics.IsLocal = true
 		default:
@@ -104,6 +109,63 @@ func allowWriteOutputs(ctx context.Context, cmd *execute.Cmd) error {
 				return err
 			}
 		}
+	}
+	return nil
+}
+
+// prepareLocalIncludeDirs make sure that the include directories in a compile command exist.
+// b/289175336 - In Reproxy mode, the same compile command ends up with different input trees
+// due to empty input directories. Those directories are created by generator actions,
+// but not always used by compile actions.
+// It's better to have the include directories regardless of timing.
+func (b *Builder) prepareLocalIncludeDirs(ctx context.Context, step *Step) error {
+	args := step.cmd.Args
+
+	cmdname := filepath.Base(args[0])
+	switch {
+	case strings.HasSuffix(cmdname, "clang"),
+		strings.HasSuffix(cmdname, "clang++"),
+		strings.HasSuffix(cmdname, "clang-cl"),
+		strings.HasSuffix(cmdname, "clang-cl.exe"),
+		strings.HasSuffix(cmdname, "gcc"),
+		strings.HasSuffix(cmdname, "g++"):
+	default:
+		clog.Infof(ctx, "not compile command")
+		return nil
+	}
+
+	var dirs []string
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		switch arg {
+		case "-I", "--include-directory", "-isystem", "-iquote":
+			i++
+			dirs = append(dirs, args[i])
+			continue
+		}
+		switch {
+		case strings.HasPrefix(arg, "-I"):
+			dirs = append(dirs, strings.TrimPrefix(arg, "-I"))
+		case strings.HasPrefix(arg, "--include-directory="):
+			dirs = append(dirs, strings.TrimPrefix(arg, "--include-directory="))
+		case strings.HasPrefix(arg, "-iquote"):
+			dirs = append(dirs, strings.TrimPrefix(arg, "-iquote"))
+		case strings.HasPrefix(arg, "-isystem"):
+			dirs = append(dirs, strings.TrimPrefix(arg, "-isystem"))
+		}
+	}
+
+	seen := make(map[string]bool)
+	for _, dir := range dirs {
+		if seen[dir] {
+			continue
+		}
+		clog.Infof(ctx, "prepare include dir %s", dir)
+		err := b.hashFS.Mkdir(ctx, b.path.ExecRoot, b.path.MustFromWD(dir), nil)
+		if err != nil {
+			return fmt.Errorf("prepare include dir %s: %w", dir, err)
+		}
+		seen[dir] = true
 	}
 	return nil
 }
