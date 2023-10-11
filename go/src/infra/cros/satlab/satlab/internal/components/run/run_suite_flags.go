@@ -30,6 +30,7 @@ type runFlags struct {
 	cft           bool
 	local         bool
 	addedDims     map[string]string
+	private       bool
 }
 
 // registerRunFlags registers the test execution flags.
@@ -52,4 +53,5 @@ func registerRunFlags(c *run) {
 	c.Flags.BoolVar(&c.cft, "cft", false, "whether to use CFT execution framework")
 	c.Flags.BoolVar(&c.local, "local", false, "whether to execute tests on local satlab")
 	c.Flags.Var(flagx.MapToFlagValue(&c.addedDims), "dims", "Additional scheduling dimension in format key=val or key:val; may be specified multiple times.")
+	c.Flags.BoolVar(&c.private, "private", false, "for partner use only: if toggled, will publish results to a realm only accessible to the partner and Google.")
 }

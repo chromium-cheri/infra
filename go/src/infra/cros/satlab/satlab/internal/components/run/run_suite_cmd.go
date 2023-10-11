@@ -13,6 +13,7 @@ import (
 
 	"infra/cmdsupport/cmdlib"
 	common_run "infra/cros/satlab/common/run"
+	"infra/cros/satlab/common/site"
 )
 
 // RunCmd is the implementation of the "satlab run" command.
@@ -80,6 +81,13 @@ func (c *run) createRun() *common_run.Run {
 		CFT:           c.cft,
 		Local:         c.local,
 		AddedDims:     c.addedDims,
+	}
+
+	// by default publish partner results privately
+	if site.IsPartner() {
+		if c.private {
+			r.ResultsUploadConfig = site.PrivateRealmConfig()
+		}
 	}
 
 	return r
