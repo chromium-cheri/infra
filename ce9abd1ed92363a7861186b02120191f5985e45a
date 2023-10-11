@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33861bbe_34d5a25f",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-11T20:00:36Z",
+      "side": 1,
+      "message": "seems like for partners and non-partners we essentially want two separate paths, can probably make the code read more like that. that will make our lives easier when maintaining\n\ncould do one of two things\n1. move this whole block to the top of the function to make it clear its independent from the rest of the logic here (we dont use c.hostname for partner)\n2. refactor into separate functions and replace everything in `innerRun` with:\n```\nif site.IsPartner() {\n  getStableVersionPartner()\n} else {\n  getStableVersionInternal()\n}\n```",
+      "revId": "ce9abd1ed92363a7861186b02120191f5985e45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ecf16a_e5b53a7d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-11T20:00:36Z",
+      "side": 1,
+      "message": "can we put this (and write local stable version logic) in a library somewhere since we are getting stable version in two places (PARIS, here) and relying on fairly bespoke logic/naming conventions",
+      "revId": "ce9abd1ed92363a7861186b02120191f5985e45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
