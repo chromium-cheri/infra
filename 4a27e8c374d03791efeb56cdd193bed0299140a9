@@ -22,6 +22,30 @@
       },
       "revId": "4a27e8c374d03791efeb56cdd193bed0299140a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0729615a_f4d5f670",
+        "filename": "appengine/findit/handlers/code_coverage/serve_ci_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-10-11T21:54:15Z",
+      "side": 1,
+      "message": "You mean like a precondition check before actual business logic can be invoked? Unfortunately no",
+      "parentUuid": "53e857c1_bde3cdde",
+      "range": {
+        "startLine": 393,
+        "startChar": 25,
+        "endLine": 393,
+        "endChar": 36
+      },
+      "revId": "4a27e8c374d03791efeb56cdd193bed0299140a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
