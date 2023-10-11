@@ -1371,6 +1371,8 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_match_dev_tpm_firmware_version",
 			RecoveryActions: []string{
+				"Quick provision OS",
+				"Repair by powerwash",
 				"ChromeOS TMP recovery (not critical)",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive",
