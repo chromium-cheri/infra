@@ -51,6 +51,24 @@
       "message": "can we put this (and write local stable version logic) in a library somewhere since we are getting stable version in two places (PARIS, here) and relying on fairly bespoke logic/naming conventions",
       "revId": "ce9abd1ed92363a7861186b02120191f5985e45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24bd1e7_9b1f00ff",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-10-12T20:30:24Z",
+      "side": 1,
+      "message": "I\u0027ll do this in a follow up CL",
+      "parentUuid": "12ecf16a_e5b53a7d",
+      "revId": "ce9abd1ed92363a7861186b02120191f5985e45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
