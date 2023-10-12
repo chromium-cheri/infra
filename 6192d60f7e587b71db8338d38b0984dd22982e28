@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cfd8af3_257c9710",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T14:45:08Z",
+      "side": 1,
+      "message": "Thank you. I will add the comment.",
+      "parentUuid": "ba82bc10_231a9f38",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b2e7367_0dec50ac",
         "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9363269_4c57adee",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T14:45:08Z",
+      "side": 1,
+      "message": "Thank you. I will rename it",
+      "parentUuid": "1b2e7367_0dec50ac",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bacab5fc_d4d9ef5c",
         "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2023-10-12T13:47:43Z",
       "side": 1,
       "message": "can we simplify this to `res :\u003d DeleteDUTResult{}`?",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfce4e4f_e9e8ac04",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T14:45:08Z",
+      "side": 1,
+      "message": "I\u0027m thinking a user use the `DeleteDUTResult` accidentally.\nFor example\nIf a user `Delete DUTs` without full, but use `AssetResults`. it will be a nil pointer.\n\nCan we keep the `\u0026Result` for `Duts`, `Assets`, and `Racks`\n```\nres :\u003d DeleteDUTResult{\nDutResults: \u0026Result{},\nAssetResults: \u0026Result{},\nRackResults: \u0026Result{},\n}\n```",
+      "parentUuid": "bacab5fc_d4d9ef5c",
       "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
