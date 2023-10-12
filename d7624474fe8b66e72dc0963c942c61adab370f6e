@@ -226,6 +226,24 @@
       "parentUuid": "a922a2f5_714976b8",
       "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f849e8_88273ab0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T16:16:19Z",
+      "side": 1,
+      "message": "that works as well- please document the types carefully since the response will contain a lot of complexity (deleted DUTs, failed to delete DUTs, failed to find DUTs)",
+      "parentUuid": "55c93175_44fb8be0",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
