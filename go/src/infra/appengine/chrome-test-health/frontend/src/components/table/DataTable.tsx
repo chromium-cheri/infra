@@ -40,7 +40,11 @@ export interface Row<T extends Row<T>> {
 export interface Column {
   name: string,
   // Can return undefined to render no cell, or an optional colSpan
-  renderer: <T extends Row<any>>(column: Column, row: T) => string | [string, number] | [string, number|undefined, SxProps<Theme>] | undefined,
+  // Return value combinations should allow autonomy for cell rendering
+  // string -> Surface only the display name
+  // [string | JSX.Element, number] -> Surface name or JSX.Element with col span
+  // [string, number|undefined, SxProps<Theme>] Surface name, col span(not required) and Sx props
+  renderer: <T extends Row<any>>(column: Column, row: T) => string | [string | JSX.Element, number] | [string, number|undefined, SxProps<Theme>] | undefined,
   align: any,
   isSortedBy?: boolean,
   isSortAscending?: boolean,
