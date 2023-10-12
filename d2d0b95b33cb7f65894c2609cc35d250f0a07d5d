@@ -109,6 +109,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "004eed1c_8fa1c234",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-12T03:58:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fbe03d9_2efcbd1d",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "d2d0b95b33cb7f65894c2609cc35d250f0a07d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "45628648_eddb021a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
