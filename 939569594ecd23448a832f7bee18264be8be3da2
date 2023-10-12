@@ -16,6 +16,24 @@
       "message": "```suggestion\nper-file codesearch.star\u003dsokcevic@google.com,jojwang@google.com,ajp@google.com,gavinmak@google.com,yiwzhang@google.com,ddoman@google.com,aravindvasudev@google.com\n```",
       "revId": "939569594ecd23448a832f7bee18264be8be3da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3919fe_c3921b62",
+        "filename": "infra/config/subprojects/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-10-12T23:40:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3369a17a_6e5aa026",
+      "revId": "939569594ecd23448a832f7bee18264be8be3da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
