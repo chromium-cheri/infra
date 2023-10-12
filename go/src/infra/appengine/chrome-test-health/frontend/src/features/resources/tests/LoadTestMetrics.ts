@@ -71,7 +71,14 @@ export function loadTestMetrics(
 }
 
 type DataAction =
- | { type: 'merge_test', tests: TestDateMetricData[], parentId?: string }
+// linkNode is used to provide an expansion link on tests that overflow
+// the current view.
+ | {
+  type: 'merge_test',
+  tests: TestDateMetricData[],
+  parentId?: string,
+  linkNode?: Node | null
+ }
  | {
   type: 'merge_dir',
   nodes: DirectoryNode[],
@@ -160,6 +167,9 @@ export function dataReducer(state: Node[], action: DataAction): Node[] {
   switch (action.type) {
     case 'merge_test': {
       nodes = action.tests?.map(createTestNode) || [];
+      if (action.linkNode) {
+        nodes.push(action.linkNode);
+      }
       break;
     }
     case 'merge_dir': {
