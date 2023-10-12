@@ -16,6 +16,24 @@
       "message": "!filepath.IsLocal(dir)\n?",
       "revId": "dba9fc256e7cc8cbd44ea174f6e2e816d2373b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d404ab_28eb244a",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-12T04:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c61c1e_116279aa",
+      "revId": "dba9fc256e7cc8cbd44ea174f6e2e816d2373b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
