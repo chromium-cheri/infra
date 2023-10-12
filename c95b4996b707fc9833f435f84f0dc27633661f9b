@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11241760_f5937bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T06:29:15Z",
+      "side": 1,
+      "message": "I tried `satlab delete dut -full boris`\n\n``` Console output\n{\n  MachineLSE detail...\n}\nSuccessfully deleted DUT(s):\n[\u003chostname\u003e]\n\nFailed to delete DUT(s):\n[]\n\nSuccessfully deleted Assets(s):\n[boris]\nFailed to delete Assets(s):\n[]\n\n\nSuccessfully deleted Racks(s):\n[]\nFailed to delete Racks(s):\n[satlab-0wgtfqin1846803b-rack]\n```\n\nThe rack can not be deleted. I think the reason is there are other DUTs using the same rack because the rack name is shared",
+      "parentUuid": "d590b227_ad87273d",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ec41ad_f4d5425e",
