@@ -60788,10 +60788,10 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "Verify tmp_fwver is updated correctly",
+          "name": "Verify tpm_fwver is updated correctly",
           "docs": [
             "For dev-signed firmware, tpm_fwver reported from crossystem should always be 0x10001.",
-            "Firmware update on DUTs with incorrect tmp_fwver may fail due to firmware rollback protection."
+            "Firmware update on DUTs with incorrect tpm_fwver may fail due to firmware rollback protection."
           ],
           "conditions": [
             {
