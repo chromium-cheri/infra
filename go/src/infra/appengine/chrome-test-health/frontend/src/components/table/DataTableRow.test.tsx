@@ -105,4 +105,34 @@ describe('when rendering the DataTableRow', () => {
     );
     expect(screen.getAllByTestId('tableCell')).toHaveLength(2);
   });
+  it('should render JSX Element', async () => {
+    const columns: Column[] = [
+      {
+        name: 'Test',
+        align: 'left',
+        renderer: (_: Column, _row: Row<any>) => {
+          return [<a data-testid={'jsxElement'}></a>, 2]
+        },
+      },
+    ];
+    const test: Row<any> = {
+      id: 'testId',
+      isExpandable: true,
+      rows: [
+        {
+          id: 'v1',
+          isExpandable: false,
+          rows: [],
+        },
+      ],
+    };
+    render(
+        <table>
+          <tbody>
+            <DataTableRow row={test} depth={0} columns={columns}/>
+          </tbody>
+        </table>,
+    );
+    expect(screen.getByTestId('jsxElement')).toBeInTheDocument();
+  });
 });
