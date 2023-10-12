@@ -2,12 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { Link } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { useContext } from 'react';
 import { MetricType, SortType } from '../../../api/resources';
-import { formatNumber, formatTime } from '../../../utils/formatUtils';
+import { formatDate, formatNumber, formatTime } from '../../../utils/formatUtils';
 import DataTable, { Column, PaginatorProps, Row } from '../../../components/table/DataTable';
 import { Node, TestMetricsContext } from './TestMetricsContext';
+import { DATE, DIRECTORY_VIEW, FILTER, TIMELINE_VIEW } from './TestMetricsSearchParams';
 
 export function getFormatter(metricType: MetricType) {
   return metricType === MetricType.TOTAL_RUNTIME || metricType === MetricType.AVG_RUNTIME ? formatTime : formatNumber;
@@ -21,6 +23,27 @@ function TestMetricsTable() {
       name: 'Test',
       renderer: (_: Column, row: Row<Node>) => {
         const node = row as Node;
+        if (node.isTestLink) {
+          const searchParams = new URLSearchParams(window.location.search);
+          searchParams.set(FILTER, node.name);
+          searchParams.set(DIRECTORY_VIEW, 'false');
+          searchParams.set(TIMELINE_VIEW, 'false');
+          searchParams.set(DATE, formatDate(params.date));
+          return [
+            <>
+              <Link
+                underline="hover"
+                target="_blank"
+                href={window.location.origin + window.location.pathname + '?' + searchParams.toString()}
+                rel="noopener"
+                data-testid="hyperLink"
+              >
+                See all test variants
+              </Link>
+            </>,
+            2,
+          ];
+        }
         if (node.subname) {
           return node.name;
         } else {

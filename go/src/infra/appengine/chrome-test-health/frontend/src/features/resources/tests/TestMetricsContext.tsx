@@ -42,6 +42,7 @@ type TestMetricsContextProviderProps = {
 
 export interface Node extends Row<Node> {
   name: string,
+  isTestLink?: boolean,
   subname?: string,
   metrics: Map<string, Map<MetricType, number>>,
   rows: Node[],
@@ -235,12 +236,24 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
     if (isPath(node) && !node.loaded) {
       loadingDispatch({ type: 'start' });
       if (node.type === DirectoryNodeType.FILENAME) {
-        loadTestMetrics(auth, components, params,
+        // Limit to 25 test variants during expansion in dir view to prevent
+        // over expansion of table height.
+        const dirViewParams = { ...params };
+        dirViewParams.page = 0;
+        dirViewParams.rowsPerPage = 25;
+        loadTestMetrics(auth, components, dirViewParams,
             (response: FetchTestMetricsResponse) => {
               dataDispatch({
                 type: 'merge_test',
                 tests: response.tests,
                 parentId: node.id,
+                linkNode: response.lastPage ? null : {
+                  name: node.name,
+                  metrics: new Map<string, Map<MetricType, number>>(),
+                  id: node.id,
+                  rows: [],
+                  isTestLink: true,
+                },
               });
               loadingDispatch({ type: 'end' });
             },
