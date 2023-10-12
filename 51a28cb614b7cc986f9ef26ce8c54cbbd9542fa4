@@ -22,6 +22,30 @@
       },
       "revId": "51a28cb614b7cc986f9ef26ce8c54cbbd9542fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72d13e5_b6205d0d",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-12T05:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe0d459_16ae51bb",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "51a28cb614b7cc986f9ef26ce8c54cbbd9542fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
