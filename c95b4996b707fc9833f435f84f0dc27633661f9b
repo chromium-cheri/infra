@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae646422_ad327682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Thank you! Can you run one more test with multiple duts? Also- in the future can you please put this information in the commit message? \n\n\u003e The rack can not be deleted. I think the reason is there are other DUTs using the same rack because the rack name is shared\n\nI agree",
+      "parentUuid": "11241760_f5937bd5",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ec41ad_f4d5425e",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Thank you, I will move it.",
       "parentUuid": "b8ec41ad_f4d5425e",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b6efc6_45c5930f",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b87810_afbd632e",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -142,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1fe9f7_6496c2ab",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e73436_0af6ca98",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1546153f_ae9a13e2",
@@ -173,6 +227,24 @@
       "side": 1,
       "message": "Sorry, I will change it. Thank you",
       "parentUuid": "1546153f_ae9a13e2",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb9c500_78a86d25",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a1ca97a_3ed66259",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -247,6 +319,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf504888_3ac1229b",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fc5c83_b3cd70ac",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ec620f_c233826b",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a17210_4c65598c",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e1adb5_31db384d",
@@ -278,6 +386,24 @@
       "side": 1,
       "message": "I will document it on the top of `TriggerRun` function. Thank you.",
       "parentUuid": "a2e1adb5_31db384d",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe59abba_befe2db4",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51fcc78_b3d121dc",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -317,6 +443,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5462a5c_2882e9cd",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad69b33_908db98e",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec418334_b1d225c1",
@@ -352,6 +496,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0500fcf8_68e8b9b6",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1241d6ce_5732f663",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4ec7c4_265d4914",
@@ -383,6 +545,24 @@
       "side": 1,
       "message": "Got it.",
       "parentUuid": "5e4ec7c4_265d4914",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf7de24_b8f0f3e5",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a5d860_b52dbbcb",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

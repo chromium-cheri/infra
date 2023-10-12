@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba82bc10_231a9f38",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "please document this field - in particular if its required and what its used for",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2e7367_0dec50ac",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "for `Duts`, `Assets`, `Racks` fields: \n\nfrom the names, I would expect these to have types of the actual type (MachineLSE/Asset/Rack). i would change the names to `DutResults`, `AssetResults`, `RackResults`",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacab5fc_d4d9ef5c",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T13:47:43Z",
+      "side": 1,
+      "message": "can we simplify this to `res :\u003d DeleteDUTResult{}`?",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
