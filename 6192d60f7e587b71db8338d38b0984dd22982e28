@@ -104,6 +104,24 @@
       "parentUuid": "bacab5fc_d4d9ef5c",
       "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c4cf68_d4a88f86",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T17:36:43Z",
+      "side": 1,
+      "message": "good catch- lets go ahead an initialize all fields to be consistent (so keep as is)",
+      "parentUuid": "dfce4e4f_e9e8ac04",
+      "revId": "6192d60f7e587b71db8338d38b0984dd22982e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
