@@ -17,6 +17,8 @@ import (
 	"infra/tools/pkgbuild/pkg/stdenv"
 	"io/fs"
 	"net/url"
+	"os"
+	"runtime"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -44,6 +46,23 @@ func initStdenv(build *utilities.Platform) {
 		},
 		BuildPlatform: build,
 	}), ShouldBeNil)
+}
+
+func Main(m *testing.M) {
+	// We only tests the builder on a subset of platforms we support.
+	// Other platforms should be cross-compiled.
+	switch runtime.GOARCH {
+	case "amd64":
+		// allow all (windows, linux, darwin) amd64 platforms.
+	case "arm64":
+		if runtime.GOOS != "darwin" {
+			return
+		}
+	default:
+		return
+	}
+
+	os.Exit(m.Run())
 }
 
 func TestBuildPackagesFromSpec(t *testing.T) {
