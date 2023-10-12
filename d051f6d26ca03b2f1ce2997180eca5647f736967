@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4038c1_6b364423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-10-12T10:13:20Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "d051f6d26ca03b2f1ce2997180eca5647f736967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47de47db_a52348e0",
+        "filename": "appengine/findit/handlers/code_coverage/serve_ci_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-10-12T10:13:20Z",
+      "side": 1,
+      "message": "nit: this looks not logging the request but error message?",
+      "range": {
+        "startLine": 393,
+        "startChar": 48,
+        "endLine": 393,
+        "endChar": 60
+      },
+      "revId": "d051f6d26ca03b2f1ce2997180eca5647f736967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
