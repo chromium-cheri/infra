@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e661e7db_8cc5634f",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "lets rename to `newUFSClient`, `innerNew` is less descriptive",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabbf304_544e3caa",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "we can use `GetNamespace` without needing to create EnvFlags: https://chromium.googlesource.com/infra/infra.git/+/main/go/src/infra/cros/satlab/common/site/site.go#172",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a54c13b_23038c9c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "@varunth@google.com @anhdle@chromium.org - flagging this, will we always have a logged in user when we trigger these RPCs? what assumptions should we make about auth in our code?",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7ee771_58864715",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "my only concern is that we dont give any feedback to the user around assets/racks that are deleted if they run with `full`. \n\nlets remove the `full` option for now",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ae7fc9_bd148448",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "nit: change parameter order to `(ctx context.Context, executor executor.IExecCommander, ufs dut.DeleteClient, addresses []string, full bool)`\n\nthis keeps the things we inject (executor, ufs client) together and the things that can change (dut names, full) together",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebaa7cd_2a3c2ffc",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "i think we have discussed before but my sense is that we can reuse code for lines 741-753. \n\nin a separate CL (if you have the chance), can we make some type of library for these hostname \u003c-\u003e IP conversions?",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a922a2f5_714976b8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T14:05:42Z",
+      "side": 1,
+      "message": "this will swallow any invalid addresses\n\nlets fail loudly and throw an error if we cant get a hostname for a given address",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
