@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a7808f_58c5c60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-12T05:58:24Z",
+      "side": 1,
+      "message": "SGTM % a comment",
+      "revId": "8c376f929d82ed512905dd31a1951a6cab82720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6619e195_e7b0e66b",
+        "filename": "go/src/infra/cros/recovery/recovery_configs_unix_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-12T05:58:24Z",
+      "side": 1,
+      "message": "Is this change intended?",
+      "revId": "8c376f929d82ed512905dd31a1951a6cab82720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
