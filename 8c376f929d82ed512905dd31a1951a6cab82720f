@@ -33,6 +33,24 @@
       "message": "Is this change intended?",
       "revId": "8c376f929d82ed512905dd31a1951a6cab82720f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a866cc24_0737c694",
+        "filename": "go/src/infra/cros/recovery/recovery_configs_unix_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-12T17:29:44Z",
+      "side": 1,
+      "message": "yes, it will remove executable flags for files as we do not need them.",
+      "parentUuid": "6619e195_e7b0e66b",
+      "revId": "8c376f929d82ed512905dd31a1951a6cab82720f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
