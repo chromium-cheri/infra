@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d590b227_ad87273d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T06:24:44Z",
+      "side": 1,
+      "message": "I tried to `satlab delete dut \u003chostname\u003e`.\n\n```Console output\n{\n  MachineLSE detail...\n}\nSuccessfully deleted DUT(s):\n[\u003chostname\u003e]\n\nFailed to delete DUT(s):\n[]\n```",
+      "parentUuid": "bd5f4550_4325317c",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ec41ad_f4d5425e",
