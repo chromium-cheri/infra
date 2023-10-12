@@ -28,6 +28,7 @@ service SatlabRpcService {
   // manage DUTs
   rpc add_pool (AddPoolRequest) returns (AddPoolResponse);
   rpc update_pool (UpdatePoolRequest) returns (UpdatePoolResponse);
+  rpc delete_duts (DeleteDutsRequest) returns (DeleteDutsResponse);
 
   // get DUTs information
   rpc get_dut_detail (GetDutDetailRequest) returns (GetDutDetailResponse);
@@ -327,4 +328,16 @@ message ListDutsRequest {}
 // NEXT_TAG = 2
 message ListDutsResponse {
   repeated Dut duts = 1;
+}
+
+// NEXT_TAG = 3
+message DeleteDutsRequest {
+  repeated string addresses = 1;
+  bool full = 2;
+}
+
+// NEXT_TAG = 3
+message DeleteDutsResponse {
+  repeated string pass = 1;
+  repeated string fail = 2;
 }

@@ -14,6 +14,7 @@ import (
 
 	"github.com/hashicorp/go-version"
 
+	"infra/cmd/shivas/utils"
 	"infra/cros/satlab/common/asset"
 	"infra/cros/satlab/common/dns"
 	"infra/cros/satlab/common/dut"
@@ -21,6 +22,7 @@ import (
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/services"
 	"infra/cros/satlab/common/services/build_service"
+	"infra/cros/satlab/common/services/ufs"
 	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/collection"
 	e "infra/cros/satlab/common/utils/errors"
@@ -711,4 +713,53 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 	}
 
 	return &pb.ListDutsResponse{Duts: duts}, nil
+}
+
+// DeleteDuts the RPC service for deleting DUTs
+func (s *SatlabRpcServiceServer) DeleteDuts(ctx context.Context, in *pb.DeleteDutsRequest) (*pb.DeleteDutsResponse, error) {
+	env := site.EnvFlags{}
+	ctx = utils.SetupContext(ctx, env.GetNamespace())
+	ufs, err := ufs.NewUFSClientWithDefaultOptions(ctx, env.GetUFSService())
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := innerDeleteDuts(ctx, s.commandExecutor, in.GetAddresses(), in.GetFull(), ufs)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.DeleteDutsResponse{
+		Pass: res.Duts.Pass,
+		Fail: res.Duts.Fail,
+	}, nil
+}
+
+// innerDeleteDuts the main logic of deleting the DUTs by given IP addresses.
+// Create this function for testing easily
+func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, addresses []string, full bool, ufs dut.DeleteClient) (*dut.DeleteDUTResult, error) {
+	IPHostMap, err := dns.ReadHostsToIPMap(ctx, executor)
+	if err != nil {
+		return nil, err
+	}
+
+	// Convert IP address to hostname
+	var hostnames = make([]string, 0, len(addresses))
+	for _, address := range addresses {
+		hostname, ok := IPHostMap[address]
+		if ok {
+			hostnames = append(hostnames, hostname)
+		}
+	}
+
+	d := dut.DeleteDUT{
+		Names: hostnames,
+		Full:  full,
+	}
+
+	if err := d.Validate(); err != nil {
+		return nil, err
+	}
+
+	return d.TriggerRun(ctx, executor, ufs)
 }
