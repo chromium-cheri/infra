@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e95550_d412e423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T20:51:21Z",
+      "side": 1,
+      "message": "all nits",
+      "revId": "a808f6721b3e816baf1bd268cfc48ed6b6d821a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f46a15_cdd173d4",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T20:51:21Z",
+      "side": 1,
+      "message": "nit, can you just return both directly?\n\n```\n\tif site.IsPartner() {\n\t\treturn c.getStableVersionPartner()\n\t} else {\n\t\treturn  c.getStableVersionInternal(ctx, a)\n\t}\n\n```",
+      "revId": "a808f6721b3e816baf1bd268cfc48ed6b6d821a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114cedbe_23df03bd",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T20:51:21Z",
+      "side": 1,
+      "message": "nit: in the internal version we call `fmt.Fprintf(a.GetOut(), \"%s\\n\", out)`. we are probably wildly inconsistent with how we print in the Satlab CLI, but lets make it consistent within the file",
+      "revId": "a808f6721b3e816baf1bd268cfc48ed6b6d821a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41bc164c_c2731539",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-12T20:51:21Z",
+      "side": 1,
+      "message": "micronit: `getStableVersionInternal creates...`",
+      "revId": "a808f6721b3e816baf1bd268cfc48ed6b6d821a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
