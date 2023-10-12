@@ -6,6 +6,7 @@ package cros
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -44,73 +45,32 @@ func matchDevTPMFirmwareVersionExec(ctx context.Context, info *execs.ExecInfo) e
 // isTPMPresentExec confirms that the given DUT's TPM is present.
 func isTPMPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	r := info.DefaultRunner()
-	rawOutput, err := r(ctx, time.Minute, "cryptohome --action=status")
+	rawOutput, err := r(ctx, time.Minute, "tpm_manager_client status --nonsensitive")
 	if err != nil {
 		return errors.Annotate(err, "tpm present").Err()
 	}
-	_, readErr := ReadCryptoHomeStatusInfo(ctx, rawOutput)
-	return errors.Annotate(readErr, "tpm present: cannot read crypto home status info").Err()
+	if !strings.Contains(rawOutput, "status: STATUS_SUCCESS") {
+		return errors.Reason("tpm present: tpm is not present").Err()
+	}
+	return nil
 }
 
 // isTPMInGoodStatusExec confirms that the given DUT's TPM is in good state.
 func isTPMInGoodStatusExec(ctx context.Context, info *execs.ExecInfo) error {
 	r := info.DefaultRunner()
-	rawOutput, err := r(ctx, time.Minute, "cryptohome --action=status")
+	rawOutput, err := r(ctx, time.Minute, "tpm_manager_client status --nonsensitive")
 	if err != nil {
 		return errors.Annotate(err, "tpm in good status").Err()
 	}
-	cryptoHS, err := ReadCryptoHomeStatusInfo(ctx, rawOutput)
-	if err != nil {
-		return errors.Annotate(err, "tpm in good status").Err()
-	}
-	enabled, enabledOk := cryptoHS.ReadTPMBool("enabled")
-	if !enabledOk {
-		log.Errorf(ctx, `Cannot read field "enabled"`)
-		log.Errorf(ctx, `Cannot determine cryptohome valid status, skipping check`)
-		return nil
-	}
+	enabled := strings.Contains(rawOutput, "is_enabled: true")
 	if !enabled {
 		log.Errorf(ctx, "TPM status: hardware is not working.")
 		return errors.Reason("tpm in good status: tpm is not enabled").Err()
 	}
-	canConnect, canConnectOk := cryptoHS.ReadTPMBool("can_connect")
-	lastErrorValue, lastErrorValueOk := cryptoHS.ReadTPMFloat64("last_error")
-	if !canConnectOk {
-		log.Errorf(ctx, `Cannot read field "can_connect"`)
-		log.Errorf(ctx, `Cannot determine cryptohome valid status, skipping check`)
-		return nil
-	}
-	if !lastErrorValueOk {
-		log.Errorf(ctx, `Cannot read field "last_error"`)
-		log.Errorf(ctx, `Cannot determine cryptohome valid status, skipping check`)
-		return nil
-	}
-	if !canConnect {
-		return errors.Reason("tpm in good status: tpm connect failed -- last_error=%v", lastErrorValue).Err()
-	}
-	owned, ownedOk := cryptoHS.ReadTPMBool("owned")
-	canLoadSrk, canLoadSrkOk := cryptoHS.ReadTPMBool("can_load_srk")
-	if !ownedOk {
-		log.Errorf(ctx, `Cannot read field value:"owned"`)
-		log.Errorf(ctx, `Cannot determine cryptohome valid status, skipping check`)
-		return nil
-	}
-	if !canLoadSrkOk {
-		log.Errorf(ctx, `Cannot read field value:"can_load_srk"`)
-		log.Errorf(ctx, `Cannot determine cryptohome valid status, skipping check`)
-		return nil
-	}
+	owned := strings.Contains(rawOutput, "is_owned: true")
+	canLoadSrk := strings.Contains(rawOutput, "is_srk_default_auth: true")
 	if owned && !canLoadSrk {
 		return errors.Reason("tpm in good status: cannot load the tpm srk").Err()
-	}
-	canLoadSrkPk, canLoadSrkPkOk := cryptoHS.ReadTPMBool("can_load_srk_pubkey")
-	if !canLoadSrkPkOk {
-		log.Errorf(ctx, `Cannot read field value:"can_load_srk_pubkey"`)
-		log.Errorf(ctx, `Cannot determine cryptohome valid status, skipping check`)
-		return nil
-	}
-	if canLoadSrk && !canLoadSrkPk {
-		return errors.Reason("tpm in good status: cannot load the tpm srk public key").Err()
 	}
 	return nil
 }
