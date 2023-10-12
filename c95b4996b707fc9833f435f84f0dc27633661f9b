@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0b87810_afbd632e",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Thank you, I will move it.",
+      "parentUuid": "b8ec41ad_f4d5425e",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "341e3a52_be91516c",
         "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53e73436_0af6ca98",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Okay, got it",
+      "parentUuid": "341e3a52_be91516c",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1546153f_ae9a13e2",
         "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2023-10-11T15:08:28Z",
       "side": 1,
       "message": "`Machine` is actually another concept not related to `MachineLSE`, please rename to `MachineLSEs`",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1ca97a_3ed66259",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Sorry, I will change it. Thank you",
+      "parentUuid": "1546153f_ae9a13e2",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8fc5c83_b3cd70ac",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Okay, I will modify it. Thank you.",
+      "parentUuid": "fb5795b9_b6491c14",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a17210_4c65598c",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Okay, got it",
+      "parentUuid": "04c49ec7_3a7b7d6a",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2e1adb5_31db384d",
         "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
         "patchSetId": 1
@@ -116,6 +206,24 @@
       "writtenOn": "2023-10-11T15:08:28Z",
       "side": 1,
       "message": "this is not currently used\n\nwe should either\n1. tell the user in the docs for this function that they should set the namespace in the context beforehand (we do this in `delete_dut_cmd`)\n2. use this namespace value and set the context with the namespace",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51fcc78_b3d121dc",
+        "filename": "go/src/infra/cros/satlab/common/dut/delete.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "I will document it on the top of `TriggerRun` function. Thank you.",
+      "parentUuid": "a2e1adb5_31db384d",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fad69b33_908db98e",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "I added a method in the `DeleteDUT` structure. I think it is good to make it a method because we can reuse it in the RPC service and organize the algorithm the that function.\n\nI also added test cases for the `Validate` function and then block `TriggerRun` if `Validate` gets an error.",
+      "parentUuid": "e37d401a_872c1421",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec418334_b1d225c1",
         "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
         "patchSetId": 1
@@ -156,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1241d6ce_5732f663",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Thank you. I will change it.",
+      "parentUuid": "ec418334_b1d225c1",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4ec7c4_265d4914",
         "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
         "patchSetId": 1
@@ -167,6 +311,24 @@
       "writtenOn": "2023-10-11T15:08:28Z",
       "side": 1,
       "message": "asset and rack deletion should only be printed if the user runs with `-full`",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a5d860_b52dbbcb",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/dut/delete_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-12T01:22:23Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "5e4ec7c4_265d4914",
       "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
