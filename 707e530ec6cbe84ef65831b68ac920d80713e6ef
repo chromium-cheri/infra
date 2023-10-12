@@ -157,6 +157,24 @@
       "parentUuid": "1055db0a_ba43d518",
       "revId": "707e530ec6cbe84ef65831b68ac920d80713e6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2385a8_fd8f011a",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-12T02:32:35Z",
+      "side": 1,
+      "message": "\u003e it will change mtime of dir on the disk.\n\n`prepareLocalOutdirs` already updates mtimes of out dirs via `hashfs.Mkdir()`. \nShould we pass a flag to `hashfs.Mkdir()` to not update mtime?\n\nOr, the both `prepareLocalOutdirs` and `prepareLocalIncludeDirs` do existence checks and mkdir directly without using hashfs.",
+      "parentUuid": "94bc8266_db0842ee",
+      "revId": "707e530ec6cbe84ef65831b68ac920d80713e6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
