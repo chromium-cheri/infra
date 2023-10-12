@@ -196,6 +196,44 @@ describe('merge_test action', () => {
     expect(t.metrics.get('2012-01-02')?.get(MetricType.NUM_RUNS)).toEqual(1);
   });
 
+  it('multiple variants causing overflow should return hyperlink', () => {
+    const state: Node[] = [pathNode('foo', DirectoryNodeType.FILENAME, false)];
+    const tests: TestDateMetricData[] = [{
+      testId: '12',
+      testName: 'name',
+      fileName: 'file',
+      metrics: metricsMap({
+        '2012-01-02': [
+          [MetricType.NUM_RUNS, 1],
+        ],
+      }),
+      variants: [],
+    }];
+    const merged = dataReducer(state, {
+      type: 'merge_test',
+      tests: tests,
+      parentId: 'foo',
+      linkNode: {
+        name: 'linkNode',
+        metrics: new Map<string, Map<MetricType, number>>(),
+        id: 'id',
+        rows: [],
+        isTestLink: true,
+      },
+    });
+    expect(merged).toHaveLength(1);
+    expect(merged[0].id).toEqual('foo');
+
+    expect(merged[0].rows).toHaveLength(2);
+    const t = merged[0].rows[0];
+    expect(t.id).toEqual(tests[0].testId);
+    expect(t.name).toEqual(tests[0].testName);
+    expect(t.metrics.size).toEqual(1);
+    expect(t.metrics.get('2012-01-02')?.get(MetricType.NUM_RUNS)).toEqual(1);
+    const hyperLinkRow = merged[0].rows[1];
+    expect(hyperLinkRow.isTestLink).toEqual(true);
+  });
+
   it('return empty node for empty tests returned', () => {
     const tests: TestDateMetricData[] = [];
     const merged = dataReducer([], { type: 'merge_test', tests });
