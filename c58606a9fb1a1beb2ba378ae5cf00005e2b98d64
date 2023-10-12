@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2605dd_06b48905",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-10-12T19:09:13Z",
+      "side": 1,
+      "message": "Add a note that this will only take the first entity from the query result.",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 80
+      },
+      "revId": "c58606a9fb1a1beb2ba378ae5cf00005e2b98d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cccac74_028eeb1c",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/storage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-10-12T19:09:13Z",
+      "side": 1,
+      "message": "nit: Add the documentation headers for the functions in this interface",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "c58606a9fb1a1beb2ba378ae5cf00005e2b98d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
