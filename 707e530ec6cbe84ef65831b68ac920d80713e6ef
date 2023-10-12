@@ -193,6 +193,24 @@
       "parentUuid": "9e2385a8_fd8f011a",
       "revId": "707e530ec6cbe84ef65831b68ac920d80713e6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3730b1dc_d53fcae7",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-12T03:16:17Z",
+      "side": 1,
+      "message": "\u003e different from prepareLocalOutDirs, here would change mtime of dir of source tree..\n\nAh, good point. that\u0027s really bad. Probably, it should create directories only if they are under the out dir?",
+      "parentUuid": "06a8d31d_6d197207",
+      "revId": "707e530ec6cbe84ef65831b68ac920d80713e6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
