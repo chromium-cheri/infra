@@ -175,6 +175,24 @@
       "parentUuid": "94bc8266_db0842ee",
       "revId": "707e530ec6cbe84ef65831b68ac920d80713e6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a8d31d_6d197207",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-12T02:35:03Z",
+      "side": 1,
+      "message": "hashfs.Stat ; if errors.Is(err, fs.ErrNotExist) { hashfs.Mkdir } \n?\n\ndifferent from prepareLocalOutDirs, here would change mtime of dir of source tree..",
+      "parentUuid": "9e2385a8_fd8f011a",
+      "revId": "707e530ec6cbe84ef65831b68ac920d80713e6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
