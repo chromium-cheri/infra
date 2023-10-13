@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadbcdb2_00a94536",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-13T18:09:36Z",
+      "side": 1,
+      "message": "Where does this length come from?",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84da62b6_c0c7adef",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-13T18:09:36Z",
+      "side": 1,
+      "message": "Can we check that the response is correct here instead of being non-nil?",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
