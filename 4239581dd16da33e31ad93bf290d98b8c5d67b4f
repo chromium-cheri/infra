@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b424c2_4552536b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-13T05:07:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t make code simpler much?",
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498bc6c6_26016ff5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-13T05:07:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t make code simpler much?",
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1d54c0_307c128d",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-13T05:07:16Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "62ba0889_df21697e",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
