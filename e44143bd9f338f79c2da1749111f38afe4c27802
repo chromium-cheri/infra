@@ -16,6 +16,54 @@
       "message": "Tricium has major issues with this CL so going to mark this as WIP again to resolve those.",
       "revId": "e44143bd9f338f79c2da1749111f38afe4c27802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6869aa24_9dd24ee1",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/configparser/pull_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-13T23:24:22Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"io/ioutil\" has been deprecated since Go 1.19: As of Go 1.16, the same functionality is now provided by package [io] or package [os], and those implementations should be preferred in new code. See the specific function documentation for details. \n\nPlease fix.",
+      "parentUuid": "7c13aa1d_62ed337f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "e44143bd9f338f79c2da1749111f38afe4c27802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82728120_27a1c61e",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/configparser/pull_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-10-13T23:24:22Z",
+      "side": 1,
+      "message": "\u003e Error return value of `ioutil.WriteFile` is not checked\n\nPlease fix. If there are errors for this, let\u0027s handle them.",
+      "parentUuid": "b54154d4_9a6f0df0",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "e44143bd9f338f79c2da1749111f38afe4c27802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
