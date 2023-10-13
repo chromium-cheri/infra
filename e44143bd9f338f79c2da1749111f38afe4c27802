@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368f17e7_4060e8d1",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/configparser/pull_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-10-13T23:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6869aa24_9dd24ee1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "e44143bd9f338f79c2da1749111f38afe4c27802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82728120_27a1c61e",
@@ -56,6 +80,30 @@
       "side": 1,
       "message": "\u003e Error return value of `ioutil.WriteFile` is not checked\n\nPlease fix. If there are errors for this, let\u0027s handle them.",
       "parentUuid": "b54154d4_9a6f0df0",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "e44143bd9f338f79c2da1749111f38afe4c27802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864ae051_ec5ffd45",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/configparser/pull_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-10-13T23:38:15Z",
+      "side": 1,
+      "message": "Done. Not sure how i missed this one.",
+      "parentUuid": "82728120_27a1c61e",
       "range": {
         "startLine": 54,
         "startChar": 0,
