@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a517b8_4cf0830c",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-13T18:28:29Z",
+      "side": 1,
+      "message": "See tricium comment. Likely better to define as int and pass in a nil value for when it\u0027s 0?",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 19
+      },
+      "revId": "ebe8bf0e8bd6b232069c6c6575728dd021722c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
