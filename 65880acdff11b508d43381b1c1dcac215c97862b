@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e69f789_4433c196",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-13T18:04:00Z",
+      "side": 0,
+      "message": "It seems a little weird that we aren\u0027t using this.\n\nDo we have any way of deleting vlans now that aren\u0027t in use?",
+      "revId": "65880acdff11b508d43381b1c1dcac215c97862b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
