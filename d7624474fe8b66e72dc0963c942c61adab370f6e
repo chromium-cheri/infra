@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808e4665_c9363ec5",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-13T14:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274d6ad1_00490deb",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eabbf304_544e3caa",
@@ -123,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b26491_9abadf07",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-13T14:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e6c893_f50f073c",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85ae7fc9_bd148448",
@@ -158,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7f1b48_1a2d783a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-13T14:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082f65c8_b647175e",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ebaa7cd_2a3c2ffc",
@@ -189,6 +243,24 @@
       "side": 1,
       "message": "Yes, we can make a small lib for this. I can submit another CL for this change.",
       "parentUuid": "4ebaa7cd_2a3c2ffc",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde0fb05_bfcad7f2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-13T14:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964f84a9_1a8cd94b",
       "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -242,6 +314,24 @@
       "side": 1,
       "message": "that works as well- please document the types carefully since the response will contain a lot of complexity (deleted DUTs, failed to delete DUTs, failed to find DUTs)",
       "parentUuid": "55c93175_44fb8be0",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f2b92a_8d02f263",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-13T14:29:07Z",
+      "side": 1,
+      "message": "I see `DeleteDutsResponse` is updated- can you please comment the fields in the `.proto` file",
+      "parentUuid": "26f849e8_88273ab0",
       "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
