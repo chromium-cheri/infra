@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dee104_2abe82e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-13T05:18:50Z",
+      "side": 1,
+      "message": "The improvement for no-op build looks nice!",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4102325c_0d8fbc25",
+        "filename": "go/src/infra/build/siso/build/deps_gcc_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-13T05:18:50Z",
+      "side": 1,
+      "message": "Just curious why it needs to reassign.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b424c2_4552536b",
@@ -14,6 +60,29 @@
       "writtenOn": "2023-10-13T05:07:16Z",
       "side": 1,
       "message": "This doesn\u0027t make code simpler much?",
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8d745e_b7f073b5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-13T05:18:50Z",
+      "side": 1,
+      "message": "You can use `globals` set at L558?",
+      "range": {
+        "startLine": 615,
+        "startChar": 12,
+        "endLine": 615,
+        "endChar": 21
+      },
       "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
