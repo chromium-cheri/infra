@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd4ea6e_1d6febbc",
+        "filename": "go/src/infra/build/siso/build/deps_gcc_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-13T05:50:59Z",
+      "side": 1,
+      "message": "args is []string\ntargets is []Target",
+      "parentUuid": "4102325c_0d8fbc25",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b424c2_4552536b",
@@ -60,6 +84,24 @@
       "writtenOn": "2023-10-13T05:07:16Z",
       "side": 1,
       "message": "This doesn\u0027t make code simpler much?",
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39ae233_6b13ef8c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-13T05:50:59Z",
+      "side": 1,
+      "message": "yeah, but can avoid field access per iteration.",
+      "parentUuid": "26b424c2_4552536b",
       "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31df5547_0905bfbf",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-13T05:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d8d745e_b7f073b5",
+      "range": {
+        "startLine": 615,
+        "startChar": 12,
+        "endLine": 615,
+        "endChar": 21
+      },
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498bc6c6_26016ff5",
@@ -100,6 +166,24 @@
       "writtenOn": "2023-10-13T05:07:16Z",
       "side": 1,
       "message": "This doesn\u0027t make code simpler much?",
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad451a0_acc83629",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-13T05:50:59Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "498bc6c6_26016ff5",
       "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +202,30 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "62ba0889_df21697e",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "4239581dd16da33e31ad93bf290d98b8c5d67b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a8fef5_bd6a99d0",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-13T05:50:59Z",
+      "side": 1,
+      "message": "Done\n\nanyway, it\u0027s not always good to wrap error.\n\ngo/go-style/best-practices#error-extra-info\n\u003e This can be very useful at times, but in other cases these details are misleading or uninteresting to the caller.",
+      "parentUuid": "0c1d54c0_307c128d",
       "range": {
         "startLine": 195,
         "startChar": 0,
