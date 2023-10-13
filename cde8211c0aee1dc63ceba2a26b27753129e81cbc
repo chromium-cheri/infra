@@ -16,6 +16,80 @@
       "message": "I think @iannucci@chromium.org is in a better position to review this",
       "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48aa85f_10d46fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-13T05:16:52Z",
+      "side": 1,
+      "message": "this CL is unfortunately really big... hoping we can get closer to small CLs soon",
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8a5c52_5f95c761",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-13T05:16:52Z",
+      "side": 1,
+      "message": "important todo? or later?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d107fce_8f371378",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-13T05:16:52Z",
+      "side": 1,
+      "message": "hm... I wouldn\u0027t expect BuildTempDir to exist between invocations of BuildAll?",
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0bd0b4_602fe901",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-13T05:16:52Z",
+      "side": 1,
+      "message": ":/",
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
