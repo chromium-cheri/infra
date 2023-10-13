@@ -16,6 +16,23 @@
       "message": "Ping?",
       "revId": "cae2f434d84c0bd05ffb9d90aed063defb4d4073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1678ac67_d15e5149",
+        "filename": "go/src/infra/build/siso/build/run_reproxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-13T04:47:52Z",
+      "side": 1,
+      "message": "seen[dir] \u003d true\n\nhere?",
+      "revId": "cae2f434d84c0bd05ffb9d90aed063defb4d4073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
