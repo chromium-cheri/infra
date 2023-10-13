@@ -48,12 +48,12 @@ var (
 	cov   *coverageServer
 	// RPC-level ACLs.
 	rpcACL = rpcacl.Map{
-		"/discovery.Discovery/*":                           serviceAccessGroup,
+		"/discovery.Discovery/*":                           rpcacl.All,
 		"/test_resources.Stats/UpdateMetricsTable":         dataOwnersGroup,
 		"/test_resources.Stats/ListComponents":             serviceAccessGroup,
 		"/test_resources.Stats/FetchTestMetrics":           serviceAccessGroup,
 		"/test_resources.Stats/FetchDirectoryMetrics":      serviceAccessGroup,
-		"/test_resources.Coverage/GetProjectDefaultConfig": serviceAccessGroup,
+		"/test_resources.Coverage/GetProjectDefaultConfig": rpcacl.All,
 		"/test_resources.Coverage/GetCoverageSummary":      rpcacl.All,
 	}
 	// Data set to work with
