@@ -33,6 +33,24 @@
       "message": "Ah, wait. I will update this CL.",
       "revId": "3da7acd2102f98d3d8bb3e90a2b98067e2fb3e37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19fbc5c_eef38a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-13T01:35:38Z",
+      "side": 1,
+      "message": "I removed the first argument check. \nPTAL",
+      "parentUuid": "02781d7c_e3b3c974",
+      "revId": "3da7acd2102f98d3d8bb3e90a2b98067e2fb3e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
