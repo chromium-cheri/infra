@@ -22,6 +22,30 @@
       },
       "revId": "a4cfb3b6f89b939489b9fe4751c93baeb0f84312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136aecbf_f5c46f1a",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-13T18:44:42Z",
+      "side": 0,
+      "message": "Since this client can be used at multiple places, we should leave the logging to the place where it\u0027s used to give devs the ability to customize the logging. Following this, I\u0027ve instead added the logs to client.go where this is initialized.",
+      "parentUuid": "d22db099_04406252",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "a4cfb3b6f89b939489b9fe4751c93baeb0f84312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
