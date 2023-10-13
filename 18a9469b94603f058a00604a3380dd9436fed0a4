@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71275600_7a3436c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-13T02:46:38Z",
+      "side": 1,
+      "message": "It seems the autoninja\u0027s logic work as is. So, it\u0027s not a blocker to land this CL.",
+      "parentUuid": "2e907933_1def9cf7",
+      "revId": "18a9469b94603f058a00604a3380dd9436fed0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b67488f_e20b8d89",
