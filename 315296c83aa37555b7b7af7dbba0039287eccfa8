@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ea7e0f_8d0ea82a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-13T21:09:12Z",
+      "side": 1,
+      "message": "LGTM % defere rest to Gregory",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18fdb55_ed43aa18",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-13T21:09:12Z",
+      "side": 1,
+      "message": "nit: move err declaration to inside if block",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 14
+      },
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dadbcdb2_00a94536",
@@ -50,6 +90,47 @@
       "side": 1,
       "message": "Can we do that computation inside the test itself, make `27` on line 578 a constant, and explain what the computation means in a comment?",
       "parentUuid": "49e50e21_ac42e1fe",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09fc08c_1bd979f8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-13T21:09:12Z",
+      "side": 1,
+      "message": "+1 to Gregory",
+      "parentUuid": "67cad22b_34e33812",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2ac429_b388063c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-13T21:09:12Z",
+      "side": 1,
+      "message": "nit: probably good to specify for 0 page size (based on unifiedfleet/api/v1/rpc/validation.go)",
+      "range": {
+        "startLine": 1308,
+        "startChar": 14,
+        "endLine": 1308,
+        "endChar": 17
+      },
       "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
