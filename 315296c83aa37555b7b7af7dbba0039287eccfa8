@@ -87,6 +87,24 @@
       "parentUuid": "84da62b6_c0c7adef",
       "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5af1c9_ac5df04f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-13T19:00:29Z",
+      "side": 1,
+      "message": "I think we should test that we did not get any IPs back.\n\nAlso, how do you feel about adding an additional test that does add an IP so we can check if it\u0027s listed correctly?",
+      "parentUuid": "422e3def_751b55c8",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
