@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67cad22b_34e33812",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-13T18:57:46Z",
+      "side": 1,
+      "message": "Can we do that computation inside the test itself, make `27` on line 578 a constant, and explain what the computation means in a comment?",
+      "parentUuid": "49e50e21_ac42e1fe",
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84da62b6_c0c7adef",
         "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
         "patchSetId": 1
