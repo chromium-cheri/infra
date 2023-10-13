@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "180f77f6_71dfe6a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-13T08:32:33Z",
+      "side": 1,
+      "message": "I have tried to delete multiple duts by this command `satlab delete dut jeff137137 jeff203203 jeff213213`. Here is the result\n\n```\nSuccessfully deleted DUT(s):\n[satlab-0wgtfqin1846803b-jeff137137 satlab-0wgtfqin1846803b-jeff203203 satlab-0wgtfqin1846803b-jeff213213]\n\nFailed to delete DUT(s):\n[]\n```",
+      "parentUuid": "ae646422_ad327682",
+      "revId": "c95b4996b707fc9833f435f84f0dc27633661f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ec41ad_f4d5425e",
