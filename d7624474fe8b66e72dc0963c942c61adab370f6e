@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60c16351_52577eb8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-13T15:40:55Z",
+      "side": 1,
+      "message": "we use the env here because we need to use `env.GetUFSService()` to get the UFS Service config.",
+      "parentUuid": "d01cbddc_ceb8d070",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a54c13b_23038c9c",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 1
@@ -332,6 +350,24 @@
       "side": 1,
       "message": "I see `DeleteDutsResponse` is updated- can you please comment the fields in the `.proto` file",
       "parentUuid": "26f849e8_88273ab0",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d1dd73_0ea87b09",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-13T15:40:55Z",
+      "side": 1,
+      "message": "Okay. I will add the comment in the proto file.",
+      "parentUuid": "b0f2b92a_8d02f263",
       "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
