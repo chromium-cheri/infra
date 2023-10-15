@@ -12,6 +12,7 @@ import (
 
 	"infra/appengine/chrome-test-health/api"
 	"infra/appengine/chrome-test-health/internal/coverage/entities"
+	"infra/appengine/chrome-test-health/internal/coverage/mocks"
 )
 
 func getFakeFinditConfig() *entities.FinditConfig {
@@ -117,6 +118,64 @@ func TestGetModifiedBuilder(t *testing.T) {
 		Convey(`Field unitTestsOnly is not provided`, func() {
 			modifiedBuilder := client.getModifedBuilder("builder", nil)
 			So(modifiedBuilder, ShouldEqual, "builder")
+		})
+	})
+}
+
+func TestGetProjectDefaultConfig(t *testing.T) {
+	t.Parallel()
+	Convey(`Should get project's default configuration`, t, func() {
+		client := Client{}
+		ctx := context.Background()
+		client.coverageV1DsClient = mocks.MockDataStoreClient{}
+		req := api.GetProjectDefaultConfigRequest{
+			Project: "chromium",
+		}
+		res, err := client.GetProjectDefaultConfig(ctx, &req)
+		So(err, ShouldBeNil)
+		So(res.Host, ShouldEqual, "chromium.googlesource.com")
+		So(res.Platform, ShouldEqual, "linux")
+		So(res.Project, ShouldEqual, "chromium/src")
+		So(res.Ref, ShouldEqual, "refs/heads/main")
+	})
+}
+
+func TestGetCoverageSummary(t *testing.T) {
+	t.Parallel()
+	Convey(`Should get summary data`, t, func() {
+		client := Client{}
+		ctx := context.Background()
+		client.coverageV1DsClient = mocks.MockDataStoreClient{}
+		req := api.GetCoverageSummaryRequest{
+			GitilesHost:     "chromium.googlesource.com",
+			GitilesProject:  "chromium/src",
+			GitilesRef:      "refs/heads/main",
+			GitilesRevision: "03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a",
+			Path:            "//",
+			UnitTestsOnly:   false,
+			DataType:        "dirs",
+			Bucket:          "ci",
+			Builder:         "linux-code-coverage",
+		}
+		Convey(`with valid params`, func() {
+			res, err := client.GetCoverageSummary(ctx, &req)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.Summary, ShouldNotBeEmpty)
+		})
+		Convey(`with no matching entity in datastore`, func() {
+			req.Bucket = "random"
+			res, err := client.GetCoverageSummary(ctx, &req)
+			So(err, ShouldNotBeNil)
+			So(err, ShouldResemble, ErrInternalServerError)
+			So(res, ShouldBeNil)
+		})
+		Convey(`with malformed data`, func() {
+			req.Bucket = "malformed_json"
+			res, err := client.GetCoverageSummary(ctx, &req)
+			So(err, ShouldNotBeNil)
+			So(err, ShouldResemble, ErrInternalServerError)
+			So(res, ShouldBeNil)
 		})
 	})
 }
