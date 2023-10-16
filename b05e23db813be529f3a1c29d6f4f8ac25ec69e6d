@@ -46,6 +46,30 @@
       },
       "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b619e48_bca95c4b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/mocks/mock_datastore_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-10-16T22:10:26Z",
+      "side": 1,
+      "message": "That should work. If the config is simply another entity, then what you suggest will work fine. The basic idea is to keep this mock client reusable across the board",
+      "parentUuid": "8ba136b7_98073d67",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
