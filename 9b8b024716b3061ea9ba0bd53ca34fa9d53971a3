@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c07f4f_6257de06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T08:17:03Z",
+      "side": 1,
+      "message": "This is impressive!",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f1d63a_3c0b039b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T08:17:03Z",
+      "side": 1,
+      "message": "Why not directly use `step.cmd.Pure` here?",
+      "range": {
+        "startLine": 675,
+        "startChar": 60,
+        "endLine": 675,
+        "endChar": 64
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b43b7c_dc90226c",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T08:17:03Z",
+      "side": 1,
+      "message": "Steps with `IsPhony()` should already be returned at L602?",
+      "range": {
+        "startLine": 675,
+        "startChar": 38,
+        "endLine": 675,
+        "endChar": 57
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
