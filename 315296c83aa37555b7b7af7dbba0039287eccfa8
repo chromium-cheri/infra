@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b96cc9e1_01020239",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-16T22:06:28Z",
+      "side": 1,
+      "message": "just in curiosity if we pass 0 then it will return nothing based on https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#Query.Limit",
+      "parentUuid": "96779962_ae80db78",
+      "range": {
+        "startLine": 1308,
+        "startChar": 14,
+        "endLine": 1308,
+        "endChar": 17
+      },
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84da62b6_c0c7adef",
         "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
         "patchSetId": 1
