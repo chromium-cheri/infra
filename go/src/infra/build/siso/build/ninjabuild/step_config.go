@@ -329,8 +329,9 @@ func fromConfigPath(p *build.Path, path string) string {
 
 func toConfigPath(p *build.Path, path string) string {
 	path = filepath.ToSlash(path)
-	if strings.HasPrefix(path, p.Dir+"/") {
-		return "./" + strings.TrimPrefix(path, p.Dir+"/")
+	dir := filepath.ToSlash(p.Dir)
+	if strings.HasPrefix(path, dir+"/") {
+		return "./" + strings.TrimPrefix(path, dir+"/")
 	}
 	return path
 }
