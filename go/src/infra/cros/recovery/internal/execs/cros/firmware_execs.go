@@ -25,9 +25,9 @@ const (
 		`do flashrom -p internal -r -i $section:$section; ` +
 		`done`
 	// Verify the firmware blocks A and B.
-	verifyFirmwareCmd = `vbutil_firmware --verify /tmp/verify_firmware/VBLOCK_%s` +
-		` --signpubkey /usr/share/vboot/devkeys/root_key.vbpubk` +
-		` --fv /tmp/verify_firmware/FW_MAIN_%s`
+	verifyFirmwareCmd = `futility verify /tmp/verify_firmware/VBLOCK_%s` +
+		`--publickey /usr/share/vboot/devkeys/root_key.vbpubk` +
+		`--fv /tmp/verify_firmware/FW_MAIN_%s`
 	// Remove the firmware related files we created before.
 	removeFirmwareFileCmd = `rm -rf /tmp/verify_firmware`
 	// Firmware tarball filename in GS.
