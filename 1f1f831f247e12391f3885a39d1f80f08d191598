@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8211bc9d_73cb3be9",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-10-16T19:53:34Z",
+      "side": 1,
+      "message": "Unrelated to this change but it would be better to use an enum rather than boolean\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/api.md?cl\u003dhead#never-use-booleans-for-two-states",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "1f1f831f247e12391f3885a39d1f80f08d191598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
