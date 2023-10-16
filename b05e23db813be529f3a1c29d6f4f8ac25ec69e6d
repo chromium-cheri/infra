@@ -70,6 +70,30 @@
       },
       "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4279efa3_32c0e3d8",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/mocks/mock_datastore_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-16T22:17:22Z",
+      "side": 1,
+      "message": "Sounds good. Will push the change",
+      "parentUuid": "8b619e48_bca95c4b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
