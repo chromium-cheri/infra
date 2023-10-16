@@ -16,6 +16,24 @@
       "message": "It can check `sched.scanned[target]` here and do nothing if it\u0027s already scanned. \n\nThis way, the checks at L113 and L187 aren\u0027t necessary.",
       "revId": "4cee82b5ed15f2c0f67b65ac19e730b54a1236eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a602d2_8fe7ef07",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-16T03:21:50Z",
+      "side": 1,
+      "message": "as commit message said, I\u0027d like to reduce method calls (which needs push/pop/stack check etc).",
+      "parentUuid": "71961f23_463008b3",
+      "revId": "4cee82b5ed15f2c0f67b65ac19e730b54a1236eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
