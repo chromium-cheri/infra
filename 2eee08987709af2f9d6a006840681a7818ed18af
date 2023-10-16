@@ -27,6 +27,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "770f379e_1feb0461",
+        "filename": "go/src/infra/cros/cmd/try/try/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-10-16T18:11:11Z",
+      "side": 1,
+      "message": "There are all sorts of issues with this new linter (the CLI crashes, doesn\u0027t resolve imports, etc.), going to ignore for now.",
+      "parentUuid": "57c0680d_9f1828d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "2eee08987709af2f9d6a006840681a7818ed18af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f3868e09_bd83b272",
         "filename": "go/src/infra/cros/cmd/try/try/util.go",
         "patchSetId": 1
