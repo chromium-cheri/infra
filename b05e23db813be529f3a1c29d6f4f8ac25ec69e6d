@@ -22,6 +22,30 @@
       },
       "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba136b7_98073d67",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/mocks/mock_datastore_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-16T22:01:56Z",
+      "side": 1,
+      "message": "How about this: Having a data field in this interface. So it will be each test\u0027s responsibility to set the value of that data and the Get/Query functions here just return what\u0027s there in data?\n\nAlso IIUC, the config here is just another entity in the datastore. Not sure what you meant when talking about setting the config.",
+      "parentUuid": "f505f1f0_1992d65b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
