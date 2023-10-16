@@ -273,6 +273,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1333dc_d619a427",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-16T22:14:37Z",
+      "side": 1,
+      "message": "to be specific, no matter whether user specify it or not, https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/app/util/input.go;l\u003d216?q\u003dfunc%20GetPageSize\u0026sq\u003drepo:%22chromium%2Finfra%2Finfra_superproject%22%20branch:%22main%22 gonna reset the pagesize if it\u0027s set to 0 or larger than 0, and reject the request if it\u0027s set less than 0.",
+      "parentUuid": "412eff21_e4fb1091",
+      "range": {
+        "startLine": 1308,
+        "startChar": 14,
+        "endLine": 1308,
+        "endChar": 17
+      },
+      "revId": "315296c83aa37555b7b7af7dbba0039287eccfa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84da62b6_c0c7adef",
