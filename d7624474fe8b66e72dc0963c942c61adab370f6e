@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dea466d_77291edc",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-16T14:39:26Z",
+      "side": 1,
+      "message": "lets create some alternative way to fetch that information (i suggest reading an env var that if not provided defaults to `ProdUFSService`)\n\n`EnvFlags` should really be only related to the CLI",
+      "parentUuid": "60c16351_52577eb8",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a54c13b_23038c9c",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 1
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "UI is expected to help login the user",
       "parentUuid": "0a54c13b_23038c9c",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013dcfa4_5ec5f028",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-16T14:39:26Z",
+      "side": 1,
+      "message": "@boris.lok@cienet.corp-partner.google.com based on this I think creating the client when needed is the right decision (so no changes needed). im thinking this so that the following flow works\n* UI loads for user with RPC service in the background\n* RPC service starts up without the user necessarily being logged in\n* User logs in, and then RPC service can create clients as needed to serve reqs",
+      "parentUuid": "554d09e1_0496af1a",
       "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -386,6 +422,24 @@
       "side": 1,
       "message": "Okay. I will add the comment in the proto file.",
       "parentUuid": "b0f2b92a_8d02f263",
+      "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315cc4be_1e6eb4b1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-16T14:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d1dd73_0ea87b09",
       "revId": "d7624474fe8b66e72dc0963c942c61adab370f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
