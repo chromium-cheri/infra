@@ -68,6 +68,77 @@
       },
       "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0a573a_00e9c8e7",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T08:22:03Z",
+      "side": 1,
+      "message": "Can this be extracted as a method of StepDef? e.g. `DepFile()`",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4170ac_58f2e11b",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T08:22:03Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "603de866_a1f45d0c",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 0
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120325d2_d1927474",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T08:22:03Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "aa9a6a28_8bf072ab",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
