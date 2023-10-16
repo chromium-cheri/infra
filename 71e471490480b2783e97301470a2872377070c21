@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4276bb33_735213bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-10-16T10:37:33Z",
+      "side": 1,
+      "message": "Dumb question: So we don\u0027t need to verify both blocks A/B anymore?",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
