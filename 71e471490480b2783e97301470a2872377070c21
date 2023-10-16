@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8e3dda7_15a6ba09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-16T21:21:12Z",
+      "side": 1,
+      "message": "Is this meant to be a long term fix or a short term work around until we have a fix for `vbutil_firmware`?\n\nAlso do we know what\u0027s the minimum OS version that work with `futility verify`? Asking because we have boards/models with old stable_version like R90",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4276bb33_735213bf",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 2
