@@ -65,8 +65,9 @@ func TestGetProjectConfig(t *testing.T) {
 			fakeFinditConfig := entities.FinditConfig{
 				CodeCoverageSettings: []byte(""),
 			}
-			config, err := client.getProjectConfig(ctx, &fakeFinditConfig, "chromium")
-			So(config, ShouldBeNil)
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getProjectConfig(ctx, &fakeFinditConfig, "chromium", config)
+			So(config, ShouldResemble, &api.GetProjectDefaultConfigResponse{})
 			So(err, ShouldNotBeNil)
 			So(err, ShouldResemble, ErrInternalServerError)
 		})
@@ -74,31 +75,75 @@ func TestGetProjectConfig(t *testing.T) {
 			fakeFinditConfig := entities.FinditConfig{
 				CodeCoverageSettings: []byte("{}"),
 			}
-			config, err := client.getProjectConfig(ctx, &fakeFinditConfig, "chromium")
-			So(config, ShouldBeNil)
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getProjectConfig(ctx, &fakeFinditConfig, "chromium", config)
+			So(config, ShouldResemble, &api.GetProjectDefaultConfigResponse{})
 			So(err, ShouldNotBeNil)
 			So(err, ShouldResemble, ErrInternalServerError)
 		})
 		Convey(`Missing project from "default_postsubmit_report_config" property`, func() {
 			fakeFinditConfig := getFakeFinditConfigWithoutAnyProject()
-			config, err := client.getProjectConfig(ctx, fakeFinditConfig, "chromium")
-			So(config, ShouldBeNil)
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getProjectConfig(ctx, fakeFinditConfig, "chromium", config)
+			So(config, ShouldResemble, &api.GetProjectDefaultConfigResponse{})
 			So(err, ShouldNotBeNil)
 			So(err, ShouldResemble, ErrInternalServerError)
 		})
 		Convey(`Valid "FinditConfig" entity`, func() {
 			fakeFinditConfig := getFakeFinditConfig()
-			var config *api.GetProjectDefaultConfigResponse
-			config, err := client.getProjectConfig(ctx, fakeFinditConfig, "chromium")
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getProjectConfig(ctx, fakeFinditConfig, "chromium", config)
 			So(config, ShouldResemble, &api.GetProjectDefaultConfigResponse{
-				Host:     "chromium.googlesource.com",
-				Platform: "linux",
-				Project:  "chromium/src",
-				Ref:      "refs/heads/main",
+				GitilesHost:    "chromium.googlesource.com",
+				GitilesProject: "chromium/src",
+				GitilesRef:     "refs/heads/main",
 			})
 			So(err, ShouldBeNil)
 		})
 	})
+}
+
+func TestGetPlatformOptions(t *testing.T) {
+	Convey(`Should get platform configurations`, t, func() {
+		client := Client{
+			coverageV1DsClient: mocks.MockDataStoreClient{},
+		}
+		ctx := context.Background()
+		Convey(`Invalid "CodeCoverageSettings" JSON`, func() {
+			fakeFinditConfig := &entities.FinditConfig{
+				CodeCoverageSettings: []byte(""),
+			}
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getPlatformOptions(ctx, "chromium", "chromium.googlesource.com",
+				"chromium", fakeFinditConfig, config)
+			So(config, ShouldResemble, &api.GetProjectDefaultConfigResponse{})
+			So(err, ShouldNotBeNil)
+			So(err, ShouldResemble, ErrInternalServerError)
+		})
+
+		Convey(`Missing "postsubmit_platform_info_map" property`, func() {
+			fakeFinditConfig := &entities.FinditConfig{
+				CodeCoverageSettings: []byte("{}"),
+			}
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getPlatformOptions(ctx, "chromium", "chromium.googlesource.com",
+				"chromium", fakeFinditConfig, config)
+			So(config, ShouldResemble, &api.GetProjectDefaultConfigResponse{})
+			So(err, ShouldNotBeNil)
+			So(err, ShouldResemble, ErrInternalServerError)
+		})
+
+		Convey(`FinditConfig has platform options`, func() {
+			finditConfig := &entities.FinditConfig{}
+			finditConfig.Get(ctx, client.coverageV1DsClient)
+			config := &api.GetProjectDefaultConfigResponse{}
+			err := client.getPlatformOptions(ctx, "chromium", "chromium.googlesource.com",
+				"chromium/src", finditConfig, config)
+			So(err, ShouldBeNil)
+			So(config.PlatformConfig, ShouldHaveLength, 1)
+		})
+	})
+
 }
 
 func TestGetModifiedBuilder(t *testing.T) {
@@ -129,14 +174,14 @@ func TestGetProjectDefaultConfig(t *testing.T) {
 		ctx := context.Background()
 		client.coverageV1DsClient = mocks.MockDataStoreClient{}
 		req := api.GetProjectDefaultConfigRequest{
-			Project: "chromium",
+			LuciProject: "chromium",
 		}
 		res, err := client.GetProjectDefaultConfig(ctx, &req)
 		So(err, ShouldBeNil)
-		So(res.Host, ShouldEqual, "chromium.googlesource.com")
-		So(res.Platform, ShouldEqual, "linux")
-		So(res.Project, ShouldEqual, "chromium/src")
-		So(res.Ref, ShouldEqual, "refs/heads/main")
+		So(res.GitilesHost, ShouldEqual, "chromium.googlesource.com")
+		So(res.GitilesProject, ShouldEqual, "chromium/src")
+		So(res.GitilesRef, ShouldEqual, "refs/heads/main")
+		So(res.PlatformConfig, ShouldHaveLength, 1)
 	})
 }
 
