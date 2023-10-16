@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f505f1f0_1992d65b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/mocks/mock_datastore_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1559627
+      },
+      "writtenOn": "2023-10-16T21:03:40Z",
+      "side": 1,
+      "message": "Ideally config and data should be provided by the test itself which will make this mock client reusable across different tests. For example, if I want to use this client in a test with a different SummaryCoverageData, there is no available option.\nRecommend creating functions to set all the configs and data points and let the tests provide values for both",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "b05e23db813be529f3a1c29d6f4f8ac25ec69e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
