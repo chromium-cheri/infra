@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76443567_7f7d693c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T02:23:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf39b09a_a42a74c1",
+      "range": {
+        "startLine": 547,
+        "startChar": 3,
+        "endLine": 547,
+        "endChar": 5
+      },
+      "revId": "b0b1bfd5f734a07bc128c40dab3a364f6ee885e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdfa0f01_7508c063",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "this case, it needs to try store with ComapreAndSwap to record cmdhash in hashfs.",
       "parentUuid": "cdfa0f01_7508c063",
+      "range": {
+        "startLine": 1477,
+        "startChar": 7,
+        "endLine": 1477,
+        "endChar": 8
+      },
+      "revId": "b0b1bfd5f734a07bc128c40dab3a364f6ee885e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556289b4_291dbbda",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T02:23:35Z",
+      "side": 1,
+      "message": "Ah, it makes sense.",
+      "parentUuid": "792e8978_0ba82195",
       "range": {
         "startLine": 1477,
         "startChar": 7,
