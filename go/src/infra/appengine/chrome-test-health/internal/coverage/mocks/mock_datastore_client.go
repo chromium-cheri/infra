@@ -116,6 +116,25 @@ func getMockSummaryData() *entities.SummaryCoverageData {
 	}
 }
 
+func getMockPostsubmitReport() []*entities.PostsubmitReport {
+	return []*entities.PostsubmitReport{
+		{
+			GitilesCommitProject:    "chromium/src",
+			GitilesCommitServerHost: "chromium.googlesource.com",
+			Bucket:                  "ci",
+			Builder:                 "linux-code-coverage",
+			GitilesCommitRevision:   "12345",
+		},
+		{
+			GitilesCommitProject:    "chromium/src",
+			GitilesCommitServerHost: "chromium.googlesource.com",
+			Bucket:                  "ci",
+			Builder:                 "andr-code-coverage",
+			GitilesCommitRevision:   "23456",
+		},
+	}
+}
+
 func (c MockDataStoreClient) Get(ctx context.Context, result interface{}, entityName string, key interface{}, options ...interface{}) error {
 	switch entityName {
 	case "FinditConfig":
@@ -152,6 +171,16 @@ func (c MockDataStoreClient) Query(
 		res := reflect.ValueOf(result).Elem()
 		res.Set(reflect.Append(res, reflect.ValueOf(getMockFinditConfigRoot()).Elem()))
 		break
+	case "PostsubmitReport":
+		for _, platformConfig := range getMockPostsubmitReport() {
+			if platformConfig.GitilesCommitProject == filters[0].Value &&
+				platformConfig.GitilesCommitServerHost == filters[1].Value &&
+				platformConfig.Bucket == filters[2].Value &&
+				platformConfig.Builder == filters[3].Value {
+				res := reflect.ValueOf(result).Elem()
+				res.Set(reflect.Append(res, reflect.ValueOf(platformConfig).Elem()))
+			}
+		}
 	}
 	return nil
 }

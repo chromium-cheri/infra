@@ -173,6 +173,7 @@ func (c DataStoreClient) Query(
 
 	keys, err := c.datastoreClient.GetAll(ctx, q, result)
 	if err != nil {
+		fmt.Println(err)
 		if errors.Is(err, datastore.ErrInvalidEntityType) {
 			return fmt.Errorf("%w: The result argument is likely an invalid type", ErrInvalidType)
 		}
