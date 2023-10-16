@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf39b09a_a42a74c1",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-16T02:13:49Z",
+      "side": 1,
+      "message": "it would be error if it failed to record cmdhash.",
+      "parentUuid": "3df9121b_90137611",
+      "range": {
+        "startLine": 547,
+        "startChar": 3,
+        "endLine": 547,
+        "endChar": 5
+      },
+      "revId": "b0b1bfd5f734a07bc128c40dab3a364f6ee885e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdfa0f01_7508c063",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-16T02:02:06Z",
       "side": 1,
       "message": "Would `len(ee.cmdhash) \u003d\u003d 0 \u0026\u0026 len(e.cmdhash) \u003e 0` still fail?",
+      "range": {
+        "startLine": 1477,
+        "startChar": 7,
+        "endLine": 1477,
+        "endChar": 8
+      },
+      "revId": "b0b1bfd5f734a07bc128c40dab3a364f6ee885e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792e8978_0ba82195",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-16T02:13:49Z",
+      "side": 1,
+      "message": "this case, it needs to try store with ComapreAndSwap to record cmdhash in hashfs.",
+      "parentUuid": "cdfa0f01_7508c063",
       "range": {
         "startLine": 1477,
         "startChar": 7,
