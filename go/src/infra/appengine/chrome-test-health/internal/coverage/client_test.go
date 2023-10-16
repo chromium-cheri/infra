@@ -198,10 +198,17 @@ func TestGetCoverageSummary(t *testing.T) {
 			GitilesRevision: "03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a",
 			Path:            "//",
 			UnitTestsOnly:   false,
-			DataType:        "dirs",
 			Bucket:          "ci",
 			Builder:         "linux-code-coverage",
 		}
+		Convey(`for components`, func() {
+			req.Components = []string{"C1", "C2>C3"}
+			req.Path = ""
+			res, err := client.GetCoverageSummary(ctx, &req)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.Summary, ShouldHaveLength, 2)
+		})
 		Convey(`with valid params`, func() {
 			res, err := client.GetCoverageSummary(ctx, &req)
 			So(err, ShouldBeNil)

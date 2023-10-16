@@ -69,10 +69,40 @@ func getMockFinditConfig() *entities.FinditConfig {
 	}
 }
 
-func getMockSummaryData() *entities.SummaryCoverageData {
+func getMockSummaryData() []*entities.SummaryCoverageData {
+	res := []*entities.SummaryCoverageData{}
+
 	mockKey := "chromium.googlesource.com$chromium/src$refs/heads/main" +
-		"$03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a$dirs$//$ci$linux-code-coverage$0"
+		"$03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a$components$C1$ci$linux-code-coverage$0"
 	mockSummaryData, _ := compressString(`
+{
+	"dirs": [],
+	"files": [],
+	"path": "C1",
+	"summaries": []
+}`)
+	res = append(res, &entities.SummaryCoverageData{
+		Key:  datastore.NameKey("SummaryCoverageData", mockKey, nil),
+		Data: mockSummaryData,
+	})
+
+	mockKey = "chromium.googlesource.com$chromium/src$refs/heads/main" +
+		"$03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a$components$C2>C3$ci$linux-code-coverage$0"
+	mockSummaryData, _ = compressString(`
+{
+	"dirs": [],
+	"files": [],
+	"path": "C2>C3",
+	"summaries": []
+}`)
+	res = append(res, &entities.SummaryCoverageData{
+		Key:  datastore.NameKey("SummaryCoverageData", mockKey, nil),
+		Data: mockSummaryData,
+	})
+
+	mockKey = "chromium.googlesource.com$chromium/src$refs/heads/main" +
+		"$03d4e64771cbc97f3ca5e4bbe85490d7cf909a0a$dirs$//$ci$linux-code-coverage$0"
+	mockSummaryData, _ = compressString(`
 {
 	"dirs": [
 		{
@@ -109,11 +139,11 @@ func getMockSummaryData() *entities.SummaryCoverageData {
 		}
 	]
 }`)
-
-	return &entities.SummaryCoverageData{
+	res = append(res, &entities.SummaryCoverageData{
 		Key:  datastore.NameKey("SummaryCoverageData", mockKey, nil),
 		Data: mockSummaryData,
-	}
+	})
+	return res
 }
 
 func getMockPostsubmitReport() []*entities.PostsubmitReport {
@@ -143,17 +173,23 @@ func (c MockDataStoreClient) Get(ctx context.Context, result interface{}, entity
 		break
 	case "SummaryCoverageData":
 		mockSummaryData := getMockSummaryData()
-		if mockSummaryData.Key.Name == key.(string) {
+		if strings.Contains(key.(string), "malformed_json") {
+			summary := mockSummaryData[2]
+			summary.Data, _ = compressString("{")
 			res := reflect.ValueOf(result).Elem()
-			res.Set(reflect.ValueOf(mockSummaryData).Elem())
-		} else if strings.Contains(key.(string), "malformed_json") {
-			mockSummaryData.Data, _ = compressString("{")
-			res := reflect.ValueOf(result).Elem()
-			res.Set(reflect.ValueOf(mockSummaryData).Elem())
-		} else {
-			return datastorage.ErrEntityNotFound
+			res.Set(reflect.ValueOf(summary).Elem())
+			return nil
 		}
-		break
+
+		for _, summary := range mockSummaryData {
+			if summary.Key.Name == key.(string) {
+				res := reflect.ValueOf(result).Elem()
+				res.Set(reflect.ValueOf(summary).Elem())
+				return nil
+			}
+		}
+
+		return datastorage.ErrEntityNotFound
 	}
 	return nil
 }
