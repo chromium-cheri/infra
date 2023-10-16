@@ -70,6 +70,30 @@
       },
       "revId": "ebe8bf0e8bd6b232069c6c6575728dd021722c56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b05763_904f1888",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-10-16T18:36:28Z",
+      "side": 1,
+      "message": "Sorry, what I had meant was to avoid the switch statement type check would it be possible to:\n\nif limit \u003d 0:\n  q \u003d q.Limit(nil) // or the equivalent of setting nil for the call\nelse if limit:\n  q \u003d q.Limit(limit)",
+      "parentUuid": "15efe99b_4374765d",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 19
+      },
+      "revId": "ebe8bf0e8bd6b232069c6c6575728dd021722c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
