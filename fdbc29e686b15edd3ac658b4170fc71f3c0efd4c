@@ -16,6 +16,24 @@
       "message": "other symptom ?\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/mac-build-perf-siso/726/overview\n\n\u003e ninja explain: command line not found in log for clang_arm64_v8_x64/gen/v8/src/inspector/js_protocol.stamp",
       "revId": "fdbc29e686b15edd3ac658b4170fc71f3c0efd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a03c7e_f3d9720f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-16T01:43:09Z",
+      "side": 1,
+      "message": "Hmm, not sure if that\u0027s related. \nI will fix the error handling for now.",
+      "parentUuid": "c0d18271_82bca460",
+      "revId": "fdbc29e686b15edd3ac658b4170fc71f3c0efd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
