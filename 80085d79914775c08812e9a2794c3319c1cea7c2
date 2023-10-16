@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd90ad9_42eef804",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-16T21:28:48Z",
+      "side": 1,
+      "message": "I want to make the error msg more user-friendly. machine LSE is an internal naming for it, and host is an external-facing name.",
+      "parentUuid": "5b618958_d439d913",
+      "range": {
+        "startLine": 243,
+        "startChar": 47,
+        "endLine": 243,
+        "endChar": 61
+      },
+      "revId": "80085d79914775c08812e9a2794c3319c1cea7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244c2bfe_96d4fc36",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-13T21:30:56Z",
       "side": 1,
       "message": "please use `Test Data ID %q:...`  to match structure",
+      "range": {
+        "startLine": 903,
+        "startChar": 47,
+        "endLine": 903,
+        "endChar": 50
+      },
+      "revId": "80085d79914775c08812e9a2794c3319c1cea7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a09416_2cef0466",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-16T21:28:48Z",
+      "side": 1,
+      "message": "it\u0027s not test data ID. It\u0027s the DUT used for test data updating.",
+      "parentUuid": "244c2bfe_96d4fc36",
       "range": {
         "startLine": 903,
         "startChar": 47,
