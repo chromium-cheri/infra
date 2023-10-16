@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49353f85_125e4ac4",
+        "filename": "go/src/infra/build/siso/build/exec_reproxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-16T01:54:19Z",
+      "side": 1,
+      "message": "better to check d is dir by Stat again?",
+      "revId": "db3133b2015e22ccaf407fa2290e906cf1429199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
