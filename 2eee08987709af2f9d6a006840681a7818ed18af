@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c0680d_9f1828d5",
+        "filename": "go/src/infra/cros/cmd/try/try/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-10-16T17:19:46Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) -s prefix(infra) --custom-order\n\nhttps://crbug.com/1484930 has more details - looks like the linter wants a different sorting order",
+      "parentUuid": "1ad176bd_1ffc947e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "2eee08987709af2f9d6a006840681a7818ed18af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f3868e09_bd83b272",
