@@ -98,6 +98,23 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 		return fmt.Errorf("no matching DUTs found; please double-check the provided DUT dimensions")
 	}
 	c.printer.WriteTextStderr("Found %d DUT(s) (%d busy) matching the provided DUT dimensions", duts.Count, duts.Busy)
+
+	if c.dry {
+		duts, err := listBotsWithDims(ctx, swarmingService, botDims)
+		if err != nil {
+			return err
+		}
+		for _, item := range duts.Items {
+			for _, dim := range item.Dimensions {
+				//c.printer.WriteTextStderr("  - %s, %s", dim.Key, dim.Value[0])
+				if dim.Key == "label-hwid_sku" {
+					c.printer.WriteTextStderr("[%v]: %s, %s", item.LeaseId, dim.Key, dim.Value[0])
+				}
+			}
+		}
+		return nil
+	}
+
 	buildProps := map[string]interface{}{
 		"lease_length_minutes": c.durationMins,
 	}
@@ -196,6 +213,7 @@ type leaseFlags struct {
 	board        string
 	freeformDims map[string]string
 	exitEarly    bool
+	dry          bool
 }
 
 // Registers lease-specific flags.
@@ -211,6 +229,7 @@ Mutually exclusive with -board/-model/-dim(s).`)
 	f.Var(flagx.KeyVals(&c.freeformDims), "dims", "Comma-separated Swarming dimensions, in same format as -dim.")
 	f.BoolVar(&c.exitEarly, "exit-early", false, `Exit command as soon as lease is scheduled. crosfleet will not notify on lease validation failure,
 or print the hostname of the leased DUT.`)
+	f.BoolVar(&c.dry, "dry", false, `Count the free DUTs matching the dimensions and exit without actually leasing`)
 }
 
 func (c *leaseFlags) validate(f *flag.FlagSet) error {

@@ -58,6 +58,16 @@ func countBotsWithDims(ctx context.Context, s *swarmingapi.Service, dimsMap map[
 	return s.Bots.Count().Context(ctx).Dimensions(dims...).Do()
 }
 
+// countBotsWithDims returns the number of Swarming bots satisfying the given
+// Swarming dimensions.
+func listBotsWithDims(ctx context.Context, s *swarmingapi.Service, dimsMap map[string]string) (*swarmingapi.SwarmingRpcsBotList, error) {
+	var dims []string
+	for key, val := range dimsMap {
+		dims = append(dims, fmt.Sprintf("%s:%s", key, val))
+	}
+	return s.Bots.List().Context(ctx).Dimensions(dims...).IsBusy("FALSE").Do()
+}
+
 // contextWithOSNamespace adds an "os" namespace to the given context, which
 // is required for API calls to UFS.
 func contextWithOSNamespace(ctx context.Context) context.Context {
