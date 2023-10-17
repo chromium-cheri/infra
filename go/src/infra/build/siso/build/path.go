@@ -27,7 +27,7 @@ type Path struct {
 func NewPath(execRoot, dir string) *Path {
 	return &Path{
 		ExecRoot: execRoot,
-		Dir:      dir,
+		Dir:      filepath.ToSlash(dir),
 	}
 }
 
