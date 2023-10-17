@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd559108_6c5276e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-17T21:13:51Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "907648b37a01c576334b0d41a8b1cff9e8a933f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8495db5c_968fe0fc",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-17T21:13:51Z",
+      "side": 1,
+      "message": "`boards`",
+      "range": {
+        "startLine": 2016,
+        "startChar": 67,
+        "endLine": 2016,
+        "endChar": 73
+      },
+      "revId": "907648b37a01c576334b0d41a8b1cff9e8a933f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ef6be5_6952d488",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-17T21:13:51Z",
+      "side": 1,
+      "message": "Please re-create files as they should not be an executable.",
+      "revId": "907648b37a01c576334b0d41a8b1cff9e8a933f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
