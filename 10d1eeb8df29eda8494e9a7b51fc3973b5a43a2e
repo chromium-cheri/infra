@@ -16,6 +16,24 @@
       "message": "The change looks like this - https://screenshot.googleplex.com/6rhMYyF7T5pPtFf\n\nSame for snapshot view.",
       "revId": "10d1eeb8df29eda8494e9a7b51fc3973b5a43a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b411c2ef_aaaa8b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-17T01:41:14Z",
+      "side": 1,
+      "message": "Looks nice!",
+      "parentUuid": "f816608d_d175ff67",
+      "revId": "10d1eeb8df29eda8494e9a7b51fc3973b5a43a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

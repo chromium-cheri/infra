@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c6e5f4_033e176c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-17T01:41:14Z",
+      "side": 1,
+      "message": "Some initial thoughts. We should probably discuss in a 1-on-1 session.",
+      "revId": "d45c90c7d8191f0da085454114ad5333bdf14a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65db3595_fb238523",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-17T01:41:14Z",
+      "side": 1,
+      "message": "Can we break this up across multiple lines? Also, if the first parameter could be `string | JSX.Element`, then that option should be available for all return options.\n\nSo:\n```\nstring | JSX.Element -\u003e Surface text only\n[string | JSX.Element, number] -\u003e Surface text or JSX.Element with col span\n[string | JSX.Element, number | undefined, SxProps\u003cTheme\u003e] Optional col span and Sx props\n```",
+      "revId": "d45c90c7d8191f0da085454114ad5333bdf14a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769c8b3c_4dd4bc8c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-17T01:41:14Z",
+      "side": 1,
+      "message": "I think this property should be called \"viewMoreLink\" and just be a string which is the link to view more",
+      "revId": "d45c90c7d8191f0da085454114ad5333bdf14a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfaa620c_33a52df9",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-17T01:41:14Z",
+      "side": 1,
+      "message": "We should probably create the Node here, instead of being passed the node.",
+      "revId": "d45c90c7d8191f0da085454114ad5333bdf14a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7e9295_8bd6a454",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-17T01:41:14Z",
+      "side": 1,
+      "message": "It\u0027s ugly to try to add this into Node. Wonder if we can do something like:\n```\nexport interface LinkNode extends Row\u003cNode\u003e {\n  link: string,\n}\n```\nThis will probably mess up the types though, since it won\u0027t just be `Node[]` but be a mix of Node and LinkNode objects",
+      "revId": "d45c90c7d8191f0da085454114ad5333bdf14a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
