@@ -22,6 +22,30 @@
       },
       "revId": "884186eadf970030560f9aca30b1fc2507584c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1629c03_ef9afd10",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-17T21:15:54Z",
+      "side": 1,
+      "message": "seems left over afeter extracted it as dependency.",
+      "parentUuid": "38b88b7d_7a15a884",
+      "range": {
+        "startLine": 3068,
+        "startChar": 34,
+        "endLine": 3068,
+        "endChar": 55
+      },
+      "revId": "884186eadf970030560f9aca30b1fc2507584c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
