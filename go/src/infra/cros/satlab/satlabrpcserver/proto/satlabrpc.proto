@@ -8,10 +8,9 @@ package satlabrpcserver;
 option go_package = "infra/cros/satlab/satlabrpcserver"; // figure out what this should be
 
 import "google/protobuf/timestamp.proto";
+import "test_platform/request.proto";
 
 service SatlabRpcService {
-  rpc list_build_targets (ListBuildTargetsRequest) returns (ListBuildTargetsResponse);
-  rpc list_milestones (ListMilestonesRequest) returns (ListMilestonesResponse);
   rpc list_accessible_models (ListAccessibleModelsRequest) returns (ListAccessibleModelsResponse);
   rpc list_build_versions (ListBuildVersionsRequest) returns (ListBuildVersionsResponse);
   rpc stage_build (StageBuildRequest) returns (StageBuildResponse);
@@ -20,6 +19,11 @@ service SatlabRpcService {
   rpc get_version_info (GetVersionInfoRequest) returns (GetVersionInfoResponse);
   rpc get_peripheral_information (GetPeripheralInformationRequest) returns (GetPeripheralInformationResponse);
   rpc update_duts_firmware (UpdateDutsFirmwareRequest)  returns (UpdateDutsFirmwareResponse);
+
+  // Run Suite
+  rpc list_build_targets (ListBuildTargetsRequest) returns (ListBuildTargetsResponse);
+  rpc list_milestones (ListMilestonesRequest) returns (ListMilestonesResponse);
+  rpc list_test_plans (ListTestPlansRequest) returns (ListTestPlansResponse);
 
   // services to run different types of test suites
   rpc run_suite (RunSuiteRequest) returns (RunSuiteResponse) {}
@@ -343,4 +347,20 @@ message DeleteDutsResponse {
   repeated string fail = 2;
   // invalid_addresses contain the information that we can not convert the IPs to the hostnames.
   repeated string invalid_addresses = 3;
+}
+
+// NEXT_TAG = 1
+message ListTestPlansRequest {}
+
+// NEXT_TAG = 3
+message TestPlan {
+  // name is the filename of the test plan
+  string name = 1;
+  // plan is the content of the test plan
+  test_platform.Request.TestPlan plan = 2;
+}
+
+// NEXT_TAG = 2
+message ListTestPlansResponse {
+  repeated TestPlan plans = 1;
 }

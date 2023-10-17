@@ -15,6 +15,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/mock"
+	api "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 	"google.golang.org/grpc"
@@ -30,6 +32,7 @@ import (
 	"infra/cros/satlab/satlabrpcserver/models"
 	cpu "infra/cros/satlab/satlabrpcserver/platform/cpu_temperature"
 	pb "infra/cros/satlab/satlabrpcserver/proto"
+	"infra/cros/satlab/satlabrpcserver/services/bucket_services"
 	"infra/cros/satlab/satlabrpcserver/services/dut_services"
 	"infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
@@ -1602,5 +1605,72 @@ func TestDeleteDutsShouldFail(t *testing.T) {
 
 	if len(invalidAddresses) != 0 {
 		t.Errorf("invalid addresses should be empty: %v", invalidAddresses)
+	}
+}
+
+func Test_ListTestPlansShouldSuccess(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	// Create a mock server and mock services
+	s := createMockServer(t)
+	tt := test_platform.Request_Test_Autotest{
+		Name:     "test",
+		TestArgs: "arg",
+	}
+	p := &test_platform.Request_TestPlan{
+		Suite: []*test_platform.Request_Suite{
+			{
+				Name: "suite",
+			},
+		},
+		Test: []*test_platform.Request_Test{
+			{
+				Harness: &test_platform.Request_Test_Autotest_{Autotest: &tt},
+			},
+		},
+	}
+
+	expectedPlans := []*bucket_services.TestPlan{
+		{
+			Name: "plan1.json",
+			Plan: p,
+		},
+	}
+	s.bucketService.(*mk.MockBucketServices).
+		On("ListTestplans", ctx).
+		Return(expectedPlans, nil)
+
+	// Act
+	req := &pb.ListTestPlansRequest{}
+	resp, err := s.ListTestPlans(ctx, req)
+
+	// Asset
+	if err != nil {
+		t.Errorf("unexpected error: %v\n", err)
+	}
+	expected := &pb.ListTestPlansResponse{Plans: []*pb.TestPlan{
+		{
+			Name: "plan1.json",
+			Plan: p,
+		},
+	},
+	}
+
+	// ignore generated pb code
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(
+		pb.ListTestPlansResponse{},
+		pb.TestPlan{},
+		test_platform.Request_TestPlan{},
+		test_platform.Request_Suite{},
+		test_platform.Request_Test{},
+		test_platform.Request_Test_Autotest{},
+		test_platform.Request_Enumeration{},
+		api.TestSuite_TestCaseTagCriteria{},
+		api.AutotestExecutionMetadata{},
+	)
+
+	if diff := cmp.Diff(resp, expected, ignorePBFieldOpts); diff != "" {
+		t.Errorf("unexpected diff: %v\n", diff)
 	}
 }

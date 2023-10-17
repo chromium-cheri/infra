@@ -13,6 +13,7 @@ import (
 	"strconv"
 
 	"github.com/hashicorp/go-version"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 
 	"infra/cmd/shivas/utils"
 	"infra/cros/satlab/common/asset"
@@ -757,4 +758,46 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 	res, err := d.TriggerRun(ctx, executor, ufs)
 
 	return res, IPToHostResult.InvalidAddresses, nil
+}
+
+func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListTestPlansRequest) (*pb.ListTestPlansResponse, error) {
+	tp, err := s.bucketService.ListTestplans(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var res = make([]*pb.TestPlan, 0, len(tp))
+
+	for _, t := range tp {
+		var suite = make([]*test_platform.Request_Suite, 0, len(t.Plan.GetSuite()))
+		for _, s := range t.Plan.GetSuite() {
+			suite = append(suite, &test_platform.Request_Suite{
+				Name: s.Name,
+			})
+		}
+
+		var test = make([]*test_platform.Request_Test, 0, len(t.Plan.GetTest()))
+		for _, tt := range t.Plan.GetTest() {
+			a := &test_platform.Request_Test_Autotest{
+				Name:        tt.GetAutotest().GetName(),
+				DisplayName: tt.GetAutotest().GetDisplayName(),
+				TestArgs:    tt.GetAutotest().GetTestArgs(),
+			}
+			test = append(test, &test_platform.Request_Test{
+				Harness: &test_platform.Request_Test_Autotest_{Autotest: a},
+			})
+		}
+
+		p := &pb.TestPlan{
+			Name: t.Name,
+			Plan: &test_platform.Request_TestPlan{
+				Suite: suite,
+				Test:  test,
+			},
+		}
+
+		res = append(res, p)
+	}
+
+	return &pb.ListTestPlansResponse{Plans: res}, nil
 }
