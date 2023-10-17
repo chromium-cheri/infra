@@ -16,6 +16,24 @@
       "message": "nit: rename to `Hostnames` - plural to reflect the list, and no need for `Valid` IMO since it is implied by the fact that we could get a hostname at all",
       "revId": "054c11741c67873e091d17d6a3effb91ec5ba12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63ddeed_8c24de50",
+        "filename": "go/src/infra/cros/satlab/common/dns/dns.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-17T08:29:16Z",
+      "side": 1,
+      "message": "Thank you, I will rename it.",
+      "parentUuid": "81d0a517_98beb3ed",
+      "revId": "054c11741c67873e091d17d6a3effb91ec5ba12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
