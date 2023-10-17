@@ -130,6 +130,9 @@ type ninjaCmdRun struct {
 
 	debugMode  debugMode
 	adjustWarn string
+
+	sisoInfo string // abs or relative to logDir
+	cwd      string
 }
 
 // Run runs the `ninja` subcommand.
@@ -169,7 +172,10 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 				msgPrefix = ui.SGR(ui.BackgroundRed, msgPrefix)
 			}
 			fmt.Fprintf(os.Stderr, "%6s %s: %d done %d failed - %.02f/s\n %v\n", dur, msgPrefix, stats.Done-stats.Skipped, stats.Fail, sps, errBuild.err)
-			suggest := fmt.Sprintf("see %s for command output, or %s", c.logFilename(c.outputLogFile), c.logFilename("siso.INFO"))
+			suggest := fmt.Sprintf("see %s for command output", c.logFilename(c.outputLogFile))
+			if c.sisoInfo != "" {
+				suggest += fmt.Sprintf("\n or %s", c.logFilename(c.sisoInfo))
+			}
 			if ui.IsTerminal() {
 				suggest = ui.SGR(ui.Bold, suggest)
 			}
@@ -308,6 +314,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	if err != nil {
 		return stats, err
 	}
+	c.cwd = execRoot
 	clog.Infof(ctx, "wd: %s", execRoot)
 	if !filepath.IsAbs(c.configRepoDir) {
 		execRoot, err = detectExecRoot(ctx, execRoot, c.configRepoDir)
@@ -424,6 +431,17 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	}
 	c.dir = rdir
 	clog.Infof(ctx, "working_directory in exec_root: %s", c.dir)
+	if !filepath.IsAbs(c.logDir) {
+		logDir, err := filepath.Abs(c.logDir)
+		if err != nil {
+			return stats, fmt.Errorf("abspath for log dir: %v", err)
+		}
+		c.logDir = logDir
+	}
+	err = os.MkdirAll(c.logDir, 0755)
+	if err != nil {
+		return stats, err
+	}
 	c.logSymlink(ctx)
 
 	if c.configFilename == "" {
@@ -559,10 +577,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	}
 	os.Remove(lastTargetsFile)
 
-	err = os.MkdirAll(c.logDir, 0755)
-	if err != nil {
-		return stats, err
-	}
 	failureSummaryWriter, done, err := c.logWriter(ctx, c.failureSummaryFile)
 	if err != nil {
 		return stats, err
@@ -813,13 +827,22 @@ func (c *ninjaCmdRun) init() {
 }
 
 func (c *ninjaCmdRun) logFilename(fname string) string {
-	dir := c.dir
-	if filepath.IsAbs(c.logDir) {
-		dir = c.logDir
-	} else {
-		dir = filepath.Join(dir, c.logDir)
+	if !filepath.IsAbs(fname) {
+		fname = filepath.Join(c.logDir, fname)
 	}
-	return filepath.Join(dir, fname)
+	rel, err := filepath.Rel(c.cwd, fname)
+	if err != nil || !filepath.IsLocal(rel) {
+		return fname
+	}
+	return rel
+}
+
+func (c *ninjaCmdRun) glogFilename() string {
+	logFilename := "siso.INFO"
+	if runtime.GOOS == "windows" {
+		logFilename = "siso.exe.INFO"
+	}
+	return filepath.Join(c.logDir, logFilename)
 }
 
 func (c *ninjaCmdRun) logWriter(ctx context.Context, fname string) (io.Writer, func(errp *error), error) {
@@ -1044,36 +1067,20 @@ type semaTrace struct {
 }
 
 func (c *ninjaCmdRun) logSymlink(ctx context.Context) {
-	var logDirs []string
-	logDirFlag := flag.Lookup("log_dir")
-	if logDirFlag != nil && logDirFlag.Value.String() != "" {
-		logDirs = append(logDirs, logDirFlag.Value.String())
+	logFilename := c.glogFilename()
+	rotateFiles(ctx, logFilename)
+	logfiles, err := log.Names("INFO")
+	if err != nil || len(logfiles) == 0 {
+		clog.Warningf(ctx, "no INFO level log files: %v", err)
 	}
-	logDirs = append(logDirs, os.TempDir())
-	logFilename := "siso.INFO"
-	if runtime.GOOS == "windows" {
-		logFilename = "siso.exe.INFO"
-	}
-	rotateFiles(ctx, filepath.Join(c.logDir, logFilename))
-	for _, dir := range logDirs {
-		target, err := os.Readlink(filepath.Join(dir, logFilename))
-		if err != nil {
-			if log.V(1) {
-				clog.Infof(ctx, "log file not found in %s: %v", dir, err)
-			}
-			continue
-		}
-		os.Remove(filepath.Join(c.logDir, logFilename))
-		logFname := filepath.Join(dir, target)
-		err = os.Symlink(logFname, filepath.Join(c.logDir, logFilename))
-		if err != nil {
-			clog.Warningf(ctx, "failed to create %s: %v", logFilename, err)
-			return
-		}
-		clog.Infof(ctx, "logfile: %s", logFname)
+	err = os.Symlink(logfiles[0], logFilename)
+	if err != nil {
+		clog.Warningf(ctx, "failed to create %s: %v", logFilename, err)
+		c.sisoInfo = logfiles[0]
 		return
 	}
-	clog.Warningf(ctx, "failed to find %s in %q", logFilename, logDirs)
+	clog.Infof(ctx, "logfile: %q", logfiles)
+	c.sisoInfo = filepath.Base(logFilename)
 }
 
 type dataSource struct {
