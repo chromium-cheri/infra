@@ -765,11 +765,7 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 // GetNetworkInfo gets newwork information of satlab.
 func (s *SatlabRpcServiceServer) GetNetworkInfo(ctx context.Context, _ *pb.GetNetworkInfoRequest) (*pb.GetNetworkInfoResponse, error) {
 	hostname, err := satlabcommands.GetHostIP(ctx, s.commandExecutor)
-	if err != nil {
-		return nil, err
-	}
-
-	macAddress, err := satlabcommands.GetMacAddress(ctx, s.commandExecutor)
+  macAddress, err := satlabcommands.GetMacAddress(ctx, s.commandExecutor)
 	if err != nil {
 		return nil, err
 	}
@@ -779,4 +775,14 @@ func (s *SatlabRpcServiceServer) GetNetworkInfo(ctx context.Context, _ *pb.GetNe
 		MacAddress:  macAddress,
 		IsConnected: hostname != "" && hostname != "localhost",
 	}, nil
+
+}
+
+func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListTestPlansRequest) (*pb.ListTestPlansResponse, error) {
+	testPlans, err := s.bucketService.ListTestplans(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.ListTestPlansResponse{Plans: testPlans}, nil
 }
