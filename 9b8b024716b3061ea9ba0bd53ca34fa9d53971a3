@@ -70,6 +70,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc4643f_a752e92c",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T01:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b43b7c_dc90226c",
+      "range": {
+        "startLine": 675,
+        "startChar": 38,
+        "endLine": 675,
+        "endChar": 57
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8114b0_90f0a5fb",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T01:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f1d63a_3c0b039b",
+      "range": {
+        "startLine": 675,
+        "startChar": 60,
+        "endLine": 675,
+        "endChar": 64
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c0a573a_00e9c8e7",
@@ -83,6 +131,30 @@
       "writtenOn": "2023-10-16T08:22:03Z",
       "side": 1,
       "message": "Can this be extracted as a method of StepDef? e.g. `DepFile()`",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f970e324_68f215fd",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T01:53:12Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4941870",
+      "parentUuid": "9c0a573a_00e9c8e7",
       "range": {
         "startLine": 81,
         "startChar": 16,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68eca906_2e438b4a",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T01:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4170ac_58f2e11b",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 0
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "120325d2_d1927474",
@@ -131,6 +227,30 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "aa9a6a28_8bf072ab",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "9b8b024716b3061ea9ba0bd53ca34fa9d53971a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0016a83f_48a533f3",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T01:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "120325d2_d1927474",
       "range": {
         "startLine": 183,
         "startChar": 0,
