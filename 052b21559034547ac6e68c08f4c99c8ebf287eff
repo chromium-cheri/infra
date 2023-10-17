@@ -16,6 +16,24 @@
       "message": "can we use slash path in p.Dir, so no need to ToSlash every time?",
       "revId": "052b21559034547ac6e68c08f4c99c8ebf287eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9d36d0_89cdda5d",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-17T01:12:30Z",
+      "side": 1,
+      "message": "Yeah, I agree.  \nLet me check where `p.Dir` is set.",
+      "parentUuid": "dbffa6b7_1847f448",
+      "revId": "052b21559034547ac6e68c08f4c99c8ebf287eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
