@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08666edf_5757e4db",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-17T06:25:35Z",
+      "side": 1,
+      "message": "important todo need to be implemented before rollout. Added my name.",
+      "parentUuid": "9b8a5c52_5f95c761",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d107fce_8f371378",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-10-13T05:16:52Z",
       "side": 1,
       "message": "hm... I wouldn\u0027t expect BuildTempDir to exist between invocations of BuildAll?",
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3148755a_f2e4f617",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-17T06:25:35Z",
+      "side": 1,
+      "message": "Current BuildTempDir is always `filepath.Join(a.StorageDir, \"temp\")` which is easier for debugging. Do you mean we should use a real temp directory?",
+      "parentUuid": "1d107fce_8f371378",
       "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
