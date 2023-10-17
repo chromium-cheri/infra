@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0affbac_9fe1852b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-10-17T03:50:14Z",
+      "side": 1,
+      "message": "Perhaps you want add a TODO to remind people to convert that to `futility read` after stable version is bumped.",
+      "parentUuid": "8ed629e5_c1a79478",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4276bb33_735213bf",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 2
