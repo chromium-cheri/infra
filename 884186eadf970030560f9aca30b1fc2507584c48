@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b88b7d_7a15a884",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-17T20:04:38Z",
+      "side": 1,
+      "message": "Just tried to fix a drill zone DUT use this command manually, looks like `fw_wp_state:force_off` is invalid option in here?",
+      "range": {
+        "startLine": 3068,
+        "startChar": 34,
+        "endLine": 3068,
+        "endChar": 55
+      },
+      "revId": "884186eadf970030560f9aca30b1fc2507584c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
