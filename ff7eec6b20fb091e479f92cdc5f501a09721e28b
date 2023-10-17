@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0928492_907662ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-17T21:09:54Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ff7eec6b20fb091e479f92cdc5f501a09721e28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e74fa0_3a11b48e",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-17T21:09:54Z",
+      "side": 1,
+      "message": "i think that are boards? please update",
+      "range": {
+        "startLine": 1817,
+        "startChar": 76,
+        "endLine": 1817,
+        "endChar": 82
+      },
+      "revId": "ff7eec6b20fb091e479f92cdc5f501a09721e28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
