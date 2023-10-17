@@ -16,6 +16,23 @@
       "message": "Too many files changed :/",
       "revId": "747cdf96b6df91f99c530819161b06c3f037425e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655965f7_43a2373b",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/proto_merge.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-17T16:56:59Z",
+      "side": 1,
+      "message": "I don\u0027t think this file change is correct - this file is a copy of upstream.",
+      "revId": "747cdf96b6df91f99c530819161b06c3f037425e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

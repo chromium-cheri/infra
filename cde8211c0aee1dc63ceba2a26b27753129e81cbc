@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "62475328_f9c0dce0",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-17T16:56:59Z",
+      "side": 1,
+      "message": "I would recommend using a real temp directory, but have a debugging flag to leak this directory - e.g. if the leak flag is set, print out \"LEAKING TEMP DIR /path/to/dir\" and then just don\u0027t try to remove it at the end.",
+      "parentUuid": "3148755a_f2e4f617",
+      "revId": "cde8211c0aee1dc63ceba2a26b27753129e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cf0bd0b4_602fe901",
