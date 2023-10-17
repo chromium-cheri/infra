@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"cloud.google.com/go/storage"
+	"github.com/golang/protobuf/jsonpb"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 
 	"infra/cros/satlab/common/utils/collection"
 )
@@ -42,13 +44,11 @@ func New(ctx context.Context, bucketName string) (IBucketServices, error) {
 // string prefix is the prefix filter to query objects.
 // string delimiter Objects whose names, aside from the prefix, contain delimiter will have their name,
 // truncated after the delimiter.
-func (b *BucketConnector) getPartialObjectPath(ctx context.Context, prefix string, delimiter string) ([]string, error) {
+func (b *BucketConnector) getPartialObjectPath(ctx context.Context, prefix string, delimiter string, f func(obj *storage.ObjectAttrs) (string, error)) ([]string, error) {
 	bucket := b.client.Bucket(b.bucketName)
 	iter := bucket.Objects(ctx, &storage.Query{Prefix: prefix, Delimiter: delimiter})
 
-	return collection.Collect(iter.Next, func(obj *storage.ObjectAttrs) (string, error) {
-		return obj.Prefix, nil
-	})
+	return collection.Collect(iter.Next, f)
 }
 
 // IsBucketInAsia returns boolean. Check the given bucket is in asia.
@@ -67,7 +67,9 @@ func (b *BucketConnector) IsBucketInAsia(ctx context.Context) (bool, error) {
 // string board the board name we want to use as a filter.
 func (b *BucketConnector) GetMilestones(ctx context.Context, board string) ([]string, error) {
 	prefix := fmt.Sprintf("%s-release/R", board)
-	rawData, err := b.getPartialObjectPath(ctx, prefix, "-")
+	rawData, err := b.getPartialObjectPath(ctx, prefix, "-", func(obj *storage.ObjectAttrs) (string, error) {
+		return obj.Prefix, nil
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -86,13 +88,17 @@ func (b *BucketConnector) GetMilestones(ctx context.Context, board string) ([]st
 // string milestone the milestone we want to use as a filter.
 func (b *BucketConnector) GetBuilds(ctx context.Context, board string, milestone int32) ([]string, error) {
 	releasePrefix := fmt.Sprintf("%s-release/R%d-", board, milestone)
-	releaseRawData, err := b.getPartialObjectPath(ctx, releasePrefix, "/")
+	releaseRawData, err := b.getPartialObjectPath(ctx, releasePrefix, "/", func(obj *storage.ObjectAttrs) (string, error) {
+		return obj.Prefix, nil
+	})
 	if err != nil {
 		return nil, err
 	}
 
 	localPrefix := fmt.Sprintf("%s-local/R%d-", board, milestone)
-	localRawData, err := b.getPartialObjectPath(ctx, localPrefix, "/")
+	localRawData, err := b.getPartialObjectPath(ctx, localPrefix, "/", func(obj *storage.ObjectAttrs) (string, error) {
+		return obj.Prefix, nil
+	})
 
 	var res []string
 
@@ -102,6 +108,45 @@ func (b *BucketConnector) GetBuilds(ctx context.Context, board string, milestone
 
 	for _, item := range localRawData {
 		res = append(res, item[len(localPrefix):len(item)-1])
+	}
+
+	return res, nil
+}
+
+// ListTestplans list all testplan json in partner bucket under a `testplans` folder
+func (b *BucketConnector) ListTestplans(ctx context.Context) ([]*TestPlan, error) {
+	d := "testplans/"
+	rawData, err := b.getPartialObjectPath(ctx, d, "*.json", func(obj *storage.ObjectAttrs) (string, error) {
+		return obj.Name, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	var res = make([]*TestPlan, 0, len(rawData))
+
+	for _, r := range rawData {
+		if strings.HasSuffix(r, "json") {
+			rc, err := b.client.Bucket(b.bucketName).Object(r).NewReader(ctx)
+			if err != nil {
+				return nil, err
+			}
+
+			tp := &test_platform.Request_TestPlan{}
+			err = jsonpb.Unmarshal(rc, tp)
+			if err != nil {
+				// Skip the json file we can not decode
+				continue
+			}
+			name := r
+			if n, ok := strings.CutPrefix(r, d); ok {
+				name = n
+			}
+			res = append(res, &TestPlan{
+				Name: name,
+				Plan: tp,
+			})
+		}
 	}
 
 	return res, nil

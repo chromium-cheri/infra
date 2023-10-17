@@ -7,6 +7,8 @@ import (
 	"context"
 
 	"github.com/stretchr/testify/mock"
+
+	"infra/cros/satlab/satlabrpcserver/services/bucket_services"
 )
 
 // MockBucketServices This object is only for testing
@@ -33,6 +35,12 @@ func (m *MockBucketServices) GetMilestones(ctx context.Context, board string) ([
 func (m *MockBucketServices) GetBuilds(ctx context.Context, board string, milestone int32) ([]string, error) {
 	args := m.Called(ctx, board, milestone)
 	return args.Get(0).([]string), args.Error(1)
+}
+
+// ListTestplans list all testplan json in partner bucket under a `testplans` folder
+func (m *MockBucketServices) ListTestplans(ctx context.Context) ([]*bucket_services.TestPlan, error) {
+	args := m.Called(ctx)
+	return args.Get(0).([]*bucket_services.TestPlan), args.Error(1)
 }
 
 // Close do clean up
