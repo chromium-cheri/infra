@@ -10,8 +10,6 @@ option go_package = "infra/cros/satlab/satlabrpcserver"; // figure out what this
 import "google/protobuf/timestamp.proto";
 
 service SatlabRpcService {
-  rpc list_build_targets (ListBuildTargetsRequest) returns (ListBuildTargetsResponse);
-  rpc list_milestones (ListMilestonesRequest) returns (ListMilestonesResponse);
   rpc list_accessible_models (ListAccessibleModelsRequest) returns (ListAccessibleModelsResponse);
   rpc list_build_versions (ListBuildVersionsRequest) returns (ListBuildVersionsResponse);
   rpc stage_build (StageBuildRequest) returns (StageBuildResponse);
@@ -20,6 +18,11 @@ service SatlabRpcService {
   rpc get_version_info (GetVersionInfoRequest) returns (GetVersionInfoResponse);
   rpc get_peripheral_information (GetPeripheralInformationRequest) returns (GetPeripheralInformationResponse);
   rpc update_duts_firmware (UpdateDutsFirmwareRequest)  returns (UpdateDutsFirmwareResponse);
+
+  // Run Suite
+  rpc list_build_targets (ListBuildTargetsRequest) returns (ListBuildTargetsResponse);
+  rpc list_milestones (ListMilestonesRequest) returns (ListMilestonesResponse);
+  rpc list_test_plans (ListTestPlansRequest) returns (ListTestPlansResponse);
 
   // services to run different types of test suites
   rpc run_suite (RunSuiteRequest) returns (RunSuiteResponse) {}
@@ -343,4 +346,42 @@ message DeleteDutsResponse {
   repeated string fail = 2;
   // invalid_addresses contain the information that we can not convert the IPs to the hostnames.
   repeated string invalid_addresses = 3;
+}
+
+// NEXT_TAG = 1
+message ListTestPlansRequest {}
+
+// NEXT_TAG = 2
+message Suite {
+  string name = 1;
+}
+
+message Test {
+  message Autotest {
+    string name = 1;
+    string test_args = 2;
+
+    // Name to be used to display this test's output artifacts, e.g. logs,
+    // results etc. By default display_name is the same as name.
+    //
+    // display_name is especially useful when using test_args to distinguish
+    // between multiple instances of the same test in a request.
+    string display_name = 3;
+  }
+
+  oneof harness {
+    Autotest autotest = 1;
+  }
+}
+
+// NEXT_TAG = 4
+message TestPlan {
+  string name = 1;
+  repeated Suite suite = 2;
+  repeated Test test = 3;
+}
+
+// NEXT_TAG = 2
+message ListTestPlansResponse {
+  repeated TestPlan plans = 1;
 }
