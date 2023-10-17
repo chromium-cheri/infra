@@ -8,6 +8,7 @@ package satlabrpcserver;
 option go_package = "infra/cros/satlab/satlabrpcserver"; // figure out what this should be
 
 import "google/protobuf/timestamp.proto";
+// import "test_platform/request.proto";
 
 service SatlabRpcService {
   rpc list_build_targets (ListBuildTargetsRequest) returns (ListBuildTargetsResponse);
