@@ -16,6 +16,24 @@
       "message": "comment it is slash-path?",
       "revId": "57e5358fe5362ad3a6ee9974c0e162ceb44806f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b80c647_e8650e94",
+        "filename": "go/src/infra/build/siso/build/path.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-17T02:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cecaad7_9621b21d",
+      "revId": "57e5358fe5362ad3a6ee9974c0e162ceb44806f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

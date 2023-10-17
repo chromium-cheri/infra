@@ -34,6 +34,24 @@
       "parentUuid": "dbffa6b7_1847f448",
       "revId": "052b21559034547ac6e68c08f4c99c8ebf287eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc4689d_1fce5af1",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-17T02:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d9d36d0_89cdda5d",
+      "revId": "052b21559034547ac6e68c08f4c99c8ebf287eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
