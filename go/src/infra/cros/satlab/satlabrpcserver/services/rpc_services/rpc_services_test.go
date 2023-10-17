@@ -15,6 +15,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/mock"
+	api "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 	"google.golang.org/grpc"
@@ -30,6 +32,7 @@ import (
 	"infra/cros/satlab/satlabrpcserver/models"
 	cpu "infra/cros/satlab/satlabrpcserver/platform/cpu_temperature"
 	pb "infra/cros/satlab/satlabrpcserver/proto"
+	"infra/cros/satlab/satlabrpcserver/services/bucket_services"
 	"infra/cros/satlab/satlabrpcserver/services/dut_services"
 	"infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
@@ -87,7 +90,7 @@ func createMockServer(t *testing.T) *SatlabRpcServiceServer {
 	var mockBuildService = new(build_service.MockBuildService)
 
 	// Create a Mock `IBucketService`
-	var mockBucketService = new(mk.MockBucketServices)
+	var mockBucketService = new(bucket_services.MockBucketServices)
 
 	// Create a Mock `IDUTService`
 	var mockDUTService = new(mk.MockDUTServices)
@@ -173,9 +176,9 @@ func TestListMilestonesShouldSuccess(t *testing.T) {
 		expectedMilestones, nil)
 
 	localBucketMilestones := []string{"113"}
-	s.bucketService.(*mk.MockBucketServices).On("GetMilestones", ctx, board).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("GetMilestones", ctx, board).Return(
 		localBucketMilestones, nil)
-	s.bucketService.(*mk.MockBucketServices).On("IsBucketInAsia", ctx).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("IsBucketInAsia", ctx).Return(
 		false, nil)
 
 	req := &pb.ListMilestonesRequest{
@@ -228,9 +231,9 @@ func TestListMilestonesShouldSuccessWhenBucketInAsia(t *testing.T) {
 		expectedMilestones, nil)
 
 	localBucketMilestones := []string{"113"}
-	s.bucketService.(*mk.MockBucketServices).On("GetMilestones", ctx, board).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("GetMilestones", ctx, board).Return(
 		localBucketMilestones, nil)
-	s.bucketService.(*mk.MockBucketServices).On("IsBucketInAsia", ctx).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("IsBucketInAsia", ctx).Return(
 		true, nil)
 
 	req := &pb.ListMilestonesRequest{
@@ -280,9 +283,9 @@ func TestListMilestonesShouldFailWhenMakeARequestToBucketFailed(t *testing.T) {
 		expectedMilestones, nil)
 
 	localBucketMilestones := []string{"113"}
-	s.bucketService.(*mk.MockBucketServices).On("GetMilestones", ctx, board).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("GetMilestones", ctx, board).Return(
 		localBucketMilestones, nil)
-	s.bucketService.(*mk.MockBucketServices).On("IsBucketInAsia", ctx).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("IsBucketInAsia", ctx).Return(
 		false, expectedErr)
 
 	req := &pb.ListMilestonesRequest{
@@ -396,7 +399,7 @@ func TestListBuildVersionsShouldSuccess(t *testing.T) {
 	board := "zork1"
 	model := "dirinboz1"
 	var milestone int32 = 105
-	s.bucketService.(*mk.MockBucketServices).
+	s.bucketService.(*bucket_services.MockBucketServices).
 		On("GetBuilds", ctx, board, milestone).
 		Return([]string{"14820.8.0"}, nil)
 
@@ -417,7 +420,7 @@ func TestListBuildVersionsShouldSuccess(t *testing.T) {
 			},
 		}, nil)
 
-	s.bucketService.(*mk.MockBucketServices).On("IsBucketInAsia", ctx).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("IsBucketInAsia", ctx).Return(
 		false, nil)
 
 	req := &pb.ListBuildVersionsRequest{Board: board, Model: model, Milestone: milestone}
@@ -471,11 +474,11 @@ func TestListBuildVersionsShouldFailWhenMakeARequestToBuildClientFailed(t *testi
 	model := "dirinboz"
 	var milestone int32 = 105
 	expectedErr := errors.New("can't make a request to bucket")
-	s.bucketService.(*mk.MockBucketServices).
+	s.bucketService.(*bucket_services.MockBucketServices).
 		On("GetBuilds", ctx, board, milestone).
 		Return([]string{"14826.0.0"}, nil)
 
-	s.bucketService.(*mk.MockBucketServices).On("IsBucketInAsia", ctx).Return(
+	s.bucketService.(*bucket_services.MockBucketServices).On("IsBucketInAsia", ctx).Return(
 		false, nil)
 
 	s.buildService.(*build_service.MockBuildService).
@@ -1602,5 +1605,72 @@ func TestDeleteDutsShouldFail(t *testing.T) {
 
 	if len(invalidAddresses) != 0 {
 		t.Errorf("invalid addresses should be empty: %v", invalidAddresses)
+	}
+}
+
+func Test_ListTestPlansShouldSuccess(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	// Create a mock server and mock services
+	s := createMockServer(t)
+	tt := test_platform.Request_Test_Autotest{
+		Name:     "test",
+		TestArgs: "arg",
+	}
+	p := &test_platform.Request_TestPlan{
+		Suite: []*test_platform.Request_Suite{
+			{
+				Name: "suite",
+			},
+		},
+		Test: []*test_platform.Request_Test{
+			{
+				Harness: &test_platform.Request_Test_Autotest_{Autotest: &tt},
+			},
+		},
+	}
+
+	expectedPlans := []*pb.TestPlanData{
+		{
+			Name: "plan1.json",
+			Plan: p,
+		},
+	}
+	s.bucketService.(*bucket_services.MockBucketServices).
+		On("ListTestplans", ctx).
+		Return(expectedPlans, nil)
+
+	// Act
+	req := &pb.ListTestPlansRequest{}
+	resp, err := s.ListTestPlans(ctx, req)
+
+	// Asset
+	if err != nil {
+		t.Errorf("unexpected error: %v\n", err)
+	}
+	expected := &pb.ListTestPlansResponse{Plans: []*pb.TestPlanData{
+		{
+			Name: "plan1.json",
+			Plan: p,
+		},
+	},
+	}
+
+	// ignore generated pb code
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(
+		pb.ListTestPlansResponse{},
+		pb.TestPlanData{},
+		test_platform.Request_TestPlan{},
+		test_platform.Request_Suite{},
+		test_platform.Request_Test{},
+		test_platform.Request_Test_Autotest{},
+		test_platform.Request_Enumeration{},
+		api.TestSuite_TestCaseTagCriteria{},
+		api.AutotestExecutionMetadata{},
+	)
+
+	if diff := cmp.Diff(resp, expected, ignorePBFieldOpts); diff != "" {
+		t.Errorf("unexpected diff: %v\n", diff)
 	}
 }
