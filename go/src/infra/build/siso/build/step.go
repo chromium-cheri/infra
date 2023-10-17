@@ -28,6 +28,9 @@ type StepDef interface {
 	// Next returns next step's def.
 	Next() StepDef
 
+	// Ensure siso rule is applied
+	EnsureRule(context.Context)
+
 	// RuleName returns rule name of the step. empty for no rule.
 	RuleName() string
 
@@ -298,6 +301,7 @@ func (s *Step) useReclient() bool {
 func (s *Step) init(ctx context.Context, b *Builder) {
 	ctx, span := trace.NewSpan(ctx, "step-init")
 	defer span.Close(nil)
+	s.def.EnsureRule(ctx)
 	s.cmd = newCmd(ctx, b, s.def)
 	clog.Infof(ctx, "cmdhash:%s", hex.EncodeToString(s.cmd.CmdHash))
 }
@@ -333,7 +337,7 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef) *execute.Cmd {
 		// we don't pass environment variables.
 		RSPFile:        stepDef.Rspfile(),
 		RSPFileContent: []byte(rspfileContent),
-		CmdHash:        cmdhash(cmdline, rspfileContent),
+		CmdHash:        calculateCmdHash(cmdline, rspfileContent),
 		ExecRoot:       b.path.ExecRoot, // use step binding?
 		Dir:            b.path.Dir,
 		Inputs:         stepInputs(ctx, b, stepDef),
@@ -424,7 +428,7 @@ func stepDescription(stepDef StepDef) string {
 	return stepDef.Binding("command")
 }
 
-func cmdhash(cmdline, rspfileContent string) []byte {
+func calculateCmdHash(cmdline, rspfileContent string) []byte {
 	h := sha256.New()
 	fmt.Fprint(h, cmdline)
 	if rspfileContent != "" {

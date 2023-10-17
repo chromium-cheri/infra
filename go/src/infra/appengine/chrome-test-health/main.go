@@ -54,7 +54,7 @@ var (
 		"/test_resources.Stats/FetchTestMetrics":           serviceAccessGroup,
 		"/test_resources.Stats/FetchDirectoryMetrics":      serviceAccessGroup,
 		"/test_resources.Coverage/GetProjectDefaultConfig": serviceAccessGroup,
-		"/test_resources.Coverage/GetCoverageSummary":      rpcacl.All,
+		"/test_resources.Coverage/GetCoverageSummary":      serviceAccessGroup,
 	}
 	// Data set to work with
 	dataSet = flag.String(

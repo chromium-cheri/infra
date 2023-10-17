@@ -14,20 +14,23 @@ import (
 
 	log "github.com/golang/glog"
 
-	"infra/build/siso/execute"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 )
 
 // checkUpToDate returns true if outputs are already up-to-date and
 // no need to run command.
-func (b *Builder) checkUpToDate(ctx context.Context, step *Step) bool {
+func (b *Builder) checkUpToDate(ctx context.Context, stepDef StepDef, outputs []Target) bool {
 	ctx, span := trace.NewSpan(ctx, "mtime-check")
 	defer span.Close(nil)
 
-	generator := step.def.Binding("generator") != ""
-	out0, outmtime, cmdhash := outputMtime(ctx, b, step.cmd)
-	lastIn, inmtime, err := inputMtime(ctx, b, step)
+	generator := stepDef.Binding("generator") != ""
+	cmdline := stepDef.Binding("command")
+	rspfileContent := stepDef.Binding("rspfile_content")
+	stepCmdHash := calculateCmdHash(cmdline, rspfileContent)
+
+	out0, outmtime, cmdhash := outputMtime(ctx, b, outputs, stepDef.Binding("restat") != "")
+	lastIn, inmtime, err := inputMtime(ctx, b, stepDef)
 
 	// TODO(b/288419130): make sure it covers all cases as ninja does.
 
@@ -56,8 +59,8 @@ func (b *Builder) checkUpToDate(ctx context.Context, step *Step) bool {
 		fmt.Fprintf(b.explainWriter, "output %s older than most recent input %s: out:%s in:+%s\n", outname, lastInName, outmtime.Format(time.RFC3339), inmtime.Sub(outmtime))
 		return false
 	}
-	if !generator && !bytes.Equal(cmdhash, step.cmd.CmdHash) {
-		clog.Infof(ctx, "need: cmdhash differ %q -> %q", hex.EncodeToString(cmdhash), hex.EncodeToString(step.cmd.CmdHash))
+	if !generator && !bytes.Equal(cmdhash, stepCmdHash) {
+		clog.Infof(ctx, "need: cmdhash differ %q -> %q", hex.EncodeToString(cmdhash), hex.EncodeToString(stepCmdHash))
 		span.SetAttr("run-reason", "cmdhash-update")
 		if len(cmdhash) == 0 {
 			fmt.Fprintf(b.explainWriter, "command line not found in log for %s\n", outname)
@@ -73,24 +76,36 @@ func (b *Builder) checkUpToDate(ctx context.Context, step *Step) bool {
 		return false
 	}
 	if b.outputLocal != nil {
-		var localOutputs []string
-		outputs := step.cmd.Outputs
-		if step.cmd.Depfile != "" {
-			switch step.cmd.Deps {
-			case "gcc", "msvc":
-			default:
-				outputs = append(outputs, step.cmd.Depfile)
-			}
+		numOuts := len(outputs)
+		depFile := stepDef.Depfile()
+		if depFile != "" {
+			numOuts++
 		}
+		localOutputs := make([]string, 0, numOuts)
 		seen := make(map[string]bool)
 		for _, out := range outputs {
-			if seen[out] {
+			outPath, err := b.graph.TargetPath(out)
+			if err != nil {
+				clog.Warningf(ctx, "bad target %v", err)
 				continue
 			}
-			if b.outputLocal(ctx, out) {
-				localOutputs = append(localOutputs, out)
+			if seen[outPath] {
+				continue
 			}
-			seen[out] = true
+			seen[outPath] = true
+			if !b.outputLocal(ctx, outPath) {
+				continue
+			}
+			localOutputs = append(localOutputs, outPath)
+		}
+		if depFile != "" {
+			switch stepDef.Binding("deps") {
+			case "gcc", "msvc":
+			default:
+				if b.outputLocal(ctx, depFile) {
+					localOutputs = append(localOutputs, depFile)
+				}
+			}
 		}
 		if len(localOutputs) > 0 {
 			err := b.hashFS.Flush(ctx, b.path.ExecRoot, localOutputs)
@@ -100,57 +115,68 @@ func (b *Builder) checkUpToDate(ctx context.Context, step *Step) bool {
 				fmt.Fprintf(b.explainWriter, "output %s flush error %s: %v", outname, localOutputs, err)
 				return false
 			}
-			clog.Infof(ctx, "flush all outputs %s", localOutputs)
+			if log.V(1) {
+				clog.Infof(ctx, "flush all outputs %s", localOutputs)
+			}
 		}
 	}
 
-	clog.Infof(ctx, "skip: in:%s < out:%s %s", lastIn, out0, outmtime.Sub(inmtime))
+	if log.V(1) {
+		clog.Infof(ctx, "skip: in:%s < out:%s %s", lastIn, out0, outmtime.Sub(inmtime))
+	}
 	span.SetAttr("skip", true)
 	return true
 }
 
 // outputMtime returns the oldest modified output, its timestamp and
 // command hash that produced the outputs of the step.
-func outputMtime(ctx context.Context, b *Builder, cmd *execute.Cmd) (string, time.Time, []byte) {
+func outputMtime(ctx context.Context, b *Builder, outputs []Target, restat bool) (string, time.Time, []byte) {
 	var oerr error
 	var outmtime time.Time
 	var outcmdhash []byte
 	out0 := ""
-	for i, out := range cmd.Outputs {
-		fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, out)
+	for i, out := range outputs {
+		outPath, err := b.graph.TargetPath(out)
 		if err != nil {
 			if oerr == nil {
-				out0 = out
+				oerr = err
+			}
+			continue
+		}
+		fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, outPath)
+		if err != nil {
+			if oerr == nil {
+				out0 = outPath
 				oerr = err
 			}
 			continue
 		}
 		if log.V(1) {
-			clog.Infof(ctx, "out-cmdhash %d:%s %s", i, out, hex.EncodeToString(fi.CmdHash()))
+			clog.Infof(ctx, "out-cmdhash %d:%s %s", i, outPath, hex.EncodeToString(fi.CmdHash()))
 		}
 		if i == 0 {
 			outcmdhash = fi.CmdHash()
 		}
 		if !bytes.Equal(outcmdhash, fi.CmdHash()) {
 			if log.V(1) {
-				clog.Infof(ctx, "out-cmdhash differ %s %s->%s", out, hex.EncodeToString(outcmdhash), hex.EncodeToString(fi.CmdHash()))
+				clog.Infof(ctx, "out-cmdhash differ %s %s->%s", outPath, hex.EncodeToString(outcmdhash), hex.EncodeToString(fi.CmdHash()))
 			}
 			outcmdhash = nil
 		}
 		var t time.Time
-		if cmd.Restat {
+		if restat {
 			t = fi.UpdatedTime()
 		} else {
 			t = fi.ModTime()
 		}
 		if outmtime.IsZero() {
 			outmtime = t
-			out0 = out
+			out0 = outPath
 			continue
 		}
 		if outmtime.After(t) {
 			outmtime = t
-			out0 = out
+			out0 = outPath
 		}
 	}
 	if oerr != nil {
@@ -163,24 +189,24 @@ var errDirty = errors.New("dirty")
 
 // inputMtime returns the last modified input and its modified timestamp.
 // it will return errDirty if input file has been updated in the build session.
-func inputMtime(ctx context.Context, b *Builder, step *Step) (string, time.Time, error) {
+func inputMtime(ctx context.Context, b *Builder, stepDef StepDef) (string, time.Time, error) {
 	var inmtime time.Time
 	lastIn := ""
-	ins, err := step.def.TriggerInputs(ctx)
+	ins, err := stepDef.TriggerInputs(ctx)
 	if err != nil {
-		return "", inmtime, fmt.Errorf("failed to load deps %s: %v", step, err)
+		return "", inmtime, fmt.Errorf("failed to load deps %s: %w", stepDef, err)
 	}
 	for _, in := range ins {
 		fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, in)
 		if err != nil {
-			return "", inmtime, fmt.Errorf("missing input %s for %s: %v", step, in, err)
+			return "", inmtime, fmt.Errorf("missing input %s for %s: %w", stepDef, in, err)
 		}
 		if inmtime.Before(fi.ModTime()) {
 			inmtime = fi.ModTime()
 			lastIn = in
 		}
 		if fi.IsUpdated() {
-			return "", inmtime, fmt.Errorf("input %s for %s: %w", step, in, errDirty)
+			return "", inmtime, fmt.Errorf("input %s for %s: %w", stepDef, in, errDirty)
 		}
 	}
 	return lastIn, inmtime, nil
