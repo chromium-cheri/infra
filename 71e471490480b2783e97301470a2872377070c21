@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ed629e5_c1a79478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2023-10-17T03:32:36Z",
+      "side": 1,
+      "message": "However you remind me that `fuility read` doesn\u0027t exist on old OS. Therefore I changed it back to `flashrom` in PS3.",
+      "parentUuid": "fa26af76_78e937c2",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4276bb33_735213bf",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 2
