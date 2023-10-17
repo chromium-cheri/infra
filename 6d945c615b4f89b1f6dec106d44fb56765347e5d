@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71808a33_e5dc51a2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T09:06:47Z",
+      "side": 1,
+      "message": "ah.\ndone",
+      "parentUuid": "e0679cca_18ba3b9b",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 11
+      },
+      "revId": "6d945c615b4f89b1f6dec106d44fb56765347e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a0d0caa_da69671c",
@@ -85,6 +109,24 @@
       "writtenOn": "2023-10-17T08:39:58Z",
       "side": 1,
       "message": "What is the difference between this and logFilename?",
+      "revId": "6d945c615b4f89b1f6dec106d44fb56765347e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa250a0_715473d1",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-17T09:06:47Z",
+      "side": 1,
+      "message": "glogFilename is symlink filename of glog.\n\nlogFilename returns relative path or abs path to siso\u0027s log files, not only glog file (i.e. siso.INFO), but also siso\u0027s log file (e.g. siso_output).",
+      "parentUuid": "8a0d0caa_da69671c",
       "revId": "6d945c615b4f89b1f6dec106d44fb56765347e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
