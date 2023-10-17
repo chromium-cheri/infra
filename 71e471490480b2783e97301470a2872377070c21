@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa26af76_78e937c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2023-10-17T03:23:48Z",
+      "side": 1,
+      "message": "This is expected to be the final solution.\n\n`futility verify` has existed for a long time since R39 (CL:219732). I suppose that\u0027s good enough?",
+      "parentUuid": "a8e3dda7_15a6ba09",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4276bb33_735213bf",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-16T10:37:33Z",
       "side": 1,
       "message": "Dumb question: So we don\u0027t need to verify both blocks A/B anymore?",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9ac4db_a0f88ae5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2023-10-17T03:23:48Z",
+      "side": 1,
+      "message": "Yes we need, but that\u0027s done in this single command.",
+      "parentUuid": "4276bb33_735213bf",
       "revId": "71e471490480b2783e97301470a2872377070c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
