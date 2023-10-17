@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a77426_e076b1fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-17T22:12:29Z",
+      "side": 1,
+      "message": "SGTM % a typo need to fix.",
+      "revId": "a4467faad7c12d66623b03891d3034ada759beee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041f47fb_8b589a38",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-17T22:12:29Z",
+      "side": 1,
+      "message": "I think you\u0027re missing a space in between.",
+      "range": {
+        "startLine": 25,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "a4467faad7c12d66623b03891d3034ada759beee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
