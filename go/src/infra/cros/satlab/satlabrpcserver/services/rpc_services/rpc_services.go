@@ -758,3 +758,23 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 
 	return res, IPToHostResult.InvalidAddresses, nil
 }
+
+func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListTestPlansRequest) (*pb.ListTestPlansResponse, error) {
+	testPlans, err := s.bucketService.ListTestplans(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var res = make([]*pb.TestPlanData, 0, len(testPlans))
+
+	for _, t := range testPlans {
+		p := &pb.TestPlanData{
+			Name: t.Name,
+			Plan: t.Plan,
+		}
+
+		res = append(res, p)
+	}
+
+	return &pb.ListTestPlansResponse{Plans: res}, nil
+}
