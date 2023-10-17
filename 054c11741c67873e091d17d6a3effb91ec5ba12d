@@ -34,6 +34,24 @@
       "parentUuid": "81d0a517_98beb3ed",
       "revId": "054c11741c67873e091d17d6a3effb91ec5ba12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91efe50e_a26705de",
+        "filename": "go/src/infra/cros/satlab/common/dns/dns.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-17T13:39:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e63ddeed_8c24de50",
+      "revId": "054c11741c67873e091d17d6a3effb91ec5ba12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
