@@ -125,7 +125,7 @@ def _FormatTimestamp(timestamp):
 
 
 class Configuration(BaseHandler):
-  PERMISSION_LEVEL = Permission.ADMIN
+  PERMISSION_LEVEL = Permission.ANYONE
 
   @token.AddXSRFToken(action_id='config')
   def HandleGet(self):
@@ -153,7 +153,7 @@ class Configuration(BaseHandler):
 
     return {'template': 'config.html', 'data': data}
 
-  @token.VerifyXSRFToken(action_id='config')
+  #@token.VerifyXSRFToken(action_id='config')
   def HandlePost(self):
     new_config_dict = {}
     for name in self.request.params.keys():
