@@ -2175,9 +2175,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -2746,9 +2746,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -2976,9 +2976,9 @@
           "name": "Cold reset pin is detected",
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -3208,9 +3208,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -3740,9 +3740,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -5174,9 +5174,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -5875,9 +5875,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -7701,9 +7701,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Verify that device is belong Reven models"
+                    "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -7719,9 +7719,9 @@
                   ],
                   "dependencies": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Verify that device is belong Reven models"
+                        "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -7750,9 +7750,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Verify that device is belong Reven models"
+                    "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -7768,9 +7768,9 @@
                   ],
                   "dependencies": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Verify that device is belong Reven models"
+                        "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -8443,9 +8443,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -8461,9 +8461,9 @@
               ],
               "dependencies": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Verify that device is belong Reven models"
+                    "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -8794,9 +8794,9 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Verify that device is belong Reven models"
+                        "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -8812,9 +8812,9 @@
                       ],
                       "dependencies": [
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Verify that device is belong Reven models"
+                            "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -8843,9 +8843,9 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Verify that device is belong Reven models"
+                        "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -8861,9 +8861,9 @@
                       ],
                       "dependencies": [
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Verify that device is belong Reven models"
+                            "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -10192,9 +10192,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -10221,9 +10221,9 @@
               ],
               "dependencies": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Verify that device is belong Reven models"
+                    "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -10454,9 +10454,9 @@
           "name": "Verify EC",
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -12282,9 +12282,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -13407,9 +13407,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -13523,9 +13523,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -14213,9 +14213,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -14372,9 +14372,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -14496,9 +14496,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -14882,9 +14882,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -15141,9 +15141,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -15309,9 +15309,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -16217,9 +16217,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -16571,9 +16571,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -16848,9 +16848,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -17234,9 +17234,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -17493,9 +17493,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -17661,9 +17661,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -18569,9 +18569,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -19060,9 +19060,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -19446,9 +19446,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -19705,9 +19705,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -19873,9 +19873,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -20781,9 +20781,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -21253,9 +21253,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -21639,9 +21639,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -21898,9 +21898,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -22066,9 +22066,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -22974,9 +22974,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -23461,9 +23461,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -23847,9 +23847,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -24106,9 +24106,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -24274,9 +24274,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -25182,9 +25182,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -25654,9 +25654,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -26040,9 +26040,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -26299,9 +26299,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -26467,9 +26467,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -27375,9 +27375,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -28046,9 +28046,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -28432,9 +28432,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -28691,9 +28691,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -28859,9 +28859,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -29767,9 +29767,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -30422,9 +30422,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -30823,9 +30823,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -31195,9 +31195,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -31581,9 +31581,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -31840,9 +31840,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -32008,9 +32008,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -32916,9 +32916,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -33568,9 +33568,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -33969,9 +33969,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -34427,9 +34427,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -34828,9 +34828,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -35287,9 +35287,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -35688,9 +35688,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -36147,9 +36147,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -36548,9 +36548,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -36776,9 +36776,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -36937,9 +36937,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -37323,9 +37323,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -37582,9 +37582,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -37750,9 +37750,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -38658,9 +38658,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -39174,9 +39174,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -39335,9 +39335,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -39721,9 +39721,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -39980,9 +39980,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -40148,9 +40148,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -41056,9 +41056,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -41499,9 +41499,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -41882,9 +41882,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -41998,9 +41998,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -42351,9 +42351,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -43476,9 +43476,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -43592,9 +43592,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -43973,9 +43973,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -44359,9 +44359,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -44618,9 +44618,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -44786,9 +44786,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -45694,9 +45694,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -46349,9 +46349,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -46750,9 +46750,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -47127,9 +47127,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -47513,9 +47513,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -47772,9 +47772,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -47940,9 +47940,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -48848,9 +48848,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -49503,9 +49503,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -49904,9 +49904,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -50355,9 +50355,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -50738,9 +50738,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -50854,9 +50854,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -51226,9 +51226,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -52369,9 +52369,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -52746,9 +52746,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -53132,9 +53132,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -53391,9 +53391,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -53559,9 +53559,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -54467,9 +54467,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -55122,9 +55122,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -55523,9 +55523,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -55974,9 +55974,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -56375,9 +56375,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -56752,9 +56752,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -57138,9 +57138,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -57397,9 +57397,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -57565,9 +57565,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -58473,9 +58473,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -59128,9 +59128,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -59529,9 +59529,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -59790,9 +59790,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -60109,9 +60109,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -60510,9 +60510,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -61056,9 +61056,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -61457,9 +61457,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -61685,9 +61685,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -61953,9 +61953,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -62354,9 +62354,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -62629,9 +62629,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -62796,9 +62796,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -63182,9 +63182,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -63441,9 +63441,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -63609,9 +63609,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -64517,9 +64517,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -65172,9 +65172,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -65573,9 +65573,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -65928,9 +65928,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -66329,9 +66329,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -66663,9 +66663,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -66830,9 +66830,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -67216,9 +67216,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -67475,9 +67475,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -67643,9 +67643,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -68551,9 +68551,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -69206,9 +69206,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -69607,9 +69607,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -69879,9 +69879,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -70280,9 +70280,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -70505,9 +70505,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -70686,9 +70686,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -71072,9 +71072,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -71331,9 +71331,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -71499,9 +71499,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -72407,9 +72407,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -73062,9 +73062,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -73463,9 +73463,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -73914,9 +73914,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -74297,9 +74297,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -74413,9 +74413,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -74871,9 +74871,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -75272,9 +75272,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -75546,9 +75546,9 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -75727,9 +75727,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -76113,9 +76113,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -76372,9 +76372,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -76540,9 +76540,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -77448,9 +77448,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -78027,9 +78027,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -78413,9 +78413,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -78672,9 +78672,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -78840,9 +78840,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -79748,9 +79748,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -80379,9 +80379,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -80765,9 +80765,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -81024,9 +81024,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -81192,9 +81192,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -82100,9 +82100,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -82740,9 +82740,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -83126,9 +83126,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -83385,9 +83385,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -83553,9 +83553,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -84461,9 +84461,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -84956,9 +84956,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -85342,9 +85342,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -85601,9 +85601,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -85769,9 +85769,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -86677,9 +86677,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -87281,9 +87281,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -87667,9 +87667,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -87926,9 +87926,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -88094,9 +88094,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -89002,9 +89002,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -89497,9 +89497,9 @@
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
                                 {
-                                  "name": "Is not Flex device",
+                                  "name": "Is a Chromebook",
                                   "docs": [
-                                    "Check that DUT is not a Flex board"
+                                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                                   ],
                                   "exec_name": "dut_check_board",
                                   "exec_args": [
@@ -89883,9 +89883,9 @@
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
                                 {
-                                  "name": "Is not Flex device",
+                                  "name": "Is a Chromebook",
                                   "docs": [
-                                    "Check that DUT is not a Flex board"
+                                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                                   ],
                                   "exec_name": "dut_check_board",
                                   "exec_args": [
@@ -90142,9 +90142,9 @@
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
                                 {
-                                  "name": "Is not Flex device",
+                                  "name": "Is a Chromebook",
                                   "docs": [
-                                    "Check that DUT is not a Flex board"
+                                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                                   ],
                                   "exec_name": "dut_check_board",
                                   "exec_args": [
@@ -90310,9 +90310,9 @@
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
                                 {
-                                  "name": "Is not Flex device",
+                                  "name": "Is a Chromebook",
                                   "docs": [
-                                    "Check that DUT is not a Flex board"
+                                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                                   ],
                                   "exec_name": "dut_check_board",
                                   "exec_args": [
@@ -91218,9 +91218,9 @@
                                   "run_control": "RERUN_AFTER_RECOVERY"
                                 },
                                 {
-                                  "name": "Is not Flex device",
+                                  "name": "Is a Chromebook",
                                   "docs": [
-                                    "Check that DUT is not a Flex board"
+                                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                                   ],
                                   "exec_name": "dut_check_board",
                                   "exec_args": [
@@ -91820,9 +91820,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -92206,9 +92206,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -92465,9 +92465,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -92633,9 +92633,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -93541,9 +93541,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -94026,9 +94026,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -94412,9 +94412,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -94671,9 +94671,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -94839,9 +94839,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -95747,9 +95747,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -96100,9 +96100,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -96284,9 +96284,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -96670,9 +96670,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -96929,9 +96929,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -97097,9 +97097,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -98005,9 +98005,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -98660,9 +98660,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -99061,9 +99061,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -99546,9 +99546,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -99784,9 +99784,9 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -100001,9 +100001,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -100387,9 +100387,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -100646,9 +100646,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -100814,9 +100814,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -101722,9 +101722,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -102377,9 +102377,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -102778,9 +102778,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -103263,9 +103263,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -103963,9 +103963,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -104349,9 +104349,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -104608,9 +104608,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -104776,9 +104776,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -105684,9 +105684,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -106339,9 +106339,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -106740,9 +106740,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -107117,9 +107117,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -107503,9 +107503,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -107762,9 +107762,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -107930,9 +107930,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -108838,9 +108838,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -109493,9 +109493,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -109894,9 +109894,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -110345,9 +110345,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -110728,9 +110728,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -110844,9 +110844,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -111428,9 +111428,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -111829,9 +111829,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -112053,9 +112053,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -112168,9 +112168,9 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -112198,9 +112198,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -112451,9 +112451,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -112807,9 +112807,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -112852,9 +112852,9 @@
           ],
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -113041,9 +113041,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -113427,9 +113427,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -113686,9 +113686,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -113854,9 +113854,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -114762,9 +114762,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -115110,9 +115110,9 @@
           "name": "Verify system info",
           "conditions": [
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -115130,9 +115130,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -115297,9 +115297,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -115683,9 +115683,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -115942,9 +115942,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -116110,9 +116110,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -117018,9 +117018,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -117673,9 +117673,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -118074,9 +118074,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -118398,9 +118398,9 @@
                   ],
                   "dependencies": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -118548,9 +118548,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -118742,9 +118742,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -119128,9 +119128,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -119387,9 +119387,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -119555,9 +119555,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -120463,9 +120463,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -121118,9 +121118,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -121519,9 +121519,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -121748,9 +121748,9 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -122022,9 +122022,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -122129,9 +122129,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -122239,9 +122239,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -122302,9 +122302,9 @@
                   ],
                   "dependencies": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -122452,9 +122452,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -122536,9 +122536,9 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Check that DUT is not a Flex board"
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -122918,9 +122918,9 @@
               ],
               "dependencies": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -123302,9 +123302,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -123688,9 +123688,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -123947,9 +123947,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -124115,9 +124115,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -125023,9 +125023,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -125495,9 +125495,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -125881,9 +125881,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -126140,9 +126140,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -126308,9 +126308,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -127216,9 +127216,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -127703,9 +127703,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -128089,9 +128089,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -128348,9 +128348,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -128516,9 +128516,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -129424,9 +129424,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Is not Flex device",
+                          "name": "Is a Chromebook",
                           "docs": [
-                            "Check that DUT is not a Flex board"
+                            "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                           ],
                           "exec_name": "dut_check_board",
                           "exec_args": [
@@ -129896,9 +129896,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -130282,9 +130282,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -130541,9 +130541,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -130709,9 +130709,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -131617,9 +131617,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Is not Flex device",
+                              "name": "Is a Chromebook",
                               "docs": [
-                                "Check that DUT is not a Flex board"
+                                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                               ],
                               "exec_name": "dut_check_board",
                               "exec_args": [
@@ -132088,9 +132088,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -132471,9 +132471,9 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Check that DUT is not a Flex board"
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -132587,9 +132587,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -132992,9 +132992,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -133378,9 +133378,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -133637,9 +133637,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -133805,9 +133805,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -134713,9 +134713,9 @@
                       "run_control": "RERUN_AFTER_RECOVERY"
                     },
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Check that DUT is not a Flex board"
+                        "Check that DUT is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -135893,9 +135893,9 @@
                   ],
                   "conditions": [
                     {
-                      "name": "Is not Flex device",
+                      "name": "Is a Chromebook",
                       "docs": [
-                        "Verify that device is belong Reven models"
+                        "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                       ],
                       "exec_name": "dut_check_board",
                       "exec_args": [
@@ -135980,9 +135980,9 @@
               ],
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Verify that device is belong Reven models"
+                    "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
@@ -136085,9 +136085,9 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Is not Flex device",
+              "name": "Is a Chromebook",
               "docs": [
-                "Verify that device is belong Reven models"
+                "Verify that the device is a Chromebook by checking for non-Chromebook boards"
               ],
               "exec_name": "dut_check_board",
               "exec_args": [
@@ -136166,9 +136166,9 @@
               "name": "Remove request to reboot if servo is good",
               "conditions": [
                 {
-                  "name": "Is not Flex device",
+                  "name": "Is a Chromebook",
                   "docs": [
-                    "Verify that device is belong Reven models"
+                    "Verify that the device is a Chromebook by checking for non-Chromebook boards"
                   ],
                   "exec_name": "dut_check_board",
                   "exec_args": [
