@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc7d913_1a8c933b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-17T08:15:41Z",
+      "side": 0,
+      "message": "This flag is not working as expected?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 28,
+        "endLine": 1048,
+        "endChar": 35
+      },
+      "revId": "fc94d95192cf154b07b8434cdfaf1a71a0cfbc96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
