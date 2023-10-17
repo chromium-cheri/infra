@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189e2b88_55c8e9c7",
+        "filename": "go/src/infra/appengine/chrome-test-health/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-17T15:44:07Z",
+      "side": 1,
+      "message": "I think it works with just this\n```\n\t-cloud-project $(CHROME_TEST_HEALTH_CLOUD_PROJECT) \\\n\t-findit-cloud-project ${FINDIT_CLOUD_PROJECT} \\\n\t-auth-service-host chrome-infra-auth-dev.appspot.com \\\n\t-encrypted-cookies-expose-state-endpoint \\\n```\nAll you need is the exposed endpoint",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 90
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0354dbd0_ecf148d4",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-17T15:44:07Z",
+      "side": 1,
+      "message": "Why are we renaming/removing various parameters? Question expands to interfaces - {Platform, Responses, etc}",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8694319e_77b3da62",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-17T15:44:07Z",
+      "side": 1,
+      "message": "Do we need this? Can we just check if the request has components populated?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a7211b_7bdeb0be",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-17T15:44:07Z",
+      "side": 1,
+      "message": "Sorry for not mentioning this in previous cls but can we just combine these two methods? It seems like they do the same thing `fixGetSummaryCoverageByComponentResponse` has additional traversal check logic. If it\u0027s neater/more concise see if you can combine it. It would also eliminate checks in the code to see if it\u0027s by component or not? (Unless you need that distinction) \nIf the logic flow in the future requires that there are two logic trees between CoverageByComponentResponse vs CoverageResponse then leave as is.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 1
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e6a785_4d2789c2",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummary.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-17T15:44:07Z",
+      "side": 1,
+      "message": "Can we just do `components: components`? Since it\u0027s a required param here if it\u0027ll just be empty/populated from the call site to begin with.\nSame thing with the path variable unless you\u0027re saying that there are cases where isComponent is true but there is still a path?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 48
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
