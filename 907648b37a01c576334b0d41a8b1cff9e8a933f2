@@ -56,6 +56,24 @@
       "message": "Please re-create files as they should not be an executable.",
       "revId": "907648b37a01c576334b0d41a8b1cff9e8a933f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090d1956_94b1a7fe",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548757
+      },
+      "writtenOn": "2023-10-17T21:16:15Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/4770121 also shows as executable, I think this may be an issue with gerrit",
+      "parentUuid": "67ef6be5_6952d488",
+      "revId": "907648b37a01c576334b0d41a8b1cff9e8a933f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
