@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65b0b774_9e5593c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2023-10-17T03:53:56Z",
+      "side": 1,
+      "message": "That\u0027s really not related to this patch (the code is already using `flashrom` before my change). Since there are still many raw `flashrom -r` calls throughout chromiumos repos, I believe the flashrom team will fine them all.",
+      "parentUuid": "b0affbac_9fe1852b",
+      "revId": "71e471490480b2783e97301470a2872377070c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4276bb33_735213bf",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 2
