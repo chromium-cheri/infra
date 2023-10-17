@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1499e4ce_cee34ab9",
+        "filename": "go/src/infra/cros/cmd/try/try/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-10-17T23:44:53Z",
+      "side": 1,
+      "message": "I don\u0027t think all `run()`ers provide this -\u003e b/306038038",
+      "range": {
+        "startLine": 127,
+        "startChar": 61,
+        "endLine": 127,
+        "endChar": 73
+      },
+      "revId": "dfa5566f1e3a82ac4e763ec01d8d91de3b50c739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
