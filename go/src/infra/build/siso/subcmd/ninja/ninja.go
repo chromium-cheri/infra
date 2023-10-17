@@ -26,6 +26,7 @@ import (
 
 	"cloud.google.com/go/logging"
 	"cloud.google.com/go/profiler"
+	"github.com/golang/glog"
 	log "github.com/golang/glog"
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
@@ -130,6 +131,8 @@ type ninjaCmdRun struct {
 
 	debugMode  debugMode
 	adjustWarn string
+
+	sisoInfo string
 }
 
 // Run runs the `ninja` subcommand.
@@ -145,6 +148,7 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 	d := time.Since(c.started)
 	sps := float64(stats.Done-stats.Skipped) / d.Seconds()
 	dur := ui.FormatDuration(d)
+	c.sisoInfo = c.glogFilename()
 	if err != nil {
 		var errFlag flagError
 		var errBuild buildError
@@ -169,7 +173,10 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 				msgPrefix = ui.SGR(ui.BackgroundRed, msgPrefix)
 			}
 			fmt.Fprintf(os.Stderr, "%6s %s: %d done %d failed - %.02f/s\n %v\n", dur, msgPrefix, stats.Done-stats.Skipped, stats.Fail, sps, errBuild.err)
-			suggest := fmt.Sprintf("see %s for command output, or %s", c.logFilename(c.outputLogFile), c.logFilename("siso.INFO"))
+			suggest := fmt.Sprintf("see %s for command output", c.logFilename(c.outputLogFile))
+			if c.sisoInfo != "" {
+				suggest += fmt.Sprintf(", or %s", c.sisoInfo)
+			}
 			if ui.IsTerminal() {
 				suggest = ui.SGR(ui.Bold, suggest)
 			}
@@ -822,6 +829,14 @@ func (c *ninjaCmdRun) logFilename(fname string) string {
 	return filepath.Join(dir, fname)
 }
 
+func (c *ninjaCmdRun) glogFilename() string {
+	logFilename := "siso.INFO"
+	if runtime.GOOS == "windows" {
+		logFilename = "siso.exe.INFO"
+	}
+	return filepath.Join(c.logDir, logFilename)
+}
+
 func (c *ninjaCmdRun) logWriter(ctx context.Context, fname string) (io.Writer, func(errp *error), error) {
 	if fname == "" {
 		return nil, func(*error) {}, nil
@@ -1044,36 +1059,19 @@ type semaTrace struct {
 }
 
 func (c *ninjaCmdRun) logSymlink(ctx context.Context) {
-	var logDirs []string
-	logDirFlag := flag.Lookup("log_dir")
-	if logDirFlag != nil && logDirFlag.Value.String() != "" {
-		logDirs = append(logDirs, logDirFlag.Value.String())
+	logFilename := c.glogFilename()
+	rotateFiles(ctx, logFilename)
+	logfiles, err := glog.Names("INFO")
+	if err != nil || len(logfiles) == 0 {
+		clog.Warningf(ctx, "no INFO level log files: %v", err)
 	}
-	logDirs = append(logDirs, os.TempDir())
-	logFilename := "siso.INFO"
-	if runtime.GOOS == "windows" {
-		logFilename = "siso.exe.INFO"
+	err = os.Symlink(logfiles[0], logFilename)
+	if err != nil {
+		clog.Warningf(ctx, "failed to create %s: %v", logFilename, err)
+		c.sisoInfo = logfiles[0]
 	}
-	rotateFiles(ctx, filepath.Join(c.logDir, logFilename))
-	for _, dir := range logDirs {
-		target, err := os.Readlink(filepath.Join(dir, logFilename))
-		if err != nil {
-			if log.V(1) {
-				clog.Infof(ctx, "log file not found in %s: %v", dir, err)
-			}
-			continue
-		}
-		os.Remove(filepath.Join(c.logDir, logFilename))
-		logFname := filepath.Join(dir, target)
-		err = os.Symlink(logFname, filepath.Join(c.logDir, logFilename))
-		if err != nil {
-			clog.Warningf(ctx, "failed to create %s: %v", logFilename, err)
-			return
-		}
-		clog.Infof(ctx, "logfile: %s", logFname)
-		return
-	}
-	clog.Warningf(ctx, "failed to find %s in %q", logFilename, logDirs)
+	clog.Infof(ctx, "logfile: %q", logfiles)
+	c.sisoInfo = logFilename
 }
 
 type dataSource struct {
