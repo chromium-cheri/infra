@@ -16,6 +16,24 @@
       "message": "I\u0027m actually a little bit worried about that adding more things into a json output. \n\n* If there\u0027s any thing using the json output for `shivas get vlan -json XXX`, it will be broken. \n* If I add anything to the existing json output, then the output (a vlan json) cannot be used as an input json file because of the structure change.\n\nMaybe I should limit it to single vlan + non-json mode, then I will print the utilization for its IPs. Thought?",
       "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76248792_0b1249e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-18T03:10:38Z",
+      "side": 1,
+      "message": "Can we add another flag like `ips`?",
+      "parentUuid": "469fff76_12e99442",
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
