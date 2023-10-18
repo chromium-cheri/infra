@@ -19,6 +19,7 @@ import (
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
+	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
@@ -110,8 +111,17 @@ func (c *getVlan) innerRun(a subcommands.Application, args []string, env subcomm
 	if err != nil {
 		return err
 	}
-	return utils.PrintEntities(ctx, ic, res, utils.PrintVlansJSON, printVlanFull, printVlanNormal,
+	err = utils.PrintEntities(ctx, ic, res, utils.PrintVlansJSON, printVlanFull, printVlanNormal,
 		c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
+	if err != nil {
+		return err
+	}
+
+	if len(res) == 1 && c.outputFlags.JSON() {
+		// Only print IP utilization in json mode for 1 vlan
+		printUsedIPs(ctx, ic, res)
+	}
+	return nil
 }
 
 func (c *getVlan) formatFilters() []string {
@@ -161,4 +171,24 @@ func printVlanNormal(entities []proto.Message, tsv, keysOnly bool) error {
 	utils.PrintTableTitle(utils.VlanTitle, tsv, keysOnly)
 	utils.PrintVlans(entities, keysOnly)
 	return nil
+}
+
+func printUsedIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message) {
+	v := res[0].(*ufspb.Vlan)
+	resIPs, err := ic.ListIPs(ctx, &ufsAPI.ListIPsRequest{
+		Filter: utils.PrefixFilters(ufsUtil.VlanFilterName, []string{ufsUtil.RemovePrefix(v.GetName())})[0],
+	})
+	if err != nil {
+		fmt.Println(err)
+	}
+	toPrint := make([]*ufspb.IP, 0)
+	for _, ip := range resIPs.GetIps() {
+		if ip.GetOccupied() || ip.GetReserve() {
+			toPrint = append(toPrint, ip)
+		}
+	}
+	if len(toPrint) > 0 {
+		utils.PrintTableTitle(utils.IPTitle, false, false)
+		utils.PrintIPs(toPrint, false)
+	}
 }
