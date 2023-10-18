@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a345c4b_54cbc4c9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-18T03:46:41Z",
+      "side": 1,
+      "message": "Then I think cwd is confusing name as it is not the same with actual cwd?",
+      "parentUuid": "03ff7cae_4263b9ce",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "049057bb2cb0cea97aac79541ec2fca5322a451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f6e8c6d_61175113",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 6
