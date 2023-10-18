@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c766fd_48089ec4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-18T23:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0eaaf2_ddce5cf5",
+      "revId": "3cc5badf04839ba3f0a2bb476119daf321db705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b8b8717_cee9004c",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-18T23:15:16Z",
       "side": 1,
       "message": "nit: Failed",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "3cc5badf04839ba3f0a2bb476119daf321db705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcb1af5_9dc9fea7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-18T23:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b8b8717_cee9004c",
       "range": {
         "startLine": 40,
         "startChar": 14,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a43a90_257b2d95",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-18T23:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daecf2e3_05efd374",
+      "revId": "3cc5badf04839ba3f0a2bb476119daf321db705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "907bb1e4_5b3a7e50",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-10-18T23:15:16Z",
       "side": 1,
       "message": "nit: \"Validation finished.\"",
+      "revId": "3cc5badf04839ba3f0a2bb476119daf321db705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb33fa2e_ef0c61a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-18T23:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "907bb1e4_5b3a7e50",
       "revId": "3cc5badf04839ba3f0a2bb476119daf321db705e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
