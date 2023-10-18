@@ -52,6 +52,24 @@
       "parentUuid": "b411c2ef_aaaa8b0b",
       "revId": "10d1eeb8df29eda8494e9a7b51fc3973b5a43a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c1f6b4_c61e3adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-18T19:21:18Z",
+      "side": 1,
+      "message": "Looks the same besides the hyphens at the end are gone because now the cell expands the entire row.",
+      "parentUuid": "f139df04_93f05507",
+      "revId": "10d1eeb8df29eda8494e9a7b51fc3973b5a43a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
