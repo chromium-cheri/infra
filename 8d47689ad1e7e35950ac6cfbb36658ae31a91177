@@ -51,6 +51,87 @@
       "message": "Also, how is this intended to be used? Are folks going to be using `shivas get vlan ... | some other command`? If so, we should probably output the IPs only (which would definitely require a new flag).",
       "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550a397c_1d0afbe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-10-18T14:04:51Z",
+      "side": 1,
+      "message": "vlan usage reporting will help us plan ahead to request more network space before it becomes a blocker.  It will also help us determine which vlans can be decommed in cleanup efforts, especially as we migrate ATL97 to CAPE, etc.\n\nWe\u0027ll most likely use it as json input to a script.",
+      "parentUuid": "a64d8c94_b3680453",
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c4532b_ba551718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-10-18T14:04:51Z",
+      "side": 1,
+      "message": "Can you also output in json the count of available and count of in-use IPs?",
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ca4932_82b81bd9",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-10-18T14:04:51Z",
+      "side": 1,
+      "message": "nit?: Allocated",
+      "range": {
+        "startLine": 66,
+        "startChar": 65,
+        "endLine": 66,
+        "endChar": 76
+      },
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52f9370_2e90a58c",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-10-18T14:04:51Z",
+      "side": 1,
+      "message": "nit: Reserved",
+      "range": {
+        "startLine": 66,
+        "startChar": 80,
+        "endLine": 66,
+        "endChar": 91
+      },
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
