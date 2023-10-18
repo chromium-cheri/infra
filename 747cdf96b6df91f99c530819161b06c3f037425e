@@ -50,6 +50,24 @@
       "message": "I don\u0027t think this file change is correct - this file is a copy of upstream.",
       "revId": "747cdf96b6df91f99c530819161b06c3f037425e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5071ef99_a54ee834",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/proto_merge.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-18T03:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "655965f7_43a2373b",
+      "revId": "747cdf96b6df91f99c530819161b06c3f037425e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
