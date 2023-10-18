@@ -1,0 +1,329 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package tasks
+
+import (
+	"fmt"
+	"log"
+	"os"
+	"sort"
+	"strings"
+
+	"github.com/golang/protobuf/proto"
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/errors"
+	gce "go.chromium.org/luci/gce/api/config/v1"
+
+	commonFlags "infra/cmd/mallet/internal/cmd/cmdlib"
+	"infra/cmd/mallet/internal/site"
+	"infra/cmdsupport/cmdlib"
+)
+
+var GcepConfig = &subcommands.Command{
+	UsageLine: "gcep",
+	CommandRun: func() subcommands.CommandRun {
+		c := &gcepConfigRun{}
+		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.CommonFlags.Register(&c.Flags)
+		c.envFlags.Register(&c.Flags)
+		c.Flags.StringVar(&c.targetFile, "target", "/usr/local/google/home/otabek/cr/data/config/configs/gce-provider/vms.cfg", "Path to target file. Example: `/usr/local/google/home/{user}/chromeos/infra/config/lab_platform/stable_version_data/stable_versions.cfg`")
+		c.Flags.StringVar(&c.taskName, "task", "", "Path to target file. Example: prefix1, region1")
+		return c
+	},
+}
+
+type gcepConfigRun struct {
+	subcommands.CommandRunBase
+	commonFlags.CommonFlags
+	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+
+	targetFile string
+	taskName   string
+}
+
+// Run initiates execution of local recovery.
+func (c *gcepConfigRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	if err := c.innerRun(a, args, env); err != nil {
+		cmdlib.PrintError(a, err)
+		return 1
+	}
+	return 0
+}
+
+const (
+	machineTypePrefixLength = len("zones/{{.Zone}}/machineTypes/")
+	counts                  = "COUNT"
+	cpu                     = "CPU"
+	ram                     = "RAM(GB)"
+	disks                   = "DISKS"
+)
+
+// innerRun executes internal logic of control.
+func (c *gcepConfigRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	if c.targetFile == "" {
+		return errors.Reason("target file is not provided").Err()
+	}
+	configs, err := c.readFile(c.targetFile)
+	if err != nil {
+		return errors.Annotate(err, "load target file").Err()
+	}
+	m := newCounter()
+
+	switch c.taskName {
+	case "":
+		fmt.Fprintln(a.GetOut(), "Please specify one taskname from following:")
+		fmt.Fprintln(a.GetOut(), "\t- prefix1: list of prefixes without region")
+		fmt.Fprintln(a.GetOut(), "\t- project1: list of projects")
+		fmt.Fprintln(a.GetOut(), "\t- region1: list of regions")
+		fmt.Fprintln(a.GetOut(), "\t- region1-components: list components per region")
+		fmt.Fprintln(a.GetOut(), "\t- zone1: list of zones")
+		fmt.Fprintln(a.GetOut(), "\t- zone2-with-machine-type: list zone with used machines and count of them")
+		fmt.Fprintln(a.GetOut(), "\t- zone3-with-machine-components: list zone and use of components")
+		fmt.Fprintln(a.GetOut(), "\t- machine1: list of uniq type of machines")
+		fmt.Fprintln(a.GetOut(), "\t- machine2-components: list components used overral")
+	case "prefix1":
+		for _, vm := range configs.GetVms() {
+			p := vm.GetPrefix()
+			if i := strings.Index(p, "-us-"); i > 0 {
+				p = p[:i]
+			}
+			m.add(p)
+		}
+		c.print(a, m.toSlice())
+
+	case "region1":
+		for _, vm := range configs.GetVms() {
+			region := vm.GetAttributes().GetZone()
+			i := strings.LastIndex(region, "-")
+			region = region[:i]
+			m.addCount(region, float32(vm.GetAmount().GetMax()))
+		}
+		c.print(a, m.toSlice())
+
+	case "region1-components":
+		v := make(map[string]counter)
+		for _, vm := range configs.GetVms() {
+			region := vm.GetAttributes().GetZone()
+			i := strings.LastIndex(region, "-")
+			region = region[:i]
+			if _, ok := v[region]; !ok {
+				v[region] = newCounter()
+			}
+			m = v[region]
+			mt := vm.GetAttributes().GetMachineType()[machineTypePrefixLength:]
+			data := gcpMachines[mt]
+			maxCount := float32(vm.GetAmount().GetMax())
+			m.addCount(counts, maxCount)
+			m.addCount(cpu, data[0]*maxCount)
+			m.addCount(ram, data[1]*maxCount)
+			if len(data) > 2 {
+				m.addCount(disks, float32(len(vm.GetAttributes().GetDisk()))*maxCount)
+			}
+		}
+		fmt.Fprintf(a.GetOut(), "%-15s|%10s|%10s|%10s|%10s\n", "region", "count", cpu, ram, disks)
+		var keys []string
+		for key := range v {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			val := v[key]
+			fmt.Fprintf(a.GetOut(), "%-15s|%10.1f|%10.1f|%10.1f|%10.1f\n", key, val[counts], val[cpu], val[ram], val[disks])
+		}
+
+	case "zone1":
+		for _, vm := range configs.GetVms() {
+			p := vm.GetAttributes().GetZone()
+			m.addCount(p, float32(vm.GetAmount().GetMax()))
+		}
+		c.print(a, m.toSlice())
+
+	case "zone2-with-machine-type":
+		for _, vm := range configs.GetVms() {
+			p := fmt.Sprintf("%s %s", vm.GetAttributes().GetZone(), vm.GetAttributes().GetMachineType()[machineTypePrefixLength:])
+			m.addCount(p, float32(vm.GetAmount().GetMax()))
+		}
+		c.print(a, m.toSlice())
+
+	case "zone3-with-machine-components":
+		v := make(map[string]counter)
+		for _, vm := range configs.GetVms() {
+			zone := vm.GetAttributes().GetZone()
+			mt := vm.GetAttributes().GetMachineType()[machineTypePrefixLength:]
+			data := gcpMachines[mt]
+			if _, ok := v[zone]; !ok {
+				v[zone] = newCounter()
+			}
+			m = v[zone]
+			maxCount := float32(vm.GetAmount().GetMax())
+			m.addCount(counts, maxCount)
+			m.addCount(cpu, data[0]*maxCount)
+			m.addCount(ram, data[1]*maxCount)
+			if len(data) > 2 {
+				m.addCount(disks, float32(len(vm.GetAttributes().GetDisk()))*maxCount)
+			}
+		}
+		fmt.Fprintf(a.GetOut(), "%-15s|%10s|%10s|%10s|%10s\n", "zone", "count", cpu, ram, disks)
+		var keys []string
+		for key := range v {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			val := v[key]
+			fmt.Fprintf(a.GetOut(), "%-15s|%10.1f|%10.1f|%10.1f|%10.1f\n", key, val[counts], val[cpu], val[ram], val[disks])
+		}
+
+	case "machine1":
+		for _, vm := range configs.GetVms() {
+			p := vm.GetAttributes().GetMachineType()
+			p = p[machineTypePrefixLength:]
+			m.addCount(p, float32(vm.GetAmount().GetMax()))
+		}
+		c.print(a, m.toSlice())
+
+	case "machine2-components":
+		for _, vm := range configs.GetVms() {
+			mt := vm.GetAttributes().GetMachineType()[machineTypePrefixLength:]
+			data := gcpMachines[mt]
+
+			maxCount := float32(vm.GetAmount().GetMax())
+			m.addCount("cpu", data[0]*maxCount)
+			m.addCount("RAM(GB)", data[1]*maxCount)
+			if len(data) > 2 {
+				m.addCount("disks", float32(len(vm.GetAttributes().GetDisk()))*maxCount)
+			}
+		}
+		c.print(a, m.toSlice())
+
+	case "project1":
+		for _, vm := range configs.GetVms() {
+			p := vm.GetAttributes().GetProject()
+			m.add(p)
+		}
+		c.print(a, m.toSlice())
+	default:
+		if c.taskName != "" {
+			fmt.Fprintf(a.GetErr(), "Task name %q not supported yet!", c.taskName)
+		} else {
+			fmt.Fprintln(a.GetErr(), "Task name empty, Please specify!")
+		}
+	}
+	return nil
+}
+
+func (c *gcepConfigRun) print(a subcommands.Application, s []string) {
+	sort.Strings(s)
+	for _, k := range s {
+		fmt.Fprintf(a.GetOut(), "%s\n", k)
+	}
+}
+
+func (c *gcepConfigRun) readFile(file string) (*gce.Configs, error) {
+	f, err := os.ReadFile(file)
+	if err != nil {
+		return nil, errors.Annotate(err, "read file").Err()
+	}
+	vms := &gce.Configs{}
+	if err := proto.UnmarshalText(string(f), vms); err != nil {
+		return nil, errors.Annotate(err, "failed to load %q", file).Err()
+	}
+	log.Printf("Finished parsing %q!\n", file)
+	return vms, nil
+}
+
+type counter map[string]float32
+
+func newCounter() counter {
+	return make(counter)
+}
+
+func (m counter) add(k string) {
+	c := m[k]
+	c += 1
+	m[k] = c
+}
+
+func (m counter) addCount(k string, i float32) {
+	c := m[k]
+	c += i
+	m[k] = c
+}
+
+func (m counter) toSlice() []string {
+	var s []string
+	for k, v := range m {
+		s = append(s, fmt.Sprintf("%v\t:%v", k, v))
+	}
+	return s
+}
+
+// data from http://cs/h/chromium/infra/infra_superproject/+/main:data/config/starlark/common/lib/gce.star
+// Values specified in order:
+// 0- CPUs
+// 1- RAM GB
+// 2 and ... Local SSDs count Allowed
+var gcpMachines = map[string][]float32{
+	"c2-standard-16":   {16, 64, 2, 4, 8},
+	"c2-standard-30":   {30, 120, 4, 8},
+	"c2-standard-60":   {60, 240, 8},
+	"c2d-standard-112": {112, 448, 8},
+	"e2-highmem-8":     {8, 64, 0},
+	"e2-highmem-16":    {16, 128, 0},
+	"e2-standard-2":    {2, 8, 0},
+	"e2-standard-4":    {4, 16, 0},
+	"e2-standard-8":    {8, 32, 0},
+	"e2-standard-16":   {16, 64, 0},
+	"e2-standard-32":   {32, 128, 0},
+	"n1-standard-1":    {1, 3.75, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-standard-2":    {2, 7.5, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-standard-4":    {4, 15, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-standard-8":    {8, 30, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-standard-16":   {16, 60, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-standard-32":   {32, 120, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-standard-64":   {64, 240, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-highcpu-4":     {4, 3.6, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-highcpu-8":     {8, 7.2, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-highmem-2":     {2, 13, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-highmem-8":     {8, 52, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-highmem-16":    {16, 104, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n1-highmem-32":    {32, 208, 1, 2, 3, 4, 5, 6, 7, 8, 16, 24},
+	"n2-standard-2":    {2, 8, 1, 2, 4, 8, 16, 24},
+	"n2-standard-4":    {4, 16, 1, 2, 4, 8, 16, 24},
+	"n2-standard-8":    {8, 32, 1, 2, 4, 8, 16, 24},
+	"n2-standard-16":   {16, 64, 2, 4, 8, 16, 24},
+	"n2-standard-32":   {32, 128, 4, 8, 16, 24},
+	"n2-standard-64":   {64, 256, 8, 16, 24},
+	"n2-standard-128":  {128, 512, 16, 24},
+	"n2-highmem-8":     {8, 64, 1, 2, 4, 8, 16, 24},
+	"n2-highmem-16":    {16, 128, 2, 4, 8, 16, 24},
+	"n2-highmem-32":    {32, 256, 4, 8, 16, 24},
+	"n2-highmem-64":    {64, 512, 8, 16, 24},
+	"n2d-standard-2":   {2, 8, 1, 2, 4, 8, 16, 24},
+	"n2d-standard-8":   {8, 32, 1, 2, 4, 8, 16, 24},
+	"n2d-standard-16":  {16, 64, 1, 2, 4, 8, 16, 24},
+	"n2d-standard-32":  {32, 128, 2, 4, 8, 16, 24},
+	"n2d-standard-128": {128, 512},
+	"t2d-standard-48":  {48, 192, 0},
+	"t2d-standard-60":  {60, 240, 0},
+	"t2a-standard-8":   {8, 32, 0},
+	"t2a-standard-16":  {16, 64, 0},
+	"t2a-standard-48":  {48, 192, 0},
+
+	// # Used by ChromeOS".
+	"custom-32-65536":    {32, 64},
+	"e2-small":           {.5, 2},
+	"e2-medium":          {1, 4},
+	"e2-custom-32-65536": {32, 64},
+	"f1-micro":           {.2, .6},
+	"g1-small":           {.5, 1.7},
+	"n2-highcpu-64":      {64, 64, 4, 8, 16, 24},
+	"n2d-highcpu-64":     {64, 64, 4, 8, 16, 24},
+	"n2d-highmem-64":     {64, 512, 4, 8, 16, 24},
+	"n2d-standard-64":    {64, 256, 4, 8, 16, 24},
+	"n2d-standard-224":   {224, 896, 4, 8, 16, 24},
+}
