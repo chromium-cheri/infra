@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd1049f_c31c06af",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-18T03:33:27Z",
+      "side": 1,
+      "message": "sisoInfoLog?",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "049057bb2cb0cea97aac79541ec2fca5322a451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28aa8b6b_5a778671",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-18T03:33:27Z",
+      "side": 1,
+      "message": "Why do you need to keep cwd instead of taking them from system?",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "049057bb2cb0cea97aac79541ec2fca5322a451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6e8c6d_61175113",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-18T03:33:27Z",
+      "side": 1,
+      "message": "logfiles may be empty here?",
+      "range": {
+        "startLine": 1078,
+        "startChar": 19,
+        "endLine": 1078,
+        "endChar": 29
+      },
+      "revId": "049057bb2cb0cea97aac79541ec2fca5322a451d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
