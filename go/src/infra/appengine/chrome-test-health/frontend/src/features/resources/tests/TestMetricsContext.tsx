@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react';
+import { Link } from '@mui/material';
 import { AuthContext } from '../../auth/AuthContext';
 import {
   DirectoryNode,
@@ -24,6 +25,7 @@ import {
   loadDirectoryMetrics,
   loadTestMetrics,
 } from './LoadTestMetrics';
+import { DATE, DIRECTORY_VIEW, FILTER, TIMELINE_VIEW } from './TestMetricsSearchParams';
 
 type TestMetricsContextProviderProps = {
   page: number,
@@ -195,6 +197,28 @@ function snapToPeriod(date: Date) {
   ret.setDate(ret.getDate() - ret.getDay());
   return ret;
 }
+
+function createFooterLink(node: Node, params: Params) {
+  const searchParams = new URLSearchParams(window.location.search);
+  searchParams.set(FILTER, node.name);
+  searchParams.set(DIRECTORY_VIEW, 'false');
+  searchParams.set(TIMELINE_VIEW, 'false');
+  searchParams.set(DATE, formatDate(params.date));
+  return (
+    <>
+      <Link
+        underline="hover"
+        target="_blank"
+        href={window.location.pathname + '?' + searchParams.toString()}
+        rel="noopener"
+        data-testid="hyperLink"
+      >
+      See all test variants
+      </Link>
+    </>
+  );
+}
+
 export const TestMetricsContextProvider = (props : TestMetricsContextProviderProps) => {
   const { auth } = useContext(AuthContext);
   const { components } = useContext(ComponentContext);
@@ -235,12 +259,19 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
     if (isPath(node) && !node.loaded) {
       loadingDispatch({ type: 'start' });
       if (node.type === DirectoryNodeType.FILENAME) {
-        loadTestMetrics(auth, components, params,
+        // Limit to 25 test variants during expansion in dir view to prevent
+        // over expansion of table height.
+        const dirViewParams = { ...params };
+        dirViewParams.page = 0;
+        dirViewParams.rowsPerPage = 25;
+        loadTestMetrics(auth, components, dirViewParams,
             (response: FetchTestMetricsResponse) => {
               dataDispatch({
                 type: 'merge_test',
                 tests: response.tests,
                 parentId: node.id,
+                footer: response.lastPage ?
+                  undefined : createFooterLink(node, params),
               });
               loadingDispatch({ type: 'end' });
             },
