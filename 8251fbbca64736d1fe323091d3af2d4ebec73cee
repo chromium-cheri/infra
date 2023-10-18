@@ -52,6 +52,24 @@
       "parentUuid": "711e82d3_1997c884",
       "revId": "8251fbbca64736d1fe323091d3af2d4ebec73cee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25e0760_64e61a2f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-18T04:52:47Z",
+      "side": 1,
+      "message": "I don\u0027t think we need that, but ok.",
+      "parentUuid": "23b02797_c30401e9",
+      "revId": "8251fbbca64736d1fe323091d3af2d4ebec73cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
