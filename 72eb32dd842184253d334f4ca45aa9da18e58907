@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a8170c_be297e7a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/google/protobuf/descriptor.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "what is this?",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bb4313_799981fd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/google/protobuf/duration.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "same here- im surprised this is needed. what do you run into without this file?",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05866dff_f8c1ce7e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "im a bit worried that every time this RPC is called we will be scanning a folder in a GCS bucket. wondering if we should have a flag to indicate whether we should include the actual test plan in the response and/or paginate this somehow",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4664da_47b12681",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "lets rename to avoid conflict/clarify this is different than `test_platform.Request.TestPlan`. maybe `TestPlanData`?",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ed5bc9_88ff236a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "same comment, lets call `TestPlanData` to clarify it\u0027s not specifically a test plan",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790ea632_d86137af",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "please create a type for `func(obj *storage.ObjectAttrs) (string, error)` and name it appropriately to improve readability\n\nalso- consider renaming this function- seems like we don\u0027t always fetch the `PartialObjectPath` after this change",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8cdd66_61598c0d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "similar- since we reuse this, lets go ahead and make a well named instance of this",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2bb865_509b0b0f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "we should add a test for this function (we mock it out in the rpc_services_test)",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6fa5a3_969caad3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "move this error check to immediately follower where the error would come from",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a45ccf9_68d82461",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "can we assume we will always have the prefix here?",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b46d68_c0fc6ae3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "nit: `tp` gives impression this is a single test plan, i would go ahead and call testPlans",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f12515a_f8978c2e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-18T19:51:18Z",
+      "side": 1,
+      "message": "we can skip this logic and just do below, right?\n\n```\n\t\tp :\u003d \u0026pb.TestPlan{\n\t\t\tName: t.Name,\n\t\t\tPlan: t.Plan,\n\t\t}\n```",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
