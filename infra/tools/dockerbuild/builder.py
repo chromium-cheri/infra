@@ -451,6 +451,10 @@ def SetupPythonPackages(system, wheel, base_dir, work_root):
           (wheel.plat.cipd_platform, ','.join(sysconfigdata_modules)))
     env['_PYTHON_SYSCONFIGDATA_NAME'] = (os.path.basename(
         sysconfigdata_modules[0])[:-3])  # remove .py
+    if wheel.plat.cipd_platform.startswith('linux-armv6'):
+      env['_PYTHON_HOST_PLATFORM'] = 'linux-armv6'
+    elif wheel.plat.cipd_platform.startswith('linux-arm64'):
+      env['_PYTHON_HOST_PLATFORM'] = 'linux-aarch64'
 
   # Make sure not to pick up any extra host python modules.
   env['PYTHONPATH'] = ''
