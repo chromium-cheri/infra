@@ -9,8 +9,11 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"os"
+	"path/filepath"
 	"sort"
 	"strconv"
+	"strings"
 
 	"github.com/hashicorp/go-version"
 
@@ -757,4 +760,95 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 	res, err := d.TriggerRun(ctx, executor, ufs)
 
 	return res, IPToHostResult.InvalidAddresses, nil
+}
+
+// USBDevice represents a plugged in USB Device
+type USBDevice struct {
+	Path       string
+	DeviceType string
+	Serial     string
+}
+
+// NewUSBDevice is a constructor for USBDevice
+func NewUSBDevice(path string) (*USBDevice, error) {
+	u := USBDevice{}
+	var dType, dPID, dSerial string
+
+	dPID, err := getPathContent(path + "idProduct")
+	if err != nil {
+		return nil, err
+	}
+
+	switch dPID {
+	case constants.GooglePIDs["servo"]:
+		dType = "servo"
+	case constants.GooglePIDs["cr50"]:
+		dType = "cr50"
+	case constants.GooglePIDs["ti50"]:
+		dType = "ti50"
+	}
+
+	dSerial, err = getPathContent(path + "serial")
+	if err != nil {
+		return nil, err
+	}
+
+	u.Path = path
+	u.DeviceType = dType
+	u.Serial = dSerial
+
+	return &u, nil
+}
+
+// getPathContents returns the text output from USB Device properties
+func getPathContent(path string) (string, error) {
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+
+	fileContent := strings.TrimSpace(string(content))
+
+	return fileContent, nil
+}
+
+// getGoogleDevicePaths returns an array of local USB devices that have Googles VID
+func getGoogleDevicePaths() ([]string, error) {
+	devicePaths := []string{}
+
+	vidPaths, err := filepath.Glob("/sys/bus/usb/devices/*/idVendor")
+	if err != nil {
+		return nil, err
+	}
+
+	for _, item := range vidPaths {
+		contents, err := os.ReadFile(item)
+		if err != nil {
+			return nil, err
+		}
+
+		if strings.Contains(string(contents), constants.GoogleVID) {
+			devicePaths = append(devicePaths, item)
+		}
+	}
+
+	return devicePaths, nil
+}
+
+// getDevicesFromPaths uses the output of getGoogleDevicePaths to return an array of USBDevice objects
+func getDevicesFromPaths(paths []string) ([]USBDevice, error) {
+	devices := []USBDevice{}
+
+	for _, path := range paths {
+		dPath := strings.TrimSuffix(path, "idVendor")
+		device, err := NewUSBDevice(dPath)
+
+		if err != nil {
+			return nil, err
+		}
+
+		devices = append(devices, *device)
+	}
+
+	return devices, nil
 }
