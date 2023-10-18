@@ -88,6 +88,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e73ff0_d5d33899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-18T22:18:54Z",
+      "side": 1,
+      "message": "will do in a following CL",
+      "parentUuid": "78c4532b_ba551718",
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05daa9d_a20c45f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-18T22:18:54Z",
+      "side": 1,
+      "message": "I\u0027m gonna modify this CL to say that if you specify `-ips` you will get a list of occupied/reserved IPs.",
+      "parentUuid": "550a397c_1d0afbe7",
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ca4932_82b81bd9",
@@ -129,6 +165,54 @@
         "startChar": 80,
         "endLine": 66,
         "endChar": 91
+      },
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3044bb_d38b9bd3",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-18T22:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52f9370_2e90a58c",
+      "range": {
+        "startLine": 66,
+        "startChar": 80,
+        "endLine": 66,
+        "endChar": 91
+      },
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e72564_198a1f3b",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-18T22:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ca4932_82b81bd9",
+      "range": {
+        "startLine": 66,
+        "startChar": 65,
+        "endLine": 66,
+        "endChar": 76
       },
       "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
