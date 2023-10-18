@@ -9,9 +9,11 @@ import (
 	"fmt"
 	"os/exec"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/mock"
@@ -19,6 +21,7 @@ import (
 	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/cros/satlab/common/dut"
 	"infra/cros/satlab/common/paths"
@@ -655,9 +658,10 @@ func TestGetSystemInfoShouldWork(t *testing.T) {
 	mockCPUTemperature.On("GetCurrentCPUTemperature").Return(float32(1.0), nil)
 	var cpuOrchestrator = cpu.NewOrchestrator(mockCPUTemperature, 5)
 	s.cpuTemperatureOrchestrator = cpuOrchestrator
+	timeObjForTest := time.Now()
+	s.commandExecutor = &executor.FakeCommander{CmdOutput: fmt.Sprintf("'%v'", timeObjForTest.Format(time.RFC3339Nano))}
 
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
-	defer cancel()
+	ctx := context.Background()
 
 	// Make some data
 	m := mon.New()
@@ -673,9 +677,14 @@ func TestGetSystemInfoShouldWork(t *testing.T) {
 		t.Errorf("Should not return error, but got an error: %v", err)
 	}
 
-	expected := 1.0
-	if !utils.NearlyEqual(float64(res.GetCpuTemperature()), expected) {
-		t.Errorf("Expected %v, got %v", expected, res.GetCpuTemperature())
+	expectedCpuTemp := 1.0
+	if !utils.NearlyEqual(float64(res.GetCpuTemperature()), expectedCpuTemp) {
+		t.Errorf("Expected %v, got %v", expectedCpuTemp, res.GetCpuTemperature())
+	}
+
+	expectedStartTime := timestamppb.New(timeObjForTest)
+	if diff := cmp.Diff(expectedStartTime, res.GetStartTime(), cmpopts.IgnoreUnexported(timestamp.Timestamp{})); diff != "" {
+		t.Errorf("Expected %v, got %v", expectedStartTime, res.GetStartTime())
 	}
 }
 
@@ -683,9 +692,10 @@ func TestGetSystemInfoShouldWorkWithoutCPUOrchestrator(t *testing.T) {
 	t.Parallel()
 	// Create a mock server
 	s := createMockServer(t)
+	timeObjForTest := time.Now()
+	s.commandExecutor = &executor.FakeCommander{CmdOutput: fmt.Sprintf("'%v'", timeObjForTest.Format(time.RFC3339Nano))}
 
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
-	defer cancel()
+	ctx := context.Background()
 
 	req := pb.GetSystemInfoRequest{}
 
@@ -696,9 +706,14 @@ func TestGetSystemInfoShouldWorkWithoutCPUOrchestrator(t *testing.T) {
 		t.Errorf("Should not return error, but got an error: %v", err)
 	}
 
-	expected := -1.0
-	if !utils.NearlyEqual(float64(res.GetCpuTemperature()), expected) {
-		t.Errorf("Expected %v, got %v", expected, res.GetCpuTemperature())
+	expectedCpuTemp := -1.0
+	if !utils.NearlyEqual(float64(res.GetCpuTemperature()), expectedCpuTemp) {
+		t.Errorf("Expected %v, got %v", expectedCpuTemp, res.GetCpuTemperature())
+	}
+
+	expectedStartTime := timestamppb.New(timeObjForTest)
+	if diff := cmp.Diff(expectedStartTime, res.GetStartTime(), cmpopts.IgnoreUnexported(timestamp.Timestamp{})); diff != "" {
+		t.Errorf("Expected %v, got %v", expectedStartTime, res.GetStartTime())
 	}
 }
 
@@ -1602,5 +1617,45 @@ func TestDeleteDutsShouldFail(t *testing.T) {
 
 	if len(invalidAddresses) != 0 {
 		t.Errorf("invalid addresses should be empty: %v", invalidAddresses)
+	}
+}
+
+func TestGetNetworkInfoShouldSuccess(t *testing.T) {
+	t.Parallel()
+	// Create a mock server
+	s := createMockServer(t)
+
+	expected := &pb.GetNetworkInfoResponse{
+		Hostname:    "127.0.0.1",
+		MacAddress:  "aa:bb:cc:dd:ee:ff",
+		IsConnected: true,
+	}
+
+	s.commandExecutor = &executor.FakeCommander{
+		FakeFn: func(in *exec.Cmd) ([]byte, error) {
+			cmd := strings.Join(in.Args, " ")
+			if cmd == "/usr/local/bin/get_host_ip" {
+				return []byte(expected.Hostname), nil
+			} else if cmd == "/usr/local/bin/docker exec dhcp cat /sys/class/net/eth0/address" {
+				return []byte(expected.MacAddress), nil
+			}
+			return nil, errors.New(fmt.Sprintf("handle command: %v", in.Path))
+		},
+		CmdOutput: fmt.Sprintf("%v/24 dev eth0 scope link  src %v", expected.Hostname, expected.Hostname),
+	}
+
+	ctx := context.Background()
+
+	req := &pb.GetNetworkInfoRequest{}
+
+	res, err := s.GetNetworkInfo(ctx, req)
+
+	// Assert
+	if err != nil {
+		t.Errorf("Should not return error, but got an error: %v", err)
+	}
+
+	if diff := cmp.Diff(expected, res, cmpopts.IgnoreUnexported(pb.GetNetworkInfoResponse{})); diff != "" {
+		t.Errorf("Expected %v, got %v", expected, res)
 	}
 }

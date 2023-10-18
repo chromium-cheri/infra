@@ -6,14 +6,19 @@ package satlabcommands
 
 import (
 	"context"
+	"fmt"
 	"os/exec"
 	"strings"
+	"time"
 
+	"github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/common/utils/misc"
+	multiCmdExcutor "infra/cros/satlab/satlabrpcserver/utils/executor"
 )
 
 // Decision is a classification of a line in a file.
@@ -110,4 +115,85 @@ func GetOsVersion(ctx context.Context, executor executor.IExecCommander) (*OSVer
 		}
 	}
 	return &resp, nil
+}
+
+// GetHostIP gets the host ip.
+func GetHostIP(ctx context.Context, executor executor.IExecCommander) (string, error) {
+	out, err := executor.Exec(exec.CommandContext(ctx, paths.GetHostIPScript))
+	if err != nil {
+		return "", err
+	}
+	return parseOutput(string(out)), nil
+}
+
+// GetMacAddress gets hostname and mac address of satlab.
+func GetMacAddress(ctx context.Context, executor executor.IExecCommander) (string, error) {
+	hostIP, err := GetHostIP(ctx, executor)
+	if err != nil {
+		return "", err
+	}
+
+	multipleCmdsExecutor := multiCmdExcutor.New(
+		exec.CommandContext(
+			ctx,
+			paths.DockerPath,
+			"exec",
+			"dhcp",
+			"ip",
+			"route",
+			"show",
+		),
+		exec.CommandContext(ctx, "grep", hostIP),
+	)
+	hostIPInfo, err := multipleCmdsExecutor.Exec(executor)
+	if err != nil {
+		return "", err
+	}
+
+	hostIPInfoArr := strings.Split(string(hostIPInfo), " ")
+	if len(hostIPInfoArr) < 3 {
+		return "", errors.New("Can not get network interface control name.")
+	}
+
+	NICIndex := 2
+	NICName := hostIPInfoArr[NICIndex]
+
+	cmd := fmt.Sprintf(paths.NetInfoPathTemplate, NICName)
+	out, err := executor.Exec(
+		exec.CommandContext(
+			ctx,
+			paths.DockerPath,
+			"exec",
+			"dhcp",
+			"cat",
+			cmd,
+		),
+	)
+	if err != nil {
+		return "", err
+	}
+	return parseOutput(string(out)), nil
+}
+
+// GetSatlabStartTime gets start time and uptime of satlab.
+func GetSatlabStartTime(ctx context.Context, executor executor.IExecCommander) (*timestamp.Timestamp, error) {
+	out, err := executor.Exec(
+		exec.CommandContext(
+			ctx,
+			paths.DockerPath,
+			"inspect",
+			"--format='{{.State.StartedAt}}'",
+			"compose",
+		),
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	timeObj, err := time.Parse(time.RFC3339Nano, strings.Trim(string(out), "\n \"'"))
+	if err != nil {
+		return nil, err
+	}
+
+	return timestamppb.New(timeObj), nil
 }

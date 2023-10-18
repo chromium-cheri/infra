@@ -310,7 +310,7 @@ func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(ctx context.Context, 
 }
 
 // GetSystemInfo get the system information
-func (s *SatlabRpcServiceServer) GetSystemInfo(_ context.Context, _ *pb.GetSystemInfoRequest) (*pb.GetSystemInfoResponse, error) {
+func (s *SatlabRpcServiceServer) GetSystemInfo(ctx context.Context, _ *pb.GetSystemInfoRequest) (*pb.GetSystemInfoResponse, error) {
 	var averageTemperature float32 = -1.0
 	if s.cpuTemperatureOrchestrator == nil {
 		log.Println("This platform doesn't support getting the temperature")
@@ -318,8 +318,14 @@ func (s *SatlabRpcServiceServer) GetSystemInfo(_ context.Context, _ *pb.GetSyste
 		averageTemperature = s.cpuTemperatureOrchestrator.GetAverageCPUTemperature()
 	}
 
+	startTime, err := satlabcommands.GetSatlabStartTime(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
 	return &pb.GetSystemInfoResponse{
 		CpuTemperature: averageTemperature,
+		StartTime:      startTime,
 	}, nil
 }
 
@@ -713,6 +719,25 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 	}
 
 	return &pb.ListDutsResponse{Duts: duts}, nil
+}
+
+// GetNetworkInfo gets newwork information of satlab.
+func (s *SatlabRpcServiceServer) GetNetworkInfo(ctx context.Context, _ *pb.GetNetworkInfoRequest) (*pb.GetNetworkInfoResponse, error) {
+	hostname, err := satlabcommands.GetHostIP(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	macAddress, err := satlabcommands.GetMacAddress(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.GetNetworkInfoResponse{
+		Hostname:    hostname,
+		MacAddress:  macAddress,
+		IsConnected: hostname != "" && hostname != "localhost",
+	}, nil
 }
 
 // DeleteDuts the RPC service for deleting DUTs
