@@ -226,6 +226,13 @@ def _GrpcEnv(w):
   return env
 
 
+def _NumPyTppLibs():
+  # Bring in openblas only on mac.
+  if sys.platform == 'darwin':
+    return [('infra/3pp/static_libs/openblas', 'version:2@0.3.24')]
+  return []
+
+
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'SourceOrPrebuilt',
@@ -785,6 +792,22 @@ SPECS.update({
                 'linux-arm64-py3.8',
             ] + build_platform.ALL_PY311,
             patch_version='chromium.1',
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
+            'numpy',
+            '1.24.4',
+            build_deps=BuildDependencies(
+                remote=[
+                    # Pin dependencies so they don't break with new versions.
+                    'setuptools==62.3.4',
+                    'wheel==0.41.2',
+                    'Cython==0.29.35',
+                ],
+                local=[],
+            ),
+            packaged=(),
+            tpp_libs=_NumPyTppLibs(),
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
