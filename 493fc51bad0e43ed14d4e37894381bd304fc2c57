@@ -16,6 +16,24 @@
       "message": "LGTM but unsure if this is broken for the CLI, do you mind sharing what but you are seeing right now?",
       "revId": "493fc51bad0e43ed14d4e37894381bd304fc2c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb2f241_f428eb80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-18T23:56:19Z",
+      "side": 1,
+      "message": "We found this bug during implementing the `Run Test Plan` in the RPC service. we used `Postman` to call the service and it always returns `can\u0027t open the file`.",
+      "parentUuid": "fbcbd711_9fe5915a",
+      "revId": "493fc51bad0e43ed14d4e37894381bd304fc2c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
