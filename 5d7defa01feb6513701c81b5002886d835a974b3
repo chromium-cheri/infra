@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0858bfe2_a6592e5f",
+        "filename": "go/src/infra/cros/satlab/common/services/build_service/build_service_impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-10-18T18:31:34Z",
+      "side": 1,
+      "message": "NIT: Change the comment",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "5d7defa01feb6513701c81b5002886d835a974b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
