@@ -16,6 +16,24 @@
       "message": "not needed for retry because we don\u0027t have to look up ancestors i suppose?",
       "revId": "61622681c9fd978b02ae5515cbacc8cbad2e8a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb731f5_c5fbeedc",
+        "filename": "go/src/infra/cros/cmd/try/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-10-18T19:28:33Z",
+      "side": 1,
+      "message": "yeah, no gerrit client yet",
+      "parentUuid": "e203ea4c_316d3436",
+      "revId": "61622681c9fd978b02ae5515cbacc8cbad2e8a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
