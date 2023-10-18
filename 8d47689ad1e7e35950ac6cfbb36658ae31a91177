@@ -34,6 +34,23 @@
       "parentUuid": "469fff76_12e99442",
       "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64d8c94_b3680453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-18T03:13:43Z",
+      "side": 1,
+      "message": "Also, how is this intended to be used? Are folks going to be using `shivas get vlan ... | some other command`? If so, we should probably output the IPs only (which would definitely require a new flag).",
+      "revId": "8d47689ad1e7e35950ac6cfbb36658ae31a91177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
