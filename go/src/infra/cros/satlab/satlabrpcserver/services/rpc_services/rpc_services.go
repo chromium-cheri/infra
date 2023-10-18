@@ -801,3 +801,21 @@ func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListT
 
 	return &pb.ListTestPlansResponse{Plans: res}, nil
 }
+
+func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTestPlanRequest) (*pb.RunTestPlanResponse, error) {
+	r := &run.Run{
+		Board:     in.GetBoard(),
+		Model:     in.GetModel(),
+		Milestone: in.GetMilestone(),
+		Build:     in.GetBuild(),
+		Pool:      in.GetPool(),
+		Testplan:  in.GetPlan(),
+	}
+
+	buildLink, err := r.TriggerRun(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.RunTestPlanResponse{BuildLink: buildLink}, nil
+
+}
