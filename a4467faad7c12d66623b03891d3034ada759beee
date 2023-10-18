@@ -39,6 +39,30 @@
       },
       "revId": "a4467faad7c12d66623b03891d3034ada759beee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa03facb_4f04b3be",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2023-10-18T03:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "041f47fb_8b589a38",
+      "range": {
+        "startLine": 25,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "a4467faad7c12d66623b03891d3034ada759beee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
