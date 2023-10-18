@@ -16,6 +16,24 @@
       "message": "better to return error in this case?",
       "revId": "8251fbbca64736d1fe323091d3af2d4ebec73cee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711e82d3_1997c884",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-18T03:52:10Z",
+      "side": 1,
+      "message": "what to do for the error other than warning?",
+      "parentUuid": "d9e7a8de_c67f2445",
+      "revId": "8251fbbca64736d1fe323091d3af2d4ebec73cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
