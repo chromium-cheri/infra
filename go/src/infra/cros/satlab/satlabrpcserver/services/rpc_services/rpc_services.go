@@ -715,6 +715,25 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 	return &pb.ListDutsResponse{Duts: duts}, nil
 }
 
+// GetNetworkInfo gets newwork information of satlab.
+func (s *SatlabRpcServiceServer) GetNetworkInfo(ctx context.Context, _ *pb.GetNetworkInfoRequest) (*pb.GetNetworkInfoResponse, error) {
+	hostname, err := satlabcommands.GetHostIP(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	macAddress, err := satlabcommands.GetMacAddress(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.GetNetworkInfoResponse{
+		Hostname:    hostname,
+		MacAddress:  macAddress,
+		IsConnected: hostname != "" && hostname != "localhost",
+	}, nil
+}
+
 // DeleteDuts the RPC service for deleting DUTs
 func (s *SatlabRpcServiceServer) DeleteDuts(ctx context.Context, in *pb.DeleteDutsRequest) (*pb.DeleteDutsResponse, error) {
 	ctx = utils.SetupContext(ctx, site.GetNamespace(""))
