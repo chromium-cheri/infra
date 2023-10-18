@@ -57,3 +57,12 @@ var ToResponseBuildStatusMap = map[build_service.BuildStatus]pb.BuildItem_BuildS
 	build_service.RUNNING:   pb.BuildItem_BUILD_STATUS_RUNNING,
 	build_service.ABORTED:   pb.BuildItem_BUILD_STATUS_ABORTED,
 }
+
+// GoogleVID is the USB Vendor ID for Google
+const GoogleVID = "18d1"
+
+var GooglePIDs = map[string]string{
+	"servo": "520d",
+	"cr50":  "5014",
+	"ti50":  "504a",
+}
