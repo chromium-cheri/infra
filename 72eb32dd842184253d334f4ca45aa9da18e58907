@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1d51dcc_8a34c01e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/google/protobuf/duration.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-19T15:06:32Z",
+      "side": 1,
+      "message": "ack, looking into this",
+      "parentUuid": "e85f2ebf_f8b880b8",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05866dff_f8c1ce7e",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 6
