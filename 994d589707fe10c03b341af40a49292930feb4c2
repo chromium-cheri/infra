@@ -118,6 +118,30 @@
       },
       "revId": "994d589707fe10c03b341af40a49292930feb4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5655c1_c0afe7cc",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-19T09:25:02Z",
+      "side": 1,
+      "message": "but semantically, it expresses the built binary has dependency to the solibs,\nso we can use it to run the binary.",
+      "parentUuid": "d0a66576_b6ef8ae1",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "994d589707fe10c03b341af40a49292930feb4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
