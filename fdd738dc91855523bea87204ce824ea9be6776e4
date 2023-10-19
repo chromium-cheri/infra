@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05d682e_e0969d4f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vlan/get_vlan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-19T20:51:53Z",
+      "side": 1,
+      "message": "In my opinion, we are checking `c.listIPs` too late.\n\nIf the user passes in the `-ips` flag, then they are communicating their intent and we should try to give them error messages that are as predictable as possible since the `-ips` flag is new and we aren\u0027t constrained by backwards compatibility here.\n\n\nIn my opinion, we should check `listIPs` and the number of `args` at the same time and do the following:\n\n1. if `c.listIPs` is true and `len(args) \u003d\u003d 0`, then fail with a `not yet implemented` message.\n2. if `c.listIPs` is true and `len(args) \u003d\u003d 1`, then we print the IPs if the vlan exists and fail informatively if it doesn\u0027t exist.\n3. if `c.listIPs` is true and `len(args) \u003e 1`, then fail with a `not yet implemented` message.\n\nIn the future, we might change 1 and 3 to do something instead of failing, but we can do that without breaking backwards compatibility.",
+      "revId": "fdd738dc91855523bea87204ce824ea9be6776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
