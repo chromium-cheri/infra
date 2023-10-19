@@ -70,6 +70,30 @@
       },
       "revId": "994d589707fe10c03b341af40a49292930feb4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cc0e38_130cdf63",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-19T09:02:22Z",
+      "side": 1,
+      "message": "\u003e Handling solibs in siso seems layer violation to me as GN should understand solib is necessary to run linked binary.\n\nsolibs is already set in protoc rule\ne.g.out/debug/obj/third_party/protobuf/protoc.ninja\n\n```\nbuild ./protoc: link obj/third_party/protobuf/protoc/main.o obj/third_party/protobuf/libprotoc_lib.a obj/third_party/protobuf/libprotobuf_full.a | ./libchrome_zlib.so.TOC ./libc++.so.TOC ../../third_party/llvm-build/Release+Asserts/lib/clang/18/lib/x86_64-unknown-linux-gnu/libclang_rt.builtins.a || obj/build/win/default_exe_manifest.stamp obj/build/config/executable_deps.stamp\n  ldflags \u003d -fuse-ld\u003dlld -Wl,--fatal-warnings -Wl,--build-id -fPIC -Wl,-z,noexecstack -Wl,-z,relro -Wl,--color-diagnostics -Wl,--undefined-version -Wl,--no-call-graph-profile-sort -m64 -no-canonical-prefixes -Wl,--gdb-index -rdynamic -Wl,-z,defs -Wl,--as-needed -nostdlib++ --sysroot\u003d../../build/linux/debian_bullseye_amd64-sysroot -pie -Wl,--disable-new-dtags -Wl,-rpath\u003d\\$$ORIGIN -Werror\n  libs \u003d ../../third_party/llvm-build/Release+Asserts/lib/clang/18/lib/x86_64-unknown-linux-gnu/libclang_rt.builtins.a -ldl -lpthread -lrt\n  frameworks \u003d\n  swiftmodules \u003d\n  output_extension \u003d \n  output_dir \u003d .\n  solibs \u003d ./libchrome_zlib.so ./libc++.so\n```",
+      "parentUuid": "e856727e_d4fff907",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "994d589707fe10c03b341af40a49292930feb4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
