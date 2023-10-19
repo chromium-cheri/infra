@@ -22,6 +22,30 @@
       },
       "revId": "994d589707fe10c03b341af40a49292930feb4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4842fd_25f68b21",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-19T08:51:29Z",
+      "side": 1,
+      "message": "why?\n\nprotoc has solibs for libc++.so, so no problem at all.\n\nwhy do we need fix gn for siso?",
+      "parentUuid": "70223c49_951908cc",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "994d589707fe10c03b341af40a49292930feb4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
