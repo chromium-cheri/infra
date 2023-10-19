@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63154c9_fb375a30",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-19T15:23:05Z",
+      "side": 1,
+      "message": "lets follow Google AIP conventions: https://google.aip.dev/158\n\nSpecifically `cursor` -\u003e `page_token`/`next_page_token`",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa4526d_9574164e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-19T15:23:05Z",
+      "side": 1,
+      "message": "nit: prefer the opposite default (ex `fetch_plan_data`, where if false only contains names)",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead4edd7_5c01dc30",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-19T15:23:05Z",
+      "side": 1,
+      "message": "see note in previous CL, can we just use the proto generated structs here?",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbedef71_33224c48",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-19T15:23:05Z",
+      "side": 1,
+      "message": "i think queryObjects will still return all objects. we should probably either have it return an iterator that we can control how much we go through OR add a max size param to queryObjects and use that",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
