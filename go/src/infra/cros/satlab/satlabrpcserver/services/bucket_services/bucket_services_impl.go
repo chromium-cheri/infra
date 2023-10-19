@@ -18,7 +18,12 @@ import (
 type getDataFromObject = func(obj *storage.ObjectAttrs) (string, error)
 
 type iBucketService interface {
-	queryObjectsFromBucket(ctx context.Context, bucket *storage.BucketHandle, prefix string, delimiter string, f getDataFromObject) ([]string, error)
+	queryObjects(
+		ctx context.Context,
+		bucket *storage.BucketHandle,
+		q *storage.Query,
+		f getDataFromObject,
+	) ([]string, error)
 
 	readObjectContent(ctx context.Context, client *storage.Client, bucket, name string) (io.ReadCloser, error)
 
@@ -27,13 +32,8 @@ type iBucketService interface {
 
 type bucketService struct{}
 
-// queryObjectsFromBucket returns the partial blobs for given prefix and delimiter.
-//
-// string prefix is the prefix filter to query objects.
-// string delimiter Objects whose names, aside from the prefix, contain delimiter will have their name,
-// truncated after the delimiter.
-func (b *bucketService) queryObjectsFromBucket(ctx context.Context, bucket *storage.BucketHandle, prefix string, delimiter string, f getDataFromObject) ([]string, error) {
-	iter := bucket.Objects(ctx, &storage.Query{Prefix: prefix, Delimiter: delimiter})
+func (b *bucketService) queryObjects(ctx context.Context, bucket *storage.BucketHandle, q *storage.Query, f getDataFromObject) ([]string, error) {
+	iter := bucket.Objects(ctx, q)
 
 	return collection.Collect(iter.Next, f)
 }
@@ -77,6 +77,10 @@ func getPartialObjectPath(obj *storage.ObjectAttrs) (string, error) {
 	return obj.Prefix, nil
 }
 
+func getPartialObjectQuery(prefix, delimiter string) *storage.Query {
+	return &storage.Query{Prefix: prefix, Delimiter: delimiter}
+}
+
 // IsBucketInAsia returns boolean. Check the given bucket is in asia.
 func (b *BucketConnector) IsBucketInAsia(ctx context.Context) (bool, error) {
 	attrs, err := b.services.getBucket(b.client, b.bucketName).Attrs(ctx)
@@ -92,7 +96,12 @@ func (b *BucketConnector) IsBucketInAsia(ctx context.Context) (bool, error) {
 // string board the board name we want to use as a filter.
 func (b *BucketConnector) GetMilestones(ctx context.Context, board string) ([]string, error) {
 	prefix := fmt.Sprintf("%s-release/R", board)
-	rawData, err := b.services.queryObjectsFromBucket(ctx, b.services.getBucket(b.client, b.bucketName), prefix, "-", getPartialObjectPath)
+	rawData, err := b.services.queryObjects(
+		ctx,
+		b.services.getBucket(b.client, b.bucketName),
+		getPartialObjectQuery(prefix, "-"),
+		getPartialObjectPath,
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -111,15 +120,23 @@ func (b *BucketConnector) GetMilestones(ctx context.Context, board string) ([]st
 // string milestone the milestone we want to use as a filter.
 func (b *BucketConnector) GetBuilds(ctx context.Context, board string, milestone int32) ([]string, error) {
 	releasePrefix := fmt.Sprintf("%s-release/R%d-", board, milestone)
-	releaseRawData, err := b.services.queryObjectsFromBucket(ctx, b.services.getBucket(b.client, b.bucketName), releasePrefix, "/", getPartialObjectPath)
+	releaseRawData, err := b.services.queryObjects(
+		ctx,
+		b.services.getBucket(b.client, b.bucketName),
+		getPartialObjectQuery(releasePrefix, "/"),
+		getPartialObjectPath,
+	)
 	if err != nil {
 		return nil, err
 	}
 
 	localPrefix := fmt.Sprintf("%s-local/R%d-", board, milestone)
-	localRawData, err := b.services.queryObjectsFromBucket(ctx, b.services.getBucket(b.client, b.bucketName), localPrefix, "/", func(obj *storage.ObjectAttrs) (string, error) {
-		return obj.Prefix, nil
-	})
+	localRawData, err := b.services.queryObjects(
+		ctx,
+		b.services.getBucket(b.client, b.bucketName),
+		getPartialObjectQuery(localPrefix, "/"),
+		getPartialObjectPath,
+	)
 
 	var res []string
 
@@ -135,13 +152,18 @@ func (b *BucketConnector) GetBuilds(ctx context.Context, board string, milestone
 }
 
 // ListTestplans list all testplan json in partner bucket under a `testplans` folder
-func (b *BucketConnector) ListTestplans(ctx context.Context) ([]*TestPlanData, error) {
+func (b *BucketConnector) ListTestplans(ctx context.Context, cursor string, size int, filenameOnly bool) (*TestPlanData, error) {
 	d := "testplans/"
-	rawData, err := b.services.queryObjectsFromBucket(
+	q := getPartialObjectQuery(d, "*.json")
+
+	if cursor != "" {
+		q.StartOffset = cursor
+	}
+
+	rawData, err := b.services.queryObjects(
 		ctx,
 		b.services.getBucket(b.client, b.bucketName),
-		d,
-		"*.json",
+		q,
 		func(obj *storage.ObjectAttrs) (string, error) {
 			return obj.Name, nil
 		},
@@ -150,40 +172,52 @@ func (b *BucketConnector) ListTestplans(ctx context.Context) ([]*TestPlanData, e
 		return nil, err
 	}
 
-	var res = make([]*TestPlanData, 0, len(rawData))
-
+	var res = make([]*PlanData, 0, size)
+	c := 0
+	cr := ""
 	for _, r := range rawData {
 		if strings.HasSuffix(r, "json") {
-			rc, err := b.services.readObjectContent(ctx, b.client, b.bucketName, r)
-			if err != nil {
-				return nil, err
+			if c == size {
+				cr = r
+				break
 			}
 
-			tp := &test_platform.Request_TestPlan{}
-			err = jsonpb.Unmarshal(rc, tp)
-			if err != nil {
-				// Skip the json file we can not decode, we log the error message here
-				log.Printf("can't parse the test plan {%s} json, got an error {%v}\n", r, err)
-				continue
-			}
+			var tp test_platform.Request_TestPlan
+			if !filenameOnly {
+				rc, err := b.services.readObjectContent(ctx, b.client, b.bucketName, r)
+				if err != nil {
+					return nil, err
+				}
 
-			// After converting the buffer to json, we close the reader
-			rErr := rc.Close()
-			if rErr != nil {
-				// Skip reader close error. We can't do anything here.
-				// We can log the error
-				log.Printf("close reader, got an error: %v", rErr)
+				err = jsonpb.Unmarshal(rc, &tp)
+				if err != nil {
+					// Skip the json file we can not decode, we log the error message here
+					log.Printf("can't parse the test plan {%s} json, got an error {%v}\n", r, err)
+					continue
+				}
+
+				// After converting the buffer to json, we close the reader
+				rErr := rc.Close()
+				if rErr != nil {
+					// Skip reader close error. We can't do anything here.
+					// We can log the error
+					log.Printf("close reader, got an error: %v", rErr)
+				}
 			}
 
 			name, _ := strings.CutPrefix(r, d)
-			res = append(res, &TestPlanData{
+			res = append(res, &PlanData{
 				Name: name,
-				Plan: tp,
+				Plan: &tp,
 			})
+			c += 1
 		}
 	}
 
-	return res, nil
+	return &TestPlanData{
+		Plans:  res,
+		Cursor: cr,
+	}, nil
 }
 
 // Close to close the client connection.

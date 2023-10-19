@@ -1631,18 +1631,21 @@ func Test_ListTestPlansShouldSuccess(t *testing.T) {
 		},
 	}
 
-	expectedPlans := []*bucket_services.TestPlanData{
-		{
-			Name: "plan1.json",
-			Plan: p,
+	expectedPlans := &bucket_services.TestPlanData{
+		Plans: []*bucket_services.PlanData{
+			{
+				Name: "plan1.json",
+				Plan: p,
+			},
 		},
+		Cursor: "",
 	}
 	s.bucketService.(*mk.MockBucketServices).
-		On("ListTestplans", ctx).
+		On("ListTestplans", ctx, "", 1, false).
 		Return(expectedPlans, nil)
 
 	// Act
-	req := &pb.ListTestPlansRequest{}
+	req := &pb.ListTestPlansRequest{Cursor: "", PageSize: 1, FilenameOnly: false}
 	resp, err := s.ListTestPlans(ctx, req)
 
 	// Asset

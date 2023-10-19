@@ -759,15 +759,27 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 	return res, IPToHostResult.InvalidAddresses, nil
 }
 
+// DefaultSize for fetching test plans
+var DefaultSize = 10
+
 func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListTestPlansRequest) (*pb.ListTestPlansResponse, error) {
-	testPlans, err := s.bucketService.ListTestplans(ctx)
+	size := DefaultSize
+	if in.GetPageSize() > 0 {
+		size = int(in.GetPageSize())
+	}
+	testPlans, err := s.bucketService.ListTestplans(
+		ctx,
+		in.GetCursor(),
+		size,
+		in.GetFilenameOnly(),
+	)
 	if err != nil {
 		return nil, err
 	}
 
-	var res = make([]*pb.TestPlanData, 0, len(testPlans))
+	var res = make([]*pb.TestPlanData, 0, len(testPlans.Plans))
 
-	for _, t := range testPlans {
+	for _, t := range testPlans.Plans {
 		p := &pb.TestPlanData{
 			Name: t.Name,
 			Plan: t.Plan,
@@ -776,7 +788,7 @@ func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListT
 		res = append(res, p)
 	}
 
-	return &pb.ListTestPlansResponse{Plans: res}, nil
+	return &pb.ListTestPlansResponse{Plans: res, Cursor: testPlans.Cursor}, nil
 }
 
 func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTestPlanRequest) (*pb.RunTestPlanResponse, error) {
