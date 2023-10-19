@@ -38,9 +38,9 @@ func (m *MockBucketServices) GetBuilds(ctx context.Context, board string, milest
 }
 
 // ListTestplans list all testplan json in partner bucket under a `testplans` folder
-func (m *MockBucketServices) ListTestplans(ctx context.Context) ([]*bucket_services.TestPlanData, error) {
-	args := m.Called(ctx)
-	return args.Get(0).([]*bucket_services.TestPlanData), args.Error(1)
+func (m *MockBucketServices) ListTestplans(ctx context.Context, cursor string, size int, filenameOnly bool) (*bucket_services.TestPlanData, error) {
+	args := m.Called(ctx, cursor, size, filenameOnly)
+	return args.Get(0).(*bucket_services.TestPlanData), args.Error(1)
 }
 
 // Close do clean up

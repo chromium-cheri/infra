@@ -9,14 +9,22 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 )
 
-// TestPlanData is a structure that we contains the
+// PlanData is a structure that we contains the
 // `test_platform.Request_TestPlan` and the plan name.
-type TestPlanData struct {
+type PlanData struct {
 	// Name the plan name
 	Name string
 
 	// Plan the plan information of suite or test.
 	Plan *test_platform.Request_TestPlan
+}
+
+type TestPlanData struct {
+	// Plans the test plan data
+	Plans []*PlanData
+
+	// Cursor indicates which record we start to read
+	Cursor string
 }
 
 // IBucketServices is the interface that provide the services
@@ -33,7 +41,7 @@ type IBucketServices interface {
 	GetBuilds(ctx context.Context, board string, milestone int32) ([]string, error)
 
 	// ListTestplans list all testplan json in partner bucket under a `testplans` folder
-	ListTestplans(ctx context.Context) ([]*TestPlanData, error)
+	ListTestplans(ctx context.Context, cursor string, size int, filenameOnly bool) (*TestPlanData, error)
 
 	// Close clean up
 	Close() error
