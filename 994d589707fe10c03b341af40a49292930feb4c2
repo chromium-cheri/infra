@@ -94,6 +94,30 @@
       },
       "revId": "994d589707fe10c03b341af40a49292930feb4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a66576_b6ef8ae1",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-19T09:12:56Z",
+      "side": 1,
+      "message": "Yes, but that is not related to dependency rules handled by ninja\u0027s build file.\n\nAnd I feel having this kind of custom dependency rule in siso increases siso codebase complexity unnecessarily as existing siso code can already handle them if GN generates correct build files for that.",
+      "parentUuid": "a2cc0e38_130cdf63",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "994d589707fe10c03b341af40a49292930feb4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
