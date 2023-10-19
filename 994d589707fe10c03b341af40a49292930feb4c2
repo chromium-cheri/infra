@@ -46,6 +46,30 @@
       },
       "revId": "994d589707fe10c03b341af40a49292930feb4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e856727e_d4fff907",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-19T08:58:47Z",
+      "side": 1,
+      "message": "Because running ./protoc requires libc++.so to be there.\nHandling solibs in siso seems layer violation to me as GN should understand solib is necessary to run linked binary.\n\nWhy we don\u0027t simply utilize implicit dependency here?\nhttps://ninja-build.org/manual.html#ref_dependencies",
+      "parentUuid": "5f4842fd_25f68b21",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "994d589707fe10c03b341af40a49292930feb4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
