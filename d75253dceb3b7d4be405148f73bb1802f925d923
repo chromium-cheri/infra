@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61360af1_47d6fd11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-19T23:21:40Z",
+      "side": 1,
+      "message": "as suggested, we can move this to common lib right now so that UI can leverage this.",
+      "revId": "d75253dceb3b7d4be405148f73bb1802f925d923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087f2936_54725f25",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/setup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-19T23:21:40Z",
+      "side": 1,
+      "message": "you mean \"apply new service_account key\" ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 54
+      },
+      "revId": "d75253dceb3b7d4be405148f73bb1802f925d923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
