@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b37d4f4_dad2faf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-19T00:22:08Z",
+      "side": 1,
+      "message": "looks great! Had a couple comments but this is way cleaner.",
+      "revId": "788bcf4f81865b2a49b4d9f1d25e5fada4e0ac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f04438b_0e72d88f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-19T00:22:08Z",
+      "side": 1,
+      "message": "Add a test",
+      "revId": "788bcf4f81865b2a49b4d9f1d25e5fada4e0ac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783570d6_09b15a47",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-19T00:22:08Z",
+      "side": 1,
+      "message": "test?",
+      "revId": "788bcf4f81865b2a49b4d9f1d25e5fada4e0ac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd43dab_49ad0978",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-19T00:22:08Z",
+      "side": 1,
+      "message": "This should be calling createSearchParams() in TestMetricsSearchParams.tsx. Just using `window.location.search` could expose subtle race condition bugs, because the current window location does not actually contain the params for the data that you\u0027re loading.",
+      "revId": "788bcf4f81865b2a49b4d9f1d25e5fada4e0ac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7580a0_cf5e5de6",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-19T00:22:08Z",
+      "side": 1,
+      "message": "This could be:\n```\nconst dirViewParams \u003d {\n  ...params,\n  page: 0,\n  rowsPerPage: 25,\n};\n```",
+      "revId": "788bcf4f81865b2a49b4d9f1d25e5fada4e0ac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2598c04_1f5d5d68",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/utils/formatUtils.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-19T00:22:08Z",
+      "side": 1,
+      "message": "test",
+      "revId": "788bcf4f81865b2a49b4d9f1d25e5fada4e0ac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
