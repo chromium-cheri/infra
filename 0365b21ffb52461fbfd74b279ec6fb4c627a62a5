@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b310f7c_24631303",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-19T06:17:39Z",
+      "side": 1,
+      "message": "Could you take care of http://go/tott/686?\n\nI think multiple .so with this kind of long path is not necessary to test the fix.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 291
+      },
+      "revId": "0365b21ffb52461fbfd74b279ec6fb4c627a62a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
