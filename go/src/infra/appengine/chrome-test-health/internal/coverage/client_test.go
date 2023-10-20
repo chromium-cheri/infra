@@ -434,6 +434,14 @@ func TestGetCoverageSummary(t *testing.T) {
 			Bucket:          "ci",
 			Builder:         "linux-code-coverage",
 		}
+		Convey(`for components`, func() {
+			req.Components = []string{"C1", "C2>C3"}
+			req.Path = ""
+			res, err := client.GetCoverageSummary(ctx, &req)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.Summary, ShouldHaveLength, 2)
+		})
 		Convey(`with valid params`, func() {
 			res, err := client.GetCoverageSummary(ctx, &req)
 			So(err, ShouldBeNil)
