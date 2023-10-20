@@ -70,6 +70,30 @@
       },
       "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e0bbdc_c4ac8a58",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-20T04:36:48Z",
+      "side": 0,
+      "message": "Yeah, Siso is a user-facing application. So retrying doesn\u0027t seem appropriate.",
+      "parentUuid": "3d99448c_7f47b88a",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
