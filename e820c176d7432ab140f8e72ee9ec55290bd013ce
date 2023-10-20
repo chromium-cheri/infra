@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ac3821_d22a421b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-20T13:07:57Z",
+      "side": 1,
+      "message": "This block is way too long. It would be good to extract the logic or move to `runStep` where possible.",
+      "range": {
+        "startLine": 564,
+        "startChar": 2,
+        "endLine": 564,
+        "endChar": 23
+      },
+      "revId": "e820c176d7432ab140f8e72ee9ec55290bd013ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
