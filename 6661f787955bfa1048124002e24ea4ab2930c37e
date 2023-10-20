@@ -16,6 +16,24 @@
       "message": "This CL also fixes the code in addition to the new test? \nCan you update the CL title/description?",
       "revId": "6661f787955bfa1048124002e24ea4ab2930c37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1374c4db_f379db0d",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-20T13:30:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e2de7c04_2ff61a00",
+      "revId": "6661f787955bfa1048124002e24ea4ab2930c37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
