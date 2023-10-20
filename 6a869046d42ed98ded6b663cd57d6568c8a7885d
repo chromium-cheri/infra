@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dffba0_ace0aa4d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-20T23:02:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t `\u003cp data-testid\u003d\"footerTestId\"/\u003e` work? Also, generally use `\u003cdiv\u003e`s for these kind of things, and it\u0027s strange to not have content in a div.\n\nSo, `\u003cdiv data-testid\u003d\"footerTestId\"\u003eTest\u003c/div\u003e` or even `\u003cdiv\u003efooterTestId\u003c/div\u003e`",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bef5b71_4c23a8b2",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-20T23:02:13Z",
+      "side": 1,
+      "message": "I believe with jest you can nest testing, so this works and is more compact:\n```\nit(\u0027merges footer correctly\u0027, () \u003d\u003e {\n  const metrics \u003d ...\n  const state \u003d ...\n  const tests \u003d ...\n  it(\u0027with footer\u0027, () \u003d\u003e {\n    const merged \u003d dataReducer(state, ...);\n    expect(merged[0].footer).toBeDefined();\n  });\n  it(\u0027without footer\u0027, () \u003d\u003e {\n    const merged \u003d dataReducer(state, ...);\n    expect(merged[0].footer).toBeUndefined();\n  });\n});\n```",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c998caa9_30eb84eb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-20T23:02:13Z",
+      "side": 1,
+      "message": "Pass in a modified params object, instead of manipulating the returned SearchParams object. You shouldn\u0027t have to import any of the constants from TestMetricsSearchParams.\n\n```\nconst searchParams \u003d createSearchParams(components, {\n  ...params,\n  filter: ...\n  directoryView: false,\n  timelineView: false,\n  date: ...\n});\n```",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06563f11_4ae50fdc",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-20T23:02:13Z",
+      "side": 1,
+      "message": "Also, generally keep the order of the arguments the same, and only pass in the values that you need. This function should probably be:\n```\nfunction createFooterLink(parentId: string, components: string[], params: Params) {\n```",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ca526a_31c5b99e",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/utils/formatUtils.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-20T23:02:13Z",
+      "side": 1,
+      "message": "I think this should be `Number.NaN` not `\u0027NaN\u0027`",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
