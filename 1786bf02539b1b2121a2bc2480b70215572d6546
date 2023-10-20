@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6174ae_69f43f4b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T18:38:59Z",
+      "side": 1,
+      "message": "our codebase is structured (at `go/src/infra/cros/satlab/` level) into three parts\n- satlab: Satlab CLI functionality (used primarily by internal users)\n- satlabrpcserver: In development RPC server used to power a UI (primarily used by external users)\n- common: Shared functionality for satlab CLI + RPC server\n\nWe should aim to put the bulk of the code in `common/` and only put UI/RPC server specific functionality in the other folders. that isnt always the case right now but we should generally be trying to untangle this code. this  CL is more general and i would suggest moving to `go/src/infra/cros/satlab/common` in a new module",
+      "revId": "1786bf02539b1b2121a2bc2480b70215572d6546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7168ad_56624000",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T18:38:59Z",
+      "side": 1,
+      "message": "did you consider mapping `GooglePIDs` the other direction? (pid -\u003e name) and doing something like\n\n```\ndType, ok :\u003d constants.PIDs[dPID]\nif !ok {\n  // throw error\n}\n```\n\nthat allows us to add additional entries to GooglePIDs without needing to change the code that uses it (seems unlikely the map will change, but i dont see a cost to switching)",
+      "revId": "1786bf02539b1b2121a2bc2480b70215572d6546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8155ae2c_3c001811",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T18:38:59Z",
+      "side": 1,
+      "message": "docs indicate this function returns \"nil if there is no matching file\". we should add a nil check before ranging over `vidPaths` if thats the case\n\nhttps://pkg.go.dev/path/filepath#Glob",
+      "revId": "1786bf02539b1b2121a2bc2480b70215572d6546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
