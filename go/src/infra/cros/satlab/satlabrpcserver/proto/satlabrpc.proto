@@ -350,8 +350,20 @@ message DeleteDutsResponse {
   repeated string invalid_addresses = 3;
 }
 
-// NEXT_TAG = 1
-message ListTestPlansRequest {}
+// NEXT_TAG = 4
+message ListTestPlansRequest {
+  // if it is true, it will fetch the test plan content
+  bool fetch_plan_data = 1;
+
+  // The maximum number of testplans to return
+  // if unspecified, at most 10 testplans will be returned.
+  // The maximum value is 10, values about 10 will be coerced to 10
+  int32 page_size = 2;
+
+  // A page token, received from a previous `ListTestPlans` call.
+  // Provide this to retrieve the subsequent page.
+  string page_token = 3;
+}
 
 // NEXT_TAG = 3
 message TestPlanData {
@@ -361,9 +373,14 @@ message TestPlanData {
   test_platform.Request.TestPlan plan = 2;
 }
 
-// NEXT_TAG = 2
+// NEXT_TAG = 3
 message ListTestPlansResponse {
   repeated TestPlanData plans = 1;
+
+  // A page token, the next token for retrieving the subsequent page.
+  // if it is empty, means it is at the end, no more plans
+  // that we can read from the bucket
+  string next_page_token = 2;
 }
 
 // NEXT_TAG = 7
