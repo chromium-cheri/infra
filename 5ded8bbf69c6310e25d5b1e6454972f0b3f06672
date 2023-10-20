@@ -46,6 +46,30 @@
       },
       "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d99448c_7f47b88a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-20T04:17:30Z",
+      "side": 0,
+      "message": "\u003e For 429 RESOURCE_EXHAUSTED errors, the client may retry at the higher level with minimum 30s delay. Such retries are only useful for long running background jobs.\n\nsounds like it\u0027s not good to retry in siso use case?",
+      "parentUuid": "a06749fd_434dcfe1",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
