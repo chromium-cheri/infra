@@ -33,6 +33,24 @@
       "message": "I propose to fix BUILD file instead https://crrev.com/c/4957583.",
       "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ecd08d4_f39a2257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-20T09:22:20Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s good idea as current build graph is correct enough (protoc depends on libc++.so, so action that dpeends on protoc can assume libc++.so is available)",
+      "parentUuid": "49a658f6_4df3721f",
+      "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
