@@ -315,6 +315,7 @@ message Dut {
   repeated string pools = 6;
   string mac_address = 7;
   bool is_connected = 8;
+  string servo_serial = 9;
 }
 
 // NEXT_TAG = 2
