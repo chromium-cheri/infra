@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed1837a_6b9d729d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-20T04:02:51Z",
+      "side": 0,
+      "message": "I\u0027m not sure not retrying for this is better than retrying.\n\nPer https://cloud.google.com/apis/design/errors#retrying_errors:~:text\u003dFor%20429%20RESOURCE_EXHAUSTED%20errors%2C%20the%20client%20may%20retry%20at%20the%20higher%20level%20with%20minimum%2030s%20delay.%20Such%20retries%20are%20only%20useful%20for%20long%20running%20background%20jobs.\nit is allowed to retry.\n\nBut I also found\nhttps://grpc.github.io/grpc/core/md_doc_statuscodes.html#:~:text\u003dApplications%20that%20may,to%20be%20retried.\nand\nhttps://protobuf.dev/programming-guides/techniques/#:~:text\u003dProtocol%20Buffers%20are%20not%20designed%20to%20handle%20large%20messages.%20As%20a%20general%20rule%20of%20thumb%2C%20if%20you%20are%20dealing%20in%20messages%20larger%20than%20a%20megabyte%20each%2C%20it%20may%20be%20time%20to%20consider%20an%20alternate%20strategy.\n\nSo I think there is issue we need to fix separately?\n\nWhich RPC call do we get the error?",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
