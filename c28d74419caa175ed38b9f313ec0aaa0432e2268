@@ -16,6 +16,24 @@
       "message": "You always want to use this bucket?",
       "revId": "c28d74419caa175ed38b9f313ec0aaa0432e2268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f94479_63b470f7",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/start_server.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-20T16:42:06Z",
+      "side": 1,
+      "message": "this is a place holder and given that we are going to have one external test account, this seems like the most common one that is going to be used in the team for testing purposes.",
+      "parentUuid": "4b01a452_282f5930",
+      "revId": "c28d74419caa175ed38b9f313ec0aaa0432e2268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
