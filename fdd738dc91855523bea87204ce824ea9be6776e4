@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c82f7f_fb942f46",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vlan/get_vlan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-20T05:21:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e05d682e_e0969d4f",
+      "revId": "fdd738dc91855523bea87204ce824ea9be6776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd751334_bb266e38",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-19T20:56:01Z",
       "side": 1,
       "message": "One more thing I just thought of. If the user requests `-json` and `-ips` at the same time, we should fail with `not yet implemented`.\n\nIn a later CL we can output the list of IPs as correct JSON.\n\nI think we should respect the `-json` flag in every situation as a requirement to print valid JSON.",
+      "revId": "fdd738dc91855523bea87204ce824ea9be6776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c9c196_68b11f5b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vlan/get_vlan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-20T05:21:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd751334_bb266e38",
       "revId": "fdd738dc91855523bea87204ce824ea9be6776e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
