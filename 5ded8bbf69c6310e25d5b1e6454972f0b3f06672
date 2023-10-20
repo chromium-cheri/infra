@@ -22,6 +22,30 @@
       },
       "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06749fd_434dcfe1",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-20T04:09:15Z",
+      "side": 0,
+      "message": "grpc call proxy.RunCommand.\n\nI think reproxy not uses codes.ResourceExhausted, so no case for \"Server temporarily out of resources (e.g., Flow-control resource limits reached)\".\n\nretry will not be useful for \"Sent or received message was larger than configured limit\"",
+      "parentUuid": "aed1837a_6b9d729d",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "5ded8bbf69c6310e25d5b1e6454972f0b3f06672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
