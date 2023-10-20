@@ -16,6 +16,24 @@
       "message": "Garry: Do you know how long it will take for this fix to take effect in LUCI?\n\nCurrently the repair tasks are still failing in our Satlab so I wonder if we need wait for a stable release:  \nhttps://luci-milo.appspot.com/ui/p/chromeos/builders/labpack_runner/repair/b8766737575928541473/overview?server\u003dchromeos-swarming.appspot.com",
       "revId": "417675b0b958c59703a4722a5262d58d83da1ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01685afd_0fa58c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-20T18:35:03Z",
+      "side": 1,
+      "message": "We can do a prod push next Monday, but if you want try out that earlier you may use `shivas repair -latest $HOSTNAME` to schedule a repair with latest change.",
+      "parentUuid": "18b20244_49511dc7",
+      "revId": "417675b0b958c59703a4722a5262d58d83da1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
