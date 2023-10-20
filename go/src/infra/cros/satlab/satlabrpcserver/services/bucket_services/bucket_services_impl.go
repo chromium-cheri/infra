@@ -9,7 +9,9 @@ import (
 	"strings"
 
 	"cloud.google.com/go/storage"
+	"google.golang.org/api/option"
 
+	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/collection"
 )
 
@@ -26,7 +28,7 @@ type BucketConnector struct {
 //
 // string bucketName config which bucket we want to connect with in later functions.
 func New(ctx context.Context, bucketName string) (IBucketServices, error) {
-	client, err := storage.NewClient(ctx)
+	client, err := storage.NewClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
 	if err != nil {
 		return nil, err
 	}
