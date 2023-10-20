@@ -760,12 +760,7 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 }
 
 func (s *SatlabRpcServiceServer) ListTestPlans(ctx context.Context, in *pb.ListTestPlansRequest) (*pb.ListTestPlansResponse, error) {
-	testPlans, err := s.bucketService.ListTestplans(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return &pb.ListTestPlansResponse{Plans: testPlans}, nil
+	return s.bucketService.ListTestplans(ctx, in.GetPageToken(), int(in.GetPageSize()), in.GetFetchPlanData())
 }
 
 func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTestPlanRequest) (*pb.RunTestPlanResponse, error) {
