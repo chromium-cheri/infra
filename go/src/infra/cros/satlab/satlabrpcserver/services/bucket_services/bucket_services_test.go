@@ -81,57 +81,61 @@ func Test_ListTestPlans(t *testing.T) {
 	mockBucketService.On("ReadObject", ctx, "testplan1.json").Return(createFakeObject())
 	mockBucketService.On("ReadObject", ctx, "testplan2.json").Return(createFakeObject())
 
-	plans, err := innerListTestplans(ctx, mockBucketService)
+	resp, err := innerListTestplans(ctx, mockBucketService, "", 2, true)
 
 	if err != nil {
 		t.Errorf("unexpected error: %v\n", err)
 	}
 
-	expected := []*pb.TestPlanData{
-		{
-			Name: "testplan1.json",
-			Plan: &test_platform.Request_TestPlan{
-				Suite: []*test_platform.Request_Suite{
-					{
-						Name: "audio",
+	expected := &pb.ListTestPlansResponse{
+		Plans: []*pb.TestPlanData{
+			{
+				Name: "testplan1.json",
+				Plan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "audio",
+						},
+					},
+					Test: []*test_platform.Request_Test{
+						{
+							Harness: &test_platform.Request_Test_Autotest_{
+								Autotest: &test_platform.Request_Test_Autotest{
+									Name:     "t1",
+									TestArgs: "args",
+								},
+							},
+						},
 					},
 				},
-				Test: []*test_platform.Request_Test{
-					{
-						Harness: &test_platform.Request_Test_Autotest_{
-							Autotest: &test_platform.Request_Test_Autotest{
-								Name:     "t1",
-								TestArgs: "args",
+			},
+			{
+				Name: "testplan2.json",
+				Plan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "audio",
+						},
+					},
+					Test: []*test_platform.Request_Test{
+						{
+							Harness: &test_platform.Request_Test_Autotest_{
+								Autotest: &test_platform.Request_Test_Autotest{
+									Name:     "t1",
+									TestArgs: "args",
+								},
 							},
 						},
 					},
 				},
 			},
 		},
-		{
-			Name: "testplan2.json",
-			Plan: &test_platform.Request_TestPlan{
-				Suite: []*test_platform.Request_Suite{
-					{
-						Name: "audio",
-					},
-				},
-				Test: []*test_platform.Request_Test{
-					{
-						Harness: &test_platform.Request_Test_Autotest_{
-							Autotest: &test_platform.Request_Test_Autotest{
-								Name:     "t1",
-								TestArgs: "args",
-							},
-						},
-					},
-				},
-			},
-		},
+		PageToken: "",
 	}
 
 	// ignore generated pb code
 	ignorePBFieldOpts := cmpopts.IgnoreUnexported(
+		pb.ListTestPlansResponse{},
 		pb.TestPlanData{},
 		test_platform.Request_TestPlan{},
 		test_platform.Request_Suite{},
@@ -140,7 +144,126 @@ func Test_ListTestPlans(t *testing.T) {
 		test_platform.Request_Enumeration{},
 	)
 
-	if diff := cmp.Diff(plans, expected, ignorePBFieldOpts); diff != "" {
+	if diff := cmp.Diff(resp, expected, ignorePBFieldOpts); diff != "" {
+		t.Errorf("unexpected diff: %v\n", diff)
+	}
+
+}
+
+func Test_ListTestPlansWithSize(t *testing.T) {
+	ctx := context.Background()
+
+	// Create a Mock `IBucketService`
+	var mockBucketService = new(MockBucketServices)
+	mockBucketService.
+		On("QueryObjects", ctx, mock.Anything).
+		Return(&fakeObjectIter{
+			data: []string{
+				"testplan1.json",
+				"testplan2.json",
+				"no-testplan",
+			},
+			i: 0,
+		}, nil)
+
+	mockBucketService.On("ReadObject", ctx, "testplan1.json").Return(createFakeObject())
+	mockBucketService.On("ReadObject", ctx, "testplan2.json").Return(createFakeObject())
+
+	resp, err := innerListTestplans(ctx, mockBucketService, "", 1, true)
+
+	if err != nil {
+		t.Errorf("unexpected error: %v\n", err)
+	}
+
+	expected := &pb.ListTestPlansResponse{
+		Plans: []*pb.TestPlanData{
+			{
+				Name: "testplan1.json",
+				Plan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "audio",
+						},
+					},
+					Test: []*test_platform.Request_Test{
+						{
+							Harness: &test_platform.Request_Test_Autotest_{
+								Autotest: &test_platform.Request_Test_Autotest{
+									Name:     "t1",
+									TestArgs: "args",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PageToken: "testplan2.json",
+	}
+
+	// ignore generated pb code
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(
+		pb.ListTestPlansResponse{},
+		pb.TestPlanData{},
+		test_platform.Request_TestPlan{},
+		test_platform.Request_Suite{},
+		test_platform.Request_Test{},
+		test_platform.Request_Test_Autotest{},
+		test_platform.Request_Enumeration{},
+	)
+
+	if diff := cmp.Diff(resp, expected, ignorePBFieldOpts); diff != "" {
+		t.Errorf("unexpected diff: %v\n", diff)
+	}
+}
+
+func Test_ListTestPlansWithFilenameOnly(t *testing.T) {
+	ctx := context.Background()
+
+	// Create a Mock `IBucketService`
+	var mockBucketService = new(MockBucketServices)
+	mockBucketService.
+		On("QueryObjects", ctx, mock.Anything).
+		Return(&fakeObjectIter{
+			data: []string{
+				"testplan1.json",
+				"testplan2.json",
+				"no-testplan",
+			},
+			i: 0,
+		}, nil)
+
+	mockBucketService.On("ReadObject", ctx, "testplan1.json").Return(createFakeObject())
+	mockBucketService.On("ReadObject", ctx, "testplan2.json").Return(createFakeObject())
+
+	resp, err := innerListTestplans(ctx, mockBucketService, "", 1, false)
+
+	if err != nil {
+		t.Errorf("unexpected error: %v\n", err)
+	}
+
+	expected := &pb.ListTestPlansResponse{
+		Plans: []*pb.TestPlanData{
+			{
+				Name: "testplan1.json",
+				Plan: &test_platform.Request_TestPlan{},
+			},
+		},
+		PageToken: "testplan2.json",
+	}
+
+	// ignore generated pb code
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(
+		pb.ListTestPlansResponse{},
+		pb.TestPlanData{},
+		test_platform.Request_TestPlan{},
+		test_platform.Request_Suite{},
+		test_platform.Request_Test{},
+		test_platform.Request_Test_Autotest{},
+		test_platform.Request_Enumeration{},
+	)
+
+	if diff := cmp.Diff(resp, expected, ignorePBFieldOpts); diff != "" {
 		t.Errorf("unexpected diff: %v\n", diff)
 	}
 }

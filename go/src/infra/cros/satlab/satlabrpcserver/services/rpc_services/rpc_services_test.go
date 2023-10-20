@@ -1631,30 +1631,29 @@ func Test_ListTestPlansShouldSuccess(t *testing.T) {
 		},
 	}
 
-	expectedPlans := []*pb.TestPlanData{
-		{
-			Name: "plan1.json",
-			Plan: p,
-		},
-	}
-	s.bucketService.(*bucket_services.MockBucketServices).
-		On("ListTestplans", ctx).
-		Return(expectedPlans, nil)
-
-	// Act
-	req := &pb.ListTestPlansRequest{}
-	resp, err := s.ListTestPlans(ctx, req)
-
-	// Asset
-	if err != nil {
-		t.Errorf("unexpected error: %v\n", err)
-	}
 	expected := &pb.ListTestPlansResponse{Plans: []*pb.TestPlanData{
 		{
 			Name: "plan1.json",
 			Plan: p,
 		},
 	},
+		PageToken: ""}
+
+	s.bucketService.(*bucket_services.MockBucketServices).
+		On("ListTestplans", ctx, "", 1, true).
+		Return(expected, nil)
+
+	// Act
+	req := &pb.ListTestPlansRequest{
+		FetchPlanData: true,
+		PageSize:      1,
+		PageToken:     "",
+	}
+	resp, err := s.ListTestPlans(ctx, req)
+
+	// Asset
+	if err != nil {
+		t.Errorf("unexpected error: %v\n", err)
 	}
 
 	// ignore generated pb code
