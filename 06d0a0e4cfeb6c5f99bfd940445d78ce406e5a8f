@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a165d509_9105ce1c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea3c563f_1ad1b200",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aa4526d_9574164e",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8348ef9_4fe8f238",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3ef359_ce01ca41",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ead4edd7_5c01dc30",
@@ -84,6 +120,24 @@
       "writtenOn": "2023-10-19T15:23:05Z",
       "side": 1,
       "message": "see note in previous CL, can we just use the proto generated structs here?",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e08518d_73c2a801",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ead4edd7_5c01dc30",
       "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -119,6 +173,24 @@
       "side": 1,
       "message": "Okay, I will fix it. good catch.",
       "parentUuid": "fbedef71_33224c48",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4361c1c_64b29442",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:19:59Z",
+      "side": 1,
+      "message": "I still think I see this problem- line 146 is still fetching all objects, right?",
+      "parentUuid": "82e52b5c_1c8b1569",
       "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
