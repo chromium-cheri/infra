@@ -130,12 +130,18 @@ func (b *BucketConnector) GetBuilds(ctx context.Context, board string, milestone
 	return res, nil
 }
 
+var DefaultPageSize = 10
+
 // ListTestplans list all testplan json in partner bucket under a `testplans` folder
-func (b *BucketConnector) ListTestplans(ctx context.Context) ([]*pb.TestPlanData, error) {
-	return innerListTestplans(ctx, b)
+func (b *BucketConnector) ListTestplans(ctx context.Context, pageToken string, pageSize int, fetchData bool) (*pb.ListTestPlansResponse, error) {
+	size := DefaultPageSize
+	if pageSize > 0 && pageSize < size {
+		size = pageSize
+	}
+	return innerListTestplans(ctx, b, pageToken, size, fetchData)
 }
 
-func innerListTestplans(ctx context.Context, c IBucketServices) ([]*pb.TestPlanData, error) {
+func innerListTestplans(ctx context.Context, c IBucketServices, pageToken string, pageSize int, fetchData bool) (*pb.ListTestPlansResponse, error) {
 	d := "testplans/"
 	rawData := c.QueryObjects(
 		ctx,
@@ -143,7 +149,8 @@ func innerListTestplans(ctx context.Context, c IBucketServices) ([]*pb.TestPlanD
 	)
 
 	res := []*pb.TestPlanData{}
-
+	count := 0
+	token := ""
 	for {
 		item, err := rawData.Next()
 		if err == iterator.Done {
@@ -154,25 +161,32 @@ func innerListTestplans(ctx context.Context, c IBucketServices) ([]*pb.TestPlanD
 		}
 
 		if strings.HasSuffix(item.Name, "json") {
-			rc, err := c.ReadObject(ctx, item.Name)
-			if err != nil {
-				return nil, err
-			}
-
 			tp := &test_platform.Request_TestPlan{}
-			err = jsonpb.Unmarshal(rc, tp)
-			if err != nil {
-				// Skip the json file we can not decode, we log the error message here
-				log.Printf("can't parse the test plan {%s} json, got an error {%v}\n", item.Name, err)
-				continue
+			if count == pageSize {
+				token = item.Name
+				break
 			}
 
-			// After converting the buffer to json, we close the reader
-			rErr := rc.Close()
-			if rErr != nil {
-				// Skip reader close error. We can't do anything here.
-				// We can log the error
-				log.Printf("close reader, got an error: %v", rErr)
+			if fetchData {
+				rc, err := c.ReadObject(ctx, item.Name)
+				if err != nil {
+					return nil, err
+				}
+
+				err = jsonpb.Unmarshal(rc, tp)
+				if err != nil {
+					// Skip the json file we can not decode, we log the error message here
+					log.Printf("can't parse the test plan {%s} json, got an error {%v}\n", item.Name, err)
+					continue
+				}
+
+				// After converting the buffer to json, we close the reader
+				rErr := rc.Close()
+				if rErr != nil {
+					// Skip reader close error. We can't do anything here.
+					// We can log the error
+					log.Printf("close reader, got an error: %v", rErr)
+				}
 			}
 
 			name, _ := strings.CutPrefix(item.Name, d)
@@ -180,11 +194,12 @@ func innerListTestplans(ctx context.Context, c IBucketServices) ([]*pb.TestPlanD
 				Name: name,
 				Plan: tp,
 			})
+			count += 1
 		}
 
 	}
 
-	return res, nil
+	return &pb.ListTestPlansResponse{NextPageToken: token, Plans: res}, nil
 }
 
 // Close to close the client connection.
