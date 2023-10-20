@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70029579_b8ead2d7",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ce2c31_9f62e222",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8648db15_078a2c97",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Okay, I will fix it.",
       "parentUuid": "8648db15_078a2c97",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99fbbfe_e26ea838",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e235c314_61050a62",
       "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b559822_17c0950a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:17:21Z",
+      "side": 1,
+      "message": "we could make an interface with the subset of `storage.Client` functions we use, and put that interface as the field in `BucketConnector`",
+      "parentUuid": "db6d5887_b8cc3815",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2859ee58_c125c396",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
         "patchSetId": 9
@@ -155,6 +209,24 @@
       "side": 1,
       "message": "Okay, I will add the document here.",
       "parentUuid": "2859ee58_c125c396",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4cbd40_c76fc1fc",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10076dbc_9604b0b6",
       "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +262,24 @@
       "side": 1,
       "message": "Okay, I will fix this. Thank you.",
       "parentUuid": "48529a75_9eda62cf",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399dfbaf_0efa75d4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-20T20:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae63b443_f78748bd",
       "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
