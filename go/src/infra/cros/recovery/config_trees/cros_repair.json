@@ -16676,7 +16676,7 @@
                 "to avoid an unnecessary retry of critical actions that triggered",
                 "this action, e.g. 'Device is pingable' will get retried."
               ],
-              "dependencies": [
+              "conditions": [
                 {
                   "name": "Check if servo is not connected by hub",
                   "docs": [
@@ -16684,7 +16684,9 @@
                   ],
                   "exec_name": "servo_not_connected_by_hub",
                   "run_control": "RERUN_AFTER_RECOVERY"
-                },
+                }
+              ],
+              "dependencies": [
                 {
                   "name": "Create request to reboot labstation",
                   "docs": [
