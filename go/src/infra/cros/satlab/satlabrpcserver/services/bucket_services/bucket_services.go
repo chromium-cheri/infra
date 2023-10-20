@@ -30,7 +30,7 @@ type IBucketServices interface {
 	GetBuilds(ctx context.Context, board string, milestone int32) ([]string, error)
 
 	// ListTestplans list all testplan json in partner bucket under a `testplans` folder
-	ListTestplans(ctx context.Context) ([]*pb.TestPlanData, error)
+	ListTestplans(ctx context.Context, pageToken string, pageSize int, fetchData bool) (*pb.ListTestPlansResponse, error)
 
 	// QueryObjects query objects from the bucket
 	QueryObjects(ctx context.Context, q *storage.Query) iObjectIterator
