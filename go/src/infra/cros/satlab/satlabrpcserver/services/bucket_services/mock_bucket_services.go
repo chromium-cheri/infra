@@ -40,9 +40,9 @@ func (m *MockBucketServices) GetBuilds(ctx context.Context, board string, milest
 }
 
 // ListTestplans list all testplan json in partner bucket under a `testplans` folder
-func (m *MockBucketServices) ListTestplans(ctx context.Context) ([]*pb.TestPlanData, error) {
-	args := m.Called(ctx)
-	return args.Get(0).([]*pb.TestPlanData), args.Error(1)
+func (m *MockBucketServices) ListTestplans(ctx context.Context, pageToken string, pageSize int, fetchData bool) (*pb.ListTestPlansResponse, error) {
+	args := m.Called(ctx, pageToken, pageSize, fetchData)
+	return args.Get(0).(*pb.ListTestPlansResponse), args.Error(1)
 }
 
 // QueryObjects query objects from the bucket
