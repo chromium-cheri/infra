@@ -87,6 +87,24 @@
       "parentUuid": "c2a649ba_a18c2b59",
       "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42499023_03c47bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-20T09:37:40Z",
+      "side": 1,
+      "message": "adding such unnecessary dependency would make build.ninja bigger and make slow down startup.",
+      "parentUuid": "d09a2d89_c8e5a69a",
+      "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
