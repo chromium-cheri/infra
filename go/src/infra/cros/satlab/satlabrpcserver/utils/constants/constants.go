@@ -14,7 +14,7 @@ import (
 const F64Epsilon = 2.2204460492503131e-16
 
 // SSHKeyPath the path where ssh key
-const SSHKeyPath = "/home/moblab/.ssh/testing_rsa"
+const SSHKeyPath = "/home/satlab/.ssh/testing_rsa"
 
 // SSHUser the username of DUT ssh
 const SSHUser = "root"
