@@ -193,6 +193,24 @@
       "parentUuid": "82e52b5c_1c8b1569",
       "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3249e7_2575db0e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-21T03:23:54Z",
+      "side": 1,
+      "message": "No, `queryQjects` now returns a `*storage.Iterator`. The `PageInfo` seems can not be control by outside.\n\n```\nfunc (c *grpcStorageClient) ListObjects(ctx context.Context, bucket string, q *Query, opts ...storageOption) *ObjectIterator {\n\ts :\u003d callSettings(c.settings, opts...)\n\tit :\u003d \u0026ObjectIterator{\n\t\tctx: ctx,\n\t}\n\tif q !\u003d nil {\n\t\tit.query \u003d *q\n\t}\n\treq :\u003d \u0026storagepb.ListObjectsRequest{\n\t\tParent:                   bucketResourceName(globalProjectAlias, bucket),\n\t\tPrefix:                   it.query.Prefix,\n\t\tDelimiter:                it.query.Delimiter,\n\t\tVersions:                 it.query.Versions,\n\t\tLexicographicStart:       it.query.StartOffset,\n\t\tLexicographicEnd:         it.query.EndOffset,\n\t\tIncludeTrailingDelimiter: it.query.IncludeTrailingDelimiter,\n\t\tReadMask:                 q.toFieldMask(), // a nil Query still results in a \"*\" FieldMask\n\t}\n\t...\n\tgitr :\u003d c.raw.ListObjects(it.ctx, req, s.gax...)\n\tfetch :\u003d func(pageSize int, pageToken string) (token string, err error) {\n\t\t...\n\t\tvar objects []*storagepb.Object\n\t\terr \u003d run(it.ctx, func() error {\n\t\t\tobjects, token, err \u003d gitr.InternalFetch(pageSize, pageToken)\n\t\t\treturn err\n\t\t}, s.retry, s.idempotent, setRetryHeaderGRPC(ctx))\n\t\t...\n\n\t\tfor _, obj :\u003d range objects {\n\t\t\tb :\u003d newObjectFromProto(obj)\n\t\t\tit.items \u003d append(it.items, b)\n\t\t}\n\n\t\t// Response is always non-nil after a successful request.\n\t\tres :\u003d gitr.Response.(*storagepb.ListObjectsResponse)\n\t\tfor _, prefix :\u003d range res.GetPrefixes() {\n\t\t\tit.items \u003d append(it.items, \u0026ObjectAttrs{Prefix: prefix})\n\t\t}\n\n\t\treturn token, nil\n\t}\n\tit.pageInfo, it.nextFunc \u003d iterator.NewPageInfo(\n\t\tfetch,\n\t\tfunc() int { return len(it.items) },\n\t\tfunc() interface{} { b :\u003d it.items; it.items \u003d nil; return b })\n\n\treturn it\n```\n\nAlso, inside the Query, we don\u0027t have any parameter can be set to limit the size.\nHere is the reference for `Query` object (https://pkg.go.dev/cloud.google.com/go/storage#Query). It seems the default value is 1,000.\n\n```\n// Request message for ListObjects.\ntype ListObjectsRequest struct {\n\tstate         protoimpl.MessageState\n\tsizeCache     protoimpl.SizeCache\n\tunknownFields protoimpl.UnknownFields\n\n\t// Required. Name of the bucket in which to look for objects.\n\tParent string `protobuf:\"bytes,1,opt,name\u003dparent,proto3\" json:\"parent,omitempty\"`\n\t// Maximum number of `items` plus `prefixes` to return\n\t// in a single page of responses. As duplicate `prefixes` are\n\t// omitted, fewer total results may be returned than requested. The service\n\t// will use this parameter or 1,000 items, whichever is smaller.\n\tPageSize int32 \n```",
+      "parentUuid": "e4361c1c_64b29442",
+      "revId": "06d0a0e4cfeb6c5f99bfd940445d78ce406e5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
