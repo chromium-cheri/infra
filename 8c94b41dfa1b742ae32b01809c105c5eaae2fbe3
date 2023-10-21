@@ -16,6 +16,24 @@
       "message": "Also LGTM, but please note any testing",
       "revId": "8c94b41dfa1b742ae32b01809c105c5eaae2fbe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124bc8b1_ef1b1b28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-21T06:13:18Z",
+      "side": 1,
+      "message": "I\u0027m waiting for this CL to land because this CL decides where to store the SSH key. (https://chromium-review.googlesource.com/c/chromiumos/platform/satlab/+/4960797). I will test it after it landed.",
+      "parentUuid": "6afb979f_b41bad3f",
+      "revId": "8c94b41dfa1b742ae32b01809c105c5eaae2fbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
