@@ -77652,6 +77652,182 @@
                   "exec_name": "cros_is_battery_chargable_or_good_level",
                   "recoveries": [
                     {
+                      "name": "Recover by disabling factory settings",
+                      "docs": [
+                        "Automated process to disable factory settings."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Battery is expected on device",
+                          "docs": [
+                            "Verifies that device is expected to have battery based on DUT info."
+                          ],
+                          "exec_name": "dut_has_battery",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Battery is present on device",
+                          "docs": [
+                            "Verifies if battery present is reported as present in power supply info."
+                          ],
+                          "exec_name": "cros_is_battery_present",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Disable factory settings on the DUT",
+                          "conditions": [
+                            {
+                              "name": "Device is SSHable",
+                              "docs": [
+                                "Verify that device is reachable by SSH.",
+                                "Limited to 15 seconds."
+                              ],
+                              "exec_name": "cros_ssh",
+                              "timeout": "15s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "cros_run_command",
+                          "exec_args": [
+                            "host:dut",
+                            "command:gsctool -a -F disable"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Shutdown DUT by SSH",
+                          "conditions": [
+                            {
+                              "name": "Device is SSHable",
+                              "docs": [
+                                "Verify that device is reachable by SSH.",
+                                "Limited to 15 seconds."
+                              ],
+                              "exec_name": "cros_ssh",
+                              "timeout": "15s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "cros_run_command",
+                          "exec_args": [
+                            "host:dut",
+                            "command:shutdown -h now",
+                            "background:true"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Sleep 60 seconds",
+                          "exec_name": "sample_sleep",
+                          "exec_args": [
+                            "sleep:60"
+                          ],
+                          "timeout": "1m10s",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Set RPM OFF",
+                          "exec_name": "device_rpm_power_off",
+                          "exec_args": [
+                            "device_type:dut"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Sleep 10 seconds",
+                          "exec_name": "sample_sleep",
+                          "exec_args": [
+                            "sleep:10"
+                          ],
+                          "timeout": "11s",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Power ON DUT by servo",
+                          "docs": [
+                            "Turn DUT ON by servo and do not wait."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Is servod running",
+                              "docs": [
+                                "Verify that servo host specified in setup and servod is running."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                },
+                                {
+                                  "name": "Verify servod is responsive",
+                                  "conditions": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    }
+                                  ],
+                                  "exec_name": "servod_echo",
+                                  "exec_args": [
+                                    "ssh_check:false"
+                                  ],
+                                  "timeout": "10s",
+                                  "run_control": "ALWAYS_RUN"
+                                }
+                              ],
+                              "exec_name": "sample_pass",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_set",
+                          "exec_args": [
+                            "command:power_state",
+                            "string_value:on"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Sleep 60 seconds",
+                          "exec_name": "sample_sleep",
+                          "exec_args": [
+                            "sleep:60"
+                          ],
+                          "timeout": "1m10s",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Set RPM ON",
+                          "exec_name": "device_rpm_power_on",
+                          "exec_args": [
+                            "device_type:dut"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Set servo PD to src",
+                          "docs": [
+                            "Set servo PD to src to power the DUT.",
+                            "If servo is type-c it can switch PD to snk."
+                          ],
+                          "exec_name": "servo_set",
+                          "exec_args": [
+                            "command:servo_pd_role",
+                            "expected_string_value:src"
+                          ],
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
                       "name": "Power cycle DUT by RPM and wait",
                       "docs": [
                         "Perform RPM cycle and wait to device to boot back."
