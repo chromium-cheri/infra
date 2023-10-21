@@ -16,6 +16,24 @@
       "message": "LGTM, but can you please write up any testing you did for this CL?",
       "revId": "0af57bf7aa4df850f0f99e123e99a562c4c6dd65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579e2dff_a1568080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-21T03:43:09Z",
+      "side": 1,
+      "message": "I think this CL is duplicated\nHere is the CL (https://chromium-review.googlesource.com/c/infra/infra/+/4958245) from Prasad.",
+      "parentUuid": "9ad2ff80_8122be3e",
+      "revId": "0af57bf7aa4df850f0f99e123e99a562c4c6dd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
