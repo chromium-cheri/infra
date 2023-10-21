@@ -135073,27 +135073,6 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
-          "name": "Record type C status",
-          "docs": [
-            "Record the type C status reported by the DUT"
-          ],
-          "conditions": [
-            {
-              "name": "Device is SSHable",
-              "docs": [
-                "Verify that device is reachable by SSH.",
-                "Limited to 15 seconds."
-              ],
-              "exec_name": "cros_ssh",
-              "timeout": "15s",
-              "run_control": "ALWAYS_RUN"
-            }
-          ],
-          "exec_name": "cros_log_typec_status",
-          "allow_fail_after_recovery": true,
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
           "name": "All repair-requests resolved",
           "docs": [
             "Checks if all repair requests are resolved"
