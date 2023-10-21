@@ -677,6 +677,9 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Check if CBI is present on the DUT (most devices manufactured after 2020 should have CBI) go/cros-board-info",
 			},
+			Dependencies: []string{
+				"Is a Chromebook",
+			},
 			ExecName: "cros_cbi_is_present",
 		},
 		"Hardware write protection is disabled": {
