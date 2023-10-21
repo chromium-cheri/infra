@@ -66,7 +66,6 @@ func crosRepairCriticalActions(skipRepairFailState bool) []string {
 		"Disable verbose network logging for cellular DUTs",
 		"Verify bootId and compare",
 		"Validate chromebook X label",
-		"Record type C status",
 		"All repair-requests resolved",
 		"Reset DUT-state reason",
 		"Servo is in WORKING state",
