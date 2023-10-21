@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3297c42a_2a2c18e0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-21T16:02:22Z",
+      "side": 1,
+      "message": "please check aslo messages as they still need to  be empty.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "984d382fe3fb7b981e333c64ae024e9c87ba4686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afef4459_815ee29f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-21T16:02:22Z",
+      "side": 1,
+      "message": "please validate present of data before test. to be sure it is deleting them.",
+      "revId": "984d382fe3fb7b981e333c64ae024e9c87ba4686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b34e36_e8fc3c93",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-21T16:02:22Z",
+      "side": 1,
+      "message": "please validate present of data before test. to be sure it is deleting them.",
+      "revId": "984d382fe3fb7b981e333c64ae024e9c87ba4686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf99ef4f_45a41c20",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-21T16:02:22Z",
+      "side": 1,
+      "message": "is it something left from testing?",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "984d382fe3fb7b981e333c64ae024e9c87ba4686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
