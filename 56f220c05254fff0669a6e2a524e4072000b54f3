@@ -110,6 +110,30 @@
       },
       "revId": "56f220c05254fff0669a6e2a524e4072000b54f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77f7921_3af31b23",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-21T20:16:16Z",
+      "side": 1,
+      "message": "I set constants for 192.64.0.0 and 192.64.0.11 and explained where the second IP address comes from.",
+      "parentUuid": "54ce7e34_d52d9ee2",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "56f220c05254fff0669a6e2a524e4072000b54f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
