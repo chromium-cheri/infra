@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5718e0d_7f169b43",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-21T02:34:36Z",
+      "side": 1,
+      "message": "For testing now, we don\u0027t need to mock the client. I mock the functions that using the `client` to do the testing.",
+      "parentUuid": "2b559822_17c0950a",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2859ee58_c125c396",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
         "patchSetId": 9
