@@ -62,6 +62,30 @@
       },
       "revId": "56f220c05254fff0669a6e2a524e4072000b54f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ce7e34_d52d9ee2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-21T15:56:20Z",
+      "side": 1,
+      "message": "read from other test that 11 is firts free ip address. pllease add details to the test as explanation that we always get 11 as first free ip.",
+      "parentUuid": "2426e145_7c781a0f",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "56f220c05254fff0669a6e2a524e4072000b54f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
