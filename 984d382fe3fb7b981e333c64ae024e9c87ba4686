@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "888b3aba_9b3f45a6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-22T18:43:59Z",
+      "side": 1,
+      "message": "logChanges accept second param and can change msg field. please verify that is still nil",
+      "parentUuid": "b0fa3251_ebe42072",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "984d382fe3fb7b981e333c64ae024e9c87ba4686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afef4459_815ee29f",
         "filename": "go/src/infra/unifiedfleet/app/controller/network_updater_test.go",
         "patchSetId": 1
