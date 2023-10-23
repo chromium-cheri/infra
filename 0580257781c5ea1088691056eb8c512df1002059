@@ -39,6 +39,30 @@
       },
       "revId": "0580257781c5ea1088691056eb8c512df1002059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cde8d5_df2cb8be",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-23T19:05:03Z",
+      "side": 1,
+      "message": "that is just noop in paris. the logic is dependencies and this action is just organizer.",
+      "parentUuid": "136473ed_0ce0db09",
+      "range": {
+        "startLine": 492,
+        "startChar": 14,
+        "endLine": 492,
+        "endChar": 25
+      },
+      "revId": "0580257781c5ea1088691056eb8c512df1002059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
