@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c359081a_0d2a749d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/google/protobuf/duration.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T18:46:02Z",
+      "side": 1,
+      "message": "I think it\u0027s potentially a local setup issue. Other teams use these protos in this repo without needing local imports (and I can pull this CL, delete these files, and still run `make gen`)\n\nCan you please run and show outputs of\n- `protoc --version`\n- `which protoc`",
+      "parentUuid": "8bd58a2a_4106390b",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05866dff_f8c1ce7e",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 6
