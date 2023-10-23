@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "674b891f_12fb7812",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T01:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320ed240_f4b653aa",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "dd7bd71040221c7220a3c7995b1959d85a1a50bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef2b39ea_11139095",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7dfcce0_2e9b12d5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T01:41:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure there is actual use case for accumulate.\nit is intended to be used for thin archive for alink.",
+      "parentUuid": "ef2b39ea_11139095",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "dd7bd71040221c7220a3c7995b1959d85a1a50bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d139fd_203b8105",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-23T01:38:25Z",
       "side": 1,
       "message": "Is this debug necessary?",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 11
+      },
+      "revId": "dd7bd71040221c7220a3c7995b1959d85a1a50bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6181450_e743200f",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T01:41:22Z",
+      "side": 1,
+      "message": "useful for debugging.",
+      "parentUuid": "45d139fd_203b8105",
       "range": {
         "startLine": 219,
         "startChar": 6,
