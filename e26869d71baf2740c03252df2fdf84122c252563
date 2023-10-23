@@ -45,6 +45,23 @@
       },
       "revId": "e26869d71baf2740c03252df2fdf84122c252563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ca8850_c2c2a9e1",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-23T03:33:14Z",
+      "side": 1,
+      "message": "What happen if this step doesn\u0027t run ./protoc?",
+      "revId": "e26869d71baf2740c03252df2fdf84122c252563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
