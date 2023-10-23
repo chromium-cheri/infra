@@ -34,6 +34,24 @@
       "parentUuid": "9ad2ff80_8122be3e",
       "revId": "0af57bf7aa4df850f0f99e123e99a562c4c6dd65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae926e71_a6f2cbc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T14:46:28Z",
+      "side": 1,
+      "message": "i see. going to mark as `Abandoned`. Can you please reupload the next CL in the chain as an independent change (https://crrev.com/c/4957721/2)",
+      "parentUuid": "579e2dff_a1568080",
+      "revId": "0af57bf7aa4df850f0f99e123e99a562c4c6dd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
