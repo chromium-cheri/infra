@@ -140,6 +140,24 @@
       "message": "btw, I\u0027ll rebase it on https://chromium-review.googlesource.com/c/infra/infra/+/4957948 later.",
       "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82377b8_8b5e3ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T02:43:47Z",
+      "side": 1,
+      "message": "https://gn.googlesource.com/gn/+/main/docs/reference.md#:~:text\u003dextension.%0A%20%20%20%20%20%20%20%20Example%3A%20%22.so%22%0A%0A%20%20%20%20%7B%7B-,solibs,-%7D%7D%0A%20%20%20%20%20%20%20%20Extra%20libraries%20from\n\n\u003e {{solibs}}\n Extra libraries from shared library dependencies not specified in the\n{{inputs}}.\n\nI\u0027m not sure if I understand it accurately.\nBut ,would adding `solibs` to `inputs` in GN configs conflict with the specification?\n\nFor the use case of protoc/libc++.so, I don\u0027t think it\u0027s a problem. \nIt would be good to discuss with concrete examples in Chromium GN configs.",
+      "parentUuid": "a14af3d4_254b42d5",
+      "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
