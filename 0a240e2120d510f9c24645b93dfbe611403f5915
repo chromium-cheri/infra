@@ -16,6 +16,24 @@
       "message": "lets rename this to indicate its the *name* of the test plan and add some comment to also help users",
       "revId": "0a240e2120d510f9c24645b93dfbe611403f5915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c52d64_6dd504cd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T15:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8cc9fab_4cedd633",
+      "revId": "0a240e2120d510f9c24645b93dfbe611403f5915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
