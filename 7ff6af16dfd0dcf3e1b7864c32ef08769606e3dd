@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "238aa425_1a2ac586",
+        "filename": "go/src/infra/appengine/chrome-test-health/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-23T18:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c2bf4d_035799d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "7ff6af16dfd0dcf3e1b7864c32ef08769606e3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4b5eb4f_daa91854",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-23T16:52:37Z",
       "side": 1,
       "message": "```\nreturn request.components \u0026\u0026 request.components.length \u003e 0 ?\nfixGetSummaryCoverageByComponentResponse(resp) : \nfixGetSummaryCoverageResponse(resp)\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "7ff6af16dfd0dcf3e1b7864c32ef08769606e3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4f52a3_e969141a",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-10-23T18:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b5eb4f_daa91854",
       "range": {
         "startLine": 103,
         "startChar": 0,
