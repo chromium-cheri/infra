@@ -118,6 +118,30 @@
       },
       "revId": "30078b553354ae17880032402721612eeb962393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da0058f_4338362d",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-23T21:35:57Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "b20d39ce_7760ec0f",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "30078b553354ae17880032402721612eeb962393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
