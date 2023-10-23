@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d75f59_77d6934e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T03:28:52Z",
+      "side": 1,
+      "message": "would be good to expand this explanation, too! \n\n```suggestion\n// ExpandedInputs returns expanded inputs\n//   - Include indirect inputs, solibs from previous steps\n//   - Add the inputs from accumulate steps.\n//   - Replace the inputs from replace steps.\n//   - Exclude by ExcludeInputPatterns.\n//   etc\n```",
+      "range": {
+        "startLine": 579,
+        "startChar": 26,
+        "endLine": 579,
+        "endChar": 76
+      },
+      "revId": "e26869d71baf2740c03252df2fdf84122c252563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4045bd73_1e747583",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T03:28:52Z",
+      "side": 1,
+      "message": "Are the solibs of this step also necessary to be handled here?",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 2
+      },
+      "revId": "e26869d71baf2740c03252df2fdf84122c252563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
