@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320ed240_f4b653aa",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T01:38:25Z",
+      "side": 1,
+      "message": "This test itself doesn\u0027t test the feature of ExpendedInputs? e.g. indirect inputs\nCan you consider renaming or add a TODO to test the difference from Inputs()?",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "dd7bd71040221c7220a3c7995b1959d85a1a50bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2b39ea_11139095",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T01:38:25Z",
+      "side": 1,
+      "message": "Is there any use case for recursive accumulate? Is it worth testing it?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "dd7bd71040221c7220a3c7995b1959d85a1a50bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d139fd_203b8105",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T01:38:25Z",
+      "side": 1,
+      "message": "Is this debug necessary?",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 11
+      },
+      "revId": "dd7bd71040221c7220a3c7995b1959d85a1a50bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
