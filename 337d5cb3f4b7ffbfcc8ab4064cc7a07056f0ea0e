@@ -22,6 +22,30 @@
       },
       "revId": "337d5cb3f4b7ffbfcc8ab4064cc7a07056f0ea0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f72277_5a4af722",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-23T06:11:49Z",
+      "side": 1,
+      "message": "There are only `GetDUTDetail` and List DUT `Events/Tasks` using `swarmingService` now.\n\nFor the second question, swarming service is using `DefaultAuthOptions` to authenticate. This options is using the `token` after the user run `satlab login`",
+      "parentUuid": "2ff9aeb8_07bcf600",
+      "range": {
+        "startLine": 491,
+        "startChar": 34,
+        "endLine": 491,
+        "endChar": 52
+      },
+      "revId": "337d5cb3f4b7ffbfcc8ab4064cc7a07056f0ea0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
