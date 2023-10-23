@@ -354,8 +354,13 @@ func goModDownload(ctx context.Context, spec *buildSpec, stepName, dir string) (
 				return fmt.Errorf("error decoding JSON object from go mod download -json: %w\n", err)
 			}
 			if strings.Contains(m.Error, "dial tcp") && strings.HasSuffix(m.Error, ": i/o timeout") {
-				// An I/O timeout error to the Go module proxy is deemed to be an infrastructure failure.
+				// An I/O timeout error to a Go module proxy is deemed to be an infrastructure failure.
 				// See https://ci.chromium.org/b/8772399708036918561 for an example.
+				infra = true
+				break
+			} else if strings.HasSuffix(m.Error, ": EOF") {
+				// An EOF error from a Go module proxy is deemed to be an infrastructure failure.
+				// See go.dev/issue/63684 and https://ci.chromium.org/b/8766452547270027457 for an example.
 				infra = true
 				break
 			}
