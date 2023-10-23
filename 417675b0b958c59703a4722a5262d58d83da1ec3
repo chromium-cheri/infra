@@ -34,6 +34,24 @@
       "parentUuid": "18b20244_49511dc7",
       "revId": "417675b0b958c59703a4722a5262d58d83da1ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40760d89_f597247b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-10-23T01:46:27Z",
+      "side": 1,
+      "message": "Monday Sounds good to me. I tried shivas and verified that the fix works.\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/labpack_runner/repair-latest/b8766486195205593249/overview",
+      "parentUuid": "01685afd_0fa58c4e",
+      "revId": "417675b0b958c59703a4722a5262d58d83da1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
