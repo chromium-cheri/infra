@@ -22,6 +22,47 @@
       },
       "revId": "c6f71e81904f4ed90bb081ca80dcc628aa11bb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6a2a00_57c01720",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T06:19:07Z",
+      "side": 1,
+      "message": "yeah. step depending on gen/foo.stamp can assume foo.h and foo.cc are ready to use, since there were updated at the same time of gen/foo.stamp.\n\nsome examples\n\nbuild gen/ash/components/arc/input_overlay/resources/resources_grit.d.stamp gen/components/arc/grit/input_overlay_resources.h gen/components/arc/input_overlay_resources.pak gen/components/arc/input_overlay_resources.pak.info: __ash_components_arc_input_overlay_resources_resources_grit___build_toolchain_linux_clang_x64__rule ...\n\nbuild gen/base/tracing/protos/chrome_track_event.pbzero.h gen/base/tracing/protos/chrome_track_event.pbzero.cc: __base_tracing_protos_chrome_track_event_zero_gen___build_toolchain_linux_clang_x64__rule  ...\n\nbuild browser_tests.pak browser_tests.pak.info: __chrome_browser_tests_pak___build_toolchain_linux_clang_x64__rule  ...",
+      "parentUuid": "cc7f40e7_d9b006ad",
+      "range": {
+        "startLine": 152,
+        "startChar": 47,
+        "endLine": 152,
+        "endChar": 142
+      },
+      "revId": "c6f71e81904f4ed90bb081ca80dcc628aa11bb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e596775f_f1f16f04",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T06:19:07Z",
+      "side": 1,
+      "message": "`\u0027indirect_inputs\u0027 first and` -\u003e `first.`\n \n ?",
+      "revId": "c6f71e81904f4ed90bb081ca80dcc628aa11bb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
