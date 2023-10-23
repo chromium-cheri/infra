@@ -230,6 +230,24 @@
       "parentUuid": "4ea282e1_267cb6fb",
       "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6864f20f_f3f07629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T03:59:10Z",
+      "side": 1,
+      "message": "Ah, for solink/link, reading solibs is enough because GN already expands solibs.  \nThis logic is only for protoc or something built and executed in a build.",
+      "parentUuid": "d356631f_ce1b5cdb",
+      "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
