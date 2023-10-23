@@ -12,6 +12,7 @@ import (
 	"os"
 	"path"
 	"strconv"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/storage"
@@ -78,7 +79,7 @@ func (c *Run) TriggerRun(ctx context.Context) (string, error) {
 
 func (c *Run) createCTPBuilder(ctx context.Context) (*builder.CTPBuilder, error) {
 	// Create TestPlan for suite or test
-	tp, err := c.createTestPlan()
+	tp, tags, err := c.createTestPlan()
 	if err != nil {
 		return nil, err
 	}
@@ -108,16 +109,17 @@ func (c *Run) createCTPBuilder(ctx context.Context) (*builder.CTPBuilder, error)
 		c.Image = fmt.Sprintf("%s-release/R%s-%s", c.Board, c.Milestone, c.Build)
 	}
 	bbClient := &builder.CTPBuilder{
-		Image:       c.Image,
-		Board:       c.Board,
-		Model:       c.Model,
-		Pool:        c.Pool,
-		CFT:         c.CFT,
-		TestPlan:    tp,
-		BuilderID:   builderId,
-		Dimensions:  dims,
-		ImageBucket: site.GetGCSImageBucket(),
-		AuthOptions: &site.DefaultAuthOptions,
+		Image:               c.Image,
+		Board:               c.Board,
+		Model:               c.Model,
+		Pool:                c.Pool,
+		CFT:                 c.CFT,
+		TestPlan:            tp,
+		BuilderID:           builderId,
+		Dimensions:          dims,
+		ImageBucket:         site.GetGCSImageBucket(),
+		AuthOptions:         &site.DefaultAuthOptions,
+		TestRunnerBuildTags: tags,
 		// TRV2:        true,
 	}
 
@@ -147,9 +149,10 @@ func (c *Run) triggerRunWithClients(ctx context.Context, moblabClient MoblabClie
 	return link, nil
 }
 
-func (c *Run) createTestPlan() (*test_platform.Request_TestPlan, error) {
+func (c *Run) createTestPlan() (*test_platform.Request_TestPlan, map[string]string, error) {
 	var tp *test_platform.Request_TestPlan
 	var err error
+	tags := make(map[string]string)
 
 	if c.Suite != "" {
 		tp = builder.TestPlanForSuites([]string{c.Suite})
@@ -158,23 +161,25 @@ func (c *Run) createTestPlan() (*test_platform.Request_TestPlan, error) {
 	} else if c.Testplan != "" {
 		fmt.Printf("Fetching testplan...\n")
 		var w bytes.Buffer
+		tags["test-plan-id"] = strings.Split(c.Testplan, ".")[0]
 		path, err := downloadTestPlan(&w, site.GetGCSImageBucket(), c.Testplan)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		tp, err = readTestPlan(path)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	} else if c.TestplanLocal != "" {
+		tags["test-plan-id"] = strings.Split(c.TestplanLocal, ".")[0]
 		tp, err = readTestPlan(c.TestplanLocal)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		fmt.Printf("Running local testplan...\n")
 	}
 
-	return tp, nil
+	return tp, tags, nil
 }
 
 // StageImageToBucket stages the specified Chrome OS image to the user GCS bucket
