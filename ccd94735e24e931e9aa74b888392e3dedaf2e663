@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1675478_584866a2",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T16:52:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "323bb46e_1904b74a",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8694319e_77b3da62",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "The isComponent var check is replaceable by component length check for sure. I would still want to keep these fix functions separate as in fixGetSummaryCoverageResponse we\u0027re directly adding the nodes to the returnable node list and in fixGetSummaryCoverageByComponentResponse we\u0027re doing some pre-computation before adding them.\n\nI tried to make it concise but it made the fix function bigger (and harder to understand) as we essentially need an if/else to put both the logics in their entirety.\n\nMoreover, there\u0027s definitely a possibility that there might be changes to the tree generated for component list so it would make the function even harder to understand.",
       "parentUuid": "92a7211b_7bdeb0be",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 1
+      },
+      "revId": "ccd94735e24e931e9aa74b888392e3dedaf2e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b97a6a_df3a508c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T16:52:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4e934a5_4bb8d18f",
       "range": {
         "startLine": 211,
         "startChar": 0,
