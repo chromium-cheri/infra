@@ -19,7 +19,7 @@ from common.model.crash_config import CrashConfig
 from common.model.fracas_crash_analysis import FracasCrashAnalysis
 from gae_libs import appengine_util
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
-from gae_libs.handlers.base_handler import Permission
+from app.common.base_handler import Permission
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.iterator import Iterate
 from libs import time_util
