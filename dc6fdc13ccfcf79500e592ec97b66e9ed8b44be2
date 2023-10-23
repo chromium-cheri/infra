@@ -87,6 +87,40 @@
       "message": "Testing https://crrev.com/c/4930319 isn\u0027t a blocker of this CL. \nPTAL.",
       "revId": "dc6fdc13ccfcf79500e592ec97b66e9ed8b44be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420e4b30_43c03666",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T08:32:37Z",
+      "side": 1,
+      "message": "if remote executed {\n  updateHashFS from remote metadata\n} else {\n  UpdateFromLocal\n}\n?",
+      "revId": "dc6fdc13ccfcf79500e592ec97b66e9ed8b44be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89961ab_5881ac03",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T08:32:37Z",
+      "side": 1,
+      "message": "no need to return here?",
+      "revId": "dc6fdc13ccfcf79500e592ec97b66e9ed8b44be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
