@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d0c196b_a3bc11e5",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-10-23T21:39:07Z",
+      "side": 1,
+      "message": "Actually it does work (https://stackoverflow.com/questions/66453658/how-to-nest-jest-tests). you just need:\n\n```\ndescribe(\u0027merges footer correctly\u0027, () \u003d\u003e {\n  const metrics \u003d ...\n  const state \u003d ...\n  const tests \u003d ...\n  it(\u0027with footer\u0027, () \u003d\u003e {\n    const merged \u003d dataReducer(state, ...);\n    expect(merged[0].footer).toBeDefined();\n  });\n  it(\u0027without footer\u0027, () \u003d\u003e {\n    const merged \u003d dataReducer(state, ...);\n    expect(merged[0].footer).toBeUndefined();\n  });\n});\n```",
+      "parentUuid": "d89a979c_fccdf279",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c998caa9_30eb84eb",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
         "patchSetId": 13
