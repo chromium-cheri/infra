@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe804d9_617371de",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T04:06:48Z",
+      "side": 1,
+      "message": "```suggestion\nfunc TestExpandedInputs_no_expansion(t *testing.T) {\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "7547cea6a5c5b95ecfd04c21c046b4b7f3376319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3979460_daf2a580",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T04:06:48Z",
+      "side": 1,
+      "message": "Oh, target4.h is also included, although only target4.m is in the dependency chain. \nIs this intended?",
+      "range": {
+        "startLine": 464,
+        "startChar": 94,
+        "endLine": 464,
+        "endChar": 103
+      },
+      "revId": "7547cea6a5c5b95ecfd04c21c046b4b7f3376319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
