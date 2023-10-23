@@ -63,6 +63,24 @@
       "message": "`\u0027indirect_inputs\u0027 first and` -\u003e `first.`\n \n ?",
       "revId": "c6f71e81904f4ed90bb081ca80dcc628aa11bb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77e4299_8b15ec21",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T06:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e596775f_f1f16f04",
+      "revId": "c6f71e81904f4ed90bb081ca80dcc628aa11bb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
