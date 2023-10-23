@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17da92ec_a6acf394",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T14:38:49Z",
+      "side": 1,
+      "message": "i think we should be consistent with how we take input about a single DUT (so always either take addresses or always take hostnames). using the API is going to be confusing otherwise because i will have different ways to input DUTs (some methods it uses hostname, some methods it uses address)\n\nnot high priority, but if we make this change we should make this change in all RPCs",
+      "revId": "3cdbc5afd42f3622cee4025e1605cc3ea80d00b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1956648e_c742b3da",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T14:38:49Z",
+      "side": 1,
+      "message": "nit: rm comment- that field number doesn\u0027t matter anymore, so the explanation just adds clutter",
+      "revId": "3cdbc5afd42f3622cee4025e1605cc3ea80d00b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3539385_0ac1f840",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T14:38:49Z",
+      "side": 1,
+      "message": "can we remove this from the test now?",
+      "revId": "3cdbc5afd42f3622cee4025e1605cc3ea80d00b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
