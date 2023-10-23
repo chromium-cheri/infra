@@ -25,6 +25,17 @@ var errDepsLog = errors.New("failed to exec with deps log")
 // - Before each remote exec, it checks remote cache before running.
 // - The fallbacks can be disabled via experiment flags.
 func (b *Builder) runRemote(ctx context.Context, step *Step) error {
+	if int(b.progress.numLocal.Load()) < b.fastLocalSema.Capacity() {
+		if ctx, done, err := b.fastLocalSema.TryAcquire(ctx); err == nil {
+			var err error
+			defer func() { done(err) }()
+			clog.Infof(ctx, "fast local %s", step.cmd.Desc)
+			// TODO: check cache if input age is old enough.
+			// TODO: detach remote for future cache hit.
+			err = b.execLocal(ctx, step)
+			return err
+		}
+	}
 	if fastStep, ok := fastDepsCmd(ctx, b, step); ok {
 		err := b.tryFastStep(ctx, step, fastStep)
 		if !errors.Is(err, errDepsLog) {
