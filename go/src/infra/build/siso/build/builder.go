@@ -151,6 +151,8 @@ type Builder struct {
 
 	rewrapSema *semaphore.Semaphore
 
+	fastLocalSema *semaphore.Semaphore
+
 	remoteSema        *semaphore.Semaphore
 	remoteExec        *remoteexec.RemoteExec
 	reCacheEnableRead bool
@@ -269,6 +271,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		localSema:         semaphore.New("localexec", opts.Limits.Local),
 		localExec:         le,
 		rewrapSema:        semaphore.New("rewrap", opts.Limits.REWrap),
+		fastLocalSema:     semaphore.New("fastlcoal", opts.Limits.FastLocal),
 		remoteSema:        semaphore.New("remoteexec", opts.Limits.Remote),
 		remoteExec:        re,
 		reCacheEnableRead: opts.RECacheEnableRead,
