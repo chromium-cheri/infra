@@ -196,6 +196,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a94f1ac_eb0c61df",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-23T15:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5718e0d_7f169b43",
+      "revId": "0ddbf476598ef580b661801cbba0b9a1b3141c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2859ee58_c125c396",
