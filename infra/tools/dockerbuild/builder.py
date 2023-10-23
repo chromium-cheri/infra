@@ -521,7 +521,7 @@ def BuildPackageFromSource(system,
       env_prefix = []
 
       # Install the given package and return the path to it.
-      def install_pkg(pkg, plat, build_dir=build_dir):
+      def install_pkg(pkg, version, plat, build_dir=build_dir):
         pkg_name = '%s/%s' % (pkg, plat)
         pkg_dir = os.path.join(build_dir, '%s_%s_cipd' % (pkg, plat))
         system.cipd.init(pkg_dir)
@@ -532,7 +532,7 @@ def BuildPackageFromSource(system,
         tpp_include_dirs = []
         tpp_lib_dirs = []
         for pkg, version in tpp_libs:
-          pkg_dir = install_pkg(pkg, wheel.plat.cipd_platform)
+          pkg_dir = install_pkg(pkg, version, wheel.plat.cipd_platform)
           tpp_include_dirs.append(os.path.join(pkg_dir, 'include'))
           tpp_lib_dirs.append(os.path.join(pkg_dir, 'lib'))
           # Prepend the bin/ directory of each package to PATH.

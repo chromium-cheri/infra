@@ -242,6 +242,9 @@ def _NumPyEnv(w):
   if w.plat.name.startswith('windows-x86'):
     # Disable trying to build 64-bit code.
     env['NUMPY_CPU_DISPATCH'] = 'none'
+  if w.plat.name.startswith('mac'):
+    # Point to openblas. This path name must match the logic in builder.py.
+    env['OPENBLAS'] = 'infra/3pp/static_libs/openblas_' + w.plat.name + '_cipd'
   return env
 
 
@@ -812,7 +815,7 @@ SPECS.update({
             tpp_libs=_NumPyTppLibs(),
             env_cb=_NumPyEnv,
             patches=('cpu-dispatch',),
-            patch_version='chromium.1',
+            patch_version='chromium.2',
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
