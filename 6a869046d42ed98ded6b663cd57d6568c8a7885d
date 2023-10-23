@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4bb1ed_4ddfe41c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T18:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24dffba0_ace0aa4d",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bef5b71_4c23a8b2",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-20T23:02:13Z",
       "side": 1,
       "message": "I believe with jest you can nest testing, so this works and is more compact:\n```\nit(\u0027merges footer correctly\u0027, () \u003d\u003e {\n  const metrics \u003d ...\n  const state \u003d ...\n  const tests \u003d ...\n  it(\u0027with footer\u0027, () \u003d\u003e {\n    const merged \u003d dataReducer(state, ...);\n    expect(merged[0].footer).toBeDefined();\n  });\n  it(\u0027without footer\u0027, () \u003d\u003e {\n    const merged \u003d dataReducer(state, ...);\n    expect(merged[0].footer).toBeUndefined();\n  });\n});\n```",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89a979c_fccdf279",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T18:04:18Z",
+      "side": 1,
+      "message": "```\n ● merge_test action › merge footer correctly\n\n    Tests cannot be nested. Test \"without footer\" cannot run because it is nested within \"merge footer correctly\".\n```\nHmmm, don\u0027t think we can.",
+      "parentUuid": "7bef5b71_4c23a8b2",
       "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa625257_960b797b",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T18:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c998caa9_30eb84eb",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc9aa3a_908d54cd",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T18:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06563f11_4ae50fdc",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ca526a_31c5b99e",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-10-20T23:02:13Z",
       "side": 1,
       "message": "I think this should be `Number.NaN` not `\u0027NaN\u0027`",
+      "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd73ff7_bcd44ef0",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/utils/formatUtils.test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-23T18:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ca526a_31c5b99e",
       "revId": "6a869046d42ed98ded6b663cd57d6568c8a7885d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
