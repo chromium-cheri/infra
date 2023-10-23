@@ -22,6 +22,30 @@
       },
       "revId": "30078b553354ae17880032402721612eeb962393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96337712_8a9c9f2c",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-23T18:55:52Z",
+      "side": 1,
+      "message": "Included in the commit message:\n\n\u003e a distinct error that should not happen due to a bad code change being tested\n\nI\u0027ll put emphasis on \"should\". That is, right now I can\u0027t think of any way to trigger an \"EOF\" error from a module proxy with just bad go.mod content alone. If a module doesn\u0027t exist upstream, the error would be something that includes \"404 Not Found\", and so on. I think the chances of running into false positives due to this (i.e., real test failures being incorrectly marked as infra test failures) are quite low, but we\u0027ll know this needs fixing if it happens.",
+      "parentUuid": "1ae870fe_3bdcd657",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "30078b553354ae17880032402721612eeb962393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
