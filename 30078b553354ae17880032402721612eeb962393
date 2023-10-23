@@ -46,6 +46,30 @@
       },
       "revId": "30078b553354ae17880032402721612eeb962393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4fd266_e7c6a86a",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-10-23T19:08:29Z",
+      "side": 1,
+      "message": "ah sorry, my concern is not false positives with the change you\u0027re making, I\u0027m wondering if goModDownload should just _always_ be an infra step (not conditional on what the content of the error is). it might be a falsely categorized as an infra failure if it\u0027s a bug in the `go` command, but perhaps that\u0027s acceptable? I\u0027m not sure we can perfectly track what might be a bug and what might not, but since this only happens on subrepos, it doesn\u0027t seem unreasonable for subrepo owners to think of _any_ failure in the Go command as an infra failure, and not a failure in their change (as, e.g. luci-go tests would). the toolchain kinda becomes part of the infra. I dunno.\n\n... or maybe we are talking about the same thing and I\u0027m misunderstanding. apologies if so.",
+      "parentUuid": "96337712_8a9c9f2c",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "30078b553354ae17880032402721612eeb962393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
