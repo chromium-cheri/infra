@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2852232f_68fde68c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T03:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d75f59_77d6934e",
+      "range": {
+        "startLine": 579,
+        "startChar": 26,
+        "endLine": 579,
+        "endChar": 76
+      },
+      "revId": "e26869d71baf2740c03252df2fdf84122c252563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4045bd73_1e747583",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88e4eb9_2b446c03",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T03:41:05Z",
+      "side": 1,
+      "message": "I think so.\n\n${solibs} is appeared on command line of rule link, so linker invoked via gcc_link_warpper.py will read it.",
+      "parentUuid": "4045bd73_1e747583",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 2
+      },
+      "revId": "e26869d71baf2740c03252df2fdf84122c252563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ca8850_c2c2a9e1",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-10-23T03:33:14Z",
       "side": 1,
       "message": "What happen if this step doesn\u0027t run ./protoc?",
+      "revId": "e26869d71baf2740c03252df2fdf84122c252563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16268a4c_2458cacf",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T03:41:05Z",
+      "side": 1,
+      "message": "maybe, it doesn\u0027t need to ./protoc, so we should remove the dependency.\n\nwhen just read ./protoc (rare case?), it will have libc++.so as input too, but it might not be so bad as when libc++.so changes, protoc is also changed too, so not so bad for cache hit.",
+      "parentUuid": "a6ca8850_c2c2a9e1",
       "revId": "e26869d71baf2740c03252df2fdf84122c252563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
