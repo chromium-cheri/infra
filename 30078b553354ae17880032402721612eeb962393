@@ -70,6 +70,30 @@
       },
       "revId": "30078b553354ae17880032402721612eeb962393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c10867_6e3a3ce8",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-10-23T21:31:47Z",
+      "side": 1,
+      "message": "Ah, whoops, I misread the original question.\n\n\u003e I\u0027m wondering if goModDownload should just always be an infra step (not conditional on what the content of the error is). it might be a falsely categorized as an infra failure if it\u0027s a bug in the go command, but perhaps that\u0027s acceptable? [...]\n\nThat was exactly golangbuild\u0027s behavior prior to crrev.com/c/4806505, and I agree it was fine. That CL changed to this behavior in an attempt to slightly improve error reporting that users see, and to resolve the TODO comment:\n\n```\n// TODO: See if errors due to adding a broken or unavailable\n// module can be detected and correctly reported as non-infra somehow.\n```\n\nIt is indeed also possible to assume infra failure in fetchDependencies by default, and maintain exceptions when it\u0027s not. Either way, it\u0027s up to us how to balance how much special cases we maintain vs the quality of reporting. Since we already picked something and it seems to be working fine as is so far, I don\u0027t plan to proactively change it in this CL, but I agree that it\u0027s fine to do that if desired later on for the reasons you described. This CL is mostly meant as a small and safe improvement to the current approach—I didn\u0027t think super hard about it.\n\nI\u0027ve added a comment so this is captured in the function code too.",
+      "parentUuid": "da4fd266_e7c6a86a",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "30078b553354ae17880032402721612eeb962393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
