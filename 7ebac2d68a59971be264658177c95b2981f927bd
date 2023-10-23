@@ -16,6 +16,24 @@
       "message": "jfyi, there is no auto-deployment for Arquebus.",
       "revId": "7ebac2d68a59971be264658177c95b2981f927bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34675853_f0d26b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-10-23T17:42:58Z",
+      "side": 1,
+      "message": "yep. I\u0027ll deploy by hand after this is landed.",
+      "parentUuid": "344646ff_abab5215",
+      "revId": "7ebac2d68a59971be264658177c95b2981f927bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
