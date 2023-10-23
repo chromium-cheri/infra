@@ -22,6 +22,30 @@
       },
       "revId": "dc6fdc13ccfcf79500e592ec97b66e9ed8b44be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68fe46e_ee7e04b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T08:18:05Z",
+      "side": 1,
+      "message": "Hmm, it depends on Reproxy\u0027s behavior. So tests are not meaningful without running Reproxy.",
+      "parentUuid": "d5eee475_7661b3b7",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "dc6fdc13ccfcf79500e592ec97b66e9ed8b44be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
