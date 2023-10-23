@@ -94,6 +94,30 @@
       },
       "revId": "30078b553354ae17880032402721612eeb962393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20d39ce_7760ec0f",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-10-23T21:34:06Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly either way, I forgot it was the other way at some point, haha. btw feel free to submit, I didn\u0027t mean to hold you up.\n\nthanks for adding the context. LGTM.",
+      "parentUuid": "00c10867_6e3a3ce8",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "30078b553354ae17880032402721612eeb962393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
