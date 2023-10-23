@@ -5,10 +5,9 @@
 from collections import OrderedDict
 
 from analysis.type_enums import CrashClient
+from common.base_handler import Permission
 from common.model.clusterfuzz_analysis import ClusterfuzzAnalysis
 from frontend.handlers.dashboard import DashBoard
-from gae_libs.handlers.base_handler import Permission
-
 
 class ClusterfuzzDashBoard(DashBoard):
   PERMISSION_LEVEL = Permission.ADMIN
