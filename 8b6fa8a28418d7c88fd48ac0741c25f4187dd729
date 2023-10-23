@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788c38de_01c823bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T02:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b370901b_c949b017",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "8b6fa8a28418d7c88fd48ac0741c25f4187dd729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52eb46f_c4f4e432",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-10-23T02:27:33Z",
       "side": 1,
       "message": "It would be useful to leave a reference to GN document.\n\nhttps://gn.googlesource.com/gn/+/main/docs/reference.md#:~:text\u003dextension.%0A%20%20%20%20%20%20%20%20Example%3A%20%22.so%22%0A%0A%20%20%20%20%7B%7B-,solibs,-%7D%7D%0A%20%20%20%20%20%20%20%20Extra%20libraries%20from",
+      "revId": "8b6fa8a28418d7c88fd48ac0741c25f4187dd729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b231a5_d3ad0a8f",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-23T02:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52eb46f_c4f4e432",
       "revId": "8b6fa8a28418d7c88fd48ac0741c25f4187dd729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
