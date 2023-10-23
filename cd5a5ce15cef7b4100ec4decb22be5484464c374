@@ -194,6 +194,24 @@
       "parentUuid": "4c676c37_95570a61",
       "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea282e1_267cb6fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-23T03:14:06Z",
+      "side": 1,
+      "message": "Yeah, I think I understand the protoc case. The steps that execute protoc needs the solibs. \n\nAre there any use cases where **unused** inputs are added by the logic? \n\nIn the following case,\nwould solink that depends on `./libbase.so` also adds all libase\u0027s solibs to the remote inputs?\nOr this isn\u0027t the case because `./libbase.so` isn\u0027t arg0?\n\n```\nbuild ./libbase.so ./libbase.so.TOC: solink ...\n  solibs \u003d ./libthird_party_abseil-cpp_absl.so ./libthird_party_boringssl.so ./libthird_party_perfetto_libperfetto.so ./libthird_party_icu_icui18n.so ./libbase_allocator_partition_allocator_src_partition_alloc.so ./libicuuc.so ./libc++.so\n  \nbuild ./libcomponents_apdu.so,./libcomponents_apdu.so.TOC: solink ...\n  solibs \u003d ./libbase.so ./libbase_allocator_partition_allocator_src_partition_alloc.so ./libthird_party_abseil-cpp_absl.so ./libthird_party_boringssl.so ./libthird_party_perfetto_libperfetto.so ./libc++.so\n```",
+      "parentUuid": "4c676c37_95570a61",
+      "revId": "cd5a5ce15cef7b4100ec4decb22be5484464c374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
