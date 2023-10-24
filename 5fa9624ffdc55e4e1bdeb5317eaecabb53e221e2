@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddebca0_2026535a",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-24T03:19:58Z",
+      "side": 1,
+      "message": "nit: Optional[Callable[[str, Dict[str, str]], None]]",
+      "revId": "5fa9624ffdc55e4e1bdeb5317eaecabb53e221e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a284f4cc_e1c5e36f",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-24T03:19:58Z",
+      "side": 1,
+      "message": "Same above.",
+      "revId": "5fa9624ffdc55e4e1bdeb5317eaecabb53e221e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
