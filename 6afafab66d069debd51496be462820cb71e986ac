@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f63f14_37ec9010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-24T05:22:10Z",
+      "side": 1,
+      "message": "lgtm, but I would like to differ to Eli if has any comments.",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0f928e_64d61829",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-24T05:22:10Z",
+      "side": 1,
+      "message": "What will be behavior on the UI if we don\u0027t get board or model info from the DUT\nWill there be any banner or notification?\nDUT shouldn\u0027t be allowed to enroll without board or model information.",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 15
+      },
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
