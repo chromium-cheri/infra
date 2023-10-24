@@ -16,6 +16,24 @@
       "message": "I think keeping the patch version should be fine?",
       "revId": "27c2324becafb0961d67581fc6e101d2b44c798f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c57fe03_283dc09c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-10-24T04:01:43Z",
+      "side": 1,
+      "message": "Yes, I think so, as it doesn\u0027t affect the built package.",
+      "parentUuid": "f297ed69_1c0e1433",
+      "revId": "27c2324becafb0961d67581fc6e101d2b44c798f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
