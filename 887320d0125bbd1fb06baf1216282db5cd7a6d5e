@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230693ce_8b6d6eaf",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:14:52Z",
+      "side": 1,
+      "message": "\u003e Error return value of `hashFS.Close` is not checked\n\nDone",
+      "parentUuid": "49a43277_289adc6b",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8966040_8fe4a37a",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:14:52Z",
+      "side": 1,
+      "message": "\u003e Error return value of `hashFS.Close` is not checked\n\nDone",
+      "parentUuid": "a5dcf6bd_c5bf5a40",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
