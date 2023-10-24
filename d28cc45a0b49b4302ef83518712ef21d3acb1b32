@@ -63,6 +63,30 @@
       },
       "revId": "d28cc45a0b49b4302ef83518712ef21d3acb1b32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7524416_07b3306a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-24T22:03:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95350120_c9bf4f4a",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 26
+      },
+      "revId": "d28cc45a0b49b4302ef83518712ef21d3acb1b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
