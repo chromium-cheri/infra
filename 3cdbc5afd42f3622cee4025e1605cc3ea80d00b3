@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ebef1c3_ff860667",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-24T01:35:16Z",
+      "side": 1,
+      "message": "I can make the change in other CLs.",
+      "parentUuid": "7261ba49_953d2480",
+      "revId": "3cdbc5afd42f3622cee4025e1605cc3ea80d00b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1956648e_c742b3da",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 2
