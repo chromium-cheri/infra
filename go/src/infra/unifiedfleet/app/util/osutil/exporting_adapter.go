@@ -365,6 +365,8 @@ func setModemInfo(l *inventory.SchedulableLabels, m *chromeosLab.ModemInfo) {
 		t = inventory.ModemType_MODEM_TYPE_FIBOCOMM_L850GL
 	case chromeosLab.ModemType_MODEM_TYPE_NL668:
 		t = inventory.ModemType_MODEM_TYPE_NL668
+	case chromeosLab.ModemType_MODEM_TYPE_EM060:
+		t = inventory.ModemType_MODEM_TYPE_EM060
 	default:
 		t = inventory.ModemType_MODEM_TYPE_UNSPECIFIED
 	}
