@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebe544be_4900e7ab",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/google/protobuf/duration.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-24T23:55:49Z",
+      "side": 1,
+      "message": "Sorry, In our development environment, we don\u0027t have `gclient` command because we just use `Ubuntu` and then git clone the repo.\n\nMaybe the best way here, I suppose we have all these files in your env. So I can just remove the proto files under google protobuf.",
+      "parentUuid": "4625a070_34a23b20",
+      "revId": "72eb32dd842184253d334f4ca45aa9da18e58907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05866dff_f8c1ce7e",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 6
