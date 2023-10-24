@@ -16,6 +16,29 @@
       "message": "@boris.lok@cienet.corp-partner.google.com - seems like a merge conflict, pls update and we can submit",
       "revId": "51466bbc330e647c530d273644b05ed82a3a19b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd57d37b_37a8b6e5",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-24T23:27:52Z",
+      "side": 1,
+      "message": "change it to gsc_serial and String",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 18
+      },
+      "revId": "51466bbc330e647c530d273644b05ed82a3a19b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

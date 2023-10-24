@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c83b00c_9ddb1a2e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-24T23:27:52Z",
+      "side": 0,
+      "message": "Why this deletion?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "4db7abff7b5226a9f58f18e49375feac39f272f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
