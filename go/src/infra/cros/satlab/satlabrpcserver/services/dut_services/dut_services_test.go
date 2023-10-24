@@ -22,10 +22,20 @@ import (
 	"infra/cros/satlab/satlabrpcserver/fake"
 	"infra/cros/satlab/satlabrpcserver/models"
 	"infra/cros/satlab/satlabrpcserver/utils/connector"
-	"infra/cros/satlab/satlabrpcserver/utils/constants"
 
 	cssh "golang.org/x/crypto/ssh"
 )
+
+func createSSHConfig(password string) cssh.ClientConfig {
+	return cssh.ClientConfig{
+		User: "fake_user",
+		Auth: []cssh.AuthMethod{
+			cssh.Password(password),
+		},
+		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
+		Timeout:         time.Second * 20,
+	}
+}
 
 func createFakeSSHServer(t *testing.T, cmdResult string) *fake.SSHServer {
 	server, err := fake.NewFakeServer(func(session ssh.Session) {
@@ -70,14 +80,7 @@ func TestRunCommandOnIpShouldWork(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
 
-	config := cssh.ClientConfig{
-		User: "fake_user",
-		Auth: []cssh.AuthMethod{
-			cssh.Password(fake.Password),
-		},
-		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         constants.SSHConnectionTimeout,
-	}
+	config := createSSHConfig(fake.Password)
 
 	dutServices := DUTServicesImpl{
 		config: config,
@@ -106,14 +109,7 @@ func TestRunCommandOnIpsShouldWork(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
 
-	config := cssh.ClientConfig{
-		User: "fake_user",
-		Auth: []cssh.AuthMethod{
-			cssh.Password(fake.Password),
-		},
-		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         constants.SSHConnectionTimeout,
-	}
+	config := createSSHConfig(fake.Password)
 
 	dutServices := DUTServicesImpl{
 		config: config,
@@ -226,14 +222,7 @@ func TestGetConnectedIPsShouldWork(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
 
-	config := cssh.ClientConfig{
-		User: "fake_user",
-		Auth: []cssh.AuthMethod{
-			cssh.Password(fake.Password),
-		},
-		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         constants.SSHConnectionTimeout,
-	}
+	config := createSSHConfig(fake.Password)
 
 	dutServices := DUTServicesImpl{
 		config: config,
@@ -275,14 +264,7 @@ func TestGetConnectedIPsShouldFail(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
 
-	config := cssh.ClientConfig{
-		User: "fake_user",
-		Auth: []cssh.AuthMethod{
-			cssh.Password(fake.Password),
-		},
-		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         constants.SSHConnectionTimeout,
-	}
+	config := createSSHConfig(fake.Password)
 
 	dutServices := DUTServicesImpl{
 		config: config,
@@ -301,5 +283,91 @@ func TestGetConnectedIPsShouldFail(t *testing.T) {
 
 	if len(res) > 0 {
 		t.Errorf("Expected empty result, but got: %v", res)
+	}
+}
+
+func Test_GetBoard(t *testing.T) {
+	expectedResponse := "CHROMEOS_RELEASE_BOARD=brya"
+	server := createFakeSSHServer(t, expectedResponse)
+
+	t.Cleanup(func() {
+		if server != nil {
+			err := server.Close()
+			// We can't do anything here
+			// when closing the fake ssh server error.
+			// Instead, we can log the error message.
+			if err != nil {
+				log.Printf("Can't close the fake server")
+				return
+			}
+		}
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+
+	config := createSSHConfig(fake.Password)
+
+	dutServices := DUTServicesImpl{
+		config: config,
+		// if server is running, it should listen to some tcp
+		// so the pattern should be "xxx.xxx.xxx.xxx:xx".
+		// we can split the string into two part
+		port:            strings.Split(server.GetAddr(), ":")[1],
+		clientConnector: connector.New(0, time.Second),
+		commandExecutor: getConnectIPsHelper(),
+	}
+
+	res, err := dutServices.GetBoard(ctx, "127.0.0.1")
+	if err != nil {
+		t.Errorf("Expected should succes, but got an error: %v\n", err)
+	}
+	expected := "brya"
+
+	if res != expected {
+		t.Errorf("expected: %v, got: %v\n", expected, res)
+	}
+}
+
+func Test_GetModel(t *testing.T) {
+	expectedResponse := "model"
+	server := createFakeSSHServer(t, expectedResponse)
+
+	t.Cleanup(func() {
+		if server != nil {
+			err := server.Close()
+			// We can't do anything here
+			// when closing the fake ssh server error.
+			// Instead, we can log the error message.
+			if err != nil {
+				log.Printf("Can't close the fake server")
+				return
+			}
+		}
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+
+	config := createSSHConfig(fake.Password)
+
+	dutServices := DUTServicesImpl{
+		config: config,
+		// if server is running, it should listen to some tcp
+		// so the pattern should be "xxx.xxx.xxx.xxx:xx".
+		// we can split the string into two part
+		port:            strings.Split(server.GetAddr(), ":")[1],
+		clientConnector: connector.New(0, time.Second),
+		commandExecutor: getConnectIPsHelper(),
+	}
+
+	res, err := dutServices.GetModel(ctx, "127.0.0.1")
+	if err != nil {
+		t.Errorf("Expected should succes, but got an error: %v\n", err)
+	}
+	expected := "model"
+
+	if res != expected {
+		t.Errorf("expected: %v, got: %v\n", expected, res)
 	}
 }
