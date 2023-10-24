@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93bbec6_91caa68f",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-10-24T05:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ddebca0_2026535a",
+      "revId": "5fa9624ffdc55e4e1bdeb5317eaecabb53e221e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a284f4cc_e1c5e36f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-24T03:19:58Z",
       "side": 1,
       "message": "Same above.",
+      "revId": "5fa9624ffdc55e4e1bdeb5317eaecabb53e221e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eaaa0b3_959bf307",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-10-24T05:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a284f4cc_e1c5e36f",
       "revId": "5fa9624ffdc55e4e1bdeb5317eaecabb53e221e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
