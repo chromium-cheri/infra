@@ -235,6 +235,25 @@ func updateCellularModemLabelsExec(ctx context.Context, info *execs.ExecInfo) er
 		return errors.Reason("audit cellular modem labels: cellular variant not present on device").Err()
 	}
 	c.ModelVariant = variant
+
+	modemType := cellular.GetModemTypeFromVariant(c.ModelVariant)
+	if modemType == tlw.Cellular_MODEM_TYPE_UNSPECIFIED {
+		log.Errorf(ctx, "audit cellular modem labels: unknown modem type for variant: %q", c.ModelVariant)
+	} else {
+		c.ModemInfo.Type = modemType
+	}
+
+	argsMap := info.GetActionArgs(ctx)
+	timeout := argsMap.AsDuration(ctx, "wait_modem_timeout", 15, time.Second)
+	modemInfo, err := cellular.WaitForModemInfo(ctx, info.DefaultRunner(), timeout)
+	if err != nil {
+		return errors.Reason("audit cellular modem labels: no modem exported by ModemManager").Err()
+	}
+
+	if modemInfo.GetImei() == "" {
+		return errors.Reason("audit cellular modem labels: failed to get modem imei").Err()
+	}
+	c.ModemInfo.Imei = modemInfo.GetImei()
 	return nil
 }
 
