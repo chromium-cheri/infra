@@ -16,6 +16,24 @@
       "message": "entries may be too big?\nlog.V(1) or just show len?",
       "revId": "733956fdcfa7f8c02385364d9dfb1183c554d801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7097fb_41551911",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:33:05Z",
+      "side": 1,
+      "message": "Ah, forgot to revert this change after debugging. Good catch!",
+      "parentUuid": "3b1b5710_33fa63e8",
+      "revId": "733956fdcfa7f8c02385364d9dfb1183c554d801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

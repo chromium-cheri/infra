@@ -49,6 +49,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4254a2c4_4a3d1e39",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cef462e_cfbb03fa",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b53a5df2_cd42581c",
@@ -62,6 +86,30 @@
       "writtenOn": "2023-10-24T08:22:00Z",
       "side": 1,
       "message": "should?",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 183,
+        "endChar": 30
+      },
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be29baf_4ef4c9fc",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53a5df2_cd42581c",
       "range": {
         "startLine": 183,
         "startChar": 21,
@@ -120,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a1cc5e_6541fda3",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35409849_99399a3b",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d8a5912_e1a47d25",
@@ -137,6 +209,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ac08ea_75368f7d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8a5912_e1a47d25",
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f426163_3b0b7b67",
@@ -150,6 +240,24 @@
       "writtenOn": "2023-10-24T08:22:00Z",
       "side": 1,
       "message": "Better to extract and merge with L115?",
+      "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc215b7_b328b05d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-24T08:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f426163_3b0b7b67",
       "revId": "887320d0125bbd1fb06baf1216282db5cd7a6d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
