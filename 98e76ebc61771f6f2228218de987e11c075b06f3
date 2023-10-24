@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a51640_4dc05e40",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-24T20:48:41Z",
+      "side": 1,
+      "message": "This will have to be correctly handled by login flow. In Moblab, other pages are removed/greyed out and only configuration page is accessible and it is pretty obvious for the user what they have to do",
+      "parentUuid": "27732aa1_ecda96c9",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6e5a5c_cc2bbb38",
