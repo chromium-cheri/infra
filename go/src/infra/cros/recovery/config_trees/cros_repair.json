@@ -60771,6 +60771,18 @@
                   ],
                   "conditions": [
                     {
+                      "name": "Device without cros EC",
+                      "docs": [
+                        "Check that is board without chromeOS EC."
+                      ],
+                      "exec_name": "dut_check_board",
+                      "exec_args": [
+                        "string_values:drallion,sarien",
+                        "invert_result:false"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
                       "name": "Battery is expected on device",
                       "docs": [
                         "Verifies that device is expected to have battery based on DUT info."
