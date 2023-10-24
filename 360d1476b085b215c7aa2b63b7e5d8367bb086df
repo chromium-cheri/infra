@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36304533_15a43f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-24T23:03:21Z",
+      "side": 1,
+      "message": "waiting for  response before merge",
+      "revId": "360d1476b085b215c7aa2b63b7e5d8367bb086df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7d5e530_3218afe0",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-24T22:36:08Z",
       "side": 1,
       "message": "\u0027false\u0027 is the default value for this parameter, should it still be passed from the config?",
+      "range": {
+        "startLine": 1211,
+        "startChar": 4,
+        "endLine": 1211,
+        "endChar": 26
+      },
+      "revId": "360d1476b085b215c7aa2b63b7e5d8367bb086df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f3f65b_d35d108a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-24T23:03:21Z",
+      "side": 1,
+      "message": "just keep it as clear param to remember that is not. both way are ok i think.",
+      "parentUuid": "b7d5e530_3218afe0",
       "range": {
         "startLine": 1211,
         "startChar": 4,
