@@ -39,6 +39,30 @@
       },
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4ef374_0001bf80",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-24T06:31:12Z",
+      "side": 1,
+      "message": "In Moblab, the UI doesn\u0027t show `board`, and `model` (which duts aren\u0027t enrolled) in the UI. \nFrom the code in Moblab. If we can not get the `model` in Moblab, it will use `board` instead of `model`.\n```For an example\nboard: board1, model: \"\" -\u003e board: board1, model: \"board1\" \n```\n\nUsually, we don\u0027t have any issue about getting `board` from the DUT.\nMaybe it is a good question. I prefer we can show a notification, and then block a user to enroll these DUTs.\n\n\n```Here is the Moblab code\n if lsb_output.unibuild:\n            test_label_cmd \u003d \"cros_config / test-label\"\n            result \u003d host.run(command\u003dtest_label_cmd, ignore_status\u003dTrue)\n            if result.exit_status \u003d\u003d 0:\n                model \u003d result.stdout.strip()\n            if not model:\n                cros_cfg_name_cmd \u003d \"cros_config / name\"\n                result \u003d host.run(\n                    command\u003dcros_cfg_name_cmd, ignore_status\u003dTrue\n                )\n                if result.exit_status \u003d\u003d 0:\n                    model \u003d result.stdout.strip()\n\n        # We need some sort of backwards compatibility for boards that\n        # are not yet supported with mosys and unified builds.\n        # This is necessary so that we can begin changing cbuildbot to take\n        # advantage of the model/board label differentiations for\n        # scheduling, while still retaining backwards compatibility.\n        return [model or lsb_output.board]\n```",
+      "parentUuid": "7d0f928e_64d61829",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 15
+      },
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
