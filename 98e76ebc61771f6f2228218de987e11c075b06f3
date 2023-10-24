@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27732aa1_ecda96c9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T20:43:17Z",
+      "side": 1,
+      "message": "ah, my question is will returning this error result in the same UI behavior in Satlab UI? do we have plans to handle this? \n\notherwise user will get frustrated if they run into this issue but dont know how to ahndle it",
+      "parentUuid": "6fcc7615_e06f6d18",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f6e5a5c_cc2bbb38",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Thank you. I will remove it.",
       "parentUuid": "5f6e5a5c_cc2bbb38",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7b80cd_c746f7e4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T20:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff48222_94dcdf3d",
       "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Thank you. I will remove it.",
       "parentUuid": "f14c2243_fe3211f0",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb9290b_29b01c37",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T20:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf925efb_9d2c900e",
       "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
