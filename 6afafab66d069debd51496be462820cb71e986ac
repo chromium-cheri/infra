@@ -20,6 +20,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "668a185f_d0bae1ad",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T19:55:21Z",
+      "side": 1,
+      "message": "the comment is helpful, but this is an interface so we should not include implementation details like `lsb-release` as comments. that could be misleading if we have a different implementation. lets move it to the implementation",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a00c18_b8dbb995",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T19:55:21Z",
+      "side": 1,
+      "message": "we can just use `CutPrefix` since the second return val is whether or not the string has the prefix\n\n```\nb, ok :\u003d strings.CutPrefix(res.Value, constants.ChromeosReleaseBoard)\nif ok {\n  return b, nil\n}\n```",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fe1716_bac9d9fd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T19:55:21Z",
+      "side": 1,
+      "message": "nit: lots of this is repeated and verbose, consider a helper method",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677d7951_03c39d9a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T19:55:21Z",
+      "side": 1,
+      "message": "any reason to not use `\"\"` as the value for board/model when not found? that would be much more expected for any caller of the function if they want to check for some issue",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d0f928e_64d61829",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -61,6 +129,23 @@
         "endLine": 722,
         "endChar": 15
       },
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acfc37d_1d1d4419",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-24T19:55:21Z",
+      "side": 1,
+      "message": "we should also test the behavior when GetBoard/GetModel fail",
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
