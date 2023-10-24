@@ -51,6 +51,24 @@
       "message": "Please make sure you\u0027re a",
       "revId": "a4874dfc7ee2a2b299791f638bba38ae4f3ebbc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3beb49_e970f3c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-24T05:16:43Z",
+      "side": 1,
+      "message": "Sorry, I pressed enter before completing the comment.\nI patched the CL to my local branch and built the binary",
+      "parentUuid": "2cedf511_4076b86c",
+      "revId": "a4874dfc7ee2a2b299791f638bba38ae4f3ebbc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
