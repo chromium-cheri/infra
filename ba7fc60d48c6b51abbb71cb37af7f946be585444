@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f44b63_c1f2cbbd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2023-10-24T14:57:00Z",
+      "side": 1,
+      "message": "This should only be run on sarien or drallion devices.\n\nDefinitely do not run this on CCD devices.",
+      "range": {
+        "startLine": 476,
+        "startChar": 3,
+        "endLine": 476,
+        "endChar": 13
+      },
+      "revId": "ba7fc60d48c6b51abbb71cb37af7f946be585444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
