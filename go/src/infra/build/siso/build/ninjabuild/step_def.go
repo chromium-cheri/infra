@@ -673,7 +673,7 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 			if s.rule.Debug {
 				clog.Infof(ctx, "replace %q -> %q", inputs[i], ins)
 			}
-			inputs = append(inputs, ins...)
+			newInputs = append(newInputs, ins...)
 			changed = true
 			continue
 		}
