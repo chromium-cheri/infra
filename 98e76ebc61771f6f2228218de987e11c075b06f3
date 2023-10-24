@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fcc7615_e06f6d18",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-24T00:07:33Z",
+      "side": 1,
+      "message": "In the Moblab, it will show all tabs and a user only can access to `Configuration` tab.",
+      "parentUuid": "fb75e160_3dbd4fa4",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f6e5a5c_cc2bbb38",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eff48222_94dcdf3d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-24T00:07:33Z",
+      "side": 1,
+      "message": "Thank you. I will remove it.",
+      "parentUuid": "5f6e5a5c_cc2bbb38",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f14c2243_fe3211f0",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2023-10-23T14:27:28Z",
       "side": 1,
       "message": "nit: rm whitespace",
+      "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf925efb_9d2c900e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-24T00:07:33Z",
+      "side": 1,
+      "message": "Thank you. I will remove it.",
+      "parentUuid": "f14c2243_fe3211f0",
       "revId": "98e76ebc61771f6f2228218de987e11c075b06f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
