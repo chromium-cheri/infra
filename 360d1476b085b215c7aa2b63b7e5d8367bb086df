@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757058c8_beb97926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-10-24T22:36:08Z",
+      "side": 1,
+      "message": "LGTM, with a minor comment. \n\nThe CL can be submitted as-is.",
+      "revId": "360d1476b085b215c7aa2b63b7e5d8367bb086df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d5e530_3218afe0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2023-10-24T22:36:08Z",
+      "side": 1,
+      "message": "\u0027false\u0027 is the default value for this parameter, should it still be passed from the config?",
+      "range": {
+        "startLine": 1211,
+        "startChar": 4,
+        "endLine": 1211,
+        "endChar": 26
+      },
+      "revId": "360d1476b085b215c7aa2b63b7e5d8367bb086df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
