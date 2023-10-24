@@ -64,14 +64,14 @@ if [[ "$_3PP_PLATFORM" == "$_3PP_TOOL_PLATFORM" && "$_3PP_PLATFORM" != windows-*
     --force-new-ctest-process \
     --stop-on-failure \
     --output-on-failure \
-    --exclude-regex '(CMake.CheckSourceTree|RunCMake.CPack_STGZ|CTestLimitDashJ|FileDownload|BootstrapTest|CTestTimeoutAfterMatch|curl)'
+    --exclude-regex '(CMake.CheckSourceTree|RunCMake.CPack_STGZ|CTestLimitDashJ|FileDownload|BootstrapTest|CTestTimeoutAfterMatch|curl|kwsys.testProcess-1)'
 
   env -u CMAKE_TOOLCHAIN_FILE \
     ./bin/ctest \
     --force-new-ctest-process \
     --stop-on-failure \
     --output-on-failure \
-    --tests-regex '(CTestLimitDashJ|FileDownload|CTestTimeoutAfterMatch)'
+    --tests-regex '(CTestLimitDashJ|FileDownload|CTestTimeoutAfterMatch|kwsys.testProcess-1)'
 fi
 
 # Use the system cmake to actually do the install. Otherwise it will use the
