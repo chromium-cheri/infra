@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b517c10_503df116",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1487102
+      },
+      "writtenOn": "2023-10-25T04:13:32Z",
+      "side": 1,
+      "message": "There seems to be an extra space at the end in the string.",
+      "revId": "2de882b733182b7ccea46910c1945367458761b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
