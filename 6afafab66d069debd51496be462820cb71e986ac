@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "872d75b4_5b55dd75",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-25T00:11:14Z",
+      "side": 1,
+      "message": "Okay, got it.",
+      "parentUuid": "65a00c18_b8dbb995",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16fe1716_bac9d9fd",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
         "patchSetId": 3
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddd7aecb_85e7ccc9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-25T00:11:14Z",
+      "side": 1,
+      "message": "Okay, I will change it",
+      "parentUuid": "16fe1716_bac9d9fd",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "677d7951_03c39d9a",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -82,6 +118,24 @@
       "writtenOn": "2023-10-24T19:55:21Z",
       "side": 1,
       "message": "any reason to not use `\"\"` as the value for board/model when not found? that would be much more expected for any caller of the function if they want to check for some issue",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95989fb9_cb21138c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-25T00:11:14Z",
+      "side": 1,
+      "message": "Okay, Maybe the better way. `board, _ :\u003d GetBoard(..)`. Because when `GetBoard` has error, it will return `\"\"`",
+      "parentUuid": "677d7951_03c39d9a",
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +200,24 @@
       "writtenOn": "2023-10-24T19:55:21Z",
       "side": 1,
       "message": "we should also test the behavior when GetBoard/GetModel fail",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9697cdac_360407fe",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-25T00:11:14Z",
+      "side": 1,
+      "message": "I think we can add this into `dut_services_impl`",
+      "parentUuid": "3acfc37d_1d1d4419",
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
