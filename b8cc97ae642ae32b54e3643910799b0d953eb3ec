@@ -16,6 +16,24 @@
       "message": "i would add it as a first condition to `Backup CBI` and `Check CBI` as it will be more clear and reduce deep tree checks.",
       "revId": "b8cc97ae642ae32b54e3643910799b0d953eb3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c064d188_a76b3a61",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1548757
+      },
+      "writtenOn": "2023-10-25T20:19:46Z",
+      "side": 1,
+      "message": "I went for this method so that if anybody added more CBI actions to the recovery plan, they wouldn\u0027t break things for reven by not including the \"Is a Chromebook\" condition. However, this probably won\u0027t happen so I will opt for your suggestion.",
+      "parentUuid": "5c23a846_218b86c1",
+      "revId": "b8cc97ae642ae32b54e3643910799b0d953eb3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
