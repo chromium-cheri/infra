@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eee9929_32991d44",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T22:33:26Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with --skip-generated -s standard -s default -s prefix(go.chromium.org) -s prefix(infra) --custom-order\n\nPlease fix.",
+      "parentUuid": "28728aa8_517743c1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227f51a2_3d4b95d7",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T22:33:26Z",
+      "side": 1,
+      "message": "nit: can we add check of which labels is allowed to be merged in case we missed it somehow. to see that only 2 labels is expected to be merged.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff913ad2_9d623831",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T22:33:26Z",
+      "side": 1,
+      "message": "why we do not see all of them in the tests?",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 0
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2032505c_33863878",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T22:33:26Z",
+      "side": 1,
+      "message": "please do it before put to dims, so then it will generate less question, why after.",
+      "range": {
+        "startLine": 304,
+        "startChar": 1,
+        "endLine": 307,
+        "endChar": 2
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dccad37_c71a762b",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T22:33:26Z",
+      "side": 1,
+      "message": "nit: seems like swaitch is better in that case\n```\nif suState \u003d\u003d inventory.PeripheralState_BROKEN {\n\treturn suState\n}\nswitch dutState {\ncase inventory.PeripheralState_UNKNOWN, inventory.PeripheralState_NOT_APPLICABLE:\n    return suState\ncase inventory.PeripheralState_WORKING:\n    return inventory.PeripheralState_WORKING\ndefault:\n    // All other states treated as BROKEN.\n    return inventory.PeripheralState_BROKEN\n}\n```",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 41
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
