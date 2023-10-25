@@ -6,6 +6,7 @@ package enumeration
 import (
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -120,7 +121,7 @@ func getDevicesFromPaths(paths []string) ([]USBDevice, error) {
 // findServoFromDUT finds the Servo associated a given serial number from a DUTs cr50/ti50 by comparing
 // the USB hub path. Both a Servo and a device plugged into a Servo will be enumerated under the Servos
 // built-in hub in the USB device tree.
-func findServoFromDUT(dutSerial string, devices []USBDevice) (USBDevice, error) {
+func FindServoFromDUT(dutSerial string, devices []USBDevice) (USBDevice, error) {
 	var dut *USBDevice
 
 	for _, device := range devices {
@@ -143,4 +144,14 @@ func findServoFromDUT(dutSerial string, devices []USBDevice) (USBDevice, error) 
 
 	err := fmt.Errorf("no servo was found that is associated with DUT serial: %s", dutSerial)
 	return USBDevice{}, err
+}
+
+func GetAllServoUSBDevices() ([]USBDevice, error) {
+	devPaths, err := getGoogleDevicePaths()
+	if err != nil {
+		log.Printf("error process Google Devices Paths %v", err)
+		return nil, err
+	}
+	return getDevicesFromPaths(devPaths)
+
 }

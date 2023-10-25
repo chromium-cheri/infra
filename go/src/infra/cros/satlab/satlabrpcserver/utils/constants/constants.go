@@ -51,6 +51,11 @@ const CheckDUTIsConnectedCommand = "timeout 2 cat /etc/lsb-release"
 
 const ChromeosTestImageReleaseTrack = "chromeos_release_track=testimage-channel"
 
+const GSCSerialNumberCommand = "timeout 2 trunks_send --sysinfo | grep DEV_ | sed 's/.*://g' | sed 's/0x//g' | tr '' '-' | tr -d ' ' | tr 'a-z' 'A-Z';"
+const ServoUSBConnectorCommand = "timeout 2 cat /sys/bus/usb/devices/*/idVendor | grep 04b4;"
+const GetGSCSerialAndServoUsb = "gsc_serial=" + GSCSerialNumberCommand + "servo_usb=" + ServoUSBConnectorCommand +
+	"printf \"{\\\"gsc_serial\\\": \\\"%s\\\",\\\"servo_usb\\\": \\\"%s\\\"}\" $gsc_serial $servo_usb"
+
 var ToResponseBuildStatusMap = map[build_service.BuildStatus]pb.BuildItem_BuildStatus{
 	build_service.AVAILABLE: pb.BuildItem_BUILD_STATUS_PASS,
 	build_service.FAILED:    pb.BuildItem_BUILD_STATUS_FAIL,

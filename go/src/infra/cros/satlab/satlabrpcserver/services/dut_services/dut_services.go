@@ -6,6 +6,7 @@ package dut_services
 import (
 	"context"
 
+	"infra/cros/satlab/common/enumeration"
 	"infra/cros/satlab/satlabrpcserver/models"
 )
 
@@ -15,6 +16,7 @@ type Device struct {
 	IP          string
 	MACAddress  string
 	IsConnected bool
+	ServoSerial string
 }
 
 // IDUTServices provides the services that regulate the DUTs.
@@ -28,4 +30,8 @@ type IDUTServices interface {
 	// GetConnectedIPs get the connected IPs from `dnsmasq.lease`
 	// and then check the IPs are alive.
 	GetConnectedIPs(ctx context.Context) ([]Device, error)
+
+	// GetGSCPort gets the Cr50 or Ti50 port serial number on the DUT`
+	GetGSCSerialNumber(ctx context.Context, address string) (string, error)
+	GetServoSerialNumber(ctx context.Context, IP string, usbDevices []enumeration.USBDevice) (string, error)
 }
