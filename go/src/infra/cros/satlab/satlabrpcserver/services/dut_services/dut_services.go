@@ -15,6 +15,7 @@ type Device struct {
 	IP          string
 	MACAddress  string
 	IsConnected bool
+	ServoSerial string
 }
 
 // IDUTServices provides the services that regulate the DUTs.
@@ -28,4 +29,7 @@ type IDUTServices interface {
 	// GetConnectedIPs get the connected IPs from `dnsmasq.lease`
 	// and then check the IPs are alive.
 	GetConnectedIPs(ctx context.Context) ([]Device, error)
+
+	// GetGSCPort gets the Cr50 or Ti50 port serial number on the DUT`
+	GetGSCSerialNumber(ctx context.Context, address string) (string, error)
 }

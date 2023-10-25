@@ -6,6 +6,7 @@ package dut_services
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"log"
@@ -14,8 +15,11 @@ import (
 	"strings"
 	"sync"
 
+	"command-line-arguments/usr/local/google/home/prasadv/chrome_infra/cr-infra-go-area/infra/go/src/infra/cros/satlab/common/enumeration/enumeration.go"
+
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/satlab/common/enumeration"
 	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/utils/collection"
 	"infra/cros/satlab/common/utils/executor"
@@ -57,6 +61,11 @@ type DUTServicesImpl struct {
 	clientConnector connector.ISSHClientConnector
 	// commandExecutor define a interface for executing a command
 	commandExecutor executor.IExecCommander
+}
+
+type GSCInfo struct {
+	GSCSerial string `json:"gsc_serial"`
+	ServoUSB  string `json:"servo_usb"`
 }
 
 func New() (IDUTServices, error) {
@@ -283,4 +292,53 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 	}
 
 	return result, nil
+}
+
+// GetBoard get the DUT's board from `lsb-release`
+func (d *DUTServicesImpl) GetGSCSerialNumber(ctx context.Context, IP string) (string, error) {
+	res, err := d.RunCommandOnIP(ctx, IP, constants.GetGSCSerialAndServoUsb)
+	if err != nil {
+		log.Printf("command '%s'to get gsc serial and servo usb connector status failed on %s: %v", constants.GetGSCSerialAndServoUsb, IP, err)
+		return "", err
+	}
+
+	if res.Error != nil {
+		log.Printf("command '%s'to get gsc serial and servo usb connector status failed on %s: %v", constants.GetGSCSerialAndServoUsb, IP, res.Error)
+		return "", res.Error
+	}
+
+	var gscInfo GSCInfo
+	err = json.Unmarshal([]byte(res.Value), &gscInfo)
+	if err != nil {
+		// If something wrong, we can continue to decode another ip result.
+		log.Printf("Json decode error while processing gsc_serial: %v", err)
+		return "", err
+	}
+
+	if gscInfo.ServoUSB != "" {
+		return gscInfo.GSCSerial, nil
+	}
+	log.Printf("servo not detected fo %s:", IP)
+	return "", nil
+}
+
+// GetBoard get the DUT's board from `lsb-release`
+func (d *DUTServicesImpl) GetServoSerialNumber(ctx context.Context, IP string, usbDevices []enumeration.USBDevice) (string, error) {
+
+	gscSerial, err := d.GetGSCSerialNumber(ctx, IP)
+	if err != nil {
+		return "MISSING GSC_SERIAL", err
+	}
+	if gscSerial != "" {
+		device, err := enumeration.findServoFromDUT(gscSerial, usbDevices)
+		if err != nil {
+			log.Printf("failed to get servo serial number for IP %s: %v", IP, err)
+			return "NOT DETECTED", nil
+		}
+		log.Printf("Device found %v", device)
+		return device.Serial, nil
+	}
+	log.Printf("Servo less DUT IP:%", IP)
+	return "--", nil
+
 }

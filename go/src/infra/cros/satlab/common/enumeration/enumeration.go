@@ -6,6 +6,7 @@ package enumeration
 import (
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -143,4 +144,14 @@ func findServoFromDUT(dutSerial string, devices []USBDevice) (USBDevice, error) 
 
 	err := fmt.Errorf("no servo was found that is associated with DUT serial: %s", dutSerial)
 	return USBDevice{}, err
+}
+
+func getAllServoUSBDevices() ([]USBDevice, error) {
+	devPaths, err := getGoogleDevicePaths()
+	if err != nil {
+		log.Printf("error process Google Devices Paths %v", err)
+		return nil, err
+	}
+	return getDevicesFromPaths(devPaths)
+
 }

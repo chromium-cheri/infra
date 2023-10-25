@@ -18,6 +18,7 @@ import (
 	"infra/cros/satlab/common/asset"
 	"infra/cros/satlab/common/dns"
 	"infra/cros/satlab/common/dut"
+	"infra/cros/satlab/common/enumeration"
 	"infra/cros/satlab/common/run"
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/services"
@@ -50,6 +51,8 @@ type SatlabRpcServiceServer struct {
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator
 	// commandExecutor provides an interface to run a command. It is good for testing
 	commandExecutor executor.IExecCommander
+	// swarmingService provides the swarming API services
+	swarmingService services.ISwarmingService
 }
 
 func New(
@@ -58,6 +61,7 @@ func New(
 	bucketService bucket_services.IBucketServices,
 	dutService dut_services.IDUTServices,
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
+	swarmingService services.ISwarmingService,
 ) *SatlabRpcServiceServer {
 	return &SatlabRpcServiceServer{
 		dev:                        dev,
@@ -66,6 +70,7 @@ func New(
 		dutService:                 dutService,
 		cpuTemperatureOrchestrator: cpuTemperatureOrchestrator,
 		commandExecutor:            &executor.ExecCommander{},
+		swarmingService:            swarmingService,
 	}
 }
 
@@ -497,15 +502,11 @@ func (s *SatlabRpcServiceServer) UpdatePool(ctx context.Context, in *pb.UpdatePo
 }
 
 func (s *SatlabRpcServiceServer) GetDutDetail(ctx context.Context, in *pb.GetDutDetailRequest) (*pb.GetDutDetailResponse, error) {
-	swarmingService, err := services.NewSwarmingService(ctx)
-	if err != nil {
-		return nil, err
+	if s.swarmingService == nil {
+		return nil, errors.New("need to login before using this")
 	}
-	return innerGetDUTDetail(ctx, s.commandExecutor, swarmingService, in.GetAddress())
-}
 
-func innerGetDUTDetail(ctx context.Context, executor executor.IExecCommander, swarmingService services.ISwarmingService, address string) (*pb.GetDutDetailResponse, error) {
-	IPToHostResult, err := dns.IPToHostname(ctx, executor, []string{address})
+	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, []string{in.GetAddress()})
 	if err != nil {
 		return nil, err
 	}
@@ -514,7 +515,7 @@ func innerGetDUTDetail(ctx context.Context, executor executor.IExecCommander, sw
 		return nil, errors.New(fmt.Sprintf("can't find the host by ip address {%v}", IPToHostResult.InvalidAddresses))
 	}
 
-	r, err := swarmingService.GetBot(ctx, IPToHostResult.Hostnames[0])
+	r, err := s.swarmingService.GetBot(ctx, IPToHostResult.Hostnames[0])
 	if err != nil {
 		return nil, err
 	}
@@ -547,16 +548,11 @@ func innerGetDUTDetail(ctx context.Context, executor executor.IExecCommander, sw
 }
 
 func (s *SatlabRpcServiceServer) ListDutTasks(ctx context.Context, in *pb.ListDutTasksRequest) (*pb.ListDutTasksResponse, error) {
-	swarmingService, err := services.NewSwarmingService(ctx)
-	if err != nil {
-		return nil, err
+	if s.swarmingService == nil {
+		return nil, errors.New("need to login before using this")
 	}
 
-	return innerListDUTTasks(ctx, s.commandExecutor, swarmingService, in.GetAddress(), in.GetCursor(), int(in.GetPageSize()))
-}
-
-func innerListDUTTasks(ctx context.Context, executor executor.IExecCommander, swarmingService services.ISwarmingService, address, cursor string, pageSize int) (*pb.ListDutTasksResponse, error) {
-	IPToHostResult, err := dns.IPToHostname(ctx, executor, []string{address})
+	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, []string{in.GetAddress()})
 	if err != nil {
 		return nil, err
 	}
@@ -565,7 +561,7 @@ func innerListDUTTasks(ctx context.Context, executor executor.IExecCommander, sw
 		return nil, errors.New(fmt.Sprintf("can't find the host by ip address {%v}", IPToHostResult.InvalidAddresses))
 	}
 
-	r, err := swarmingService.ListBotTasks(ctx, IPToHostResult.Hostnames[0], cursor, pageSize)
+	r, err := s.swarmingService.ListBotTasks(ctx, IPToHostResult.Hostnames[0], in.GetCursor(), int(in.GetPageSize()))
 	if err != nil {
 		return nil, err
 	}
@@ -590,15 +586,11 @@ func innerListDUTTasks(ctx context.Context, executor executor.IExecCommander, sw
 }
 
 func (s *SatlabRpcServiceServer) ListDutEvents(ctx context.Context, in *pb.ListDutEventsRequest) (*pb.ListDutEventsResponse, error) {
-	swarmingService, err := services.NewSwarmingService(ctx)
-	if err != nil {
-		return nil, err
+	if s.swarmingService == nil {
+		return nil, errors.New("need to login before using this")
 	}
-	return innerListDUTEvents(ctx, s.commandExecutor, swarmingService, in.GetAddress(), in.GetCursor(), int(in.GetPageSize()))
-}
 
-func innerListDUTEvents(ctx context.Context, executor executor.IExecCommander, swarmingService services.ISwarmingService, address, cursor string, pageSize int) (*pb.ListDutEventsResponse, error) {
-	IPToHostResult, err := dns.IPToHostname(ctx, executor, []string{address})
+	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, []string{in.GetAddress()})
 	if err != nil {
 		return nil, err
 	}
@@ -607,7 +599,7 @@ func innerListDUTEvents(ctx context.Context, executor executor.IExecCommander, s
 		return nil, errors.New(fmt.Sprintf("can't find the host by ip address {%v}", IPToHostResult.InvalidAddresses))
 	}
 
-	r, err := swarmingService.ListBotEvents(ctx, IPToHostResult.Hostnames[0], cursor, pageSize)
+	r, err := s.swarmingService.ListBotEvents(ctx, IPToHostResult.Hostnames[0], in.GetCursor(), int(in.GetPageSize()))
 	if err != nil {
 		return nil, err
 	}
@@ -663,12 +655,9 @@ func getConnectedDuts(ctx context.Context, executor executor.IExecCommander) ([]
 
 	for _, dut := range duts {
 		e := &pb.Dut{
-			Name:        dut.Name,
-			Hostname:    dut.Hostname,
-			Pools:       dut.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools,
-			ServoSerial: dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoSerial(),
-			ServoType:   dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoType(),
-			ServoPort:   dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoPort(),
+			Name:     dut.Name,
+			Hostname: dut.Hostname,
+			Pools:    dut.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools,
 		}
 
 		address := HostMap[dut.Hostname]
@@ -709,6 +698,11 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 		return nil, err
 	}
 
+	usbDevices, err := enumeration.AllServoUSBDevices()
+	if err != nil {
+		return nil, err
+	}
+
 	enrolledIPs := []string{}
 
 	for _, dut := range duts {
@@ -716,7 +710,18 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 			if dut.Address == device.IP {
 				dut.IsConnected = device.IsConnected
 				dut.MacAddress = device.MACAddress
+				servoSerial, err := s.dutService.GetServoSerialNumber(device.IP, usbDevices)
+				if err != nil {
+					log.Printf("%v", err)
+				}
+				if device.Serial != servoSerial {
+					log.Printf("servo mistach found enrolled:%s but found :%s", device.Serial, servoSerial)
+					device.Serial = "MISMATCH"
+				} else{
+					dut.Serial = device.Serial
+				}
 				enrolledIPs = append(enrolledIPs, dut.Address)
+
 			}
 		}
 	}
@@ -730,11 +735,18 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 			Address:     device.IP,
 			MacAddress:  device.MACAddress,
 			IsConnected: device.IsConnected,
+			servoSerial, err := s.dutService.GetServoSerialNumber(device.IP, usbDevices)
+			if err != nil {
+				log.Printf("%v", err)
+			}
+			dut.Serial = servoSerial
 		})
 	}
 
 	return &pb.ListDutsResponse{Duts: duts}, nil
 }
+
+func getServoSerial(ctx context.Context)
 
 // DeleteDuts the RPC service for deleting DUTs
 func (s *SatlabRpcServiceServer) DeleteDuts(ctx context.Context, in *pb.DeleteDutsRequest) (*pb.DeleteDutsResponse, error) {
@@ -744,31 +756,40 @@ func (s *SatlabRpcServiceServer) DeleteDuts(ctx context.Context, in *pb.DeleteDu
 		return nil, err
 	}
 
-	res, err := innerDeleteDuts(ctx, s.commandExecutor, ufs, in.GetHostnames(), false)
+	res, invalidAddresses, err := innerDeleteDuts(ctx, s.commandExecutor, ufs, in.GetAddresses(), false)
 	if err != nil {
 		return nil, err
 	}
 
 	return &pb.DeleteDutsResponse{
-		Pass: res.DutResults.Pass,
-		Fail: res.DutResults.Fail,
+		Pass:             res.DutResults.Pass,
+		Fail:             res.DutResults.Fail,
+		InvalidAddresses: invalidAddresses,
 	}, nil
 }
 
 // innerDeleteDuts the main logic of deleting the DUTs by given IP addresses.
 // Create this function for testing easily
-// This function returns a result of deleting DUTs result that contains pass and fail.
-func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs dut.DeleteClient, hostnames []string, full bool) (*dut.DeleteDUTResult, error) {
+// This function returns a result of deleting DUTs result that contains pass and fail,
+// and if we can not convert the IP address, we put the IP address to `invalidAddresses`
+func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs dut.DeleteClient, addresses []string, full bool) (*dut.DeleteDUTResult, []string, error) {
+	IPToHostResult, err := dns.IPToHostname(ctx, executor, addresses)
+	if err != nil {
+		return nil, nil, err
+	}
+
 	d := dut.DeleteDUT{
-		Names: hostnames,
+		Names: IPToHostResult.Hostnames,
 		Full:  full,
 	}
 
 	if err := d.Validate(); err != nil {
-		return nil, err
+		return nil, IPToHostResult.InvalidAddresses, err
 	}
 
-	return d.TriggerRun(ctx, executor, ufs)
+	res, err := d.TriggerRun(ctx, executor, ufs)
+
+	return res, IPToHostResult.InvalidAddresses, nil
 }
 
 // GetNetworkInfo gets newwork information of satlab.
