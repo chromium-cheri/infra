@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0a2e99_34019b62",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-25T04:31:44Z",
+      "side": 1,
+      "message": "check if it can open/read data from entries[0].Data ?",
+      "revId": "31922012ea00b33d45524c76d2f65e76ae61a2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
