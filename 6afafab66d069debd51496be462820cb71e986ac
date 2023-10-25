@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "694cd538_4d5e6fec",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-25T17:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ca55f0_2c6ec74d",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a00c18_b8dbb995",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e44c2f_b2d17e29",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-25T17:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "872d75b4_5b55dd75",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fe1716_bac9d9fd",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Okay, I will change it",
       "parentUuid": "16fe1716_bac9d9fd",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba39aee7_3b4bdacf",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-25T17:04:12Z",
+      "side": 1,
+      "message": "oh sorry, should clarify- this is a good start, but i notice even more repetition\n\nseems like most tests have some setup code like this, with small differences\n\n```\n\tserver :\u003d createFakeSSHServer(t, expectedResponse)\n\n\tt.Cleanup(func() {\n\t\tif server !\u003d nil {\n\t\t\terr :\u003d server.Close()\n\t\t\t// We can\u0027t do anything here\n\t\t\t// when closing the fake ssh server error.\n\t\t\t// Instead, we can log the error message.\n\t\t\tif err !\u003d nil {\n\t\t\t\tlog.Printf(\"Can\u0027t close the fake server\")\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t})\n\n\tctx, cancel :\u003d context.WithTimeout(context.Background(), time.Second*5)\n\tdefer cancel()\n\n\tconfig :\u003d createSSHConfig(fake.Password)\n\n\tdutServices :\u003d DUTServicesImpl{\n\t\tconfig: config,\n\t\t// if server is running, it should listen to some tcp\n\t\t// so the pattern should be \"xxx.xxx.xxx.xxx:xx\".\n\t\t// we can split the string into two part\n\t\tport:            strings.Split(server.GetAddr(), \":\")[1],\n\t\tclientConnector: connector.New(0, time.Second),\n\t\tcommandExecutor: getConnectIPsHelper(),\n\t}\n```\n\nI would suggest making a couple more helper functions\n- one for the cleanup logic\n- one for dutServices, with parameter for `commandExecutor`\n\nAnd then a high level\n- `setupDUTServiceTest` which creates the fake server, ssh, dut services,...\n\nThis will result in much more readable tests- I don\u0027t have to pay attention to the repeated lines of code",
+      "parentUuid": "ddd7aecb_85e7ccc9",
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +226,24 @@
       "side": 1,
       "message": "I think we can keep checking the error because we can\u0027t make sure if the `GetBoard` always returns `\"\"` if error is not nil. For now yes but in the future maybe someone change this behaviour",
       "parentUuid": "95989fb9_cb21138c",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5659f48_f4cc7e51",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-25T17:04:12Z",
+      "side": 1,
+      "message": "good call!",
+      "parentUuid": "ed526ef2_456e85d2",
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
