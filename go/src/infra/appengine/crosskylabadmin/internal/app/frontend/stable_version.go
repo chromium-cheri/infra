@@ -1,16 +1,6 @@
-// Copyright 2019 The LUCI Authors.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2019 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 package frontend
 
@@ -232,12 +222,6 @@ func getStableVersionImplNoHostname(ctx context.Context, buildTarget string, mod
 func getStableVersionImplWithHostname(ctx context.Context, hostname string) (*fleet.GetStableVersionResponse, error) {
 	var err error
 
-	// If the DUT in question is a labstation or a servo (i.e. is a servo host), then it does not have
-	// its own servo host.
-	if looksLikeServo(hostname) {
-		return getStableVersionImplNoHostname(ctx, beagleboneServo, "")
-	}
-
 	dut, err := getDUT(ctx, hostname)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get DUT %q", dut).Err()
@@ -314,11 +298,6 @@ func getDUT(ctx context.Context, hostname string) (*inventory.DeviceUnderTest, e
 	return dutV1, err
 }
 
-// This is a heuristic to check if something is a servo and might be wrong.
-func looksLikeServo(hostname string) bool {
-	return strings.Contains(hostname, "servo")
-}
-
 // looksLikeFakeServo is a heuristic to check if a given hostname is an obviously
 // fake entry such as an empty string or dummy_host or FAKE_SERVO_HOST or similar
 func looksLikeFakeServo(hostname string) bool {
@@ -389,11 +368,6 @@ func getCrosVersionFromServoHost(ctx context.Context, hostname string) (string, 
 			return "", errors.Annotate(err, "getting labstation stable version").Err()
 		}
 		return out, nil
-	}
-	if looksLikeServo(hostname) {
-		// We do not need versions for servos.
-		// See b/249370593 for details.
-		return "", nil
 	}
 	return "", errors.Reason("unrecognized hostname %q is not a labstation or beaglebone servo", hostname).Err()
 }
