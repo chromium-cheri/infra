@@ -102,6 +102,17 @@ func FormatIP(vlanName, ipAddress string, reserve, occupied bool) *ufspb.IP {
 	}
 }
 
+func Uint32Iter(start uint32, pastEnd uint32, f func(int, uint32) error) error {
+	i := 0
+	for num := start; num < pastEnd; num++ {
+		if err := f(i, num); err != nil {
+			return err
+		}
+		i++
+	}
+	return nil
+}
+
 // IPv4StrToInt returns an uint32 address from the given ip address string.
 func IPv4StrToInt(ipAddress string) (uint32, error) {
 	ip := net.ParseIP(ipAddress)
