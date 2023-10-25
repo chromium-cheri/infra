@@ -238,6 +238,24 @@
       "parentUuid": "3acfc37d_1d1d4419",
       "revId": "6afafab66d069debd51496be462820cb71e986ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49064aa6_76f149a1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-25T02:29:00Z",
+      "side": 1,
+      "message": "I think I misunderstood the question. I will add this test in `rpc_service_test`",
+      "parentUuid": "9697cdac_360407fe",
+      "revId": "6afafab66d069debd51496be462820cb71e986ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
