@@ -16,6 +16,54 @@
       "message": "Updated the tests\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4975915/1..2\n\nPTAL",
       "revId": "b39b7dec219062692d57a260345c24d3e62d3ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39970471_37ba7431",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-25T04:58:36Z",
+      "side": 1,
+      "message": "\u003e Error return value of `f.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "85ced28d_3bf06750",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "b39b7dec219062692d57a260345c24d3e62d3ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef4119c_a74fe0d8",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-25T04:58:36Z",
+      "side": 1,
+      "message": "\u003e Error return value of `f.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "95f5c992_a7669c93",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 0
+      },
+      "revId": "b39b7dec219062692d57a260345c24d3e62d3ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
