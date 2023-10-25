@@ -158,6 +158,24 @@
       "parentUuid": "1df58f0a_8b3f921e",
       "revId": "3cdbc5afd42f3622cee4025e1605cc3ea80d00b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab492a1d_7f24355a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-25T02:36:41Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood the meaning. Thank you. I will make a change",
+      "parentUuid": "fefabc62_89b70a0a",
+      "revId": "3cdbc5afd42f3622cee4025e1605cc3ea80d00b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
