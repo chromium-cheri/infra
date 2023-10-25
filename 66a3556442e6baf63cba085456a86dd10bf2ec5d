@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed1ec077_41f2771a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vlan/get_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-25T18:02:47Z",
+      "side": 1,
+      "message": "\u003e Please put the body of the loop in a helper function.\n\nuhh, why? the entire logic is already in a helper function. I don\u0027t feel there\u0027s a need to extract further more.",
+      "parentUuid": "26bc27de_5cc13f7c",
+      "revId": "66a3556442e6baf63cba085456a86dd10bf2ec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d48aa24b_a31476fb",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vlan/get_vlan.go",
         "patchSetId": 1
