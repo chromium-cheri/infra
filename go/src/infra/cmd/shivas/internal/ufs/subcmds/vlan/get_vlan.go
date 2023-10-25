@@ -182,18 +182,30 @@ func printVlanNormal(entities []proto.Message, tsv, keysOnly bool) error {
 
 func printUsedIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message) {
 	v := res[0].(*ufspb.Vlan)
-	resIPs, err := ic.ListIPs(ctx, &ufsAPI.ListIPsRequest{
-		Filter: utils.PrefixFilters(ufsUtil.VlanFilterName, []string{ufsUtil.RemovePrefix(v.GetName())})[0],
-	})
-	if err != nil {
-		fmt.Println(err)
-	}
 	toPrint := make([]*ufspb.IP, 0)
-	for _, ip := range resIPs.GetIps() {
-		if ip.GetOccupied() || ip.GetReserve() {
-			toPrint = append(toPrint, ip)
+	curPageToken := ""
+	for {
+		resIPs, err := ic.ListIPs(ctx, &ufsAPI.ListIPsRequest{
+			Filter:    utils.PrefixFilters(ufsUtil.VlanFilterName, []string{ufsUtil.RemovePrefix(v.GetName())})[0],
+			PageSize:  ufsUtil.MaxPageSize,
+			PageToken: curPageToken,
+		})
+		if err != nil {
+			fmt.Println(err)
+		}
+		for _, ip := range resIPs.GetIps() {
+			if ip.GetOccupied() || ip.GetReserve() {
+				toPrint = append(toPrint, ip)
+			}
+		}
+		nextPageToken := resIPs.GetNextPageToken()
+		if nextPageToken == "" {
+			break
+		} else {
+			curPageToken = nextPageToken
 		}
 	}
+
 	if len(toPrint) > 0 {
 		fmt.Println()
 		utils.PrintTableTitle(utils.IPTitle, false, false)
