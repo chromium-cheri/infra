@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3aafb9_18da2631",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-25T23:17:28Z",
+      "side": 1,
+      "message": "Fixed in patch set 2.",
+      "parentUuid": "3eee9929_32991d44",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "227f51a2_3d4b95d7",
@@ -38,6 +62,30 @@
       "writtenOn": "2023-10-25T22:33:26Z",
       "side": 1,
       "message": "nit: can we add check of which labels is allowed to be merged in case we missed it somehow. to see that only 2 labels is expected to be merged.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6998d7d2_efc2a05b",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-25T23:17:28Z",
+      "side": 1,
+      "message": "This is done within `collectPeripheralDimensions`.\n\nThe two state labels are always present which is why I added them to the other tests. The `collectPeripheralDimensions` tests cover them all.",
+      "parentUuid": "227f51a2_3d4b95d7",
       "range": {
         "startLine": 186,
         "startChar": 1,
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57136785_803c35e4",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-25T23:17:28Z",
+      "side": 1,
+      "message": "There are tests for `collectPeripheralDimensions` that have them all.\n\nFor clarity I updated the stable test case for `TestSchedulingUnitDimensions` to include all of them as they normally would be seen.",
+      "parentUuid": "ff913ad2_9d623831",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 0
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2032505c_33863878",
@@ -94,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc92a4c_9cfdf617",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-25T23:17:28Z",
+      "side": 1,
+      "message": "I was going back and forth on that. I see your point and do like it better before, so I refactored it that way and updating the sorting method to account for it. I like this newer sorting method more as well since it doesn\u0027t rely on the labapi enum.",
+      "parentUuid": "2032505c_33863878",
+      "range": {
+        "startLine": 304,
+        "startChar": 1,
+        "endLine": 307,
+        "endChar": 2
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dccad37_c71a762b",
@@ -107,6 +203,30 @@
       "writtenOn": "2023-10-25T22:33:26Z",
       "side": 1,
       "message": "nit: seems like swaitch is better in that case\n```\nif suState \u003d\u003d inventory.PeripheralState_BROKEN {\n\treturn suState\n}\nswitch dutState {\ncase inventory.PeripheralState_UNKNOWN, inventory.PeripheralState_NOT_APPLICABLE:\n    return suState\ncase inventory.PeripheralState_WORKING:\n    return inventory.PeripheralState_WORKING\ndefault:\n    // All other states treated as BROKEN.\n    return inventory.PeripheralState_BROKEN\n}\n```",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 41
+      },
+      "revId": "62b7bdc803f229f0486159559123583f2a724390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7463875d_068f7fa5",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-25T23:17:28Z",
+      "side": 1,
+      "message": "Ah yes, I like that. Updated.",
+      "parentUuid": "5dccad37_c71a762b",
       "range": {
         "startLine": 316,
         "startChar": 1,
