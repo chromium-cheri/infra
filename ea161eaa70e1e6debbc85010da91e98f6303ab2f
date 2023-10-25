@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6293938_15d8b2d6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:39:45Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "5bdd6727_74c55b6e",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de06b90_df6da4cf",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:39:45Z",
+      "side": 1,
+      "message": "Can we just use the import from https://pkg.go.dev/go.chromium.org/tast@v0.0.0-20231025171823-b70c40a2a221/src/go.chromium.org/tast/core/testing/cellularconst and keep the methods and map for conversions here, if required? We also need to handle the unknown type of modem so that we can see that if that happens.",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc14730_0c0ebe72",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:39:45Z",
+      "side": 1,
+      "message": "probably default something like unsupported.\n\nwe need cases\n1) variant is empty -\u003e unknown/unspecified \n2) variant specified -\u003e not-supported",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e7f6b8_44933245",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:39:45Z",
+      "side": 1,
+      "message": "this method is not used anywhere in repair plan right now, correct? how did we tested it and how we enable them?",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e33df31_1bbd4f47",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:39:45Z",
+      "side": 1,
+      "message": "probably good to set default modeminfo with type as not-detected first to be sure we have structure to represent case if we wail in the action. (like exist due error but still updated the type to alert it)",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de108442_84e20236",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:39:45Z",
+      "side": 1,
+      "message": "probably good to set some type as not supported or not detected to flag it instead keep the one we had before.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 100
+      },
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
