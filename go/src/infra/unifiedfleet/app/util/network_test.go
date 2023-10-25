@@ -93,3 +93,19 @@ func TestFormatMac(t *testing.T) {
 		So(formatMac("1234567890abcde"), ShouldEqual, "12:34:56:78:90:ab:cd:e")
 	})
 }
+
+// TestUint32Iter tests that we, by iterating, add the correct number of things to an array.
+func TestUint32Iter(t *testing.T) {
+	t.Parallel()
+
+	var data []uint32
+
+	Uint32Iter(0, 1000, func(_ int, x uint32) error {
+		data = append(data, x)
+		return nil
+	})
+
+	if len(data) != 1000 {
+		t.Errorf("data has unexpected length %d", len(data))
+	}
+}
