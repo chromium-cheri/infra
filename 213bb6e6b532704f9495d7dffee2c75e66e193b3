@@ -16,6 +16,24 @@
       "message": "This can still fit in the block above right? Since this is still testing the merge_test action?",
       "revId": "213bb6e6b532704f9495d7dffee2c75e66e193b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0343d05_c8a54089",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-10-25T15:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9364a5f_95ee0c00",
+      "revId": "213bb6e6b532704f9495d7dffee2c75e66e193b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
