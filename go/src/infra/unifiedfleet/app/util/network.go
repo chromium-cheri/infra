@@ -102,6 +102,27 @@ func FormatIP(vlanName, ipAddress string, reserve, occupied bool) *ufspb.IP {
 	}
 }
 
+var errEarlyExit = errors.New("successful early exit")
+
+func MakeEarlyExit() error {
+	return errEarlyExit
+}
+
+func IsEarlyExit(e error) bool {
+	return errors.Is(e, errEarlyExit)
+}
+
+func Uint32Iter(start uint32, pastEnd uint32, f func(int, uint32) error) error {
+	i := 0
+	for num := start; num < pastEnd; num++ {
+		if err := f(i, num); err != nil {
+			return err
+		}
+		i++
+	}
+	return nil
+}
+
 // IPv4StrToInt returns an uint32 address from the given ip address string.
 func IPv4StrToInt(ipAddress string) (uint32, error) {
 	ip := net.ParseIP(ipAddress)
