@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0da6c7_fbb88e9d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-25T20:22:18Z",
+      "side": 1,
+      "message": "i think we need new logic to reset modem info if by some reason we no longer have it. \n\nalso possible to create new type `NOT_DETECTED` to flag it as if by some reason we cannot detect something then we should say as not detected (or not expected).",
+      "revId": "6bad5638df8057fe0f72c4b62285f8ac24ad12a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
