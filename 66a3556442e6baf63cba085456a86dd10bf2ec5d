@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7860f1d8_54851f4c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vlan/get_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-25T18:25:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed1ec077_41f2771a",
+      "revId": "66a3556442e6baf63cba085456a86dd10bf2ec5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d48aa24b_a31476fb",
