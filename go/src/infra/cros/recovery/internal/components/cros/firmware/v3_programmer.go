@@ -15,6 +15,7 @@ import (
 
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/components/servo"
+	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger"
 )
 
@@ -66,7 +67,9 @@ func (p *v3Programmer) programEC(ctx context.Context, imagePath string) error {
 	}
 	ecChip, err := p.ecChip(ctx)
 	if err != nil {
-		return errors.Annotate(err, "program ec").Err()
+		log.Debugf(ctx, "Fail to read ec_chip by servo: %s", err)
+		// Set ship as empty by default to unblock following logic.
+		ecChip = "undefined"
 	}
 	var cmd string
 	if ecChip == "stm32" {
