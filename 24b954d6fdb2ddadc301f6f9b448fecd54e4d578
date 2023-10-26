@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4335c310_d76fec7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T05:33:48Z",
+      "side": 1,
+      "message": "should have a test case that you get free IPs from both pre-allocated group + freespace.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf901fb4_416994a1",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/freeip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T05:33:48Z",
+      "side": 1,
+      "message": "move it to where it\u0027s used, e.g. before line 74.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5aa1a7_02fa955a",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/freeip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T05:33:48Z",
+      "side": 1,
+      "message": "No need to pass pastEndFreeIP, just pass endFreeIP and rewrite line 108 to \"num \u003c\u003d End\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 30,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad82d913_523ef2be",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/freeip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T05:33:48Z",
+      "side": 1,
+      "message": "no need to sort here. just add the IPs in order to an array in Uint32Iter",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 82
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f534b3_6cb7c248",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T05:33:48Z",
+      "side": 1,
+      "message": "seems you don\u0027t need \"i\"",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f39686_6d0f2c05",
+        "filename": "go/src/infra/unifiedfleet/app/util/network_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T05:33:48Z",
+      "side": 1,
+      "message": "won\u0027t use Convey just like other tests?",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 19
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
