@@ -11,10 +11,6 @@ PREFIX="$1"
 
 . $(dirname $0)/cross_util.sh
 
-make --version
-gcc --version
-python3 --version
-
 if [[ "$_3PP_PLATFORM" == 'linux-amd64' ]]; then
   binary='ipxe.efi'
   build_path="bin-x86_64-efi"
