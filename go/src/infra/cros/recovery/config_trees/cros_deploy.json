@@ -12282,8 +12282,15 @@
               ],
               "conditions": [
                 {
-                  "name": "has_rpm_info",
-                  "exec_name": "has_rpm_info",
+                  "name": "RPM config present",
+                  "docs": [
+                    "Verifies that the RPM configuration provides some data for the hostname and outlet.",
+                    "This action does not verify the correctness of the data."
+                  ],
+                  "exec_name": "device_has_rpm_info",
+                  "exec_args": [
+                    "device_type:dut"
+                  ],
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
@@ -12446,8 +12453,15 @@
                   ],
                   "conditions": [
                     {
-                      "name": "has_rpm_info",
-                      "exec_name": "has_rpm_info",
+                      "name": "RPM config present",
+                      "docs": [
+                        "Verifies that the RPM configuration provides some data for the hostname and outlet.",
+                        "This action does not verify the correctness of the data."
+                      ],
+                      "exec_name": "device_has_rpm_info",
+                      "exec_args": [
+                        "device_type:dut"
+                      ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
@@ -26297,77 +26311,51 @@
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
-              "name": "Verify RPM config (without battery)",
+              "name": "Wait to be SSHable (normal boot)",
               "docs": [
-                "Verify RPM configs and set RPM state",
+                "Try to wait device to be sshable after the device being rebooted.",
+                "Waiting time 150 seconds."
+              ],
+              "exec_name": "cros_ssh",
+              "timeout": "2m30s",
+              "run_control": "ALWAYS_RUN"
+            },
+            {
+              "name": "Verify RPM config",
+              "docs": [
+                "Verify RPM config of DUT.",
                 "Not applicable for cr50 servos based on b/205728276",
                 "Action is not critical as it updates own state."
               ],
               "conditions": [
                 {
-                  "name": "Perform RPM config verification",
-                  "docs": [
-                    "Verify if RPM verification is required fo setup",
-                    "Setup with PD control temprarely excluded from testing."
+                  "name": "RPM set state: MISSING_CONFIG",
+                  "exec_name": "set_rpm_state",
+                  "exec_args": [
+                    "device_type:dut",
+                    "state:MISSING_CONFIG"
                   ],
-                  "dependencies": [
-                    {
-                      "name": "Setup has servo info",
-                      "exec_name": "dut_servo_host_present",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    },
-                    {
-                      "name": "has_rpm_info",
-                      "exec_name": "has_rpm_info",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    },
-                    {
-                      "name": "Verify servod is responsive",
-                      "conditions": [
-                        {
-                          "name": "Setup has servo info",
-                          "exec_name": "dut_servo_host_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        }
-                      ],
-                      "exec_name": "servod_echo",
-                      "exec_args": [
-                        "ssh_check:false"
-                      ],
-                      "timeout": "10s",
-                      "run_control": "ALWAYS_RUN"
-                    },
-                    {
-                      "name": "Setup does't have Servo PD control",
-                      "docs": [
-                        "Verify that servo does not have build in PD control."
-                      ],
-                      "conditions": [
-                        {
-                          "name": "Setup has Servo PD control",
-                          "docs": [
-                            "Verify that servo has build in PD control."
-                          ],
-                          "conditions": [
-                            {
-                              "name": "Setup has servo info",
-                              "exec_name": "dut_servo_host_present",
-                              "run_control": "RERUN_AFTER_RECOVERY"
-                            }
-                          ],
-                          "exec_name": "servo_build_in_pd_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        }
-                      ],
-                      "exec_name": "sample_fail",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    }
-                  ],
-                  "exec_name": "sample_pass",
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "No Battery is present on device",
+                  "name": "RPM config present",
+                  "docs": [
+                    "Verifies that the RPM configuration provides some data for the hostname and outlet.",
+                    "This action does not verify the correctness of the data."
+                  ],
+                  "exec_name": "device_has_rpm_info",
+                  "exec_args": [
+                    "device_type:dut"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "dependencies": [
+                {
+                  "name": "Audit RPM config (with battery)",
+                  "docs": [
+                    "Verify RPM when battery is present on the DUT."
+                  ],
                   "conditions": [
                     {
                       "name": "Battery is present on device",
@@ -26378,123 +26366,60 @@
                       "run_control": "ALWAYS_RUN"
                     }
                   ],
-                  "exec_name": "sample_fail",
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "dependencies": [
-                {
-                  "name": "Wait to be SSHable (normal boot)",
-                  "docs": [
-                    "Try to wait device to be sshable after the device being rebooted.",
-                    "Waiting time 150 seconds."
-                  ],
-                  "exec_name": "cros_ssh",
-                  "timeout": "2m30s",
-                  "run_control": "ALWAYS_RUN"
-                }
-              ],
-              "exec_name": "rpm_audit_without_battery",
-              "timeout": "10m0s",
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Verify RPM config with battery",
-              "docs": [
-                "Verify RPM when battery is present",
-                "Not applicable for cr50 servos based on b/205728276",
-                "Action is not critical as it updates own state."
-              ],
-              "conditions": [
-                {
-                  "name": "Perform RPM config verification",
-                  "docs": [
-                    "Verify if RPM verification is required fo setup",
-                    "Setup with PD control temprarely excluded from testing."
-                  ],
                   "dependencies": [
                     {
-                      "name": "Setup has servo info",
-                      "exec_name": "dut_servo_host_present",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    },
-                    {
-                      "name": "has_rpm_info",
-                      "exec_name": "has_rpm_info",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    },
-                    {
-                      "name": "Verify servod is responsive",
-                      "conditions": [
-                        {
-                          "name": "Setup has servo info",
-                          "exec_name": "dut_servo_host_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        }
-                      ],
-                      "exec_name": "servod_echo",
+                      "name": "RPM set state: WRONG_CONFIG",
+                      "exec_name": "set_rpm_state",
                       "exec_args": [
-                        "ssh_check:false"
+                        "device_type:dut",
+                        "state:WRONG_CONFIG"
                       ],
-                      "timeout": "10s",
-                      "run_control": "ALWAYS_RUN"
-                    },
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "rpm_audit_with_battery",
+                  "timeout": "10m0s",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "Audit RPM config (without battery)",
+                  "docs": [
+                    "Verify RPM configs and set RPM state for DUT without battery"
+                  ],
+                  "conditions": [
                     {
-                      "name": "Setup does't have Servo PD control",
-                      "docs": [
-                        "Verify that servo does not have build in PD control."
-                      ],
+                      "name": "No Battery is present on device",
                       "conditions": [
                         {
-                          "name": "Setup has Servo PD control",
+                          "name": "Battery is present on device",
                           "docs": [
-                            "Verify that servo has build in PD control."
+                            "Verifies if battery present is reported as present in power supply info."
                           ],
-                          "conditions": [
-                            {
-                              "name": "Setup has servo info",
-                              "exec_name": "dut_servo_host_present",
-                              "run_control": "RERUN_AFTER_RECOVERY"
-                            }
-                          ],
-                          "exec_name": "servo_build_in_pd_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
+                          "exec_name": "cros_is_battery_present",
+                          "run_control": "ALWAYS_RUN"
                         }
                       ],
                       "exec_name": "sample_fail",
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
-                  "exec_name": "sample_pass",
+                  "dependencies": [
+                    {
+                      "name": "RPM set state: WRONG_CONFIG",
+                      "exec_name": "set_rpm_state",
+                      "exec_args": [
+                        "device_type:dut",
+                        "state:WRONG_CONFIG"
+                      ],
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "rpm_audit_without_battery",
+                  "timeout": "10m0s",
                   "run_control": "RERUN_AFTER_RECOVERY"
-                },
-                {
-                  "name": "Battery is present on device",
-                  "docs": [
-                    "Verifies if battery present is reported as present in power supply info."
-                  ],
-                  "exec_name": "cros_is_battery_present",
-                  "run_control": "ALWAYS_RUN"
                 }
               ],
-              "dependencies": [
-                {
-                  "name": "Wait to be SSHable (normal boot)",
-                  "docs": [
-                    "Try to wait device to be sshable after the device being rebooted.",
-                    "Waiting time 150 seconds."
-                  ],
-                  "exec_name": "cros_ssh",
-                  "timeout": "2m30s",
-                  "run_control": "ALWAYS_RUN"
-                }
-              ],
-              "exec_name": "rpm_audit_with_battery",
-              "exec_args": [
-                "timeout:120",
-                "wait_interval:5"
-              ],
-              "timeout": "10m0s",
+              "exec_name": "sample_pass",
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
@@ -31034,8 +30959,15 @@
                   ],
                   "conditions": [
                     {
-                      "name": "has_rpm_info",
-                      "exec_name": "has_rpm_info",
+                      "name": "RPM config present",
+                      "docs": [
+                        "Verifies that the RPM configuration provides some data for the hostname and outlet.",
+                        "This action does not verify the correctness of the data."
+                      ],
+                      "exec_name": "device_has_rpm_info",
+                      "exec_args": [
+                        "device_type:dut"
+                      ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
@@ -76723,8 +76655,15 @@
                       ],
                       "conditions": [
                         {
-                          "name": "has_rpm_info",
-                          "exec_name": "has_rpm_info",
+                          "name": "RPM config present",
+                          "docs": [
+                            "Verifies that the RPM configuration provides some data for the hostname and outlet.",
+                            "This action does not verify the correctness of the data."
+                          ],
+                          "exec_name": "device_has_rpm_info",
+                          "exec_args": [
+                            "device_type:dut"
+                          ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         }
                       ],
@@ -77858,8 +77797,15 @@
                       ],
                       "conditions": [
                         {
-                          "name": "has_rpm_info",
-                          "exec_name": "has_rpm_info",
+                          "name": "RPM config present",
+                          "docs": [
+                            "Verifies that the RPM configuration provides some data for the hostname and outlet.",
+                            "This action does not verify the correctness of the data."
+                          ],
+                          "exec_name": "device_has_rpm_info",
+                          "exec_args": [
+                            "device_type:dut"
+                          ],
                           "run_control": "RERUN_AFTER_RECOVERY"
                         }
                       ],
