@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3b6692_6b515be6",
+        "filename": "go/src/infra/tools/vpython/cmd/vpython/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-26T06:00:15Z",
+      "side": 0,
+      "message": "hmm...they should behave similarly though I don\u0027t have a particular preference. Splitted into two ignore files.",
+      "parentUuid": "2e20e376_0009a966",
+      "revId": "481d2ac8dd4882b7d55de8240934abdc4b2c9704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba263651_757d8832",
