@@ -33,6 +33,24 @@
       "message": "QueryObjects/Read Objects/Close still seem lower level than the other functions in this interface. They all have to do with the actual access of GCS\u003c while `GetMilestones`/`ListTestplans`... all are more high level operations\n\nPlease (can be in another CL to not block this one) refactor this. Specifically I am thinking\n```\ntype IBucketServices interface {\n\t// IsBucketInAsia returns boolean. Check the given bucket is in asia.\n\tIsBucketInAsia(ctx context.Context) (bool, error)\n\n\t// GetMilestones returns all milestones from the bucket by given board.\n\tGetMilestones(ctx context.Context, board string) ([]string, error)\n\n\t// GetBuilds returns all build versions from the bucket by given board and milestone.\n\tGetBuilds(ctx context.Context, board string, milestone int32) ([]string, error)\n\n\t// ListTestplans list all testplan json in partner bucket under a `testplans` folder\n\tListTestplans(ctx context.Context) ([]string, error)\n}\n```\nThis can be the high level interface\n\n\nThe implementation (`BucketConnector`) can then have `client` be an interface- either an interface that directly wraps the functions we use from `storage.Client`, or a new interface like:\n```\ntype IBucketClient interface {\n        GetAttrs // gets the attributes\n\n\tQueryObjects(ctx context.Context, q *storage.Query) iObjectIterator\n\n\t// ReadObject read the object content by the given name\n\tReadObject(ctx context.Context, name string) (io.ReadCloser, error)\n\n\t// Close clean up\n\tClose() error\n}\n```\n\nThis will let us have stronger abstractions that are easier to understand",
       "revId": "65b26db02d6a3cb2f1e5d1cbe2ffc316ca40e966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b379fa2_60ca4446",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-26T23:54:11Z",
+      "side": 1,
+      "message": "Okay, I will make a change in next CL.",
+      "parentUuid": "cd17a787_5bbac105",
+      "revId": "65b26db02d6a3cb2f1e5d1cbe2ffc316ca40e966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
