@@ -79,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51cf8825_a36895ca",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T05:18:52Z",
+      "side": 1,
+      "message": "This?\n\nhttps://ninja-build.org/manual.html#ref_rule:~:text\u003dare%20subtly%20different.-,Explicit%20dependencies,-%2C%20as%20listed%20in\n\n\u003e Explicit dependencies, as listed in a build line. These are available as the $in variable in the rule. Changes in these files cause the output to be rebuilt; if these files are missing and Ninja doesn’t know how to build them, the build is aborted.\n\u003e \n\u003e This is the standard form of dependency to be used e.g. for the source file of a compile command.",
+      "parentUuid": "13a5109a_f9cded5e",
+      "range": {
+        "startLine": 59,
+        "startChar": 75,
+        "endLine": 59,
+        "endChar": 83
+      },
+      "revId": "668db100f7c6a4fa24b4146a5c8a3e1d8ce99916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f103048_1cafecd8",
         "filename": "go/src/infra/build/siso/build/mtimecheck.go",
         "patchSetId": 1
