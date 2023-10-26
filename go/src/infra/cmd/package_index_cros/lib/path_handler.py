@@ -6,6 +6,8 @@ import os
 import re
 from typing import Callable, List, NamedTuple, Tuple
 
+from chromite.lib import path_util
+
 from .logger import g_logger
 from .package import PackagePathException
 from .package import Package
@@ -53,7 +55,57 @@ class PathHandler:
         os.path.join(to_dir, os.path.relpath(path, from_dir)))
 
   def FromChroot(self, chroot_path: str):
-    return self.setup.chroot.full_path(chroot_path)
+    # There are two types of symlinks to be aware of: chroot symlinks and host
+    # ones. Both of them bring edge cases of resolving the chroot path into
+    # the corresponding host path:
+    #
+    # 1. Resolving symlinks on a chroot path can lead to an error when a host
+    #    path is being moved from chroot:
+    #
+    # $ (inside) /bin
+    # $ (outside) /bin -> /usr/bin
+    # FromChroot("/bin/ls") must return "/chroot/bin/ls".
+    #
+    # 2. Resolving symlinks on a host path can lead to an error when a chroot
+    #    symlink is resolved for host path:
+    #
+    # $ (inside) /bin -> /usr/bin
+    # FromChroot("/bin/ls") must return "/chroot/usr/bin/ls".
+
+    path = self.setup.chroot.full_path(chroot_path)
+
+    # Check that result path belongs to one of dirs used by chroot.
+    cache_dir = self.setup.chroot.cache_dir or path_util.GetCacheDir()
+    allowed_outside_chroot_dirs = (str(self.setup.src_dir), str(cache_dir),
+                                   str(self.setup.chroot.out_path),
+                                   str(self.setup.chroot.path))
+
+    if path.startswith(allowed_outside_chroot_dirs):
+      return path
+
+    # Outside of chroot path is not related to chroot. Mostlikely it is
+    # a symlink inside chroot which was resolved on the host path.
+    # |path| is a chroot path again after resolving symlink, move it.
+
+    g_logger.warning("Path %s may be affected by chroot symlink %s", path,
+                     chroot_path)
+
+    # TODO(asumaneev): This does not work if chroot symlink links to a host
+    # symlink:
+    # $ (inside) /some/path -> /bin
+    # $ (outside) /bin -> /usr/bin
+    # FromChroot("/some/path")
+    # -> realpath("/chroot/some/path")
+    # -> "/usr/bin"
+    # -> "/chroot/usr/bin" instead of "/chroot/bin"
+    # Resolving symlink inside of chroot can solve the issue but is time
+    # consuming.
+    path = self.setup.chroot.full_path(path)
+
+    assert path.startswith(
+        allowed_outside_chroot_dirs), f"Path is not related to chroot {path}"
+
+    return path
 
   def ToChroot(self, path: str):
     return self.setup.chroot.chroot_path(path)
