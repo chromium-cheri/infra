@@ -22,26 +22,29 @@ const reserveFirst = 11
 // The last ip is broadcast address.
 const reserveLast = 1
 
+// VlanMetadata represents a vlan's metadata
+type VlanMetadata struct {
+	Name                  string
+	Cidr                  string
+	Length                int
+	StartIP               uint32
+	DefaultFreeStartIP    string
+	DefaultFreeEndIP      string
+	DefaultFreeStartIPInt uint32
+	DefaultFreeEndIPInt   uint32
+}
+
 // ParseVlan parses vlan to a list of IPs
 //
 // vlanName here is a full vlan name, e.g. browser:123
 // The first 10 and last 1 ip of this cidr block will be reserved and not returned to users
 // for further operations
 func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int, string, string, int, error) {
-	ip, subnet, err := net.ParseCIDR(cidr)
+	meta, err := ParseCIDR(vlanName, cidr)
 	if err != nil {
-		return nil, 0, "", "", 0, errors.Reason("invalid CIDR block %q for vlan %s", cidr, vlanName).Err()
+		return nil, 0, "", "", 0, err
 	}
-	ipv4 := ip.Mask(subnet.Mask).To4()
-	if ipv4 == nil {
-		return nil, 0, "", "", 0, errors.Reason("invalid IPv4 CIDR block %q for vlan %s", cidr, vlanName).Err()
-	}
-	ones, _ := subnet.Mask.Size()
-	length := 1 << uint32(32-ones)
-	ips := make([]*ufspb.IP, length)
-	startIP := binary.BigEndian.Uint32(ipv4)
-	freeStartIPInt := startIP + reserveFirst
-	freeEndIPInt := startIP + uint32(length-reserveLast-1)
+	freeStartIPInt := meta.DefaultFreeStartIPInt
 	reservedNum := reserveFirst + reserveLast
 	if freeStartIP != "" {
 		ipInt, err := IPv4StrToInt(freeStartIP)
@@ -52,8 +55,10 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 		freeStartIPInt = ipInt
 
 	} else {
-		freeStartIP = IPv4IntToStr(uint32(startIP + reserveFirst))
+		freeStartIP = meta.DefaultFreeStartIP
 	}
+
+	freeEndIPInt := meta.DefaultFreeEndIPInt
 	if freeEndIP != "" {
 		ipInt, err := IPv4StrToInt(freeEndIP)
 		if err != nil {
@@ -62,9 +67,11 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 		reservedNum = reservedNum + int(freeEndIPInt) - int(ipInt)
 		freeEndIPInt = ipInt
 	} else {
-		freeEndIP = IPv4IntToStr(startIP + uint32(length-reserveLast-1))
+		freeEndIP = meta.DefaultFreeEndIP
 	}
-	for i := 0; i < length; i++ {
+	startIP := meta.StartIP
+	ips := make([]*ufspb.IP, meta.Length)
+	for i := 0; i < meta.Length; i++ {
 		if startIP < freeStartIPInt || startIP > freeEndIPInt {
 			ips[i] = &ufspb.IP{
 				Id:      GetIPName(vlanName, Int64ToStr(int64(startIP))),
@@ -83,7 +90,45 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 		}
 		startIP++
 	}
-	return ips, length, freeStartIP, freeEndIP, reservedNum, nil
+	return ips, meta.Length, freeStartIP, freeEndIP, reservedNum, nil
+}
+
+// ParseCIDR parses an IPv4 cidr string
+func ParseCIDR(vlanName, cidr string) (*VlanMetadata, error) {
+	ip, subnet, err := net.ParseCIDR(cidr)
+	if err != nil {
+		return nil, errors.Reason("invalid CIDR block %q for vlan %s", cidr, vlanName).Err()
+	}
+	ipv4 := ip.Mask(subnet.Mask).To4()
+	if ipv4 == nil {
+		return nil, errors.Reason("invalid IPv4 CIDR block %q for vlan %s", cidr, vlanName).Err()
+	}
+	ones, _ := subnet.Mask.Size()
+	length := 1 << uint32(32-ones)
+	startIP := binary.BigEndian.Uint32(ipv4)
+	return &VlanMetadata{
+		Name:                  vlanName,
+		Cidr:                  cidr,
+		Length:                length,
+		StartIP:               startIP,
+		DefaultFreeStartIP:    IPv4IntToStr(uint32(startIP + reserveFirst)),
+		DefaultFreeEndIP:      IPv4IntToStr(startIP + uint32(length-reserveLast-1)),
+		DefaultFreeStartIPInt: startIP + reserveFirst,
+		DefaultFreeEndIPInt:   startIP + uint32(length-reserveLast-1),
+	}, nil
+}
+
+// CalIPDistance calculates the distance between a pair of IPs: ip2 - ip1
+func CalIPDistance(ip1, ip2 string) (int, error) {
+	ipInt1, err := IPv4StrToInt(ip1)
+	if err != nil {
+		return 0, err
+	}
+	ipInt2, err := IPv4StrToInt(ip2)
+	if err != nil {
+		return 0, err
+	}
+	return int(ipInt2) - int(ipInt1), nil
 }
 
 // FormatIP initialize an IP object
