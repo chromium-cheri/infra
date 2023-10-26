@@ -22,6 +22,30 @@
       },
       "revId": "5b192069b0f45142ab74f4bea2b0cc9cd6bd28ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88b7389_088fc131",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T05:19:29Z",
+      "side": 1,
+      "message": "the issue was https://b.corp.google.com/issues/294927170#comment16\nthat we changed siso to include from cmd.inputs, but it causes b/307834469",
+      "parentUuid": "84db8b6d_9c0b3e0a",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "5b192069b0f45142ab74f4bea2b0cc9cd6bd28ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
