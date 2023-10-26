@@ -528,14 +528,46 @@ func processVlanUpdateMask(oldVlan *ufspb.Vlan, vlan *ufspb.Vlan, mask *field_ma
 		case "resourceState":
 			oldVlan.ResourceState = vlan.GetResourceState()
 		case "reserved_ips":
+			reservedIPNumBefore := len(oldVlan.ReservedIps)
 			oldVlan.ReservedIps = mergeIPs(oldVlan.ReservedIps, vlan.GetReservedIps())
+			oldVlan.ReservedIpNum = oldVlan.ReservedIpNum + int64(len(oldVlan.ReservedIps)-reservedIPNumBefore)
 		case "zones":
 			oldVlan.Zones = mergeZones(oldVlan.GetZones(), vlan.GetZones())
 			setRealmForVlan(oldVlan)
 		case "free_start_ip":
-			oldVlan.FreeStartIpv4Str = vlan.FreeStartIpv4Str
+			oldFreeStartIPv4Str := oldVlan.FreeStartIpv4Str
+			if vlan.FreeStartIpv4Str == "" {
+				// an empty vlan.FreeStartIpv4Str means the free start IP is reset
+				meta, err := util.ParseCIDR(vlan.GetName(), vlan.GetVlanAddress())
+				if err != nil {
+					return nil, err
+				}
+				oldVlan.FreeStartIpv4Str = meta.DefaultFreeStartIP
+			} else {
+				oldVlan.FreeStartIpv4Str = vlan.FreeStartIpv4Str
+			}
+			dis, err := util.CalIPDistance(oldFreeStartIPv4Str, oldVlan.FreeStartIpv4Str)
+			if err != nil {
+				return nil, err
+			}
+			oldVlan.ReservedIpNum = oldVlan.ReservedIpNum + int64(dis)
 		case "free_end_ip":
-			oldVlan.FreeEndIpv4Str = vlan.FreeEndIpv4Str
+			oldFreeEndIPv4Str := oldVlan.FreeEndIpv4Str
+			if vlan.FreeEndIpv4Str == "" {
+				// an empty vlan.FreeStartIpv4Str means the free start IP is reset
+				meta, err := util.ParseCIDR(vlan.GetName(), vlan.GetVlanAddress())
+				if err != nil {
+					return nil, err
+				}
+				oldVlan.FreeEndIpv4Str = meta.DefaultFreeEndIP
+			} else {
+				oldVlan.FreeEndIpv4Str = vlan.FreeEndIpv4Str
+			}
+			dis, err := util.CalIPDistance(oldVlan.FreeEndIpv4Str, oldFreeEndIPv4Str)
+			if err != nil {
+				return nil, err
+			}
+			oldVlan.ReservedIpNum = oldVlan.ReservedIpNum + int64(dis)
 		case "tags":
 			oldVlan.Tags = mergeTags(oldVlan.GetTags(), vlan.GetTags())
 		}

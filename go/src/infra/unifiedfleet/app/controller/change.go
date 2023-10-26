@@ -605,6 +605,8 @@ func (hc *HistoryClient) LogVLANChanges(oldData, newData *ufspb.Vlan) {
 	hc.changes = append(hc.changes, logCommon(resourceName, "vlan.zones", oldData.GetZones(), newData.GetZones())...)
 	hc.changes = append(hc.changes, logCommon(resourceName, "vlan.free_start_ip", oldData.GetFreeStartIpv4Str(), newData.GetFreeStartIpv4Str())...)
 	hc.changes = append(hc.changes, logCommon(resourceName, "vlan.free_end_ip", oldData.GetFreeEndIpv4Str(), newData.GetFreeEndIpv4Str())...)
+	hc.changes = append(hc.changes, logCommon(resourceName, "vlan.reserved_ip_num", oldData.GetReservedIpNum(), newData.GetReservedIpNum())...)
+	hc.changes = append(hc.changes, logCommon(resourceName, "vlan.allocated_ip_num", oldData.GetAllocatedIpNum(), newData.GetAllocatedIpNum())...)
 	hc.logMsgEntity(resourceName, false, newData)
 }
 

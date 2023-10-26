@@ -271,9 +271,11 @@ func TestUpdateVlan(t *testing.T) {
 
 			vlan2 := proto.Clone(vlan1).(*ufspb.Vlan)
 			vlan2.ReservedIps = []string{"6.6.6.14"}
+			previousReservedIPs := vlan2.GetReservedIpNum()
 			res, err := UpdateVlan(ctx, vlan2, &field_mask.FieldMask{Paths: []string{"reserved_ips"}})
 			So(err, ShouldBeNil)
 			So(res.GetReservedIps(), ShouldResemble, []string{"6.6.6.14"})
+			So(res.GetReservedIpNum(), ShouldEqual, previousReservedIPs+1)
 			resIPs, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "6.6.6.14"})
 			So(err, ShouldBeNil)
 			So(resIPs, ShouldHaveLength, 1)
@@ -291,9 +293,11 @@ func TestUpdateVlan(t *testing.T) {
 
 			vlan2 := proto.Clone(vlan1).(*ufspb.Vlan)
 			vlan2.ReservedIps = nil
+			previousReservedIPs := vlan2.GetReservedIpNum()
 			res, err := UpdateVlan(ctx, vlan2, &field_mask.FieldMask{Paths: []string{"reserved_ips"}})
 			So(err, ShouldBeNil)
 			So(res.GetReservedIps(), ShouldHaveLength, 0)
+			So(res.GetReservedIpNum(), ShouldEqual, previousReservedIPs-1)
 			resIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "6.6.5.13"})
 			So(err, ShouldBeNil)
 			So(resIPs, ShouldHaveLength, 1)
@@ -345,11 +349,12 @@ func TestUpdateVlan(t *testing.T) {
 			vlan2 := proto.Clone(vlan1).(*ufspb.Vlan)
 			vlan2.FreeStartIpv4Str = "7.7.7.10"
 			vlan2.FreeEndIpv4Str = "7.7.7.29"
+			previousReservedIPs := vlan2.GetReservedIpNum()
 			resp, err = UpdateVlan(ctx, vlan2, &field_mask.FieldMask{Paths: []string{"free_start_ip", "free_end_ip"}})
 			So(err, ShouldBeNil)
 			So(resp.GetFreeStartIpv4Str(), ShouldEqual, "7.7.7.10")
 			So(resp.GetFreeEndIpv4Str(), ShouldEqual, "7.7.7.29")
-
+			So(resp.GetReservedIpNum(), ShouldEqual, previousReservedIPs)
 			startIPInt, err = util.IPv4StrToInt("7.7.7.10")
 			endIPInt, err = util.IPv4StrToInt("7.7.7.29")
 			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "update-vlan-7"})
@@ -363,13 +368,15 @@ func TestUpdateVlan(t *testing.T) {
 				}
 			}
 
-			// Reset the start/end ip range with reserved ips
+			// Update reserved_ips won't free affect start IP & end IP
 			vlan3 := mockVlan("update-vlan-7", "")
 			vlan3.ReservedIps = []string{"7.7.7.16"}
 			resp, err = UpdateVlan(ctx, vlan3, &field_mask.FieldMask{Paths: []string{"free_start_ip", "free_end_ip", "reserved_ips"}})
 			So(err, ShouldBeNil)
 			So(resp.GetFreeStartIpv4Str(), ShouldEqual, "7.7.7.11")
 			So(resp.GetFreeEndIpv4Str(), ShouldEqual, "7.7.7.30")
+			// The change comes from 1 more reserved IPs
+			So(resp.GetReservedIpNum(), ShouldEqual, previousReservedIPs+1)
 			startIPInt, err = util.IPv4StrToInt("7.7.7.11")
 			endIPInt, err = util.IPv4StrToInt("7.7.7.30")
 			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "update-vlan-7"})
@@ -385,6 +392,7 @@ func TestUpdateVlan(t *testing.T) {
 				}
 			}
 
+			// check change event of IP 7.7.7.10
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "ips/update-vlan-7/117901066")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 2)
