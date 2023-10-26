@@ -14,6 +14,8 @@ def init(ctx):
         fail("enable_nacl=%s want=%s" % (gn_args.get("enable_nacl"), "false"))
     if  gn_args.get("use_siso") != "true":
         fail("use_siso=%s want=%s" % (gn_args.get("use_siso"), "true"))
+    if gn_args.get("use_remoteexec") != "true":
+        fail("use_remoteexec=%s want=%s" % (gn_args.get("use_remoteexec"), "true"))
     return module(
         "gn_test",
         step_config = "",
