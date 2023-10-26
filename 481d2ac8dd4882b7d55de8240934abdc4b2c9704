@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b48608ba_4ef9116a",
+        "filename": "go/src/infra/tools/vpython/cmd/vpython/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-26T02:51:04Z",
+      "side": 0,
+      "message": "My understanding is this is not very useful after we migrated to go mod.",
+      "parentUuid": "e52d3cac_52492b09",
+      "revId": "481d2ac8dd4882b7d55de8240934abdc4b2c9704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba263651_757d8832",
         "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-26T00:02:32Z",
       "side": 0,
       "message": "We have no equivalent of this test in the new vpython, do we?",
+      "revId": "481d2ac8dd4882b7d55de8240934abdc4b2c9704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ba7f1e_c34af9f4",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-26T02:51:04Z",
+      "side": 0,
+      "message": "vpython/cmd/vpython/main_test.go or vpython/cmd/vpython3/main_test.go has similar self invocation style testing which I think is equivalent?",
+      "parentUuid": "ba263651_757d8832",
       "revId": "481d2ac8dd4882b7d55de8240934abdc4b2c9704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
