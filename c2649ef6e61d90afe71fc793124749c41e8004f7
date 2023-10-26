@@ -16,6 +16,23 @@
       "message": "Cl is ready for review.\n\nI will merge after additional testing in the lab by mallet and merge below changes.",
       "revId": "c2649ef6e61d90afe71fc793124749c41e8004f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61de511_349c1ece",
+        "filename": "go/src/infra/cros/recovery/config/plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-26T21:16:55Z",
+      "side": 1,
+      "message": "Do we also need to update https://chromium.googlesource.com/infra/infra.git/+/main/go/src/infra/cros/recovery/recovery.go#547",
+      "revId": "c2649ef6e61d90afe71fc793124749c41e8004f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
