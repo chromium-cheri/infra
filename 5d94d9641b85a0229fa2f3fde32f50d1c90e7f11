@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb181528_da6c9006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-26T02:59:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the root cause make the CI failed because the test case `TestGetNetworkInfoShouldSuccess` doesn\u0027t changed in this CL.",
+      "revId": "5d94d9641b85a0229fa2f3fde32f50d1c90e7f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
