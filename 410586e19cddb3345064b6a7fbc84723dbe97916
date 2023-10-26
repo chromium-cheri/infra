@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61aa9704_3014a5a9",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T06:30:05Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 109,
+        "startChar": 31,
+        "endLine": 109,
+        "endChar": 34
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d96393d_f5b344a1",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T06:30:05Z",
+      "side": 1,
+      "message": "cmd.Inputs",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b1292d_3d5984ab",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T06:30:05Z",
+      "side": 1,
+      "message": "cmd.Inputs",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
