@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eec7757_b7e7ee75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T06:02:58Z",
+      "side": 1,
+      "message": "note that issue title of https://github.com/llvm/llvm-project/issues/58726\nseems wrong.\nit\u0027s issue for hardlink, not symlink.",
+      "parentUuid": "c88b7389_088fc131",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "5b192069b0f45142ab74f4bea2b0cc9cd6bd28ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a44f90de_23519066",
