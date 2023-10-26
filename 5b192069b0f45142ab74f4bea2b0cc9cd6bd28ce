@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c2aef09_7c9d7707",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-26T06:09:04Z",
+      "side": 1,
+      "message": "Could you add such information in description?\nAlso add link to the change modifying cmd.inputs?",
+      "parentUuid": "2eec7757_b7e7ee75",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "5b192069b0f45142ab74f4bea2b0cc9cd6bd28ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a44f90de_23519066",
         "filename": "go/src/infra/build/siso/build/deps_msvc.go",
         "patchSetId": 1
