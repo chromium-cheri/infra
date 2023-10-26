@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1459fd56_4c417f46",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-26T22:53:43Z",
+      "side": 1,
+      "message": "can you add a comment to describe why 7 is chosen here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "70b26981c82e44c215d3fe4c2cd3099cb911d7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
