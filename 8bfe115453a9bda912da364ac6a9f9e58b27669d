@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf1aca0_8f5ab7e9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-26T04:00:09Z",
+      "side": 1,
+      "message": "datastore related functionality needs to be in app/model/, not in controller",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "8bfe115453a9bda912da364ac6a9f9e58b27669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
