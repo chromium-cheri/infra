@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d26f56b_b4d29303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-10-26T17:48:50Z",
+      "side": 1,
+      "message": "I see you emailed me separately, and I\u0027m a bit behind on responding to that. I\u0027ll try to respond there. It might make more sense to put your concerns in a go/cros-build-bug and assign to me, as email isn\u0027t the best forum, and bug-report-via-CL is not as easy to track.\n\nBut please don\u0027t paper more and more hacks on here. I tried to resolve your original code comments (about why you were doing the Wrong Thing) here:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4772094\n-\u003e\nhttps://chromium-review.googlesource.com/c/chromiumos/chromite/+/4772018\n\nbut apparently I didn\u0027t get that right, or at least not complete. Let\u0027s not repeat those mistakes.",
+      "revId": "0a52dc84f65419cbb7934ca4264f8d2909af23d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
