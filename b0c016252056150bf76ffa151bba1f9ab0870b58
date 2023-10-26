@@ -63,6 +63,30 @@
       },
       "revId": "b0c016252056150bf76ffa151bba1f9ab0870b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb2eec7_930457ac",
+        "filename": "go/src/infra/build/siso/subcmd/digraph/digraph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-26T06:05:14Z",
+      "side": 1,
+      "message": "Could you elaborate more in usage?\nAlso what does this mean by default?",
+      "parentUuid": "4a404066_6222017a",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "b0c016252056150bf76ffa151bba1f9ab0870b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
