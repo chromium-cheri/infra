@@ -11,6 +11,7 @@ import TestMetricsSearchParams, {
   DATE,
   DIRECTORY_VIEW,
   FILTER,
+  LOADED,
   PAGE,
   PERIOD,
   ROWS_PER_PAGE,
@@ -23,6 +24,7 @@ import { MetricType, Period, SortType } from '../../api/resources';
 
 function TestsPage() {
   const params = new URLSearchParams(window.location.search);
+  const loaded = params.get(LOADED);
   const props = {
     page: Number(params.get(PAGE)) || 0,
     rowsPerPage: Number(
@@ -40,6 +42,7 @@ function TestsPage() {
       String(params.get(TIMELINE_VIEW_METRIC)) as MetricType : MetricType.AVG_CORES,
     timelineView: params.get(TIMELINE_VIEW) === 'true',
     directoryView: params.get(DIRECTORY_VIEW) === 'true',
+    loaded: loaded ? loaded.split(',') : [],
   };
   return (
     <TestMetricsContextProvider {...props}>

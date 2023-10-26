@@ -40,6 +40,7 @@ type TestMetricsContextProviderProps = {
   timelineMetric: MetricType,
   directoryView: boolean,
   children?: React.ReactNode,
+  loaded: string[],
 }
 
 export interface Node extends Row<Node> {
@@ -91,6 +92,7 @@ export interface Params {
   timelineMetric: MetricType,
   timelineView: boolean,
   directoryView: boolean,
+  loaded?: string[],
 }
 
 export interface Api {
@@ -141,6 +143,7 @@ export const TestMetricsContext = createContext<TestMetricsContextValue>(
         timelineMetric: MetricType.AVG_CORES,
         timelineView: false,
         directoryView: false,
+        loaded: [],
       },
       isLoading: false,
     },
@@ -235,10 +238,11 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
   const [timelineMetric, setTimelineMetric] = useState(props.timelineMetric);
   const [timelineView, setTimelineView] = useState(props.timelineView);
   const [directoryView, setDirectoryView] = useState(props.directoryView);
+  const [loaded, _] = useState(props.loaded);
 
   const params: Params = useMemo(() => ({
     page, rowsPerPage, filter, date, period, sort, ascending, sortIndex,
-    timelineMetric, timelineView, directoryView,
+    timelineMetric, timelineView, directoryView, loaded,
   }), [
     page, rowsPerPage, filter, date, period, sort, ascending, sortIndex,
     timelineMetric, timelineView, directoryView,
@@ -308,7 +312,10 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
       // If we're not switching to directory view, we will need to reload
       // the tree with the current loaded/expanded state.
       if (directoryView) {
-        const [directories, filenames] = getLoadedParentIds(data);
+        let [directories, filenames] = getLoadedParentIds(data);
+        if (directories.length === 0) {
+          directories = loaded;
+        }
 
         // The rebuildState callback allows us to dispatch both RPC requests
         // at the same time and merge the data once we get both responses back,

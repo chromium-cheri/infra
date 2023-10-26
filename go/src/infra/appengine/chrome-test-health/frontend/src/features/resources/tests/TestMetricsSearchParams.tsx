@@ -19,6 +19,7 @@ export const TIMELINE_VIEW = 'tl';
 export const TIMELINE_VIEW_METRIC = 'tlm';
 export const DIRECTORY_VIEW = 'dir';
 export const SORT_INDEX = 'sidx';
+export const LOADED = 'load';
 
 export function createSearchParams(components: string[], params: Params) {
   const search = new URLSearchParams();

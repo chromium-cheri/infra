@@ -36,6 +36,7 @@ export interface Row<T extends Row<T>> {
   onExpand?: (row: T) => void,
   rows?: T[],
   footer?: JSX.Element,
+  expanded?: boolean,
 }
 
 export interface Column {
