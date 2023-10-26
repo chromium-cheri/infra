@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "980cd18a_e70bc9d8",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T07:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61aa9704_3014a5a9",
+      "range": {
+        "startLine": 109,
+        "startChar": 31,
+        "endLine": 109,
+        "endChar": 34
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cac8f70_96fd2df8",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T07:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d96393d_f5b344a1",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b1292d_3d5984ab",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-26T06:30:05Z",
       "side": 1,
       "message": "cmd.Inputs",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73d12a9_37a1a86d",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T07:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b1292d_3d5984ab",
       "range": {
         "startLine": 110,
         "startChar": 8,
