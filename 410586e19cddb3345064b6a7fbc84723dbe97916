@@ -140,6 +140,29 @@
       },
       "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3ebdd9_167c62bb",
+        "filename": "go/src/infra/build/siso/build/deps_msvc_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-26T07:14:31Z",
+      "side": 1,
+      "message": "Better to leave comment about why this is added here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "410586e19cddb3345064b6a7fbc84723dbe97916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
