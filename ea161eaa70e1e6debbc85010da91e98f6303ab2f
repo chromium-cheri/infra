@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9299f176_7f7f088b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-26T03:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6293938_15d8b2d6",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0de06b90_df6da4cf",
@@ -44,6 +68,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdb2032d_a625b8cb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-26T03:40:05Z",
+      "side": 1,
+      "message": "Would adding that dependency require the entire module or just the referenced packages? I\u0027m worried about adding the full `go.chromium.org/tast` repo to `go.mod` since it\u0027s quite a large dependency for what amounts to a single file.",
+      "parentUuid": "0de06b90_df6da4cf",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cc14730_0c0ebe72",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
         "patchSetId": 3
@@ -55,6 +97,30 @@
       "writtenOn": "2023-10-25T20:39:45Z",
       "side": 1,
       "message": "probably default something like unsupported.\n\nwe need cases\n1) variant is empty -\u003e unknown/unspecified \n2) variant specified -\u003e not-supported",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30ad2e9_31397d23",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-26T03:40:05Z",
+      "side": 1,
+      "message": "Added a `MODEM_TYPE_NOT_SUPPORTED` enum",
+      "parentUuid": "5cc14730_0c0ebe72",
       "range": {
         "startLine": 118,
         "startChar": 13,
@@ -84,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ba29343_09d43640",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-26T03:40:05Z",
+      "side": 1,
+      "message": "Yes, right now it\u0027s not used any repair plan. I tested it by manually using a custom config file locally and remotely. Going to create a dedicated mallet command for this action as well.\n\nFor context, these labels already exist in swarming but are manually set via shivas. The goal is to create a mallet command that can be used by the lab team to populate/update labels after deployment and when replacing DUT peripherals.",
+      "parentUuid": "c0e7f6b8_44933245",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e33df31_1bbd4f47",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 3
@@ -101,6 +185,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "336cc32a_d1d0ae7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-26T03:40:05Z",
+      "side": 1,
+      "message": "In that case I prefer to fail the whole action rather than clearing the label since the underlying modem type should never actually change as it\u0027s tied to the physical hardware.\n\nIf the modem info isn\u0027t detected it will be reflected in the `label-cellular_modem_state` so we should be able to detect the issue there as well.",
+      "parentUuid": "8e33df31_1bbd4f47",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de108442_84e20236",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 3
@@ -112,6 +214,30 @@
       "writtenOn": "2023-10-25T20:39:45Z",
       "side": 1,
       "message": "probably good to set some type as not supported or not detected to flag it instead keep the one we had before.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 100
+      },
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fbd050_2a0df8fe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-26T03:40:05Z",
+      "side": 1,
+      "message": "ditto, added `MODEM_TYPE_NOT_SUPPORTED`",
+      "parentUuid": "de108442_84e20236",
       "range": {
         "startLine": 254,
         "startChar": 2,
