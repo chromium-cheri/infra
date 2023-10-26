@@ -22,6 +22,30 @@
       },
       "revId": "981f419d11ce90248f49eeb66204f679a94dbc30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1e41e6_809dbeb9",
+        "filename": "go/src/infra/build/siso/build/deps_msvc_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T06:19:39Z",
+      "side": 1,
+      "message": "it\u0027s for https://github.com/llvm/llvm-project/issues/58726 b/294927170",
+      "parentUuid": "85006ffd_484d7898",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "981f419d11ce90248f49eeb66204f679a94dbc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
