@@ -34,6 +34,24 @@
       "parentUuid": "9d26f56b_b4d29303",
       "revId": "0a52dc84f65419cbb7934ca4264f8d2909af23d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c522fab_c7e2da12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-10-26T18:05:32Z",
+      "side": 1,
+      "message": "btw, as a hint for a path forward: we might be able to drop the symlink resolution entirely on the outbound path at least. I never fully figured out why we do it, and nothing I know broke last time I tweaked its behavior. So it\u0027s possible it\u0027s only serving to introduce bugs.",
+      "parentUuid": "36dadd60_41b6b9e2",
+      "revId": "0a52dc84f65419cbb7934ca4264f8d2909af23d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
