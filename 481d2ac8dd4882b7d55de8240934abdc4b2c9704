@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61756c28_8ae26789",
+        "filename": "go/src/infra/tools/vpython/cmd/vpython/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-26T03:31:42Z",
+      "side": 0,
+      "message": "Added a new .gitignore",
+      "parentUuid": "b48608ba_4ef9116a",
+      "revId": "481d2ac8dd4882b7d55de8240934abdc4b2c9704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba263651_757d8832",
