@@ -79,6 +79,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f103048_1cafecd8",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T05:13:28Z",
+      "side": 1,
+      "message": "`and a flag indicates whether the last modified input is declared in Ninja files.`",
+      "range": {
+        "startLine": 190,
+        "startChar": 72,
+        "endLine": 190,
+        "endChar": 73
+      },
+      "revId": "668db100f7c6a4fa24b4146a5c8a3e1d8ce99916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb64e907_066e6fc9",
         "filename": "go/src/infra/build/siso/build/mtimecheck.go",
         "patchSetId": 1
@@ -118,6 +141,29 @@
         "startChar": 31,
         "endLine": 200,
         "endChar": 59
+      },
+      "revId": "668db100f7c6a4fa24b4146a5c8a3e1d8ce99916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca997b11_35854791",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-26T05:13:28Z",
+      "side": 1,
+      "message": "```suggestion\n        // `seen` sets flags only for explicit inputs (inputs described in Ninja files).\n        // deps inputs aren\u0027t registered to distinguish explicit inputs and deps inputs.\n\tseen :\u003d make(map[string]bool)\n```",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 5
       },
       "revId": "668db100f7c6a4fa24b4146a5c8a3e1d8ce99916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
