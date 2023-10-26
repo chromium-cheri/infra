@@ -30,7 +30,7 @@ func (b *Builder) checkUpToDate(ctx context.Context, stepDef StepDef, outputs []
 	stepCmdHash := calculateCmdHash(cmdline, rspfileContent)
 
 	out0, outmtime, cmdhash := outputMtime(ctx, b, outputs, stepDef.Binding("restat") != "")
-	lastIn, inmtime, err := inputMtime(ctx, b, stepDef)
+	lastIn, inmtime, inExplicit, err := inputMtime(ctx, b, stepDef)
 
 	// TODO(b/288419130): make sure it covers all cases as ninja does.
 
@@ -56,7 +56,7 @@ func (b *Builder) checkUpToDate(ctx context.Context, stepDef StepDef, outputs []
 	if inmtime.After(outmtime) {
 		clog.Infof(ctx, "need: in:%s > out:%s %s: in:%s out:%s", lastIn, out0, inmtime.Sub(outmtime), inmtime, outmtime)
 		span.SetAttr("run-reason", "dirty")
-		fmt.Fprintf(b.explainWriter, "output %s older than most recent input %s: out:%s in:+%s\n", outname, lastInName, outmtime.Format(time.RFC3339), inmtime.Sub(outmtime))
+		fmt.Fprintf(b.explainWriter, "output %s older than most recent input %s: explicit:%t out:%s in:+%s\n", outname, lastInName, inExplicit, outmtime.Format(time.RFC3339), inmtime.Sub(outmtime))
 		return false
 	}
 	if !generator && !bytes.Equal(cmdhash, stepCmdHash) {
@@ -189,25 +189,43 @@ var errDirty = errors.New("dirty")
 
 // inputMtime returns the last modified input and its modified timestamp.
 // it will return errDirty if input file has been updated in the build session.
-func inputMtime(ctx context.Context, b *Builder, stepDef StepDef) (string, time.Time, error) {
+func inputMtime(ctx context.Context, b *Builder, stepDef StepDef) (string, time.Time, bool, error) {
 	var inmtime time.Time
 	lastIn := ""
-	ins, err := stepDef.TriggerInputs(ctx)
+	triggers := stepDef.TriggerInputs(ctx)
+	deps, err := stepDef.DepInputs(ctx)
 	if err != nil {
-		return "", inmtime, fmt.Errorf("failed to load deps %s: %w", stepDef, err)
+		return "", inmtime, false, fmt.Errorf("failed to load deps %s: %w", stepDef, err)
 	}
+	seen := make(map[string]bool) // triggers:true, deps:false
+	var ins []string
+	for _, in := range triggers {
+		if _, ok := seen[in]; ok {
+			continue
+		}
+		seen[in] = true
+		ins = append(ins, in)
+	}
+	for _, in := range deps {
+		if _, ok := seen[in]; ok {
+			continue
+		}
+		seen[in] = false
+		ins = append(ins, in)
+	}
+
 	for _, in := range ins {
 		fi, err := b.hashFS.Stat(ctx, b.path.ExecRoot, in)
 		if err != nil {
-			return "", inmtime, fmt.Errorf("missing input %s for %s: %w", stepDef, in, err)
+			return "", inmtime, seen[in], fmt.Errorf("missing input %s for %s [explicit:%t]: %w", stepDef, in, seen[in], err)
 		}
 		if inmtime.Before(fi.ModTime()) {
 			inmtime = fi.ModTime()
 			lastIn = in
 		}
 		if fi.IsUpdated() {
-			return "", inmtime, fmt.Errorf("input %s for %s: %w", stepDef, in, errDirty)
+			return "", inmtime, seen[in], fmt.Errorf("input %s for %s [explicit:%t]: %w", stepDef, in, seen[in], errDirty)
 		}
 	}
-	return lastIn, inmtime, nil
+	return lastIn, inmtime, seen[lastIn], nil
 }
