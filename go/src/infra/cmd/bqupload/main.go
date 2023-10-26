@@ -50,7 +50,8 @@ const (
 	// default limit to also make it less likely that the total payload size
 	// exceeds the maximum, and to limit the blast radius when a batch fails to
 	// upload.
-	defaultBatchSize = 500
+	defaultBatchSize      = 500
+	maxConcurrentRequests = 100
 )
 
 func usage() {
@@ -237,6 +238,7 @@ func doInsert(ctx context.Context, stderr io.Writer, opts *uploadOpts, inserter 
 	var mu sync.Mutex
 	var multiErr bigquery.PutMultiError
 	eg, egCtx := errgroup.WithContext(ctx)
+	eg.SetLimit(maxConcurrentRequests) // crbug/1491321 - http2 concurrent request limits
 	for i := 0; i < len(rows); i += opts.batchSize {
 		i := i
 		eg.Go(func() error {
