@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c169b612_453c00c2",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-26T19:22:32Z",
+      "side": 1,
+      "message": "Done. One of these days I\u0027ll shake the habit of declaring most vars at the top of the scope....",
+      "parentUuid": "39c1d736_0cc2ae29",
+      "range": {
+        "startLine": 230,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 65
+      },
+      "revId": "c121fc46d362ecf21f67198709f62cc7f56a35c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b36e0157_6c8ccee3",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5917c70e_1634f825",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-26T19:22:32Z",
+      "side": 1,
+      "message": "It works as-is, as line 261 will initialize it with the first set of features found.\n\nUnit tests confirm it, will leave as-is as if `!isCommon` there isn\u0027t a need to update the value.",
+      "parentUuid": "b36e0157_6c8ccee3",
+      "range": {
+        "startLine": 265,
+        "startChar": 5,
+        "endLine": 267,
+        "endChar": 6
+      },
+      "revId": "c121fc46d362ecf21f67198709f62cc7f56a35c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c2262af_17b049a8",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-26T03:24:55Z",
       "side": 1,
       "message": "nit: just to reduce the scope of vars\n```\nif value, ok :\u003d pDims[dim]; ok {\n\tpDimsFiltered[dim] \u003d value\n}\n```",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 3
+      },
+      "revId": "c121fc46d362ecf21f67198709f62cc7f56a35c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c84460f_a2d364c4",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-10-26T19:22:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2262af_17b049a8",
       "range": {
         "startLine": 303,
         "startChar": 2,
