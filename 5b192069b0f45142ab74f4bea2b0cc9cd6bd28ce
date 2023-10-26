@@ -63,6 +63,24 @@
       "message": "It looks worth adding tests for `DepsAfterRun` as it has some workaround for the clang-cl\u0027s bug.",
       "revId": "5b192069b0f45142ab74f4bea2b0cc9cd6bd28ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39ac6eb_e1850e77",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-26T05:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44f90de_23519066",
+      "revId": "5b192069b0f45142ab74f4bea2b0cc9cd6bd28ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
