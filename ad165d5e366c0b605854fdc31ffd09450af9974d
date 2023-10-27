@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b26409e1_e8801da0",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-27T05:41:44Z",
+      "side": 1,
+      "message": "Can you add a comment for this calculation?",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 30
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254cff44_3436d9d4",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-27T05:41:44Z",
+      "side": 1,
+      "message": "Why is this not just `b.localSema.NumServs()`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cf9bc89_c1b3cbaf",
         "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
         "patchSetId": 8
