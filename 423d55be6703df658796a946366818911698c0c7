@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cf0f03_994cc00b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:53:56Z",
+      "side": 1,
+      "message": "@varunth@google.com is this okay to merge? or should we wait (based on https://chromium-review.googlesource.com/c/infra/infra/+/4975243/comment/5f424f69_fcc9c3f7/)",
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a627b463_8cca43b4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:53:56Z",
+      "side": 1,
+      "message": "nit: capital `T`",
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
