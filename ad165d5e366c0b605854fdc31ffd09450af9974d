@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf9bc89_c1b3cbaf",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-27T05:39:13Z",
+      "side": 1,
+      "message": "This can be moved to TestLookup and removed from other tests?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7319ab_91d23a5a",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-27T05:39:13Z",
+      "side": 1,
+      "message": "better to check error value?",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 288,
+        "endChar": 14
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fba0a3_44ccae1f",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-27T05:39:13Z",
+      "side": 1,
+      "message": "Better to check error type?",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 8
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
