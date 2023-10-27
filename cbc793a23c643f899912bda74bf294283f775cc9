@@ -34,6 +34,24 @@
       "parentUuid": "42486dac_91419dc4",
       "revId": "cbc793a23c643f899912bda74bf294283f775cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258be78a_b101ab2f",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-27T05:40:02Z",
+      "side": 0,
+      "message": "Also is it possible to extract test addition to different CL?",
+      "parentUuid": "aa046b03_06ab6300",
+      "revId": "cbc793a23c643f899912bda74bf294283f775cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
