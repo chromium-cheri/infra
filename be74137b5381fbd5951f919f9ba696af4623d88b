@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0265c7_f10c1067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:48:10Z",
+      "side": 1,
+      "message": "thank you for the refactor- i think this makes a meaningful difference in code quality!",
+      "revId": "be74137b5381fbd5951f919f9ba696af4623d88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8899c93a_938fbbca",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:48:10Z",
+      "side": 1,
+      "message": "see comment about testing below- we can actually put all logic in `ListTestplans` now",
+      "revId": "be74137b5381fbd5951f919f9ba696af4623d88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029f1513_3e8564fd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:48:10Z",
+      "side": 1,
+      "message": "because of this refactor, we can now test `ListTestplans` directly by making a bucketconnector with the mock client. can you change the test to do so?",
+      "revId": "be74137b5381fbd5951f919f9ba696af4623d88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
