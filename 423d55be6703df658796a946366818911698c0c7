@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56202ea4_4c2cb4ab",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-27T21:41:37Z",
+      "side": 1,
+      "message": "We might want to add a validation check here.\nCases:\n1. If a servo is connected and servo serial is detected, the this contains Servo Serial number\n2. If servo is connected but servo serial is not detected this will container \"UNKNOWN\", in this case we should display a redbanner and should not be allowed to deploy\n3. If no servo is connected then this value will be empty and in this case DUT deployment should be without servo",
+      "range": {
+        "startLine": 3216,
+        "startChar": 31,
+        "endLine": 3216,
+        "endChar": 45
+      },
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a627b463_8cca43b4",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 1
@@ -31,6 +54,29 @@
       "writtenOn": "2023-10-27T13:53:56Z",
       "side": 1,
       "message": "nit: capital `T`",
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97eb3a60_dd7665c7",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-27T21:41:37Z",
+      "side": 1,
+      "message": "Do we have to pass ServoSerial if the return value is empty?",
+      "range": {
+        "startLine": 826,
+        "startChar": 3,
+        "endLine": 826,
+        "endChar": 35
+      },
       "revId": "423d55be6703df658796a946366818911698c0c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
