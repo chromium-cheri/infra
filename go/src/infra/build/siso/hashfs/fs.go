@@ -90,10 +90,11 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 		IOMetrics: iometrics.New("fs"),
 
 		digester: digester{
-			xattrname: opt.DigestXattrName,
-			q:         make(chan digestReq, 1000),
-			quit:      make(chan struct{}),
-			done:      make(chan struct{}),
+			xattrname:        opt.DigestXattrName,
+			enableLazyDigest: !opt.DisableLazyDigestForTest,
+			q:                make(chan digestReq, 1000),
+			quit:             make(chan struct{}),
+			done:             make(chan struct{}),
 		},
 	}
 	if opt.StateFile != "" {

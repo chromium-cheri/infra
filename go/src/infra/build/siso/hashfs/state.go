@@ -46,6 +46,9 @@ type Option struct {
 	DataSource      DataSource
 	OutputLocal     OutputLocalFunc
 	DigestXattrName string
+
+	// Disable lazy digest computation for unit test. b/308076801
+	DisableLazyDigestForTest bool
 }
 
 // RegisterFlags registers flags for the option.

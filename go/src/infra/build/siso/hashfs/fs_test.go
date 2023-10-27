@@ -1485,7 +1485,9 @@ func setupForFlush(t *testing.T) (*hashfs.HashFS, string) {
 		}
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.Option{
+		DisableLazyDigestForTest: true,
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -40,7 +40,10 @@ type digestReq struct {
 
 type digester struct {
 	xattrname string
-	q         chan digestReq
+
+	enableLazyDigest bool
+
+	q chan digestReq
 
 	mu    sync.Mutex
 	queue []digestReq
@@ -51,6 +54,9 @@ type digester struct {
 
 func (d *digester) start() {
 	defer close(d.done)
+	if !d.enableLazyDigest {
+		return
+	}
 	n := runtime.NumCPU() - 1
 	if n == 0 {
 		n = 1
@@ -94,6 +100,9 @@ func (d *digester) stop() {
 }
 
 func (d *digester) lazyCompute(ctx context.Context, fname string, e *entry) {
+	if !d.enableLazyDigest {
+		return
+	}
 	req := digestReq{
 		ctx:   ctx,
 		fname: fname,
