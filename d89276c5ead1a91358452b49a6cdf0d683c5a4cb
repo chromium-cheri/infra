@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4db945_2a4fbcf7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-10-27T06:14:46Z",
+      "side": 1,
+      "message": "I think this should really be looking for `^firmware:`\n\nI.e. add the carrot sign to only match at the beginning of the line.  Can you send a CL for that?\n\nBetter yet would be to use the new JSON output format - but only after CL:4951861 reaches labstations!  (landed in R120 per Gerrit)",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 66
+      },
+      "revId": "d89276c5ead1a91358452b49a6cdf0d683c5a4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
