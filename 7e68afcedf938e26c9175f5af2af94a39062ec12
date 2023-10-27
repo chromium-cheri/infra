@@ -22,6 +22,30 @@
       },
       "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b443696_34dfd16a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-10-27T15:45:27Z",
+      "side": 1,
+      "message": "Unfortunately, shivas uses it for triggering cron jobs internally: https://chromium.googlesource.com/infra/infra.git/+/main/go/src/infra/cmd/shivas/cmdhelp/description.go#2333",
+      "parentUuid": "5c8f5284_5880ba3b",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
