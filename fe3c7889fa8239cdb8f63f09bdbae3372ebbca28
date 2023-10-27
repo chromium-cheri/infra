@@ -22,6 +22,30 @@
       },
       "revId": "fe3c7889fa8239cdb8f63f09bdbae3372ebbca28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5b6f8b_889f4071",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T08:11:01Z",
+      "side": 1,
+      "message": "fastLocalSema only uses TryAcquire, so no waiting steps in the fastLocalSema.",
+      "parentUuid": "6e28c5f8_d2d03bcc",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "fe3c7889fa8239cdb8f63f09bdbae3372ebbca28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
