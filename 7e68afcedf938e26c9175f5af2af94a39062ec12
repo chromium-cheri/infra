@@ -46,6 +46,30 @@
       },
       "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d078a736_90862ea5",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-10-27T15:58:11Z",
+      "side": 1,
+      "message": "Can\u0027t we instead loop through jobs?",
+      "parentUuid": "0b443696_34dfd16a",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
