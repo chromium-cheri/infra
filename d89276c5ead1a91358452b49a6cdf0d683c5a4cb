@@ -46,6 +46,30 @@
       },
       "revId": "d89276c5ead1a91358452b49a6cdf0d683c5a4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37047e8_0142c168",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-10-27T20:24:32Z",
+      "side": 1,
+      "message": "Done, we can experiment on R120 branch which already has JSON format output.",
+      "parentUuid": "4277dcba_bbdb67a0",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 66
+      },
+      "revId": "d89276c5ead1a91358452b49a6cdf0d683c5a4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
