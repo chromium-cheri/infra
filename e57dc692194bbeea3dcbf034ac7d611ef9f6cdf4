@@ -16,6 +16,24 @@
       "message": "nit: You could also test if use_goma is not set?\n\n```\nif gn_args.get(\"use_goma\") \u003d\u003d \"true\"\n  fail(...)\n```",
       "revId": "e57dc692194bbeea3dcbf034ac7d611ef9f6cdf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8b8d58_28457bcd",
+        "filename": "go/src/infra/build/siso/build/buildconfig/testdata/gn_test.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T01:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb59231_7a22d0e8",
+      "revId": "e57dc692194bbeea3dcbf034ac7d611ef9f6cdf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
