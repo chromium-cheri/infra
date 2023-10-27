@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cad563_878dccac",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T02:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af36d10_986dcc6a",
+      "range": {
+        "startLine": 132,
+        "startChar": 23,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "76738313c0edaa2171659ff5c23c07a8f7cc84f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4273cbe_ff80e2dc",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7185f246_22e8329b",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T02:21:11Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "e4273cbe_ff80e2dc",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 22
+      },
+      "revId": "76738313c0edaa2171659ff5c23c07a8f7cc84f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbde3f60_e54f55c3",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-10-27T01:32:04Z",
       "side": 1,
       "message": "Add test for this?",
+      "revId": "76738313c0edaa2171659ff5c23c07a8f7cc84f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56edbb08_7d502b5b",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T02:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbde3f60_e54f55c3",
       "revId": "76738313c0edaa2171659ff5c23c07a8f7cc84f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
