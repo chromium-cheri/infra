@@ -122,6 +122,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3d5df61_cd003e91",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-27T17:56:44Z",
+      "side": 1,
+      "message": "Sounds good. Having some trouble adding the dependency using standard `go.mod` commands due to some relative import errors.\n\nChecking to see if the Tast module is actually available as a go package ATM, or if it\u0027s still a WiP (b/187792551)",
+      "parentUuid": "217d9fba_c391220a",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cc14730_0c0ebe72",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
         "patchSetId": 3
@@ -269,6 +287,24 @@
       "side": 1,
       "message": "I agree that we can fail the action, and if i understand right then set DUT as repair_failed. Is it target state in this case?\n\nIf yes, then we need understand label when we expects to have model on the device to avoid blocking repair when it is not expected\nif not: then probably update state of the model is the way to inform lab that something wrong.",
       "parentUuid": "336cc32a_d1d0ae7d",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0873fb27_8db465c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-27T17:56:44Z",
+      "side": 1,
+      "message": "I guess I\u0027m saying that updating the `modem_state` label is the most direct indication that there\u0027s an issue with the device state, since the type of hardware didn\u0027t change just its state.\n\nIt can also be useful to know what the previous/expected modem type is for debugging even if we can\u0027t detect it, e.g. if we see a bunch of devices with one type of hardware going down, it would be helpful not to lose that information.\n\n\\\nThis action should never block the real infra repair since this will only be executed manually as a one-off.",
+      "parentUuid": "5660d05a_1f914c92",
       "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
