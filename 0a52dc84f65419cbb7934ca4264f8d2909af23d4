@@ -70,6 +70,24 @@
       "parentUuid": "8c522fab_c7e2da12",
       "revId": "0a52dc84f65419cbb7934ca4264f8d2909af23d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dde1e5_d34daf75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-10-27T23:12:01Z",
+      "side": 1,
+      "message": "\u003e That would somewhat work. At least the output is predictable: it was a file in chroot, it is a file on the host, no symlinks followed inside or outside.\n\u003e \n\u003e Ideally, we\u0027d resolve the symlink inside chroot.\n\nYeah, I could see how punting the problem might not be great, so trying to resolve the symlink in the correct context might be better.\n\nBut \"resolve the symlink inside the chroot\" is much easier said than done. We\u0027re not going to actually enter the chroot for this library, so instead, we\u0027re left trying to imitate OS path-handling primitives.\n\nLet\u0027s take that to b/308121733 though.\n\n\u003e Do you think dorpping `os.path.realpath` from `FromChroot` is alright? Or maybe `normpath`.\n\nDropping realpath would probably be OK. normpath would still be potentially be problematic.",
+      "parentUuid": "bf4ed738_8ac41cd3",
+      "revId": "0a52dc84f65419cbb7934ca4264f8d2909af23d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
