@@ -22,6 +22,30 @@
       },
       "revId": "92def21e50a13b45b5bc35307801b573c4f9a76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda52191_53aba911",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T21:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84689c44_ecc96085",
+      "range": {
+        "startLine": 423,
+        "startChar": 4,
+        "endLine": 423,
+        "endChar": 18
+      },
+      "revId": "92def21e50a13b45b5bc35307801b573c4f9a76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
