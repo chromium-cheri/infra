@@ -16,6 +16,24 @@
       "message": "update comment?",
       "revId": "6069b35d16c448465c7a9cdfe9908c4042137ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5d681e_87baf792",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T05:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90eca302_a615fb3e",
+      "revId": "6069b35d16c448465c7a9cdfe9908c4042137ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

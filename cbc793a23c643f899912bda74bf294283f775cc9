@@ -16,6 +16,24 @@
       "message": "This still doesn\u0027t have test for Do, Lookup and WaitAcquire?",
       "revId": "cbc793a23c643f899912bda74bf294283f775cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa046b03_06ab6300",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T05:14:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "42486dac_91419dc4",
+      "revId": "cbc793a23c643f899912bda74bf294283f775cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
