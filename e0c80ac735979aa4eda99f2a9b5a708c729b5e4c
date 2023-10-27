@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfeadfea_133040a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:52:32Z",
+      "side": 1,
+      "message": "nits/testing comments, address if you have time",
+      "revId": "e0c80ac735979aa4eda99f2a9b5a708c729b5e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16428bc_63bf9187",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:52:32Z",
+      "side": 1,
+      "message": "please update comment",
+      "revId": "e0c80ac735979aa4eda99f2a9b5a708c729b5e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461da0a8_fb2f47fc",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:52:32Z",
+      "side": 1,
+      "message": "we can test a couple cases pretty easily now, lets go ahead and add them if there is not major difficulty in doing so\n- fetch from bucket fails\n- invalid proto from bucket",
+      "revId": "e0c80ac735979aa4eda99f2a9b5a708c729b5e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50dfce12_560a2330",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-27T13:52:32Z",
+      "side": 1,
+      "message": "nit: `mockBucketClient :\u003d new(mockBucketClient)`. using service for the variable name was a bit confusing to me",
+      "revId": "e0c80ac735979aa4eda99f2a9b5a708c729b5e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
