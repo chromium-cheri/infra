@@ -52,6 +52,24 @@
       "parentUuid": "aa046b03_06ab6300",
       "revId": "cbc793a23c643f899912bda74bf294283f775cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2a4ebe_486c5651",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "258be78a_b101ab2f",
+      "revId": "cbc793a23c643f899912bda74bf294283f775cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

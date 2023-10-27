@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35cbf5b_b0e56587",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b795e9_efb91d34",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 71
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b26409e1_e8801da0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-27T05:41:44Z",
       "side": 1,
       "message": "Can you add a comment for this calculation?",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 30
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93480a89_a33476ae",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26409e1_e8801da0",
       "range": {
         "startLine": 133,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf20a5f_847cbf42",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 1,
+      "message": "there are other processes running in pool semaphores.",
+      "parentUuid": "254cff44_3436d9d4",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf9bc89_c1b3cbaf",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-27T05:39:13Z",
       "side": 1,
       "message": "This can be moved to TestLookup and removed from other tests?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb23eead_60b8104e",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf9bc89_c1b3cbaf",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb3e532_802b4ec8",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb7319ab_91d23a5a",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 288,
+        "endChar": 14
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fba0a3_44ccae1f",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-10-27T05:39:13Z",
       "side": 1,
       "message": "Better to check error type?",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 8
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4217ba63_527e524d",
+        "filename": "go/src/infra/build/siso/sync/semaphore/semaphore_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-27T06:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fba0a3_44ccae1f",
       "range": {
         "startLine": 347,
         "startChar": 5,
