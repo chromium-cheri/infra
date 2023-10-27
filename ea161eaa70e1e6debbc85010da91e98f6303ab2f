@@ -104,6 +104,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "217d9fba_c391220a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-27T03:02:39Z",
+      "side": 1,
+      "message": "I agree with Otabek, I think pulling in another dependency, even if it\u0027s large, is better than needing to manually sync with the source of truth.",
+      "parentUuid": "9fe2e89c_d417372a",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cc14730_0c0ebe72",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
         "patchSetId": 3
