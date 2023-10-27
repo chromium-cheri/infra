@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c470623_a2d9c5f9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-27T00:11:17Z",
+      "side": 1,
+      "message": "lets do this in the next upcoming CL. Prasad is working on servo related changes and I don\u0027t want to cross-over with that work for now.",
+      "parentUuid": "5f424f69_fcc9c3f7",
+      "revId": "c968b5a3da1a4713cf56093468f253d61def72a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c456a6d8_71f55c8c",
