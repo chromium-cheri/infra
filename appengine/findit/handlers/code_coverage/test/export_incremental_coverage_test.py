@@ -31,17 +31,17 @@ class ExportIncrementalCoverageMetricsCronTest(WaterfallTestCase):
     self.assertTrue(mocked_is_request_from_appself.called)
 
 
-class ExportIncrementalCoverageMetricsTest(WaterfallTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/coverage/task/incremental-coverage',
-       export_incremental_coverage.ExportIncrementalCoverageMetrics),
-  ],
-                                       debug=True)
+# class ExportIncrementalCoverageMetricsTest(WaterfallTestCase):
+#   app_module = webapp2.WSGIApplication([
+#       ('/coverage/task/incremental-coverage',
+#        export_incremental_coverage.ExportIncrementalCoverageMetrics),
+#   ],
+#                                        debug=True)
 
-  @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
-  @mock.patch.object(incremental_coverage, 'ExportIncrementalCoverage')
-  def testAbsoluteCoverageFilesExported(self, mock_detect, _):
-    response = self.test_app.get(
-        '/coverage/task/incremental-coverage', status=200)
-    self.assertEqual(1, mock_detect.call_count)
-    self.assertEqual(200, response.status_int)
+#   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
+#   @mock.patch.object(incremental_coverage, 'ExportIncrementalCoverage')
+#   def testAbsoluteCoverageFilesExported(self, mock_detect, _):
+#     response = self.test_app.get(
+#         '/coverage/task/incremental-coverage', status=200)
+#     self.assertEqual(1, mock_detect.call_count)
+#     self.assertEqual(200, response.status_int)

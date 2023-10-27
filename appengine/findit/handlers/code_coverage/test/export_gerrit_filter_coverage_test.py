@@ -53,18 +53,18 @@ class ExportAllCoverageMetricsTest(WaterfallTestCase):
     self.assertTrue(mocked_is_request_from_appself.called)
 
 
-class ExportCoverageMetricsTest(WaterfallTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/coverage/task/gerrit-filter-coverage.*',
-       export_gerrit_filter_coverage.ExportCoverageMetrics),
-  ],
-                                       debug=True)
+# class ExportCoverageMetricsTest(WaterfallTestCase):
+#   app_module = webapp2.WSGIApplication([
+#       ('/coverage/task/gerrit-filter-coverage.*',
+#        export_gerrit_filter_coverage.ExportCoverageMetrics),
+#   ],
+#                                        debug=True)
 
-  @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
-  @mock.patch.object(gerrit_filter_coverage, 'ExportCoverage')
-  def testCoverageLogicInvoked(self, mock_detect, _):
-    CoverageReportModifier(gerrit_hashtag='f1', id=123).put()
-    response = self.test_app.get(
-        '/coverage/task/gerrit-filter-coverage?modifier_id=123', status=200)
-    self.assertEqual(1, mock_detect.call_count)
-    self.assertEqual(200, response.status_int)
+#   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
+#   @mock.patch.object(gerrit_filter_coverage, 'ExportCoverage')
+#   def testCoverageLogicInvoked(self, mock_detect, _):
+#     CoverageReportModifier(gerrit_hashtag='f1', id=123).put()
+#     response = self.test_app.get(
+#         '/coverage/task/gerrit-filter-coverage?modifier_id=123', status=200)
+#     self.assertEqual(1, mock_detect.call_count)
+#     self.assertEqual(200, response.status_int)

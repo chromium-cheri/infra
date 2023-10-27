@@ -4,7 +4,6 @@
 
 import datetime
 import logging
-import time
 
 from gae_libs.handlers.base_handler import BaseHandler, Permission
 
@@ -12,10 +11,7 @@ from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 
 from common import constants
-from handlers.code_coverage import utils
 from model.code_coverage import CoverageReportModifier
-from model.code_coverage import PostsubmitReport
-from services.code_coverage import gerrit_filter_coverage
 
 
 class ExportAllCoverageMetricsCron(BaseHandler):
@@ -81,19 +77,4 @@ class ExportAllCoverageMetrics(BaseHandler):
           name=task_name,
           queue_name=constants.EXPERIMENTAL_COVERAGE_QUEUE,
           target=constants.CODE_COVERAGE_EXPERIMENTAL_COVERAGE_WORKER)
-    return {'return_code': 200}
-
-
-class ExportCoverageMetrics(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
-
-  def HandleGet(self):
-    start_time = time.time()
-    modifier_id = int(self.request.get('modifier_id'))
-    gerrit_filter_coverage.ExportCoverage(modifier_id, int(start_time))
-    minutes = (time.time() - start_time) / 60
-    modifier = CoverageReportModifier.Get(modifier_id)
-    logging.info(
-        'Generating coverage for hashtag:%s author:%s took %.0f minutes',
-        modifier.gerrit_hashtag, modifier.author, minutes)
     return {'return_code': 200}
