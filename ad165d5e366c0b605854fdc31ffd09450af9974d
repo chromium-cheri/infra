@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56b795e9_efb91d34",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-27T05:46:10Z",
+      "side": 1,
+      "message": "This semaphore is not necessary when `opts.Limits.FastLocal` is 0. \nChecking the presence of `fastLocalSema` in the caller side would be a bit cheaper for typical bots?",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 71
+      },
+      "revId": "ad165d5e366c0b605854fdc31ffd09450af9974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b26409e1_e8801da0",
         "filename": "go/src/infra/build/siso/build/limits.go",
         "patchSetId": 8
