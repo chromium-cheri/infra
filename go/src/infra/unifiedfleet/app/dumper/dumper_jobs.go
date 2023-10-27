@@ -23,7 +23,7 @@ var Jobs = []*cron.CronTab{
 		Name:     util.CronJobNames["mainBQCronDaily"],
 		Time:     20 * time.Minute,
 		TrigType: cron.DAILY,
-		Job:      dump,
+		Job:      dumpDaily,
 	},
 	{
 		// Dump configs, registrations, inventory and states to BQ
