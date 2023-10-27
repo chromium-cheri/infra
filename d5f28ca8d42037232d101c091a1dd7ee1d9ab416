@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5f523c_1cdf0997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-10-27T21:32:31Z",
+      "side": 1,
+      "message": "@mpratt@google.com mac_toolchain change needs to rolled to recipes/testing configs in order to be effective. For example https://chromium-review.googlesource.com/c/chromium/tools/build/+/4948231. Do you have any place in mind that you need to roll this to? Did you see this issue happen somewhere on the waterfall?",
+      "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
