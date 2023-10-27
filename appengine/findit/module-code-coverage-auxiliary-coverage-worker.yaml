@@ -15,9 +15,6 @@ handlers:
 - url: .*/coverage/task/incremental-coverage.*
   script: auxiliary_main.auxiliary_coverage_worker_application
   secure: always
-- url: .*/coverage/task/low-coverage-blocking.*
-  script: auxiliary_main.auxiliary_coverage_worker_application
-  secure: always
 
 skip_files:
 - ^(.*/)?#.*#$
