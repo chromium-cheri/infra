@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84689c44_ecc96085",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-10-27T21:51:05Z",
+      "side": 1,
+      "message": "technically, this might not be necessary, but\n- all the existing mac bots in `pool:luci.infra.codesearch` are with arm64.\n- codesearch-gen-chromium-mac at L1064 also has this bot requirement.\n\nIt seems better to specify this here.\n- https://chromium-swarm.appspot.com/bot?id\u003dmac-87-h9\n- https://chromium-swarm.appspot.com/bot?id\u003dmac-88-h9",
+      "range": {
+        "startLine": 423,
+        "startChar": 4,
+        "endLine": 423,
+        "endChar": 18
+      },
+      "revId": "92def21e50a13b45b5bc35307801b573c4f9a76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
