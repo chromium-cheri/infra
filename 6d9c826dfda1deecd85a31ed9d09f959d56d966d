@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6720efa5_573309e8",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/freeip.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T18:02:23Z",
+      "side": 1,
+      "message": "comments which doesn\u0027t block LGTM:\n\nthe entire function contains 2 parts mainly, search existing space, search free spaces. I think the logic should be wrapped up to 2 sub functions to shorten the function comment \u0026 length.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "6d9c826dfda1deecd85a31ed9d09f959d56d966d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
