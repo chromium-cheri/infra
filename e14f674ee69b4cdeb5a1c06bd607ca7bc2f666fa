@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3d3031_fc2c64b1",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-27T06:47:03Z",
+      "side": 1,
+      "message": "The condition becomes complex. At least, I understand why it\u0027s done in this way. \nWe may want to refactor around fastDepsCmd and execRemoteCache. But for now, I think it\u0027s fine as long as the document is updated.",
+      "revId": "e14f674ee69b4cdeb5a1c06bd607ca7bc2f666fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
