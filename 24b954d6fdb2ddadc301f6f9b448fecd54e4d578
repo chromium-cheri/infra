@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9829621e_cce8c242",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/freeip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T17:26:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85c4a1b9_826f3274",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 82
+      },
+      "revId": "24b954d6fdb2ddadc301f6f9b448fecd54e4d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f534b3_6cb7c248",

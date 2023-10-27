@@ -16,6 +16,115 @@
       "message": "ping of friendliness",
       "revId": "997ccf2802d78dec4f907f19e7fb4abfb7f17539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90726df9_0d334176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T17:26:37Z",
+      "side": 1,
+      "message": "me",
+      "revId": "997ccf2802d78dec4f907f19e7fb4abfb7f17539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee45a94_9401b358",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T17:26:37Z",
+      "side": 1,
+      "message": "same here, use Convey like other tests?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "997ccf2802d78dec4f907f19e7fb4abfb7f17539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52fb0125_b712c45a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T17:26:37Z",
+      "side": 1,
+      "message": "make it a const. the want number is 10 in your error msg",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "997ccf2802d78dec4f907f19e7fb4abfb7f17539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6122534c_951d68a3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T17:26:37Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 115,
+        "startChar": 39,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "997ccf2802d78dec4f907f19e7fb4abfb7f17539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aed1a96_b922d974",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/freeip.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-10-27T17:26:37Z",
+      "side": 1,
+      "message": "you should pass endFreeIP",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "997ccf2802d78dec4f907f19e7fb4abfb7f17539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
