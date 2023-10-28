@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "252077db_98f6a91a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-28T17:35:16Z",
+      "side": 1,
+      "message": "This is the first step in moving all the logs to the log_file. Subsequent CLs will follow once the structure is agreed upon",
+      "revId": "7aa63ce61b5d772b7b030f0182100d3957ca9c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
