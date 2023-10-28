@@ -152676,6 +152676,20 @@
                   "docs": [
                     "Clean up tmp space"
                   ],
+                  "dependencies": [
+                    {
+                      "name": "Log usage report of tmp space",
+                      "docs": [
+                        "Logs a usage report of the /tmp directory"
+                      ],
+                      "exec_name": "wifi_router_log_usage_report_of_dir",
+                      "exec_args": [
+                        "path:/tmp"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
                   "exec_name": "cros_run_shell_command",
                   "exec_args": [
                     "rm -Rf /tmp/*"
@@ -152701,6 +152715,20 @@
                   "docs": [
                     "Remove unneeded files in /mnt/stateful_partition that grow over time.",
                     "Specifically './home/.shadow', './dev_image/telemetry', and './var/log/metrics/*'."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Log usage report of stateful partition diskspace",
+                      "docs": [
+                        "Logs a usage report of the /mnt/stateful_partition directory"
+                      ],
+                      "exec_name": "wifi_router_log_usage_report_of_dir",
+                      "exec_args": [
+                        "path:/mnt/stateful_partition"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    }
                   ],
                   "exec_name": "cros_run_shell_command",
                   "exec_args": [
