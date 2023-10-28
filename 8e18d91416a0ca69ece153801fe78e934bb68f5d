@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da1e5c8_abaac555",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-28T01:09:19Z",
+      "side": 1,
+      "message": "This is how the prebuilts are listed on pypi now - I think this should let them get picked up?",
+      "revId": "8e18d91416a0ca69ece153801fe78e934bb68f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
