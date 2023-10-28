@@ -171,6 +171,9 @@ func wifiRouterRepairPlan() *Plan {
 				Docs: []string{
 					"Check if there are more than 50 percent of diskspace in /tmp",
 				},
+				Dependencies: []string{
+					"Log usage report of tmp space",
+				},
 				ExecName: "cros_has_enough_storage_space_percentage",
 				ExecExtraArgs: []string{
 					"path:/tmp",
@@ -180,6 +183,16 @@ func wifiRouterRepairPlan() *Plan {
 					"Clean up tmp space",
 					"Provision Gale device to stable version",
 				},
+			},
+			"Log usage report of tmp space": {
+				Docs: []string{
+					"Logs a usage report of the /tmp directory",
+				},
+				ExecName: "wifi_router_log_usage_report_of_dir",
+				ExecExtraArgs: []string{
+					"path:/tmp",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
 			},
 			"Clean up tmp space": {
 				Docs: []string{
@@ -194,6 +207,9 @@ func wifiRouterRepairPlan() *Plan {
 				Docs: []string{
 					"Check if there are more than 50 percent of diskspace in /mnt/stateful_partition",
 				},
+				Dependencies: []string{
+					"Log usage report of stateful partition diskspace",
+				},
 				ExecName: "cros_has_enough_storage_space_percentage",
 				ExecExtraArgs: []string{
 					"path:/mnt/stateful_partition",
@@ -203,6 +219,16 @@ func wifiRouterRepairPlan() *Plan {
 					"Clean up stateful sub space",
 					"Provision Gale device to stable version",
 				},
+			},
+			"Log usage report of stateful partition diskspace": {
+				Docs: []string{
+					"Logs a usage report of the /mnt/stateful_partition directory",
+				},
+				ExecName: "wifi_router_log_usage_report_of_dir",
+				ExecExtraArgs: []string{
+					"path:/mnt/stateful_partition",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
 			},
 			"Clean up stateful sub space": {
 				Docs: []string{
