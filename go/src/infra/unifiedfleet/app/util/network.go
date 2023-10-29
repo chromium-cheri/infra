@@ -22,6 +22,9 @@ const reserveFirst = 11
 // The last ip is broadcast address.
 const reserveLast = 1
 
+// MaxPreallocatedVlanSize is the maximum number of preallocated vlan addresses.
+const MaxPreallocatedVlanSize = 2000
+
 // ParseVlan parses vlan to a list of IPs
 //
 // vlanName here is a full vlan name, e.g. browser:123
@@ -38,7 +41,7 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 	}
 	ones, _ := subnet.Mask.Size()
 	length := 1 << uint32(32-ones)
-	ips := make([]*ufspb.IP, length)
+	ips := make([]*ufspb.IP, 0, MaxPreallocatedVlanSize)
 	startIP := binary.BigEndian.Uint32(ipv4)
 	freeStartIPInt := startIP + reserveFirst
 	freeEndIPInt := startIP + uint32(length-reserveLast-1)
@@ -65,21 +68,24 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 		freeEndIP = IPv4IntToStr(startIP + uint32(length-reserveLast-1))
 	}
 	for i := 0; i < length; i++ {
+		if len(ips) >= MaxPreallocatedVlanSize {
+			break
+		}
 		if startIP < freeStartIPInt || startIP > freeEndIPInt {
-			ips[i] = &ufspb.IP{
+			ips = append(ips, &ufspb.IP{
 				Id:      GetIPName(vlanName, Int64ToStr(int64(startIP))),
 				Ipv4:    startIP,
 				Ipv4Str: IPv4IntToStr(startIP),
 				Vlan:    vlanName,
 				Reserve: true,
-			}
+			})
 		} else {
-			ips[i] = &ufspb.IP{
+			ips = append(ips, &ufspb.IP{
 				Id:      GetIPName(vlanName, Int64ToStr(int64(startIP))),
 				Ipv4:    startIP,
 				Ipv4Str: IPv4IntToStr(startIP),
 				Vlan:    vlanName,
-			}
+			})
 		}
 		startIP++
 	}

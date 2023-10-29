@@ -7,10 +7,46 @@ package util
 import (
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	. "github.com/smartystreets/goconvey/convey"
 )
 
+func TestParseVlanAtMaxAllocationLimit(t *testing.T) {
+	t.Parallel()
+	ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/21", "", "")
+
+	if err != nil {
+		t.Error(err)
+	}
+	if l != 2048 {
+		t.Errorf("unexpected total ip length %d", l)
+	}
+	if n := len(ips); n != 2000 {
+		t.Errorf("unexpected number of explicit ips %d", n)
+	}
+	if diff := cmp.Diff(freeStartIP, "192.168.40.11"); diff != "" {
+		t.Errorf("unexpected diff (-want +got): %s", diff)
+	}
+	if diff := cmp.Diff(freeEndIP, "192.168.47.254"); diff != "" {
+		t.Errorf("unexpected diff (-want +got): %s", diff)
+	}
+	if reservedNum != 12 {
+		t.Errorf("unexpected reserved number %d", reservedNum)
+	}
+}
+
 func TestParseVlan(t *testing.T) {
+	Convey("ParseVlan - semi-happy path, hit max", t, func() {
+		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/21", "", "")
+		So(err, ShouldBeNil)
+		So(l, ShouldEqual, 2048)
+		So(ips, ShouldHaveLength, 2000)
+		So(freeStartIP, ShouldEqual, "192.168.40.11")
+		So(freeEndIP, ShouldEqual, "192.168.47.254")
+		// 12 = util.reserveFirst (11) + util.reserveLast (1)
+		So(reservedNum, ShouldEqual, 12)
+	})
+
 	Convey("ParseVlan - happy path", t, func() {
 		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/22", "", "")
 		So(err, ShouldBeNil)
