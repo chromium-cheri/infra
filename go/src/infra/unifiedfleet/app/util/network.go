@@ -22,6 +22,9 @@ const reserveFirst = 11
 // The last ip is broadcast address.
 const reserveLast = 1
 
+// MaxPreallocatedVlanSize is the maximum number of preallocated vlan addresses.
+const MaxPreallocatedVlanSize = 2000
+
 // ParseVlan parses vlan to a list of IPs
 //
 // vlanName here is a full vlan name, e.g. browser:123
@@ -82,11 +85,17 @@ func makeIPv4(vlanName string, ipv4 uint32, reserved bool) *ufspb.IP {
 
 // makeIPv4sInVlan creates the IP objects in a Vlan that are intended to be created in datastore later.
 func makeIPv4sInVlan(vlanName string, startIP uint32, length int, freeStartIPInt uint32, freeEndIPInt uint32) []*ufspb.IP {
+	if length > MaxPreallocatedVlanSize {
+		length = MaxPreallocatedVlanSize
+	}
 	endIP := startIP + uint32(length)
 	ips := make([]*ufspb.IP, 0, length)
 	for ; startIP < endIP; startIP++ {
 		reserved := startIP < freeStartIPInt || startIP > freeEndIPInt
 		ips = append(ips, makeIPv4(vlanName, startIP, reserved))
+		if len(ips) >= MaxPreallocatedVlanSize {
+			break
+		}
 	}
 	return ips
 }
