@@ -22,6 +22,9 @@ const reserveFirst = 11
 // The last ip is broadcast address.
 const reserveLast = 1
 
+// MaxPreallocatedVlanSize is the maximum number of preallocated vlan addresses.
+const MaxPreallocatedVlanSize = 2000
+
 // ParseVlan parses vlan to a list of IPs
 //
 // vlanName here is a full vlan name, e.g. browser:123
@@ -65,7 +68,10 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 		return nil, 0, "", "", 0, err
 	}
 	reservedNum := length - int(used) - 1
-	ips := makeIPv4sInVlan(vlanName, startIP, length, freeStartIPInt, freeEndIPInt)
+	ips, err := makeIPv4sInVlan(vlanName, startIP, length, freeStartIPInt, freeEndIPInt)
+	if err != nil {
+		return nil, 0, "", "", 0, err
+	}
 	return ips, length, freeStartIP, freeEndIP, reservedNum, nil
 }
 
@@ -80,15 +86,54 @@ func makeIPv4(vlanName string, ipv4 uint32, reserved bool) *ufspb.IP {
 	}
 }
 
-// makeIPv4sInVlan creates the IP objects in a Vlan that are intended to be created in datastore later.
-func makeIPv4sInVlan(vlanName string, startIP uint32, length int, freeStartIPInt uint32, freeEndIPInt uint32) []*ufspb.IP {
-	endIP := startIP + uint32(length)
-	ips := make([]*ufspb.IP, 0, length)
-	for ; startIP < endIP; startIP++ {
-		reserved := startIP < freeStartIPInt || startIP > freeEndIPInt
-		ips = append(ips, makeIPv4(vlanName, startIP, reserved))
+var tooManyIPs error = errors.New("too many IPs")
+
+func makeReservedIPv4sInVlan(vlanName string, begin uint32, end uint32, maximum int) ([]*ufspb.IP, error) {
+	ips := make([]*ufspb.IP, 0, maximum)
+	err := Uint32Iter(begin, end, func(ip uint32) error {
+		if len(ips) > maximum {
+			return tooManyIPs
+		}
+		ips = append(ips, FormatIP(vlanName, IPv4IntToStr(ip), true, false))
+		return nil
+	})
+	if err != nil {
+		return nil, err
 	}
-	return ips
+	return ips, nil
+}
+
+var errStopEarly = errors.New("successfully found all the items")
+
+// makeIPv4sInVlan creates the IP objects in a Vlan that are intended to be created in datastore later.
+func makeIPv4sInVlan(vlanName string, startIP uint32, length int, freeStartIPInt uint32, freeEndIPInt uint32) ([]*ufspb.IP, error) {
+	maxItems := length
+	if length > MaxPreallocatedVlanSize {
+		maxItems = MaxPreallocatedVlanSize
+	}
+
+	endIP := startIP + uint32(length) - 1
+	startIPs, err := makeReservedIPv4sInVlan(vlanName, startIP, freeStartIPInt-1, maxItems)
+	if err != nil {
+		return nil, err
+	}
+	endIPs, err := makeReservedIPv4sInVlan(vlanName, freeEndIPInt+1, endIP, maxItems)
+	if err != nil {
+		return nil, err
+	}
+	if len(startIPs)+len(endIPs) > maxItems {
+		return nil, errors.New("too many reserved IPs")
+	}
+
+	ips := startIPs
+	_ = Uint32Iter(freeStartIPInt, freeEndIPInt, func(ip uint32) error {
+		if len(ips)+len(endIPs) >= maxItems {
+			return errStopEarly
+		}
+		ips = append(ips, FormatIP(vlanName, IPv4IntToStr(ip), false, false))
+		return nil
+	})
+	return append(ips, endIPs...), nil
 }
 
 // makeIPv4Uint32 makes an IPv4 as a uint32 using notation that looks conventional.
