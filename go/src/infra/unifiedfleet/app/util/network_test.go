@@ -14,7 +14,77 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
+func TestParseVlanAtMaxAllocationLimit(t *testing.T) {
+	t.Parallel()
+	ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/21", "", "")
+
+	if err != nil {
+		t.Error(err)
+	}
+	if l != 2048 {
+		t.Errorf("unexpected total ip length %d", l)
+	}
+	if n := len(ips); n != 2000 {
+		t.Errorf("unexpected number of explicit ips %d", n)
+	}
+	if diff := cmp.Diff(freeStartIP, "192.168.40.11"); diff != "" {
+		t.Errorf("unexpected diff (-want +got): %s", diff)
+	}
+	if diff := cmp.Diff(freeEndIP, "192.168.47.254"); diff != "" {
+		t.Errorf("unexpected diff (-want +got): %s", diff)
+	}
+	if reservedNum != 12 {
+		t.Errorf("unexpected reserved number %d", reservedNum)
+	}
+}
+
+func TestParseVlanReserveNumber(t *testing.T) {
+	t.Parallel()
+
+	want := []string{
+		"192.168.40.0",
+		"192.168.40.1",
+		"192.168.40.2",
+		"192.168.40.3",
+		"192.168.40.4",
+		"192.168.40.5",
+		"192.168.40.6",
+		"192.168.40.7",
+		"192.168.40.8",
+		"192.168.40.9",
+		"192.168.40.10",
+		"192.168.47.255",
+	}
+
+	ips, _, _, _, _, err := ParseVlan("fake_vlan", "192.168.40.0/21", "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var got []string
+	for _, ip := range ips {
+		if ip.GetReserve() {
+			got = append(got, ip.GetIpv4Str())
+		}
+	}
+
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("unexpected diff (-want +got): %s", diff)
+	}
+}
+
 func TestParseVlan(t *testing.T) {
+	Convey("ParseVlan - semi-happy path, hit max", t, func() {
+		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/21", "", "")
+		So(err, ShouldBeNil)
+		So(l, ShouldEqual, 2048)
+		So(ips, ShouldHaveLength, 2000)
+		So(freeStartIP, ShouldEqual, "192.168.40.11")
+		So(freeEndIP, ShouldEqual, "192.168.47.254")
+		// 12 = util.reserveFirst (11) + util.reserveLast (1)
+		So(reservedNum, ShouldEqual, 12)
+	})
+
 	Convey("ParseVlan - happy path", t, func() {
 		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/22", "", "")
 		So(err, ShouldBeNil)
@@ -125,6 +195,7 @@ func TestMakeIPv4sInVlan(t *testing.T) {
 		freeStartIP uint32
 		freeEndIP   uint32
 		want        []*ufspb.IP
+		ok          bool
 	}{
 		{
 			name:        "one real ip",
@@ -137,6 +208,7 @@ func TestMakeIPv4sInVlan(t *testing.T) {
 				FormatIP("fake-vlan", "127.0.0.0", true, false),
 				FormatIP("fake-vlan", "127.0.0.1", false, false),
 			},
+			ok: true,
 		},
 	}
 
@@ -144,12 +216,44 @@ func TestMakeIPv4sInVlan(t *testing.T) {
 		tt := tt
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			got := makeIPv4sInVlan(tt.vlanName, tt.startIP, tt.length, tt.freeStartIP, tt.freeEndIP)
+			got, err := makeIPv4sInVlan(tt.vlanName, tt.startIP, tt.length, tt.freeStartIP, tt.freeEndIP)
 
 			if diff := cmp.Diff(got, tt.want, protocmp.Transform()); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
+			switch {
+			case err == nil && !tt.ok:
+				t.Errorf("error unexpectedly nil")
+			case err != nil && tt.ok:
+				t.Errorf("unexpected error: %s", err)
+			}
 		})
+	}
+}
+
+func TestMakeReservedIPv4sInVlan(t *testing.T) {
+	t.Parallel()
+
+	ips, err := makeReservedIPv4sInVlan(
+		"fake-vlan",
+		makeIPv4Uint32(100, 90, 80, 0),
+		makeIPv4Uint32(100, 90, 80, 4),
+		10,
+	)
+	if err != nil {
+		t.Fatalf("unexpected error: %s", err)
+	}
+
+	want := []*ufspb.IP{
+		FormatIP("fake-vlan", "100.90.80.0", true, false),
+		FormatIP("fake-vlan", "100.90.80.1", true, false),
+		FormatIP("fake-vlan", "100.90.80.2", true, false),
+		FormatIP("fake-vlan", "100.90.80.3", true, false),
+		FormatIP("fake-vlan", "100.90.80.4", true, false),
+	}
+
+	if diff := cmp.Diff(ips, want, protocmp.Transform()); diff != "" {
+		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
 }
 
