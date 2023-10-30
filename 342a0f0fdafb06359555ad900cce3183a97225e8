@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a04a29_2c079d85",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-30T06:38:41Z",
+      "side": 1,
+      "message": "\u003e Error return value of `depsLog.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "561a2dce_13983aff",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "342a0f0fdafb06359555ad900cce3183a97225e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
