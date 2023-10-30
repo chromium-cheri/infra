@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a47d3b_9bcec3be",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-30T21:19:00Z",
+      "side": 1,
+      "message": "hmmm! what do you think? should we make default as 6 hrs (current behavior) and also provide an option to user to set timeout on test execution page so that they select that?\n\nNote: Even though, we say it is 40 hrs, I believe CTP fails if we set to exact 2400(40 hrs), I believe it accepts till 2370(39.5 hrs) can  please try triggering CTP test suite with timeout-mins with both values to confirm",
+      "range": {
+        "startLine": 126,
+        "startChar": 25,
+        "endLine": 126,
+        "endChar": 26
+      },
+      "revId": "8932b75a7d6f8cddb839106c1c4ccbba8fc2808b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
