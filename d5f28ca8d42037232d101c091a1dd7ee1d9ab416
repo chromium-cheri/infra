@@ -70,6 +70,24 @@
       "parentUuid": "2aeff4ec_eea4e67b",
       "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40b4a22_41522a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-10-30T22:07:36Z",
+      "side": 1,
+      "message": "I see, but I\u0027m seeing the runs were succeeding for that builder, so it looks like there might not be that issue on the bot?\n\nI think the hanging could be related to a MacOS issue, when the Xcode downloaded from cipd did not pass gatekeeper check, and can\u0027t be launched. We actually have seen this occasionally, and usually if we redownload Xcode, it would be fixed... I wonder if it\u0027s the same issue, instead of sudo password stuff",
+      "parentUuid": "4510246c_e36d3ea4",
+      "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
