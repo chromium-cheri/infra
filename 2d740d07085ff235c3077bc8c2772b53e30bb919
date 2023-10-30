@@ -34,6 +34,24 @@
       "parentUuid": "9ce0712f_dc3981ef",
       "revId": "2d740d07085ff235c3077bc8c2772b53e30bb919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1678dd48_ea65a6f7",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-10-30T22:49:04Z",
+      "side": 1,
+      "message": "I won\u0027t block commit on it, but just for the record what was the issue with building from source on Windows?",
+      "parentUuid": "d5c7dfea_c9df33e9",
+      "revId": "2d740d07085ff235c3077bc8c2772b53e30bb919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
