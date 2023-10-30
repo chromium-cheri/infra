@@ -16,6 +16,24 @@
       "message": "I think the build_platform change is still a good one, but IIUC this line should only pull the windows ones from binary.",
       "revId": "2d740d07085ff235c3077bc8c2772b53e30bb919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c7dfea_c9df33e9",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-30T19:05:55Z",
+      "side": 1,
+      "message": "(forgot to mark resolved)",
+      "parentUuid": "9ce0712f_dc3981ef",
+      "revId": "2d740d07085ff235c3077bc8c2772b53e30bb919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
