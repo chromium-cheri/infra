@@ -8,7 +8,6 @@ package ninjabuild
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -21,7 +20,6 @@ import (
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/toolsupport/ninjautil"
-	"infra/build/siso/ui"
 )
 
 // Graph holds build graph, i.e. all step defs described in build.ninja.
@@ -145,15 +143,9 @@ func updateFilegroups(ctx context.Context, config *buildconfig.Config, buildPath
 		}
 	}
 	started := time.Now()
-	ui.Default.PrintLines("update filegroups...")
 	defer func() {
 		d := time.Since(started)
-		if d < ui.DurationThreshold {
-			// omit if duration is too short
-			ui.Default.PrintLines("")
-			return
-		}
-		ui.Default.PrintLines(fmt.Sprintf("%6s update filegroups\n", ui.FormatDuration(d)))
+		clog.Infof(ctx, "update filegroups in %s", d)
 	}()
 	fg, err = config.UpdateFilegroups(ctx, hashFS, buildPath, fg)
 	if err != nil {
@@ -178,14 +170,10 @@ func Load(ctx context.Context, fname string, buildPath *build.Path) (*ninjautil.
 	state.AddBinding("exec_root", buildPath.ExecRoot)
 	state.AddBinding("working_directory", buildPath.Dir)
 	p := ninjautil.NewManifestParser(state)
-	spin := ui.Default.NewSpinner()
-	spin.Start("loading %s", fname)
 	err := p.Load(ctx, fname)
 	if err != nil {
-		spin.Stop(errors.New("")) // err will be reported as Build's err.
 		return nil, fmt.Errorf("failed to load %s: %w", fname, err)
 	}
-	spin.Stop(nil)
 	clog.Infof(ctx, "load %s %s", fname, time.Since(started))
 	return state, nil
 }
@@ -211,6 +199,30 @@ func NewGraph(ctx context.Context, fname string, nstate *ninjautil.State, config
 	}
 	graph.initGlobals(ctx)
 	return graph
+}
+
+// Reload reloads hashfs, filegroups and build.ninja.
+func (g *Graph) Reload(ctx context.Context) error {
+	// need to refresh cached entries as `gn gen` updated files
+	// but nnja manifest doesn't know what files are updated.
+	err := g.globals.hashFS.Refresh(ctx, g.globals.path.ExecRoot)
+	if err != nil {
+		return err
+	}
+	g.globals.stepConfig, err = NewStepConfig(ctx, g.globals.buildConfig, g.globals.path, g.globals.hashFS, g.fname)
+	if err != nil {
+		return err
+	}
+	g.nstate, err = Load(ctx, g.fname, g.globals.path)
+	if err != nil {
+		return err
+	}
+	g.visited = make(map[*ninjautil.Edge]bool)
+	g.globals.phony = make(map[string]bool)
+	g.globals.caseSensitives = make(map[string][]string)
+	g.globals.gnTargets = make(map[*ninjautil.Edge]gnTarget)
+	g.initGlobals(ctx)
+	return nil
 }
 
 func (g *Graph) initGlobals(ctx context.Context) {
