@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a5aac9_d24d72b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-30T19:54:40Z",
+      "side": 1,
+      "message": "I will let Prasad approve. LGTM",
+      "revId": "885ed7e18093e0a8ac96f1e539137848932ded20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e57ff3_66e154bc",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-10-30T19:25:12Z",
       "side": 1,
       "message": "How these values will determine which path to use boto vs user?\nWhere are these initialized?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "885ed7e18093e0a8ac96f1e539137848932ded20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb04002_09d0b758",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-30T19:54:40Z",
+      "side": 1,
+      "message": "These are going to be user inputs",
+      "parentUuid": "91e57ff3_66e154bc",
       "range": {
         "startLine": 49,
         "startChar": 1,
