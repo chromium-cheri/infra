@@ -123,6 +123,7 @@ func (c *Run) createCTPBuilder(ctx context.Context) (*builder.CTPBuilder, error)
 		ImageBucket:         site.GetGCSImageBucket(),
 		AuthOptions:         &site.DefaultAuthOptions,
 		TestRunnerBuildTags: c.Tags,
+		TimeoutMins:         2400,
 		// TRV2:        true,
 	}
 
