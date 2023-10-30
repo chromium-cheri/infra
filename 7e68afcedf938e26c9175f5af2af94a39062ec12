@@ -94,6 +94,30 @@
       },
       "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8590ab0_0a805eaa",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-10-30T15:38:00Z",
+      "side": 1,
+      "message": "@gregorynisbet@google.com What\u0027s your opinion?\n\nThis is statically adding the cron job names to the shivas. Which I think is okay for the time being. It only shows these job names on the help text, there is no validation in the `shivas admin cron` itself. This is because we want to be able to use shivas to trigger any new jobs that you add without having to recompile shivas.",
+      "parentUuid": "efdc646c_3e800a7e",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
