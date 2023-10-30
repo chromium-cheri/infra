@@ -34,6 +34,24 @@
       "parentUuid": "ad5f523c_1cdf0997",
       "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aeff4ec_eea4e67b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2023-10-30T19:56:24Z",
+      "side": 1,
+      "message": "ah okay. Did your build work after you fixed the bot? \n\nI have some concern about the change after thinking about it more. Our bots are being provisioned through puppet, and puppet has a configuration that specifies what sudo commands can be run on the bots https://source.corp.google.com/h/chrome-internal/infra/puppet/+/main:puppetm/etc/puppet/hieradata/Darwin.yaml?q\u003d%2Fusr%2Fbin%2Fxcode-select\u0026start\u003d101. I wonder if adding `-n` would invalidate those commands. Let me check with the chrome fleet team and get back to you\n\nAnd yes, your bot would use the latest mac_toolchain",
+      "parentUuid": "406e8f9b_f67cdd80",
+      "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
