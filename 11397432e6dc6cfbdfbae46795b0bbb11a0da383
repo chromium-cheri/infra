@@ -16,6 +16,24 @@
       "message": "Please leave comments about what they are used for.",
       "revId": "11397432e6dc6cfbdfbae46795b0bbb11a0da383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f311cbe_4e1b91e7",
+        "filename": "go/src/infra/build/siso/hashfs/digester.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T03:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb485b8_b9eb0fc9",
+      "revId": "11397432e6dc6cfbdfbae46795b0bbb11a0da383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
