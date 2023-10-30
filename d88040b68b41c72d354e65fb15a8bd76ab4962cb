@@ -16,6 +16,24 @@
       "message": "which is better. this or https://chromium-review.googlesource.com/c/infra/infra/+/4988227\n?",
       "revId": "d88040b68b41c72d354e65fb15a8bd76ab4962cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5836661d_f4707035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-30T03:42:37Z",
+      "side": 1,
+      "message": "I prefer https://crrev.com/c/4988227 unless you have any concern about performance or any issue.",
+      "parentUuid": "ed7ba5f6_fcc43c64",
+      "revId": "d88040b68b41c72d354e65fb15a8bd76ab4962cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
