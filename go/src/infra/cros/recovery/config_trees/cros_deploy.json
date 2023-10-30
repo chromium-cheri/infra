@@ -22183,9 +22183,9 @@
                   "run_control": "RUN_ONCE"
                 },
                 {
-                  "name": "Disable software-controlled write-protect for 'host'",
+                  "name": "Disable software-controlled write-protect for 'internal'",
                   "docs": [
-                    "Disable write-protect fprom 'host'."
+                    "Disable write-protect fprom 'internal'."
                   ],
                   "dependencies": [
                     {
@@ -22201,7 +22201,7 @@
                   ],
                   "exec_name": "cros_disable_fprom_write_protect",
                   "exec_args": [
-                    "fprom:host"
+                    "fprom:internal"
                   ],
                   "timeout": "5m0s",
                   "allow_fail_after_recovery": true,
@@ -22430,9 +22430,9 @@
                   "run_control": "RUN_ONCE"
                 },
                 {
-                  "name": "Disable software-controlled write-protect for 'host'",
+                  "name": "Disable software-controlled write-protect for 'internal'",
                   "docs": [
-                    "Disable write-protect fprom 'host'."
+                    "Disable write-protect fprom 'internal'."
                   ],
                   "dependencies": [
                     {
@@ -22448,7 +22448,7 @@
                   ],
                   "exec_name": "cros_disable_fprom_write_protect",
                   "exec_args": [
-                    "fprom:host"
+                    "fprom:internal"
                   ],
                   "timeout": "5m0s",
                   "allow_fail_after_recovery": true,
@@ -25073,9 +25073,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Disable software-controlled write-protect for 'host'",
+                          "name": "Disable software-controlled write-protect for 'internal'",
                           "docs": [
-                            "Disable write-protect fprom 'host'."
+                            "Disable write-protect fprom 'internal'."
                           ],
                           "dependencies": [
                             {
@@ -25091,7 +25091,7 @@
                           ],
                           "exec_name": "cros_disable_fprom_write_protect",
                           "exec_args": [
-                            "fprom:host"
+                            "fprom:internal"
                           ],
                           "timeout": "5m0s",
                           "allow_fail_after_recovery": true,
@@ -25569,9 +25569,9 @@
                           "run_control": "RERUN_AFTER_RECOVERY"
                         },
                         {
-                          "name": "Disable software-controlled write-protect for 'host'",
+                          "name": "Disable software-controlled write-protect for 'internal'",
                           "docs": [
-                            "Disable write-protect fprom 'host'."
+                            "Disable write-protect fprom 'internal'."
                           ],
                           "dependencies": [
                             {
@@ -25587,7 +25587,7 @@
                           ],
                           "exec_name": "cros_disable_fprom_write_protect",
                           "exec_args": [
-                            "fprom:host"
+                            "fprom:internal"
                           ],
                           "timeout": "5m0s",
                           "allow_fail_after_recovery": true,
@@ -116438,9 +116438,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Disable software-controlled write-protect for 'host'",
+                              "name": "Disable software-controlled write-protect for 'internal'",
                               "docs": [
-                                "Disable write-protect fprom 'host'."
+                                "Disable write-protect fprom 'internal'."
                               ],
                               "dependencies": [
                                 {
@@ -116456,7 +116456,7 @@
                               ],
                               "exec_name": "cros_disable_fprom_write_protect",
                               "exec_args": [
-                                "fprom:host"
+                                "fprom:internal"
                               ],
                               "timeout": "5m0s",
                               "allow_fail_after_recovery": true,
@@ -120155,9 +120155,9 @@
                               "run_control": "RERUN_AFTER_RECOVERY"
                             },
                             {
-                              "name": "Disable software-controlled write-protect for 'host'",
+                              "name": "Disable software-controlled write-protect for 'internal'",
                               "docs": [
-                                "Disable write-protect fprom 'host'."
+                                "Disable write-protect fprom 'internal'."
                               ],
                               "dependencies": [
                                 {
@@ -120173,7 +120173,7 @@
                               ],
                               "exec_name": "cros_disable_fprom_write_protect",
                               "exec_args": [
-                                "fprom:host"
+                                "fprom:internal"
                               ],
                               "timeout": "5m0s",
                               "allow_fail_after_recovery": true,
@@ -135470,9 +135470,9 @@
                           ],
                           "dependencies": [
                             {
-                              "name": "Disable software-controlled write-protect for 'host'",
+                              "name": "Disable software-controlled write-protect for 'internal'",
                               "docs": [
-                                "Disable write-protect fprom 'host'."
+                                "Disable write-protect fprom 'internal'."
                               ],
                               "dependencies": [
                                 {
@@ -135488,7 +135488,7 @@
                               ],
                               "exec_name": "cros_disable_fprom_write_protect",
                               "exec_args": [
-                                "fprom:host"
+                                "fprom:internal"
                               ],
                               "timeout": "5m0s",
                               "allow_fail_after_recovery": true,
@@ -138848,9 +138848,9 @@
                           ],
                           "dependencies": [
                             {
-                              "name": "Disable software-controlled write-protect for 'host'",
+                              "name": "Disable software-controlled write-protect for 'internal'",
                               "docs": [
-                                "Disable write-protect fprom 'host'."
+                                "Disable write-protect fprom 'internal'."
                               ],
                               "dependencies": [
                                 {
@@ -138866,7 +138866,7 @@
                               ],
                               "exec_name": "cros_disable_fprom_write_protect",
                               "exec_args": [
-                                "fprom:host"
+                                "fprom:internal"
                               ],
                               "timeout": "5m0s",
                               "allow_fail_after_recovery": true,
@@ -139374,9 +139374,9 @@
                           ],
                           "dependencies": [
                             {
-                              "name": "Disable software-controlled write-protect for 'host'",
+                              "name": "Disable software-controlled write-protect for 'internal'",
                               "docs": [
-                                "Disable write-protect fprom 'host'."
+                                "Disable write-protect fprom 'internal'."
                               ],
                               "dependencies": [
                                 {
@@ -139392,7 +139392,7 @@
                               ],
                               "exec_name": "cros_disable_fprom_write_protect",
                               "exec_args": [
-                                "fprom:host"
+                                "fprom:internal"
                               ],
                               "timeout": "5m0s",
                               "allow_fail_after_recovery": true,
