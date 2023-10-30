@@ -38,7 +38,6 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 	}
 	ones, _ := subnet.Mask.Size()
 	length := 1 << uint32(32-ones)
-	ips := make([]*ufspb.IP, length)
 	startIP := binary.BigEndian.Uint32(ipv4)
 	freeStartIPInt := startIP + reserveFirst
 	freeEndIPInt := startIP + uint32(length-reserveLast-1)
@@ -64,26 +63,40 @@ func ParseVlan(vlanName, cidr, freeStartIP, freeEndIP string) ([]*ufspb.IP, int,
 	} else {
 		freeEndIP = IPv4IntToStr(startIP + uint32(length-reserveLast-1))
 	}
+	ips := makeIPv4sInVlan(vlanName, startIP, length, freeStartIPInt, freeEndIPInt)
+	return ips, length, freeStartIP, freeEndIP, reservedNum, nil
+}
+
+// makeIPv4sInVlan creates the IP objects in a Vlan that are intended to be created in datastore later.
+func makeIPv4sInVlan(vlanName string, startIP uint32, length int, freeStartIPInt uint32, freeEndIPInt uint32) []*ufspb.IP {
+	ips := make([]*ufspb.IP, 0, length)
 	for i := 0; i < length; i++ {
 		if startIP < freeStartIPInt || startIP > freeEndIPInt {
-			ips[i] = &ufspb.IP{
+			ips = append(ips, &ufspb.IP{
 				Id:      GetIPName(vlanName, Int64ToStr(int64(startIP))),
 				Ipv4:    startIP,
 				Ipv4Str: IPv4IntToStr(startIP),
 				Vlan:    vlanName,
 				Reserve: true,
-			}
+			})
 		} else {
-			ips[i] = &ufspb.IP{
+			ips = append(ips, &ufspb.IP{
 				Id:      GetIPName(vlanName, Int64ToStr(int64(startIP))),
 				Ipv4:    startIP,
 				Ipv4Str: IPv4IntToStr(startIP),
 				Vlan:    vlanName,
-			}
+			})
 		}
 		startIP++
 	}
-	return ips, length, freeStartIP, freeEndIP, reservedNum, nil
+	return ips
+}
+
+// makeIPv4Uint32 makes an IPv4 as a uint32 using notation that looks conventional.
+//
+// makeIPv4Uint32(127, 0, 0, 1) === 127.0.0.1
+func makeIPv4Uint32(a, b, c, d int) uint32 {
+	return uint32(a)*256*256*256 + uint32(b)*256*256 + uint32(c)*256 + uint32(d)
 }
 
 // FormatIP initialize an IP object
