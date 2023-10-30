@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93bc396_f92956f5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-30T04:05:00Z",
+      "side": 1,
+      "message": "Is this block necessary in the first place?",
+      "range": {
+        "startLine": 696,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 44
+      },
+      "revId": "b40facfbcf293a759d68e45da8e449c4ed0a0369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
