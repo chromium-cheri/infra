@@ -33,6 +33,24 @@
       "message": "qq: Does this mean we have to change the existing logging in the rpc?",
       "revId": "7aa63ce61b5d772b7b030f0182100d3957ca9c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d372de_65ceaf3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-30T20:07:29Z",
+      "side": 1,
+      "message": "right now, logging is happening on the stdout - we want to log more and in a more scalable fashion.",
+      "parentUuid": "606d1091_ee27ec89",
+      "revId": "7aa63ce61b5d772b7b030f0182100d3957ca9c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
