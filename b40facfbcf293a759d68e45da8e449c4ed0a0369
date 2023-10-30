@@ -94,6 +94,30 @@
       },
       "revId": "b40facfbcf293a759d68e45da8e449c4ed0a0369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd8953b_f2a263db",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-30T04:12:24Z",
+      "side": 1,
+      "message": "The idea of this block is to prioritize building targets that failed in the previous build?  \nIf so, this hack is still necessary for faster iteration.",
+      "parentUuid": "c0cc38a8_caad06db",
+      "range": {
+        "startLine": 696,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 44
+      },
+      "revId": "b40facfbcf293a759d68e45da8e449c4ed0a0369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
