@@ -45,6 +45,30 @@
       },
       "revId": "885ed7e18093e0a8ac96f1e539137848932ded20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9200c9ac_69e3fee7",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-10-30T19:49:33Z",
+      "side": 1,
+      "message": "Yes,and this can also be used with CLI. The value is provided by using the flag. From UI, they can create an setup object and fill it with the value from UI; and run the setup start.",
+      "parentUuid": "ace04a84_1ea0f983",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "885ed7e18093e0a8ac96f1e539137848932ded20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
