@@ -34,6 +34,24 @@
       "parentUuid": "1da1e5c8_abaac555",
       "revId": "8e18d91416a0ca69ece153801fe78e934bb68f5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0853e2_4494b8f1",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-10-30T16:33:46Z",
+      "side": 1,
+      "message": "Hm... I\u0027m not sure, actually, I just duplicated the previous block on the assumption that it was an issue. I\u0027ll try to pare the binary list down as much as I can.",
+      "parentUuid": "36e3c472_833c4afb",
+      "revId": "8e18d91416a0ca69ece153801fe78e934bb68f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
