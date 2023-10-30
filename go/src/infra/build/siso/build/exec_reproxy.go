@@ -148,11 +148,23 @@ func (b *Builder) prepareLocalIncludeDirs(ctx context.Context, step *Step) error
 			continue
 		}
 		d := b.path.MustFromWD(dir)
-		if _, err := b.hashFS.Stat(ctx, b.path.ExecRoot, d); errors.Is(err, fs.ErrNotExist) {
-			clog.Infof(ctx, "prepare include dir %s", dir)
-			err = b.hashFS.Mkdir(ctx, b.path.ExecRoot, d, nil)
+		_, err := b.hashFS.Stat(ctx, b.path.ExecRoot, d)
+		if err == nil {
+			// The directory may exist only in the hashfs state.
+			// It should ensure creating it on the file system.
+			err = b.hashFS.Flush(ctx, b.path.ExecRoot, []string{d})
 			if err != nil {
 				clog.Warningf(ctx, "failed to create include dir %s: %v", dir, err)
+			}
+		} else {
+			if errors.Is(err, fs.ErrNotExist) {
+				clog.Infof(ctx, "prepare include dir %s", dir)
+				err = b.hashFS.Mkdir(ctx, b.path.ExecRoot, d, nil)
+				if err != nil {
+					clog.Warningf(ctx, "failed to create include dir %s: %v", dir, err)
+				}
+			} else {
+				clog.Warningf(ctx, "failed to stat include dir %s: %v", dir, err)
 			}
 		}
 	}
