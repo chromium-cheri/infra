@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2caa1ed3_d4ed4a2b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-30T00:46:52Z",
+      "side": 1,
+      "message": "Maybe the checking we can add in `AddDuts` when a user pass an `UNKNOWN` `servo_serial`, we should block in there.",
+      "parentUuid": "128faf20_7aec198a",
+      "range": {
+        "startLine": 3216,
+        "startChar": 31,
+        "endLine": 3216,
+        "endChar": 45
+      },
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a627b463_8cca43b4",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 1
