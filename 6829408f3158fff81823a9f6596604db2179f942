@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8f6651_0c9b70d7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-30T10:45:45Z",
+      "side": 1,
+      "message": "Better to take this from sub test?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf72cd4_7bfedb45",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-30T10:45:45Z",
+      "side": 1,
+      "message": "better to move this inside sub test?",
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
