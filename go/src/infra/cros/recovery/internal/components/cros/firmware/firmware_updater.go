@@ -24,8 +24,13 @@ type FirmwareUpdaterRequest struct {
 	Force bool
 	// Time Specified to run firmware updater.
 	UpdaterTimeout time.Duration
+<<<<<<< PATCH SET (0e2951 [recovery]: Update write-protect fprom name from 'host' to ')
+	// AP (internal) firmware image (image.bin). If provided firmware updater will use this
+	// image instead of OS bundled firmware. Cannot be used together with FirmwareArchive.
+=======
 	// AP firmware image (image.bin). If provided firmware updater will use this image
 	// instead of OS bundled firmware. Cannot be used together with FirmwareArchive.
+>>>>>>> BASE      (bfe31f [recovery]: Update the arguments for flashrom command fprom.)
 	ApImage string
 	// EC firmware image (i.e, ec.bin). If provided firmware updater will use this image
 	// instead of OS bundled firmware. Cannot be used together with FirmwareArchive.
