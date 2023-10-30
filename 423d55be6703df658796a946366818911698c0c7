@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "128faf20_7aec198a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-30T00:38:04Z",
+      "side": 1,
+      "message": "I will add the checking in `ListDuts` API because this file is generated from the `proto` file.",
+      "parentUuid": "56202ea4_4c2cb4ab",
+      "range": {
+        "startLine": 3216,
+        "startChar": 31,
+        "endLine": 3216,
+        "endChar": 45
+      },
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a627b463_8cca43b4",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
         "patchSetId": 1
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ca502c3_6cc00bf1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-30T00:38:04Z",
+      "side": 1,
+      "message": "Thank you. I will change it.",
+      "parentUuid": "a627b463_8cca43b4",
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97eb3a60_dd7665c7",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2023-10-27T21:41:37Z",
       "side": 1,
       "message": "Do we have to pass ServoSerial if the return value is empty?",
+      "range": {
+        "startLine": 826,
+        "startChar": 3,
+        "endLine": 826,
+        "endChar": 35
+      },
+      "revId": "423d55be6703df658796a946366818911698c0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7289aeb7_916fa3c3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-10-30T00:38:04Z",
+      "side": 1,
+      "message": "I think it is okay because it gets the `servo_serial` from the API call that is from the UI. If it is empty, the behaviour is the same. What do you think?",
+      "parentUuid": "97eb3a60_dd7665c7",
       "range": {
         "startLine": 826,
         "startChar": 3,
