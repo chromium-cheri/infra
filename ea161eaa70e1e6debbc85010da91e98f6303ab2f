@@ -309,6 +309,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7178b23_b0939a63",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-10-30T17:42:18Z",
+      "side": 1,
+      "message": "Offline chat. the goal to keep previous type in swarming due simplicity of debug if something went wrong.",
+      "parentUuid": "0873fb27_8db465c0",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de108442_84e20236",
