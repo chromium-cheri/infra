@@ -431,13 +431,28 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	if localDepsLog != nil {
 		defer localDepsLog.Close()
 	}
+	// TODO(b/286501388): init concurrently for .siso_config/.siso_filegroups, build.ninja.
+	spin.Start("load siso config")
+	stepConfig, err := ninjabuild.NewStepConfig(ctx, config, buildPath, hashFS, "build.ninja")
+	if err != nil {
+		spin.Stop(err)
+		return stats, err
+	}
+	spin.Stop(nil)
+
+	spin.Start(fmt.Sprintf("load %s", c.fname))
+	nstate, err := ninjabuild.Load(ctx, c.fname, buildPath)
+	if err != nil {
+		spin.Stop(errors.New(""))
+		return stats, err
+	}
+	spin.Stop(nil)
+
+	graph := ninjabuild.NewGraph(ctx, c.fname, nstate, config, buildPath, hashFS, stepConfig, localDepsLog)
+
 	const failedTargetsFile = ".siso_failed_targets"
 	for {
 		clog.Infof(ctx, "build starts")
-		graph, err := ninjabuild.NewGraph(ctx, c.fname, config, buildPath, hashFS, localDepsLog)
-		if err != nil {
-			return stats, err
-		}
 		if !c.batch && sameTargets && !c.clobber {
 			failedTargets, err := loadTargets(ctx, failedTargetsFile)
 			if err != nil {
@@ -449,14 +464,15 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 					if c.dryRun {
 						return stats, nil
 					}
-					clog.Infof(ctx, "%s modified. refresh hashfs...", c.fname)
-					// need to refresh cached entries as `gn gen` updated files
-					// but nnja manifest doesn't know what files are updated.
-					err := hashFS.Refresh(ctx, buildPath.ExecRoot)
+					clog.Infof(ctx, "%s modified.", c.fname)
+					spin.Start("reloading")
+					err := graph.Reload(ctx)
 					if err != nil {
+						spin.Stop(err)
 						return stats, err
 					}
-					clog.Infof(ctx, "refresh hashfs done. build retry")
+					spin.Stop(nil)
+					clog.Infof(ctx, "reload done. build retry")
 					continue
 				}
 				if err != nil {
@@ -473,14 +489,15 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			if c.dryRun {
 				return stats, nil
 			}
-			clog.Infof(ctx, "%s modified. refresh hashfs...", c.fname)
-			// need to refresh cached entries as `gn gen` updated files
-			// but nnja manifest doesn't know what files are updated.
-			err := hashFS.Refresh(ctx, buildPath.ExecRoot)
+			clog.Infof(ctx, "%s modified", c.fname)
+			spin.Start("reloading")
+			err := graph.Reload(ctx)
 			if err != nil {
+				spin.Stop(err)
 				return stats, err
 			}
-			clog.Infof(ctx, "refresh hashfs done. build retry")
+			spin.Stop(nil)
+			clog.Infof(ctx, "reload done. build retry")
 			continue
 		}
 		clog.Infof(ctx, "build finished: %v", err)
