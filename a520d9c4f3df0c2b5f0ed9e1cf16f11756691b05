@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2afd66d_3dd51d29",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T04:34:02Z",
+      "side": 1,
+      "message": "siso may work with non-gn case? (i.e. cmake)",
+      "parentUuid": "c67a5f77_2bfd40bb",
+      "range": {
+        "startLine": 735,
+        "startChar": 7,
+        "endLine": 735,
+        "endChar": 15
+      },
+      "revId": "a520d9c4f3df0c2b5f0ed9e1cf16f11756691b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb17b67_3fc07462",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13d0e1b_2341fd6e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T04:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb17b67_3fc07462",
+      "range": {
+        "startLine": 1175,
+        "startChar": 27,
+        "endLine": 1175,
+        "endChar": 37
+      },
+      "revId": "a520d9c4f3df0c2b5f0ed9e1cf16f11756691b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4504e20f_183e1f69",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-30T04:27:42Z",
       "side": 1,
       "message": "Space after \u0027:\u0027?",
+      "range": {
+        "startLine": 1255,
+        "startChar": 55,
+        "endLine": 1255,
+        "endChar": 56
+      },
+      "revId": "a520d9c4f3df0c2b5f0ed9e1cf16f11756691b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0edb6c5_89a40384",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T04:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4504e20f_183e1f69",
       "range": {
         "startLine": 1255,
         "startChar": 55,
