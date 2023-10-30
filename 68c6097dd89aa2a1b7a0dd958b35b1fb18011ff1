@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b2bc1f_f74218cd",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T06:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614e6b95_5eedfbe7",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 8
+      },
+      "revId": "68c6097dd89aa2a1b7a0dd958b35b1fb18011ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91b1e4e_d62df345",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-30T06:30:36Z",
       "side": 1,
       "message": "ninjabuild.NewStepConfig() -\u003e ninjabuild.Load() appear at least 3 times.\nDoes it make sense to extract the steps as a function?",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 2
+      },
+      "revId": "68c6097dd89aa2a1b7a0dd958b35b1fb18011ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d638d953_429018d4",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T06:34:35Z",
+      "side": 1,
+      "message": "we\u0027ll run these concurrently.\nNewStepConfig may need to wait for hashFS etc, but Load can run as soon as chdir/logger is ready.",
+      "parentUuid": "e91b1e4e_d62df345",
       "range": {
         "startLine": 435,
         "startChar": 0,
