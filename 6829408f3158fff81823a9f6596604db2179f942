@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f4fb883_d21e255a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-30T13:32:34Z",
+      "side": 1,
+      "message": "ninja",
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa8f6651_0c9b70d7",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
         "patchSetId": 5
@@ -37,6 +54,29 @@
       "writtenOn": "2023-10-30T10:45:45Z",
       "side": 1,
       "message": "better to move this inside sub test?",
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1238223d_169805db",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-30T13:32:34Z",
+      "side": 1,
+      "message": "Why does this place need NewStepConfig/Load now?",
+      "range": {
+        "startLine": 491,
+        "startChar": 5,
+        "endLine": 491,
+        "endChar": 20
+      },
       "revId": "6829408f3158fff81823a9f6596604db2179f942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
