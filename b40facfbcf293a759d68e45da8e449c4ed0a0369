@@ -22,6 +22,30 @@
       },
       "revId": "b40facfbcf293a759d68e45da8e449c4ed0a0369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ae1dcc_00869fa0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-30T04:07:55Z",
+      "side": 1,
+      "message": "yeah.\n\nif c.batch -\u003e batch mode. prefer thoughput over latency, so better to build requested target as normal\n\nif not same target -\u003e requested different target, so no need to build the last fialed target\n\nif c.clobber -\u003e requested clobber build, so need to rebuild all",
+      "parentUuid": "c93bc396_f92956f5",
+      "range": {
+        "startLine": 696,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 44
+      },
+      "revId": "b40facfbcf293a759d68e45da8e449c4ed0a0369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
