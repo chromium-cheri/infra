@@ -52,6 +52,24 @@
       "parentUuid": "406e8f9b_f67cdd80",
       "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4510246c_e36d3ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2023-10-30T20:12:20Z",
+      "side": 1,
+      "message": "I\u0027m actually still working on getting a fixed bot deployed to test (our Mac image creation process is long), so I\u0027m not sure yet.\n\nIf this change does prove problematic for you, feel free to revert. As I said, this isn\u0027t something I _need_, it just seemed helpful.",
+      "parentUuid": "2aeff4ec_eea4e67b",
+      "revId": "d5f28ca8d42037232d101c091a1dd7ee1d9ab416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
