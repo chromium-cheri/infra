@@ -33,6 +33,29 @@
       "message": "Please include a comment claiming that we\u0027re intentionally running these jobs serially OR a TODO to run them in parallel.",
       "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d99dcd_44ea9f1d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-31T18:03:21Z",
+      "side": 1,
+      "message": "Were the previous failures caused by non-nil errors or panics?\n\nIf they were caused by panics, then we need to change strategy a bit here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
