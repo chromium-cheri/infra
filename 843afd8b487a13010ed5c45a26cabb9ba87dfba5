@@ -70,6 +70,30 @@
       },
       "revId": "843afd8b487a13010ed5c45a26cabb9ba87dfba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cebc90_359d0d29",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T08:10:48Z",
+      "side": 1,
+      "message": "link to https://github.com/bazelbuild/reclient/blob/main/docs/cmd-line-flags.md#:~:text\u003dexec_strategy ?",
+      "parentUuid": "bd90f11d_43bb976a",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "843afd8b487a13010ed5c45a26cabb9ba87dfba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
