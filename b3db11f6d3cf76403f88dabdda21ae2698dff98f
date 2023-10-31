@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a77bc3f7_ace0ec4d",
+        "filename": "go/src/infra/build/siso/build/exec_reproxy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-31T03:04:30Z",
+      "side": 1,
+      "message": "\u003e better to flush always?\n\nIs there any reason why it\u0027s better to flush after mkdir or after stat return an error?\n\n\u003e or might be better to mkdir for dir of output files once at the scheduling time?\n\nAh, before starting the first execution? that would also be an option.",
+      "parentUuid": "3983cb88_855b6d83",
+      "revId": "b3db11f6d3cf76403f88dabdda21ae2698dff98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93a10c7e_e905516d",
         "filename": "go/src/infra/build/siso/build/exec_reproxy.go",
         "patchSetId": 2
