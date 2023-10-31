@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8f601c_9d742412",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T08:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074a6afc_10b24b72",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 9
+      },
+      "revId": "a227b14a4a52fb1a20c136078fe9568dfe946b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9a90e6b_b2b05a86",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07347c00_71a72f70",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T08:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a90e6b_b2b05a86",
+      "revId": "a227b14a4a52fb1a20c136078fe9568dfe946b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87015066_4bea17ea",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-31T08:11:10Z",
       "side": 1,
       "message": "Better to take testing.T from subtest?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 4
+      },
+      "revId": "a227b14a4a52fb1a20c136078fe9568dfe946b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77749f0_bc613433",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T08:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87015066_4bea17ea",
       "range": {
         "startLine": 38,
         "startChar": 2,
