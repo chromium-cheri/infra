@@ -34,6 +34,24 @@
       "parentUuid": "eb724b79_9c11fdf6",
       "revId": "ba082596ab86a824427781b603d72511687ad36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad93774e_190516f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T05:48:51Z",
+      "side": 1,
+      "message": "ok. better to have a document to explain how reclient configs will be passed to reproxy?",
+      "parentUuid": "dedb6cd6_f0e37d92",
+      "revId": "ba082596ab86a824427781b603d72511687ad36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
