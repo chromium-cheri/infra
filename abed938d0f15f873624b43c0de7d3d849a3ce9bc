@@ -16,6 +16,23 @@
       "message": "I tested this manually by adding adding a `return errors.New()` to `dumpConfigurations()` and running dumper locally.\n\nIs there a good way to unit test this without actually dumping thousands of records?",
       "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1475238_762ac422",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-31T18:01:52Z",
+      "side": 1,
+      "message": "Please include a comment claiming that we\u0027re intentionally running these jobs serially OR a TODO to run them in parallel.",
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
