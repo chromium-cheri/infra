@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9867c0_3d6d66b4",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T01:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4fb883_d21e255a",
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8f6651_0c9b70d7",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-30T10:45:45Z",
       "side": 1,
       "message": "Better to take this from sub test?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c952564d_9d90ace8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T01:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8f6651_0c9b70d7",
       "range": {
         "startLine": 86,
         "startChar": 2,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "789340bf_7c45909b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T01:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf72cd4_7bfedb45",
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1238223d_169805db",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-10-30T13:32:34Z",
       "side": 1,
       "message": "Why does this place need NewStepConfig/Load now?",
+      "range": {
+        "startLine": 491,
+        "startChar": 5,
+        "endLine": 491,
+        "endChar": 20
+      },
+      "revId": "6829408f3158fff81823a9f6596604db2179f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c09971_4afcd114",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T01:42:47Z",
+      "side": 1,
+      "message": "originally, it was done in NewGraph or later, and we call NewGraph at the beginning of the loop.\nI extracted these from NewGraph and need to call them after ErrManifestModified, but forgot to call them after doBuild for failedTargets (that was the reason of the revert)",
+      "parentUuid": "1238223d_169805db",
       "range": {
         "startLine": 491,
         "startChar": 5,
