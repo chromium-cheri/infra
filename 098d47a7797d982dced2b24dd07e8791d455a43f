@@ -16,6 +16,24 @@
       "message": "What is this timeout meant to be used for? In particular, it looks like you intend for the entire server to shut down in 20 minutes.\n\nThe current merged context is not merging cancelation signals (and doing so is very difficult) so handlers will only be getting the deadline set by the grpc service handler.",
       "revId": "098d47a7797d982dced2b24dd07e8791d455a43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3561c0_5d9f2838",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-10-31T19:07:50Z",
+      "side": 1,
+      "message": "we actually don\u0027t want server to shut down in 20min, let me change to context without timeout.",
+      "parentUuid": "e88de4e0_a4c4faab",
+      "revId": "098d47a7797d982dced2b24dd07e8791d455a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
