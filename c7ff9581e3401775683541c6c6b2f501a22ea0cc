@@ -70,6 +70,30 @@
       },
       "revId": "c7ff9581e3401775683541c6c6b2f501a22ea0cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6d1e6a_2a8c582a",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-10-31T17:40:07Z",
+      "side": 1,
+      "message": "I\u0027m going to change it back to `uint64`. This type needs to be wide enough to store a difference between two IPv4s (and ultimately two IPv6s), but I think that using a bigint is a bad idea (it\u0027ll have sprawling consequences on the rest of the code).",
+      "parentUuid": "835f52c9_b10f11a4",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 129
+      },
+      "revId": "c7ff9581e3401775683541c6c6b2f501a22ea0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
