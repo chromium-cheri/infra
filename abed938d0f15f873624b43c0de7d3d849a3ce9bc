@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfb3976e_a20a29fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-10-31T18:20:49Z",
+      "side": 1,
+      "message": "The issue that we need to solve is the `nil pointer panic`. This will improve the error handling. But the panic causes a process crash (dumper restart). This means none of the jobs that come after the crashing job are run. I have no clue why this happens. Because we should have caught the panic [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/app/cron/cron.go;l\u003d137). It might be beneficial to catch the panics in the dumper code, maybe in each of the [worker functions](https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/app/dumper/dumper_helper.go;l\u003d226). That way if one job panics, we don\u0027t effect the other jobs.",
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1475238_762ac422",
         "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
         "patchSetId": 2
