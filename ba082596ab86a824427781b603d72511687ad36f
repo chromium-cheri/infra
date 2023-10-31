@@ -52,6 +52,24 @@
       "parentUuid": "dedb6cd6_f0e37d92",
       "revId": "ba082596ab86a824427781b603d72511687ad36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb7127a_aa4d0538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-31T05:58:47Z",
+      "side": 1,
+      "message": "Good idea. I updated the doc. PTAL.",
+      "parentUuid": "ad93774e_190516f6",
+      "revId": "ba082596ab86a824427781b603d72511687ad36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
