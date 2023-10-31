@@ -6,10 +6,11 @@ package mocks
 import (
 	"context"
 
-	"github.com/stretchr/testify/mock"
-
+	"infra/cros/satlab/common/enumeration"
 	"infra/cros/satlab/satlabrpcserver/models"
 	"infra/cros/satlab/satlabrpcserver/services/dut_services"
+
+	"github.com/stretchr/testify/mock"
 )
 
 // MockDUTServices This object is only for testing
@@ -42,6 +43,18 @@ func (m *MockDUTServices) GetBoard(ctx context.Context, IP string) (string, erro
 }
 
 func (m *MockDUTServices) GetModel(ctx context.Context, IP string) (string, error) {
+	args := m.Called(ctx, IP)
+	return args.String(0), args.Error(1)
+}
+
+// GetGSCPort gets the Cr50 or Ti50 port serial number on the DUT`
+func (m *MockDUTServices) GetGSCSerialNumberAndServoUsbCount(ctx context.Context, address string) (*dut_services.GSCInfo, error) {
+	args := m.Called(ctx)
+	return args.Get(0).(*dut_services.GSCInfo), args.Error(1)
+}
+
+// GetServoSerialNumber gets the Servo serial number for give DUT IP address.
+func (m *MockDUTServices) GetServoSerialNumber(ctx context.Context, IP string, usbDevices []enumeration.USBDevice) (string, error) {
 	args := m.Called(ctx, IP)
 	return args.String(0), args.Error(1)
 }

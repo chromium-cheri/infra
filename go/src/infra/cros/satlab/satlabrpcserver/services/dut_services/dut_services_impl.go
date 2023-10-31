@@ -6,17 +6,20 @@ package dut_services
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"log"
 	"os/exec"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/satlab/common/enumeration"
 	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/utils/collection"
 	"infra/cros/satlab/common/utils/executor"
@@ -45,6 +48,11 @@ type Host struct {
 type HostVersions struct {
 	RO string `json:"ro"`
 	RW string `json:"rw"`
+}
+
+type GSCInfo struct {
+	GSCSerial     string `json:"gsc_serial"`
+	ServoUsbCount string `json:"servo_usb_count"`
 }
 
 // DUTServicesImpl implement details of IDUTServices
@@ -287,6 +295,7 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 }
 
 // GetBoard get the DUT's board from `lsb-release`
+
 func (d *DUTServicesImpl) GetBoard(ctx context.Context, IP string) (string, error) {
 	res, err := d.RunCommandOnIP(ctx, IP, fmt.Sprintf(
 		"%s | grep %s",
@@ -322,4 +331,62 @@ func (d *DUTServicesImpl) GetModel(ctx context.Context, IP string) (string, erro
 		}
 	}
 	return "", errors.New("can not get the model information")
+}
+
+// GetGSCSerialNumberAndServoUsbCount returns the cr50/ti50 usb connector serial number for the given IP
+func (d *DUTServicesImpl) GetGSCSerialNumberAndServoUsbCount(ctx context.Context, IP string) (*GSCInfo, error) {
+	res, err := d.RunCommandOnIP(ctx, IP, constants.GetGSCSerialAndServoUsb)
+	if err != nil {
+		log.Printf("command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUsb, IP, err)
+		return &GSCInfo{}, err
+	}
+
+	if res.Error != nil {
+		log.Printf("command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUsb, IP, res.Error)
+		return &GSCInfo{}, res.Error
+	}
+
+	var gscInfo GSCInfo
+	err = json.Unmarshal([]byte(res.Value), &gscInfo)
+	if err != nil {
+		log.Printf("Json decode error while processing gsc serial: %v", err)
+		return &GSCInfo{}, err
+	}
+
+	return &gscInfo, nil
+}
+
+// GetServoSerialNumber returns the Servo serial number for the given IP
+func (d *DUTServicesImpl) GetServoSerialNumber(ctx context.Context, IP string, usbDevices []enumeration.USBDevice) (string, error) {
+
+	gscServoInfo, err := d.GetGSCSerialNumberAndServoUsbCount(ctx, IP)
+	if err != nil {
+		log.Printf("unable to get gsc serial and servo usb count: %v", err)
+		return "", err
+	}
+
+	if gscServoInfo.GSCSerial == "" {
+		log.Printf("gsc serial is empty, cannot determine servo serial: %v", err)
+		return "", nil
+	}
+
+	// Convert the servo usb connector count to int
+	servoUsbcnt, err := strconv.Atoi(gscServoInfo.ServoUsbCount)
+	if err != nil {
+		log.Printf("failed to find servo usb connectors %s: %v", IP, err)
+		return "", nil
+	}
+	// Check if there are any servo connections found
+	if servoUsbcnt > 0 {
+		device, err := enumeration.FindServoFromDUT(gscServoInfo.GSCSerial, usbDevices)
+		if err != nil {
+			log.Printf("found servo connection but not detected on cr50/ti50 (serial:%s) port for %s : %v", gscServoInfo.GSCSerial, IP, err)
+			return "NOT DETECTED", nil
+		}
+		log.Printf("detected servo connection with serial %s: cr50/ti50 (serial:%s) port for %s ", device.Serial, gscServoInfo.GSCSerial, IP)
+		return device.Serial, nil
+	}
+
+	log.Printf("No Servo connected or detected for %s", IP)
+	return "", nil
 }
