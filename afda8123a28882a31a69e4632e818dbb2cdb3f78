@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0124661_80dcee88",
+        "filename": "go/src/infra/cros/satlab/common/enumeration/enumeration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: change to capital `F` here",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f403922d_e860230e",
+        "filename": "go/src/infra/cros/satlab/common/enumeration/enumeration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "not being able to just use `\u003d\u003d` is a little weird. maybe throw a comment to explain why?",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4c8aea_8550ea39",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit- remove trailing `, replace with `.`",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7c7a9d_f5105d7d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: `GetGSCSerialAndServoUSBCount`\n\nInitialisms should use the same case in Golang: go/go-style/decisions#initialisms",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d9ac00_0d293d15",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: `give` -\u003e `given`",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e3e97c_5ee5aed4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: `ServoUSBCount`\n\nalso, maybe easier to just have as an `int` here and convert in `GetGSC...`. that way only that method needs to call `Atoi` and do any validation",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d6c3e6_0d038f9f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: rm line break",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93c619a_7f0460d6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: i prefer returning `nil` here (and rest of these functions), as otherwise it might be possible to accidentally use a `GSCInfo` that is empty",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6a5bbd_13935faa",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: `servoUSBCnt`",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce866d90_5a12031c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "prefer `\"\"`, nil\n\nI don\u0027t think encoding this information via a string is good practice, as it muddles the logic of detecting a servo with the logic of how we display to a user. We should either:\n* treat a `\"\", nil` return as not connected, and have separate logic to display `NOT DETECTED` to user\n* add some other return value to help indicate servo state (where `NOT_DETECTED` might be an enum value in)",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06a189a_3b65574b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: assuming this is debug code?",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf26858_da882a4e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "can you remind me what `04b4` is?",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264be588_d8ba812f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "nit: `GetGSCSerialAndServoUSB`",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049955dc_b21b69eb",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-10-31T20:57:50Z",
+      "side": 1,
+      "message": "this is a complex string and will always be a bit tricky to format but i think you can minimally refactor to\n\n```\n\tconst GetGSCSerialAndServoUsb \u003d \"gsc_serial\u003d`\" + GSCSerialNumberCommand + \"`;\" +\n\t\t\"servo_usb_count\u003d`\" + ServoUSBConnectorCommand + \"`;\" +\n\t\t`printf \u0027{\"gsc_serial\": \"%s\", \"servo_usb_count\": \"%s\"}\u0027 $gsc_serial $servo_usb_count`\n```\n\nwhich is a lot easier to read IMO",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
