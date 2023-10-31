@@ -22,6 +22,30 @@
       },
       "revId": "843afd8b487a13010ed5c45a26cabb9ba87dfba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ddf7a8_07d0e11f",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-10-31T07:18:38Z",
+      "side": 1,
+      "message": "I sometimes use `remote` to override `racing`, `remote_local_fallback`.",
+      "parentUuid": "f1ea3038_2bdc2011",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "843afd8b487a13010ed5c45a26cabb9ba87dfba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
