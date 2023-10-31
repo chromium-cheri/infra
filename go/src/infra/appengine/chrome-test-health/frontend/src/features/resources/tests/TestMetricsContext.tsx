@@ -20,6 +20,7 @@ import { formatDate } from '../../../utils/formatUtils';
 import { Row } from '../../../components/table/DataTable';
 import { ComponentContext } from '../../components/ComponentContext';
 import {
+  computeDates,
   dataReducer,
   getLoadedParentIds,
   loadDirectoryMetrics,
@@ -319,8 +320,12 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
             response: FetchDirectoryMetricsResponse | FetchTestMetricsResponse,
             fetchedDates: string[],
         ) => {
+          // const footers = new Map<string, JSX.Element>();
           if (isTestMetricsResponse(response)) {
             tests = response.tests;
+            response.lastPage
+            // tests.forEach((test) => {
+            // })
           } else {
             // A empty directory response will have no nodes field
             directoryNodes = response.nodes || [];
@@ -332,7 +337,7 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
           dataDispatch({
             type: 'rebuild_state',
             nodes: directoryNodes,
-            tests: tests,
+            tests: [],
             onExpand: loadPathNode,
           });
           setTimelineView(params.timelineView);
@@ -343,7 +348,52 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
             auth, components, params, ['/', ...directories],
             rebuildState, loadFailure,
         );
+      //   loadTestMetrics(auth, components, dirViewParams,
+      //     (response: FetchTestMetricsResponse) => {
+      //       dataDispatch({
+      //         type: 'merge_test',
+      //         tests: response.tests,
+      //         parentId: node.id,
+      //         footer: response.lastPage ?
+      //           undefined : createFooterLink(node.name, components, params),
+      //       });
+      //       loadingDispatch({ type: 'end' });
+      //     },
+      //     loadFailure,
+      //     [node.path],
+      // );
+      // This is wrong becuase we cannot do a bulk pull. Need to do individual loads.
+      // dataDispatch({
+      //   type: 'merge_test',
+      //   tests: response.tests,
+      //   parentId: node.id,
+      //   footer: response.lastPage ?
+      //     undefined : createFooterLink(node.name, components, params),
+      // });
         if (filenames.length > 0) {
+          filenames.forEach((fileName) => {
+            const arrForm = fileName.split('/');
+            console.log('//' + arrForm.slice(2, arrForm.length - 1).join('/'));
+            loadTestMetrics(auth, components, {
+              ...params,
+              directoryView: false,
+              page: 0,
+              rowsPerPage: 25,
+            },
+            (response: FetchTestMetricsResponse) => {
+              loadingDispatch({ type: 'end' });
+
+              dataDispatch({
+                type: 'merge_test',
+                tests: response.tests,
+                parentId: '//' + arrForm.slice(2, arrForm.length - 1).join('/'),
+                footer: response.lastPage ?
+                  undefined : createFooterLink(fileName, components, params),
+              });
+              setTimelineView(params.timelineView);
+              setDatesToShow(computeDates(params));
+            }, loadFailure, [fileName]);
+          });
           loadTestMetrics(auth, components, {
             ...params,
             page: 0,

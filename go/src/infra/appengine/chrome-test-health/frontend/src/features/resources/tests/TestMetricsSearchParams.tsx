@@ -19,6 +19,8 @@ export const TIMELINE_VIEW = 'tl';
 export const TIMELINE_VIEW_METRIC = 'tlm';
 export const DIRECTORY_VIEW = 'dir';
 export const SORT_INDEX = 'sidx';
+export const EXP_DIR = 'expd';
+export const EXP_TEST = 'expt';
 
 export function createSearchParams(components: string[], params: Params) {
   const search = new URLSearchParams();
