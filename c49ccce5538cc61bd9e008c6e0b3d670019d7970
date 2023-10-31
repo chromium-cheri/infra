@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e81cde_305ead04",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-10-31T14:53:17Z",
+      "side": 1,
+      "message": "`for ; startIP \u003c endIP; startIP++` The golang way?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 53
+      },
+      "revId": "c49ccce5538cc61bd9e008c6e0b3d670019d7970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
