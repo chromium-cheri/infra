@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8270a38e_df8ca890",
+        "filename": "go/src/infra/cros/satlab/common/enumeration/enumeration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0124661_80dcee88",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f403922d_e860230e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "not being able to just use `\u003d\u003d` is a little weird. maybe throw a comment to explain why?",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149c1b59_e596b294",
+        "filename": "go/src/infra/cros/satlab/common/enumeration/enumeration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f403922d_e860230e",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a243e389_fa7f6578",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4c8aea_8550ea39",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f7c7a9d_f5105d7d",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b531d2_89bac085",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7c7a9d_f5105d7d",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d9ac00_0d293d15",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "nit: `give` -\u003e `given`",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2996520_b2b31866",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d9ac00_0d293d15",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "768bee5b_c7f4f52c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "IMO, the GSCInfo is a struct with two string which holds unmarshal values from cmd output. If I change the ServoUSBCount to int, then unmarshal fails. If I have to send  ServoUSBCount as Int, then I have define a another struct. Not sure if that is what you\u0027re suggesting.",
+      "parentUuid": "98e3e97c_5ee5aed4",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d6c3e6_0d038f9f",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
         "patchSetId": 3
@@ -116,6 +224,24 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "nit: rm line break",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3df362c_6115ce2f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d6c3e6_0d038f9f",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbccdb2_0f84e8c3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93c619a_7f0460d6",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f6a5bbd_13935faa",
@@ -150,6 +294,24 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "nit: `servoUSBCnt`",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc019e9_f405e45a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6a5bbd_13935faa",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adb5772a_8c1361cd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "I agree, BUT there are only 3 possible values, \"\", NOT_DETECTED and actual servo serial\nFor any of the error cases or servo not connected states I pass \"\" and NOT DETECTED is when it is connected wrong. If I pass \"\", then the caller of this function would not be able to differentiate the NOT DETECTED vs \"\" (not found or err)",
+      "parentUuid": "ce866d90_5a12031c",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b06a189a_3b65574b",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -184,6 +364,24 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "nit: assuming this is debug code?",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521dfbc4_da0f9f37",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b06a189a_3b65574b",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +399,24 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "can you remind me what `04b4` is?",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d2e73c_a181a3ef",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "04b4 is the product ID of USB hub on the Servo",
+      "parentUuid": "dcf26858_da882a4e",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +451,42 @@
       "writtenOn": "2023-10-31T20:57:50Z",
       "side": 1,
       "message": "this is a complex string and will always be a bit tricky to format but i think you can minimally refactor to\n\n```\n\tconst GetGSCSerialAndServoUsb \u003d \"gsc_serial\u003d`\" + GSCSerialNumberCommand + \"`;\" +\n\t\t\"servo_usb_count\u003d`\" + ServoUSBConnectorCommand + \"`;\" +\n\t\t`printf \u0027{\"gsc_serial\": \"%s\", \"servo_usb_count\": \"%s\"}\u0027 $gsc_serial $servo_usb_count`\n```\n\nwhich is a lot easier to read IMO",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb1a6d9_3f67652a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264be588_d8ba812f",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb625cb_b18fa6c0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-10-31T23:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "049955dc_b21b69eb",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
