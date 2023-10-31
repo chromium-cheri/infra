@@ -46,6 +46,30 @@
       },
       "revId": "843afd8b487a13010ed5c45a26cabb9ba87dfba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd90f11d_43bb976a",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-31T08:03:00Z",
+      "side": 1,
+      "message": "Why not add possible values and explanation for them?",
+      "parentUuid": "69ddf7a8_07d0e11f",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "843afd8b487a13010ed5c45a26cabb9ba87dfba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
