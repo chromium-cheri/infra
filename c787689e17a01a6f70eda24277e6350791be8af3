@@ -33,6 +33,24 @@
       "message": "So I guess we are not using https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/dockerbuild/resources/install-util.sh in pkgbuild? (in the old system, it\u0027s invoked via https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/dockerbuild/resources/start.sh )\n\nIs there anything else there that we need to include? (alternately, should we try to share this between the two systems?)",
       "revId": "c787689e17a01a6f70eda24277e6350791be8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22b1f2f_1b32d58a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-31T04:58:18Z",
+      "side": 1,
+      "message": "I thought `install-util.sh` is only triggered when container is built...\nhmmmm, in this case maybe we should simply call `/start.sh` which is embedded in the image anyway.",
+      "parentUuid": "9233bc70_1794e0fb",
+      "revId": "c787689e17a01a6f70eda24277e6350791be8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
