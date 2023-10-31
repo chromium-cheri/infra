@@ -138,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28c1b68_a8c1d15e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-10-31T15:59:34Z",
+      "side": 1,
+      "message": "Per offline chat, Tast repo isn\u0027t supported directly ATM as a go module.\n\nExploring options for creating a new shared library, added TODO to migrate when shared library is available + adding a line in Tast source code to keep in sync.",
+      "parentUuid": "a3d5df61_cd003e91",
+      "revId": "ea161eaa70e1e6debbc85010da91e98f6303ab2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cc14730_0c0ebe72",
