@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "010afce9_a8b0dd1c",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-31T12:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede9ea54_59d5dee2",
+      "revId": "c787689e17a01a6f70eda24277e6350791be8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9233bc70_1794e0fb",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I thought `install-util.sh` is only triggered when container is built...\nhmmmm, in this case maybe we should simply call `/start.sh` which is embedded in the image anyway.",
       "parentUuid": "9233bc70_1794e0fb",
+      "revId": "c787689e17a01a6f70eda24277e6350791be8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b266fc0_e1884516",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-10-31T12:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22b1f2f_1b32d58a",
       "revId": "c787689e17a01a6f70eda24277e6350791be8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
