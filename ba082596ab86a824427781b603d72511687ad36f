@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb724b79_9c11fdf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-10-31T05:04:14Z",
+      "side": 1,
+      "message": "better to pass env at https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/build/buildconfig/config.go#128\nand have a logic around\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/main/build/config/siso/rewrapper_cfg.star#28\n\n?",
+      "revId": "ba082596ab86a824427781b603d72511687ad36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
