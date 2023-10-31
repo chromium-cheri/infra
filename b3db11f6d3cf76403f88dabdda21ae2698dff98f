@@ -16,6 +16,29 @@
       "message": "better to flush always?\ni.e.\n\n_, err \u003d stat\nif errors.Is(er, fs.ErrNotExist) {\n  err \u003d mkdir\n}\nerr \u003d flush\n?\n\nor might be better to mkdir for dir of output files once at the scheduling time?",
       "revId": "b3db11f6d3cf76403f88dabdda21ae2698dff98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a10c7e_e905516d",
+        "filename": "go/src/infra/build/siso/build/exec_reproxy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-10-31T02:58:13Z",
+      "side": 1,
+      "message": "better to use `else if` here?",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "b3db11f6d3cf76403f88dabdda21ae2698dff98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
