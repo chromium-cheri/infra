@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7653bd65_d8fd3f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T19:27:03Z",
+      "side": 1,
+      "message": "one nit",
+      "revId": "8dee2265aa95179a54b53743a078f775573715d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3f7908_6445e65a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T19:27:03Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to isServoConnected\n\nPlease fix.",
+      "parentUuid": "6654ed12_8d5e6a43",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 0
+      },
+      "revId": "8dee2265aa95179a54b53743a078f775573715d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
