@@ -22,6 +22,30 @@
       },
       "revId": "8932b75a7d6f8cddb839106c1c4ccbba8fc2808b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15415ab0_45e35d8d",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1544075
+      },
+      "writtenOn": "2023-11-01T19:55:03Z",
+      "side": 1,
+      "message": "I think we default to 6hrs and expose a bool cli flag to use the max 40hr timeout. I don\u0027t see users needing to specify anything in between.",
+      "parentUuid": "90a47d3b_9bcec3be",
+      "range": {
+        "startLine": 126,
+        "startChar": 25,
+        "endLine": 126,
+        "endChar": 26
+      },
+      "revId": "8932b75a7d6f8cddb839106c1c4ccbba8fc2808b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
