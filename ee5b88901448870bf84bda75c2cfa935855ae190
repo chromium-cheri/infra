@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18820060_b44eacab",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T05:45:09Z",
+      "side": 1,
+      "message": "nit: this function is too long to use named result parameters.\n\nhttp://go/go-style/decisions#named-result-parameters:~:text\u003dNaked%20returns%20are%20acceptable%20only%20in%20a%20small%20function.\n\n\u003e Naked returns are acceptable only in a small function. Once it\u0027s a medium-sized function, be explicit with your returned values. Similarly, **do not name result parameters just because it enables you to use naked returns**. Clarity is always more important than saving a few lines in your function.",
+      "range": {
+        "startLine": 363,
+        "startChar": 196,
+        "endLine": 363,
+        "endChar": 270
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
