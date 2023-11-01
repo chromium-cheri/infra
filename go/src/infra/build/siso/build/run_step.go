@@ -76,7 +76,7 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 
 	exited, err := b.handleStep(ctx, step)
 	if err != nil {
-		if !experiments.Enabled("keep-going-handle-error", "handle %s failed: %v", step, err) {
+		if !errors.Is(err, context.DeadlineExceeded) || !experiments.Enabled("keep-going-handle-error", "handle %s failed: %v", step, err) {
 			msgs := cmdOutput(ctx, "FAILED[handle]:", step.cmd, step.def.Binding("command"), step.def.RuleName(), err)
 			b.logOutput(ctx, msgs, step.cmd.Console)
 			clog.Warningf(ctx, "Failed to exec(handle): %v", err)
