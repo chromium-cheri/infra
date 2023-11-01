@@ -22,6 +22,30 @@
       },
       "revId": "9dc98978a5c72e5acd3435e54933b5c854417b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52be2a2d_2b2c151d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-01T18:35:16Z",
+      "side": 1,
+      "message": "yup :)\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d75?q\u003dnoindex\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fbuildbucket%2Fappengine%2Fmodel%2F\n\nsee examples we use here",
+      "parentUuid": "7dfeefa9_2ccec467",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 53
+      },
+      "revId": "9dc98978a5c72e5acd3435e54933b5c854417b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
