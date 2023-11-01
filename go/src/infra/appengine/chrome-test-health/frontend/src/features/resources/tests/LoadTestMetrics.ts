@@ -88,6 +88,7 @@ type DataAction =
   nodes: DirectoryNode[],
   tests: TestDateMetricData[],
   onExpand?: (node: Node) => void,
+  footer?: JSX.Element[],
  }
 
 function findNode(nodes: Node[], id: string): Node | undefined {
@@ -221,6 +222,7 @@ function rebuildState(
       parents.set(parentId, []);
     }
     parents.get(parentId)?.push(node);
+    node.expanded = node.loaded;
   });
   tests.forEach((test) => {
     const node = createTestNode(test);
@@ -235,6 +237,7 @@ function rebuildState(
       if (isPath(node) && parents.has(node.id)) {
         node.rows = parents.get(node.id) || [];
         node.loaded = true;
+        node.expanded = node.loaded;
         populate(node.rows);
       }
     });
