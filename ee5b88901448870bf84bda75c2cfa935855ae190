@@ -49,6 +49,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e016cbc0_fa226bd8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T06:01:14Z",
+      "side": 1,
+      "message": "Is this necessary for `ninjabuild.Load(...)`, `c.initDepsLog(ctx)`? They don\u0027t take `hashfs`.",
+      "range": {
+        "startLine": 440,
+        "startChar": 16,
+        "endLine": 440,
+        "endChar": 41
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd492186_57e7f9a8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T06:01:14Z",
+      "side": 1,
+      "message": "It isn\u0027t related to this CL.\nBut, it\u0027s not easy to understand in which conditions this becomes true.\nSo please consider adding a comment.\n\n`sameTargets \u0026\u0026 !lastFailed` are the most important conditions to understand?",
+      "range": {
+        "startLine": 452,
+        "startChar": 21,
+        "endLine": 452,
+        "endChar": 98
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f2a6897_467bcaf7",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 3
