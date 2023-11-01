@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d60e20b_84fc2b72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T08:42:30Z",
+      "side": 1,
+      "message": "@jwata@google.com\n\ncould you try,\nor how can I reproduce the case?",
+      "parentUuid": "2343afdd_577856a2",
+      "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dab9384_1865f5b9",
         "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-01T08:40:19Z",
       "side": 1,
       "message": "1 minute is too long for handler?\nIt is fine to set more short time like 10 seconds?",
+      "range": {
+        "startLine": 188,
+        "startChar": 39,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d761f0_6d6e9cdf",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T08:42:30Z",
+      "side": 1,
+      "message": "maybe.\n@jwata@google.com WDYT?",
+      "parentUuid": "1dab9384_1865f5b9",
       "range": {
         "startLine": 188,
         "startChar": 39,
