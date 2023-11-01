@@ -22,6 +22,30 @@
       },
       "revId": "2e59898574c5104a6b9bda6759f2446a3ceab3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec8d780_0189286a",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-01T21:13:26Z",
+      "side": 1,
+      "message": "FWIW, this explicit argument indexes functionality in fmt is documented at https://pkg.go.dev/fmt#hdr-Explicit_argument_indexes.\nIt comes up fairly infrequently, but it can be useful occasionally.",
+      "parentUuid": "092a5c39_616c9b8e",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "2e59898574c5104a6b9bda6759f2446a3ceab3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
