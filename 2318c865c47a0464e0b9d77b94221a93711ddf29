@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9393b911_5363fdc5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-01T05:27:16Z",
+      "side": 1,
+      "message": "Better to declare error for this?",
+      "range": {
+        "startLine": 467,
+        "startChar": 2,
+        "endLine": 467,
+        "endChar": 5
+      },
+      "revId": "2318c865c47a0464e0b9d77b94221a93711ddf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c54a8b_8d181af9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-01T05:27:16Z",
+      "side": 1,
+      "message": "Better to declare error for this?",
+      "range": {
+        "startLine": 475,
+        "startChar": 14,
+        "endLine": 475,
+        "endChar": 17
+      },
+      "revId": "2318c865c47a0464e0b9d77b94221a93711ddf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
