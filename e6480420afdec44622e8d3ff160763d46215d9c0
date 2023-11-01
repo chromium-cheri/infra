@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ae1921_b516bc05",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T14:49:04Z",
+      "side": 1,
+      "message": "sanity check - would we every just want to return the bucket in this case?",
+      "revId": "e6480420afdec44622e8d3ff160763d46215d9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb379bc_ac8ca50f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T14:49:04Z",
+      "side": 1,
+      "message": "consider moving to `setup.go` since there is other boto related functionality there",
+      "revId": "e6480420afdec44622e8d3ff160763d46215d9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
