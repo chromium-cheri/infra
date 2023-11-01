@@ -68,6 +68,24 @@
       "message": "also, lets rename to `state`, since that is the word we use everywhere in our internal infra and will be slightly easier to remember IMO",
       "revId": "da1375b1ffc17075259d16e11cfd8a565b6738fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cebaf1f5_4865197b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-01T09:02:30Z",
+      "side": 1,
+      "message": "Thank you, I will rename this.",
+      "parentUuid": "71146fe4_d229da55",
+      "revId": "da1375b1ffc17075259d16e11cfd8a565b6738fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
