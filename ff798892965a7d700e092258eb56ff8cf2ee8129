@@ -152,6 +152,30 @@
       },
       "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5cde5f_0a824fd2",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T09:10:15Z",
+      "side": 1,
+      "message": "Yeah\nwhen a step didn\u0027t complete handler, is it expected to complete remote execution?",
+      "parentUuid": "ff15f510_dcb44e12",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
