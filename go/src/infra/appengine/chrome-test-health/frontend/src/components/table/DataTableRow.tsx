@@ -20,7 +20,9 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 function DataTableRow(props: DataTableRowProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  // console.log(props.row.id);
+  // console.log(props.row.expanded);
+  const [isOpen, setIsOpen] = useState(props.row.expanded);
   const rotate = isOpen ? 'rotate(0deg)' : 'rotate(270deg)';
   const row = props.row;
 

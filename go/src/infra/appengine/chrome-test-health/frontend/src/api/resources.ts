@@ -168,6 +168,7 @@ export interface DirectoryNode {
   type: DirectoryNodeType,
   name: string,
   metrics: MetricsDateMap,
+  expanded?: boolean,
 }
 
 export interface FetchDirectoryMetricsResponse {
