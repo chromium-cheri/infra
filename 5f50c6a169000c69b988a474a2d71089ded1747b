@@ -52,6 +52,52 @@
       "parentUuid": "164ca7d2_1fc08172",
       "revId": "5f50c6a169000c69b988a474a2d71089ded1747b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76622822_0e56abc0",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T07:14:28Z",
+      "side": 1,
+      "message": "Will it fallback to local execution if the handler gets timed out?",
+      "range": {
+        "startLine": 189,
+        "startChar": 19,
+        "endLine": 189,
+        "endChar": 25
+      },
+      "revId": "5f50c6a169000c69b988a474a2d71089ded1747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af301e17_1fd62569",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T07:14:28Z",
+      "side": 1,
+      "message": "Can you define `defaultHandlerTimeout`?",
+      "range": {
+        "startLine": 194,
+        "startChar": 41,
+        "endLine": 194,
+        "endChar": 54
+      },
+      "revId": "5f50c6a169000c69b988a474a2d71089ded1747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
