@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c17465_058eaa9c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T06:37:40Z",
+      "side": 1,
+      "message": "yes.\n\nerr should be named result parameters in the defer to capture returning err.",
+      "parentUuid": "cad64b6b_93792099",
+      "range": {
+        "startLine": 363,
+        "startChar": 196,
+        "endLine": 363,
+        "endChar": 270
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb61f60_544a053c",
