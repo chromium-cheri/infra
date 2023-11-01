@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2177c522_d4630d9a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-11-01T22:42:20Z",
+      "side": 1,
+      "message": "Combine this to \n\nif err :\u003d s.buildService.Close(); err !\u003d nil {\n}",
+      "range": {
+        "startLine": 398,
+        "startChar": 1,
+        "endLine": 400,
+        "endChar": 16
+      },
+      "revId": "74e0453d499eafb0c3d6204da153bb86096b0b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
