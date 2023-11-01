@@ -22,6 +22,52 @@
       },
       "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb61f60_544a053c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T05:51:37Z",
+      "side": 1,
+      "message": "Is this necessary before all error return? \nWould having this defer be sufficient?\n\n```\ndefer func() {\n  if err !\u003d nil {\n    spin.Stop(err)\n  }\n}()\n```",
+      "range": {
+        "startLine": 416,
+        "startChar": 2,
+        "endLine": 416,
+        "endChar": 16
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2a6897_467bcaf7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T05:51:37Z",
+      "side": 1,
+      "message": "Why doesn\u0027t it call `credNew()` here?",
+      "range": {
+        "startLine": 467,
+        "startChar": 43,
+        "endLine": 467,
+        "endChar": 50
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
