@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82cea075_e20a5621",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-01T23:58:36Z",
+      "side": 1,
+      "message": "I will change it. Thank you.",
+      "parentUuid": "37948514_55c226dc",
+      "revId": "05b76fe984864a75c4df9203fd6ea9ef661db90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d630ee9_ea24b831",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-01T14:36:29Z",
       "side": 1,
       "message": "why not\n\n```\nfunc removeGCSBucketPrefixAndSuffix(bucket string) string {\n  bucket, \u003d strings.TrimPrefix(bucket, \"gs://\")\n  // remove all trailing slash\n  bucket, \u003d strings.TrimRight(bucket, \"/\")\n  \n  return s\n}\n```\n\nsince we dont do anything with `ok`, and with `TrimRight` we can avoid recursion",
+      "revId": "05b76fe984864a75c4df9203fd6ea9ef661db90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415f2c92_9c1ab9e9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-01T23:58:36Z",
+      "side": 1,
+      "message": "Thank you, good idea.",
+      "parentUuid": "1d630ee9_ea24b831",
       "revId": "05b76fe984864a75c4df9203fd6ea9ef661db90b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
