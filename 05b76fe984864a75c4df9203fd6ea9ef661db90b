@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37948514_55c226dc",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-01T16:00:23Z",
+      "side": 1,
+      "message": "This is an edge case, need not solve for this - so prefer to not have recursion as Eli suggested below",
+      "revId": "05b76fe984864a75c4df9203fd6ea9ef661db90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d630ee9_ea24b831",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 2
