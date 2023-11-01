@@ -660,11 +660,20 @@ func (a *RunArgs) UseConfigFile(path string) error {
 	return errors.Annotate(oErr, "use config file").Err()
 }
 
+// Max length of string when sent to the metrics.
+const maxMetricsStringLength = 1200
+
 // initMetricSaver creates metricSaver implementation to save metrics with the original context.
 // Note: Caontext cached to use for saving all metrics.
 func (a *RunArgs) initMetricSaver(ctx context.Context) {
 	if a == nil || a.Metrics == nil {
 		return
+	}
+	stringTruncator := func(v string) string {
+		if len(v) > maxMetricsStringLength {
+			return v[:maxMetricsStringLength]
+		}
+		return v
 	}
 	// Creating metrics saver to save metrics by local context
 	// as place which create the action can have canceled or
@@ -688,6 +697,14 @@ func (a *RunArgs) initMetricSaver(ctx context.Context) {
 		// Set the task specific data.
 		metric.SwarmingTaskID = a.SwarmingTaskID
 		metric.BuildbucketID = a.BuildbucketID
+
+		// Normalize critical fields.
+		metric.FailReason = stringTruncator(metric.FailReason)
+		for _, o := range metric.Observations {
+			if o.ValueType == metrics.ValueTypeString {
+				o.Value = stringTruncator(o.Value)
+			}
+		}
 		err := a.Metrics.Create(ctx, metric)
 		return errors.Annotate(err, "metric saver").Err()
 	}
