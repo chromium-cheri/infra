@@ -185,12 +185,26 @@ func (cfg *Config) Func(ctx context.Context, handler string) (starlark.Value, bo
 	return fun, ok && err == nil
 }
 
+const defaultHandlerTimeout = 1 * time.Minute
+
+type handlerTimeoutError struct{}
+
+func (handlerTimeoutError) Error() string        { return "handler timed out" }
+func (handlerTimeoutError) Is(target error) bool { return target == context.DeadlineExceeded }
+
 // Handle runs handler for the cmd.
 func (cfg *Config) Handle(ctx context.Context, handler string, bpath *build.Path, cmd *execute.Cmd, expandedInputs func() []string) (err error) {
 	fun, ok := cfg.Func(ctx, handler)
 	if !ok {
 		return fmt.Errorf("no handler:%q for %s", handler, cmd)
 	}
+	ctx, cancel := context.WithTimeoutCause(ctx, defaultHandlerTimeout, handlerTimeoutError{})
+	defer cancel()
+	defer func() {
+		if errors.Is(err, context.DeadlineExceeded) {
+			err = handlerTimeoutError{}
+		}
+	}()
 	ctx, span := trace.NewSpan(ctx, "handle")
 	defer span.Close(nil)
 	span.SetAttr("handler", handler)
@@ -207,6 +221,10 @@ func (cfg *Config) Handle(ctx context.Context, handler string, bpath *build.Path
 			return nil, fmt.Errorf("load is not allowed in handler")
 		},
 	}
+	go func() {
+		<-ctx.Done()
+		thread.Cancel("handler timed out")
+	}()
 
 	hctx := starlarkstruct.FromStringDict(starlark.String("ctx"), map[string]starlark.Value{
 		"actions":  starCmdActions(ctx, cmd),
