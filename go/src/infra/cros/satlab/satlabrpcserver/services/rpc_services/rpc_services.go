@@ -4,12 +4,15 @@
 package rpc_services
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -942,4 +945,53 @@ func validateCloudConfiguration(in *pb.SetCloudConfigurationRequest) error {
 	}
 
 	return nil
+}
+
+// GetCloudConfiguration get the cloud configuration from env and boto file.
+func (s *SatlabRpcServiceServer) GetCloudConfiguration(ctx context.Context, in *pb.GetCloudConfigurationRequest) (*pb.GetCloudConfigurationResponse, error) {
+	bucket := site.GetGCSImageBucket()
+	p, err := site.GetBotoPath()
+	if err != nil {
+		return nil, err
+	}
+
+	f, err := os.Open(p)
+	if err != nil {
+		// If `boto` file doesn't exist, it means the user
+		// doesn't login. we return empty information
+		return &pb.GetCloudConfigurationResponse{}, nil
+	}
+	key := readBotoKey(f)
+
+	return &pb.GetCloudConfigurationResponse{
+		GcsBucketUrl: bucket,
+		BotoKeyId:    key,
+	}, nil
+}
+
+// readBotoKey read a boto key from a reader (e.g. boto file)
+// we design a reader here for testing
+func readBotoKey(reader io.Reader) string {
+	scanner := bufio.NewScanner(reader)
+	scanner.Split(bufio.ScanLines)
+
+	// TODO: handle different sections
+	// The `boto` file structure
+	// ```
+	// [Credentials]
+	// key = value
+	// ```
+	// The problem is taht there are different sections with the same key in the future (maybe)
+	// It only retrieves the first one.
+	//
+	// The algoritm here searches the key = and then returns the value
+	key := ""
+	for scanner.Scan() {
+		if k, ok := strings.CutPrefix(scanner.Text(), fmt.Sprintf("%s = ", site.BotoAccessKeyId)); ok {
+			key = k
+			break
+		}
+	}
+
+	return key
 }
