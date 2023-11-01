@@ -213,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7a224cf_75387395",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T14:27:08Z",
+      "side": 1,
+      "message": "Why not unmarshal directly to a struct with an int for ServoUSBCount?\n\n```\n`{\"gsc_serial\": \"foo\", \"servo_usb_count\": 1}`\n```\n\ncan unmarshal directly into this struct\n\n```\ntype GSCInfo struct {\n\tGSCSerial     string `json:\"gsc_serial\"`\n\tServoUSBCount int `json:\"servo_usb_count\"`\n}\n```",
+      "parentUuid": "768bee5b_c7f4f52c",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d6c3e6_0d038f9f",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
         "patchSetId": 3
@@ -353,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55aab7cc_95299423",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T14:27:08Z",
+      "side": 1,
+      "message": "Ack on the three cases. \n\nI still think parsing the string for `NOT_DETECTED` is brittle and could lead to bugs. It makes the string do too much. Two other approaches:\n* Add third return value, `bool`, indicating if any servo is connected (correctly or incorrectly). Then a `true` value + empty string indicates a badly connected servo\n* Return different error types (`ServoNotConnected`, `ServoIncorrectlyConnected`) and use the type to display the appropriate thing in the UI",
+      "parentUuid": "adb5772a_8c1361cd",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b06a189a_3b65574b",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 3
@@ -417,6 +453,24 @@
       "side": 1,
       "message": "04b4 is the product ID of USB hub on the Servo",
       "parentUuid": "dcf26858_da882a4e",
+      "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03fe277_b0b7eb32",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-01T14:27:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4d2e73c_a181a3ef",
       "revId": "afda8123a28882a31a69e4632e818dbb2cdb3f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
