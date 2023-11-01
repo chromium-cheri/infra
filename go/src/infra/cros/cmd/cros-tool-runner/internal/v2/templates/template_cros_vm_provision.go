@@ -108,7 +108,7 @@ func authCopier(name string, source string, destination string) {
 
 	// The first auth token is generated and mounted at the container startup. The goroutine only generates
 	// consequent tokens after 45 mins delay.
-	interval := 45 * time.Minute
+	interval := 1 * time.Minute
 
 	for {
 		time.Sleep(interval)
