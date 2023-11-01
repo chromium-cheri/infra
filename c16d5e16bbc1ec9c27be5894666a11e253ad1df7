@@ -16,6 +16,29 @@
       "message": "I think we should expose an endpoint on ctr to generate tokens incase any container require to generate tokens(since they can\u0027t on their own). If you guys agree I\u0027ll put a doc for it. For now this seems to be quick fix.",
       "revId": "c16d5e16bbc1ec9c27be5894666a11e253ad1df7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8a2bbd_e9fc94cb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2023-11-01T00:44:41Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "c16d5e16bbc1ec9c27be5894666a11e253ad1df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
