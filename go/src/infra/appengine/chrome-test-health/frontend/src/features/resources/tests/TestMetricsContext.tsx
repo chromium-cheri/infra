@@ -156,6 +156,7 @@ type LoadingAction =
  | { type: 'end' }
 
 function getSortType(metric: MetricType): SortType {
+  
   switch (metric) {
     case MetricType.NUM_RUNS:
       return SortType.SORT_NUM_RUNS;
