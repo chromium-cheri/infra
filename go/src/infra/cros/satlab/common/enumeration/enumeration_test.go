@@ -212,7 +212,7 @@ func TestFindServoFromDUT(t *testing.T) {
 
 	for _, tt := range cases {
 		expected := tt.output
-		actual, err := findServoFromDUT(tt.inputSerial, tt.inputDeviceList)
+		actual, err := FindServoFromDUT(tt.inputSerial, tt.inputDeviceList)
 
 		if diff := cmp.Diff(expected, actual); diff != "" {
 			t.Errorf("expected: %v, unexpected diff: %s", expected, diff)
