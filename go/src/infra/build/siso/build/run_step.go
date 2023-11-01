@@ -76,12 +76,15 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 
 	exited, err := b.handleStep(ctx, step)
 	if err != nil {
-		if !experiments.Enabled("keep-going-handle-error", "handle %s failed: %v", step, err) {
+		if !errors.Is(err, context.DeadlineExceeded) || !experiments.Enabled("keep-going-handle-error", "handle %s failed: %v", step, err) {
 			msgs := cmdOutput(ctx, "FAILED[handle]:", step.cmd, step.def.Binding("command"), step.def.RuleName(), err)
 			b.logOutput(ctx, msgs, step.cmd.Console)
 			clog.Warningf(ctx, "Failed to exec(handle): %v", err)
 			return fmt.Errorf("failed to run handler for %s: %w", step, err)
 		}
+		clog.Warningf(ctx, "handler failed - disable remote: %v", err)
+		step.cmd.Platform = nil
+		step.cmd.REProxyConfig = nil
 	} else if exited {
 		// store handler generated outputs to local disk.
 		// better to upload to CAS, or store in fs_state?
@@ -110,7 +113,7 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 
 	runCmd := b.runStrategy(ctx, step)
 	err = runCmd(ctx, step)
-	clog.Infof(ctx, "done err=%v", err)
+	clog.Infof(ctx, "cmd err=%v", err)
 	if err != nil {
 		switch {
 		case errors.Is(err, context.Canceled):
