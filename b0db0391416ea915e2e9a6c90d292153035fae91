@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ca60c42_2903c3a3",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-11-01T03:14:17Z",
+      "side": 1,
+      "message": "No. This is to simplify the concepts so we don\u0027t need to determine what environments to perserve in early steps. Do you think we should make this a seperate CL?",
+      "parentUuid": "d91cc82b_329a0873",
+      "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5849eefb_54434de5",
         "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-01T00:15:52Z",
       "side": 1,
       "message": "Does using start.sh also remove the need for special-casing LDFLAGS here?",
+      "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02138f6b_6e55c834",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-11-01T03:14:17Z",
+      "side": 1,
+      "message": "No, here we want to remove the LDFLAGS provided by dockcross. It\u0027s possible to use `DOCKERBUILD_SET_` instead but I\u0027m not sure if we want to keep that mechanism.",
+      "parentUuid": "5849eefb_54434de5",
       "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
