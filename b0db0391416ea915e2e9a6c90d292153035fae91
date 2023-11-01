@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b80dab1_e4f43047",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-01T03:15:54Z",
+      "side": 1,
+      "message": "Ok, no it\u0027s fine. Maybe just mention it in the CL description.",
+      "parentUuid": "8ca60c42_2903c3a3",
+      "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5849eefb_54434de5",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "No, here we want to remove the LDFLAGS provided by dockcross. It\u0027s possible to use `DOCKERBUILD_SET_` instead but I\u0027m not sure if we want to keep that mechanism.",
       "parentUuid": "5849eefb_54434de5",
+      "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a01ad9_e75644a8",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-01T03:15:54Z",
+      "side": 1,
+      "message": "How does this work in the old recipe though? Or does it keep -L/usr/cross/lib with whatever risks that brings?",
+      "parentUuid": "02138f6b_6e55c834",
       "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
