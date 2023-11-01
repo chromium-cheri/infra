@@ -191,6 +191,8 @@ func (cfg *Config) Handle(ctx context.Context, handler string, bpath *build.Path
 	if !ok {
 		return fmt.Errorf("no handler:%q for %s", handler, cmd)
 	}
+	ctx, cancel := context.WithTimeout(ctx, 1*time.Minute)
+	defer cancel()
 	ctx, span := trace.NewSpan(ctx, "handle")
 	defer span.Close(nil)
 	span.SetAttr("handler", handler)
