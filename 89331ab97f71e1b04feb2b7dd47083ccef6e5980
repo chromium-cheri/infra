@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac8413b_2b467b8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-01T18:25:00Z",
+      "side": 1,
+      "message": "Inspired from: https://chromium.googlesource.com/infra/luci/luci-go/+/8280719f9dc0/server/grpc.go#143",
+      "revId": "89331ab97f71e1b04feb2b7dd47083ccef6e5980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
