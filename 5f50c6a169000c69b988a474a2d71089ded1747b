@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2669ca23_047d6b3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T07:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65245cde_efd7e917",
+      "revId": "5f50c6a169000c69b988a474a2d71089ded1747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76622822_0e56abc0",
@@ -77,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58136da0_1478faf0",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T07:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76622822_0e56abc0",
+      "range": {
+        "startLine": 189,
+        "startChar": 19,
+        "endLine": 189,
+        "endChar": 25
+      },
+      "revId": "5f50c6a169000c69b988a474a2d71089ded1747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af301e17_1fd62569",
@@ -90,6 +132,30 @@
       "writtenOn": "2023-11-01T07:14:28Z",
       "side": 1,
       "message": "Can you define `defaultHandlerTimeout`?",
+      "range": {
+        "startLine": 194,
+        "startChar": 41,
+        "endLine": 194,
+        "endChar": 54
+      },
+      "revId": "5f50c6a169000c69b988a474a2d71089ded1747b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bb60f7_7f4e5586",
+        "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T07:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af301e17_1fd62569",
       "range": {
         "startLine": 194,
         "startChar": 41,
