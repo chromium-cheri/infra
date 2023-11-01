@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fe01a3_d04ad558",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T06:23:49Z",
+      "side": 1,
+      "message": "naked return vs named result parameters differs.\n\nnaked return is just `return` without return values to use named result parameters, which I don\u0027t use it here.\n\nnamed result parameters are needed here for defer.",
+      "parentUuid": "18820060_b44eacab",
+      "range": {
+        "startLine": 363,
+        "startChar": 196,
+        "endLine": 363,
+        "endChar": 270
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb61f60_544a053c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42b95af_be30a239",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T06:23:49Z",
+      "side": 1,
+      "message": "need to stop spin before return,\nand some case, we should not use err for spin.Stop.",
+      "parentUuid": "fdb61f60_544a053c",
+      "range": {
+        "startLine": 416,
+        "startChar": 2,
+        "endLine": 416,
+        "endChar": 16
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e016cbc0_fa226bd8",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-01T06:01:14Z",
       "side": 1,
       "message": "Is this necessary for `ninjabuild.Load(...)`, `c.initDepsLog(ctx)`? They don\u0027t take `hashfs`.",
+      "range": {
+        "startLine": 440,
+        "startChar": 16,
+        "endLine": 440,
+        "endChar": 41
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affee72e_778a95ae",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T06:23:49Z",
+      "side": 1,
+      "message": "hashfs is on critical path, especially on early return of errNothingToDo.\n\nif we run them concurrently, it makes slower.",
+      "parentUuid": "e016cbc0_fa226bd8",
       "range": {
         "startLine": 440,
         "startChar": 16,
@@ -106,6 +178,30 @@
       "writtenOn": "2023-11-01T05:51:37Z",
       "side": 1,
       "message": "Why doesn\u0027t it call `credNew()` here?",
+      "range": {
+        "startLine": 467,
+        "startChar": 43,
+        "endLine": 467,
+        "endChar": 50
+      },
+      "revId": "ee5b88901448870bf84bda75c2cfa935855ae190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3368b304_daece816",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-01T06:23:49Z",
+      "side": 1,
+      "message": "may not need to call credNew in ds.Init (if project is not set).",
+      "parentUuid": "4f2a6897_467bcaf7",
       "range": {
         "startLine": 467,
         "startChar": 43,
