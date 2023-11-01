@@ -105,6 +105,29 @@
       },
       "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90da54a_01eca649",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-01T09:04:04Z",
+      "side": 1,
+      "message": "How is it possible to run a step with handler timeout only locally?",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
