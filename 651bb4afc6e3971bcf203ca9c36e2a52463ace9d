@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70c2329_c99e0bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-01T20:54:03Z",
+      "side": 1,
+      "message": "We don\u0027t need this anymore.\n\nWe landed a fix to A) truncate on the server side and B) removed the index so a longer length limit applies to our strings.",
+      "revId": "651bb4afc6e3971bcf203ca9c36e2a52463ace9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
