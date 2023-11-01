@@ -123,6 +123,24 @@
       "parentUuid": "17a01ad9_e75644a8",
       "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8397b406_885c2610",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-01T03:38:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2d9ca88_9db06ba6",
+      "revId": "b0db0391416ea915e2e9a6c90d292153035fae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
