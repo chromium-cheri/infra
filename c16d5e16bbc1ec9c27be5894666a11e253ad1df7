@@ -39,6 +39,30 @@
       },
       "revId": "c16d5e16bbc1ec9c27be5894666a11e253ad1df7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7856da_4e17896f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2023-11-01T00:45:52Z",
+      "side": 1,
+      "message": "This is old patchset. IT\u0027s fixed",
+      "parentUuid": "0a8a2bbd_e9fc94cb",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "c16d5e16bbc1ec9c27be5894666a11e253ad1df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
