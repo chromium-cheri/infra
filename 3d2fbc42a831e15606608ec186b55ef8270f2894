@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed07ece_004d1150",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-02T14:44:49Z",
+      "side": 1,
+      "message": "nit - complete comment",
+      "revId": "3d2fbc42a831e15606608ec186b55ef8270f2894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe8b1f7_32493214",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-02T14:44:49Z",
+      "side": 1,
+      "message": "nit- i think this should be in the second group of imports",
+      "revId": "3d2fbc42a831e15606608ec186b55ef8270f2894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
