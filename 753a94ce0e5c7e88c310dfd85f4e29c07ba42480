@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb034f8_be333260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-02T16:03:04Z",
+      "side": 1,
+      "message": "nits....",
+      "revId": "753a94ce0e5c7e88c310dfd85f4e29c07ba42480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a7ce10_ef3e912b",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-02T16:03:04Z",
+      "side": 1,
+      "message": "Why is this in the iteration? Can\u0027t you do `if end-begin \u003e maximum`",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "753a94ce0e5c7e88c310dfd85f4e29c07ba42480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5175c6_cd6cc8e4",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-02T16:03:04Z",
+      "side": 1,
+      "message": "`nil` check",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "753a94ce0e5c7e88c310dfd85f4e29c07ba42480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc337cac_231704e8",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-02T16:03:04Z",
+      "side": 1,
+      "message": "Can we prevent this by estimating endIpInt?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 3
+      },
+      "revId": "753a94ce0e5c7e88c310dfd85f4e29c07ba42480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3899c2_726305d5",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-02T16:03:04Z",
+      "side": 1,
+      "message": "`nil` check",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 70
+      },
+      "revId": "753a94ce0e5c7e88c310dfd85f4e29c07ba42480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
