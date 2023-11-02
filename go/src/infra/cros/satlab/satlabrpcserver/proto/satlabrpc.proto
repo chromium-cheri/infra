@@ -47,6 +47,9 @@ service SatlabRpcService {
 
   // setup
   rpc set_cloud_configuration (SetCloudConfigurationRequest) returns (SetCloudConfigurationResponse);
+
+  // system
+  rpc reboot (RebootRequest) returns (RebootResponse);
 }
 
 message ListBuildTargetsRequest {
@@ -479,3 +482,9 @@ message SetCloudConfigurationRequest {
 
 // NEXT_TAG = 1
 message SetCloudConfigurationResponse {}
+
+// NEXT_TAG = 1
+message RebootRequest {}
+
+// NEXT_TAG = 1
+message RebootResponse {}
