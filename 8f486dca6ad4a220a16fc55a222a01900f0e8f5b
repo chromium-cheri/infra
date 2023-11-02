@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6710a8d1_de70a7f2",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-02T16:07:44Z",
+      "side": 1,
+      "message": "Should we enforce this either being a IPV6 or IPV4 record?",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 82
+      },
+      "revId": "8f486dca6ad4a220a16fc55a222a01900f0e8f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7751d12_7030cae6",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip_test.go",
         "patchSetId": 1
