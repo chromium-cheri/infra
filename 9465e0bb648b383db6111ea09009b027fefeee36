@@ -34,6 +34,24 @@
       "parentUuid": "c6fc2ffd_a702a1b3",
       "revId": "9465e0bb648b383db6111ea09009b027fefeee36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e033796e_467b4f88",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_offline_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-02T05:19:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84f2e1c0_0625a1e8",
+      "revId": "9465e0bb648b383db6111ea09009b027fefeee36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
