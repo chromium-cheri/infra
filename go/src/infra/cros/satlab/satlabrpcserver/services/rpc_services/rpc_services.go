@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"os/exec"
 	"sort"
 	"strconv"
 
@@ -21,6 +22,7 @@ import (
 	"infra/cros/satlab/common/asset"
 	"infra/cros/satlab/common/dns"
 	"infra/cros/satlab/common/dut"
+	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/run"
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/services"
@@ -884,4 +886,15 @@ func (s *SatlabRpcServiceServer) GetTestPlan(ctx context.Context, in *pb.GetTest
 	}
 
 	return &pb.GetTestPlanResponse{Plan: tp}, nil
+}
+
+func (s *SatlabRpcServiceServer) Reboot(ctx context.Context, _ *pb.RebootRequest) (*pb.RebootResponse, error) {
+	err := s.commandExecutor.Start(
+		exec.CommandContext(ctx, paths.Reboot),
+	)
+
+	if err != nil {
+	}
+
+	return &pb.RebootResponse{}, nil
 }
