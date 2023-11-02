@@ -751,7 +751,7 @@ func (c *ninjaCmdRun) initCloudLogging(ctx context.Context, projectID, buildID, 
 	return ctx, logger.URL(), func() {
 		err := logger.Close()
 		if err != nil {
-			log.Errorf("close cloug logger: %v", err)
+			clog.Errorf(ctx, "falied to close Cloud logger: %v", err)
 		}
 	}, nil
 }
