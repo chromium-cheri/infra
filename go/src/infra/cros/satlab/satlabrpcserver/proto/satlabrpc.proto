@@ -44,6 +44,9 @@ service SatlabRpcService {
   rpc list_dut_events (ListDutEventsRequest) returns (ListDutEventsResponse);
   rpc list_enrolled_duts (ListEnrolledDutsRequest) returns (ListEnrolledDutsResponse);
   rpc list_duts (ListDutsRequest) returns (ListDutsResponse);
+
+  // system
+  rpc reboot (RebootRequest) returns (RebootResponse);
 }
 
 message ListBuildTargetsRequest {
@@ -466,3 +469,9 @@ message GetTestPlanResponse {
   // plan is the content of the test plan
   test_platform.Request.TestPlan plan = 1;
 }
+
+// NEXT_TAG = 1
+message RebootRequest {}
+
+// NEXT_TAG = 1
+message RebootResponse {}
