@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"os/exec"
 	"sort"
 	"strconv"
 	"strings"
@@ -22,6 +23,7 @@ import (
 	"infra/cros/satlab/common/asset"
 	"infra/cros/satlab/common/dns"
 	"infra/cros/satlab/common/dut"
+	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/run"
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/services"
@@ -936,4 +938,16 @@ func validateCloudConfiguration(in *pb.SetCloudConfigurationRequest) error {
 	}
 
 	return nil
+}
+
+func (s *SatlabRpcServiceServer) Reboot(ctx context.Context, _ *pb.RebootRequest) (*pb.RebootResponse, error) {
+	err := s.commandExecutor.Start(
+		exec.CommandContext(ctx, paths.Reboot),
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.RebootResponse{}, nil
 }
