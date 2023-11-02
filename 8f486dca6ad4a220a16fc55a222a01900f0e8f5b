@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f64b4e4f_abd6a80e",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-02T19:06:13Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to add validation here to enforce invariants in this CL specifically.\n\nThere are other invariants (like the vlan name) that are not enforced.\n\nThis is also, logically, enforcing invariants AFTER we\u0027ve read the values out of the database, which on some level doesn\u0027t make sense ... it would prevent us from being able to logically handle malformed IP entries in the database.",
+      "parentUuid": "6710a8d1_de70a7f2",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 82
+      },
+      "revId": "8f486dca6ad4a220a16fc55a222a01900f0e8f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7751d12_7030cae6",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip_test.go",
         "patchSetId": 1
@@ -38,6 +62,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix unifiedfleet/app/model/configuration` to fix this.\n\nPlease fix.",
       "parentUuid": "a102d0d6_fdff535d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "8f486dca6ad4a220a16fc55a222a01900f0e8f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc753e7b_014fcbb5",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-02T19:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7751d12_7030cae6",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -62,6 +110,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix unifiedfleet/app/model/configuration` to fix this.\n\nPlease fix.",
       "parentUuid": "15b723ce_586ccd6b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8f486dca6ad4a220a16fc55a222a01900f0e8f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87dbada_29b761cf",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-02T19:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b868ac_61f922db",
       "range": {
         "startLine": 16,
         "startChar": 0,
