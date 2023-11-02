@@ -36,8 +36,37 @@ func StringifyIP(ip net.IP) string {
 	return ip.String()
 }
 
+// IsIPv4 returns whether a net.IP object is IPv4 or not.
+//
+// IsIPv4 might underlyingly be four bytes long OR it might be
+// 16 bytes long but have the ipv4 in ipv6 prefix.
+func IsIPv4(x net.IP) bool {
+	return x.To4() != nil
+}
+
+// Uint32ToIP converts a uint32 to an IP address
+func Uint32ToIP(addr uint32) net.IP {
+	return net.ParseIP(IPv4IntToStr(addr))
+}
+
+// IPv4ToUInt32 converts an IP to a uint32
+func IPv4ToUint32(ip net.IP) (uint32, error) {
+	if ip := ip.To4(); ip != nil {
+		return uint32(ip[0])*256*256*256 + uint32(ip[1])*256*256 + uint32(ip[2])*256 + uint32(ip[3]), nil
+	}
+	return 0, fmt.Errorf("ip %s is not ipv4", ip.String())
+}
+
 // makeReservedIPv4sInVlan takes an inclusive range of ipv4s and produces reserved ipv4s for use in a vlan.
-func makeReservedIPv4sInVlan(vlanName string, begin uint32, end uint32, maximum int) ([]*ufspb.IP, error) {
+func makeReservedIPv4sInVlan(vlanName string, beginIP net.IP, endIP net.IP, maximum int) ([]*ufspb.IP, error) {
+	begin, err := IPv4ToUint32(beginIP)
+	if err != nil {
+		return nil, err
+	}
+	end, err := IPv4ToUint32(endIP)
+	if err != nil {
+		return nil, err
+	}
 	if maximum <= 0 {
 		return nil, errors.New("maximum must be positive")
 	}
@@ -131,14 +160,14 @@ var errStopEarly = errors.New("stop early")
 // makeIPv4sInVlan creates the IP objects in a Vlan that are intended to be created in datastore later.
 func makeIPv4sInVlan(vlanName string, startIP uint32, length int, freeStartIPInt uint32, freeEndIPInt uint32) ([]*ufspb.IP, error) {
 	endIP := startIP + uint32(length) - 1
-	reservedInitialIPs, err := makeReservedIPv4sInVlan(vlanName, startIP, freeStartIPInt-1, MaxPreallocatedVlanSize)
+	reservedInitialIPs, err := makeReservedIPv4sInVlan(vlanName, Uint32ToIP(startIP), Uint32ToIP(freeStartIPInt-1), MaxPreallocatedVlanSize)
 	if err != nil {
 		return nil, errors.Annotate(err, "reserving initial IPs").Err()
 	}
 	var reservedFinalIPs []*ufspb.IP
 	if freeEndIPInt+1 <= endIP {
 		var err error
-		reservedFinalIPs, err = makeReservedIPv4sInVlan(vlanName, freeEndIPInt+1, endIP, MaxPreallocatedVlanSize)
+		reservedFinalIPs, err = makeReservedIPv4sInVlan(vlanName, Uint32ToIP(freeEndIPInt+1), Uint32ToIP(endIP), MaxPreallocatedVlanSize)
 		if err != nil {
 			return nil, errors.Annotate(err, "reserving final IPs").Err()
 		}
