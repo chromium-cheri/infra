@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbf3a99_e5134e50",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-02T04:29:17Z",
+      "side": 1,
+      "message": "ah, is it safe to use clog.Errorf with ctx with logger, after logger closed?\n\nbetter to use log.Warningf instead?",
+      "revId": "6d8c034fc30c65cb2107834f11f79ba8afe0d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
