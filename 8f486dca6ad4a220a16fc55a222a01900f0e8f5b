@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb89f4d6_809d0e79",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-02T19:06:42Z",
+      "side": 1,
+      "message": "I\u0027ll enforce some invariants in a later CL.",
+      "parentUuid": "f64b4e4f_abd6a80e",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 82
+      },
+      "revId": "8f486dca6ad4a220a16fc55a222a01900f0e8f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7751d12_7030cae6",
