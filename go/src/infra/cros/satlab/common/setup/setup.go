@@ -11,7 +11,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
 	"os"
 	"os/exec"
 	"strings"
@@ -19,6 +18,7 @@ import (
 
 	"cloud.google.com/go/storage"
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/option"
 
 	"infra/cros/satlab/common/site"
@@ -43,6 +43,7 @@ var cf = fmt.Sprintf("%s/%s", site.KeyFolder, site.SatlabConfigFilename)
 // StartSetup trigger the setup process for Satlab box
 func (s *Setup) StartSetup(ctx context.Context) error {
 	if err := s.createKeyFolder(ctx); err != nil {
+		logging.Errorf(ctx, "createKeyFolder failed: %v", err)
 		return err
 	}
 
@@ -57,7 +58,7 @@ func (s *Setup) StartSetup(ctx context.Context) error {
 		// just `log` the error message
 		if err != nil {
 			e := s.removeBotoIfExist()
-			log.Printf("remove boto file failed. got an error: %v\n", e)
+			logging.Errorf(ctx, "remove boto file failed. got an error: %v", e)
 		}
 	}()
 
