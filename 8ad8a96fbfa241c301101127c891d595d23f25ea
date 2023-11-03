@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6289fb5e_372c2f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-03T21:14:39Z",
+      "side": 1,
+      "message": "Where is the change?",
+      "revId": "8ad8a96fbfa241c301101127c891d595d23f25ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5a7b07_bd80f296",
+        "filename": "go/src/infra/unifiedfleet/app/util/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-03T21:14:39Z",
+      "side": 1,
+      "message": "\u003e const `maxPreallocatedVlanSize` is unused\n\nPlease fix.",
+      "parentUuid": "92627b7a_061d8190",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "8ad8a96fbfa241c301101127c891d595d23f25ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
