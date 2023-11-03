@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968bce6f_b864ecfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-03T02:44:49Z",
+      "side": 1,
+      "message": "lgtm (+ some other folks who have a more modern eye for this area)",
+      "revId": "feb22502f836d29aa1c9511d5b088284486c5766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51ed833_270d52d8",
+        "filename": "3pp/wasmtime/fetch.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-03T02:44:49Z",
+      "side": 1,
+      "message": "I assume windows would be added later? Otherwise this is not needed I think.",
+      "revId": "feb22502f836d29aa1c9511d5b088284486c5766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
