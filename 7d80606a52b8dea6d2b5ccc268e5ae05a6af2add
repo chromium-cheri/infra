@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44ffd42_c99a7b55",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-03T22:19:08Z",
+      "side": 1,
+      "message": "just logging in log file additionally as well",
+      "parentUuid": "0eb572b2_daa0918d",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "7d80606a52b8dea6d2b5ccc268e5ae05a6af2add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "012c821e_13b234d3",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a0bac4_861c3b5d",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-03T22:19:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "012c821e_13b234d3",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "7d80606a52b8dea6d2b5ccc268e5ae05a6af2add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a12eeab_4d62e2b9",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-03T22:14:20Z",
       "side": 1,
       "message": "Add more wrap.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "7d80606a52b8dea6d2b5ccc268e5ae05a6af2add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb051379_f1df62f3",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-03T22:19:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a12eeab_4d62e2b9",
       "range": {
         "startLine": 106,
         "startChar": 2,
