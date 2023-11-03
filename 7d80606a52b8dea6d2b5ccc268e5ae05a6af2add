@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb572b2_daa0918d",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-11-03T22:14:20Z",
+      "side": 1,
+      "message": "This is not needed already wrapped inside the function",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "7d80606a52b8dea6d2b5ccc268e5ae05a6af2add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012c821e_13b234d3",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-11-03T22:14:20Z",
+      "side": 1,
+      "message": "Add more wrap.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "7d80606a52b8dea6d2b5ccc268e5ae05a6af2add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a12eeab_4d62e2b9",
+        "filename": "go/src/infra/cros/satlab/common/setup/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-11-03T22:14:20Z",
+      "side": 1,
+      "message": "Add more wrap.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "7d80606a52b8dea6d2b5ccc268e5ae05a6af2add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
