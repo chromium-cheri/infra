@@ -33,6 +33,24 @@
       "message": "I assume windows would be added later? Otherwise this is not needed I think.",
       "revId": "feb22502f836d29aa1c9511d5b088284486c5766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15945dd9_ea18ead4",
+        "filename": "3pp/wasmtime/fetch.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-03T15:44:25Z",
+      "side": 1,
+      "message": "This was future-proofing the extension computation a bit, but I don\u0027t expect a need for Windows binaries from our side anytime soon and it can be trivially added when needed. Removed.",
+      "parentUuid": "c51ed833_270d52d8",
+      "revId": "feb22502f836d29aa1c9511d5b088284486c5766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
