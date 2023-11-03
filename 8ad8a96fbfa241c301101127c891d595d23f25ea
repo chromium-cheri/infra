@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50db1ee_14023d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-03T21:16:49Z",
+      "side": 1,
+      "message": "It\u0027s a very small change. I\u0027m just tweaking visibility.\n\nI tried to change this code to use net.IP everywhere and the change ended being kind sprawling and touching a lot of files in UFS so I\u0027m abandoning that approach.",
+      "parentUuid": "6289fb5e_372c2f30",
+      "revId": "8ad8a96fbfa241c301101127c891d595d23f25ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e5a7b07_bd80f296",
