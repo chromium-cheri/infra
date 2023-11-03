@@ -16,6 +16,24 @@
       "message": "Will 10 minutes be sufficient? What is the peak value for waiting for VMs based on recent data?",
       "revId": "796c29d307404522e3d6ca00d3c8478833cb84f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660cb3d9_79a88b1c",
+        "filename": "go/src/infra/vm_leaser/internal/controller/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-11-03T22:23:48Z",
+      "side": 1,
+      "message": "We had one error in the past day on a timeout because we have this current 3-minute timeout implemented in the code. Non-timeout peaks are around 2.5 minutes. After we land this change, we will have a better idea. 10 minutes should be more than sufficient based on when we didn\u0027t have timeouts.",
+      "parentUuid": "555bca8b_b6443ec3",
+      "revId": "796c29d307404522e3d6ca00d3c8478833cb84f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
