@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "980e9600_10f14b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-03T22:41:05Z",
+      "side": 1,
+      "message": "This CL should fix the panic on the nil enum pointer: https://crrev.com/c/5002915",
+      "parentUuid": "d95296a0_b39a58fb",
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1475238_762ac422",
         "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
         "patchSetId": 2
