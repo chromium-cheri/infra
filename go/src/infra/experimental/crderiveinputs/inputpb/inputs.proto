@@ -1,0 +1,50 @@
+// Copyright 2023 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+option go_package = "infra/experimental/crderiveinputs/inputpb";
+
+message ResolvableString {
+  string requested = 1;
+  string resolved = 2;
+  string resolution_source = 3;  // NOTE: This probably needs to be structured
+}
+
+message GitCheckout {
+  string repo = 1;
+  ResolvableString version = 2;
+}
+
+message CIPDPackage {
+  ResolvableString pkg = 1;
+  ResolvableString version = 2;
+}
+
+message VpythonEnv {
+  repeated CIPDPackage wheel = 1;
+}
+
+message DownloadFromGCS {
+
+}
+
+message Sources {
+  string path = 1;
+
+  GitCheckout git = 2;
+  repeated CIPDPackage cipd = 3;
+  repeated DownloadFromGCS gcs = 4;
+  VpythonEnv python_venv = 5;
+}
+
+message Manifest {
+  // System dependencies here extracted from install-build-deps
+
+  // checkout_src_internal
+  // download_remoteexec_cfg (??)
+
+  map<string, Sources> sources = 1;
+}
+
