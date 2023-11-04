@@ -16,6 +16,24 @@
       "message": "is this needed anymore?",
       "revId": "2fd4643ccad57952eccd0428f11135a6621c40bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6127e1_cc2a5ec6",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-04T01:13:54Z",
+      "side": 1,
+      "message": "I think we need to keep this because CLIs use this function to create the UFS using the `auth` flags. If we remove it, some CLIs will no longer be able to modify the `flag`.",
+      "parentUuid": "9d8f3d82_70f771ea",
+      "revId": "2fd4643ccad57952eccd0428f11135a6621c40bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
