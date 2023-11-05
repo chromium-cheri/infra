@@ -1951,6 +1951,7 @@ SPECS.update({
         Universal('pyusb', '1.2.1', pyversions=['py3']),
         Universal('pywinauto', '0.6.8'),
         Universal('rdflib', '6.3.2', pyversions=['py3']),
+        Universal('repairwheel', '0.2.6', pyversions=['py3']),
         Universal('requests', '2.13.0'),
         Universal('requests', '2.21.0'),
         Universal('requests', '2.25.1'),
