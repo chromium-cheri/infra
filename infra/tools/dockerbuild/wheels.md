@@ -8163,6 +8163,20 @@ wheel: <
 
 * *universal*
 
+## **repairwheel-py3**
+
+### 0.2.6
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/repairwheel-py3"
+  version: "version:0.2.6"
+>
+```
+
+
+* *universal*
+
 ## **requests**
 
 ### 2.13.0
