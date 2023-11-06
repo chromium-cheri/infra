@@ -13,6 +13,7 @@ _KNOWN_REPOS = {
     "depot_tools": ("https://chromium.googlesource.com/chromium/tools/depot_tools", "Depot Tools"),
     "fuchsia": ("https://fuchsia.googlesource.com/infra/recipes", "Fuchsia"),
     "infra": ("https://chromium.googlesource.com/infra/infra", "Infra"),
+    "pigweed": ("https://pigweed.googlesource.com/infra/recipes", "Pigweed"),
     "recipe_engine": ("https://chromium.googlesource.com/infra/luci/recipes-py", "Recipe Engine"),
     "skia": ("https://skia.googlesource.com/skia", "Skia"),
     "skiabuildbot": ("https://skia.googlesource.com/buildbot", "Skia Buildbot"),
