@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc166bc_7d49fcb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-06T23:38:46Z",
+      "side": 1,
+      "message": "it is bool without default in proto\nhttps://github.com/bazelbuild/reclient/blob/main/api/proxy/proxy.proto#L170\n\nand go initializes unspecified field to zero value (false for bool), so it won\u0027t change any behavior.\n\nbtw, do we want to configure it in reproxy_config?",
+      "revId": "6b85c1872a2164c9766cc6fde02f4cc079316572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75825b0c_5d42bbcf",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-06T23:38:46Z",
+      "side": 1,
+      "message": "might be better to have a comment linking to the bug?",
+      "revId": "6b85c1872a2164c9766cc6fde02f4cc079316572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
