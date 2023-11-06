@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86916582_c7b5f6a3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_msvc_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-06T08:13:32Z",
+      "side": 0,
+      "message": "Just curious why the previous test case passed and the new test case catches the issue.",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "fe91a63c81ddeec5f2d29516317c7929c2e72e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
