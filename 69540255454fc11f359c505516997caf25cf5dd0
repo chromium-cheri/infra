@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0c9fa5_a1714d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-06T07:58:05Z",
+      "side": 1,
+      "message": "we encountered an error when add a DUT, but added rack/asset is okay\n```\nNo device config for platform \"value: \\\"altas\\\"\"...\n```",
+      "revId": "69540255454fc11f359c505516997caf25cf5dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
