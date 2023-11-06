@@ -475,8 +475,9 @@ func (s *SatlabRpcServiceServer) GetVersionInfo(ctx context.Context, _ *pb.GetVe
 
 func addPoolsToDUT(ctx context.Context, executor executor.IExecCommander, hostname string, pools []string) error {
 	req := dut.UpdateDUT{
-		Pools:    pools,
-		Hostname: hostname,
+		Pools:        pools,
+		Hostname:     hostname,
+		AuthRequired: true,
 	}
 
 	return req.TriggerRun(ctx, executor)
