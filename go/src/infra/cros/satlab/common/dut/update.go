@@ -195,7 +195,8 @@ func (c *UpdateDUT) TriggerRun(ctx context.Context, executor executor.IExecComma
 	args := makeUpdateShivasFlags(c)
 
 	return (&shivas.DUTUpdater{
-		Name:     qualifiedHostname,
-		Executor: executor,
+		Name:         qualifiedHostname,
+		Executor:     executor,
+		AuthRequired: c.AuthRequired,
 	}).Update(ctx, args)
 }
