@@ -665,12 +665,12 @@ func getConnectedDuts(ctx context.Context, executor executor.IExecCommander) ([]
 	// Use rack and satlab id to filter
 	satlabRackFilter := []string{site.MaybePrepend(site.Satlab, satlabID, "rack")}
 	d := dut.GetDUT{
-		Racks:              satlabRackFilter,
-		ServiceAccountPath: site.GetServiceAccountPath(),
+		Racks:        satlabRackFilter,
+		AuthRequired: true,
 	}
 	a := asset.GetAsset{
-		Racks:              satlabRackFilter,
-		ServiceAccountPath: site.GetServiceAccountPath(),
+		Racks:        satlabRackFilter,
+		AuthRequired: true,
 	}
 
 	HostMap, err := dns.ReadHostsToHostMap(ctx, executor)
@@ -900,7 +900,7 @@ func (s *SatlabRpcServiceServer) AddDuts(ctx context.Context, in *pb.AddDutsRequ
 			Board:        d.GetBoard(),
 			Model:        d.GetModel(),
 			AssetType:    "dut",
-			Asset:       site.MaybePrepend(site.Satlab, hostId, uuid.NewString()),
+			Asset:        site.MaybePrepend(site.Satlab, hostId, uuid.NewString()),
 			DeployTags:   []string{"satlab:true"},
 			ServoSerial:  d.GetServoSerial(),
 			AuthRequired: true,

@@ -49,8 +49,9 @@ type GetDUT struct {
 	Rpms []string
 	// Pools Name(s) of a pool to filter by.
 	Pools []string
-	// ServiceAccountPath the path of service account
-	ServiceAccountPath string
+	// AuthRequired is the flag we try to use CLI to authenticate. If it fails, we use
+	// a service account instead.
+	AuthRequired bool
 }
 
 func makeGetDUTShivasFlags(f *GetDUT) Flagmap {
@@ -85,10 +86,6 @@ func makeGetDUTShivasFlags(f *GetDUT) Flagmap {
 	}
 	if f.HostInfoStore {
 		out["host-info-store"] = []string{}
-	}
-
-	if f.ServiceAccountPath != "" {
-		out["service-account-json"] = []string{f.ServiceAccountPath}
 	}
 
 	// Default flags
@@ -126,6 +123,7 @@ func (g *GetDUT) TriggerRun(
 		Commands:       []string{paths.ShivasCLI, "get", "dut"},
 		Flags:          flags,
 		PositionalArgs: names,
+		AuthRequired:   g.AuthRequired,
 	}).ToCommand()
 	command := exec.CommandContext(ctx, args[0], args[1:]...)
 	out, err := executor.Exec(command)

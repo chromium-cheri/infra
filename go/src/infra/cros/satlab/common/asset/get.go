@@ -36,8 +36,9 @@ type GetAsset struct {
 	Models []string
 	// AssetTypes Name(s) of a assettype to filter by.
 	AssetTypes []string
-	// ServiceAccountPath the path of service account
-	ServiceAccountPath string
+	// AuthRequired is the flag we try to use CLI to authenticate. If it fails, we use
+	// a service account instead.
+	AuthRequired bool
 }
 
 func makeGetAssetShivasFlags(in *GetAsset) Flagmap {
@@ -60,9 +61,6 @@ func makeGetAssetShivasFlags(in *GetAsset) Flagmap {
 	if len(in.AssetTypes) != 0 {
 		out["assettype"] = in.AssetTypes
 	}
-	if in.ServiceAccountPath != "" {
-		out["service-account-json"] = []string{in.ServiceAccountPath}
-	}
 	// Default flags
 	out["namespace"] = []string{site.GetNamespace(in.Namespace)}
 	out["json"] = []string{}
@@ -79,7 +77,7 @@ func (g *GetAsset) TriggerRun(
 	args := (&commands.CommandWithFlags{
 		Commands:     []string{paths.ShivasCLI, "get", "asset"},
 		Flags:        flags,
-		AuthRequired: true,
+		AuthRequired: g.AuthRequired,
 	}).ToCommand()
 	command := exec.CommandContext(ctx, args[0], args[1:]...)
 	out, err := executor.Exec(command)
