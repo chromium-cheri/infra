@@ -34,6 +34,24 @@
       "parentUuid": "9d8f3d82_70f771ea",
       "revId": "2fd4643ccad57952eccd0428f11135a6621c40bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3e914e_a3db60fe",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-06T22:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6127e1_cc2a5ec6",
+      "revId": "2fd4643ccad57952eccd0428f11135a6621c40bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
