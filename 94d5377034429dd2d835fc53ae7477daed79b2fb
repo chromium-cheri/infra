@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81bb692_365f0d35",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-06T13:07:32Z",
+      "side": 1,
+      "message": "`depsExpandInputs` changes `Inputs`.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/build/deps.go;l\u003d138-139;drc\u003d07ee1ef7611b296158f480bdb4d6deeb9ed62c6d\n\nIs it intentional that the timing of `fixMissingInputs` changes?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "94d5377034429dd2d835fc53ae7477daed79b2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
