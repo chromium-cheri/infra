@@ -92,6 +92,9 @@ type AddDUT struct {
 	Address string
 	// SkipDNS controls whether to modify the `/etc/dut_hosts/hosts` file on the dns container
 	SkipDNS bool
+	// AuthRequired is the flag we try to use CLI to authenticate. If it fails, we use
+	// a service account instead.
+	AuthRequired bool
 
 	// qualifiedHostname is the hostname with the SatlabID prepended
 	qualifiedHostname string
@@ -260,9 +263,10 @@ func (c *AddDUT) TriggerRun(
 	}
 
 	err = (&shivas.Rack{
-		Name:      c.qualifiedRack,
-		Namespace: c.Namespace,
-		Zone:      c.Zone,
+		Name:         c.qualifiedRack,
+		Namespace:    c.Namespace,
+		Zone:         c.Zone,
+		AuthRequired: c.AuthRequired,
 	}).CheckAndAdd(executor, writer)
 
 	if err != nil && !errors.Is(err, e.RackExist) {
@@ -270,13 +274,14 @@ func (c *AddDUT) TriggerRun(
 	}
 
 	err = (&shivas.Asset{
-		Asset:     c.Asset,
-		Rack:      c.qualifiedRack,
-		Zone:      c.Zone,
-		Model:     c.Model,
-		Board:     c.Board,
-		Namespace: c.Namespace,
-		Type:      c.AssetType,
+		Asset:        c.Asset,
+		Rack:         c.qualifiedRack,
+		Zone:         c.Zone,
+		Model:        c.Model,
+		Board:        c.Board,
+		Namespace:    c.Namespace,
+		Type:         c.AssetType,
+		AuthRequired: c.AuthRequired,
 	}).CheckAndAdd(executor, writer)
 
 	if err != nil && !errors.Is(err, e.AssetExist) {
@@ -284,12 +289,13 @@ func (c *AddDUT) TriggerRun(
 	}
 
 	err = (&shivas.DUT{
-		Namespace:  c.Namespace,
-		Zone:       c.Zone,
-		Name:       c.qualifiedHostname,
-		Rack:       c.qualifiedRack,
-		Servo:      c.qualifiedServo,
-		ShivasArgs: makeAddShivasFlags(c),
+		Namespace:    c.Namespace,
+		Zone:         c.Zone,
+		Name:         c.qualifiedHostname,
+		Rack:         c.qualifiedRack,
+		Servo:        c.qualifiedServo,
+		ShivasArgs:   makeAddShivasFlags(c),
+		AuthRequired: c.AuthRequired,
 	}).CheckAndAdd(executor, writer)
 
 	if err != nil && !errors.Is(err, e.DUTExist) {

@@ -895,14 +895,15 @@ func (s *SatlabRpcServiceServer) AddDuts(ctx context.Context, in *pb.AddDutsRequ
 		// we use this buffer to parse the deploy URL.
 		var buf bytes.Buffer
 		err := (&dut.AddDUT{
-			Hostname:    d.GetHostname(),
-			Address:     d.GetAddress(),
-			Board:       d.GetBoard(),
-			Model:       d.GetModel(),
-			AssetType:   "dut",
+			Hostname:     d.GetHostname(),
+			Address:      d.GetAddress(),
+			Board:        d.GetBoard(),
+			Model:        d.GetModel(),
+			AssetType:    "dut",
 			Asset:       site.MaybePrepend(site.Satlab, hostId, uuid.NewString()),
-			DeployTags:  []string{"satlab:true"},
-			ServoSerial: d.GetServoSerial(),
+			DeployTags:   []string{"satlab:true"},
+			ServoSerial:  d.GetServoSerial(),
+			AuthRequired: true,
 		}).TriggerRun(ctx, s.commandExecutor, &buf)
 
 		if err != nil {
