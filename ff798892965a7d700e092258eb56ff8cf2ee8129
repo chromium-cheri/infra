@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df19ad89_94b57813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-06T07:15:55Z",
+      "side": 1,
+      "message": "I have already fixed my bug. So I can\u0027t reproduce it locally now...\nI think running an infinite loop in handler can reproduce long handler issue.",
+      "parentUuid": "e8d0c0c5_05c95860",
+      "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dab9384_1865f5b9",
         "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
         "patchSetId": 4
