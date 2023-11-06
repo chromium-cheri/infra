@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8d0c0c5_05c95860",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-06T07:10:13Z",
+      "side": 1,
+      "message": "@jwata@google.com does this help for your issue?",
+      "parentUuid": "7d60e20b_84fc2b72",
+      "revId": "ff798892965a7d700e092258eb56ff8cf2ee8129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dab9384_1865f5b9",
         "filename": "go/src/infra/build/siso/build/buildconfig/config.go",
         "patchSetId": 4
