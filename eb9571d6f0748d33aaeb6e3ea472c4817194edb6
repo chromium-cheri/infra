@@ -33,6 +33,24 @@
       "message": "why parse in reverse?",
       "revId": "eb9571d6f0748d33aaeb6e3ea472c4817194edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f785f770_50bef0a0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-06T23:49:31Z",
+      "side": 1,
+      "message": "Usually, the message of `Failed to add DUT` is displayed at the bottom. I think reversing the list and finding it is better than finding it sequentially.",
+      "parentUuid": "99492850_ab510792",
+      "revId": "eb9571d6f0748d33aaeb6e3ea472c4817194edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
