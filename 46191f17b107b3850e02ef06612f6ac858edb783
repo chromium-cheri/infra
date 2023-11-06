@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4cc0a39b_137abc6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-06T08:00:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99ef900_9a67e8f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "46191f17b107b3850e02ef06612f6ac858edb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf759dd4_7aebea0b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1657f843_4f126aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-06T08:00:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d31afb9_8e908c18",
+      "revId": "46191f17b107b3850e02ef06612f6ac858edb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a33555e_08787dad",
@@ -72,6 +114,30 @@
       "writtenOn": "2023-11-06T07:37:45Z",
       "side": 1,
       "message": "Does local execution care about missing inputs?",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "46191f17b107b3850e02ef06612f6ac858edb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c7d291_ce4ad3aa",
+        "filename": "go/src/infra/build/siso/build/run_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-06T08:00:50Z",
+      "side": 1,
+      "message": "no, but it would sneak into deps log, and cause the confirm no-op error.",
+      "parentUuid": "5a33555e_08787dad",
       "range": {
         "startLine": 49,
         "startChar": 8,
