@@ -22,6 +22,30 @@
       },
       "revId": "94d5377034429dd2d835fc53ae7477daed79b2fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092a88ad_d852658f",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-06T23:19:30Z",
+      "side": 1,
+      "message": "yeah, it would be better to remove missing input at the last, even if  depsExpandInputs adds a missing input. \n(that said, depsExpandInputs does nothing for deps\u003dmsvc so no difference for the issue?)",
+      "parentUuid": "a81bb692_365f0d35",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "94d5377034429dd2d835fc53ae7477daed79b2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
