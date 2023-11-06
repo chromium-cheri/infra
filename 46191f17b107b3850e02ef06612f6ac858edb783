@@ -16,6 +16,24 @@
       "message": "ping\n\nneed this to fix build error of https://ci.chromium.org/ui/p/chromium/builders/luci.chromium.ci/win-build-perf-developer",
       "revId": "46191f17b107b3850e02ef06612f6ac858edb783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d31afb9_8e908c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-06T07:31:39Z",
+      "side": 1,
+      "message": "Can we have test for that error?",
+      "parentUuid": "cf759dd4_7aebea0b",
+      "revId": "46191f17b107b3850e02ef06612f6ac858edb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
