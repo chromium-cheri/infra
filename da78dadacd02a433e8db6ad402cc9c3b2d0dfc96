@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597da0f3_e8f95b1d",
+        "filename": "go/src/infra/cros/satlab/common/asset/get.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-06T14:48:47Z",
+      "side": 1,
+      "message": "I think this should always be `true` for `get asset`, `get dut`, ...\n\nThis is not a flag a user would pass, but a statement that \"running `shivas get asset` will require auth\". So we should be setting this for all commands that require a user to be authenticated, not presenting it as an option",
+      "revId": "da78dadacd02a433e8db6ad402cc9c3b2d0dfc96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
