@@ -19,6 +19,9 @@ type DUTUpdater struct {
 	Name string
 	// Executor is a command execuotr
 	Executor executor.IExecCommander
+	// AuthRequired is the flag we try to use CLI to authenticate. If it fails, we use
+	// a service account instead.
+	AuthRequired bool
 }
 
 // Update invokes shivas with the required arguments to update information
@@ -33,8 +36,9 @@ func (u *DUTUpdater) Update(ctx context.Context, args map[string][]string) error
 	flags["name"] = []string{u.Name}
 
 	command_args := (&commands.CommandWithFlags{
-		Commands: []string{paths.ShivasCLI, "update", "dut"},
-		Flags:    flags,
+		Commands:     []string{paths.ShivasCLI, "update", "dut"},
+		Flags:        flags,
+		AuthRequired: u.AuthRequired,
 	}).ToCommand()
 	// We ignore the output here because we don't need any information from
 	// the output now.

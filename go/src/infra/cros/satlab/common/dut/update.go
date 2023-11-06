@@ -65,6 +65,10 @@ type UpdateDUT struct {
 
 	// Namespace for executing the `shivas`
 	Namespace string
+
+	// AuthRequired is the flag we try to use CLI to authenticate. If it fails, we use
+	// a service account instead.
+	AuthRequired bool
 }
 
 type flagmap = map[string][]string
@@ -195,7 +199,8 @@ func (c *UpdateDUT) TriggerRun(ctx context.Context, executor executor.IExecComma
 	args := makeUpdateShivasFlags(c)
 
 	return (&shivas.DUTUpdater{
-		Name:     qualifiedHostname,
-		Executor: executor,
+		Name:         qualifiedHostname,
+		Executor:     executor,
+		AuthRequired: c.AuthRequired,
 	}).Update(ctx, args)
 }
