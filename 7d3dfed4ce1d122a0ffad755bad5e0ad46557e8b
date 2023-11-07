@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22feeb1b_5a7896c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T02:53:52Z",
+      "side": 1,
+      "message": "I already confirmed that EnableAtomicDownlaods is the root cause for Windows build regression. https://crbug.com/1492571#c41 \nI will hold this CL until the issue is fixed.",
+      "revId": "7d3dfed4ce1d122a0ffad755bad5e0ad46557e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
