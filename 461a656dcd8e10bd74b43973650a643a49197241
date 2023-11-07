@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a158f0_2c9386b9",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-07T00:08:50Z",
+      "side": 1,
+      "message": "can we use cros_run_command for this exec?",
+      "range": {
+        "startLine": 216,
+        "startChar": 15,
+        "endLine": 216,
+        "endChar": 37
+      },
+      "revId": "461a656dcd8e10bd74b43973650a643a49197241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf34cadb_07fa107b",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-07T00:08:50Z",
+      "side": 1,
+      "message": "probably this action is not critical and can eb set as allowed to fail?",
+      "revId": "461a656dcd8e10bd74b43973650a643a49197241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80529a65_50829ce0",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-07T00:08:50Z",
+      "side": 1,
+      "message": "probably this action is not critical and can eb set as allowed to fail?",
+      "revId": "461a656dcd8e10bd74b43973650a643a49197241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
