@@ -265,6 +265,30 @@
       },
       "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c79f38_997df7c0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-07T03:04:20Z",
+      "side": 1,
+      "message": "See go/review-pushback#later. If you don\u0027t follow that, I can wait until when you follow the guideline.",
+      "parentUuid": "5d8c26dd_b1d54b0d",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 6,
+        "endChar": 70
+      },
+      "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
