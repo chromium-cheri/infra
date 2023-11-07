@@ -34,6 +34,24 @@
       "parentUuid": "86b4ca76_006b5e6d",
       "revId": "3ff3c1211bdb06858f0ff47e12827a137f3d0d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71890671_55f96d15",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-07T19:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f119fd33_1a30bc13",
+      "revId": "3ff3c1211bdb06858f0ff47e12827a137f3d0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
