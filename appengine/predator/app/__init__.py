@@ -43,3 +43,5 @@ if not os.environ.get('APPLICATION_ID'):  # pragma: no branch.
   # This hack is because the appengine_config.py is loaded by the testing setup
   # only if it is in the root directory appengine/predator.
   from . import appengine_config  # Unused Variable pylint: disable=W0612, W0403
+
+  # This line is a trivial change to the file.
