@@ -34,6 +34,24 @@
       "parentUuid": "5f1a04e9_ebd94b65",
       "revId": "947ec4a1b2039fa1e6132caaa75e7dc665f8161b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee023e7_a275e84a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery_sfp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-07T20:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681f46f7_9962dd7c",
+      "revId": "947ec4a1b2039fa1e6132caaa75e7dc665f8161b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
