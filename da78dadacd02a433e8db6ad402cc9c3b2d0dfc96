@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5b340d_90336bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-07T00:02:46Z",
+      "side": 1,
+      "message": "We tried to run `satlab get dut \u003chostname\u003e`\nHere is the result\n```\n[\n    {\n        \"name\": \"satlab-0wgtfqin20158003-servo106\",\n        \"hostname\": \"satlab-0wgtfqin20158003-servo106\",\n        \"Lse\": {\n            \"ChromeosMachineLse\": {\n                \"ChromeosLse\": {\n                    \"DeviceLse\": {\n                        \"Device\": {\n                            \"Dut\": {\n                                \"hostname\": \"satlab-0wgtfqin20158003-servo106\",\n                                \"peripherals\": {\n                                    \"servo\": {\n                                        \"servo_hostname\": \"satlab-0wgtfqin20158003-servo106-docker_servod\",\n                                        \"servo_port\": 9999,\n                                        \"servo_serial\": \"SERVOV4P1-S-2103240960\",\n                                        \"docker_container_name\": \"satlab-0wgtfqin20158003-servo106-docker_servod\"\n                                    },\n                                    \"chameleon\": {},\n                                    \"audio\": {},\n                                    \"wifi\": {},\n                                    \"touch\": {},\n                                    \"camerabox_info\": {}\n                                },\n                                \"pools\": [\n                                    \"love-satlab\"\n                                ]\n                            }\n                        }\n                    }\n                }\n            }\n        },\n        \"machines\": [\n            \"servo106106\"\n        ],\n        \"update_time\": {\n            \"seconds\": 1699255623,\n            \"nanos\": 771283457\n        },\n        \"rack\": \"satlab-0wgtfqin20158003-rack\",\n        \"zone\": \"ZONE_SFP_6\",\n        \"resource_state\": 1,\n        \"realm\": \"chromeos:ufs/sfp_6\"\n    }\n]\n```",
+      "parentUuid": "c2554b0e_a1822b45",
+      "revId": "da78dadacd02a433e8db6ad402cc9c3b2d0dfc96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597da0f3_e8f95b1d",
