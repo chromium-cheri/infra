@@ -266,6 +266,10 @@ func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout, reclientT
 			LogEnvironment: false,
 			// Necessary for metadata such as digests to be returned.
 			IncludeActionLog: true,
+			// TODO: b/301066264 - Experiment to see if this resolves Windows build regression.
+			// This option is effective after reclient 0.119. So, it won't change Siso prod
+			// builds, yet.
+			EnableAtomicDownloads: false,
 		},
 		// b/297458470: Do not apply cmd.ToolInputs because Reproxy adds
 		// the directories of ToolchainInputs to PATH and it may cause
