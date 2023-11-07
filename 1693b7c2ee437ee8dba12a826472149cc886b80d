@@ -313,6 +313,30 @@
       },
       "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0219137f_a94e160d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T03:25:22Z",
+      "side": 1,
+      "message": "This issue doesn\u0027t change the maintainability and doesn\u0027t bring complexity. \nSo I don\u0027t think it\u0027s a hard blocker for this CL to be landed. \n\nRenaming the script should be done in a separate CL that fixes other places for consistency.",
+      "parentUuid": "9dd76b31_390861d4",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 6,
+        "endChar": 70
+      },
+      "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
