@@ -34,6 +34,24 @@
       "parentUuid": "6b0e8b09_780a55a7",
       "revId": "eefc91e6159eed66c818ac3643930fdb9af40693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7040c2_3cc14fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-07T00:23:57Z",
+      "side": 1,
+      "message": "We tried to run `satlab run -test rlz_CheckPing.should_send_rlz_ping_missing -board hatch -model jinlon  -milestone 120 -build 15663.0.0 -pool satlab-0wgtfqin20158003`\n\n```\nArtifacts staged to chromeos-moblab-cienet/hatch-release/R120-15663.0.0\n\n-- BUILD LINK --\nhttps://ci.chromium.org/ui/b/8765131106573775665\n```",
+      "parentUuid": "0f775b72_6c825c24",
+      "revId": "eefc91e6159eed66c818ac3643930fdb9af40693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
