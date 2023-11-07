@@ -25,11 +25,12 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
-const ufsDatasetName = "ufs"
 const pageSize = 500
 
 func dumpChangeEventHelper(ctx context.Context, bqClient *bigquery.Client) error {
-	uploader := bqlib.InitBQUploaderWithClient(ctx, bqClient, ufsDatasetName, "change_events")
+	ns := util.GetNamespaceFromCtx(ctx)
+	dataset := DatastoreNamespaceToBigQueryDataset[ns]
+	uploader := bqlib.InitBQUploaderWithClient(ctx, bqClient, dataset, "change_events")
 	changes, err := history.GetAllChangeEventEntities(ctx)
 	if err != nil {
 		return errors.Annotate(err, "get all change events' entities").Err()
