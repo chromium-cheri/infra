@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5912fd4_40ce71ee",
+        "filename": "go/src/infra/cros/satlab/common/dut/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-07T14:35:47Z",
+      "side": 1,
+      "message": "same comment as before, this should always be set - this shouldnt be an option at this level",
+      "revId": "69540255454fc11f359c505516997caf25cf5dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77ced7c7_1bf52edb",
         "filename": "go/src/infra/cros/satlab/common/dut/add.go",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "writtenOn": "2023-11-07T08:48:58Z",
       "side": 1,
       "message": "Sorry for asking so late - but could this come from context/session rather than having to be added everywhere?",
+      "revId": "69540255454fc11f359c505516997caf25cf5dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34dce13_d938738c",
+        "filename": "go/src/infra/cros/satlab/common/dut/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-07T14:35:47Z",
+      "side": 1,
+      "message": "yes- we should just have to set it at the `commands.CommandWithFlags` level- ie saying \"when you run `shivas get dut...` this will need auth\". it should be able to be refactored into a simpler change",
+      "parentUuid": "77ced7c7_1bf52edb",
       "revId": "69540255454fc11f359c505516997caf25cf5dd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
