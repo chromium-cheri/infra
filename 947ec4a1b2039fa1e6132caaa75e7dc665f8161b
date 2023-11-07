@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1a04e9_ebd94b65",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery_sfp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-07T20:32:56Z",
+      "side": 1,
+      "message": "@elijahtrexler@google.com What should we call this dataset for satlab? I think this includes satlab for partner devices, but I\u0027m not certain.",
+      "revId": "947ec4a1b2039fa1e6132caaa75e7dc665f8161b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
