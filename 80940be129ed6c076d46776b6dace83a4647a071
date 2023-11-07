@@ -45,6 +45,30 @@
       },
       "revId": "80940be129ed6c076d46776b6dace83a4647a071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf7378f_38c47129",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T05:18:08Z",
+      "side": 1,
+      "message": "Removing them breaks some tests.",
+      "parentUuid": "0c279719_2f3a10c7",
+      "range": {
+        "startLine": 6,
+        "startChar": 39,
+        "endLine": 6,
+        "endChar": 77
+      },
+      "revId": "80940be129ed6c076d46776b6dace83a4647a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
