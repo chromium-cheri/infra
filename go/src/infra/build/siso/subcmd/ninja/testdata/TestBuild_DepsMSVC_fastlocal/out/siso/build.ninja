@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 rule cxx
-   command = python3 ../../third_party/llvm-build/Release+Asserts/bin/clang-cl.py /showIncludes:user /TP ${in} /Fo${out}
+   command = python3 ../../clang-cl.py /showIncludes:user /TP ${in} /Fo${out}
    deps = msvc
 
 build foo.o: cxx ../../base/foo.cc
