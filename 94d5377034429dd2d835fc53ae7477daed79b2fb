@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "354a0831_9e9bcabc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-07T01:24:57Z",
+      "side": 1,
+      "message": "Can we have test for this case?",
+      "revId": "94d5377034429dd2d835fc53ae7477daed79b2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a81bb692_365f0d35",
         "filename": "go/src/infra/build/siso/build/exec_local.go",
         "patchSetId": 1
