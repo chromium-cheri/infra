@@ -16,6 +16,24 @@
       "message": "as final sanity can you run `satlab delete duts` with Satlab CLI built on this?",
       "revId": "1c7a12ba63625762edc534c85982a08e05f823b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b83b2ad_0825cd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-07T00:04:14Z",
+      "side": 1,
+      "message": "We tried to run `satlab delete dut \u003chostname\u003e`\n```\n{\n\t\"name\":  \"satlab-0wgtfqin20158003-servo106\",\n\t\"machineLsePrototype\":  \"\",\n\t\"hostname\":  \"satlab-0wgtfqin20158003-servo106\",\n\t...\n}\nSuccessfully deleted DUT(s):\n[satlab-0wgtfqin20158003-servo106]\n\nFailed to delete DUT(s):\n[]\n```",
+      "parentUuid": "c8603752_b929deb6",
+      "revId": "1c7a12ba63625762edc534c85982a08e05f823b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
