@@ -337,6 +337,30 @@
       },
       "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8ba381_a7efff62",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-07T04:36:26Z",
+      "side": 1,
+      "message": "\u003e This issue doesn\u0027t change the maintainability and doesn\u0027t bring complexity.\n\nI don\u0027t agree with this. Also I think allowing to submit this CL as-is doesn\u0027t follow http://shortn/_T663Df5uar.\n\nAnyone can do cleanup of submitted test case later and I agree that might be good start task to work for siso, but I still think new test should have only necessary complexity before it is submitted.",
+      "parentUuid": "0219137f_a94e160d",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 6,
+        "endChar": 70
+      },
+      "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
