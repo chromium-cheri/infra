@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "714f7ce3_67ebb892",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T06:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2871c115_82ff7c5b",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "80940be129ed6c076d46776b6dace83a4647a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada286f2_e7fcceff",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Why the test was broken by that?\nOr do you want to me to investigate that?",
       "parentUuid": "5bf7378f_38c47129",
+      "range": {
+        "startLine": 6,
+        "startChar": 39,
+        "endLine": 6,
+        "endChar": 77
+      },
+      "revId": "80940be129ed6c076d46776b6dace83a4647a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de714c59_93aacf03",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T06:36:13Z",
+      "side": 1,
+      "message": "I guess it\u0027s related to msvc related handling. e.g. toolsupport/msvcutil or build/deps_msvc.go \n\n\u003e Or do you want to me to investigate that?\n\nYeah, that would be helpful and a good startup task!",
+      "parentUuid": "87c9d32c_e642d549",
       "range": {
         "startLine": 6,
         "startChar": 39,
