@@ -265,7 +265,8 @@ func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout, reclientT
 			},
 			LogEnvironment: false,
 			// Necessary for metadata such as digests to be returned.
-			IncludeActionLog: true,
+			IncludeActionLog:      true,
+			EnableAtomicDownloads: cmd.REProxyConfig.EnableAtomicDownloads,
 		},
 		// b/297458470: Do not apply cmd.ToolInputs because Reproxy adds
 		// the directories of ToolchainInputs to PATH and it may cause
