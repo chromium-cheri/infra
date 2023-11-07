@@ -289,6 +289,30 @@
       },
       "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd76b31_390861d4",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-07T03:15:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s good to do everything by myself from yesterday\u0027s retrospective discussion.\n\nI think it\u0027s good chance for you to be familiar with siso code base\nas you know what to be doone here well.",
+      "parentUuid": "06c79f38_997df7c0",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 6,
+        "endChar": 70
+      },
+      "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
