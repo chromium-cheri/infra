@@ -9,11 +9,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"html/template"
+	"io"
 	"net/http"
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -60,13 +62,36 @@ type SOMHandlers struct {
 	CloudProject string
 }
 
+func tryBuganizer(ctx context.Context) error {
+	logging.Debugf(ctx, "Trying a buganizer call...")
+	buganizerTransport, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes("https://www.googleapis.com/auth/buganizer"))
+	if err != nil {
+		return errors.Annotate(err, "creating buganizer transport").Err()
+	}
+	buganizerClient := &http.Client{Transport: buganizerTransport}
+	url := "https://issuetracker.googleapis.com/$discovery/rest?version=v1&labels=GOOGLE_PUBLIC"
+	response, err := buganizerClient.Get(url)
+	if err != nil {
+		return errors.Annotate(err, "buganizer GET call").Err()
+	}
+	defer response.Body.Close()
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		return errors.Annotate(err, "reading buganizer response body").Err()
+	}
+	logging.Debugf(ctx, "buganizer response %d:\n%s\n\n", response.StatusCode, string(body))
+	return nil
+}
+
 func (s *SOMHandlers) indexPage(ctx *router.Context) {
 	c, w, r, p := ctx.Request.Context(), ctx.Writer, ctx.Request, ctx.Request.URL.Path
 	if p == "/" {
 		http.Redirect(w, r, "/chromium", http.StatusFound)
 		return
 	}
-
+	if err := tryBuganizer(c); err != nil {
+		logging.Errorf(c, "error trying buganizer: %s", err.Error())
+	}
 	user := auth.CurrentIdentity(c)
 
 	if user.Kind() == identity.Anonymous {
