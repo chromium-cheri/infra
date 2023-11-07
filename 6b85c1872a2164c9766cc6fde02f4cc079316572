@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51c2e5bb_9402afa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T00:50:13Z",
+      "side": 1,
+      "message": "I was wrong. Siso needs to handle Rewrapper options explicitly.\n\n\u003e btw, do we want to configure it in reproxy_config?\n\nThat\u0027s a good idea. I updated the CL.\n\n\u003e it is bool without default in proto\n\u003e https://github.com/bazelbuild/reclient/blob/main/api/proxy/proxy.proto#L170\n\u003e and go initializes unspecified field to zero value (false for bool), so it won\u0027t change any behavior.\n\nYeah, I realized that. This is just to make sure setting the value explicitly.\nIf that doesn\u0027t work, I will try `true` instead.\n\nPTAL",
+      "parentUuid": "6e6519a5_f9489f76",
+      "revId": "6b85c1872a2164c9766cc6fde02f4cc079316572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75825b0c_5d42bbcf",
         "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
         "patchSetId": 4
@@ -49,6 +67,24 @@
       "writtenOn": "2023-11-06T23:38:46Z",
       "side": 1,
       "message": "might be better to have a comment linking to the bug?",
+      "revId": "6b85c1872a2164c9766cc6fde02f4cc079316572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c743b0a_d8750c5d",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T00:50:13Z",
+      "side": 1,
+      "message": "I added `REProxyConfig.EnableAtomicDownloads` instead of hardcoding it. So, an extra comment isn\u0027t necessary.",
+      "parentUuid": "75825b0c_5d42bbcf",
       "revId": "6b85c1872a2164c9766cc6fde02f4cc079316572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
