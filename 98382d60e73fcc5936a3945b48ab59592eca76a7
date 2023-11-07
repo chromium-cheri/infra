@@ -16,6 +16,24 @@
       "message": "update the CL description?",
       "revId": "98382d60e73fcc5936a3945b48ab59592eca76a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96325bb_f79c910d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T01:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fe939c_20a46128",
+      "revId": "98382d60e73fcc5936a3945b48ab59592eca76a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
