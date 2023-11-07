@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b4ca76_006b5e6d",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-07T18:26:02Z",
+      "side": 1,
+      "message": "why not (without the cwd context)\n\n```\napi.step(\u0027predator python tests\u0027, [\u0027vpython3\u0027, checkout.path.join(\u0027infra\u0027, \u0027appengine\u0027, \u0027predator\u0027, \u0027app\u0027, \u0027tset.py\u0027)\n```\n\nIf the cwd is needed for the test (hopefully not!) then the current structure isn\u0027t really gonna do it, right?",
+      "revId": "3ff3c1211bdb06858f0ff47e12827a137f3d0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
