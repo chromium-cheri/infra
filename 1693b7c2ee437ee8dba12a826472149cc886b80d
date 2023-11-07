@@ -361,6 +361,30 @@
       },
       "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2f1f8b_5438f039",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_DepsMSVC_fastlocal/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T04:53:20Z",
+      "side": 1,
+      "message": "I made https://crrev.com/c/5007659 as a followup.\n\n\u003e  I still think new test should have only necessary complexity before it is submitted.\n\nWhen there are different opinions, it\u0027s not so efficient to convince only with text based discussions.\nIt would be easier to just make a CL to demonstrate your suggestion.\n\nIt\u0027s either \n1) Make a CL to fix the existing code.\n2) Ask the code owner to fix the style after rebasing it.\n\nOr \n\n1) Make a CL as a followup. \n\n\nOf course, it depends on the amount of required work. \nSometimes, filing a cleanup bug would be an option.\n\nFor this specific case, preparing CL is easier to converge the discussion.",
+      "parentUuid": "7b8ba381_a7efff62",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 6,
+        "endChar": 70
+      },
+      "revId": "1693b7c2ee437ee8dba12a826472149cc886b80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
