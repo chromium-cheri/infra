@@ -265,7 +265,7 @@ func (c *AddDUT) TriggerRun(
 		Zone:      c.Zone,
 	}).CheckAndAdd(executor, writer)
 
-	if err != nil && !errors.Is(err, e.RackExist) {
+	if err != nil {
 		return err
 	}
 
@@ -279,7 +279,7 @@ func (c *AddDUT) TriggerRun(
 		Type:      c.AssetType,
 	}).CheckAndAdd(executor, writer)
 
-	if err != nil && !errors.Is(err, e.AssetExist) {
+	if err != nil {
 		return err
 	}
 
@@ -292,11 +292,7 @@ func (c *AddDUT) TriggerRun(
 		ShivasArgs: makeAddShivasFlags(c),
 	}).CheckAndAdd(executor, writer)
 
-	if err != nil && !errors.Is(err, e.DUTExist) {
-		return err
-	}
-
-	return nil
+	return err
 }
 
 // MakeShivasFlags takes an add DUT command and serializes its flags in such

@@ -14,6 +14,7 @@ import (
 	"infra/cros/satlab/common/commands"
 	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/site"
+	e "infra/cros/satlab/common/utils/errors"
 	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/common/utils/misc"
 )
@@ -39,9 +40,8 @@ func (d *DUT) CheckAndAdd(executor executor.IExecCommander, w io.Writer) error {
 		return d.add(executor, w)
 	} else {
 		fmt.Fprintf(w, "DUT already added\n\n")
+		return e.DUTExist
 	}
-
-	return nil
 }
 
 // Check checks for the existnce of a UFS DUT.
