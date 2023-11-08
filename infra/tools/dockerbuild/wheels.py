@@ -439,6 +439,21 @@ SPECS.update({
             ],
         ),
         SourceOrPrebuilt(
+            'cryptography',
+            '41.0.5',
+            pyversions=['py3'],
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools >= 62.4',
+                    'wheel',
+                    'setuptools-rust >= 1.7.0',
+                ],
+                local=[
+                    _CFFI_DEPENDENCY,
+                ],
+            ),
+        ),
+        SourceOrPrebuilt(
             'debugpy',
             '1.5.1',
             only_plat=[
