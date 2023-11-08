@@ -39,7 +39,6 @@ func (a *Asset) CheckAndAdd(executor executor.IExecCommander, w io.Writer) error
 	} else {
 		fmt.Fprintf(w, "Asset already added\n\n")
 	}
-
 	return nil
 }
 
