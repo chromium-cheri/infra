@@ -32,11 +32,25 @@ luci.cq_group(
     retry_config = cq.RETRY_TRANSIENT_FAILURES,
     user_limits = [
         cq.user_limit(
-            name = "cv-admins-limit",
-            groups = ["service-luci-change-verifier-admins"],
+            name = "chromium-infra-emergency-quota",
+            groups = ["chromium-infra-emergency-quota"],
+            run = cq.run_limits(max_active = None),
+        ),
+        cq.user_limit(
+            name = "luci-cv-quota-dogfooders",
+            groups = ["luci-cv-quota-dogfooders"],
             run = cq.run_limits(max_active = 5),
         ),
+        cq.user_limit(
+            name = "googlers",
+            groups = ["googlers"],
+            run = cq.run_limits(max_active = 50),
+        ),
     ],
+    user_limit_default = cq.user_limit(
+        name = "default-limit",
+        run = cq.run_limits(max_active = 20),
+    ),
 )
 
 # Presubmit trybots.
