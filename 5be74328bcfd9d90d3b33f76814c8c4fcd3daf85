@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc064ac_acc9c3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T16:13:42Z",
+      "side": 1,
+      "message": "LGTM % question.",
+      "revId": "5be74328bcfd9d90d3b33f76814c8c4fcd3daf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8149fcfc_599ac3d7",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T16:13:42Z",
+      "side": 1,
+      "message": "where do we use it?",
+      "revId": "5be74328bcfd9d90d3b33f76814c8c4fcd3daf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
