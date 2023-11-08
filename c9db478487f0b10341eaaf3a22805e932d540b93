@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414a38a1_32a71fb9",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-08T23:44:55Z",
+      "side": 1,
+      "message": "let\u0027s do 3. with 10 I think it would be hard for us to hit the quota rejection. With 3, I might be able to try that.",
+      "range": {
+        "startLine": 68,
+        "startChar": 49,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "c9db478487f0b10341eaaf3a22805e932d540b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
