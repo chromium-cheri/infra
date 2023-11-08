@@ -88,6 +88,24 @@
       "parentUuid": "8f636927_3f601396",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f6a4d2_9b2bbd48",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-08T21:36:46Z",
+      "side": 1,
+      "message": "Thanks!\n\nExample are:\n* fizz-labstation-release/R114-15437.61.0\n* guado_labstation-release/R114-15437.61.0\n* brask-labstation-release/R114-15437.61.0\n\nConsider we also have tryjob/staging type of build, maybe look into keyword `labstation` existence in build string?",
+      "parentUuid": "68cae19b_da732689",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
