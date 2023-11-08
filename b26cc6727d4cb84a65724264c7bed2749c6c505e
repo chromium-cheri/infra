@@ -110,6 +110,30 @@
       },
       "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58acc45c_acbf38e6",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-08T05:13:41Z",
+      "side": 1,
+      "message": "But the group admin is `adminstrators` which means to change the group member it would also require filing a ticket. so it\u0027s the same effort as creating a new group but this time, you can request to make `mdb/chrome-ops-source` the owner so that you can adjust the group membership freely.",
+      "parentUuid": "e7e71834_4640e025",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
