@@ -23,6 +23,8 @@ func init() {
 	execs.Register("carrier_not_in", carrierNotInExec)
 	execs.Register("cros_audit_cellular_modem", auditCellularModemExec)
 	execs.Register("cros_update_cellular_modem_labels", updateCellularModemLabelsExec)
+	execs.Register("cros_update_cellular_sim_labels", updateCellularSIMLabelsExec)
+	execs.Register("cros_has_only_one_esim_profile", hasOnlyOneSIMProfileExec)
 	execs.Register("cros_audit_cellular_connection", auditCellularConnectionExec)
 	execs.Register("cros_has_mmcli", hasModemManagerCLIExec)
 	execs.Register("cros_has_modemmanager_job", hasModemManagerJobExec)
@@ -263,6 +265,109 @@ func updateCellularModemLabelsExec(ctx context.Context, info *execs.ExecInfo) er
 	c.ModelVariant = variant
 	c.ModemInfo.Imei = modemInfo.GetImei()
 	return nil
+}
+
+// Ensures that the SIM labels only contain references to at most one profile.
+func hasOnlyOneSIMProfileExec(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("audit cellular sim labels: cellular data is not present in dut info").Err()
+	}
+
+	// It is possible that some SIMs have more than one profile installed on them.
+	// If this happens, then we should fail and require the SIM labels to be manually
+	// added or wiped first. As updating these would require activating/deactivating
+	// SIM profiles, which could have unintended consequences if there is an inactive
+	// profile installed on the DUT.
+	for _, s := range c.SimInfos {
+		if len(s.ProfileInfos) > 1 {
+			return errors.Reason("audit cellular sim labels: expected <= 1 profiles for each SIM, got %d", len(s.ProfileInfos)).Err()
+		}
+	}
+	return nil
+}
+
+func updateCellularSIMLabelsExec(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("audit cellular sim labels: cellular data is not present in dut info").Err()
+	}
+
+	// Fetch available SIMs on device, if we fail to fetch any required information for a SIM then
+	// we should fail without updataing as we would still want to know which SIM are not being properly
+	// populated.
+	SimInfos, err := cellular.GetAllSIMInfo(ctx, info.DefaultRunner())
+	if err != nil {
+		return errors.Annotate(err, "audit cellular sim labels: failed to query sim info").Err()
+	}
+
+	seen := make(map[int32]bool)
+	for _, s := range SimInfos {
+		seen[s.SlotID()] = true
+		si := &tlw.Cellular_SIMInfo{
+			SlotId: s.SlotID(),
+			Type:   s.Type(),
+			Eid:    s.EID(),
+			ProfileInfos: []*tlw.Cellular_SIMProfileInfo{
+				{
+					Iccid:       s.ICCID(),
+					CarrierName: s.CarrierName(),
+					OwnNumber:   s.OwnNumber(),
+				},
+			},
+		}
+		createOrUpdateSIMInfo(c, si)
+	}
+
+	// Check that we are not failing to detect any previously detected SIMs, if
+	// we are, then fail the action after updating the SIMs that we did manage to detect.
+	// We don't want to clear the missing SIMs since it may be helpful to know which SIMs
+	// we are failing to find.
+	for _, s := range c.SimInfos {
+		if !seen[s.SlotId] {
+			return errors.Reason("audit cellular sim labels: failed to find info for SIM in slot: %d", s.SlotId).Err()
+		}
+	}
+
+	return nil
+}
+
+// createOrUpdateSIMInfo will update an existing SimInfos if found or append a new one
+func createOrUpdateSIMInfo(c *tlw.Cellular, newSI *tlw.Cellular_SIMInfo) {
+	for _, oldSI := range c.SimInfos {
+		// If the slot matches, then update since a new SIM card may have been inserted
+		// into the slot.
+		if oldSI.SlotId != newSI.SlotId {
+			continue
+		}
+
+		oldSI.Type = newSI.Type
+		oldSI.Eid = newSI.Eid
+
+		// Technically it's possible that old SimInfo has no profiles.
+		var oldProfile *tlw.Cellular_SIMProfileInfo
+		if len(oldSI.ProfileInfos) > 0 {
+			oldProfile = oldSI.ProfileInfos[0]
+		} else {
+			oldProfile = &tlw.Cellular_SIMProfileInfo{}
+			oldSI.ProfileInfos = append(oldSI.ProfileInfos, oldProfile)
+		}
+
+		// newSI always has exactly 1 profile since we just created it.
+		newProfile := newSI.ProfileInfos[0]
+		oldProfile.Iccid = newProfile.Iccid
+		oldProfile.CarrierName = newProfile.CarrierName
+
+		// OwnNumber may not be available from the DUT directly, and may instead
+		// have been added directly to swarming via shivas, so don't overwrite it if it's missing.
+		if newProfile.OwnNumber != "" {
+			oldProfile.OwnNumber = newProfile.OwnNumber
+		}
+		return
+	}
+
+	// No matching slot found, just append.
+	c.SimInfos = append(c.SimInfos, newSI)
 }
 
 // auditCellularModem will validate cellular modem hardware state.
