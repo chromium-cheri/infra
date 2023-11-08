@@ -34,6 +34,24 @@
       "parentUuid": "690bbc97_44aec3be",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50818127_151c4d86",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-11-08T20:05:34Z",
+      "side": 1,
+      "message": "Labstations get provisioned using these flows? (It should have only been intended for DUTs - per DLC bits/lacros/etc)\n\nProvision should fail if it\u0027s not KVM enabled.\n\nAutorepair should also add a step to check this and do a cold reset (would you be able to add that in as well?)",
+      "parentUuid": "c40f728c_72e3d9ca",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
