@@ -193,6 +193,33 @@ _CFFI_DEPENDENCY = SourceOrPrebuilt(
     packaged=(),
 )
 
+
+# This definition is needed both at the top level and for dependencies.
+def _CffiTppLibs(w):
+  if w.plat.name.startswith('linux-arm'):
+
+    def SetupEnv(install_dir, env):
+      env['CFFI_LIBFFI'] = install_dir
+
+    return [
+        TppLib(
+            'infra/3pp/static_libs/libffi',
+            'version:2@3.2.1.chromium.4',
+            setup_cb=SetupEnv)
+    ]
+  return []
+
+
+_CFFI_WHEEL = SourceOrPrebuilt(
+    'cffi',
+    '1.15.1',
+    packaged=(),
+    pyversions=['py2', 'py3'],
+    patches=('libffi',),
+    tpp_libs_cb=_CffiTppLibs,
+    patch_version='chromium.2',
+)
+
 _NUMPY_DEPENDENCY = SPECS['numpy-1.2x.supported.2']
 
 # lxml doesn't emmbed dependencies in the repo. Instead it downloads
@@ -226,9 +253,9 @@ def _GrpcEnv(w):
   return env
 
 
-def _NumPyTppLibs():
+def _NumPyTppLibs(w):
   # Bring in openblas only on mac.
-  if sys.platform == 'darwin':
+  if w.plat.name.startswith('mac'):
 
     def _NumPySetup(pkg_dir, extra_env):
       extra_env['OPENBLAS'] = pkg_dir
@@ -302,7 +329,7 @@ SPECS.update({
             packaged=(),
             pyversions=['py3'],
             patch_version='chromium.1',
-            tpp_libs=[
+            tpp_libs_cb=lambda w: [
                 TppLib('infra/3pp/static_libs/openssl',
                        'version:2@1.1.1t.chromium.2')
             ],
@@ -313,7 +340,7 @@ SPECS.update({
             packaged=(),
             pyversions=['py3'],
             patch_version='chromium.1',
-            tpp_libs=[
+            tpp_libs_cb=lambda w: [
                 TppLib('infra/3pp/static_libs/openssl',
                        'version:2@1.1.1t.chromium.2')
             ],
@@ -359,12 +386,7 @@ SPECS.update({
             pyversions=['py2', 'py3'],
             skip_plat=build_platform.ALL_PY311,
         ),
-        SourceOrPrebuilt(
-            'cffi',
-            '1.15.1',
-            packaged=(),
-            pyversions=['py2', 'py3'],
-        ),
+        _CFFI_WHEEL,
         SourceOrPrebuilt(
             'coverage',
             '5.5',
@@ -425,15 +447,9 @@ SPECS.update({
                     'setuptools >= 40.6.0',
                     'wheel',
                 ],
-                local=[
-                    SourceOrPrebuilt(
-                        'cffi',
-                        '1.15.1',
-                        packaged=(),
-                    ),
-                ],
+                local=[_CFFI_WHEEL],
             ),
-            tpp_libs=[
+            tpp_libs_cb=lambda w: [
                 TppLib('infra/3pp/static_libs/openssl',
                        'version:2@1.1.1t.chromium.2')
             ],
@@ -743,13 +759,15 @@ SPECS.update({
                 'manylinux-x64-py3.8',
                 'manylinux-x64-py3.11',
             ],
-            tpp_libs=[TppLib('infra/3pp/static_libs/yajl', 'version:2@2.1.0')],
+            tpp_libs_cb=lambda w:
+            [TppLib('infra/3pp/static_libs/yajl', 'version:2@2.1.0')],
         ),
         SourceOrPrebuilt(
             'ijson',
             '3.2.3',
             pyversions=['py3'],
-            tpp_libs=[TppLib('infra/3pp/static_libs/yajl', 'version:2@2.1.0')],
+            tpp_libs_cb=lambda w:
+            [TppLib('infra/3pp/static_libs/yajl', 'version:2@2.1.0')],
         ),
         SourceOrPrebuilt(
             'lazy-object-proxy',
@@ -794,7 +812,7 @@ SPECS.update({
             only_plat=[
                 'manylinux-x64-py3.8', 'mac-x64-py3.8', 'mac-arm64-py3.8'
             ],
-            tpp_libs=[
+            tpp_libs_cb=lambda w: [
                 TppLib('infra/3pp/static_libs/mysqlclient', 'version:2@8.0.26'),
                 TppLib('infra/3pp/static_libs/openssl',
                        'version:2@1.1.1j.chromium.2')
@@ -887,7 +905,7 @@ SPECS.update({
             'numpy',
             '1.23.5',
             packaged=(),
-            tpp_libs=_NumPyTppLibs(),
+            tpp_libs_cb=_NumPyTppLibs,
             env_cb=_NumPyEnv,
             patches=('cpu-dispatch',),
             patch_version='chromium.3',
@@ -1070,7 +1088,7 @@ SPECS.update({
             packaged=(),
             only_plat=['manylinux-x64-py3.8'],
             pyversions=['py3'],
-            tpp_libs=[
+            tpp_libs_cb=lambda w: [
                 TppLib('infra/3pp/static_libs/re2',
                        'version:2@2022-12-01.chromium.1')
             ],
@@ -2086,7 +2104,7 @@ SPECS.update({
                         'windows-x86-py3.8',
                         'windows-x64-py3.8',
                     ],
-                    tpp_libs=[
+                    tpp_libs_cb=lambda w: [
                         TppLib('infra/3pp/static_libs/mpich',
                                'version:2@3.4.1.chromium.6')
                     ],
