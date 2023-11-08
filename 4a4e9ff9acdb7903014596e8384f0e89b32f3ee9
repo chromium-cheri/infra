@@ -86,6 +86,24 @@
       "message": "I\u0027m not too familiar with iterators, but do we want to exit here on error? Is it possible for the next call to be non-error?",
       "revId": "4a4e9ff9acdb7903014596e8384f0e89b32f3ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44929d77_d3d86590",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-11-08T18:24:13Z",
+      "side": 1,
+      "message": "Probably. In the event that one of the rows couldn\u0027t be decoded for some reason. If it\u0027s a terminating error. I think the following call will be `iterator.Done`.",
+      "parentUuid": "fe57764c_f0936079",
+      "revId": "4a4e9ff9acdb7903014596e8384f0e89b32f3ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
