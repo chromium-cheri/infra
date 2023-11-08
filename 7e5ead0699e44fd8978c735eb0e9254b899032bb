@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1d87b4_0fe0a254",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T00:56:59Z",
+      "side": 1,
+      "message": "please add description for each field if that is not clear description for first time reader.",
+      "revId": "7e5ead0699e44fd8978c735eb0e9254b899032bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b24a93_5d9c76c8",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T00:56:59Z",
+      "side": 1,
+      "message": "nit: please do not use next tag.",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 16
+      },
+      "revId": "7e5ead0699e44fd8978c735eb0e9254b899032bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970bffa6_f83bf77e",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T00:56:59Z",
+      "side": 1,
+      "message": "please make it plural `profile_infos` as a collection",
+      "range": {
+        "startLine": 560,
+        "startChar": 28,
+        "endLine": 560,
+        "endChar": 40
+      },
+      "revId": "7e5ead0699e44fd8978c735eb0e9254b899032bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41328fb5_11c2b349",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T00:56:59Z",
+      "side": 1,
+      "message": "please add unspecified due https://google.aip.dev/126",
+      "revId": "7e5ead0699e44fd8978c735eb0e9254b899032bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7341a4_46ef8c2f",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T00:56:59Z",
+      "side": 1,
+      "message": "please follow https://google.aip.dev/126 naming for default value.",
+      "revId": "7e5ead0699e44fd8978c735eb0e9254b899032bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2976f436_4b1f5e9a",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-08T00:56:59Z",
+      "side": 1,
+      "message": "please rename to `sim_infos` as a collection",
+      "range": {
+        "startLine": 601,
+        "startChar": 19,
+        "endLine": 601,
+        "endChar": 27
+      },
+      "revId": "7e5ead0699e44fd8978c735eb0e9254b899032bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
