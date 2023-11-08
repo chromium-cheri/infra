@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2229b9_b3e06bc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-08T17:50:25Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027ll wait for Gregory to respond too.",
+      "revId": "4a4e9ff9acdb7903014596e8384f0e89b32f3ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429dc527_49a4a820",
@@ -32,6 +49,23 @@
       "side": 1,
       "message": "This is the way. https://pkg.go.dev/cloud.google.com/go/bigquery",
       "parentUuid": "429dc527_49a4a820",
+      "revId": "4a4e9ff9acdb7903014596e8384f0e89b32f3ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe57764c_f0936079",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-08T17:50:25Z",
+      "side": 1,
+      "message": "I\u0027m not too familiar with iterators, but do we want to exit here on error? Is it possible for the next call to be non-error?",
       "revId": "4a4e9ff9acdb7903014596e8384f0e89b32f3ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
