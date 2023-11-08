@@ -16,6 +16,29 @@
       "message": "This will be submitted once the PSA is approved: http://go/cv-quota-psa",
       "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521312d5_e2614ceb",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-11-08T01:51:16Z",
+      "side": 1,
+      "message": "can you use a different group instead? If you file a bug at go/chopssec-crbug, it\u0027s likely processed today during AU business hours.",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
