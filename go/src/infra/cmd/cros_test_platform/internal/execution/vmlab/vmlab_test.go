@@ -53,6 +53,16 @@ func TestEligible(t *testing.T) {
 		So(got, ShouldBeTrue)
 	})
 
+	Convey("experiment not enabled", t, func() {
+		got := eligible("reven", []string{"exp1", "exp2"})
+		So(got, ShouldBeFalse)
+	})
+
+	Convey("experiment enabled", t, func() {
+		got := eligible("reven", []string{"exp1", "chromeos.cros_infra_config.vmlab.launch", "exp2"})
+		So(got, ShouldBeTrue)
+	})
+
 	Convey("unsupported board", t, func() {
 		got := eligible("anotherboard", []string{"chromeos.cros_infra_config.vmlab.launch"})
 		So(got, ShouldBeFalse)
