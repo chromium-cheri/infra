@@ -13,6 +13,7 @@ import (
 
 	"infra/cros/satlab/common/commands"
 	"infra/cros/satlab/common/paths"
+	e "infra/cros/satlab/common/utils/errors"
 	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/common/utils/misc"
 )
@@ -38,9 +39,8 @@ func (a *Asset) CheckAndAdd(executor executor.IExecCommander, w io.Writer) error
 		return a.add(executor, w)
 	} else {
 		fmt.Fprintf(w, "Asset already added\n\n")
+		return e.AssetExist
 	}
-
-	return nil
 }
 
 // exists checks for the existence of the UFS asset.
