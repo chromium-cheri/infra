@@ -16,6 +16,24 @@
       "message": "Sorry for be here a bit late, but this will be a problem for labstation as kvm is disabled explicitly on labstation/moblab/satlab build, see https://chromium.googlesource.com/chromiumos/overlays/board-overlays/+/main/project-mobbase/profiles/base/make.defaults#30.",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40f728c_72e3d9ca",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-08T19:16:15Z",
+      "side": 1,
+      "message": "Actually, after thought through this again, I think this will create a provision fail -\u003e repair loop `cold reset` is not a recovery action for provision failure in auto-repair. IMO, we probably want to make a check in auto-repair and use cold-reset as recovery action instead of check and fail in provision?",
+      "parentUuid": "690bbc97_44aec3be",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
