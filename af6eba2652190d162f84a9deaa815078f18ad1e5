@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05ccabd4_8ddf2f62",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-08T21:09:48Z",
+      "side": 1,
+      "message": "not a big deal, but this function could use some light tests",
+      "revId": "af6eba2652190d162f84a9deaa815078f18ad1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f6c4c8e_596b5b87",
         "filename": "go/src/infra/cr_builder_health/src_config_test.go",
         "patchSetId": 6
