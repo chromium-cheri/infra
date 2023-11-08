@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17edab0e_69530132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-08T08:00:51Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "c948bd4d2f4ea7671587d5c6ecc4898936d97a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e44e220_850b7ace",
+        "filename": "go/src/infra/build/siso/subcmd/report/report.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-08T08:00:51Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 104,
+        "startChar": 41,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "c948bd4d2f4ea7671587d5c6ecc4898936d97a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
