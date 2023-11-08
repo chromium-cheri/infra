@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d00207_9b084fa9",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-08T23:51:10Z",
+      "side": 1,
+      "message": "This is the default setup that we have. If no tryjob limit is set for a user_limit, it defaults to unlimited. I can maybe send out a follow-up CL to stop generating this but it shouldn\u0027t be an issue given its unused anyway and shouldn\u0027t confuse anyone given its unlimited.",
+      "parentUuid": "6f5ebeb8_fcf86799",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521312d5_e2614ceb",
