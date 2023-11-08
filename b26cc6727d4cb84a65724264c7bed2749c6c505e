@@ -86,6 +86,30 @@
       },
       "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e71834_4640e025",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-08T04:55:22Z",
+      "side": 1,
+      "message": "Can we use [luci-server-quota-admins](https://chrome-infra-auth.appspot.com/auth/groups/luci-server-quota-admins)? I created this for the admin API but never used it after the all the design changes: https://crbug.com/1493527.\n\nI guess the name of the cria group also is descriptive enough for this purpose of having a special limit for the admins.",
+      "parentUuid": "15a4dd57_805f37f9",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
