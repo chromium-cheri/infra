@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4db64d_16164a76",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-08T18:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66327e67_18cff800",
+      "revId": "4a4e9ff9acdb7903014596e8384f0e89b32f3ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe57764c_f0936079",
