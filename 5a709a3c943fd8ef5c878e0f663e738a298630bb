@@ -16,6 +16,24 @@
       "message": "Add STARFISH_PLUS.",
       "revId": "5a709a3c943fd8ef5c878e0f663e738a298630bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c8a35a_fac05002",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-08T19:25:47Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "ab9c1e23_8bd9312d",
+      "revId": "5a709a3c943fd8ef5c878e0f663e738a298630bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
