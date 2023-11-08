@@ -280,6 +280,22 @@ const initialState: DataSourcesState = populateMaps({
           overhead`,
           color: colorGradient(MetricOptionColorType.DeltaPercentage, 0.1),
         },
+        {
+          name: 'Retry With Patch Rate',
+          unit: Unit.Percentage,
+          hasSubsections: true,
+          description: `Percentage of times where the suite was run and then
+          ran a retry with patch`,
+          color: colorGradient(MetricOptionColorType.DeltaPercentage, 0.1),
+        },
+        {
+          name: 'Retry Without Patch Rate',
+          unit: Unit.Percentage,
+          hasSubsections: true,
+          description: `Percentage of times where the suite was run and then
+          ran a retry without patch`,
+          color: colorGradient(MetricOptionColorType.DeltaPercentage, 0.1),
+        },
       ],
       periods: [
         {
