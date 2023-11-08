@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75c62a2_05ce8dc2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-08T19:21:25Z",
+      "side": 1,
+      "message": "We don\u0027t need return value in here as there will be no output in success case, and failure case are also common(when there are no such log files meet search criteria.",
+      "parentUuid": "e9229e3b_1bbdb8f1",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "d0f6ae067d8341a0d604c63865dd9e649b6c1402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bf912d_a30f315e",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e Error return value is not checked\n\nPlease fix.",
       "parentUuid": "135226b7_5131b08e",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "d0f6ae067d8341a0d604c63865dd9e649b6c1402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fbbb97_39061b7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-08T19:21:25Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "54bf912d_a30f315e",
       "range": {
         "startLine": 101,
         "startChar": 0,
