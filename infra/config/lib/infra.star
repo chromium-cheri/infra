@@ -56,6 +56,18 @@ def cq_group(name, repo = None, tree_status_host = None):
         ),
         tree_status_host = tree_status_host,
         retry_config = cq.RETRY_NONE,
+        user_limits = [
+            cq.user_limit(
+                name = "cv-admins-limit",
+                groups = ["service-luci-change-verifier-admins"],
+                run = cq.run_limits(max_active = 10),
+            ),
+            cq.user_limit(
+                name = "googlers",
+                groups = ["googlers"],
+                run = cq.run_limits(max_active = 50),
+            ),
+        ],
     )
 
 def builder(

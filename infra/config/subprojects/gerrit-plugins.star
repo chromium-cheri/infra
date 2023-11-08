@@ -30,6 +30,18 @@ luci.cq_group(
         )
         for plugin in PLUGINS
     ],
+    user_limits = [
+        cq.user_limit(
+            name = "cv-admins-limit",
+            groups = ["service-luci-change-verifier-admins"],
+            run = cq.run_limits(max_active = 5),
+        ),
+        cq.user_limit(
+            name = "googlers",
+            groups = ["googlers"],
+            run = cq.run_limits(max_active = 50),
+        ),
+    ],
 )
 
 luci.builder(
