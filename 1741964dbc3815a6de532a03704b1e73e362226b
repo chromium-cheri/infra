@@ -70,6 +70,24 @@
       "parentUuid": "50818127_151c4d86",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cae19b_da732689",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-11-08T21:29:01Z",
+      "side": 1,
+      "message": "b/309838710 for repair work.\n\nWhat are the labstation targeted images? (Will exclude those targets for now)",
+      "parentUuid": "8f636927_3f601396",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
