@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3709a02e_1668728a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-08T07:52:41Z",
+      "side": 1,
+      "message": "We build the RPC and `satlab` CLI to test this issue. (Try to add the DUT with the same hostname)\n```Here is the CLI testing\nsatlab add dut -name atlas1548 -board atlas -model atlas -address 192.168.231.106 -pools love-satlab -asset atlas1548\n\nThe first CLI run successfully. Here is the link: https://ci.chromium.org/ui/p/chromeos/builders/external-cienet/deploy/b8765012502772021329/overview\n\nsatlab add dut -name atlas1548 -board hatch -model jinlon -address 192.168.231.232 -pools love-satlab -asset hatch1548\n\nThe second CLI returns `satlab add: DUT already added.`\n```",
+      "revId": "4c9169a2924363513b7b6010fc295d4bbb7bb6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
