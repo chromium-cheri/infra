@@ -52,6 +52,24 @@
       "parentUuid": "c40f728c_72e3d9ca",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f636927_3f601396",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-08T21:18:42Z",
+      "side": 1,
+      "message": "Yes, labstation update is also use this flow, though it usually run with `preventReboot\u003dtrue`.\n\n\u003e Autorepair should also add a step to check this and do a cold reset (would you be able to add that in as well?)\n\nWe have a standard process to add new critical check and a DUT readiness standard(go/standards-of-ready-dut) now, could you file a feature request bug for add this?",
+      "parentUuid": "50818127_151c4d86",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
