@@ -33,6 +33,24 @@
       "message": "where do we use it?",
       "revId": "5be74328bcfd9d90d3b33f76814c8c4fcd3daf85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3626b26a_c83f7023",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-08T19:18:24Z",
+      "side": 1,
+      "message": "Will be used as recovery action of `Check servod dependencies`, but we need find more labstation that are failing `Check servod dependencies` to test this recovery action before make it offical.",
+      "parentUuid": "8149fcfc_599ac3d7",
+      "revId": "5be74328bcfd9d90d3b33f76814c8c4fcd3daf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
