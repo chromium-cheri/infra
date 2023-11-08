@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5ebeb8_fcf86799",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-08T02:55:54Z",
+      "side": 1,
+      "message": "hmm.. I\u0027m surprised we are generating this as well. Maybe we should stop it given that we are not anywhere close to supporting tryjob quota.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521312d5_e2614ceb",
@@ -31,6 +54,30 @@
       "writtenOn": "2023-11-08T01:51:16Z",
       "side": 1,
       "message": "can you use a different group instead? If you file a bug at go/chopssec-crbug, it\u0027s likely processed today during AU business hours.",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a4dd57_805f37f9",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-08T02:55:54Z",
+      "side": 1,
+      "message": "Maybe a separate group is warranted because at least half of our group is using chromium.org account so they will be enforced by the googler limit instead of cv-admins-limit.",
+      "parentUuid": "521312d5_e2614ceb",
       "range": {
         "startLine": 62,
         "startChar": 27,
