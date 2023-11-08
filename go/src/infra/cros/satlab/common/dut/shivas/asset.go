@@ -13,6 +13,7 @@ import (
 
 	"infra/cros/satlab/common/commands"
 	"infra/cros/satlab/common/paths"
+	e "infra/cros/satlab/common/utils/errors"
 	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/common/utils/misc"
 )
@@ -39,7 +40,6 @@ func (a *Asset) CheckAndAdd(executor executor.IExecCommander, w io.Writer) error
 	} else {
 		fmt.Fprintf(w, "Asset already added\n\n")
 	}
-
 	return nil
 }
 
