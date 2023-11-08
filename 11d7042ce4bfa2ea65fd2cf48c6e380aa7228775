@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34af7a4e_08bca6e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-08T06:43:49Z",
+      "side": 1,
+      "message": "LGTM w/ a comment.",
+      "revId": "11d7042ce4bfa2ea65fd2cf48c6e380aa7228775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63afc780_c295d065",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-08T06:43:49Z",
+      "side": 1,
+      "message": "Usually we check `err` first (i.e. move it before line 109).",
+      "revId": "11d7042ce4bfa2ea65fd2cf48c6e380aa7228775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
