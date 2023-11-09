@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5655a0a_a3304b68",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T06:23:42Z",
+      "side": 1,
+      "message": "Can you leave a comment to explain that this avoids storing failed targets for cancelled builds? \nAnd is there any other non StepError?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 4
+      },
+      "revId": "bb064d971bbb56e06eee4982cfa83e528eeb49c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f96e4e_aaf4e4ad",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T06:23:42Z",
+      "side": 1,
+      "message": "Is this a TODO? I think it\u0027s fine to store the both files.",
+      "range": {
+        "startLine": 425,
+        "startChar": 3,
+        "endLine": 425,
+        "endChar": 70
+      },
+      "revId": "bb064d971bbb56e06eee4982cfa83e528eeb49c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be953f5_5598ccce",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T06:23:42Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tclog.Warningf(ctx, \"failed to save last targets: %v\", serr)\n```",
+      "range": {
+        "startLine": 430,
+        "startChar": 38,
+        "endLine": 430,
+        "endChar": 44
+      },
+      "revId": "bb064d971bbb56e06eee4982cfa83e528eeb49c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
