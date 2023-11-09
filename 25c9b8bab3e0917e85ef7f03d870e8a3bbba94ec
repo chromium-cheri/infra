@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e228bfd7_5e7e23a7",
+        "filename": "infra/tools/dockerbuild/patches/freetype-py-2.2.0-mirror.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-09T01:56:57Z",
+      "side": 1,
+      "message": "can you tweak this to describe where you figured out that this mirror is the current one?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 49
+      },
+      "revId": "25c9b8bab3e0917e85ef7f03d870e8a3bbba94ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d14c075_3b72e1c8",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-09T01:56:57Z",
+      "side": 1,
+      "message": "do we mv this into position? otherwise I think this could race by detecting that the package directory is in place, but the install is still happening?",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 146,
+        "endChar": 70
+      },
+      "revId": "25c9b8bab3e0917e85ef7f03d870e8a3bbba94ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
