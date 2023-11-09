@@ -160,6 +160,24 @@
       "parentUuid": "4a7caef4_7b1a14a8",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7f87b3_a9b5fe75",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-11-09T21:34:42Z",
+      "side": 1,
+      "message": "Thanks for the additional details Brian",
+      "parentUuid": "60b8891a_263c3786",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
