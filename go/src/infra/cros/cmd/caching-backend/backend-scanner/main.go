@@ -24,6 +24,18 @@ var (
 
 	namespace = flag.String("namespace", "skylab", "the k8s namespace of caching service")
 	appLabel  = flag.String("app-label", "caching-backend", "the app label of the backend pods to scan")
+	cmName    = flag.String("configmap-name", "caching-config", "the configmap name to save the generated caching configuration")
+
+	serviceInterface = flag.String("service-interface", "bond0", "The NIC name to bring up the service IP.")
+	serviceIP        = flag.String("service-ip", "", "the caching service service IP")
+	servicePort      = flag.Uint("service-port", 8082, "the caching service service port")
+
+	cacheSizeInGB     = flag.Uint("cache-size", 750, "The size of cache space in GB.")
+	l7Port            = flag.Uint("l7-port", 8083, "the port for caching service L7 balancing")
+	otelTraceEndpoint = flag.String("otel-trace-endpoint", "", "The OTel collector endpoint for backend service tracing. e.g. http://127.0.0.1:4317")
+
+	downloaderDeployment    = flag.String("downloader-deployment", "downloader", "the name downloader deployment to scaling with backends pods")
+	downloaderScalingFactor = flag.Int("downloader-scaling-factor", 4, "the factor to scale downloader for each backend pods (i.e. the downlaoder replicas is <factor> * <#backend>)")
 )
 
 func main() {
