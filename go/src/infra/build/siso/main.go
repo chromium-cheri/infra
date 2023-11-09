@@ -59,7 +59,7 @@ func getApplication(authOpts cred.Options) *cli.Application {
 			digraph.Cmd(),
 			fscmd.Cmd(authOpts),
 			recall.Cmd(authOpts),
-			report.Cmd(),
+			report.Cmd(authOpts),
 			fetch.Cmd(authOpts),
 			metricscmd.Cmd(),
 			scandeps.Cmd(),
