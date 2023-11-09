@@ -5,6 +5,7 @@
 package util
 
 import (
+	"net"
 	"testing"
 	"testing/quick"
 
@@ -15,6 +16,7 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/util/iputil"
 )
 
 func TestParseVlan(t *testing.T) {
@@ -125,7 +127,7 @@ func TestMakeIPv4sInVlan(t *testing.T) {
 		vlanName    string
 		startIP     uint32
 		length      int
-		freeStartIP uint32
+		freeStartIP net.IP
 		freeEndIP   uint32
 		want        []*ufspb.IP
 		ok          bool
@@ -135,7 +137,7 @@ func TestMakeIPv4sInVlan(t *testing.T) {
 			vlanName:    "fake-vlan",
 			startIP:     makeIPv4Uint32(127, 0, 0, 0),
 			length:      2,
-			freeStartIP: makeIPv4Uint32(127, 0, 0, 1),
+			freeStartIP: iputil.MustParseIP("127.0.0.1"),
 			freeEndIP:   makeIPv4Uint32(127, 0, 0, 1),
 			want: []*ufspb.IP{
 				FormatIP("fake-vlan", "127.0.0.0", true, false),
@@ -148,7 +150,7 @@ func TestMakeIPv4sInVlan(t *testing.T) {
 			vlanName:    "fake-vlan",
 			startIP:     makeIPv4Uint32(127, 0, 0, 0),
 			length:      2,
-			freeStartIP: makeIPv4Uint32(127, 0, 0, 1),
+			freeStartIP: iputil.MustParseIP("127.0.0.1"),
 			freeEndIP:   makeIPv4Uint32(127, 0, 0, 2),
 			want: []*ufspb.IP{
 				FormatIP("fake-vlan", "127.0.0.0", true, false),
