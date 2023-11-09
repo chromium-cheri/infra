@@ -58,11 +58,11 @@ func main() {
 	bucketService, err := bucket_services.New(ctx, site.GetGCSImageBucket())
 
 	if err != nil {
-		log.Fatalf("Failed to create a bucket connector %v", err)
+		logging.Infof(ctx, "Failed to create a bucket connector %v\n", err)
 	}
 	buildService, err := build_service.New(ctx)
 	if err != nil {
-		log.Fatalf("Failed to create a build connector %v", err)
+		logging.Infof(ctx, "Failed to create a build connector %v\n", err)
 	}
 	dutService, err := dut_services.New()
 	if err != nil {
@@ -94,7 +94,6 @@ func main() {
 		swarmingService,
 	)
 
-	defer server.Close(ctx)
 	pb.RegisterSatlabRpcServiceServer(s, server)
 
 	// Register reflection service on gRPC server.
