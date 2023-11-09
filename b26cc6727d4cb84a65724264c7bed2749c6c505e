@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ad2175_5d3f5788",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-09T22:57:02Z",
+      "side": 1,
+      "message": "Yeah, we can follow up on this. No rush. I marked it as resolved because this is certainly not an issue, but I think we should try not to generate config that we know we won\u0027t honor. Technically, nothing blocks our user to pick a value for tryjob quota but they will be surprised to find out that nothing is enforcing it.",
+      "parentUuid": "b8d00207_9b084fa9",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "b26cc6727d4cb84a65724264c7bed2749c6c505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521312d5_e2614ceb",
