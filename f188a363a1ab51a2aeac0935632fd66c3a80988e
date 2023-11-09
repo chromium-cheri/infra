@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ede097_b1f0107f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:56:02Z",
+      "side": 1,
+      "message": "Small nits, but overall looks good!",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f22827_b43b9e17",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/create_daily_file_summary_table.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:56:02Z",
+      "side": 1,
+      "message": "Description is wrong here.",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82522483_54205412",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:56:02Z",
+      "side": 1,
+      "message": "Theoretically you should have `task_id` here as well to make sure that you don\u0027t `DISTINCT` out rows that are actually different.",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853b462d_2dcb4840",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:56:02Z",
+      "side": 1,
+      "message": "not a huge fan of using duration. It doesn\u0027t happen, but that field is definitely wonky sometimes: https://screenshot.googleplex.com/AAqvenTeHTfTkHh\n\nI prefer to use the timestamp_diff version, but I believe that includes overhead, which isn\u0027t necessarily a bad thing.",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ed0716_bf2aaffc",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:56:02Z",
+      "side": 1,
+      "message": "Do you actually use this at all?",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ecec41_e545f66f",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:56:02Z",
+      "side": 1,
+      "message": "I thought removing dedupes could be done by `state !\u003d \u0027DEDUPED\u0027`?",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
