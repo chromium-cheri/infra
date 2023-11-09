@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a78b7a_50e9d7d3",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-11-09T00:58:04Z",
+      "side": 1,
+      "message": "this is for no capital letter at the beginning and no \\n at the end for error msg.",
+      "range": {
+        "startLine": 482,
+        "startChar": 21,
+        "endLine": 482,
+        "endChar": 24
+      },
+      "revId": "2c9cf4890dc42eb8ee285bd6f39d603cf58b8941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
