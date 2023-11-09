@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b5dce2_27ea36de",
+        "filename": "go/src/infra/cros/recovery/internal/components/linux/path.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a40573_68870c86",
+      "range": {
+        "startLine": 117,
+        "startChar": 63,
+        "endLine": 117,
+        "endChar": 82
+      },
+      "revId": "d46c05f698274bb9d3d2a6d2b82e71674a0270ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff0a543_f9f56b28",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-07T00:01:13Z",
       "side": 1,
       "message": "if we created strings.Builder then why not return it as a builder to avoid check of incorrect or empty string? and slo the same question for StorageUtilizationReportOfFilesInDir",
+      "revId": "d46c05f698274bb9d3d2a6d2b82e71674a0270ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4680f0f_37012c52",
+        "filename": "go/src/infra/cros/recovery/internal/components/linux/path.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:34:27Z",
+      "side": 1,
+      "message": "The intent here is to marshal the rows to a string. We use a builder within the marshalling to make it more efficient and then just return the final string result. \n\nIt isn\u0027t an issue if it returns an empty string, that\u0027s up to csvWriter. Not sure I follow on what the problem is here.",
+      "parentUuid": "8ff0a543_f9f56b28",
       "revId": "d46c05f698274bb9d3d2a6d2b82e71674a0270ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
