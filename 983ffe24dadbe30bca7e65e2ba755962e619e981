@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e41a15_955a3b37",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:38:05Z",
+      "side": 1,
+      "message": "They cannot according to the linter. This is what it autocorrected it to be.",
+      "parentUuid": "8fc1225f_e65fb7a8",
+      "revId": "983ffe24dadbe30bca7e65e2ba755962e619e981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d837464_72333e5a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-07T00:05:52Z",
       "side": 1,
       "message": "nit: all external can be togethere",
+      "revId": "983ffe24dadbe30bca7e65e2ba755962e619e981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a840fd74_626be6c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/router_ssh_runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:38:05Z",
+      "side": 1,
+      "message": "They cannot according to the linter. This is what it autocorrected it to be.",
+      "parentUuid": "4d837464_72333e5a",
       "revId": "983ffe24dadbe30bca7e65e2ba755962e619e981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
