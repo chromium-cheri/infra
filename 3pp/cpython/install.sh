@@ -239,6 +239,7 @@ $INTERP -s -S "$SCRIPT_DIR/python_mod_gen.py" \
   "${SETUP_LOCAL_FLAGS[@]}"
 
 # Build production Python.
+make -j $(nproc)
 make install
 
 # Augment the Python installation.
