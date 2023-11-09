@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c7b838_0baf9c3e",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:35:05Z",
+      "side": 1,
+      "message": "I haven\u0027t tested that other exec, the `cros_run_shell_command` is just what this has been using already. This is just adjusting the command args, not adjusting the exec itself.",
+      "parentUuid": "08a158f0_2c9386b9",
+      "range": {
+        "startLine": 216,
+        "startChar": 15,
+        "endLine": 216,
+        "endChar": 37
+      },
+      "revId": "461a656dcd8e10bd74b43973650a643a49197241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf34cadb_07fa107b",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cb7fa0_eb54ef1d",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:35:05Z",
+      "side": 1,
+      "message": "Added `AllowFailAfterRecovery: true,`",
+      "parentUuid": "cf34cadb_07fa107b",
+      "revId": "461a656dcd8e10bd74b43973650a643a49197241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80529a65_50829ce0",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-11-07T00:08:50Z",
       "side": 1,
       "message": "probably this action is not critical and can eb set as allowed to fail?",
+      "revId": "461a656dcd8e10bd74b43973650a643a49197241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f41cf8_81d368a8",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:35:05Z",
+      "side": 1,
+      "message": "Added `AllowFailAfterRecovery: true,`",
+      "parentUuid": "80529a65_50829ce0",
       "revId": "461a656dcd8e10bd74b43973650a643a49197241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
