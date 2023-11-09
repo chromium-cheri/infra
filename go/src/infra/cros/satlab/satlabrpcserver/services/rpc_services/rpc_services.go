@@ -45,21 +45,33 @@ import (
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
 type SatlabRpcServiceServer struct {
-	pb.UnimplementedSatlabRpcServiceServer
-	// dev is a flag indicate which environment we want to run
-	dev bool
+	SatlabRpcServiceServerWithoutAuth
 	// buildService the connector to `BuildClient`
 	buildService build_service.IBuildService
 	// bucketService the connector to partner bucket
 	bucketService bucket_services.IBucketServices
 	// dutService the service to connect to DUTs
 	dutService dut_services.IDUTServices
-	// cpuTemperatureOrchestrator the CPU temperature orchestrator
-	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator
-	// commandExecutor provides an interface to run a command. It is good for testing
-	commandExecutor executor.IExecCommander
 	// swarmingService provides the swarming API services
 	swarmingService services.ISwarmingService
+}
+
+type SatlabRpcServiceServerWithoutAuth struct {
+	pb.UnimplementedSatlabRpcServiceServer
+	// dev is a flag indicate which environment we want to run
+	dev bool
+	// commandExecutor provides an interface to run a command. It is good for testing
+	commandExecutor executor.IExecCommander
+	// cpuTemperatureOrchestrator the CPU temperature orchestrator
+	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator
+}
+
+// isLoggedIn check the boto file is exist. If it is exist.
+// It means the user has been logged in.
+func isLoggedIn() bool {
+	p := site.GetBotoPath()
+	_, err := os.Open(p)
+	return err == nil
 }
 
 func New(
@@ -69,15 +81,25 @@ func New(
 	dutService dut_services.IDUTServices,
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
 	swarmingService services.ISwarmingService,
-) *SatlabRpcServiceServer {
+) pb.SatlabRpcServiceServer {
+	if !isLoggedIn() {
+		return &SatlabRpcServiceServerWithoutAuth{
+			commandExecutor:            &executor.ExecCommander{},
+			cpuTemperatureOrchestrator: cpuTemperatureOrchestrator,
+			dev:                        dev,
+		}
+
+	}
 	return &SatlabRpcServiceServer{
-		dev:                        dev,
-		bucketService:              bucketService,
-		buildService:               buildService,
-		dutService:                 dutService,
-		cpuTemperatureOrchestrator: cpuTemperatureOrchestrator,
-		commandExecutor:            &executor.ExecCommander{},
-		swarmingService:            swarmingService,
+		bucketService:   bucketService,
+		buildService:    buildService,
+		dutService:      dutService,
+		swarmingService: swarmingService,
+		SatlabRpcServiceServerWithoutAuth: SatlabRpcServiceServerWithoutAuth{
+			commandExecutor:            &executor.ExecCommander{},
+			cpuTemperatureOrchestrator: cpuTemperatureOrchestrator,
+			dev:                        dev,
+		},
 	}
 }
 
@@ -106,6 +128,7 @@ func (s *SatlabRpcServiceServer) ListBuildTargets(ctx context.Context, _ *pb.Lis
 // pb.ListMilestonesRequest in the request from the client we use it as a filter to list the milestones.
 func (s *SatlabRpcServiceServer) ListMilestones(ctx context.Context, in *pb.ListMilestonesRequest) (*pb.ListMilestonesResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: list_milestones")
+
 	// Get the milestones from the partner bucket
 	// If the milestones are in the partner bucket. they are staged.
 	bucketMilestones, err := s.bucketService.GetMilestones(ctx, in.GetBoard())
@@ -342,7 +365,7 @@ func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(ctx context.Context, 
 }
 
 // GetSystemInfo get the system information
-func (s *SatlabRpcServiceServer) GetSystemInfo(ctx context.Context, _ *pb.GetSystemInfoRequest) (*pb.GetSystemInfoResponse, error) {
+func (s *SatlabRpcServiceServerWithoutAuth) GetSystemInfo(ctx context.Context, _ *pb.GetSystemInfoRequest) (*pb.GetSystemInfoResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: get_system_info")
 
 	var averageTemperature float32 = -1.0
@@ -463,7 +486,7 @@ func (s *SatlabRpcServiceServer) RunTest(ctx context.Context, in *pb.RunTestRequ
 	return &pb.RunTestResponse{BuildLink: buildLink}, nil
 }
 
-func (s *SatlabRpcServiceServer) GetVersionInfo(ctx context.Context, _ *pb.GetVersionInfoRequest) (*pb.GetVersionInfoResponse, error) {
+func (s *SatlabRpcServiceServerWithoutAuth) GetVersionInfo(ctx context.Context, _ *pb.GetVersionInfoRequest) (*pb.GetVersionInfoResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: get_version_info")
 
 	resp := pb.GetVersionInfoResponse{}
@@ -560,11 +583,6 @@ func (s *SatlabRpcServiceServer) UpdatePool(ctx context.Context, in *pb.UpdatePo
 func (s *SatlabRpcServiceServer) GetDutDetail(ctx context.Context, in *pb.GetDutDetailRequest) (*pb.GetDutDetailResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: get_dut_detail")
 
-	if s.swarmingService == nil {
-		logging.Errorf(ctx, "gRPC Service error: get_dut_detail: need to login before using this")
-		return nil, errors.New("need to login before using this")
-	}
-
 	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, []string{in.GetAddress()})
 	if err != nil {
 		logging.Errorf(ctx, "gRPC Service error: get_dut_detail: %w", err)
@@ -611,11 +629,6 @@ func (s *SatlabRpcServiceServer) GetDutDetail(ctx context.Context, in *pb.GetDut
 func (s *SatlabRpcServiceServer) ListDutTasks(ctx context.Context, in *pb.ListDutTasksRequest) (*pb.ListDutTasksResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: list_dut_tasks")
 
-	if s.swarmingService == nil {
-		logging.Errorf(ctx, "gRPC Service error: list_dut_tasks: need to login before using this")
-		return nil, errors.New("need to login before using this")
-	}
-
 	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, []string{in.GetAddress()})
 	if err != nil {
 		logging.Errorf(ctx, "gRPC Service error: list_dut_tasks: %w", err)
@@ -654,11 +667,6 @@ func (s *SatlabRpcServiceServer) ListDutTasks(ctx context.Context, in *pb.ListDu
 
 func (s *SatlabRpcServiceServer) ListDutEvents(ctx context.Context, in *pb.ListDutEventsRequest) (*pb.ListDutEventsResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: list_dut_events")
-
-	if s.swarmingService == nil {
-		logging.Errorf(ctx, "gRPC Service error: list_dut_events: need to login before using this")
-		return nil, errors.New("need to login before using this")
-	}
 
 	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, []string{in.GetAddress()})
 	if err != nil {
@@ -887,7 +895,7 @@ func innerDeleteDuts(ctx context.Context, executor executor.IExecCommander, ufs 
 }
 
 // GetNetworkInfo gets newwork information of satlab.
-func (s *SatlabRpcServiceServer) GetNetworkInfo(ctx context.Context, _ *pb.GetNetworkInfoRequest) (*pb.GetNetworkInfoResponse, error) {
+func (s *SatlabRpcServiceServerWithoutAuth) GetNetworkInfo(ctx context.Context, _ *pb.GetNetworkInfoRequest) (*pb.GetNetworkInfoResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: get_network_info")
 
 	hostname, err := satlabcommands.GetHostIP(ctx, s.commandExecutor)
@@ -1025,7 +1033,7 @@ func (s *SatlabRpcServiceServer) GetTestPlan(ctx context.Context, in *pb.GetTest
 	return &pb.GetTestPlanResponse{Plan: tp}, nil
 }
 
-func (s *SatlabRpcServiceServer) SetCloudConfiguration(ctx context.Context, in *pb.SetCloudConfigurationRequest) (*pb.SetCloudConfigurationResponse, error) {
+func (s *SatlabRpcServiceServerWithoutAuth) SetCloudConfiguration(ctx context.Context, in *pb.SetCloudConfigurationRequest) (*pb.SetCloudConfigurationResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: set_cloud_configuration")
 
 	if err := validateCloudConfiguration(in); err != nil {
@@ -1079,7 +1087,7 @@ func validateCloudConfiguration(in *pb.SetCloudConfigurationRequest) error {
 }
 
 // GetCloudConfiguration get the cloud configuration from env and boto file.
-func (s *SatlabRpcServiceServer) GetCloudConfiguration(ctx context.Context, in *pb.GetCloudConfigurationRequest) (*pb.GetCloudConfigurationResponse, error) {
+func (s *SatlabRpcServiceServerWithoutAuth) GetCloudConfiguration(ctx context.Context, in *pb.GetCloudConfigurationRequest) (*pb.GetCloudConfigurationResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: get_cloud_configuration")
 
 	bucket := site.GetGCSImageBucket()
@@ -1100,7 +1108,7 @@ func (s *SatlabRpcServiceServer) GetCloudConfiguration(ctx context.Context, in *
 }
 
 // Reboot call a reboot command on RPC container
-func (s *SatlabRpcServiceServer) Reboot(ctx context.Context, _ *pb.RebootRequest) (*pb.RebootResponse, error) {
+func (s *SatlabRpcServiceServerWithoutAuth) Reboot(ctx context.Context, _ *pb.RebootRequest) (*pb.RebootResponse, error) {
 	err := s.commandExecutor.Start(
 		exec.CommandContext(ctx, paths.Reboot),
 	)
