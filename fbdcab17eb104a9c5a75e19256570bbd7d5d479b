@@ -16,6 +16,24 @@
       "message": "Is CQ team OK with these changes?",
       "revId": "fbdcab17eb104a9c5a75e19256570bbd7d5d479b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc072086_bb4fb5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-11-09T22:32:47Z",
+      "side": 1,
+      "message": "Yeah Derek and Dhanya were the ones to suggest the values.",
+      "parentUuid": "8a25813b_1ded404a",
+      "revId": "fbdcab17eb104a9c5a75e19256570bbd7d5d479b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
