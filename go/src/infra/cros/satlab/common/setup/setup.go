@@ -205,7 +205,13 @@ func (s *Setup) createBotoConfigFile() error {
 	opts(site.BotoSecretAccessKey, s.GSSecretAccessKey)
 
 	p := site.GetBotoPath()
-	return os.WriteFile(p, buf.Bytes(), 0600)
+	if err := os.WriteFile(p, buf.Bytes(), 0600); err != nil {
+		return err
+	}
+	if err := runCmd(fmt.Sprintf("sudo ln -s -f %s %s", site.GetBotoPath(), "/root/.boto")); err != nil {
+		return fmt.Errorf("Fail to create boto config symlink: %w", err)
+	}
+	return nil
 }
 
 // downloadKeyGsutil download the Satlab service account using gsutil
@@ -229,7 +235,10 @@ func (s *Setup) removeBotoIfExist() error {
 // runCmd is a wrapper to run a cmd with/without sudo.
 func runCmd(c string) error {
 	cmd := exec.Command("/bin/sh", "-c", c)
-	return cmd.Run()
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("Fail to run `%s`: %w", c, err)
+	}
+	return nil
 }
 
 // readBotoKey read a boto key from a reader (e.g. boto file)
