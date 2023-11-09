@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3909c39_56e587ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-09T16:17:20Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "5715fb07541f88f58a1a7a572b47b2e1a9877455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f04bef_e35c54c8",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-09T16:17:20Z",
+      "side": 1,
+      "message": "please add description for fields",
+      "revId": "5715fb07541f88f58a1a7a572b47b2e1a9877455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767b7732_7138bf9b",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-09T16:17:20Z",
+      "side": 1,
+      "message": "nit: please move enums before and close to first useage.\n\nNetworkProvider - line 566\nSIMType - line 554",
+      "revId": "5715fb07541f88f58a1a7a572b47b2e1a9877455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
