@@ -124,6 +124,24 @@
       "parentUuid": "28f6a4d2_9b2bbd48",
       "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7caef4_7b1a14a8",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-11-09T00:11:19Z",
+      "side": 1,
+      "message": "Yea, that sounds good to me.",
+      "parentUuid": "5b139ad7_88a07934",
+      "revId": "1741964dbc3815a6de532a03704b1e73e362226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
