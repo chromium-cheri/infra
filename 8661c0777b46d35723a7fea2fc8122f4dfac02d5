@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e65dc5f_bc2fc7aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2023-11-09T20:15:33Z",
+      "side": 1,
+      "message": "Do you mean \"This swarming time\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "8661c0777b46d35723a7fea2fc8122f4dfac02d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54ab61f_b3c4ca23",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/create_rdb_swarming_corrections.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2023-11-09T20:15:33Z",
+      "side": 1,
+      "message": "From looking at the query below, it looks like this should be \"Average number of cores\"",
+      "range": {
+        "startLine": 6,
+        "startChar": 47,
+        "endLine": 6,
+        "endChar": 121
+      },
+      "revId": "8661c0777b46d35723a7fea2fc8122f4dfac02d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdcfebd1_16aab42e",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2023-11-09T20:15:33Z",
+      "side": 1,
+      "message": "Is this true? Didn\u0027t you say that there\u0027s some rdb results that don\u0027t report a duration? Are those rdb results then being filtered out?",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 72
+      },
+      "revId": "8661c0777b46d35723a7fea2fc8122f4dfac02d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53b595f_b4ae2b14",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2023-11-09T20:15:33Z",
+      "side": 1,
+      "message": "\u003e\"swarming time spent with a bot\"\n\nI\u0027m having trouble figuring out what this means. Is this like how long the task would take if it ran on one single core with no parallelism?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 65
+      },
+      "revId": "8661c0777b46d35723a7fea2fc8122f4dfac02d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
