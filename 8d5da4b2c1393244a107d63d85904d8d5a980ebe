@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5d6e04_37039fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db601c7_f534f4f4",
+        "filename": "go/src/infra/appengine/statsui/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "Extra space",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9706be4a_b4df5434",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "We should put these under \"P90 Slow Tests\"",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14551090_c0e77795",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/formatUtils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "Look at you, writing typescript!\n\nAdd tests. ;)",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96000b42_2238e820",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_retry_rate.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "We\u0027ll want a `HAVING` clause here similar to https://chromium.googlesource.com/infra/infra/+/refs/changes/86/5011486/7/go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day_total_suite_runtime.sql#97 just to keep out all the one-offs\n\nI think we used a 10-run cutoff for day and 50-run cutoff for week.",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68715d3b_28e84065",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_week_retry_rate.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "Maybe `(retry shards with patch)`?",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5fd684_1784ec81",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_week_retry_rate.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "This is just `(without patch)` right?",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d6e751_46799ca9",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_week_retry_rate.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-11-09T06:31:33Z",
+      "side": 1,
+      "message": "`retry_without_patch_ratio` ?",
+      "revId": "8d5da4b2c1393244a107d63d85904d8d5a980ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
