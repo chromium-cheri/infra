@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcb2ff4_8d6d4cb6",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/create_daily_file_summary_table.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-11-09T18:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f22827_b43b9e17",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82522483_54205412",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-09T06:56:02Z",
       "side": 1,
       "message": "Theoretically you should have `task_id` here as well to make sure that you don\u0027t `DISTINCT` out rows that are actually different.",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504470af_182e5971",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-11-09T18:33:25Z",
+      "side": 1,
+      "message": "Ah yeah fair point. Done",
+      "parentUuid": "82522483_54205412",
       "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfff7e19_3015904d",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-11-09T18:33:25Z",
+      "side": 1,
+      "message": "Yeah I\u0027m on board for including the overhead since the cost of running a test does include a portion of the overhead to setup for that test.",
+      "parentUuid": "853b462d_2dcb4840",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ed0716_bf2aaffc",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d707e449_96a21ee8",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-11-09T18:33:25Z",
+      "side": 1,
+      "message": "No, I think I copy-pasted this subquery as a starting point. Removed",
+      "parentUuid": "15ed0716_bf2aaffc",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ecec41_e545f66f",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-11-09T06:56:02Z",
       "side": 1,
       "message": "I thought removing dedupes could be done by `state !\u003d \u0027DEDUPED\u0027`?",
+      "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cbd967_863f781d",
+        "filename": "go/src/infra/appengine/chrome-test-health/sql/update_rdb_swarming_corrections.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-11-09T18:33:25Z",
+      "side": 1,
+      "message": "The schema says \"It is 0 for a deduped task, since nothing ran\" but state is better self documenting so updated.",
+      "parentUuid": "24ecec41_e545f66f",
       "revId": "f188a363a1ab51a2aeac0935632fd66c3a80988e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
