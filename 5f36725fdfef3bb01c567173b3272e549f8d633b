@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae7c012_15c2a9dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-09T08:22:10Z",
+      "side": 1,
+      "message": "in siso.INFO or cloud logging.",
+      "parentUuid": "4f0f1367_6aba2be1",
+      "revId": "5f36725fdfef3bb01c567173b3272e549f8d633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42c58fa0_da578c2b",
@@ -84,6 +102,48 @@
       "writtenOn": "2023-11-09T08:08:33Z",
       "side": 1,
       "message": "Extract this as named function?",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 9
+      },
+      "revId": "5f36725fdfef3bb01c567173b3272e549f8d633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd86583_e0960f9e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-09T08:22:10Z",
+      "side": 1,
+      "message": "yeah. probably no problem and better finish build soon rather than waits, I think.",
+      "parentUuid": "2437133c_1c787132",
+      "revId": "5f36725fdfef3bb01c567173b3272e549f8d633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29db56c_da06f52f",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-09T08:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16be1ada_bb33a187",
       "range": {
         "startLine": 379,
         "startChar": 5,
