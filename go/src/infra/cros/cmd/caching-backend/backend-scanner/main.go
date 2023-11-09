@@ -1,0 +1,107 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// backend-scanner is a service to scan caching backends and update a k8s
+// configmap which mounted by caching frontend (i.e. the load balancer) and
+// backends. It scale the caching downloader replicas according to the count of
+// backend server.
+package main
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+	"time"
+)
+
+var (
+	port                 = flag.Int("port", 80, "the port the scanner service to listen")
+	scanIntervalDuration = flag.Duration("scan-interval", 30*time.Minute, "the interval in seconds to scan all backends")
+
+	namespace = flag.String("namespace", "skylab", "the k8s namespace of caching service")
+	appLabel  = flag.String("app-label", "caching-backend", "the app label of the backend pods to scan")
+	cmName    = flag.String("configmap-name", "caching-config", "the configmap name to save the generated caching configuration")
+
+	serviceInterface = flag.String("service-interface", "bond0", "The NIC name to bring up the service IP.")
+	serviceIP        = flag.String("service-ip", "", "the caching service service IP")
+	servicePort      = flag.Uint("service-port", 8082, "the caching service service port")
+
+	cacheSizeInGB     = flag.Uint("cache-size", 750, "The size of cache space in GB.")
+	l7Port            = flag.Uint("l7-port", 8083, "the port for caching service L7 balancing")
+	otelTraceEndpoint = flag.String("otel-trace-endpoint", "", "The OTel collector endpoint for backend service tracing. e.g. http://127.0.0.1:4317")
+
+	downloaderDeployment    = flag.String("downloader-deployment", "downloader", "the name downloader deployment to scaling with backends pods")
+	downloaderScalingFactor = flag.Int("downloader-scaling-factor", 4, "the factor to scale downloader for each backend pods (i.e. the downlaoder replicas is <factor> * <#backend>)")
+)
+
+func main() {
+	if err := innerMain(); err != nil {
+		log.Fatalf("Error: %s", err)
+	}
+	log.Printf("Done")
+}
+
+func innerMain() error {
+	flag.Parse()
+
+	s := &backendScanner{
+		namespace: *namespace,
+		appLabel:  *appLabel,
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/update", s.updateHandler)
+	svr := http.Server{Addr: fmt.Sprintf(":%d", *port), Handler: mux}
+	log.Printf("starting backend scanner")
+
+	s.scanOnce()
+	log.Printf("Initial configmap created")
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go s.regularlyScan(ctx, *scanIntervalDuration)
+	log.Printf("Regular scanning scheduled at every %s", *scanIntervalDuration)
+
+	err := svr.ListenAndServe()
+	if err != http.ErrServerClosed {
+		log.Fatalf("HTTP server ListenAndServe: %v", err)
+	}
+	return err
+}
+
+type backendScanner struct {
+	namespace string
+	appLabel  string
+}
+
+func (s *backendScanner) updateHandler(w http.ResponseWriter, r *http.Request) {
+	log.Printf("%s %s", r.Method, r.URL)
+	if err := s.scanOnce(); err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte(err.Error()))
+	}
+	return
+}
+
+// scanOnce scans the specified caching backends and run the defined actions.
+func (s *backendScanner) scanOnce() error {
+	return nil
+}
+
+// regularlyScan scans at the specified interval duration.
+func (s *backendScanner) regularlyScan(ctx context.Context, d time.Duration) {
+	ticker := time.NewTicker(d)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			log.Printf("Regular scanning stopped")
+			return
+		case <-ticker.C:
+			log.Printf("Starting a regular scan")
+			s.scanOnce()
+		}
+	}
+}
