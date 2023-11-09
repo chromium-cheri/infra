@@ -16,6 +16,24 @@
       "message": "please move utils to compoenent sand decouple from using info.",
       "revId": "c52ee8bce916679c3f3e5ccc5c62517ed64c0adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcffb05d_c323962d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-09T21:34:08Z",
+      "side": 1,
+      "message": "I decoupled it from the info and thought it be better in `log` since it\u0027s not really a component so I put it there.",
+      "parentUuid": "58aa3493_56738d74",
+      "revId": "c52ee8bce916679c3f3e5ccc5c62517ed64c0adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
