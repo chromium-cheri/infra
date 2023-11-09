@@ -33,6 +33,24 @@
       "message": "when does this get called? what if I start the RPC server not logged in, then log in? will it remake this?",
       "revId": "f77f8a1fc0aad8f18c7014d082ad8998d08f1d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4e3669_08f7432d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-11-09T22:16:53Z",
+      "side": 1,
+      "message": "Looks like this is getting created only in main",
+      "parentUuid": "64d648c6_6c188fa8",
+      "revId": "f77f8a1fc0aad8f18c7014d082ad8998d08f1d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
