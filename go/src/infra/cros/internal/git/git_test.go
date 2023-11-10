@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"io/ioutil"
-	"os"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -184,8 +183,7 @@ func TestIsReachable_self(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 
 	assert.NilError(t, err)
 	// Create repo.
@@ -410,8 +408,7 @@ func TestCheckout(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 
 	assert.NilError(t, err)
 	// Create repo.
@@ -435,8 +432,7 @@ func TestCherryPick(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 	assert.NilError(t, err)
 
 	// Create repo.
@@ -470,8 +466,7 @@ func TestMerge(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 	assert.NilError(t, err)
 
 	// Create repo.
@@ -517,8 +512,7 @@ func TestDeleteBranch_success(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 	branchName := "newbranch"
 
 	assert.NilError(t, err)
@@ -542,8 +536,7 @@ func TestDeleteBranch_inBranch(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 	branchName := "newbranch"
 
 	assert.NilError(t, err)
@@ -559,8 +552,7 @@ func TestDeleteBranch_unmerged(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
 	tmpDir := "gittest_tmp_dir"
-	tmpDir, err := ioutil.TempDir("", tmpDir)
-	defer os.RemoveAll(tmpDir)
+	tmpDir, err := ioutil.TempDir(t.TempDir(), tmpDir)
 	branchName := "newbranch"
 
 	assert.NilError(t, err)
@@ -622,12 +614,10 @@ func TestFetch(t *testing.T) {
 func TestRemoteBranches(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 
-	local, err := ioutil.TempDir("", "gittest_tmp_dir")
-	defer os.RemoveAll(local)
+	local, err := ioutil.TempDir(t.TempDir(), "gittest_tmp_dir-local")
+	assert.NilError(t, err)
 
-	remote, err := ioutil.TempDir("", "gittest_tmp_dir")
-	defer os.RemoveAll(remote)
-
+	remote, err := ioutil.TempDir(t.TempDir(), "gittest_tmp_dir-remote")
 	assert.NilError(t, err)
 	// Create repos.
 	assert.NilError(t, Init(local, false))
