@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043e39ec_0e5edce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T21:58:21Z",
+      "side": 1,
+      "message": "Resolving for now.",
+      "parentUuid": "980e9600_10f14b3c",
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1475238_762ac422",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182d842b_d80c2038",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T21:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1475238_762ac422",
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14d99dcd_44ea9f1d",
@@ -101,6 +137,30 @@
       "writtenOn": "2023-10-31T18:03:21Z",
       "side": 1,
       "message": "Were the previous failures caused by non-nil errors or panics?\n\nIf they were caused by panics, then we need to change strategy a bit here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "abed938d0f15f873624b43c0de7d3d849a3ce9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277e6624_f0889c3b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T21:58:21Z",
+      "side": 1,
+      "message": "The panics occur in a separate goroutine, which prevents us from catching it. I have a CL for that here: https://crrev.com/c/5002915",
+      "parentUuid": "14d99dcd_44ea9f1d",
       "range": {
         "startLine": 67,
         "startChar": 0,
