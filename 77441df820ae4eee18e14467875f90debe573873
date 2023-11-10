@@ -45,6 +45,30 @@
       },
       "revId": "77441df820ae4eee18e14467875f90debe573873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023a7cec_4b99c44d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-10T00:58:25Z",
+      "side": 1,
+      "message": "I prefer it similar to this- not all RPCs are making this check. Some RPCs can be called without auth",
+      "parentUuid": "01bd813b_d32fb763",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "77441df820ae4eee18e14467875f90debe573873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
