@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8099608_225aaf3a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-10T00:38:39Z",
+      "side": 0,
+      "message": "why is that server should not be closed?",
+      "revId": "fbaf476295305e0e17b764d40744a4b612665324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
