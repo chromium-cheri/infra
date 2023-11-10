@@ -33,6 +33,24 @@
       "message": "I _think_ it\u0027s ok. I don\u0027t understand quite yet the assertion when testing locally: \n\n```\nAssertionError: Custom chroot dir inside /usr/local/google/home/engeg/chromiumos is not supported, and chromite resolves it to chroot.\n```",
       "revId": "d09762a3402a843de9a0587c46a32668d2adb48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a55a09b_7b7cd401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-11-10T18:39:27Z",
+      "side": 1,
+      "message": "On the builder the chroot isn\u0027t inside the source tree so this should be fine?",
+      "parentUuid": "8d389ba2_b8b38b24",
+      "revId": "d09762a3402a843de9a0587c46a32668d2adb48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
