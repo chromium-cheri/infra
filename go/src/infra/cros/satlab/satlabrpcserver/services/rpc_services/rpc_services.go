@@ -554,14 +554,8 @@ func (s *SatlabRpcServiceServer) AddPool(ctx context.Context, in *pb.AddPoolRequ
 		return nil, err
 	}
 
-	IPToHostResult, err := dns.IPToHostname(ctx, s.commandExecutor, in.GetAddresses())
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: add_pool: %w", err)
-		return nil, err
-	}
-
-	for _, hostname := range IPToHostResult.Hostnames {
-		if err = addPoolsToDUT(ctx, s.commandExecutor, hostname, []string{in.GetPool()}); err != nil {
+	for _, hostname := range in.GetHostnames() {
+		if err := addPoolsToDUT(ctx, s.commandExecutor, hostname, []string{in.GetPool()}); err != nil {
 			logging.Errorf(ctx, "gRPC Service error: add_pool: %w", err)
 			return nil, err
 		}

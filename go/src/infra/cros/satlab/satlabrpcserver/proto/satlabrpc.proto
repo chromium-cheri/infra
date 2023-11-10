@@ -209,7 +209,7 @@ message GetVersionInfoResponse {
 
 // NEXT_TAG = 3
 message AddPoolRequest {
-  repeated string addresses = 1;
+  repeated string hostnames = 1;
   string pool = 2;
 }
 
