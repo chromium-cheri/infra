@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7183ccd1_e38600ac",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-11-10T18:40:42Z",
+      "side": 1,
+      "message": "Seems fine to just use `t.TempDir()` here as well.",
+      "range": {
+        "startLine": 589,
+        "startChar": 22,
+        "endLine": 589,
+        "endChar": 29
+      },
+      "revId": "8532d2a8778a7d6538c6e8195d24be70dbe06d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
