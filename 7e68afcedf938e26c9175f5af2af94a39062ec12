@@ -166,6 +166,30 @@
       },
       "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7661a89_180cea5c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2023-11-10T21:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f53a4dc_9386da54",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "7e68afcedf938e26c9175f5af2af94a39062ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
