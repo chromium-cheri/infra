@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caed744_1b024032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-10T21:24:33Z",
+      "side": 1,
+      "message": "Still LGTM; adding +1 that went away after a new file was modified.",
+      "revId": "93f035e58be048f019c59421955fd1eeb4cce306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79371170_1f3d7237",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-10T21:24:33Z",
+      "side": 1,
+      "message": "FWIW writing it only when it\u0027s non-empty string would not invalidate all the current prebuilt toolchains, but that won\u0027t matter beyond short term. Up to you.",
+      "revId": "93f035e58be048f019c59421955fd1eeb4cce306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
