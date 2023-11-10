@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"strings"
 	"testing"
 
 	"infra/cros/internal/assert"
@@ -545,7 +546,14 @@ func TestDeleteBranch_inBranch(t *testing.T) {
 	// Create branch.
 	assert.NilError(t, CreateBranch(tmpDir, branchName))
 	err = DeleteBranch(tmpDir, branchName, true)
-	assert.ErrorContains(t, err, "checked out")
+	switch {
+	case err == nil:
+		t.Error("error is unexpectedly nil")
+	case strings.Contains(err, "checked out") || strings.Contains(err, "worktree"):
+		// No problem. Git operation was blocked for a good reason.
+	default:
+		t.Errorf("unexpected error: %s", err)
+	}
 }
 
 func TestDeleteBranch_unmerged(t *testing.T) {
