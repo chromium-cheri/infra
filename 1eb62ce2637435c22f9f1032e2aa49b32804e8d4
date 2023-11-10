@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1abbef_c41bdff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-10T21:16:25Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "1eb62ce2637435c22f9f1032e2aa49b32804e8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99840964_9277a160",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-10T21:16:25Z",
+      "side": 1,
+      "message": "It seems that the new VersionFile is another input that\u0027s somewhat important to include in the prebuild ID, since otherwise a Go toolchain built at a certain revision can end up either having a devel version or a custom-provided one.\n\nPerhaps include it here near `rev`, or just add it to details similar to how spec.inputs.XcodeVersion is treated.",
+      "revId": "1eb62ce2637435c22f9f1032e2aa49b32804e8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
