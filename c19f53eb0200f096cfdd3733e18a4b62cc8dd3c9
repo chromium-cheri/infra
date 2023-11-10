@@ -33,6 +33,24 @@
       "message": "Better to follow\nhttps://google.github.io/styleguide/pyguide.html#s3.13-imports-formatting:~:text\u003dImports%20should%20be%20grouped%20from%20most%20generic%20to%20least%20generic%3A\n?",
       "revId": "c19f53eb0200f096cfdd3733e18a4b62cc8dd3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a57b95_4645beef",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-10T05:10:32Z",
+      "side": 1,
+      "message": "Done. However, we probably don\u0027t do this consistently across the codebase, since \"git cl format\" doesn\u0027t reorder them this way.",
+      "parentUuid": "ca01c0ea_0b2401c3",
+      "revId": "c19f53eb0200f096cfdd3733e18a4b62cc8dd3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
