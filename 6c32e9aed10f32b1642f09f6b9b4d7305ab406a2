@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bc62a0_1e916487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2023-11-10T05:04:43Z",
+      "side": 1,
+      "message": "Hi Team,\n\nSince the lab has been provisioned with the Audio Latency Toolkit, the repair is still showing state BROKEN. I suspect its due to slight different ProductId and tested on the DUT. Now this command with more forgiving ProductId should make the state test go through successful.\n\nPTAL.\n\nBest,\nEugene.",
+      "revId": "6c32e9aed10f32b1642f09f6b9b4d7305ab406a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
