@@ -117,16 +117,40 @@ func fetchRepo(ctx context.Context, src *sourceSpec, dst string, inputs *golangb
 
 	switch {
 	case src.change != nil && !src.cherryPick:
-		return fetchRepoChangeAsIs(ctx, inputs, src.change, dst)
+		if err := fetchRepoChangeAsIs(ctx, inputs, src.change, dst); err != nil {
+			return err
+		}
 	case src.change != nil && src.cherryPick:
-		return fetchRepoChangeWithCherryPick(ctx, inputs, src.branch, src.change, dst)
+		if err := fetchRepoChangeWithCherryPick(ctx, inputs, src.branch, src.change, dst); err != nil {
+			return err
+		}
 	case src.commit != nil:
 		if src.cherryPick {
 			return fmt.Errorf("cherryPick is unexpectedly set in the commit case")
 		}
-		return fetchRepoAtCommit(ctx, inputs, src.commit, dst)
+		if err := fetchRepoAtCommit(ctx, inputs, src.commit, dst); err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("one of change or commit must be non-nil")
 	}
-	return fmt.Errorf("one of change or commit must be non-nil")
+
+	var version string
+	switch {
+	case inputs.VersionFile != "":
+		version = inputs.VersionFile
+	case src.change != nil && src.change.Project == "go":
+		version = fmt.Sprintf("devel %d/%d", src.change.Change, src.change.Patchset)
+	case src.commit != nil && src.commit.Project == "go":
+		version = fmt.Sprintf("devel %s", src.commit.Id)
+	}
+
+	if version != "" {
+		if err := writeFile(ctx, filepath.Join(dst, "VERSION"), version); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // cachedRepoPath returns the path to the cached bare repo for this gerrit
@@ -245,17 +269,7 @@ func fetchRepoChangeAsIs(ctx context.Context, inputs *golangbuildpb.Inputs, chan
 		return err
 	}
 
-	if err := cloneFromCache(ctx, inputs, change.Host, change.Project, dst, sha); err != nil {
-		return err
-	}
-
-	if change.Project == "go" {
-		if err := writeVersionFile(ctx, dst, fmt.Sprintf("%d/%d", change.Change, change.Patchset)); err != nil {
-			return err
-		}
-	}
-
-	return nil
+	return cloneFromCache(ctx, inputs, change.Host, change.Project, dst, sha)
 }
 
 // fetchRepoChangeWithCherryPick checks out a change by cherry-picking it on
@@ -282,11 +296,6 @@ func fetchRepoChangeWithCherryPick(ctx context.Context, inputs *golangbuildpb.In
 		return err
 	}
 
-	if change.Project == "go" {
-		if err := writeVersionFile(ctx, dst, fmt.Sprintf("%d/%d", change.Change, change.Patchset)); err != nil {
-			return err
-		}
-	}
 	return nil
 }
 
@@ -297,16 +306,7 @@ func fetchRepoAtCommit(ctx context.Context, inputs *golangbuildpb.Inputs, commit
 		return err
 	}
 
-	if err := cloneFromCache(ctx, inputs, commit.Host, commit.Project, dst, commit.Id); err != nil {
-		return err
-	}
-
-	if commit.Project == "go" {
-		if err := writeVersionFile(ctx, dst, commit.Id); err != nil {
-			return err
-		}
-	}
-	return nil
+	return cloneFromCache(ctx, inputs, commit.Host, commit.Project, dst, commit.Id)
 }
 
 // fetchDependencies uses 'go mod download' to fetch
@@ -375,10 +375,6 @@ func goModDownload(ctx context.Context, spec *buildSpec, stepName, dir string) (
 		return lucierrors.Annotate(err, "Failed to run %q", stepName).Err()
 	}
 	return nil
-}
-
-func writeVersionFile(ctx context.Context, dst, version string) error {
-	return writeFile(ctx, filepath.Join(dst, "VERSION"), "devel "+version)
 }
 
 func writeFile(ctx context.Context, path, data string) (err error) {
