@@ -16,6 +16,29 @@
       "message": "Friday ping",
       "revId": "1ba36a178b94034a3b5c99c51ceb9d48e685a1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbd1554_9769f402",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-11-10T18:24:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we just be using `t.TempDir()`, instead of wrapping it in `ioutil.TempDir`?",
+      "range": {
+        "startLine": 186,
+        "startChar": 16,
+        "endLine": 186,
+        "endChar": 30
+      },
+      "revId": "1ba36a178b94034a3b5c99c51ceb9d48e685a1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
