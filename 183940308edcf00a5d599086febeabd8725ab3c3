@@ -16,6 +16,24 @@
       "message": "lets change the return val of all `CheckAndAdd` to return (bool, error) where `bool` represents if we added an asset/DUT/rack, and use that to make the check. the `e.DUTExists` as the error doesn\u0027t really make sense to me because i dont really think it means \"error\"\n\nwe should change all `CheckAndAdd` and ignore the `bool` for asset/rack since it wont matter for us",
       "revId": "183940308edcf00a5d599086febeabd8725ab3c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948e4f27_8121431c",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-10T20:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47ceb03_42fba015",
+      "revId": "183940308edcf00a5d599086febeabd8725ab3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
