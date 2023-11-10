@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a4748e_53fa1129",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-10T20:58:29Z",
+      "side": 1,
+      "message": "Excellent, thank you. Makes for a nice small change.",
+      "parentUuid": "5da63976_8f6a4305",
+      "revId": "0ca514e8d575fd540677c7eec2e7e41faaa6bfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a87b720_c455ba0b",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-10T18:01:27Z",
       "side": 1,
       "message": "I suggest documenting the special behavior regarding VERSION file here, since the \"fetchRepo\" name and its current doc don\u0027t communicate that.",
+      "revId": "0ca514e8d575fd540677c7eec2e7e41faaa6bfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37dcf1e_c89bb210",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-10T20:58:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a87b720_c455ba0b",
       "revId": "0ca514e8d575fd540677c7eec2e7e41faaa6bfb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0c213af9_5a0b6715",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-10T20:58:29Z",
+      "side": 1,
+      "message": "I\u0027m not opposed to putting it in, but I don\u0027t see an obvious spot for it. If you can suggest one I\u0027m happy to. At the end of the day having a no-op option specified seems harmless enough to me.",
+      "parentUuid": "10ac0849_40ede1ba",
+      "revId": "0ca514e8d575fd540677c7eec2e7e41faaa6bfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c7cdfee8_0c641b13",
         "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.pb.go",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2023-11-10T18:01:27Z",
       "side": 1,
       "message": "FWIW protoc-gen-go is reverting to an older version; probably not a big deal.",
+      "revId": "0ca514e8d575fd540677c7eec2e7e41faaa6bfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70417674_6ab05ef3",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-10T20:58:29Z",
+      "side": 1,
+      "message": "Dunno. I\u0027ve updated depot tools.",
+      "parentUuid": "c7cdfee8_0c641b13",
       "revId": "0ca514e8d575fd540677c7eec2e7e41faaa6bfb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
