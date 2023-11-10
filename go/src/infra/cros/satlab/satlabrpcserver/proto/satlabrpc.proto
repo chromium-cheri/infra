@@ -220,7 +220,7 @@ message AddPoolResponse {}
 message UpdatePoolRequest {
   // NEXT_TAG = 3
   message Item {
-    string address = 1;
+    string hostname = 1;
     repeated string pools = 2;
   }
 
