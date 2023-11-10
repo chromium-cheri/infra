@@ -16,6 +16,29 @@
       "message": "ping of friendliness",
       "revId": "2494654964275b38a0c694b0d7ce35e89139870b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833a1325_975363d6",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-11-10T18:30:33Z",
+      "side": 1,
+      "message": "What is the worktree error? Change seems fine to me though.",
+      "range": {
+        "startLine": 552,
+        "startChar": 85,
+        "endLine": 552,
+        "endChar": 93
+      },
+      "revId": "2494654964275b38a0c694b0d7ce35e89139870b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
