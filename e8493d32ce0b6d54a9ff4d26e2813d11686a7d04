@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b076bc0f_196cf09d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-10T22:02:03Z",
+      "side": 1,
+      "message": "I am not a huge fan of this being a bool. Can we make it an enum in another CL?",
+      "range": {
+        "startLine": 57,
+        "startChar": 63,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "e8493d32ce0b6d54a9ff4d26e2813d11686a7d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664d9d95_bc1fc9e8",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-10T22:02:03Z",
+      "side": 1,
+      "message": "Can any of these jobs `panic`? We can catch and re-raise in a loop, for example.",
+      "revId": "e8493d32ce0b6d54a9ff4d26e2813d11686a7d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
