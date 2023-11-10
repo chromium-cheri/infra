@@ -39,6 +39,30 @@
       },
       "revId": "2494654964275b38a0c694b0d7ce35e89139870b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7f5019_d2cd78c4",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-10T18:31:46Z",
+      "side": 1,
+      "message": "```\ngit_test.go:524: assert failed: error: cannot delete branch \u0027newbranch\u0027 used by worktree at \u0027/tmp/TestDeleteBranch_inBranch662777134/001\u0027                \n        : exit status 1 does not contain \"checked out\"\n```",
+      "parentUuid": "833a1325_975363d6",
+      "range": {
+        "startLine": 552,
+        "startChar": 85,
+        "endLine": 552,
+        "endChar": 93
+      },
+      "revId": "2494654964275b38a0c694b0d7ce35e89139870b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
