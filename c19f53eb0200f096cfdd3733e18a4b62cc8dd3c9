@@ -16,6 +16,23 @@
       "message": "This gets us off of the deprecated pkg_resources library.\n\nHOWEVER, it is not a guaranteed compatible replacement -- there are certain version strings that were accepted before (like \"2.4pl1\") will now be rejected. I don\u0027t _think_ this affects any of our 3pp packages, but I\u0027m not positive. The `packaging` module is explicitly geared towards Python versioning, so given that this is a completely different context, the alternative is probably to find a different library or roll our own code.",
       "revId": "c19f53eb0200f096cfdd3733e18a4b62cc8dd3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca01c0ea_0b2401c3",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-10T04:57:07Z",
+      "side": 1,
+      "message": "Better to follow\nhttps://google.github.io/styleguide/pyguide.html#s3.13-imports-formatting:~:text\u003dImports%20should%20be%20grouped%20from%20most%20generic%20to%20least%20generic%3A\n?",
+      "revId": "c19f53eb0200f096cfdd3733e18a4b62cc8dd3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
