@@ -16,6 +16,24 @@
       "message": "Hi Andrew, I also made this change here to get this test to pass locally.\n\nI don\u0027t think this change weakens the unit test net. WDYT",
       "revId": "ad3a4ce7d9088de53ba6a40ce263970a3a3a56eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ea768d_66dc81cc",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2023-11-10T19:11:12Z",
+      "side": 1,
+      "message": "Seems fine to me (actually calling git in these tests seems likely to cause flakes, but that\u0027s another issue).",
+      "parentUuid": "6ae57423_7f1df0e3",
+      "revId": "ad3a4ce7d9088de53ba6a40ce263970a3a3a56eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
