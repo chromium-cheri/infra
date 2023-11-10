@@ -46,6 +46,30 @@
       },
       "revId": "8532d2a8778a7d6538c6e8195d24be70dbe06d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12f6b6f_ef984b98",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-10T18:48:15Z",
+      "side": 1,
+      "message": "Speculatively marking resolved.",
+      "parentUuid": "a72079ba_8ecb3a2d",
+      "range": {
+        "startLine": 589,
+        "startChar": 22,
+        "endLine": 589,
+        "endChar": 29
+      },
+      "revId": "8532d2a8778a7d6538c6e8195d24be70dbe06d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
