@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "315d43b8_4a54de5f",
+        "filename": "go/src/infra/cros/satlab/common/dut/add.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-11-10T19:28:10Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "e098ebf1_6f9bb55f",
+      "range": {
+        "startLine": 268,
+        "startChar": 18,
+        "endLine": 268,
+        "endChar": 45
+      },
+      "revId": "c40261bab0ad78be65f3566601a5534fdaf017ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aab731e_8108e1fa",
@@ -133,6 +157,30 @@
       "side": 0,
       "message": "same here",
       "parentUuid": "0ebf3e60_3c9de6b3",
+      "range": {
+        "startLine": 282,
+        "startChar": 8,
+        "endLine": 282,
+        "endChar": 9
+      },
+      "revId": "c40261bab0ad78be65f3566601a5534fdaf017ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0018c5_dfa4f674",
+        "filename": "go/src/infra/cros/satlab/common/dut/add.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-11-10T19:28:10Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "1f430174_5a7cf8dc",
       "range": {
         "startLine": 282,
         "startChar": 8,
