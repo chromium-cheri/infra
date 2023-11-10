@@ -106,6 +106,14 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
     }
   }
 
+  _userUpdated(evt) {
+    console.log(this.$.csa)
+    console.log("event",evt)
+    // his.signedIn = this.$.csa.signedIn;
+    // this.authHeaders = this.$.csa.authHeaders;
+    // this.profile = this.$.csa.profile;
+  }
+
   _computeIsPerfTree(tree) {
     return tree && tree.name == 'chromium.perf';
   }
