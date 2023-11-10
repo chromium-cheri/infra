@@ -22,6 +22,30 @@
       },
       "revId": "8532d2a8778a7d6538c6e8195d24be70dbe06d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72079ba_8ecb3a2d",
+        "filename": "go/src/infra/cros/internal/git/git_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-10T18:42:49Z",
+      "side": 1,
+      "message": "I think there\u0027s something I\u0027m not seeing. Don\u0027t the fake local and fake remote have to be kept separate?\n\nAre you proposing something like the following?\n\n```\nlocal :\u003d filepath.Join(t.TempDir(), \"local\")\n```",
+      "parentUuid": "7183ccd1_e38600ac",
+      "range": {
+        "startLine": 589,
+        "startChar": 22,
+        "endLine": 589,
+        "endChar": 29
+      },
+      "revId": "8532d2a8778a7d6538c6e8195d24be70dbe06d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
