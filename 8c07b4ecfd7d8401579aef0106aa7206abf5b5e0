@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b95746_40888a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2023-11-11T00:25:58Z",
+      "side": 1,
+      "message": "I remove the write permission as we only need to read it from drone-agent",
+      "revId": "8c07b4ecfd7d8401579aef0106aa7206abf5b5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
