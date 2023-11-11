@@ -32,6 +32,7 @@ http {
     '"bytes_sent":$body_bytes_sent,'
     '"content_length":$sent_http_content_length,'
     '"host":"$host",'
+    '"server_name":"$hostname",'
     '"method":"$request_method",'
     '"proxy_host":"$proxy_host",'
     '"referer":"$http_referer",'
@@ -75,7 +76,7 @@ http {
 
     location / {
       add_header           'X-Cache-L4' '$upstream_cache_status';
-      add_header           'X-CACHING-BACKEND-L4' '$host';
+      add_header           'X-CACHING-BACKEND-L4' '$hostname';
       proxy_cache_lock      on;
       proxy_cache_lock_age  3600s;
       proxy_cache_lock_timeout 3600s;
@@ -157,7 +158,7 @@ http {
     # A CQ build URL is like "/download/chromeos-image-archive/coral-cq/R92-13913.0.0-46943-8850024658050820208/...".
     location ~ ^/download/[^/]+/[^/]+-cq/ {
       add_header            'X-Cache-L7' '$upstream_cache_status';
-      add_header            'X-CACHING-BACKEND-L7' '$host';
+      add_header            'X-CACHING-BACKEND-L7' '$hostname';
       slice 30m;
       proxy_cache_lock on;
       proxy_cache_lock_age 900s;
@@ -181,7 +182,7 @@ http {
     }
     location ~ ^/[^/]+/[^/]+/[^/]+-cq/ {
       add_header            'X-Cache-L7' '$upstream_cache_status';
-      add_header            'X-CACHING-BACKEND-L7' '$host';
+      add_header            'X-CACHING-BACKEND-L7' '$hostname';
       proxy_cache_lock on;
       proxy_cache_lock_age 3600s;
       proxy_cache_lock_timeout 3600s;
@@ -206,7 +207,7 @@ http {
     # '/extract' etc.
     location / {
       add_header            'X-Cache-L7' '$upstream_cache_status';
-      add_header            'X-CACHING-BACKEND-L7' '$host';
+      add_header            'X-CACHING-BACKEND-L7' '$hostname';
       proxy_cache_lock on;
       proxy_cache_lock_age 3600s;
       proxy_cache_lock_timeout 3600s;
@@ -227,7 +228,7 @@ http {
     }
     location ~ ^/download/ {
       add_header            'X-Cache-L7' '$upstream_cache_status';
-      add_header            'X-CACHING-BACKEND-L7' '$host';
+      add_header            'X-CACHING-BACKEND-L7' '$hostname';
         slice 30m;
         proxy_cache_lock on;
         proxy_cache_lock_age 900s;
