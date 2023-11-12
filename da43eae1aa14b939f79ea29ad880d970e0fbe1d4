@@ -16,6 +16,24 @@
       "message": "We don\u0027t need to run this on either Linux or Windows ARM platforms yet. But you can leave them if you prefer.",
       "revId": "da43eae1aa14b939f79ea29ad880d970e0fbe1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd54b19c_21699b1b",
+        "filename": "build/packages/pkgbuild.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-11-12T21:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0062a299_6e5decd5",
+      "revId": "da43eae1aa14b939f79ea29ad880d970e0fbe1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
