@@ -39,6 +39,30 @@
       },
       "revId": "e37cf699f8e4b2f16e53422112a1681de2efb2a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c699d63e_22152a9c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-13T23:54:36Z",
+      "side": 1,
+      "message": "It doesn\u0027t apply here as we have to pass the pointer of the string as the parameter.",
+      "parentUuid": "e5c75b6a_9f7ab4a3",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 16
+      },
+      "revId": "e37cf699f8e4b2f16e53422112a1681de2efb2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
