@@ -93,6 +93,30 @@
       },
       "revId": "f04a40b39b5c4acf508e4ff32ba7a9bf0dd88c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a611d9ac_41c250df",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-13T06:25:39Z",
+      "side": 1,
+      "message": "Looking at the sample output, the root entry isn\u0027t necessary, IMO.",
+      "parentUuid": "464b7365_7da98b0a",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "f04a40b39b5c4acf508e4ff32ba7a9bf0dd88c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

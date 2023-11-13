@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c27915e_3fb74502",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/exporter/exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-13T06:25:39Z",
+      "side": 1,
+      "message": "`(executable)` or something to be more explicit?",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "615a2581e336eb59b2126cb9570b087c97d0fb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
