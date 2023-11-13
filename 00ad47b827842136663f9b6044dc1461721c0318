@@ -22,6 +22,30 @@
       },
       "revId": "00ad47b827842136663f9b6044dc1461721c0318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9db0e96_7da7fa28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-11-13T21:31:41Z",
+      "side": 1,
+      "message": "Yikes, thanks.",
+      "parentUuid": "ccc7bb69_722b1d82",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "00ad47b827842136663f9b6044dc1461721c0318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
