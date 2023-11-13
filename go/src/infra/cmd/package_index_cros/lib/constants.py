@@ -12,6 +12,10 @@ PRINT_DEPS_SCRIPT_PATH = os.path.join(PACKAGE_SCRIPTS_DIR, 'print_deps.py')
 # Set of packages that should be fine to work with but are not handled properly
 # yet.
 TEMPORARY_UNSUPPORTED_PACKAGES = {
+    # I don't know why but it's broken.
+    'media-libs/mesa'
+    'sys-devel/llvm'
+
     # Reason: build dir does not contain out/Debug
     # Is built with Makefile but lists .gn in CROS_WORKON_SUBTREE.
     'chromeos-base/avtest_label_detect',
