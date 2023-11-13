@@ -71,16 +71,16 @@ func newIPEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, erro
 	if p.GetVlan() == "" {
 		return nil, errors.Reason("Empty vlan in IP").Err()
 	}
-	if p.GetIpv4() == 0 {
-		return nil, errors.Reason("Empty ipv4 in IP").Err()
-	}
-	if p.GetIpv4Str() == "" {
-		return nil, errors.Reason("Empty ipv4 str in IP").Err()
+	hasIpv4 := (p.GetIpv4() != 0) && (p.GetIpv4Str() != "")
+	hasIpv6 := (len(p.GetIpv6()) != 0)
+	if !hasIpv4 && !hasIpv6 {
+		return nil, errors.Reason("Neither IPv4 nor IPv6 in IP").Err()
 	}
 	return &IPEntity{
 		ID:       p.GetId(),
 		IPv4:     p.GetIpv4(),
 		IPv4Str:  p.GetIpv4Str(),
+		IPv6:     p.GetIpv6(),
 		Vlan:     p.GetVlan(),
 		Occupied: p.GetOccupied(),
 		Reserve:  p.GetReserve(),
