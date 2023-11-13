@@ -34,6 +34,24 @@
       "parentUuid": "943d1147_34c0aa12",
       "revId": "b847b43c11e6cc4e4cf7553642474b4687f4236d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29df8252_11acc144",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-13T23:20:54Z",
+      "side": 1,
+      "message": "I mean showing more detailed message about what\u0027s missing (e.g. empty ipv4, empty ipv6) would make it clearer rather than bundling up everything into neither nor in addition to early exit (e.g. if ipv4 is empty return instead of checking ipv6).",
+      "parentUuid": "2f7818cb_384ae938",
+      "revId": "b847b43c11e6cc4e4cf7553642474b4687f4236d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
