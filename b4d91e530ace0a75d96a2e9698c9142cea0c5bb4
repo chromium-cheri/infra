@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f0f268_98b0f1db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-13T07:11:43Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b4d91e530ace0a75d96a2e9698c9142cea0c5bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9915954a_029f85a9",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-13T07:11:43Z",
+      "side": 1,
+      "message": "Adding the testers now to be conform with other platforms.",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "b4d91e530ace0a75d96a2e9698c9142cea0c5bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
