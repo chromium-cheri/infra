@@ -258,11 +258,17 @@ $INTERP -s -S "$SCRIPT_DIR/python_mod_gen.py" \
   --output ./Modules/Setup.local \
   "${SETUP_LOCAL_FLAGS[@]}"
 
+# Ensure that we don't try to regenerate this file, as it requires the
+# same python version we are building.
+# TODO: Remove this once source cache mtimes are preserved:
+# https://chromium-review.googlesource.com/c/infra/infra/+/5020268
+touch Modules/_blake2/blake2s_impl.c
+
 # Build production Python. BASEMODLIBS override allows -lpthread to be
 # at the end of the linker command for old gcc's (like 4.9, still used on e.g.
 # arm64 as of Nov 2019). This can likely go away when the dockcross base images
 # update to gcc-6 or later.
-make install BASEMODLIBS=$BASEMODLIBS
+make -j $(nproc) -d install BASEMODLIBS=$BASEMODLIBS
 
 # Augment the Python installation.
 
