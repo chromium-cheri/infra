@@ -33,6 +33,24 @@
       "message": "Maybe we should use DeltaAbsolute instead of DeltaPercentage? Trying to think about might be a delta for retries that we want to pay attention to. Maybe start with 5% and then increase if that\u0027s too low?",
       "revId": "09c7a31832a02ef8bc8ec845fedc2895f55b4969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e97a3e0_6f8265cf",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-11-13T20:25:40Z",
+      "side": 1,
+      "message": "Ah yeah, that sgtm. Done",
+      "parentUuid": "58f0dd74_ed7a55cd",
+      "revId": "09c7a31832a02ef8bc8ec845fedc2895f55b4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
