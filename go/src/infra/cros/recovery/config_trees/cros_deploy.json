@@ -152394,7 +152394,7 @@
                 "Retrieves the production btpeer chameleond config from GCS and stores it in the exec state for later reference."
               ],
               "exec_name": "btpeer_fetch_btpeer_chameleond_release_config",
-              "run_control": "RERUN_AFTER_RECOVERY"
+              "run_control": "RUN_ONCE"
             },
             {
               "name": "Identify expected chameleond release bundle",
@@ -152403,7 +152403,7 @@
                 "Note: For now this step ignores the DUT host and always selects the latest, non-next bundle."
               ],
               "exec_name": "btpeer_identify_expected_chameleond_release_bundle",
-              "run_control": "RERUN_AFTER_RECOVERY"
+              "run_control": "RUN_ONCE"
             },
             {
               "name": "Fetch installed chameleond bundle commit from btpeer",
@@ -152748,7 +152748,7 @@
                 "Retrieves the production OpenWrt image config from GCS and stores it in the controller state for later reference."
               ],
               "exec_name": "wifi_router_openwrt_fetch_config",
-              "run_control": "RERUN_AFTER_RECOVERY"
+              "run_control": "RUN_ONCE"
             },
             {
               "name": "Identify expected OS image for this OpenWrt device",
@@ -152757,7 +152757,7 @@
                 "The UUID of the expected image is stored in the controller state for later reference."
               ],
               "exec_name": "wifi_router_openwrt_identify_expected_image",
-              "run_control": "RERUN_AFTER_RECOVERY"
+              "run_control": "RUN_ONCE"
             },
             {
               "name": "Device has expected OpenWrt OS image",
