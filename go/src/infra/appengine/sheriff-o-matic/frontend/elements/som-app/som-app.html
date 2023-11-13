@@ -2,6 +2,8 @@
 
 <link rel="import" href="../../bower_components/chopsui/chops-header.html">
 <link rel="import" href="../../bower_components/chopsui/chops-login.html">
+<link rel="import" href="../../bower_components/chopsui/chops-signin.html">
+<link rel="import" href="../../bower_components/google-apis/google-client-loader.html">
 <link rel="import" href="../../bower_components/iron-icons/iron-icons.html">
 <link rel="import" href="../../bower_components/iron-location/iron-location.html">
 <link rel="import" href="../../bower_components/iron-pages/iron-pages.html">
@@ -192,7 +194,10 @@
           </span>
           <span hidden$="[[_lastUpdated]]" id="lastUpdatedUnknown">Unknown</span>
         </div>
-        <chops-login id="username" user="[[user]]" logout-url="[[logoutUrl]]"></chops-login>
+        <chops-login id="username" user="[[user]]" logout-url="[[logoutUrl]]"></chops-login>   
+        <chops-signin></chops-signin>
+        <chops-signin-aware id="csa">
+        </chops-signin-aware>
         <iron-icon id="refresh" on-tap="_refresh" icon="refresh"></iron-icon>
         <paper-spinner id="fetchingAlerts" active="[[_fetchingAlerts]]"></paper-spinner>
       </div>
