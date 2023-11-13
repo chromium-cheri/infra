@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1726d2_75263874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-13T20:38:48Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "a20e3905c121f59256abd98958c75057ac43c8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747d36c6_408d5422",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-13T20:38:48Z",
+      "side": 1,
+      "message": "The %q is what\u0027s needed for correct handling of newlines and such in the version file content, right? I trust you\u0027ve checked or are willing to follow up otherwise.",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 60
+      },
+      "revId": "a20e3905c121f59256abd98958c75057ac43c8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
