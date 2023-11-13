@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e16de93_fbc257db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-13T05:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee98cf2_224e5d84",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "f04a40b39b5c4acf508e4ff32ba7a9bf0dd88c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d40bbf_55ac0ff5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-13T05:50:37Z",
       "side": 1,
       "message": "Is this default value still necessary?",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "f04a40b39b5c4acf508e4ff32ba7a9bf0dd88c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464b7365_7da98b0a",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-13T05:54:25Z",
+      "side": 1,
+      "message": "`.       a4c0cecc5e3c83ddd6bc3f440d95a17141857df62d2ac134461495fe032bc66b/499    \u003cdirectory\u003e`\n\nwould be better than\n`       a4c0cecc5e3c83ddd6bc3f440d95a17141857df62d2ac134461495fe032bc66b/499    \u003cdirectory\u003e`\n\n?",
+      "parentUuid": "f2d40bbf_55ac0ff5",
       "range": {
         "startLine": 141,
         "startChar": 10,
