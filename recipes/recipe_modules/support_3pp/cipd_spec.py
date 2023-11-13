@@ -233,6 +233,8 @@ class CIPDSpec(object):
     pkg_def = self._api.cipd.PackageDefinition(self._pkg, root, install_mode)
     if preserve_writable:
       pkg_def.preserve_writable = True
+    # Preserve mtimes since build systems may rely on this for dependencies.
+    pkg_def.preserve_mtime = True
     pkg_def.add_dir(root, exclusions)
     if version_file:
       pkg_def.add_version_file(str(version_file))
