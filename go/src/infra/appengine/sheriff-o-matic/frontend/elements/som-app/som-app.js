@@ -106,6 +106,34 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
     }
   }
 
+  _userUpdated(evt) {
+    console.log("_userUpdated")
+    console.log({
+     "signedin":this.$.csa.signedIn,
+      "authHeaders":this.$.csa.authHeaders,
+      "profile":this.$.csa.profile
+    })
+    if (this.$.csa.signedIn){
+      const ISSUE_TRACKER_QA_API_ROOT = 'https://test-issuetracker.corp.googleapis.com';
+      const GOOGLE_ISSUE_TRACKER_API_ROOT = 'https://issuetracker.corp.googleapis.com';
+      const GOOGLE_ISSUE_TRACKER_DISCOVERY_PATH = '/$discovery/rest';
+      const version = 'v3';
+      gapi.load('client', function() {
+        /* Ready. Make a call to gapi.auth2.init or some other API */ 
+        console.log("load client")   
+        gapi.client.load(ISSUE_TRACKER_QA_API_ROOT + GOOGLE_ISSUE_TRACKER_DISCOVERY_PATH, version, () => {
+          console.log('load issuetracker')
+          const request = gapi.client.corp_issuetracker.issues.get({
+            'issueId': "23",
+          });
+          request.execute((response) => {
+            console.log(response)
+          });
+      });
+      });
+    }
+  }
+
   _computeIsPerfTree(tree) {
     return tree && tree.name == 'chromium.perf';
   }
