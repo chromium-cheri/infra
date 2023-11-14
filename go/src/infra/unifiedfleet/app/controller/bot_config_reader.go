@@ -65,7 +65,13 @@ func GetConfigAndGitClient(ctx context.Context) (*config.OwnershipConfig, git.Cl
 	}
 	ownershipConfig := config.Get(ctx).GetOwnershipConfig()
 	gitTilesClient, err := es.NewGitTilesInterface(ctx, ownershipConfig.GetGitilesHost())
+	if err != nil {
+		return nil, nil, err
+	}
 	currentSha1, err := fetchLatestSHA1(ctx, gitTilesClient, ownershipConfig.GetProject(), ownershipConfig.GetBranch())
+	if err != nil {
+		return nil, nil, err
+	}
 	isSameSha1 := prevConfig.compareAndSetSha(currentSha1)
 	if isSameSha1 {
 		logging.Infof(ctx, "Nothing changed for enc/security config files - lastest SHA1 : %s", currentSha1)
