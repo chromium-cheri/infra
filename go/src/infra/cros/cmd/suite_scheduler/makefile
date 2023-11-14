@@ -8,7 +8,7 @@ BIN=suite_scheduler
 GENERATEDSUSCHCFG=configparser/generated/suite_scheduler.cfg
 GENERATEDLABCFG=configparser/generated/lab_config.cfg
 
-all: run
+all: build
 
 run: build
 	./$(BIN) >$(STDOUTFILE) 2>$(STDERRFILE)

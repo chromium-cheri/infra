@@ -104,6 +104,6 @@ func innerRun() int {
 	return 0
 }
 
-func main() {
+func mainsdafsf() {
 	os.Exit(innerRun())
 }
