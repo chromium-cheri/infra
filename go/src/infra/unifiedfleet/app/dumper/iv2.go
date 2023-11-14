@@ -195,6 +195,9 @@ func GetAssetToHostnameMap(ctx context.Context, client *bigquery.Client) (map[st
 	// call to Next()
 	var d mapping
 	err = it.Next(&d)
+	if err != nil {
+		return nil, err
+	}
 	assetsToHostname := make(map[string]string, int(it.TotalRows))
 	assetsToHostname[d.AssetTag] = d.HostName
 
