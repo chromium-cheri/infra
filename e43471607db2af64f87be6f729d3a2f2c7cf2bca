@@ -71,6 +71,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54cdb56_d8695782",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T21:48:44Z",
+      "side": 1,
+      "message": "linked the bug and added details.",
+      "parentUuid": "35c9f1f8_ace6fbff",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffd3ab5_c616a078",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T21:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6894bc_37673739",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b7eef3_8bd183d4",
@@ -138,6 +174,24 @@
       "side": 1,
       "message": "ideally, we should `return false` after the logging.",
       "parentUuid": "7cac309b_bcb494f9",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d001ece4_07bde5c7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T21:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eff3ac9_7aaf080c",
       "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
