@@ -16,6 +16,23 @@
       "message": "Mention that both controls are always checked because in CCD + debug header combo setups, it\u0027s currently an implementation detail of `futility` + `servod` which path (CCD or debug header) will get used for AP FW flashing via Servo.",
       "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b7eef3_8bd183d4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-14T20:30:06Z",
+      "side": 1,
+      "message": "Just confirm: this line is called even when `err` isn\u0027t nil. Is that a WAI?\n\nUsually, the return value can be undefined when there are errors.",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
