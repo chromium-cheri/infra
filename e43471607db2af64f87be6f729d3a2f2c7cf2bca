@@ -194,6 +194,24 @@
       "parentUuid": "8eff3ac9_7aaf080c",
       "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ac89d1_2b45d882",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-11-14T21:52:10Z",
+      "side": 1,
+      "message": "`cpu_fw_spi_depends_on_ec_fw` is only guaranteed to exist when `cpu_fw_spi` exists.\n\nSimilarly, `ccd_cpu_fw_spi_depends_on_ec_fw` is only guaranteed to exist when `ccd_cpu_fw_spi` exists.\n\nEither the CCD or non-CCD controls may not exist when that servo type isn\u0027t in use.\n\nWhat that means here is do *not* return early from the loop just because a \"_depends_on_ec_fw\" control doesn\u0027t exist.\n\nIf you first check that `cpu_fw_spi` exists, and it does, and then it turns out `cpu_fw_spi_depends_on_ec_fw` doesn\u0027t exist - that would be a servod config mistake/bug and it is okay to fail loudly for it here.\n\nBut if you haven\u0027t checked that `cpu_fw_spi` actually exists, don\u0027t write code assuming that `cpu_fw_spi_depends_on_ec_fw` will.\n\nSame goes for `ccd_cpu_fw_spi` + `ccd_cpu_fw_spi_depends_on_ec_fw` pair.\n\nPatchset 1 looks okay in this regard.  Ideally we would have better differentiation between control not exists vs other unexpected errors.  But if lacking that, this code must continue looping to check the next variable.",
+      "parentUuid": "8eff3ac9_7aaf080c",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
