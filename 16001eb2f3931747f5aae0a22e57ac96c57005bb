@@ -50,6 +50,24 @@
       "message": "This field seems to be set, but unused. Its doc doesn\u0027t make it clear whether it includes -review or doesn\u0027t or permits both.\n\nsourceSpec already has *bbpb.GerritChange and *bbpb.GitilesCommit fields, and in `deriveBuildSpec` we require exactly one to be non-nil. Both of them have a Host field.\n\nIn other words, it seems this field isn\u0027t needed and can be dropped? Or do you expect to need it in an upcoming CL?",
       "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bbea7c_493e7cf7",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-14T22:30:29Z",
+      "side": 1,
+      "message": "I understand more about why you want this here after off-line discussion.\n\nI think the field is fine if you clear up its documentation. It might be simpler to say that its value is change.Host or change.Host, whichever of those isn\u0027t nil.\n\n(I also feel like it could be a method to avoid the possibility of skew, but field is fine if you prefer that. I trust we\u0027ll get its value in `deriveBuildSpec` right.)",
+      "parentUuid": "e2d4bb7d_743272ec",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
