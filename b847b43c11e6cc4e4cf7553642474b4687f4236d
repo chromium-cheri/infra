@@ -70,6 +70,24 @@
       "parentUuid": "29df8252_11acc144",
       "revId": "b847b43c11e6cc4e4cf7553642474b4687f4236d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce157341_0077b45e",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2023-11-14T00:14:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "286281d6_df37e7e0",
+      "revId": "b847b43c11e6cc4e4cf7553642474b4687f4236d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
