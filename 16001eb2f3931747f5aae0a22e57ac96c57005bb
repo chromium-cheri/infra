@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17ef660d_51782e41",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-14T22:27:16Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tgoSrc, err \u003d sourceForBranch(ctx, authenticator,  publicGoHost, \"go\", inputs.GoBranch)\n```",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a584d1_bf6b199e",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-14T22:27:16Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tgoSrc, err \u003d sourceForGoBranchAndCommit(publicGoHost, inputs.GoBranch, inputs.GoCommit)\n```",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2d4bb7d_743272ec",
         "filename": "go/src/infra/experimental/golangbuild/fetch.go",
         "patchSetId": 2
