@@ -117,6 +117,24 @@
       "parentUuid": "a207b65a_97f07c4a",
       "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d042791c_782cc3eb",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-14T03:08:03Z",
+      "side": 1,
+      "message": "`_secs` also LGTM. \n\n\u003e or exec_ms with milliseconds?\n\nIf we use milliseconds, does it make sense to avoid float? \nIt might be efficient to aggregate.",
+      "parentUuid": "73272bf6_11c725cb",
+      "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
