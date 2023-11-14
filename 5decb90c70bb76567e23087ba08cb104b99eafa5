@@ -99,6 +99,24 @@
       "parentUuid": "c0318024_f6621df9",
       "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73272bf6_11c725cb",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-14T03:02:41Z",
+      "side": 1,
+      "message": "`_seconds` seems long. is it ok to `exec_secs` with \"%.2f\" ?\n\nor `exec_ms` with milliseconds?",
+      "parentUuid": "a207b65a_97f07c4a",
+      "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
