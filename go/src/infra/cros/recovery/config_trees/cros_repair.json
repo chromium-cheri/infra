@@ -13950,7 +13950,7 @@
               "name": "Pulse GSC_RST_L with servo and wait for SSH",
               "docs": [
                 "This repair action call `gsc_reset:on sleep:1 gsc_reset:off` by servo.",
-                "The action is applicable only for setups with c2d2"
+                "The action works with servo_micro/c2d2 if gsc_reset present."
               ],
               "conditions": [
                 {
@@ -13985,8 +13985,19 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
-                  "name": "is_servo_c2d2",
-                  "exec_name": "is_servo_c2d2",
+                  "name": "servo_has_debug_header",
+                  "exec_name": "servo_has_debug_header",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
+                  "name": "Has gsc_reset control",
+                  "docs": [
+                    "Read and print gsc_reset control value to logs."
+                  ],
+                  "exec_name": "servod_has",
+                  "exec_args": [
+                    "command:gsc_reset"
+                  ],
                   "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
@@ -14026,6 +14037,17 @@
                         }
                       ],
                       "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Has gsc_reset control",
+                      "docs": [
+                        "Read and print gsc_reset control value to logs."
+                      ],
+                      "exec_name": "servod_has",
+                      "exec_args": [
+                        "command:gsc_reset"
+                      ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
@@ -14082,6 +14104,17 @@
                         }
                       ],
                       "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Has gsc_reset control",
+                      "docs": [
+                        "Read and print gsc_reset control value to logs."
+                      ],
+                      "exec_name": "servod_has",
+                      "exec_args": [
+                        "command:gsc_reset"
+                      ],
                       "run_control": "RERUN_AFTER_RECOVERY"
                     }
                   ],
