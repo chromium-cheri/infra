@@ -16,6 +16,24 @@
       "message": "Test: https://ci.chromium.org/swarming/task/65e7d444edaffc10?server\u003dchromium-swarm.appspot.com",
       "revId": "cb9706bc83bd15ba6c304703af1f622e213c1d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b99501_87092cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2023-11-14T22:46:58Z",
+      "side": 1,
+      "message": "Run succeeded.",
+      "parentUuid": "a7238b7c_3d1c486d",
+      "revId": "cb9706bc83bd15ba6c304703af1f622e213c1d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
