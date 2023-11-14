@@ -16,6 +16,24 @@
       "message": "Maybe try this?\nif err:\u003d it.Next(\u0026d); err !\u003d nil {\n    return nil, err\n}",
       "revId": "e35e4f6321c18979a9497d35d4eb7985bb8608c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6657ad16_c0214138",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-14T01:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a70490_ce259df6",
+      "revId": "e35e4f6321c18979a9497d35d4eb7985bb8608c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
