@@ -6,13 +6,29 @@ package configparser
 
 import (
 	"fmt"
+	"infra/cros/cmd/suite_scheduler/common"
+	"time"
 
 	infrapb "go.chromium.org/chromiumos/infra/proto/go/testplans"
 )
 
+// FetchAllConfigs returns all configs.
+func (s *SuiteSchedulerConfigs) FetchAllConfigs() ConfigList {
+	return s.configList
+}
+
+// FetchAllConfigs returns all configs.
+func (s *SuiteSchedulerConfigs) FetchConfigTargetOptions(configName string) (TargetOptions, error) {
+	targetOptions, ok := s.configTargets[configName]
+	if !ok {
+		return nil, fmt.Errorf("Target options for config %s not found.", configName)
+	}
+	return targetOptions, nil
+}
+
 // FetchAllBewBuildConfigs returns all NEW_BUILD type configs.
-func (s *SuiteSchedulerConfigs) FetchAllBewBuildConfigs() ConfigList {
-	return s.newBuildStore
+func (s *SuiteSchedulerConfigs) FetchAllNewBuildConfigs() ConfigList {
+	return s.newBuildList
 }
 
 // FetchNewBuildConfigsByBuildTarget returns all NEW_BUILD configs that are
@@ -165,4 +181,127 @@ func (s *SuiteSchedulerConfigs) FetchConfigByName(name string) (*infrapb.Schedul
 	}
 
 	return nil, fmt.Errorf("no config found with name %s", name)
+}
+
+// validateHoursAheadArgs will check that all of the arguments are within the
+// specified bounds that can be worked with.
+func validateHoursAheadArgs(startHour Hour, startDay Day, hoursAhead int64, isFortnightly bool) error {
+	// Validate that all input values fit within the expected bounds.
+	if hoursAhead < 0 {
+		return fmt.Errorf("hours head must be a positive value, %d was given", hoursAhead)
+	}
+
+	if err := isHourCompliant(startHour); err != nil {
+		return err
+	}
+
+	// This check allows the same function to be used by for the daily configs
+	// function as long as it sends over the default int64 value stored as a
+	// constant.
+	if startDay != Day(common.DefaultInt64) {
+		if err := isDayCompliant(startDay, isFortnightly); err != nil {
+			return err
+		}
+
+	}
+
+	return nil
+}
+
+// increaseTimeByAnHour increased the given hour by one and handles the day and
+// week boundaries. We do not perform Day type validation because the user can
+// omit the day return value should it not be needed.
+func increaseTimeByAnHour(hour Hour, day Day, isFortnightly bool) (Hour, Day) {
+	hour += 1
+
+	// Handle the new day boundary.
+	if hour > 23 {
+		hour = 0
+		day += 1
+	}
+
+	// Handle the new week boundary
+	if isFortnightly {
+		if day > 13 {
+
+			day = 0
+		}
+	} else if day > 6 {
+		day = 0
+	}
+
+	return hour, day
+}
+
+// FetchNextNHoursDailyConfigs returns all DAILY configs which will be triggered in
+// the next N hours after the given start time.
+func (s *SuiteSchedulerConfigs) FetchNextNHoursDailyConfigs(startTime time.Time, hoursAhead int64) (CLIConfigList, error) {
+
+	_, startHour := TimeToSuSchTime(startTime, false)
+
+	// Validate that all input values fit within the expected bounds.
+	if err := validateHoursAheadArgs(startHour, Day(common.DefaultInt64), hoursAhead, false); err != nil {
+		return nil, err
+	}
+
+	configs := CLIConfigList{}
+
+	// If hours ahead is zero then send the configs which we be triggered at the
+	// startHour.
+	if hoursAhead == 0 {
+		configs[time.Now()] = s.dailyMap[startHour]
+		return configs, nil
+	}
+
+	for i := 0; i < int(hoursAhead); i++ {
+		configs[startTime] = s.dailyMap[startHour]
+
+		// Push time the time one hour for the next iteration.
+		startTime = startTime.Add(time.Hour)
+		startHour, _ = increaseTimeByAnHour(startHour, Day(common.DefaultInt64), false)
+	}
+
+	return configs, nil
+}
+
+// fetchNextNHoursConfigsNotDaily returns all configs which will be triggered in
+// the next N hours after the given start time. WEEKLY and FORTNIGHTLY share
+// nearly all the same logic so this function is used as a base for both types
+// of configs.
+func (s *SuiteSchedulerConfigs) fetchNextNHoursConfigsNotDaily(startTime time.Time, hoursAhead int64, isFortnightly bool) (CLIConfigList, error) {
+	startDay, startHour := TimeToSuSchTime(startTime, false)
+	// Validate that all input values fit within the expected bounds.
+	if err := validateHoursAheadArgs(startHour, startDay, hoursAhead, false); err != nil {
+		return nil, err
+	}
+
+	// Select a map to iterate on based on isFortnightly.
+	var searchMap map[Day]HourMap
+	if isFortnightly {
+		searchMap = s.fortnightlyMap
+	} else {
+		searchMap = s.weeklyMap
+	}
+
+	configs := CLIConfigList{}
+	for i := 0; i < int(hoursAhead); i++ {
+		configs[startTime] = searchMap[startDay][startHour]
+
+		// Push time the time one hour for the next iteration.
+		startHour, startDay = increaseTimeByAnHour(startHour, Day(common.DefaultInt64), isFortnightly)
+	}
+
+	return configs, nil
+}
+
+// FetchNextNHoursWeeklyConfigs returns all WEEKLY configs which will be triggered in
+// the next N hours after the given start time.
+func (s *SuiteSchedulerConfigs) FetchNextNHoursWeeklyConfigs(startTime time.Time, hoursAhead int64) (CLIConfigList, error) {
+	return s.fetchNextNHoursConfigsNotDaily(startTime, hoursAhead, false)
+}
+
+// FetchNextNHoursFortnightlyConfigs returns all FORTNIGHTLY configs which will be triggered in
+// the next N hours after the given start time.
+func (s *SuiteSchedulerConfigs) FetchNextNHoursFortnightlyConfigs(startTime time.Time, hoursAhead int64) (CLIConfigList, error) {
+	return s.fetchNextNHoursConfigsNotDaily(startTime, hoursAhead, true)
 }

@@ -14,6 +14,8 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+
+	"infra/cros/cmd/suite_scheduler/configparser"
 )
 
 var (
@@ -28,6 +30,7 @@ func getApplication(authOpts auth.Options) *subcommands.DefaultApplication {
 		Title: "SuSch v1.5 golang implementation",
 		Commands: []*subcommands.Command{
 			subcommands.CmdHelp,
+			configparser.GetConfigParserCommand(authOpts),
 			authcli.SubcommandInfo(authOpts, "auth-info", false),
 			authcli.SubcommandLogin(authOpts, "auth-login", false),
 			authcli.SubcommandLogout(authOpts, "auth-logout", false),
@@ -45,7 +48,7 @@ type suiteSchedulerCommand interface {
 	validate() error
 }
 
-func mainS() {
+func main() {
 	opts := chromeinfra.DefaultAuthOptions()
 	s := &suiteSchedulerApplication{
 		getApplication(opts),

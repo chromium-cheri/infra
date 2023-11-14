@@ -1,0 +1,43 @@
+{
+    "2023-11-17T01:00:00Z": [
+        "CrosAVAnalysisPerDay",
+        "PowerTastDaily",
+        "VdiLimited",
+        "GoldenTier0",
+        "GoldenTier1",
+        "GoldenTier2",
+        "GoldenTier3",
+        "GoldenTier4",
+        "GoldenTier",
+        "FlashromDaily",
+        "Daily_BTPerbuild_Update_Testbed",
+        "Daily_BT_MTBF_Update_Testbed",
+        "Daily_BT_Floss_Update_Testbed",
+        "update_testbed_multi_dut_config",
+        "WiFi_Perf",
+        "WiFi_Perf_OpenWRT",
+        "WiFi_PerfKernelnext",
+        "CFTNightly"
+    ],
+    "2023-11-17T02:00:00Z": [
+        "MfpPrintScan_2_Hour",
+        "AUDailyWiFi",
+        "Cellular_AU_Nightly",
+        "NBRAUDailyVariants",
+        "NBRAUDaily",
+        "NBRAUWithDLCDailyVariants",
+        "NBRAUWithDLCDaily",
+        "NBRDailyVariants",
+        "NBRDaily",
+        "NBRWiFiDaily",
+        "Cellular_OTA",
+        "Cellular_Repair",
+        "Cellular_OTA_Kernelnext",
+        "Cellular_OTA_Perf",
+        "Cellular_OTA_2nd_Source_Daily_Canary_Config",
+        "Cellular_OTA_3rd_Source_Daily_Canary_Config",
+        "Cellular_2nd_source_Kernelnext_Daily",
+        "Cellular_3rd_source_Kernelnext_Daily",
+        "HMRDaily"
+    ]
+}
