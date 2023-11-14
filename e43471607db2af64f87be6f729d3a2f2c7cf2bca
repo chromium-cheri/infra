@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35c9f1f8_ace6fbff",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-11-14T21:35:50Z",
+      "side": 1,
+      "message": "Then link to the info, that\u0027s fine too.  If it\u0027s just somewhere else without any link, it\u0027s not discoverable.\n\nAnd to be clear, this is worth documenting here - directly or via link - because on the surface it looks odd \u0026 wrong to check both of those controls, even though it\u0027s safest \u0026 simplest right now due to current servod limitations (which affect futility-\u003eservod integration).",
+      "parentUuid": "349d7d70_609f4373",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6894bc_37673739",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-11-14T21:35:50Z",
+      "side": 1,
+      "message": "Also document that this is to try to avoid https://issuetracker.google.com/269804618 EC SW Sync race.",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94b7eef3_8bd183d4",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
         "patchSetId": 1
