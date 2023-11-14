@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0a4bbf_85cb4742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:11:03Z",
+      "side": 1,
+      "message": "LGTM % lint",
+      "revId": "2476f49db33aea421c61f1621ae04c7038a7de91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80d5e2e_4021910d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:11:03Z",
+      "side": 1,
+      "message": "\u003e ST1003: struct field HttpMethod should be HTTPMethod\n\nPlease fix.",
+      "parentUuid": "99b0061d_dd1f8eae",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "2476f49db33aea421c61f1621ae04c7038a7de91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
