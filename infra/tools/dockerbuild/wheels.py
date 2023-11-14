@@ -1254,9 +1254,13 @@ SPECS.update({
             packaged=(),
             only_plat=[
                 'manylinux-x64-py3.8',
+                'manylinux-x64-py3.11',
                 'mac-x64-py3.8',
+                'mac-x64-py3.11',
                 'mac-arm64-py3.8',
+                'mac-arm64-py3.11',
                 'windows-x64-py3.8',
+                'windows-x64-py3.11',
             ],
             pyversions=['py3']),
         SourceOrPrebuilt(
