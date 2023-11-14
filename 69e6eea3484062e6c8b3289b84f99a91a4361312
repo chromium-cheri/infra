@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80cb3740_07f8abc4",
+        "filename": "recipes/recipe_modules/recipe_autoroller/examples/full.expected/nontrivial.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2023-11-14T21:49:38Z",
+      "side": 1,
+      "message": "I suspect this is because the roller is stuck: http://crrev.com/c/5027279.",
+      "parentUuid": "c9a5799d_ffec9b31",
+      "revId": "69e6eea3484062e6c8b3289b84f99a91a4361312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c4ae26e_f14cb4a1",
         "filename": "recipes/recipe_modules/recipe_autoroller/examples/full.expected/trivial_custom_tbr_dryrun.json",
         "patchSetId": 1
