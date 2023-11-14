@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "550f1f06_7f4c38d3",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-11-14T22:35:08Z",
+      "side": 1,
+      "message": "goSrc?",
+      "range": {
+        "startLine": 128,
+        "startChar": 59,
+        "endLine": 128,
+        "endChar": 69
+      },
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d9b418_bd82cee9",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-11-14T22:35:08Z",
+      "side": 1,
+      "message": "maybe fail explicitly if (changedHost !\u003d publicGoHost \u0026\u0026 changedProject !\u003d \"go\")",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 66
+      },
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17ef660d_51782e41",
         "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
         "patchSetId": 2
@@ -66,6 +112,24 @@
       "side": 1,
       "message": "I understand more about why you want this here after off-line discussion.\n\nI think the field is fine if you clear up its documentation. It might be simpler to say that its value is change.Host or change.Host, whichever of those isn\u0027t nil.\n\n(I also feel like it could be a method to avoid the possibility of skew, but field is fine if you prefer that. I trust we\u0027ll get its value in `deriveBuildSpec` right.)",
       "parentUuid": "e2d4bb7d_743272ec",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336d4510_9e74173a",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-11-14T22:35:08Z",
+      "side": 1,
+      "message": "I also like the idea of using a method, but I guess we didn\u0027t choose to do that for project. I suppose we should do both or none?",
+      "parentUuid": "17bbea7c_493e7cf7",
       "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
