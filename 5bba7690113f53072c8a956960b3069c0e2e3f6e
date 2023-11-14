@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c86d4b1_8ff9f90f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-14T18:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05cf73a6_15f3cd4a",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "5bba7690113f53072c8a956960b3069c0e2e3f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb41cf6_1c721d45",
@@ -90,6 +114,30 @@
       "writtenOn": "2023-11-14T04:06:19Z",
       "side": 1,
       "message": "nit: please use GetSimInfos()",
+      "range": {
+        "startLine": 282,
+        "startChar": 21,
+        "endLine": 282,
+        "endChar": 29
+      },
+      "revId": "5bba7690113f53072c8a956960b3069c0e2e3f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b59a3b_f31e6e57",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-14T18:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb41cf6_1c721d45",
       "range": {
         "startLine": 282,
         "startChar": 21,
@@ -123,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cf38c1_f1bea8a6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-14T18:29:54Z",
+      "side": 1,
+      "message": "Done. It\u0027s technically possible that the current labels contain no profiles which is OK. As long as there\u0027s not more than one.",
+      "parentUuid": "04ef11ce_f2c69e02",
+      "range": {
+        "startLine": 283,
+        "startChar": 11,
+        "endLine": 283,
+        "endChar": 23
+      },
+      "revId": "5bba7690113f53072c8a956960b3069c0e2e3f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baf3692e_5fec9b57",
@@ -136,6 +208,24 @@
       "writtenOn": "2023-11-14T04:06:19Z",
       "side": 1,
       "message": "please add description",
+      "revId": "5bba7690113f53072c8a956960b3069c0e2e3f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c20458_9c4a6402",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-14T18:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf3692e_5fec9b57",
       "revId": "5bba7690113f53072c8a956960b3069c0e2e3f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
