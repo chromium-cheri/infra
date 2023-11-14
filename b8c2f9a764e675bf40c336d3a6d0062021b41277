@@ -16,6 +16,24 @@
       "message": "maybe do logging.Errorf() before return like line 82?",
       "revId": "b8c2f9a764e675bf40c336d3a6d0062021b41277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73af0c2d_fe1663e8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-14T01:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8974ccb_cdc29396",
+      "revId": "b8c2f9a764e675bf40c336d3a6d0062021b41277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
