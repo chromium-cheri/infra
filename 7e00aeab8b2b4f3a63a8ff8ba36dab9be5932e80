@@ -33,6 +33,24 @@
       "message": "This is incorrect unless you have first checked if either `controlName` actually exists as a control, or if you have checked if the equivalent AP SPI access control exists.  See my reply in https://chromium-review.googlesource.com/c/infra/infra/+/5029285/comment/94b7eef3_8bd183d4/ comment thread.\n\nE.g. if both `cpu_fw_spi_depends_on_ec_fw` and `cpu_fw_spi` don\u0027t exist, that is allowed, and this code should continue looping to test the next control.",
       "revId": "7e00aeab8b2b4f3a63a8ff8ba36dab9be5932e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3f9c5e_2db6771c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2023-11-14T22:07:43Z",
+      "side": 1,
+      "message": "Ohhh sorry, this doesn\u0027t exit the loop early because the loop is in a different function.\n\nNevermind, no major issue here.",
+      "parentUuid": "98e0607f_d57cadd5",
+      "revId": "7e00aeab8b2b4f3a63a8ff8ba36dab9be5932e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
