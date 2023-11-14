@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b2d16a9456161149e5fd2302dbab62484ede5579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a189b6_33183db8",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-14T21:51:14Z",
+      "side": 1,
+      "message": "What does this account represent?\n\nIt may be known to Cloud Build, but the rest of LUCI (buildbucket, realms, etc) have no idea about it.\n\nFor now consider replacing it with adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com (to satisfy LUCI layers) and then just ignoring it in the actual backend implementation (i.e. using some default cloud build agent account). \n\nWe\u0027ll likely need to move things that implement Swarming task accounts into bbagent. Or figure out how Cloud Build agent accounts can more naturally be used from LUCI.",
+      "range": {
+        "startLine": 760,
+        "startChar": 23,
+        "endLine": 760,
+        "endChar": 88
+      },
+      "revId": "b2d16a9456161149e5fd2302dbab62484ede5579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
