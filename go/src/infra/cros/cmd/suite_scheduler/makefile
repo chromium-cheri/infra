@@ -10,7 +10,7 @@ GENERATEDLABCFG=configparser/generated/lab_config.cfg
 GENERATEDSUSCHINI=configparser/generated/suite_scheduler.ini
 GENERATEDLABINI=configparser/generated/lab_config.ini
 
-all: run
+all: build
 
 run: build
 	./$(BIN) >$(STDOUTFILE) 2>$(STDERRFILE)

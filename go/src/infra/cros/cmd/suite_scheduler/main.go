@@ -12,17 +12,11 @@ import (
 	// NOTE: These imports are specific to how infra/infra imports packages. If
 	// this project moves to a stand alone service these import will need to be
 	// updated to reflect ./suite_scheduler/ as the root project directory.
+	"infra/cros/cmd/suite_scheduler/common"
 	"infra/cros/cmd/suite_scheduler/configparser"
 	"infra/cros/cmd/suite_scheduler/ctp_request"
 
 	"google.golang.org/protobuf/encoding/protojson"
-)
-
-const (
-	suSchCfgPath  = "configparser/generated/suite_scheduler.cfg"
-	labCfgPath    = "configparser/generated/lab_config.cfg"
-	suSchInigPath = "configparser/generated/suite_scheduler.ini"
-	labIniPath    = "configparser/generated/lab_config.ini"
 )
 
 var (
@@ -33,22 +27,32 @@ var (
 
 // SetUp fetches the .ini files from the SuSch repo.
 func SetUp() error {
-	err := configparser.FetchAndWriteFile(configparser.SuiteSchedulerCfgURL, suSchCfgPath)
+	err := common.FetchAndWriteFile(common.SuiteSchedulerCfgURL, common.SuSchCfgPath)
 	if err != nil {
 		return err
 	}
 
-	err = configparser.FetchAndWriteFile(configparser.LabCfgURL, labCfgPath)
+	err = common.FetchAndWriteFile(common.SuiteSchedulerIniURL, common.SuSchIniPath)
 	if err != nil {
 		return err
 	}
 
-	err = configparser.FetchAndWriteFile(configparser.SuiteSchedulerIniURL, suSchInigPath)
+	err = common.FetchAndWriteFile(common.LabIniURL, common.LabIniPath)
 	if err != nil {
 		return err
 	}
 
-	err = configparser.FetchAndWriteFile(configparser.LabIniURL, labIniPath)
+	err = common.FetchAndWriteFile(common.LabCfgURL, common.LabCfgPath)
+	if err != nil {
+		return err
+	}
+
+	err = common.FetchAndWriteFile(common.SuiteSchedulerIniURL, common.SuSchIniPath)
+	if err != nil {
+		return err
+	}
+
+	err = common.FetchAndWriteFile(common.LabIniURL, common.LabIniPath)
 	if err != nil {
 		return err
 	}
@@ -64,13 +68,13 @@ func innerRun() int {
 		return 1
 	}
 
-	suschCfg, err := configparser.ReadLocalFile(suSchCfgPath)
+	suschCfg, err := common.ReadLocalFile(common.SuSchCfgPath)
 	if err != nil {
 		stderr.Println(err)
 		return 1
 	}
 
-	schedulerConfigs, err := configparser.StringToSchedulerProto(suschCfg)
+	schedulerConfigs, err := configparser.BytesToSchedulerProto(suschCfg)
 	if err != nil {
 		stderr.Println(err)
 		return 1
@@ -78,13 +82,13 @@ func innerRun() int {
 
 	stdout.Printf("# of configs: %d\n", len(schedulerConfigs.Configs))
 
-	labCfg, err := configparser.ReadLocalFile(labCfgPath)
+	labCfg, err := common.ReadLocalFile(common.LabCfgPath)
 	if err != nil {
 		stderr.Println(err)
 		return 1
 	}
 
-	labConfigs, err := configparser.StringToLabProto(labCfg)
+	labConfigs, err := configparser.BytesToLabProto(labCfg)
 	if err != nil {
 		stderr.Println(err)
 		return 1
@@ -107,7 +111,7 @@ func innerRun() int {
 	}
 	stdout.Printf("# of byra-kernelnext targeting builds: %d\n", len(configList))
 
-	configList = suSuchConfigs.FetchAllBewBuildConfigs()
+	configList = suSuchConfigs.FetchAllNewBuildConfigs()
 	stdout.Printf("# of new build configs: %d\n", len(configList))
 	configList = suSuchConfigs.FetchAllDailyConfigs()
 	stdout.Printf("# of daily configs: %d\n", len(configList))
@@ -149,6 +153,6 @@ func innerRun() int {
 	return 0
 }
 
-func main() {
+func main2() {
 	os.Exit(innerRun())
 }
