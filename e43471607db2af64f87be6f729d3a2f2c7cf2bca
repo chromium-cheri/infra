@@ -87,6 +87,24 @@
       "parentUuid": "99dabace_f7b2f9d3",
       "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eff3ac9_7aaf080c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-14T21:29:47Z",
+      "side": 1,
+      "message": "ideally, we should `return false` after the logging.",
+      "parentUuid": "7cac309b_bcb494f9",
+      "revId": "e43471607db2af64f87be6f729d3a2f2c7cf2bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
