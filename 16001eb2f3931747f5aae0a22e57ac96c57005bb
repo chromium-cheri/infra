@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d4bb7d_743272ec",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-14T20:07:00Z",
+      "side": 1,
+      "message": "This field seems to be set, but unused. Its doc doesn\u0027t make it clear whether it includes -review or doesn\u0027t or permits both.\n\nsourceSpec already has *bbpb.GerritChange and *bbpb.GitilesCommit fields, and in `deriveBuildSpec` we require exactly one to be non-nil. Both of them have a Host field.\n\nIn other words, it seems this field isn\u0027t needed and can be dropped? Or do you expect to need it in an upcoming CL?",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
