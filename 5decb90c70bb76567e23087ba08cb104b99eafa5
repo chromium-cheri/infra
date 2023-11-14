@@ -135,6 +135,24 @@
       "parentUuid": "73272bf6_11c725cb",
       "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8259e8_48eb51f1",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-14T04:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d042791c_782cc3eb",
+      "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
