@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad978bf_3496d97d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "probably good to add \"cros_has_mmcli\" as condition of `\"Cellular modem is up\"` to avoid false positive results.",
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6053740e_c95c7edc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "please annotate error.",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 14
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e20579_03d41d5c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "are these fields from json?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d20bbb1_de88011c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "do we need check for nil?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f338f5d_20ae5993",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2829a3f_c0df0ca4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "please check for nil as as that is the case on line 207",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 12
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bf2f6e_06f15a26",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T04:06:19Z",
+      "side": 1,
+      "message": "do we want to alert if we have info with duplicate slot-ids?",
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
