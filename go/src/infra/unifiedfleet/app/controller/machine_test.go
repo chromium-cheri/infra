@@ -382,6 +382,7 @@ func TestUpdateMachine(t *testing.T) {
 				Name: "machine-1",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
 
 			machine = &ufspb.Machine{
 				Name: "machine-1",
@@ -444,6 +445,7 @@ func TestUpdateMachine(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
 			registration.CreateNic(ctx, &ufspb.Nic{
 				Name:    "nic-update-zone",
 				Zone:    ufspb.Zone_ZONE_CHROMEOS3.String(),
@@ -518,6 +520,7 @@ func TestUpdateMachine(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
 
 			_, err = registration.CreateKVM(ctx, &ufspb.KVM{
 				Name: "kvm-update",
@@ -688,6 +691,7 @@ func TestUpdateMachine(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
 			machineLSE1 := &ufspb.MachineLSE{
 				Name:     "machinelse-update-serial-with-lse",
 				Hostname: "machinelse-update-serial-with-lse",
@@ -990,6 +994,7 @@ func TestUpdateRecoveryDutData(t *testing.T) {
 			// Update is skipped without error
 			So(err, ShouldBeNil)
 			req, err := registration.GetMachine(ctx, machineName)
+			So(err, ShouldBeNil)
 			So(req.GetSerialNumber(), ShouldBeEmpty)
 			So(req.GetChromeosMachine().GetHwid(), ShouldBeEmpty)
 			So(req.GetChromeosMachine().GetSku(), ShouldBeEmpty)
