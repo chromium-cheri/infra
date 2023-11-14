@@ -16,6 +16,23 @@
       "message": "This seems to build with no modifications, which is hopefully a good sign it wasn\u0027t affected by C extension API changes. You\u0027re welcome to try it and we can see if it works.",
       "revId": "3726ec5173172f82258848e5c685c3ca41d1a428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6869b524_7e482ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-14T23:45:07Z",
+      "side": 1,
+      "message": "However, https://github.com/GrahamDumpleton/wrapt/commit/1c84deb279921d4aa9b2ed0542270d1b7e35fdde suggests we might run into issues\n\nWe could perhaps try to apply this patch locally?\n\nAlternatively, what happens when trying to use the older pylint 2.7 with a newer version of wrapt?",
+      "revId": "3726ec5173172f82258848e5c685c3ca41d1a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
