@@ -22,6 +22,47 @@
       },
       "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d364a959_d124f06b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-14T02:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a6866a_e60673b3",
+      "range": {
+        "startLine": 832,
+        "startChar": 3,
+        "endLine": 832,
+        "endChar": 7
+      },
+      "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f045c8_cfdfa1c6",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-14T02:04:18Z",
+      "side": 1,
+      "message": "what duration format is useful when used in bigquery?",
+      "revId": "5decb90c70bb76567e23087ba08cb104b99eafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
