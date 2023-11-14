@@ -56,6 +56,10 @@ func (e *RackEntity) GetProto() (proto.Message, error) {
 	return &p, nil
 }
 
+func (e *RackEntity) Validate() error {
+	return nil
+}
+
 func (e *RackEntity) GetRealm() string {
 	return e.Realm
 }

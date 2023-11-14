@@ -46,6 +46,10 @@ func (e *VlanEntity) GetProto() (proto.Message, error) {
 	return &p, nil
 }
 
+func (e *VlanEntity) Validate() error {
+	return nil
+}
+
 func newVlanEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.Vlan)
 	if p.GetName() == "" {

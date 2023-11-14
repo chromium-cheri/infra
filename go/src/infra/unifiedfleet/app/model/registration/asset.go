@@ -54,6 +54,10 @@ func (a *AssetEntity) GetProto() (proto.Message, error) {
 	return &p, nil
 }
 
+func (a *AssetEntity) Validate() error {
+	return nil
+}
+
 func (a *AssetEntity) GetRealm() string {
 	return a.Realm
 }

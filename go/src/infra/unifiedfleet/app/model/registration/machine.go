@@ -72,6 +72,10 @@ func (e *MachineEntity) GetProto() (proto.Message, error) {
 	return &p, nil
 }
 
+func (e *MachineEntity) Validate() error {
+	return nil
+}
+
 func (e *MachineEntity) GetRealm() string {
 	return e.Realm
 }
