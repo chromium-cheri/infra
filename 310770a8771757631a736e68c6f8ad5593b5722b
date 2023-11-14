@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657096fa_d9b347b9",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T00:35:11Z",
+      "side": 1,
+      "message": "i think, that seems a single use case function.\n\nCan we make a function to save context to the file? (any other logic can be called  by caller as needed)\n\n\n```\nCreateFile(ctx context.Context, dir, fileName string, fileContent []byte)  error\n```\n\nNot sure why we need return the file but if needed we can return `*LogFile` as another function",
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46f9f90_85e6feec",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T00:35:11Z",
+      "side": 1,
+      "message": "is this function to create a directory and file, also open file for writing? also probabry create response structure also will help to name the vars\n\n```\ntype LogFile struct {\n     relativePath string;\n     file *os.File\n}\nOpenFile(dir string, fileName string) (*LogFile, error)\n````",
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd46d73_09461582",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T00:35:11Z",
+      "side": 1,
+      "message": "q: is that is standart format? (just ask as name and then time stamp easy to soft per files hostory.",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb85b0d_857d4d82",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-14T00:35:11Z",
+      "side": 1,
+      "message": "rename `BuildFilename` as it is part of log package",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
