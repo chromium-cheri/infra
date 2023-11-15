@@ -33,6 +33,24 @@
       "message": "However, https://github.com/GrahamDumpleton/wrapt/commit/1c84deb279921d4aa9b2ed0542270d1b7e35fdde suggests we might run into issues\n\nWe could perhaps try to apply this patch locally?\n\nAlternatively, what happens when trying to use the older pylint 2.7 with a newer version of wrapt?",
       "revId": "3726ec5173172f82258848e5c685c3ca41d1a428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e3493c_373f1ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-11-15T00:57:45Z",
+      "side": 1,
+      "message": "I get a nice dependency hell. I need wrapt 1.15.0.\n\nastroid 2.5.3 depends on wrapt\u003c1.13 and \u003e\u003d1.11\n\nif I update  astroid to 2.11.3 (the only version what works with wrapt 1.15.0), then I get:\n\npylint 2.7.4 depends on astroid\u003c2.7 and \u003e\u003d2.5.2\n\nWith all those problems, I feel we shouldn\u0027t hack it. Instead, either we go with pylint 3, or 2.13.8 (cl: https://crrev.com/c/5030756).",
+      "parentUuid": "6869b524_7e482ec8",
+      "revId": "3726ec5173172f82258848e5c685c3ca41d1a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
