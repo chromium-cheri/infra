@@ -39,6 +39,30 @@
       },
       "revId": "b2d16a9456161149e5fd2302dbab62484ede5579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf1dd4f_0958d2c1",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-15T15:06:51Z",
+      "side": 1,
+      "message": "SGTM. I will make note of this in the doc and mention that for a proper backend this needs to be setup properly.",
+      "parentUuid": "b8a189b6_33183db8",
+      "range": {
+        "startLine": 760,
+        "startChar": 23,
+        "endLine": 760,
+        "endChar": 88
+      },
+      "revId": "b2d16a9456161149e5fd2302dbab62484ede5579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
