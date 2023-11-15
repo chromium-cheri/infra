@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123ca82b_c83ef1a8",
+        "filename": "go/src/infra/cros/recovery/internal/tls/background.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-15T00:38:47Z",
+      "side": 1,
+      "message": "\u003e ST1016: methods on the same type should have the same receiver name (seen 1x \"bt\", 2x \"b\")\n\nPlease fix.",
+      "parentUuid": "9fcd4156_a3718353",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "edefbecfb4ba7fd7f04763bbf728c6ef7f8befc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
