@@ -121,13 +121,19 @@ func deriveBuildSpec(ctx context.Context, cwd, toolsRoot string, experiments map
 		// child builds before changing this.
 		cherryPick: false,
 	}
+
+	// For now, the internal repository is only supported for invokedSrc.
+	// TODO: In the future, we will probably have subrepos in the security repository.
+	// Which version of Go will we want to test against in that case?
+	const publicGoHost = "go.googlesource.com"
+
 	var goSrc, subrepoSrc *sourceSpec
 	var err error
 	if invokedSrc.project == "go" {
 		goSrc = invokedSrc
 		if inputs.Project != "go" {
 			// We're testing the tip of inputs.Project's main branch against a Go commit.
-			subrepoSrc, err = sourceForBranch(ctx, authenticator, inputs.Project, mainBranch)
+			subrepoSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, inputs.Project, mainBranch)
 			if err != nil {
 				return nil, fmt.Errorf("sourceForBranch: %w", err)
 			}
@@ -139,13 +145,13 @@ func deriveBuildSpec(ctx context.Context, cwd, toolsRoot string, experiments map
 		subrepoSrc = invokedSrc
 		if inputs.GoCommit == "" {
 			// We're testing the tip of inputs.GoBranch against a commit to inputs.Project.
-			goSrc, err = sourceForBranch(ctx, authenticator, "go", inputs.GoBranch)
+			goSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, "go", inputs.GoBranch)
 			if err != nil {
 				return nil, fmt.Errorf("sourceForBranch: %w", err)
 			}
 		} else {
 			// We're testing a commit on inputs.GoBranch that was already selected for us.
-			goSrc, err = sourceForGoBranchAndCommit(inputs.GoBranch, inputs.GoCommit)
+			goSrc, err = sourceForGoBranchAndCommit(publicGoHost, inputs.GoBranch, inputs.GoCommit)
 			if err != nil {
 				return nil, fmt.Errorf("sourceForGoBranchAndCommit: %w", err)
 			}
