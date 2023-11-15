@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95904838_43f0a380",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-15T18:41:50Z",
+      "side": 1,
+      "message": "Action name is `Cellular modem is up`",
+      "parentUuid": "457999f3_a5655a97",
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6053740e_c95c7edc",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/modem.go",
         "patchSetId": 6
@@ -162,6 +180,30 @@
       "side": 1,
       "message": "1) can we keep them separate?\n2) please add details about usage and set values. please also add slotid as unique identifier.\n\n\nregarding 1 we can create another struct to wrap SimInfo as part of it.",
       "parentUuid": "a963c53f_a558fe86",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf76501b_de04c2a0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-15T18:41:50Z",
+      "side": 1,
+      "message": "Rather than creating an additional intermediate wrapper class I changed `SIMInfo` -\u003e `simInfo` so it\u0027s internal to the module and updated `GetSIMInfo` to return `tlw.Cellular_SIMInfo` directly.",
+      "parentUuid": "d6728135_888bf876",
       "range": {
         "startLine": 24,
         "startChar": 2,
