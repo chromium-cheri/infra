@@ -203,6 +203,16 @@ class UserService(object):
     """Create many users in the database."""
     emails = [email.lower() for email in emails]
     ids = [framework_helpers.MurmurHash3_x86_32(email) for email in emails]
+    # Use linear probing to resolve hash collisions.
+    while True:
+      rows = self.user_tbl.Select(cnxn, cols=('user_id',), user_id=ids)
+      existing_ids = set(row[0] for row in rows)
+      if not existing_ids:
+        break
+      for i, user_id in enumerate(ids):
+        if user_id in existing_ids:
+          ids[i] += 1
+
     row_values = [
       (user_id, email, not framework_bizobj.IsPriviledgedDomainUser(email))
       for (user_id, email) in zip(ids, emails)]
