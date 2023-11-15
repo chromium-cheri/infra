@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a14cb46_c43914c4",
+        "filename": "go/src/infra/cmd/shivas/utils/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-15T05:02:30Z",
+      "side": 1,
+      "message": "\u003e Error return value is not checked\n\nPlease fix.",
+      "parentUuid": "09be3796_0a006cd9",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 0
+      },
+      "revId": "736ab3ddda2cf364261f8a49acb646aaab6d18b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
