@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82cf71a_2d1792e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-15T17:36:02Z",
+      "side": 1,
+      "message": "This change deletes the goHost and goReviewHost while keeping the logic to test on the public host functional, but FYI I\u0027m not seeing any behavior changes that would permit testing on the private host. Noting this in case it\u0027s unintentional.",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "3d73358ff7c3364647d95aa59da44f139b627c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
