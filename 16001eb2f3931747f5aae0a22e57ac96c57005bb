@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce8cfd9_1d3f6ff2",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-15T16:43:43Z",
+      "side": 1,
+      "message": "I don\u0027t think so -- a subrepo test *should* work? It\u0027s just that it\u0027ll use public Go.",
+      "parentUuid": "550f1f06_7f4c38d3",
+      "range": {
+        "startLine": 128,
+        "startChar": 59,
+        "endLine": 128,
+        "endChar": 69
+      },
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d9b418_bd82cee9",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-14T22:35:08Z",
       "side": 1,
       "message": "maybe fail explicitly if (changedHost !\u003d publicGoHost \u0026\u0026 changedProject !\u003d \"go\")",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 66
+      },
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fb48a6_ede2520b",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-15T16:43:43Z",
+      "side": 1,
+      "message": "Per above, I think that case is okay.",
+      "parentUuid": "c0d9b418_bd82cee9",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98487d89_ce2db798",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-15T16:43:43Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "17ef660d_51782e41",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a584d1_bf6b199e",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-11-14T22:27:16Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tgoSrc, err \u003d sourceForGoBranchAndCommit(publicGoHost, inputs.GoBranch, inputs.GoCommit)\n```",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa25820c_4ad38fca",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-15T16:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a584d1_bf6b199e",
       "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +214,24 @@
       "side": 1,
       "message": "I also like the idea of using a method, but I guess we didn\u0027t choose to do that for project. I suppose we should do both or none?",
       "parentUuid": "17bbea7c_493e7cf7",
+      "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c56ea1_9b4ad409",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-15T16:43:43Z",
+      "side": 1,
+      "message": "Having it be a method is compelling. I\u0027ll leave it out for now, and it can be added as a method (and hopefully project converted too) when needed.",
+      "parentUuid": "336d4510_9e74173a",
       "revId": "16001eb2f3931747f5aae0a22e57ac96c57005bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
