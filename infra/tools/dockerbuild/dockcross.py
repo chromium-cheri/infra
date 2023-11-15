@@ -233,12 +233,13 @@ class Builder(object):
       # point script.
       if regenerated or not os.path.exists(dx.bin):
         with tempfile.TemporaryFile() as script_tmp:
-          self._system.docker([
+          self._system.check_run([
+              'docker',
               'run',
               '--rm',
               dx.identifier,
           ],
-                              stdout=script_tmp)
+                                 stdout=script_tmp)
 
           # Local modifications to the generated script:
           # - allow passing in a specific container name
