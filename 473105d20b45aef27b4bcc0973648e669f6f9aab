@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad75d54f_1369a964",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-15T05:20:37Z",
+      "side": 1,
+      "message": "nit: just to be clear run-once is run only once at all, if modem info was not starfish then even after re-read info it will stay with the same result.",
+      "revId": "473105d20b45aef27b4bcc0973648e669f6f9aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ebfd40_a480eac0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-15T05:20:37Z",
+      "side": 1,
+      "message": "is 6 minutes to collect infos? if so do we need set timeouts for `cros_has_only_one_sim_profile` and `Cellular modem is up`",
+      "revId": "473105d20b45aef27b4bcc0973648e669f6f9aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
