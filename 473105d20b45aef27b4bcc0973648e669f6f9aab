@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0421ded_fb4b1536",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-15T19:43:39Z",
+      "side": 1,
+      "message": "i hope that labels never changes :)",
+      "parentUuid": "d8010678_02b745da",
+      "revId": "473105d20b45aef27b4bcc0973648e669f6f9aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ebfd40_a480eac0",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The 6 minutes is just to collect the info correct.\n\n`cros_has_only_one_sim_profile` just checks the DUTs current dimensions so there\u0027s no real need for a timeout.\n\n`Cellular modem is up` already has a timeout of 180 seconds. The timeout here is just for the exec and isn\u0027t shared between the child actions?",
       "parentUuid": "01ebfd40_a480eac0",
+      "revId": "473105d20b45aef27b4bcc0973648e669f6f9aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37402261_d6090762",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-15T19:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d04b7706_02f8222b",
       "revId": "473105d20b45aef27b4bcc0973648e669f6f9aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
