@@ -214,6 +214,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "416b783e_f60ca475",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-15T19:49:11Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "cf76501b_de04c2a0",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "47a9e78fb4fcd190696f99c4d72cc36bbd3ab618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d20bbb1_de88011c",
