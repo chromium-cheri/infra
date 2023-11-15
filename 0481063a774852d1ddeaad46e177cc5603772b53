@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec6766f_d0940354",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fake/luciconfig.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-15T19:33:14Z",
+      "side": 1,
+      "message": "Btw this interface has an \"official\" fake that is maintained to be compatible: https://go.chromium.org/luci/config/impl/memory",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "0481063a774852d1ddeaad46e177cc5603772b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
