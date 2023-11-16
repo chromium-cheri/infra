@@ -8,6 +8,7 @@ platforms:
   - linux-mipsle
   - linux-mips64
   - linux-mips64le
+  - linux-riscv64
   - mac-amd64
   - mac-arm64
   - windows-386
