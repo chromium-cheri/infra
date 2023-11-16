@@ -16,6 +16,24 @@
       "message": "change is ready for merge. the issues fixed.",
       "revId": "66f78d104c97556349b038fcc7f5dbd570c94163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca966ab_46257653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-16T02:31:52Z",
+      "side": 1,
+      "message": "I don\u0027t know this code at all, but I don\u0027t see anything different in this CL compared to https://chromium-review.googlesource.com/c/infra/infra/+/5029285 around the lines that failed in https://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-bionic-64/25979/test-results?sortby\u003d\u0026groupby\u003d\n\n    controller.go:269: missing call(s) to *mocks.MockServod.Has(is equal to context.Background (context.backgroundCtx), is equal to cpu_fw_spi (string)) /b/s/w/ir/cache/builder/infra/go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer_test.go:159\n    controller.go:269: missing call(s) to *mocks.MockServod.Get(is equal to context.Background (context.backgroundCtx), is equal to cpu_fw_spi_depends_on_ec_fw (string)) /b/s/w/ir/cache/builder/infra/go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer_test.go:161\n    controller.go:269: aborting test due to missing call(s)\n    \nCould you elaborate on how this is fixed?",
+      "parentUuid": "392f5899_d7807301",
+      "revId": "66f78d104c97556349b038fcc7f5dbd570c94163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
