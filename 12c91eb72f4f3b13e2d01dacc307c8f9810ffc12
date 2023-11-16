@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38aa3ef5_1ba79f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-11-16T18:52:12Z",
+      "side": 1,
+      "message": "if this is needed - LGTM from my end. \n\nRegarding test: `make gen` should have worked instead of explicitly calling ./generate.sh?",
+      "revId": "12c91eb72f4f3b13e2d01dacc307c8f9810ffc12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
