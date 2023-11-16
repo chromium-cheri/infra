@@ -31,7 +31,7 @@ func main() {
 func getApplication(authOpts auth.Options) *cli.Application {
 	return &cli.Application{
 		Name:  "cros-tool-runner",
-		Title: "A tool for running corresponding tools.",
+		Title: "A very good tool for running corresponding tools.",
 		Context: func(ctx context.Context) context.Context {
 			return gologger.StdConfig.Use(ctx)
 		},
