@@ -34,6 +34,24 @@
       "parentUuid": "392f5899_d7807301",
       "revId": "66f78d104c97556349b038fcc7f5dbd570c94163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31132937_244a3794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-16T02:36:50Z",
+      "side": 1,
+      "message": "The previous flakiness due on preducable sorting of the map, used as source of controls. New changes uses a list to guarantee order of controls, so we can predict calls in tests. \n```\nvar ecUpdateRequiresApshutdownControls \u003d []struct {\n\tcheckControl  string // to tell presents of the target control.\n\ttargetControl string //  to check if `--try_apshutdown` required to be used.\n}{\n\t{\"cpu_fw_spi\", \"cpu_fw_spi_depends_on_ec_fw\"},\n\t{\"ccd_cpu_fw_spi\", \"ccd_cpu_fw_spi_depends_on_ec_fw\"},\n}\n```",
+      "parentUuid": "bca966ab_46257653",
+      "revId": "66f78d104c97556349b038fcc7f5dbd570c94163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
