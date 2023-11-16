@@ -5,8 +5,19 @@
 // Package main is the entrypoint to the fleet cost server.
 package main
 
-import "fmt"
+import (
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/module"
+)
 
+// main starts the fleet cost server.
 func main() {
-	fmt.Printf("%s\n", "hello world!")
+	mods := []module.Module{
+		gaeemulation.NewModuleFromFlags(),
+	}
+
+	server.Main(nil, mods, func(*server.Server) error {
+		return nil
+	})
 }
