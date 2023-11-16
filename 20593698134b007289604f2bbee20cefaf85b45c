@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3dfd4c9_f89f8f3d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-16T16:45:03Z",
+      "side": 1,
+      "message": "nit: maybe print status when you skip IP address? also i think is ok to print status +ip always for logs.",
+      "revId": "20593698134b007289604f2bbee20cefaf85b45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
