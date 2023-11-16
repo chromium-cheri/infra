@@ -52,6 +52,24 @@
       "parentUuid": "bca966ab_46257653",
       "revId": "66f78d104c97556349b038fcc7f5dbd570c94163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c5b0fe_c7c4b10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-16T02:39:30Z",
+      "side": 1,
+      "message": "Makes sense, thanks!\n\nI\u0027ll let someone with better knowledge of this LGTM.",
+      "parentUuid": "31132937_244a3794",
+      "revId": "66f78d104c97556349b038fcc7f5dbd570c94163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
