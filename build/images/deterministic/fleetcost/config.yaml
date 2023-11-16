@@ -1,0 +1,5 @@
+name: fleetcost/config.yaml
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/cros/fleetcost/cmd/fleetcost
+deterministic: true
