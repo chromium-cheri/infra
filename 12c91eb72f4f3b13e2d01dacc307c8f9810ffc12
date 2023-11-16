@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f40b13_5fa2e43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-16T19:05:38Z",
+      "side": 1,
+      "message": "lets make sure we move these protos to `infra/proto` in december",
+      "revId": "12c91eb72f4f3b13e2d01dacc307c8f9810ffc12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e24b2e7_4e37a81f",
