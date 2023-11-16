@@ -16,6 +16,29 @@
       "message": "if this is needed - LGTM from my end. \n\nRegarding test: `make gen` should have worked instead of explicitly calling ./generate.sh?",
       "revId": "12c91eb72f4f3b13e2d01dacc307c8f9810ffc12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e24b2e7_4e37a81f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-11-16T19:02:56Z",
+      "side": 1,
+      "message": "Don\u0027t we need StopServod rpc?",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "12c91eb72f4f3b13e2d01dacc307c8f9810ffc12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
