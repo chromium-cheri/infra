@@ -16,6 +16,24 @@
       "message": "`For the end-to-end tests, we need to pass X-NO-CACHE to upstream if it is set` The upstream here is our nginx server right?",
       "revId": "2616f22f2d877d21c1bb30a0df7e3bc910d34989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9e3a2e_3f7f6529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-17T23:40:09Z",
+      "side": 1,
+      "message": "Yes, the end-to-end here means the flow, e.g. /decompress which is: (client)-\u003e(nginx)-\u003e(downloader)-\u003e(nginx)-\u003e(downloader)-\u003eGS",
+      "parentUuid": "dd527f15_f3c6573f",
+      "revId": "2616f22f2d877d21c1bb30a0df7e3bc910d34989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
