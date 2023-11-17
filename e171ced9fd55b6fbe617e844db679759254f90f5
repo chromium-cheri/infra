@@ -16,6 +16,24 @@
       "message": "Not very familiar with the images\u0027s yaml rules. It\u0027s also missing the reviewer from OWNERS.",
       "revId": "e171ced9fd55b6fbe617e844db679759254f90f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40be93f5_0b7c7aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-17T00:05:17Z",
+      "side": 1,
+      "message": "Ack. I\u0027m adding Vadim.",
+      "parentUuid": "b89f5eb2_c1db79ea",
+      "revId": "e171ced9fd55b6fbe617e844db679759254f90f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
