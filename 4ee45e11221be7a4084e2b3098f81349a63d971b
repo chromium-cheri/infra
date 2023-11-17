@@ -22,6 +22,30 @@
       },
       "revId": "4ee45e11221be7a4084e2b3098f81349a63d971b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f889755_2f513a84",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-11-17T23:33:13Z",
+      "side": 1,
+      "message": "They are different, one is `add_header` which is add the header to the response for the client, another is `proxy_set_header` which is set the headers to the request to the upstream.",
+      "parentUuid": "d799926f_82d84d4c",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "4ee45e11221be7a4084e2b3098f81349a63d971b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
