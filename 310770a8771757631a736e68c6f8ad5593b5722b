@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79e2ca1_0a81fb42",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-17T21:05:41Z",
+      "side": 1,
+      "message": "This was just for logging purposes really, and I\u0027d like to keep it as it\u0027s nice to be able say \"x thing was logged to this file\" without having the full long file path. Also we didn\u0027t return the *os.File as we close it in this function.\n\nWhile it only has one use now, I think it\u0027s a good way to organize logs that we could reuse for other execs. We do a lot of this in Tast as there are much more log files to collect, and it works well.",
+      "parentUuid": "657096fa_d9b347b9",
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46f9f90_85e6feec",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-14T00:35:11Z",
       "side": 1,
       "message": "is this function to create a directory and file, also open file for writing? also probabry create response structure also will help to name the vars\n\n```\ntype LogFile struct {\n     relativePath string;\n     file *os.File\n}\nOpenFile(dir string, fileName string) (*LogFile, error)\n````",
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8cce68_1428f0a4",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-17T21:05:41Z",
+      "side": 1,
+      "message": "Yes that is correct. It will create any missing contextual directories.\n\nInstead of struct I added names to the return values.",
+      "parentUuid": "c46f9f90_85e6feec",
       "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c70d1ed_76c69528",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-17T21:05:41Z",
+      "side": 1,
+      "message": "It\u0027s a nice format I like to use, as it is short, works well for viewing, and matches the timestamp format Tast uses for results. Makes it easy to have unique and helpful log filenames.",
+      "parentUuid": "afd46d73_09461582",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb85b0d_857d4d82",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-11-14T00:35:11Z",
       "side": 1,
       "message": "rename `BuildFilename` as it is part of log package",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "310770a8771757631a736e68c6f8ad5593b5722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c12d89_8ee95d9e",
+        "filename": "go/src/infra/cros/recovery/internal/log/files.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-11-17T21:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb85b0d_857d4d82",
       "range": {
         "startLine": 70,
         "startChar": 5,
