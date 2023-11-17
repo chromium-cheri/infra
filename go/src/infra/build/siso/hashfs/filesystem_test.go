@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package hashfs_test
+package hashfs
 
 import (
 	"context"
@@ -12,8 +12,63 @@ import (
 	"runtime"
 	"testing"
 
-	"infra/build/siso/hashfs"
+	"github.com/google/go-cmp/cmp"
 )
+
+func TestReadDir_ReadsNFiles(t *testing.T) {
+	cmpOpts := []cmp.Option{
+		cmp.AllowUnexported(DirEntry{}),
+		cmp.AllowUnexported(FileInfo{}),
+	}
+	makeDir := func() *Dir {
+		return &Dir{
+			ents: []DirEntry{
+				{fi: FileInfo{fname: "foo"}},
+				{fi: FileInfo{fname: "bar"}},
+				{fi: FileInfo{fname: "baz"}},
+				{fi: FileInfo{fname: "qux"}},
+				{fi: FileInfo{fname: "quux"}},
+			},
+		}
+	}
+
+	allEntries := []fs.DirEntry{
+		DirEntry{fi: FileInfo{fname: "foo"}},
+		DirEntry{fi: FileInfo{fname: "bar"}},
+		DirEntry{fi: FileInfo{fname: "baz"}},
+		DirEntry{fi: FileInfo{fname: "qux"}},
+		DirEntry{fi: FileInfo{fname: "quux"}},
+	}
+
+	entries, err := makeDir().ReadDir(-1)
+	if err != nil {
+		t.Fatalf("dir.ReadDir(-1)=_, %v; want nil err", err)
+	}
+	if diff := cmp.Diff(allEntries, entries, cmpOpts...); diff != "" {
+		t.Errorf("dir.ReadDir(-1) diff -want +got:\n%s", diff)
+	}
+
+	entries, err = makeDir().ReadDir(5)
+	if err != nil {
+		t.Fatalf("dir.ReadDir(5)=_, %v; want nil err", err)
+	}
+	if diff := cmp.Diff(allEntries, entries, cmpOpts...); diff != "" {
+		t.Errorf("dir.ReadDir(5) diff -want +got:\n%s", diff)
+	}
+
+	twoEntries := []fs.DirEntry{
+		DirEntry{fi: FileInfo{fname: "foo"}},
+		DirEntry{fi: FileInfo{fname: "bar"}},
+	}
+
+	entries, err = makeDir().ReadDir(2)
+	if err != nil {
+		t.Fatalf("dir.ReadDir(2)=_, %v; want nil err", err)
+	}
+	if diff := cmp.Diff(twoEntries, entries, cmpOpts...); diff != "" {
+		t.Errorf("dir.ReadDir(2) diff -want +got:\n%s", diff)
+	}
+}
 
 func TestFilesystemSub_SymlinkDir(t *testing.T) {
 	if runtime.GOOS == "windows" {
@@ -26,7 +81,7 @@ func TestFilesystemSub_SymlinkDir(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	hfs, err := hashfs.New(ctx, hashfs.Option{})
+	hfs, err := New(ctx, Option{})
 	if err != nil {
 		t.Fatalf("New=%v", err)
 	}

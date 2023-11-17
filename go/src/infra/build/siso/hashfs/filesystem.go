@@ -62,7 +62,6 @@ func (d *Dir) Close() error {
 }
 
 // ReadDir reads directory entries from the dir.
-// TODO(b/271363619): return at most n entries.
 func (d *Dir) ReadDir(n int) ([]fs.DirEntry, error) {
 	if n <= 0 {
 		var ents []fs.DirEntry
@@ -76,6 +75,9 @@ func (d *Dir) ReadDir(n int) ([]fs.DirEntry, error) {
 	var i int
 	var e DirEntry
 	for i, e = range d.ents {
+		if i == n {
+			break
+		}
 		ents = append(ents, e)
 	}
 	d.ents = d.ents[i:]
