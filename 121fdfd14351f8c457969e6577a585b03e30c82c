@@ -22,6 +22,30 @@
       },
       "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7ff84e_50ea949e",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-17T06:35:06Z",
+      "side": 1,
+      "message": "The list of common flags is very long, e.g. run `siso -does_not_exist`\n\nMaybe we can consider adding this to the bottom of command help:\n\n```\nUse \"siso help\" to display common flags.\n```\n\nBut I do not agree with showing the common flags in all commands unless there is a short subset we want to show, because the full list is just noise.",
+      "parentUuid": "6965b2c6_48f95824",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
