@@ -1,0 +1,26 @@
+From df406b87f9649b790ce7bb152ecf07262c81bb39 Mon Sep 17 00:00:00 2001
+From: Brian Ryner <bryner@google.com>
+Date: Fri, 17 Nov 2023 12:22:23 +1100
+Subject: [PATCH] Fix min OS version for AVCapturePhotoCaptureDelegate.
+
+See also https://github.com/ronaldoussoren/pyobjc/issues/572
+---
+ Modules/_AVFoundation_protocols.m | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Modules/_AVFoundation_protocols.m b/Modules/_AVFoundation_protocols.m
+index 68eda75d7..563392422 100644
+--- a/Modules/_AVFoundation_protocols.m
++++ b/Modules/_AVFoundation_protocols.m
+@@ -61,7 +61,7 @@ static void __attribute__((__used__)) use_protocols(void)
+     p = PyObjC_IdToPython(@protocol(AVSpeechSynthesizerDelegate));
+     Py_XDECREF(p);
+ #endif
+-#if PyObjC_BUILD_RELEASE >= 1015
++#if PyObjC_BUILD_RELEASE >= 1400
+     // p = PyObjC_IdToPython(@protocol(AVAssetDownloadDelegate)); Py_XDECREF(p);
+     p = PyObjC_IdToPython(@protocol(AVCapturePhotoCaptureDelegate));
+     Py_XDECREF(p);
+-- 
+2.43.0.rc0.421.g78406f8d94-goog
+
