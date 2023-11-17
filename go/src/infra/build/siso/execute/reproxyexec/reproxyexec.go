@@ -24,6 +24,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/wrapperspb"
 
 	"infra/build/siso/execute"
 	"infra/build/siso/o11y/clog"
@@ -206,13 +207,24 @@ func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout, reclientT
 	// cmd.AllInputs are already checked
 	inputs = append(inputs, cmd.AllInputs()...)
 
+	// Set exec mode to Linux executables on Windows for cross compile.
+	inputNodeProperties := make(map[string]*cpb.NodeProperties)
+	for _, in := range inputs {
+		if in == "third_party/node/linux/node-linux-x64/bin/node" {
+			inputNodeProperties[in] = &cpb.NodeProperties{
+				UnixMode: wrapperspb.UInt32(0755),
+			}
+		}
+	}
+
 	c := &cpb.Command{
 		Identifiers: &cpb.Identifiers{
 			CommandId: cmd.ID,
 		},
 		ExecRoot: cmd.ExecRoot,
 		Input: &cpb.InputSpec{
-			Inputs: inputs,
+			Inputs:              inputs,
+			InputNodeProperties: inputNodeProperties,
 		},
 		Output: &cpb.OutputSpec{
 			OutputFiles: cmd.AllOutputs(),
