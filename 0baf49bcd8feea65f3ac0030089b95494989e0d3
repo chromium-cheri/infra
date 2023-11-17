@@ -16,6 +16,24 @@
       "message": "that logic with incternal loop on line 2021 makes n^2, can we do it inside updateCellularSIMInfo with n complexity.",
       "revId": "0baf49bcd8feea65f3ac0030089b95494989e0d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06822713_3552b0e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-17T17:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a99be7_61e5874d",
+      "revId": "0baf49bcd8feea65f3ac0030089b95494989e0d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
