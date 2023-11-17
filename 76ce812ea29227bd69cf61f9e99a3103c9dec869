@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18198189_703b2d88",
+        "filename": "go/src/infra/experimental/crderiveinputs/embed/gclient/gclient_eval.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-11-17T19:20:59Z",
+      "side": 1,
+      "message": "not maybe store under embed/depot_tools/",
+      "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3192832f_8e897fd2",
+        "filename": "go/src/infra/experimental/crderiveinputs/embed/scripts/gclient_deps_parser.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-11-17T19:20:59Z",
+      "side": 1,
+      "message": "I believe `gclient revinfo` offers similar functionality. I think it would make sense to move this to depot_tools",
+      "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f052a5ba_16bc0b90",
+        "filename": "go/src/infra/experimental/crderiveinputs/gclient.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2023-11-17T19:20:59Z",
+      "side": 1,
+      "message": "Two suggestions:\n* create a shell script that updates depot_tools content of embed. Ideally information about commit hash is also stored somewhere\n* OR use git clone depot_tools and checkout to specific hash (git client is already available)",
+      "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
