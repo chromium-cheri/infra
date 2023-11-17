@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6146e262_c7691186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-17T23:33:51Z",
+      "side": 1,
+      "message": "For reviewing I suggest downloading the patch and then playing around with the CLI locally. I tried giving it a bunch tests but like all user facing services the dev cannot properly QA test the service.\n\nHere\u0027s an example run:\nhttp://gpaste/5302144660406272",
+      "revId": "12ab505727e8236f073f4a3eeae1254362f29137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
