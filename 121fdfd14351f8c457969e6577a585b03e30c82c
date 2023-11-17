@@ -46,6 +46,30 @@
       },
       "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349eb045_ee060d2d",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-17T06:53:31Z",
+      "side": 1,
+      "message": "Hmm, I think it is more useful if each subcommand shows all flags that supports in its help.\nAnd feel strange if running global help command is the only way to know common flags.",
+      "parentUuid": "9c7ff84e_50ea949e",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
