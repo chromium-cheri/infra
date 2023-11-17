@@ -16,6 +16,24 @@
       "message": "I guess a better way to state this is that a change to the patches _should_ be reflected in a change to the wheel version.\n\nIt\u0027s of course possible to update a patch and not bump the version. I suppose we might do this if we expect the change to be a no-op and don\u0027t want to generate new packages.\n\nThoughts on whether we need to accommodate intentionally not bumping the patch_version?",
       "revId": "c60c9501c593dc63117018348ca395f858810f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5d0e48_f44e0f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-17T05:09:04Z",
+      "side": 1,
+      "message": "One solution might be to hash the patches into the wheel-dump json output.",
+      "parentUuid": "d275b336_7c950a66",
+      "revId": "c60c9501c593dc63117018348ca395f858810f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
