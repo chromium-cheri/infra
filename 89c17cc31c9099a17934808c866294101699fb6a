@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee2bc84_645ed79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-17T00:41:15Z",
+      "side": 1,
+      "message": "There\u0027s are some docs for how to test this stuff locally https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/#testing-changes-locally\n\nYou should be able to run \"cloudbuildhelper build fleetcost.yaml\". It will do some build (via Cloud Build). If you are on Linux and have docker locally, you should then be able to fetch and run the file and see it fail in some adequate way (likely complaining about some missing command line arguments).",
+      "revId": "89c17cc31c9099a17934808c866294101699fb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e05fc2_56814f7d",
+        "filename": "build/images/deterministic/fleetcost/config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-17T00:41:15Z",
+      "side": 1,
+      "message": "This will be used as an image name in the chops container registry. So probably just \"fleetcost\" or maybe \"cros/fleetcost\".\n\nThe name of this file per convention should also match the image name. So either \".../deterministic/fleetcost.yaml\" or \".../deterministic/cros/fleetcost.yaml\".\n\nYou probably copied https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/deterministic/luci/config-service/config.yaml It violates the convention :-/",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 27
+      },
+      "revId": "89c17cc31c9099a17934808c866294101699fb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5fac4f5_2e82a189",
+        "filename": "build/images/deterministic/fleetcost/config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-17T00:41:15Z",
+      "side": 1,
+      "message": "\"contextdir\"\n\nor, if prefer `dockerfile`, then the value should be `......../fleetcostserver/Dockerfile`.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 10
+      },
+      "revId": "89c17cc31c9099a17934808c866294101699fb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba772f7_49f34f5e",
+        "filename": "build/images/deterministic/fleetcost/config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-17T00:41:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure Dockerfile is correct. IIUC, it copies \"fleetcostserver\" as \"./app/fleetcostserver\", but then still tries to launch \"./fleetcostserver\". But I admit I don\u0027t remember what WORKDIR does.",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 71
+      },
+      "revId": "89c17cc31c9099a17934808c866294101699fb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730dafbd_53f034c1",
+        "filename": "build/images/deterministic/fleetcost/config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-17T00:41:15Z",
+      "side": 1,
+      "message": "This will eventually be used to calculate git diff with changes between image versions. It will probably make more sense to use `../../../../go/src/infra/cros/fleetcost`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 63
+      },
+      "revId": "89c17cc31c9099a17934808c866294101699fb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
