@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6965b2c6_48f95824",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-17T06:13:51Z",
+      "side": 1,
+      "message": "Is it possible to have struct like\n```\ntype SisoBase struct {\n  subprocess.CommandRunBase\n  \n  // Define field for common flags.\n  pprofAddr string\n  ...\n}\n\ntype interface Executor {\n  Main(...) int\n}\n\nfunc(c *SisoBase) InitBaseFlags() {\n  // Init flags like below.\n  c.Flags.StringVar(...)\n  ...\n}\n\nfunc (c *SisoBase) CallMain(e Executor) int {\n  // Process common flags.\n  if c.pprofAddr !\u003d \"\" {\n    ..\n  }\n  \n  return e.Main(...)\n}\n```\n\nThen embeds the `SisoBase` in each subcommand and use `InitBaseFlags` and `CallMain` like below?\n\n```\n\ntype reportRun struct {\n  SisoBase\n  // flags for `report` subcommand.\n}\n\n\u0026Command{\n  ...\n  \n  CommandRun: func() CommandRun {\n    ret :\u003d \u0026reportRun{}\n    ret.InitBaseFlag()\n    return ret\n  }\n}\n\n\nfunc(c *reportRun) Run(...) int {\n  return c.CallMain(c)\n}\n\nfunc (c* reportRun) Main(...) int {\n  // Move existing logic in Run to here.\n}\n```\n\nThen we can see common flag in help of each subcommand.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
