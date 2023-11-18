@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0330680_b513d795",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/capabilities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-18T00:51:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5ba4e1_e2cbd272",
+      "revId": "b325f8e3bd3d0184f15ac9f03eb1a3713bb5858e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e10d4167_a74c3130",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-18T00:28:08Z",
       "side": 1,
       "message": "So we have both `Carrier` and `StarfishSlotMapping` contains the same set of information?",
+      "range": {
+        "startLine": 115,
+        "startChar": 27,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "b325f8e3bd3d0184f15ac9f03eb1a3713bb5858e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf14069_1febdcf2",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/capabilities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-11-18T00:51:26Z",
+      "side": 1,
+      "message": "More or less, DUTs previously only had one carrier so `Carrier` is just an enum that\u0027s been overloaded to tell you what the DUTs testbed configuration is, normally it\u0027s just a regular wireless carrier like `VERIZON` but in some cases it can be something like `PINLOCK` which tells you that the testbed should be used for PIN/PUK lock tests.\n\nWith starfish testbeds, we can support many carriers in a single testbed but we need to know which carrier is in each slot of the multiplex.\n\nTo be make the test/scheduling agnostic to the DUT configuration, we need a label/testbed dep that can be used to schedule against both scenarios:\n1. Testbeds with only a single carrier\n2. Testbeds with with multiple carriers via starfish",
+      "parentUuid": "e10d4167_a74c3130",
       "range": {
         "startLine": 115,
         "startChar": 27,
