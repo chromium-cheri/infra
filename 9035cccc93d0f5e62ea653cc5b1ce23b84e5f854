@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db8f573_6353940b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-20T06:26:43Z",
+      "side": 1,
+      "message": "I think overlayfs itself will be very fast, so if all required files are already locally in the cache, fastlocal should work just as well as on a real local filesystem.\n\nBut it\u0027s impossible to predict whether Cog or similar virtual filesystems will already have the required files locally in cache, or whether they need to download them lazily first. I cannot imagine fastlocal being faster than remote execution in that case, so it\u0027s probably best to just disable it on these filesystems and be on the safe (\u003d predictable) side.",
+      "parentUuid": "fb6466d9_a52eadef",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "9035cccc93d0f5e62ea653cc5b1ce23b84e5f854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0ce0c8_23765606",
