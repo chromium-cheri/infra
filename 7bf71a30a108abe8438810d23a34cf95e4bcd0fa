@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9919e033_e31f0bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-20T22:19:28Z",
+      "side": 1,
+      "message": "Generally looks good. Some comments for now.",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f15262_dec5c335",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-20T22:19:28Z",
+      "side": 1,
+      "message": "Delete this comment too, since its code block is gone.",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f0b704_53acdbe3",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-20T22:19:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\"-var\", fmt.Sprintf(\"host_goos:%s\", b.inputs.Host.Goos),\n```",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6194bfb5_7eb32d69",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-20T22:19:28Z",
+      "side": 1,
+      "message": "This is a minor style preference, but it seems cleaner to keep the `type Port struct { GOOS, GOARCH string }` Go type with 2 fields, and convert golangbuildpb.Port into it before using it in various downstream places of golangbuild like `fetchSubrepoAndRunTests` (here), `runGoTests`, `goDistList`, `compileOptOut`, etc. Just remove its support for \"implicit\" port since it\u0027ll become unused.\n\nYour call, if you find *golangbuildpb.Port works better feel free to stay with it for now.",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

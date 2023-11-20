@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ff5319_a083437a",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-20T22:19:28Z",
+      "side": 0,
+      "message": "If you use the suggestion below of keeping the Port type instead of using the protobuf one, it seems both the `target Port` field (previous `targetPort` here) and `host Port` (previously the `currentPort` package-scoped variable) would be convenient to place in buildSpec, such that deriveBuildSpec does the protobuf -\u003e Go struct conversion here.",
+      "revId": "e428294c4f90d53c38a3d0f74eb43b2821f6fca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
