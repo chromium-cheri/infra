@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd1bd98_da4a1064",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-20T03:51:38Z",
+      "side": 1,
+      "message": "Add test for n with larger than the number of entries?",
+      "revId": "e8d370711d4f6e6ff9b6c64ce51690e67fcebfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09e9612_3b4c0005",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-20T03:51:38Z",
+      "side": 1,
+      "message": "What is returned from `dir.ReadDir(1)` after this?",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "e8d370711d4f6e6ff9b6c64ce51690e67fcebfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a109ca_177e5ae9",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-20T03:51:38Z",
+      "side": 1,
+      "message": "This should be io.EOF?",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "e8d370711d4f6e6ff9b6c64ce51690e67fcebfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
