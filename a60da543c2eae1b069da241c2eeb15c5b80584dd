@@ -140,6 +140,30 @@
       },
       "revId": "a60da543c2eae1b069da241c2eeb15c5b80584dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79039a8a_e9df9746",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-20T03:23:28Z",
+      "side": 1,
+      "message": "I think we want to check whether ReadDir(3) after ReadDir(2) returns baz, qux and quux.",
+      "parentUuid": "cf5898c7_38b81226",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "a60da543c2eae1b069da241c2eeb15c5b80584dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
