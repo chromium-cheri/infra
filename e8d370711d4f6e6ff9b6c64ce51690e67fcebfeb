@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e94d4c_fc439c78",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-20T05:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd1bd98_da4a1064",
+      "revId": "e8d370711d4f6e6ff9b6c64ce51690e67fcebfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09e9612_3b4c0005",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b431ff62_c21bc1a1",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-20T05:27:35Z",
+      "side": 1,
+      "message": "nil, io.EOF\n\nadded test",
+      "parentUuid": "f09e9612_3b4c0005",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "e8d370711d4f6e6ff9b6c64ce51690e67fcebfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a109ca_177e5ae9",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-11-20T03:51:38Z",
       "side": 1,
       "message": "This should be io.EOF?",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "e8d370711d4f6e6ff9b6c64ce51690e67fcebfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d632f313_31b76f18",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-20T05:27:35Z",
+      "side": 1,
+      "message": "It should be nil. https://chat.google.com/room/AAAAdCRMx0w/kb85murfxLo/",
+      "parentUuid": "97a109ca_177e5ae9",
       "range": {
         "startLine": 90,
         "startChar": 1,
