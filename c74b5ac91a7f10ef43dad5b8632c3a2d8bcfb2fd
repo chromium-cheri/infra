@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6ea48e_cb8bc0b1",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2023-11-20T22:20:10Z",
+      "side": 1,
+      "message": "`mainArgType \u003d\u003d testCmdName` means we\u0027re only validating this for `crosfleet run test`, not `crosfleet run suite` or `crosfleet run testplan`. How come?\n\nThat clause is used for the two conditionals above this one because they\u0027re checking against `c.testHarness` which is only populated for `crosfleet run test`--see line 143.",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 32
+      },
+      "revId": "c74b5ac91a7f10ef43dad5b8632c3a2d8bcfb2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
