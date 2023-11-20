@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b3af77_5ccfae24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2023-11-20T19:22:10Z",
+      "side": 1,
+      "message": "We should update `TEST\u003d` with the command that runs the unit tests and confirms that they still pass.",
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f61d7e_061eb967",
+        "filename": "go/src/infra/cros/internal/branch/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2023-11-20T19:22:10Z",
+      "side": 1,
+      "message": "Maybe mention here that this was originally for coreboot, but not currently used?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19af5da0_1dfb88a7",
+        "filename": "go/src/infra/cros/internal/branch/helper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2023-11-20T19:22:10Z",
+      "side": 1,
+      "message": "Do index numbers change?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d3fe94_91cfec2d",
+        "filename": "go/src/infra/cros/internal/branch/helper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2023-11-20T19:22:10Z",
+      "side": 1,
+      "message": "Can we delete this test as well?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
