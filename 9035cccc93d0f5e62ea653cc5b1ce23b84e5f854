@@ -46,6 +46,30 @@
       },
       "revId": "9035cccc93d0f5e62ea653cc5b1ce23b84e5f854",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6466d9_a52eadef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-20T05:47:24Z",
+      "side": 1,
+      "message": "ah, not scandeps, but local clang invocation.",
+      "parentUuid": "41595f77_ed9ab9b8",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "9035cccc93d0f5e62ea653cc5b1ce23b84e5f854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
