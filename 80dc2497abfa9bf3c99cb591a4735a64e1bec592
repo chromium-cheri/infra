@@ -51,6 +51,24 @@
       "parentUuid": "b3f00ab6_9c647da8",
       "revId": "80dc2497abfa9bf3c99cb591a4735a64e1bec592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738d7df2_f7f01036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-11-20T23:01:48Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed to fix CQ. This code is part of brancher, so will be needed to create new branches with the appropriate coreboot branch. However, looking closer this code is released with our gobins (go/chromeos-ci-releases#infrainfra-go-binaries, automated gobin release has had its initial launch - https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/uprev_infrainfra_golang_pin) and that releaser is paused for the code freeze. So let\u0027s land this and it will get released next week after the freeze. \n\nIf you do find this is needed this week, please reach out so we can do a one-off gobin release.",
+      "parentUuid": "c56b2400_5e009526",
+      "revId": "80dc2497abfa9bf3c99cb591a4735a64e1bec592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
