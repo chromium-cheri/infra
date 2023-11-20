@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure our conclusion is keeping the code for go recipe experiment or not. We have removed the try-job, right?",
       "revId": "db25a0440e9a3312ba5aa98f227d9c455a2ab6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef0c5ce_30023891",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-20T04:01:03Z",
+      "side": 1,
+      "message": "I think we should remove it as it\u0027s not really going to be used in its current form. I\u0027d like to do this in a separate CL though.",
+      "parentUuid": "dc3d3a7a_0a9aa9f6",
+      "revId": "db25a0440e9a3312ba5aa98f227d9c455a2ab6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
