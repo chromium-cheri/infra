@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecff006_1479d2c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-20T20:40:29Z",
+      "side": 1,
+      "message": "patchset changed the output formatting so that we only include the timestamp information if the hours ahead feature is being used.",
+      "revId": "f1d157f0fca0a55527a4f71aab7ddaf9e7fc170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
