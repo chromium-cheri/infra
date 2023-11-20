@@ -9,6 +9,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"sync"
 	"sync/atomic"
 
@@ -43,6 +44,7 @@ func Lookup(name string) (*Semaphore, error) {
 }
 
 // New creates a new semaphore with name and capacity.
+// Exits the application with a fatal error if the semaphore already exists.
 func New(name string, n int) *Semaphore {
 	ch := make(chan int, n)
 	for i := 0; i < n; i++ {
@@ -53,6 +55,9 @@ func New(name string, n int) *Semaphore {
 		ch:   ch,
 	}
 	mu.Lock()
+	if _, ok := semaphores[name]; ok {
+		log.Fatalf("semaphore %q already exists", name)
+	}
 	semaphores[name] = s
 	mu.Unlock()
 	return s
