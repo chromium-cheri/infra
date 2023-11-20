@@ -22,6 +22,30 @@
       },
       "revId": "619496de1b7ef62fa46d5297e79f34b84271da3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86959312_f192afbf",
+        "filename": "build/images/deterministic/fleetcost/config.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-20T20:58:45Z",
+      "side": 1,
+      "message": "It is done.",
+      "parentUuid": "70740ee1_0bc5fc58",
+      "range": {
+        "startLine": 5,
+        "startChar": 28,
+        "endLine": 5,
+        "endChar": 39
+      },
+      "revId": "619496de1b7ef62fa46d5297e79f34b84271da3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
