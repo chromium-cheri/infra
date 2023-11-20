@@ -1189,6 +1189,7 @@ func (e *entry) flush(ctx context.Context, fname, xattrname string, m *iometrics
 	}
 	fi, err := os.Lstat(fname)
 	m.OpsDone(err)
+	var needRemove bool
 	if err == nil {
 		if fi.IsDir() {
 			err := &fs.PathError{
@@ -1205,13 +1206,11 @@ func (e *entry) flush(ctx context.Context, fname, xattrname string, m *iometrics
 			return nil
 		}
 		if isHardlink(fi) {
-			err = os.Remove(fname)
-			m.OpsDone(err)
 			clog.Infof(ctx, "flush %s: remove hardlink: %v", fname, err)
+			needRemove = true
 		} else if !fi.Mode().IsRegular() {
-			err = os.Remove(fname)
-			m.OpsDone(err)
 			clog.Infof(ctx, "flush %s: remove non-regular %s: %v", fname, fi.Mode(), err)
+			needRemove = true
 		} else {
 			var fileDigest digest.Digest
 			src := digest.LocalFileSource{Fname: fname, IOMetrics: m}
@@ -1244,6 +1243,10 @@ func (e *entry) flush(ctx context.Context, fname, xattrname string, m *iometrics
 	}
 	if d.SizeBytes == 0 {
 		clog.Infof(ctx, "flush %s: empty file", fname)
+		if needRemove {
+			err = os.Remove(fname)
+			m.OpsDone(err)
+		}
 		err := os.WriteFile(fname, nil, 0644)
 		m.WriteDone(0, err)
 		if err != nil {
@@ -1268,6 +1271,10 @@ func (e *entry) flush(ctx context.Context, fname, xattrname string, m *iometrics
 		}
 	} else {
 		clog.Infof(ctx, "flush %s from embedded buf", fname)
+	}
+	if needRemove {
+		err = os.Remove(fname)
+		m.OpsDone(err)
 	}
 	err = os.WriteFile(fname, buf, e.mode)
 	m.WriteDone(len(buf), err)
