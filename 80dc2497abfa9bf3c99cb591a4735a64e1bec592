@@ -33,6 +33,24 @@
       "message": "Is this fixing an existing issue? Since we\u0027re in code freeze this week, we want to land only critical fixes.",
       "revId": "80dc2497abfa9bf3c99cb591a4735a64e1bec592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56b2400_5e009526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2023-11-20T22:55:23Z",
+      "side": 1,
+      "message": "coreboot was switched to main last week but a few things were missed, so CQ isn\u0027t behaving correctly for the main branch. The manifests and builds have all converted to main from chromeos-2016.05.  I missed this, but I\u0027m not sure if this specifically is needed, I believe it is to land changes in the correct branch.",
+      "parentUuid": "b3f00ab6_9c647da8",
+      "revId": "80dc2497abfa9bf3c99cb591a4735a64e1bec592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
