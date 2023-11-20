@@ -118,6 +118,30 @@
       },
       "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b374d00e_e1153b8c",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-20T02:45:52Z",
+      "side": 1,
+      "message": "I modified b/312062728 to cover this, because that seems not trivial either.",
+      "parentUuid": "1a90f484_32ce64e6",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
