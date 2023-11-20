@@ -67,7 +67,7 @@ var branchMap = map[string]branchMapEntry{
 	"chromiumos/third_party/coreboot": {
 		name:        "chromiumos/third_party/coreboot",
 		path:        "src/third_party/coreboot",
-		suffix:      "-chromeos-2016.05",
+		suffix:      "-main",
 		replacement: "",
 	},
 }
