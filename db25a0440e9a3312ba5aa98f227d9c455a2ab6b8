@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3d3a7a_0a9aa9f6",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-11-20T03:35:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure our conclusion is keeping the code for go recipe experiment or not. We have removed the try-job, right?",
+      "revId": "db25a0440e9a3312ba5aa98f227d9c455a2ab6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
