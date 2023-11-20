@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962db368_1e4dc75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-20T21:37:19Z",
+      "side": 1,
+      "message": "yaml file was messed up, tested the build locally so this should be fine.\n\nhttps://chrome-infra-packages.appspot.com/p/chromiumos/infra/suite_scheduler/linux-amd64",
+      "revId": "cfddf9e767ea20387a1320b21d006a74c70ffb11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
