@@ -76,8 +76,10 @@ checkout.)
 
 To run locally from an infra.git checkout:
 ```sh
-make devserver
+make devserver_default
 ```
+
+(Note that issue tracker endpoint will return 403 in localhost frontend. This is because the access token used for running local server is a fake token, thus can't authorize the call.)
 
 To run tests:
 ```sh
