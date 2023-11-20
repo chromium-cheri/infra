@@ -78,8 +78,20 @@ func getGo(ctx context.Context, spec *buildSpec, requirePrebuilt bool) (err erro
 	}
 
 	// Build Go.
-	if err := cmdStepRun(ctx, "make"+scriptExt(), spec.goScriptCmd(ctx, "make"+scriptExt()), false); err != nil {
+	ext := scriptExt(spec.inputs.Host)
+	if err := cmdStepRun(ctx, "make"+ext, spec.goScriptCmd(ctx, "make"+ext), false); err != nil {
 		return err
+	}
+
+	hostOS, targetOS := spec.inputs.Host.Goos, spec.inputs.Target.Goos
+	hostArch, targetArch := spec.inputs.Host.Goarch, spec.inputs.Target.Goarch
+	if hostArch != targetArch || hostOS != targetOS {
+		title := fmt.Sprintf("GOOS=%v GOARCH=%v go install std", targetOS, targetArch)
+		ctx = addPortEnv(ctx, spec.inputs.Target)
+		cmd := command(ctx, "go", "install", "std")
+		if err := cmdStepRun(ctx, title, cmd, false); err != nil {
+			return err
+		}
 	}
 
 	// Upload to CAS.
@@ -88,8 +100,8 @@ func getGo(ctx context.Context, spec *buildSpec, requirePrebuilt bool) (err erro
 
 // scriptExt returns the extension to use for
 // GOROOT/src/{make,all} scripts on this GOOS.
-func scriptExt() string {
-	switch host.GOOS {
+func scriptExt(host *golangbuildpb.Port) string {
+	switch host.Goos {
 	case "windows":
 		return ".bat"
 	case "plan9":
