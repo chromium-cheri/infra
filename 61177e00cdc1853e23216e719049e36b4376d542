@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76d4b2a_3d89a789",
+        "filename": "go/src/infra/build/siso/hashfs/filesystem.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-20T04:32:27Z",
+      "side": 0,
+      "message": "Sorry, it seems \u0027\u003c\u003d\u0027 is correct.\nhttps://pkg.go.dev/io/fs#ReadDirFS:~:text\u003d//%20If%20n%20%3C%3D%200%2C%20ReadDir%20returns%20all%20the%20DirEntry%20values%20from%20the%20directory%0A%09//%20in%20a%20single%20slice.\n\nCould you revert the change here?",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "61177e00cdc1853e23216e719049e36b4376d542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
