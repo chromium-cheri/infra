@@ -27,13 +27,6 @@ import (
 	"infra/chromium/compilator_watcher/internal/bb"
 )
 
-// Set by the compilator.py recipe in tools/build
-const swarmingTriggerPropsStepName = "swarming trigger properties"
-const swarmingOutputPropKey = "swarming_trigger_properties"
-
-const swarmingPhase = "getSwarmingTriggerProps"
-const localTestPhase = "getLocalTests"
-
 func main() {
 	exe.Run(luciEXEMain, exe.WithZlibCompression(zlib.BestCompression))
 }
@@ -68,11 +61,11 @@ func luciEXEMain(ctx context.Context, input *buildbucket_pb.Build, userArgs []st
 
 	input.Output.GitilesCommit = compBuild.GetOutput().GetGitilesCommit()
 
-	if parsedArgs.phase == swarmingPhase && swarmingPropsInCompBuildOutput(compBuild) {
-		input.Status = buildbucket_pb.Status_SUCCESS
-	} else {
+	if protoutil.IsEnded(compBuild.GetStatus()) {
 		input.Status = compBuild.GetStatus()
 		input.SummaryMarkdown = compBuild.GetSummaryMarkdown()
+	} else {
+		input.Status = buildbucket_pb.Status_SUCCESS
 	}
 	input.EndTime = timestamppb.New(clock.Now(ctx))
 	send()
@@ -81,7 +74,8 @@ func luciEXEMain(ctx context.Context, input *buildbucket_pb.Build, userArgs []st
 
 type cmdArgs struct {
 	compilatorID                   int64
-	phase                          string
+	startStepTag                   string
+	endStepTag                     string
 	compPollingTimeoutSec          time.Duration
 	compPollingIntervalSec         time.Duration
 	maxConsecutiveGetBuildTimeouts int64
@@ -91,8 +85,6 @@ func parseArgs(args []string) (cmdArgs, error) {
 	fs := flag.NewFlagSet("f1", flag.ContinueOnError)
 
 	compBuildId := fs.String("compilator-id", "", "Buildbucket ID of triggered compilator")
-	getSwarmingTriggerProps := fs.Bool("get-swarming-trigger-props", false, "Sub-build will report steps up to `swarming trigger properties`")
-	getLocalTests := fs.Bool("get-local-tests", false, "Sub-build will report steps of local tests")
 	// TODO(crbug/1248460): Actually use these args once the orchestrator
 	// is passing them in.
 	startStepTag := fs.String("start-step-tag", "", "Tag of the first step that should be copied over. All subsequent steps will be copied too. If empty, then it will default to the first step in the build.")
@@ -122,18 +114,10 @@ func parseArgs(args []string) (cmdArgs, error) {
 	if *compBuildId == "" {
 		errs = append(errs, errors.Reason("compilator-id is required").Err())
 	}
-	if *getSwarmingTriggerProps == *getLocalTests {
-		errs = append(errs, errors.Reason(
-			"Exactly one of -get-swarming-trigger-props or -get-local-tests is required").Err())
-	}
 	if errs.First() != nil {
 		return cmdArgs{}, errs
 	}
 
-	phase := localTestPhase
-	if *getSwarmingTriggerProps {
-		phase = swarmingPhase
-	}
 	convertedCompBuildID, err := strconv.ParseInt(*compBuildId, 10, 64)
 	if err != nil {
 		return cmdArgs{}, err
@@ -141,38 +125,43 @@ func parseArgs(args []string) (cmdArgs, error) {
 
 	return cmdArgs{
 		compilatorID:                   convertedCompBuildID,
-		phase:                          phase,
+		startStepTag:                   *startStepTag,
+		endStepTag:                     *endStepTag,
 		compPollingTimeoutSec:          time.Duration(*compPollingTimeoutSec) * time.Second,
 		compPollingIntervalSec:         time.Duration(*compPollingIntervalSec) * time.Second,
 		maxConsecutiveGetBuildTimeouts: *maxGetBuildTimeouts,
 	}, nil
 }
 
-func getStepsUntilSwarmingTriggerProps(
-	compBuild *buildbucket_pb.Build) []*buildbucket_pb.Step {
-	var displayedSteps []*buildbucket_pb.Step
-	for _, compBuildStep := range compBuild.GetSteps() {
-		name := compBuildStep.GetName()
-
-		displayedSteps = append(displayedSteps, compBuildStep)
-
-		if name == swarmingTriggerPropsStepName {
-			break
+func containsTagKey(tagKey string, tags []*buildbucket_pb.StringPair) bool {
+	for _, tagPair := range tags {
+		if tagPair.GetKey() == tagKey {
+			return true
 		}
 	}
-	return displayedSteps
+	return false
 }
 
-func getStepsAfterSwarmingTriggerProps(
-	compBuild *buildbucket_pb.Build) []*buildbucket_pb.Step {
+func copyStepsBetweenStartAndEndStepTags(
+	compBuild *buildbucket_pb.Build, startStepTag string, endStepTag string) ([]*buildbucket_pb.Step, bool) {
+	var displayedSteps []*buildbucket_pb.Step
+	foundStart := startStepTag == ""
+	for _, compBuildStep := range compBuild.GetSteps() {
+		stepTags := compBuildStep.GetTags()
+		if foundStart {
+			displayedSteps = append(displayedSteps, compBuildStep)
+			if containsTagKey(endStepTag, stepTags) {
+				return displayedSteps, true
+			}
 
-	for i, step := range compBuild.GetSteps() {
-		if step.GetName() == swarmingTriggerPropsStepName {
-			return compBuild.GetSteps()[i+1:]
+		} else {
+			if containsTagKey(startStepTag, stepTags) {
+				foundStart = true
+				displayedSteps = append(displayedSteps, compBuildStep)
+			}
 		}
-
 	}
-	return []*buildbucket_pb.Step{}
+	return displayedSteps, false
 }
 
 func processErr(ctx context.Context, err error, luciBuild *buildbucket_pb.Build, send exe.BuildSender) error {
@@ -219,6 +208,7 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 
 	var timeoutCounts int64 = 0
 	for {
+
 		// Check for context err like a timeout or cancelation before
 		// continuing with the for loop
 		if cctx.Err() != nil {
@@ -241,14 +231,15 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 		// Reset counter
 		timeoutCounts = 0
 
-		if parsedArgs.phase == swarmingPhase {
-			luciBuild.Steps = getStepsUntilSwarmingTriggerProps(compBuild)
-		} else {
-			luciBuild.Steps = getStepsAfterSwarmingTriggerProps(compBuild)
-		}
+		foundEndTag := false
+		luciBuild.Steps, foundEndTag = copyStepsBetweenStartAndEndStepTags(
+			compBuild,
+			parsedArgs.startStepTag,
+			parsedArgs.endStepTag,
+		)
 		send()
 
-		if protoutil.IsEnded(compBuild.GetStatus()) || (parsedArgs.phase == swarmingPhase && swarmingPropsInCompBuildOutput(compBuild)) {
+		if protoutil.IsEnded(compBuild.GetStatus()) || (parsedArgs.endStepTag != "" && foundEndTag) {
 			return compBuild, nil
 		}
 
@@ -256,11 +247,6 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 			return compBuild, tr.Err
 		}
 	}
-}
-
-func swarmingPropsInCompBuildOutput(compBuild *buildbucket_pb.Build) bool {
-	_, ok := compBuild.GetOutput().GetProperties().GetFields()[swarmingOutputPropKey]
-	return ok
 }
 
 func copyOutputProperties(ctx context.Context, luciBuild *buildbucket_pb.Build, compBuild *buildbucket_pb.Build, parsedArgs cmdArgs, send exe.BuildSender) error {
