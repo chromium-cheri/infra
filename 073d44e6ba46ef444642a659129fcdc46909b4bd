@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78b09cb_eeb48625",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-20T21:50:03Z",
+      "side": 1,
+      "message": "I suggest we re-use make.bash\u0027s own support for this. It should be a matter of setting all 4 of GO{,HOST}{OS,ARCH}. For example:\n\n```\n$ GOOS\u003djs GOARCH\u003dwasm GOHOSTOS\u003dlinux GOHOSTARCH\u003damd64 ./make.bash\n[...]\nBuilding commands for host, linux/amd64.\nBuilding packages and commands for target, js/wasm.\n[...]\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "073d44e6ba46ef444642a659129fcdc46909b4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
