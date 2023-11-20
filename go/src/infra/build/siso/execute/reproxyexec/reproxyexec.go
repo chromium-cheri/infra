@@ -206,6 +206,15 @@ func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout, reclientT
 	// cmd.AllInputs are already checked
 	inputs = append(inputs, cmd.AllInputs()...)
 
+	// Set exec mode to Linux executables on Windows for cross compile.
+	var toolchainInputs []string
+	for _, in := range inputs {
+		if in == "third_party/node/linux/node-linux-x64/bin/node" {
+			toolchainInputs = append(toolchainInputs, in)
+			clog.Infof(ctx, "Set %s to toolchainInputs", in)
+		}
+	}
+
 	c := &cpb.Command{
 		Identifiers: &cpb.Identifiers{
 			CommandId: cmd.ID,
@@ -272,10 +281,10 @@ func createRequest(ctx context.Context, cmd *execute.Cmd, execTimeout, reclientT
 			// Necessary for metadata such as digests to be returned.
 			IncludeActionLog: true,
 		},
-		// b/297458470: Do not apply cmd.ToolInputs because Reproxy adds
-		// the directories of ToolchainInputs to PATH and it may cause
-		// "docker: argument list too long" error.
-		ToolchainInputs: nil,
+		// Reproxy's ToolchainInputs are different from Siso's ToolchainInputs.
+		// Include only binaries to set executable bit on them.
+		// e.g. Send Linux binaries from Windows host.
+		ToolchainInputs: toolchainInputs,
 		Metadata:        md,
 	}, nil
 }
