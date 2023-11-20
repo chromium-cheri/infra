@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f427762d_d0e5c8dd",
+        "filename": "go/src/infra/cros/internal/branch/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2023-11-20T22:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f61d7e_061eb967",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19af5da0_1dfb88a7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bbf49a_05881f52",
+        "filename": "go/src/infra/cros/internal/branch/helper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2023-11-20T22:27:00Z",
+      "side": 1,
+      "message": "Yup, good catch",
+      "parentUuid": "19af5da0_1dfb88a7",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d3fe94_91cfec2d",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-20T19:22:10Z",
       "side": 1,
       "message": "Can we delete this test as well?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "6fcd3578f01e99c82e8acc742238d03c03e4179d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4667843e_9dcd4a98",
+        "filename": "go/src/infra/cros/internal/branch/helper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2023-11-20T22:27:00Z",
+      "side": 1,
+      "message": "I think we could, but if we only delete the one string, then we\u0027re still testing the nominal case.  WDYT?",
+      "parentUuid": "b2d3fe94_91cfec2d",
       "range": {
         "startLine": 125,
         "startChar": 0,
