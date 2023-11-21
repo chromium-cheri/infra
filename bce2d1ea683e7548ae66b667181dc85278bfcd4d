@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724de5d7_002aaf45",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T08:45:41Z",
+      "side": 1,
+      "message": "Is it better to log the error? \nI\u0027m not sure how often it may fail reading the value, though.",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "bce2d1ea683e7548ae66b667181dc85278bfcd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
