@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 
 	"cloud.google.com/go/storage"
@@ -18,6 +19,7 @@ import (
 
 	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/collection"
+	"infra/cros/satlab/satlabrpcserver/utils/constants"
 )
 
 type getDataFromObject = func(obj *storage.ObjectAttrs) (string, error)
@@ -47,9 +49,17 @@ func (b *bucketClient) ReadObject(ctx context.Context, name string) (io.ReadClos
 	return b.client.Bucket(b.bucketName).Object(name).NewReader(ctx)
 }
 
+func (b *bucketClient) WriteObject(ctx context.Context, name string) io.WriteCloser {
+	return b.client.Bucket(b.bucketName).Object(name).NewWriter(ctx)
+}
+
 // GetAttrs get the bucket attributes
 func (b *bucketClient) GetAttrs(ctx context.Context) (*storage.BucketAttrs, error) {
 	return b.client.Bucket(b.bucketName).Attrs(ctx)
+}
+
+func (b *bucketClient) GetBucketName() string {
+	return b.bucketName
 }
 
 // Close to close the client connection.
@@ -208,4 +218,29 @@ func (b *BucketConnector) GetTestPlan(ctx context.Context, name string) (*test_p
 	}
 
 	return tp, nil
+}
+
+func (b *BucketConnector) UploadLog(ctx context.Context, name, path string) (string, error) {
+	w := b.client.WriteObject(ctx, fmt.Sprintf("feedback/%s", name))
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+
+	if _, err = w.Write(data); err != nil {
+		return "", err
+	}
+
+	if err := w.Close(); err != nil {
+		return "", err
+	}
+
+	// we want the parent folder to organize the bucket url
+	d := strings.Split(name, "/")
+	p := "/"
+	if len(d) > 0 {
+		p = strings.Join(d[:len(d)-1], "/")
+	}
+
+	return fmt.Sprintf(constants.LogURLTemplate, b.client.GetBucketName(), p), nil
 }
