@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b03aee_8ef0fced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:52:01Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ll miss \u0027bb add\u0027 a bit, but will get used to \u0027bb batch\u0027 I\u0027m sure.\n\nThanks.",
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d57b8e_1e258006",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:52:01Z",
+      "side": 1,
+      "message": "spec.invokedSrc.change may be nil, in which case the `GerritChanges` slice will have length 1: `[]*bbpb.GerritChange{nil}`. Does that not cause trouble?",
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68e9730_ec2132a7",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:52:01Z",
+      "side": 1,
+      "message": "(nit) Since there\u0027s only one build request, maybe condense it a bit vertically?\n\n```suggestion\n\treqBytes, err :\u003d protojson.Marshal(\u0026bbpb.BatchRequest{\n\t\tRequests: []*bbpb.BatchRequest_Request{{\n\t\t\tRequest: \u0026bbpb.BatchRequest_Request_ScheduleBuild{ScheduleBuild: buildReq},\n\t\t}},\n\t})\n```",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 2
+      },
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd94209_026d593e",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:52:01Z",
+      "side": 1,
+      "message": "```suggestion\n\t// Execute `bb batch` for this shard and collect the output.\n\tstepName :\u003d fmt.Sprintf(\"bb batch (%d of %d)\", shard.shardID+1, shard.nShards)\n```",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 77
+      },
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
