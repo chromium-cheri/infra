@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11be523_f8fa35db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:18:10Z",
+      "side": 1,
+      "message": "It would be better to update logs to capture what\u0027s going on more accurately.",
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "832ad1f4_7f21302d",
@@ -26,6 +43,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b51d347_7dc3096b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:18:10Z",
+      "side": 1,
+      "message": "\"remove hardlink later\" would be easier to understand.",
+      "range": {
+        "startLine": 1209,
+        "startChar": 45,
+        "endLine": 1209,
+        "endChar": 46
+      },
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992b6b0b_518af078",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:18:10Z",
+      "side": 1,
+      "message": "Add \"later\" to not confuse.",
+      "range": {
+        "startLine": 1212,
+        "startChar": 51,
+        "endLine": 1212,
+        "endChar": 52
+      },
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b09192b_1f5f815c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:18:10Z",
+      "side": 1,
+      "message": "Leave log here?",
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a43fb24_9f50153a",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 3
@@ -43,6 +123,23 @@
         "endLine": 1267,
         "endChar": 62
       },
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fc0d30_d1aab543",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:18:10Z",
+      "side": 1,
+      "message": "Leave log here?",
       "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
