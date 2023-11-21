@@ -52,6 +52,24 @@
       "parentUuid": "5a5d0e48_f44e0f0d",
       "revId": "c60c9501c593dc63117018348ca395f858810f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b695dd14_8a051256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-21T02:10:20Z",
+      "side": 1,
+      "message": "As discussed offline, there are numerous ways other than patch content by which it\u0027s currently possible to affect the inputs to a wheel build (environment variables, 3pp libs, etc) and currently we do not attempt to translate any of them to a mandatory patch_version bump.\n\nIt\u0027s probably best to not add extra complexity to this implementation; a re-implementation of dockerbuild based on cipkg will eventually give us guaranteed hashing of all inputs to the build which will let us completely optimize what the tryjobs are rebuliding.\n\nFor now, we\u0027ll go ahead with excluding the patches directory from change detection, as mentioned in the CL description.",
+      "parentUuid": "d712725e_e0d9c043",
+      "revId": "c60c9501c593dc63117018348ca395f858810f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
