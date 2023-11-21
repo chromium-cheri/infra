@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dde1d1_5bc8d6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "911e6f5b44fbbc5e43a52ed84184bf839de7666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a31350_07049aef",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "(nit) Maybe naming this var `target` is slightly more clear, since its type name `Port` already communicates it\u0027s a port.",
+      "range": {
+        "startLine": 240,
+        "startChar": 37,
+        "endLine": 240,
+        "endChar": 41
+      },
+      "revId": "911e6f5b44fbbc5e43a52ed84184bf839de7666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b76ed4_5a047062",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "(nit) \"OS/arch\" or \"GOOS/GOARCH\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "911e6f5b44fbbc5e43a52ed84184bf839de7666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4049bf8d_b46ac918",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "(nit)\n\n```suggestion\n  // host port, e.g. when we\u0027re running a mobile emulator or a Wasm VM.\n```",
+      "revId": "911e6f5b44fbbc5e43a52ed84184bf839de7666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d627dad8_62ffb566",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "To preserve previous behavior, which I think was the intention:\n\n```suggestion\n\t\t\tif len(ports) \u003e 1 || !proto.Equal(p, spec.inputs.Target) {\n```",
+      "revId": "911e6f5b44fbbc5e43a52ed84184bf839de7666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b8462a_0e41fae6",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "Go version output (and `go tool dist list`, etc.) uses \"/\" to separate GOOS and GOARCH, but I guess we use \"-\" in build infra in enough places that it\u0027s fine to add one more.",
+      "revId": "911e6f5b44fbbc5e43a52ed84184bf839de7666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

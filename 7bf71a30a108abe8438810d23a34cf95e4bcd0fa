@@ -121,6 +121,24 @@
       "parentUuid": "6194bfb5_7eb32d69",
       "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384b9cc6_cd64201c",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-21T22:40:20Z",
+      "side": 1,
+      "message": "Works for now since we can revisit this if seeing in the future whether it makes sense to proliferate inputs less (in favor or buildSpec, testShard, and other similarly processed Go types).",
+      "parentUuid": "e75883df_9b86b171",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
