@@ -16,6 +16,54 @@
       "message": "Tested locally and sent results to test pubsub topics created in the staging SuSch GCP project.",
       "revId": "257a784a2852a283f6fadbfad49a5af46e276a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5210646e_abc251b6",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/metrics/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-21T21:17:15Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function SetSuiteSchedulerRunID should be of the form \"SetSuiteSchedulerRunID ...\"\n\nPlease fix.",
+      "parentUuid": "7a30edc4_b6088c3c",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "257a784a2852a283f6fadbfad49a5af46e276a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bda3d7d_83388784",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/pubsub/publish.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-21T21:17:15Z",
+      "side": 1,
+      "message": "\u003e ST1003: func parameter projectId should be projectID\n\nPlease fix.",
+      "parentUuid": "ad81d20e_685ac948",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "257a784a2852a283f6fadbfad49a5af46e276a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

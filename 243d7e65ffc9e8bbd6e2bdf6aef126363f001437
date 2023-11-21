@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3cd808_9e540a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-21T21:17:15Z",
+      "side": 1,
+      "message": "I use goimports to format which is why it disagrees on import formatting. Once all inflight CLs are introduced I\u0027ll format the full project with that tool.",
+      "revId": "243d7e65ffc9e8bbd6e2bdf6aef126363f001437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
