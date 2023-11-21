@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ea2230_a26aa1a4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/vpd/vpd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-21T17:51:08Z",
+      "side": 1,
+      "message": "Please add some tests for this package.",
+      "revId": "734d0f31b0fb35f4462d850288caf2fdb628fa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e873b01_7a3b9fec",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/vpd/vpd.go",
         "patchSetId": 2
@@ -19,6 +36,29 @@
         "startChar": 54,
         "endLine": 34,
         "endChar": 61
+      },
+      "revId": "734d0f31b0fb35f4462d850288caf2fdb628fa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1412e6d_546bf1ab",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/vpd/vpd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-21T17:51:08Z",
+      "side": 1,
+      "message": "Please call this function `readCommand` or something similar.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 9
       },
       "revId": "734d0f31b0fb35f4462d850288caf2fdb628fa06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
