@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39b9bb9b_6b11db72",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-21T23:10:23Z",
+      "side": 1,
+      "message": "Yes, let\u0027s make it `Universal()` actually, you can see some other versions of it are already using that.",
+      "parentUuid": "0ddde45a_e9f10ec7",
+      "revId": "405e51ccf4a3f8907e1b8e63386d3529f8c80995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29a17ef3_67c3f19c",
         "filename": "infra/tools/dockerbuild/wheels.py",
         "patchSetId": 2
