@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460daaa7_2c73d098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-21T05:21:20Z",
+      "side": 1,
+      "message": "v",
+      "revId": "405e51ccf4a3f8907e1b8e63386d3529f8c80995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89e0d16_9b5e3aa9",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-21T05:21:20Z",
+      "side": 1,
+      "message": "I think this should have `pyversions\u003d[\u0027py3\u0027]` per the wheel naming on https://pypi.org/project/charset-normalizer/#files\n\nIt\u0027s a tricky one because this seems to be available in both universal and non-universal wheels on pypi.org. But I tested this locally and verified that it builds the universal version when added this way.",
+      "revId": "405e51ccf4a3f8907e1b8e63386d3529f8c80995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a17ef3_67c3f19c",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-21T05:21:20Z",
+      "side": 1,
+      "message": "Remove this, you\u0027re already adding it below as Universal()\n\n(I\u0027m surprised this doesn\u0027t throw an error; it should)",
+      "revId": "405e51ccf4a3f8907e1b8e63386d3529f8c80995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
