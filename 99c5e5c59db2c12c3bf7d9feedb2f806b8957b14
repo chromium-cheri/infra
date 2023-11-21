@@ -16,6 +16,46 @@
       "message": "git clone \"https://chromium.googlesource.com/All-Projects\"git clone \"https://chromium.googlesource.com/All-Projects\"",
       "revId": "99c5e5c59db2c12c3bf7d9feedb2f806b8957b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dd0f26_9d257e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T05:34:25Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "99c5e5c59db2c12c3bf7d9feedb2f806b8957b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87310248_19452577",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T05:34:25Z",
+      "side": 1,
+      "message": "`err` is always `nil` at this line?",
+      "range": {
+        "startLine": 1273,
+        "startChar": 52,
+        "endLine": 1273,
+        "endChar": 55
+      },
+      "revId": "99c5e5c59db2c12c3bf7d9feedb2f806b8957b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
