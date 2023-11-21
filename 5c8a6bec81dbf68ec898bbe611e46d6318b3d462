@@ -34,6 +34,74 @@
       "parentUuid": "924b374c_55be2763",
       "revId": "5c8a6bec81dbf68ec898bbe611e46d6318b3d462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef3f629_ed794862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2023-11-21T10:56:34Z",
+      "side": 1,
+      "message": "LGTM with some comments",
+      "revId": "5c8a6bec81dbf68ec898bbe611e46d6318b3d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b372381_878e0cb2",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2023-11-21T10:56:34Z",
+      "side": 1,
+      "message": "The magic number 10 is used in this function and the compareThresholdsHelper function. Could you replace it with a constant with a self-explanatory name?",
+      "revId": "5c8a6bec81dbf68ec898bbe611e46d6318b3d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195d166c_2c09c74b",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2023-11-21T10:56:34Z",
+      "side": 1,
+      "message": "Could you add a test case for this function?",
+      "revId": "5c8a6bec81dbf68ec898bbe611e46d6318b3d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52dd50ff_8b92be34",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2023-11-21T10:56:34Z",
+      "side": 1,
+      "message": "Could you add a test case for this function?",
+      "revId": "5c8a6bec81dbf68ec898bbe611e46d6318b3d462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
