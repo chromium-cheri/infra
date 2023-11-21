@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4245dbf_92616622",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-21T09:13:47Z",
+      "side": 1,
+      "message": "Comment for this field?",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed43b64f_8b05d12c",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-21T09:13:47Z",
+      "side": 1,
+      "message": "Is it possible to have Fuzz test for this?\nhttps://go.dev/security/fuzz/",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390219a0_4ab2e193",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-21T09:13:47Z",
+      "side": 1,
+      "message": "Why not return `[]traceEventObject{o}`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 11
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
