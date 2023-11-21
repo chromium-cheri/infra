@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6281aaea_6dde4721",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/auth_state.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-21T02:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64c2c3f_4745939e",
+      "revId": "e6c2bd69c79b1cdf73f7c77973bf852325d193fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd51d1fa_0f33f472",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9c5824_b42d7235",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/bug_chip.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-21T02:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd51d1fa_0f33f472",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "e6c2bd69c79b1cdf73f7c77973bf852325d193fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b672b13d_44863998",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-11-21T00:53:05Z",
       "side": 1,
       "message": "This makes a call to the discovery API for every bug, can we share the client instead?",
+      "revId": "e6c2bd69c79b1cdf73f7c77973bf852325d193fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bf5379_eaeb3b33",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/bug_chip.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-21T02:49:46Z",
+      "side": 1,
+      "message": "Add a condition check to only call the discovery API when needed.",
+      "parentUuid": "b672b13d_44863998",
       "revId": "e6c2bd69c79b1cdf73f7c77973bf852325d193fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
