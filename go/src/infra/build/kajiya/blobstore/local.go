@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
+	"github.com/pkg/xattr"
 )
 
 // ContentAddressableStorage is a simple CAS implementation that stores files on the local disk.
@@ -156,11 +157,20 @@ func (c *ContentAddressableStorage) Put(data []byte) (digest.Digest, error) {
 	if err != nil {
 		return d, err
 	}
-	if _, err := f.Write(data); err != nil {
+	if _, err = f.Write(data); err != nil {
 		f.Close()
 		return d, err
 	}
-	if err := f.Close(); err != nil {
+	if err = f.Close(); err != nil {
+		return d, err
+	}
+	// Make the file executable.
+	if err = os.Chmod(f.Name(), 0755); err != nil {
+		return d, err
+	}
+	// Set the digest as an extended attribute.
+	err = xattr.Set(f.Name(), "user.kajiya.digest", []byte(d.String()))
+	if err != nil {
 		return d, err
 	}
 	if err := os.Rename(f.Name(), p); err != nil {
@@ -179,7 +189,16 @@ func (c *ContentAddressableStorage) Put(data []byte) (digest.Digest, error) {
 // Adopt moves a file from the given path into the CAS.
 // The digest is assumed to have been validated by the caller.
 func (c *ContentAddressableStorage) Adopt(d digest.Digest, path string) error {
-	err := os.Rename(path, c.path(d))
+	// Make the file executable.
+	if err := os.Chmod(path, 0755); err != nil {
+		return err
+	}
+	// Set the digest as an extended attribute.
+	err := xattr.Set(path, "user.kajiya.digest", []byte(d.String()))
+	if err != nil {
+		return err
+	}
+	err = os.Rename(path, c.path(d))
 	if err != nil {
 		if os.IsExist(err) {
 			// The file already exists, so we can ignore this error.
@@ -196,5 +215,5 @@ func (c *ContentAddressableStorage) Adopt(d digest.Digest, path string) error {
 // If the operating system supports cloning files via copy-on-write semantics,
 // the file is cloned instead of hard linked.
 func (c *ContentAddressableStorage) LinkTo(d digest.Digest, path string) error {
-	return fastCopy(c.path(d), path)
+	return FastCopy(c.path(d), path)
 }

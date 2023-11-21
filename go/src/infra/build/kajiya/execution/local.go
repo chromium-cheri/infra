@@ -8,13 +8,16 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sync"
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	remote "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"github.com/pkg/xattr"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -27,8 +30,14 @@ import (
 const fastCopy = true
 
 type Executor struct {
-	execDir string
 	cas     *blobstore.ContentAddressableStorage
+	execDir string
+	tmpDir  string
+	treeDir string
+}
+
+type Sandbox struct {
+	dir string
 }
 
 func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
@@ -45,9 +54,33 @@ func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, e
 		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
 	}
 
+	tmpDir := filepath.Join(execDir, "tmp")
+	if err := os.MkdirAll(tmpDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
+	}
+
+	treeDir := filepath.Join(execDir, "trees")
+	if err := os.MkdirAll(treeDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
+	}
+
 	return &Executor{
-		execDir: execDir,
 		cas:     cas,
+		execDir: execDir,
+		tmpDir:  tmpDir,
+		treeDir: treeDir,
+		sandboxPool: sync.Pool{
+			New: func() interface{} {
+				log.Printf("📦 creating new sandbox")
+				dir, err := os.MkdirTemp(tmpDir, "*")
+				if err != nil {
+					panic(fmt.Errorf("failed to create temporary directory: %v", err))
+				}
+				return &Sandbox{
+					dir: dir,
+				}
+			},
+		},
 	}, nil
 }
 
@@ -65,35 +98,25 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 		}
 	}
 
-	// Get the input root from the CAS.
-	inputRoot, err := e.getDirectory(action.InputRootDigest)
+	// Materialize the input root and all of its subdirectories.
+	mb, err := e.materializeTree(action.InputRootDigest)
 	if err != nil {
-		if os.IsNotExist(err) {
-			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(action.InputRootDigest))
-		} else {
-			return nil, err
-		}
+		return nil, fmt.Errorf("failed to materialize input root: %v", err)
 	}
-
-	// Build an execution directory for the action. If the input root is nil, it means that its
-	// digest was not found in the CAS, so we skip this part and just return an error next.
-	var execDir string
-	if inputRoot != nil {
-		execDir, err = os.MkdirTemp(e.execDir, "*")
-		defer e.deleteExecutionDirectory(execDir)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create execution directory: %v", err)
-		}
-		mb, err := e.materializeDirectory(execDir, inputRoot)
-		if err != nil {
-			return nil, fmt.Errorf("failed to materialize input root: %v", err)
-		}
-		missingBlobs = append(missingBlobs, mb...)
-	}
+	missingBlobs = append(missingBlobs, mb...)
 
 	// If there were any missing blobs, we fail early and return the list to the client.
 	if len(missingBlobs) > 0 {
 		return nil, e.formatMissingBlobsError(missingBlobs)
+	}
+
+	// Build a temporary execution directory for the action.
+	sandbox := e.sandboxPool.Get().(*Sandbox)
+	defer e.sandboxPool.Put(sandbox)
+	execDir := sandbox.dir
+	// TODO: use overlayfs on Linux to make this faster.
+	if err = syncDirectory(filepath.Join(e.treeDir, action.InputRootDigest.Hash), execDir); err != nil {
+		return nil, fmt.Errorf("failed to sync input root to exec root: %v", err)
 	}
 
 	// If a working directory was specified, verify that it exists.
@@ -103,7 +126,7 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 			return nil, fmt.Errorf("working directory %q points outside of input root", cmd.WorkingDirectory)
 		}
 		workDir = filepath.Join(execDir, cmd.WorkingDirectory)
-		if err := os.MkdirAll(workDir, 0755); err != nil {
+		if err = os.MkdirAll(workDir, 0755); err != nil {
 			return nil, fmt.Errorf("could not create working directory: %v", err)
 		}
 	}
@@ -184,6 +207,182 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 	return actionResult, nil
 }
 
+// Copies the contents of src to dir recursively.
+// Deletes any files in dir that are not present in src.
+func syncDirectory(src string, dst string) error {
+	// Get sorted lists of all files in the source and the destination directory.
+	srcEntries, err := os.ReadDir(src)
+	if err != nil {
+		return fmt.Errorf("failed to read directory %q: %v", src, err)
+	}
+	dstEntries, err := os.ReadDir(dst)
+	if err != nil {
+		return fmt.Errorf("failed to read directory %q: %v", dst, err)
+	}
+
+	// Iterate over both lists in parallel.
+	srcIndex := 0
+	dstIndex := 0
+	for srcIndex < len(srcEntries) && dstIndex < len(dstEntries) {
+		srcEntry := srcEntries[srcIndex]
+		dstEntry := dstEntries[dstIndex]
+		if srcEntry.Name() < dstEntry.Name() {
+			// The source entry does not exist in the destination directory. Copy it over.
+			fileName := srcEntry.Name()
+			srcPath := filepath.Join(src, fileName)
+			dstPath := filepath.Join(dst, fileName)
+			srcIsDir := srcEntry.IsDir()
+			if srcEntry.Type()&fs.ModeSymlink != 0 {
+				si, err := os.Stat(srcPath)
+				if err != nil {
+					return fmt.Errorf("failed to stat %q: %v", srcPath, err)
+				}
+				srcIsDir = si.IsDir()
+			}
+			if err = copySourceToDest(srcPath, dstPath, srcIsDir); err != nil {
+				return fmt.Errorf("failed to copy %q -> %q: %v", srcPath, dstPath, err)
+			}
+			srcIndex++
+		} else if srcEntry.Name() > dstEntry.Name() {
+			// The destination entry does not exist in the source directory. Delete it.
+			fileName := dstEntry.Name()
+			dstPath := filepath.Join(dst, fileName)
+			if err = os.RemoveAll(dstPath); err != nil {
+				return fmt.Errorf("failed to delete %q: %v", dstPath, err)
+			}
+			dstIndex++
+		} else {
+			// The entry exists in both directories. If it's a directory, sync it recursively.
+			// Otherwise, keep or replace it depending on whether its mtime changed.
+			fileName := srcEntry.Name()
+			srcPath := filepath.Join(src, fileName)
+			dstPath := filepath.Join(dst, fileName)
+
+			srcIsDir := srcEntry.IsDir()
+			if srcEntry.Type()&fs.ModeSymlink != 0 {
+				si, err := os.Stat(srcPath)
+				if err != nil {
+					return fmt.Errorf("failed to stat %q: %v", srcPath, err)
+				}
+				srcIsDir = si.IsDir()
+			}
+
+			if srcIsDir {
+				if !dstEntry.IsDir() {
+					log.Printf("🚨 type of entry %q changed from %v to directory", dstPath, dstEntry.Type())
+					if err = os.RemoveAll(dstPath); err != nil {
+						return fmt.Errorf("failed to delete %q: %v", dstPath, err)
+					}
+					if err = os.Mkdir(dstPath, 0755); err != nil {
+						return fmt.Errorf("failed to create directory %q: %v", dstPath, err)
+					}
+				}
+				if err = syncDirectory(srcPath, dstPath); err != nil {
+					return fmt.Errorf("failed to sync directory %q -> %q: %v", srcPath, dstPath, err)
+				}
+			} else {
+				srcInfo, err := srcEntry.Info()
+				if err != nil {
+					return fmt.Errorf("failed to stat %q: %v", srcPath, err)
+				}
+				dstInfo, err := dstEntry.Info()
+				if err != nil {
+					return fmt.Errorf("failed to stat %q: %v", dstPath, err)
+				}
+
+				fileIsSame := true
+				if srcEntry.Type() != dstEntry.Type() {
+					log.Printf("🚨 type of entry %q changed from %v to %v", dstPath, dstEntry.Type(), srcEntry.Type())
+					fileIsSame = false
+				}
+				if srcInfo.Mode() != dstInfo.Mode() {
+					log.Printf("🚨 mode of entry %q changed from %o to %o", dstPath, dstInfo.Mode(), srcInfo.Mode())
+					//if err = os.Chmod(dstPath, srcInfo.Mode()); err != nil {
+					//	return fmt.Errorf("failed to chmod %q to %o: %v", dstPath, srcInfo.Mode(), err)
+					//}
+					fileIsSame = false
+				}
+				if srcInfo.ModTime() != dstInfo.ModTime() {
+					log.Printf("🚨 mtime of entry %q changed from %v to %v", dstPath, dstInfo.ModTime(), srcInfo.ModTime())
+					fileIsSame = false
+				}
+				if srcInfo.Size() != dstInfo.Size() {
+					log.Printf("🚨 size of entry %q changed from %d to %d", dstPath, dstInfo.Size(), srcInfo.Size())
+					fileIsSame = false
+				}
+				srcDigest, err := xattr.Get(srcPath, "user.kajiya.digest")
+				if err != nil {
+					return fmt.Errorf("failed to get digest from xattr for %q: %v", srcPath, err)
+				}
+				dstDigest, _ := xattr.Get(dstPath, "user.kajiya.digest")
+				if !bytes.Equal(srcDigest, dstDigest) {
+					log.Printf("🚨 digest of entry %q changed from %q to %q", dstPath, string(srcDigest), string(dstDigest))
+					fileIsSame = false
+				}
+
+				if !fileIsSame {
+					if err = os.RemoveAll(dstPath); err != nil {
+						return fmt.Errorf("failed to delete %q: %v", dstPath, err)
+					}
+					if err = blobstore.FastCopy(srcPath, dstPath); err != nil {
+						return fmt.Errorf("failed to copy %q -> %q: %v", srcPath, dstPath, err)
+					}
+				}
+			}
+
+			srcIndex++
+			dstIndex++
+		}
+	}
+
+	// If there are any remaining entries in the source directory, copy them over.
+	for srcIndex < len(srcEntries) {
+		srcEntry := srcEntries[srcIndex]
+		srcPath := filepath.Join(src, srcEntry.Name())
+		dstPath := filepath.Join(dst, srcEntry.Name())
+		srcIsDir := srcEntry.IsDir()
+		if srcEntry.Type()&fs.ModeSymlink != 0 {
+			si, err := os.Stat(srcPath)
+			if err != nil {
+				return fmt.Errorf("failed to stat %q: %v", srcPath, err)
+			}
+			srcIsDir = si.IsDir()
+		}
+		if err = copySourceToDest(srcPath, dstPath, srcIsDir); err != nil {
+			return fmt.Errorf("failed to copy %q -> %q: %v", srcPath, dstPath, err)
+		}
+		srcIndex++
+	}
+
+	// If there are any remaining entries in the destination directory, delete them.
+	for dstIndex < len(dstEntries) {
+		dstEntry := dstEntries[dstIndex]
+		dstPath := filepath.Join(dst, dstEntry.Name())
+		if err = os.RemoveAll(dstPath); err != nil {
+			return fmt.Errorf("failed to delete %q: %v", dstPath, err)
+		}
+		dstIndex++
+	}
+
+	return nil
+}
+
+func copySourceToDest(srcPath string, dstPath string, isDir bool) error {
+	if isDir {
+		if err := os.Mkdir(dstPath, 0755); err != nil {
+			return fmt.Errorf("failed to create directory %q: %v", dstPath, err)
+		}
+		if err := syncDirectory(srcPath, dstPath); err != nil {
+			return fmt.Errorf("failed to sync directory %q -> %q: %v", srcPath, dstPath, err)
+		}
+	} else {
+		if err := blobstore.FastCopy(srcPath, dstPath); err != nil {
+			return fmt.Errorf("failed to copy %q -> %q: %v", srcPath, dstPath, err)
+		}
+	}
+	return nil
+}
+
 // createOutputPaths creates the directories required by all output files and directories.
 // It transforms and returns the list of output paths so that they're relative to our current working directory.
 func (e *Executor) createOutputPaths(cmd *remote.Command, workDir string) (outputPaths []string, err error) {
@@ -260,15 +459,43 @@ func (e *Executor) getCommand(d *remote.Digest) (*remote.Command, error) {
 	return cmd, nil
 }
 
-// materializeDirectory recursively materializes the given directory in the
+// materializeTree recursively materializes the given directory in the
 // local filesystem. The directory itself is created at the given path, and
 // all files and subdirectories are created under that path.
-func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missingBlobs []digest.Digest, err error) {
+func (e *Executor) materializeTree(dirDigest *remote.Digest) (missingBlobs []digest.Digest, err error) {
+	// Return early, if the directory is already materialized.
+	path := filepath.Join(e.treeDir, dirDigest.Hash)
+	if _, err := os.Stat(path); err == nil {
+		return nil, nil
+	}
+
+	// Get the directory message from the CAS.
+	d, err := e.getDirectory(dirDigest)
+	if err != nil {
+		if os.IsNotExist(err) {
+			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(dirDigest))
+			return missingBlobs, nil
+		}
+		return nil, fmt.Errorf("failed to get subdirectory: %v", err)
+	}
+
+	// Create a temporary directory in which we'll materialize the files.
+	tmpPath, err := os.MkdirTemp(e.treeDir, "*")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create temporary directory: %v", err)
+	}
+	defer func() {
+		if tmpPath != "" {
+			if err := os.RemoveAll(tmpPath); err != nil {
+				log.Printf("🚨 failed to remove temporary directory: %v", err)
+			}
+		}
+	}()
+
 	// First, materialize all the input files in the directory.
 	for _, fileNode := range d.Files {
-		filePath := filepath.Join(path, fileNode.Name)
-		err = e.materializeFile(filePath, fileNode)
-		if err != nil {
+		filePath := filepath.Join(tmpPath, fileNode.Name)
+		if err = e.materializeFile(filePath, fileNode); err != nil {
 			if os.IsNotExist(err) {
 				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(fileNode.Digest))
 				continue
@@ -279,25 +506,14 @@ func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missi
 
 	// Next, materialize all the subdirectories.
 	for _, sdNode := range d.Directories {
-		sdPath := filepath.Join(path, sdNode.Name)
-		err = os.Mkdir(sdPath, 0755)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create subdirectory: %v", err)
-		}
-
-		sd, err := e.getDirectory(sdNode.Digest)
-		if err != nil {
-			if os.IsNotExist(err) {
-				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(sdNode.Digest))
-				continue
-			}
-			return nil, fmt.Errorf("failed to get subdirectory: %v", err)
-		}
-
-		sdMissingBlobs, err := e.materializeDirectory(sdPath, sd)
+		sdMissingBlobs, err := e.materializeTree(sdNode.Digest)
 		missingBlobs = append(missingBlobs, sdMissingBlobs...)
 		if err != nil {
 			return nil, fmt.Errorf("failed to materialize subdirectory: %v", err)
+		}
+
+		if err = os.Symlink(filepath.Join(e.treeDir, sdNode.Digest.Hash), filepath.Join(tmpPath, sdNode.Name)); err != nil {
+			return nil, fmt.Errorf("failed to create symlink: %v", err)
 		}
 	}
 
@@ -306,16 +522,33 @@ func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missi
 	// be updated to the current time.
 	if d.NodeProperties != nil {
 		if d.NodeProperties.Mtime != nil {
-			time := d.NodeProperties.Mtime.AsTime()
-			if err := os.Chtimes(path, time, time); err != nil {
-				return nil, fmt.Errorf("failed to set mtime: %v", err)
-			}
+			log.Printf("🚨 directory %q had mtime %v, ignored", dirDigest.Hash, d.NodeProperties.Mtime)
+			//time := d.NodeProperties.Mtime.AsTime()
+			//if err = os.Chtimes(tmpPath, time, time); err != nil {
+			//	return nil, fmt.Errorf("failed to set mtime: %v", err)
+			//}
 		}
 
 		if d.NodeProperties.UnixMode != nil {
-			if err := os.Chmod(path, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
-				return nil, fmt.Errorf("failed to set mode: %v", err)
+			log.Printf("🚨 directory %q had unixmode %o, ignored", dirDigest.Hash, d.NodeProperties.UnixMode.Value)
+			//if err = os.Chmod(tmpPath, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
+			//	return nil, fmt.Errorf("failed to set mode: %v", err)
+			//}
+		}
+	}
+
+	// If we got here, we successfully materialized the directory, so we can
+	// move it to its final location.
+	if len(missingBlobs) == 0 {
+		if err = os.Rename(tmpPath, path); err != nil {
+			// It's fine if the directory already exists, because it means that
+			// another request already materialized it.
+			if !os.IsExist(err) {
+				return nil, fmt.Errorf("failed to rename directory: %v", err)
 			}
+		} else {
+			// If we moved the directory successfully, we don't need to delete it anymore.
+			tmpPath = ""
 		}
 	}
 
@@ -340,15 +573,15 @@ func (e *Executor) materializeFile(filePath string, fileNode *remote.FileNode) e
 
 	if fastCopy {
 		// Fast copy is enabled, so we just create a hard link to the file in the CAS.
-		err := e.cas.LinkTo(fileDigest, filePath)
+		err = e.cas.LinkTo(fileDigest, filePath)
 		if err != nil {
 			return fmt.Errorf("failed to link to file in CAS: %v", err)
 		}
 
-		err = os.Chmod(filePath, perm)
-		if err != nil {
-			return fmt.Errorf("failed to set mode: %v", err)
-		}
+		//err = os.Chmod(filePath, perm)
+		//if err != nil {
+		//	return fmt.Errorf("failed to set mode: %v", err)
+		//}
 	} else {
 		fileBytes, err := e.cas.Get(fileDigest)
 		if err != nil {
@@ -362,10 +595,11 @@ func (e *Executor) materializeFile(filePath string, fileNode *remote.FileNode) e
 	}
 
 	if fileNode.NodeProperties != nil && fileNode.NodeProperties.Mtime != nil {
-		time := fileNode.NodeProperties.Mtime.AsTime()
-		if err := os.Chtimes(filePath, time, time); err != nil {
-			return fmt.Errorf("failed to set mtime: %v", err)
-		}
+		log.Printf("🚨 file %q had mtime %v, ignored", fileDigest.Hash, fileNode.NodeProperties.Mtime)
+		//time := fileNode.NodeProperties.Mtime.AsTime()
+		//if err := os.Chtimes(filePath, time, time); err != nil {
+		//	return fmt.Errorf("failed to set mtime: %v", err)
+		//}
 	}
 
 	return nil
