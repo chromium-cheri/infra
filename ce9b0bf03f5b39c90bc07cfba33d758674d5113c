@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c37aca_ffe6e2db",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T10:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22beb982_5b5f5236",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "ce9b0bf03f5b39c90bc07cfba33d758674d5113c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b485ae07_121b7124",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-21T09:51:56Z",
       "side": 1,
       "message": "Do we need this conditional check?",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "ce9b0bf03f5b39c90bc07cfba33d758674d5113c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec28af4_ff14662a",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T10:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b485ae07_121b7124",
       "range": {
         "startLine": 49,
         "startChar": 3,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "484018a3_81032c3c",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T10:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "896274d5_59b5b9a4",
+      "revId": "ce9b0bf03f5b39c90bc07cfba33d758674d5113c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a2793a1_c7e92ca6",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-11-21T09:51:56Z",
       "side": 1,
       "message": "Could you use\nhttps://golangci-lint.run/usage/false-positives/#nolint-directive\nhere?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "ce9b0bf03f5b39c90bc07cfba33d758674d5113c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32e4b12_0d18bed9",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T10:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a2793a1_c7e92ca6",
       "range": {
         "startLine": 34,
         "startChar": 2,
