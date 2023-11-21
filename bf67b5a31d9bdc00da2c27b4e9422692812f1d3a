@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9bafdb_07435109",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-21T21:13:25Z",
+      "side": 0,
+      "message": "Removed this because other in-flight CLs will be removing main in favor of a CLI application.",
+      "revId": "bf67b5a31d9bdc00da2c27b4e9422692812f1d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
