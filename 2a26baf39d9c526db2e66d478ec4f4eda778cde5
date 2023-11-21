@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19dbed01_bade7e5e",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T09:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4245dbf_92616622",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed43b64f_8b05d12c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d74aa4a_dbaaacd1",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T09:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed43b64f_8b05d12c",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390219a0_4ab2e193",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-21T09:13:47Z",
       "side": 1,
       "message": "Why not return `[]traceEventObject{o}`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 11
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3f31ee_c7efdb2a",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T09:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390219a0_4ab2e193",
       "range": {
         "startLine": 98,
         "startChar": 8,
