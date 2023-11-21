@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sync"
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	remote "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -27,8 +28,11 @@ import (
 const fastCopy = true
 
 type Executor struct {
-	execDir string
-	cas     *blobstore.ContentAddressableStorage
+	cas                *blobstore.ContentAddressableStorage
+	execDir            string
+	tmpDir             string
+	treeDir            string
+	materializeMutexes sync.Map
 }
 
 func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
@@ -45,9 +49,21 @@ func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, e
 		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
 	}
 
+	tmpDir := filepath.Join(execDir, "tmp")
+	if err := os.MkdirAll(tmpDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
+	}
+
+	treeDir := filepath.Join(execDir, "trees")
+	if err := os.MkdirAll(treeDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
+	}
+
 	return &Executor{
-		execDir: execDir,
 		cas:     cas,
+		execDir: execDir,
+		tmpDir:  tmpDir,
+		treeDir: treeDir,
 	}, nil
 }
 
@@ -65,36 +81,24 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 		}
 	}
 
-	// Get the input root from the CAS.
-	inputRoot, err := e.getDirectory(action.InputRootDigest)
+	// Materialize the input root and all of its subdirectories.
+	mb, err := e.materializeTree(action.InputRootDigest)
 	if err != nil {
-		if os.IsNotExist(err) {
-			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(action.InputRootDigest))
-		} else {
-			return nil, err
-		}
+		return nil, fmt.Errorf("failed to materialize input root: %v", err)
 	}
-
-	// Build an execution directory for the action. If the input root is nil, it means that its
-	// digest was not found in the CAS, so we skip this part and just return an error next.
-	var execDir string
-	if inputRoot != nil {
-		execDir, err = os.MkdirTemp(e.execDir, "*")
-		defer e.deleteExecutionDirectory(execDir)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create execution directory: %v", err)
-		}
-		mb, err := e.materializeDirectory(execDir, inputRoot)
-		if err != nil {
-			return nil, fmt.Errorf("failed to materialize input root: %v", err)
-		}
-		missingBlobs = append(missingBlobs, mb...)
-	}
+	missingBlobs = append(missingBlobs, mb...)
 
 	// If there were any missing blobs, we fail early and return the list to the client.
 	if len(missingBlobs) > 0 {
 		return nil, e.formatMissingBlobsError(missingBlobs)
 	}
+
+	// Build a temporary execution directory for the action.
+	execDir, err := os.MkdirTemp(e.tmpDir, "*")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create temporary directory: %v", err)
+	}
+	defer e.deleteExecutionDirectory(execDir)
 
 	// If a working directory was specified, verify that it exists.
 	workDir := execDir
@@ -260,15 +264,54 @@ func (e *Executor) getCommand(d *remote.Digest) (*remote.Command, error) {
 	return cmd, nil
 }
 
-// materializeDirectory recursively materializes the given directory in the
+// materializeTree recursively materializes the given directory in the
 // local filesystem. The directory itself is created at the given path, and
 // all files and subdirectories are created under that path.
-func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missingBlobs []digest.Digest, err error) {
+func (e *Executor) materializeTree(dirDigest *remote.Digest) (missingBlobs []digest.Digest, err error) {
+	// Return early, if the directory is already materialized.
+	path := filepath.Join(e.treeDir, dirDigest.Hash)
+	if _, err := os.Stat(path); err == nil {
+		return nil, nil
+	}
+
+	// If we're already materializing this directory, wait for the other goroutine to finish.
+	materializeMutex, _ := e.materializeMutexes.LoadOrStore(dirDigest.Hash, &sync.Mutex{})
+	materializeMutex.(*sync.Mutex).Lock()
+	defer materializeMutex.(*sync.Mutex).Unlock()
+
+	// Check again if the directory is already materialized, because another goroutine
+	// may have already finished materializing it while we were waiting for the mutex.
+	if _, err := os.Stat(path); err == nil {
+		return nil, nil
+	}
+
+	// Get the directory message from the CAS.
+	d, err := e.getDirectory(dirDigest)
+	if err != nil {
+		if os.IsNotExist(err) {
+			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(dirDigest))
+			return missingBlobs, nil
+		}
+		return nil, fmt.Errorf("failed to get subdirectory: %v", err)
+	}
+
+	// Create a temporary directory in which we'll materialize the files.
+	tmpPath, err := os.MkdirTemp(e.treeDir, "*")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create temporary directory: %v", err)
+	}
+	defer func() {
+		if tmpPath != "" {
+			if err := os.RemoveAll(tmpPath); err != nil {
+				log.Printf("🚨 failed to remove temporary directory: %v", err)
+			}
+		}
+	}()
+
 	// First, materialize all the input files in the directory.
 	for _, fileNode := range d.Files {
-		filePath := filepath.Join(path, fileNode.Name)
-		err = e.materializeFile(filePath, fileNode)
-		if err != nil {
+		filePath := filepath.Join(tmpPath, fileNode.Name)
+		if err := e.materializeFile(filePath, fileNode); err != nil {
 			if os.IsNotExist(err) {
 				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(fileNode.Digest))
 				continue
@@ -279,25 +322,14 @@ func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missi
 
 	// Next, materialize all the subdirectories.
 	for _, sdNode := range d.Directories {
-		sdPath := filepath.Join(path, sdNode.Name)
-		err = os.Mkdir(sdPath, 0755)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create subdirectory: %v", err)
-		}
-
-		sd, err := e.getDirectory(sdNode.Digest)
-		if err != nil {
-			if os.IsNotExist(err) {
-				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(sdNode.Digest))
-				continue
-			}
-			return nil, fmt.Errorf("failed to get subdirectory: %v", err)
-		}
-
-		sdMissingBlobs, err := e.materializeDirectory(sdPath, sd)
+		sdMissingBlobs, err := e.materializeTree(sdNode.Digest)
 		missingBlobs = append(missingBlobs, sdMissingBlobs...)
 		if err != nil {
 			return nil, fmt.Errorf("failed to materialize subdirectory: %v", err)
+		}
+
+		if err := os.Symlink(filepath.Join("../trees", sdNode.Digest.Hash), filepath.Join(tmpPath, sdNode.Name)); err != nil {
+			return nil, fmt.Errorf("failed to create symlink: %v", err)
 		}
 	}
 
@@ -307,15 +339,30 @@ func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missi
 	if d.NodeProperties != nil {
 		if d.NodeProperties.Mtime != nil {
 			time := d.NodeProperties.Mtime.AsTime()
-			if err := os.Chtimes(path, time, time); err != nil {
+			if err := os.Chtimes(tmpPath, time, time); err != nil {
 				return nil, fmt.Errorf("failed to set mtime: %v", err)
 			}
 		}
 
 		if d.NodeProperties.UnixMode != nil {
-			if err := os.Chmod(path, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
+			if err := os.Chmod(tmpPath, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
 				return nil, fmt.Errorf("failed to set mode: %v", err)
 			}
+		}
+	}
+
+	// If we got here, we successfully materialized the directory, so we can
+	// move it to its final location.
+	if len(missingBlobs) == 0 {
+		if err := os.Rename(tmpPath, path); err != nil {
+			// It's fine if the directory already exists, because it means that
+			// another request already materialized it.
+			if !os.IsExist(err) {
+				return nil, fmt.Errorf("failed to rename directory: %v", err)
+			}
+		} else {
+			// If we moved the directory successfully, we don't need to delete it anymore.
+			tmpPath = ""
 		}
 	}
 
@@ -340,7 +387,7 @@ func (e *Executor) materializeFile(filePath string, fileNode *remote.FileNode) e
 
 	if fastCopy {
 		// Fast copy is enabled, so we just create a hard link to the file in the CAS.
-		err := e.cas.LinkTo(fileDigest, filePath)
+		err = e.cas.LinkTo(fileDigest, filePath)
 		if err != nil {
 			return fmt.Errorf("failed to link to file in CAS: %v", err)
 		}

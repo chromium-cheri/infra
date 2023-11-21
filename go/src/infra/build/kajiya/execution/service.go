@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"sync"
 	"time"
 
 	"cloud.google.com/go/longrunning/autogen/longrunningpb"
@@ -31,6 +32,11 @@ type Service struct {
 	executor    *Executor
 	actionCache *actioncache.ActionCache
 	cas         *blobstore.ContentAddressableStorage
+
+	// actionDigestMutexes is a map of action digests to mutexes.
+	// It's used to prevent multiple clients from executing the same action at the same time.
+	// TODO: Implement garbage collection of old entries?
+	actionDigestMutexes sync.Map
 }
 
 // Register creates and registers a new Service with the given gRPC server.
@@ -85,6 +91,12 @@ func (s Service) execute(request *remote.ExecuteRequest, executeServer remote.Ex
 	if err != nil {
 		return status.Errorf(codes.InvalidArgument, "invalid action digest: %v", err)
 	}
+
+	// Try to acquire a lock for this action digest.
+	// This is to prevent multiple clients from executing the same action at the same time.
+	actionDigestMutex, _ := s.actionDigestMutexes.LoadOrStore(actionDigest, &sync.Mutex{})
+	actionDigestMutex.(*sync.Mutex).Lock()
+	defer actionDigestMutex.(*sync.Mutex).Unlock()
 
 	// If we have an action cache, check if the action is already cached.
 	if s.actionCache != nil && !request.SkipCacheLookup {
