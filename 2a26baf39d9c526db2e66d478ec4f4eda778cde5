@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f4e5d0_d85ab1ee",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T09:29:17Z",
+      "side": 1,
+      "message": "just check not panic in fuzzing.\n\nbtw, infra builder runs fuzzing test?",
+      "parentUuid": "e2d68670_b0ef95d4",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "2a26baf39d9c526db2e66d478ec4f4eda778cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390219a0_4ab2e193",
