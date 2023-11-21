@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832ad1f4_7f21302d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:11:19Z",
+      "side": 1,
+      "message": "Can you leave a comment to explain why this flag is needed to remove the file lazily?",
+      "range": {
+        "startLine": 1192,
+        "startChar": 5,
+        "endLine": 1192,
+        "endChar": 15
+      },
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a43fb24_9f50153a",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-21T03:11:19Z",
+      "side": 1,
+      "message": "Is this the place that encountered `no such file or directory`?",
+      "range": {
+        "startLine": 1267,
+        "startChar": 2,
+        "endLine": 1267,
+        "endChar": 62
+      },
+      "revId": "74248ee507911c2a4fcd07ce59067b4210972b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
