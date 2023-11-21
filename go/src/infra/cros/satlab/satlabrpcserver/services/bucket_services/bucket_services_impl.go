@@ -7,6 +7,8 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"cloud.google.com/go/storage"
@@ -18,6 +20,7 @@ import (
 
 	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/collection"
+	"infra/cros/satlab/satlabrpcserver/utils/constants"
 )
 
 type getDataFromObject = func(obj *storage.ObjectAttrs) (string, error)
@@ -47,9 +50,17 @@ func (b *bucketClient) ReadObject(ctx context.Context, name string) (io.ReadClos
 	return b.client.Bucket(b.bucketName).Object(name).NewReader(ctx)
 }
 
+func (b *bucketClient) WriteObject(ctx context.Context, name string) io.WriteCloser {
+	return b.client.Bucket(b.bucketName).Object(name).NewWriter(ctx)
+}
+
 // GetAttrs get the bucket attributes
 func (b *bucketClient) GetAttrs(ctx context.Context) (*storage.BucketAttrs, error) {
 	return b.client.Bucket(b.bucketName).Attrs(ctx)
+}
+
+func (b *bucketClient) GetBucketName() string {
+	return b.bucketName
 }
 
 // Close to close the client connection.
@@ -208,4 +219,28 @@ func (b *BucketConnector) GetTestPlan(ctx context.Context, name string) (*test_p
 	}
 
 	return tp, nil
+}
+
+// UploadLog upload the log from the local to bucket.
+func (b *BucketConnector) UploadLog(ctx context.Context, gsFilename, localFilePath string) (string, error) {
+	w := b.client.WriteObject(ctx, fmt.Sprintf("feedback/%s", gsFilename))
+	data, err := os.ReadFile(localFilePath)
+	if err != nil {
+		return "", err
+	}
+
+	if _, err = w.Write(data); err != nil {
+		return "", err
+	}
+
+	if err := w.Close(); err != nil {
+		return "", err
+	}
+
+	filename := filepath.Base(localFilePath)
+	p, ok := strings.CutSuffix(gsFilename, filename)
+	if !ok {
+		p = "/"
+	}
+	return fmt.Sprintf(constants.FeedbackLogURLTemplate, b.client.GetBucketName(), p), nil
 }
