@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff14c09_943bedfe",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T10:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9106e10_6edab658",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "069b7df8fef3be55a8e450f9ee842f69b66b37a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c4d60f_d7ee96c1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-21T10:15:24Z",
       "side": 1,
       "message": "This can be inlined when above comment is addressed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "069b7df8fef3be55a8e450f9ee842f69b66b37a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f97d2a_5d2ffbb4",
+        "filename": "go/src/infra/build/siso/build/trace_sys_linux.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-21T10:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c4d60f_d7ee96c1",
       "range": {
         "startLine": 92,
         "startChar": 27,
