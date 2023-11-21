@@ -49,7 +49,7 @@ func New(name string, n int) *Semaphore {
 		ch <- i + 1 // tid
 	}
 	s := &Semaphore{
-		name: name,
+		name: fmt.Sprintf("%s/%d", name, n),
 		ch:   ch,
 	}
 	mu.Lock()
