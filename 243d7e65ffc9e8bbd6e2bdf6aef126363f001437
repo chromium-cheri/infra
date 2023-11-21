@@ -16,6 +16,24 @@
       "message": "I use goimports to format which is why it disagrees on import formatting. Once all inflight CLs are introduced I\u0027ll format the full project with that tool.",
       "revId": "243d7e65ffc9e8bbd6e2bdf6aef126363f001437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e694c0_0c1fc7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-11-21T21:32:32Z",
+      "side": 1,
+      "message": "Update `golangci-lint` is not installed on cloudtops and the install instructions are against secuirty practices. I filed a bug to remove these checks or change them so they are inline with readily available tooling.\n\nhttps://crbug.com/1504290",
+      "parentUuid": "9e3cd808_9e540a61",
+      "revId": "243d7e65ffc9e8bbd6e2bdf6aef126363f001437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
