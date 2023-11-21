@@ -53,6 +53,7 @@ service SatlabRpcService {
 
   // system
   rpc reboot (RebootRequest) returns (RebootResponse);
+  rpc upload_log (UploadLogRequest) returns (UploadLogResponse);
 
   // servo
   rpc StartServod(chromiumos.test.api.StartServodRequest)
@@ -510,3 +511,14 @@ message RebootRequest {}
 
 // NEXT_TAG = 1
 message RebootResponse {}
+
+// NEXT_TAG = 1
+message UploadLogRequest {}
+
+// NEXT_TAG = 3
+message UploadLogResponse {
+  // the link of downloading the tar file from the bucket
+  string download_link = 1;
+  // the link of visit the tar file in bucket
+  string bucket_link = 2;
+}
