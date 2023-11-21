@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5d410c_bffc6971",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-21T18:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f15262_dec5c335",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82f0b704_53acdbe3",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13c234c_e2376b94",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-21T18:28:17Z",
+      "side": 1,
+      "message": "Someday someone will train an AI to catch my stupid copy/paste errors.",
+      "parentUuid": "82f0b704_53acdbe3",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6194bfb5_7eb32d69",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-11-20T22:19:28Z",
       "side": 1,
       "message": "This is a minor style preference, but it seems cleaner to keep the `type Port struct { GOOS, GOARCH string }` Go type with 2 fields, and convert golangbuildpb.Port into it before using it in various downstream places of golangbuild like `fetchSubrepoAndRunTests` (here), `runGoTests`, `goDistList`, `compileOptOut`, etc. Just remove its support for \"implicit\" port since it\u0027ll become unused.\n\nYour call, if you find *golangbuildpb.Port works better feel free to stay with it for now.",
+      "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75883df_9b86b171",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-21T18:28:17Z",
+      "side": 1,
+      "message": "Given that inputs is available ~everywhere, inputs.Target is always going to be a possible option. Introducing a second version of it then introduces some possibility for ambiguity/inconsistency. I don\u0027t think it\u0027s worth it to avoid the minor irritations of working with a proto instead of a struct. Converting over was a bit annoying but I suspect it won\u0027t matter much any more. Could be wrong.",
+      "parentUuid": "6194bfb5_7eb32d69",
       "revId": "7bf71a30a108abe8438810d23a34cf95e4bcd0fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
