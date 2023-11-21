@@ -137,6 +137,7 @@ type Builder struct {
 	plan  *plan
 	stats *stats
 
+	semaMu   sync.Mutex
 	stepSema *semaphore.Semaphore
 
 	preprocSema *semaphore.Semaphore
@@ -310,6 +311,40 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	}, nil
 }
 
+// LookupSemaphore finds a semaphore owned by this builder, or error if not registered.
+func (b *Builder) LookupSemaphore(name string) (*semaphore.Semaphore, error) {
+	b.semaMu.Lock()
+	defer b.semaMu.Unlock()
+	switch name {
+	case "step":
+		return b.stepSema, nil
+	case "preproc":
+		return b.preprocSema, nil
+	case "scandeps":
+		return b.scanDepsSema, nil
+	case "localexec":
+		return b.localSema, nil
+	case "rewrap":
+		return b.rewrapSema, nil
+	case "remoteexec":
+		return b.remoteSema, nil
+	case "reproxyexec":
+		return b.reproxySema, nil
+	case "cache":
+		return b.cacheSema, nil
+	case "fastlocal":
+		if b.fastLocalSema.Name() != "" {
+			return b.fastLocalSema, nil
+		}
+		return nil, fmt.Errorf("semaphore fastlocal doesn't exist")
+	}
+	s, ok := b.poolSemas[name]
+	if !ok {
+		return nil, fmt.Errorf("semaphore %q does not exist", name)
+	}
+	return s, nil
+}
+
 // Close cleans up the builder.
 func (b *Builder) Close() error {
 	if b.reproxyExec == nil {
@@ -411,6 +446,9 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		pools = append(pools, k)
 	}
 	sort.Strings(pools)
+
+	b.semaMu.Lock()
+	defer b.semaMu.Unlock()
 	b.poolSemas = map[string]*semaphore.Semaphore{}
 	for _, k := range pools {
 		v := stepLimits[k]

@@ -23,7 +23,7 @@ import (
 	"infra/build/siso/sync/semaphore"
 )
 
-var cppScanSema = semaphore.New("cppscan", runtime.NumCPU())
+var cppScanSema = semaphore.NewGlobal("cppscan", runtime.NumCPU())
 
 // fsview is a view of filesystem per scandeps process.
 // It will reduce unnecessary contention to filesystem.

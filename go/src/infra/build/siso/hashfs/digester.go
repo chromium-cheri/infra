@@ -17,7 +17,7 @@ import (
 )
 
 // DigestSemaphore is a semaphore to control concurrent digest calculation.
-var DigestSemaphore = semaphore.New("file-digest", runtime.NumCPU())
+var DigestSemaphore = semaphore.NewGlobal("file-digest", runtime.NumCPU())
 
 // Keep track what files are currently accessed for digest calculation.
 // On Windows, it would fail with ERROR_SHARING_VIOLATION when it

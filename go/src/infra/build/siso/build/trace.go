@@ -546,6 +546,9 @@ type TraceStat struct {
 	// Name is trace name.
 	Name string
 
+	// Semaphore is the semaphore for the trace.
+	Semaphore *semaphore.Semaphore
+
 	// N is count of the trace.
 	N int
 

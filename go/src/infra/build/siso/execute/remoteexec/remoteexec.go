@@ -25,7 +25,7 @@ import (
 )
 
 // Semaphore enforces a limit on parallel digest calculations to prevent an OOM.
-var Semaphore = semaphore.New("remoteexec-digest", runtime.NumCPU()*10)
+var Semaphore = semaphore.NewGlobal("remoteexec-digest", runtime.NumCPU()*10)
 
 // RemoteExec is executor with remote exec API.
 type RemoteExec struct {

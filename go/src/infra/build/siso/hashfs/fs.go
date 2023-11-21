@@ -38,7 +38,7 @@ import (
 const maxSymlinks = 40
 
 // FlushSemaphore is a semaphore to control concurrent flushes.
-var FlushSemaphore = semaphore.New("fs-flush", runtime.NumCPU()*2)
+var FlushSemaphore = semaphore.NewGlobal("fs-flush", runtime.NumCPU()*2)
 
 func isExecutable(fi fs.FileInfo, fname string) bool {
 	if fi.Mode()&0111 != 0 {

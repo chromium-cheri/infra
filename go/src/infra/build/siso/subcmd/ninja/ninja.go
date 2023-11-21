@@ -48,7 +48,6 @@ import (
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
-	"infra/build/siso/sync/semaphore"
 	"infra/build/siso/toolsupport/ninjautil"
 	"infra/build/siso/ui"
 )
@@ -1079,8 +1078,9 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 		t.servBuckets = rbeExec.Buckets
 		semaTraces[name] = t
 	}
+	fmt.Printf("semaTraces %d\n", len(semaTraces))
 	if len(semaTraces) > 0 {
-		dumpResourceUsageTable(ctx, semaTraces)
+		dumpResourceUsageTable(ctx, b, semaTraces)
 	}
 	stats = b.Stats()
 	clog.Infof(ctx, "stats=%#v", stats)
@@ -1109,7 +1109,7 @@ func detectExecRoot(ctx context.Context, execRoot, crdir string) (string, error)
 	}
 }
 
-func dumpResourceUsageTable(ctx context.Context, semaTraces map[string]semaTrace) {
+func dumpResourceUsageTable(ctx context.Context, b *build.Builder, semaTraces map[string]semaTrace) {
 	var semaNames []string
 	for key := range semaTraces {
 		semaNames = append(semaNames, key)
@@ -1123,7 +1123,7 @@ func dumpResourceUsageTable(ctx context.Context, semaTraces map[string]semaTrace
 	fmt.Fprintf(utw, "resource/capa\tused(err)\twait-avg\t|   s m |\tserv-avg\t|   s m |\t\n")
 	for _, key := range semaNames {
 		t := semaTraces[key]
-		s, _ := semaphore.Lookup(t.name)
+		s, _ := b.LookupSemaphore(t.name)
 		c := "nil"
 		if s != nil {
 			c = strconv.Itoa(s.Capacity())

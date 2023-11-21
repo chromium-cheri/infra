@@ -18,7 +18,9 @@ import (
 )
 
 var (
-	mu         sync.Mutex
+	mu sync.Mutex
+	// Global semaphore map.
+	// Deprecated: Semaphores should not be global. Use New to create semaphores.
 	semaphores = map[string]*Semaphore{}
 )
 
@@ -42,8 +44,10 @@ func Lookup(name string) (*Semaphore, error) {
 	return s, nil
 }
 
-// New creates a new semaphore with name and capacity.
-func New(name string, n int) *Semaphore {
+// NewGlobal creates a new global semaphore with name and capacity.
+// If a semaphore already exists with the same name, it will be overridden.
+// Deprecated: Use New instead.
+func NewGlobal(name string, n int) *Semaphore {
 	ch := make(chan int, n)
 	for i := 0; i < n; i++ {
 		ch <- i + 1 // tid
@@ -56,6 +60,18 @@ func New(name string, n int) *Semaphore {
 	semaphores[name] = s
 	mu.Unlock()
 	return s
+}
+
+// New creates a new semaphore with name and capacity.
+func New(name string, n int) *Semaphore {
+	ch := make(chan int, n)
+	for i := 0; i < n; i++ {
+		ch <- i + 1 // tid
+	}
+	return &Semaphore{
+		name: name,
+		ch:   ch,
+	}
 }
 
 // WaitAcquire acquires a semaphore.

@@ -65,7 +65,7 @@ func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd) (err error) {
 }
 
 // fix for http://b/278658064 windows: fork/exec: Not enough memory resources are available to process this command.
-var forkSema = semaphore.New("fork", runtime.NumCPU())
+var forkSema = semaphore.NewGlobal("fork", runtime.NumCPU())
 
 func run(ctx context.Context, cmd *execute.Cmd) (*rpb.ActionResult, error) {
 	if len(cmd.Args) == 0 {

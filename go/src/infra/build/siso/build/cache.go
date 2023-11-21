@@ -67,7 +67,7 @@ func NewCache(ctx context.Context, opts CacheOptions) (*Cache, error) {
 		enableRead: opts.EnableRead,
 
 		// TODO(b/274038010): cache-digest semaphore should share with execute/remotecache?
-		sema: semaphore.New("cache-digest", runtime.NumCPU()*10),
+		sema: semaphore.NewGlobal("cache-digest", runtime.NumCPU()*10),
 
 		m: iometrics.New("cache-content"),
 	}, nil

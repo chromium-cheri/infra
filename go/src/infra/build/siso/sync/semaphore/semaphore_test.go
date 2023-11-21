@@ -16,7 +16,7 @@ import (
 )
 
 func TestLookup(t *testing.T) {
-	sema := semaphore.New(t.Name(), 3)
+	sema := semaphore.NewGlobal(t.Name(), 3)
 	if name := sema.Name(); name != t.Name() {
 		t.Errorf("Name=%q; want %q", name, t.Name())
 	}
@@ -36,7 +36,7 @@ func TestLookup(t *testing.T) {
 
 func TestWaitAcquire(t *testing.T) {
 	ctx := context.Background()
-	sema := semaphore.New(t.Name(), 3)
+	sema := semaphore.NewGlobal(t.Name(), 3)
 	if n := sema.NumServs(); n != 0 {
 		t.Errorf("NumServs=%d; want %d", n, 0)
 	}
@@ -122,7 +122,7 @@ func TestWaitAcquire(t *testing.T) {
 
 func TestTryAcquire(t *testing.T) {
 	ctx := context.Background()
-	sema := semaphore.New(t.Name(), 3)
+	sema := semaphore.NewGlobal(t.Name(), 3)
 	if n := sema.NumServs(); n != 0 {
 		t.Errorf("NumServs=%d; want %d", n, 0)
 	}
@@ -204,7 +204,7 @@ func TestTryAcquire(t *testing.T) {
 
 func TestDo(t *testing.T) {
 	ctx := context.Background()
-	sema := semaphore.New(t.Name(), 3)
+	sema := semaphore.NewGlobal(t.Name(), 3)
 	if n := sema.NumServs(); n != 0 {
 		t.Errorf("NumServs=%d; want %d", n, 0)
 	}
@@ -251,7 +251,7 @@ func TestDo(t *testing.T) {
 
 func TestDo_err(t *testing.T) {
 	ctx := context.Background()
-	sema := semaphore.New(t.Name(), 3)
+	sema := semaphore.NewGlobal(t.Name(), 3)
 	if n := sema.NumServs(); n != 0 {
 		t.Errorf("NumServs=%d; want %d", n, 0)
 	}
@@ -278,7 +278,7 @@ func TestDo_timeout(t *testing.T) {
 	started := time.Now()
 	ctx := context.Background()
 	const count = 3
-	sema := semaphore.New(t.Name(), count)
+	sema := semaphore.NewGlobal(t.Name(), count)
 
 	done := make(chan struct{})
 	f := func(ctx context.Context) error {

@@ -38,7 +38,7 @@ type Exporter struct {
 func New(client Client) *Exporter {
 	return &Exporter{
 		client: client,
-		sema:   semaphore.New("exporter", runtime.NumCPU()),
+		sema:   semaphore.NewGlobal("exporter", runtime.NumCPU()),
 	}
 }
 
