@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccd26075_32b66bbf",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T08:09:31Z",
+      "side": 1,
+      "message": "I agree that `-help` is very common / default behavior of Go\u0027s flag package, but:\n\na) The user shouldn\u0027t have to know or care in which language a software is written in. Things like `-help`, `--help`, `help` (if subcommands exist) should just do the same thing, so that the user isn\u0027t confused.\n\nb) We\u0027re not using Go\u0027s flag package in its default mode, but as part of the `subcommands` library, which is the reason why this whole problem exists. It causes the binary to behave differently from a standard Go tool for this case.\n\nRecently, I\u0027ve been thinking that we should probably have stayed with your initial CLI implementation which was much simpler and easier to understand. :/\n\nAnyway, we should take some time to discuss in a design doc how the ideal CLI of Siso would look like considering all the requirements such as \"must work as a Ninja drop-in replacement\", but also \"will likely gain a feature such as siso test [targets...] in the future\".\n\nFor now, I would like to see this CL merged unless there is something wrong with it. But \"it could be even better\" is not a blocker for this change.",
+      "parentUuid": "d58d6740_a9c4a9d9",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e4f6c21_836626ff",
         "filename": "go/src/infra/build/siso/subcmd/help/help.go",
         "patchSetId": 2
