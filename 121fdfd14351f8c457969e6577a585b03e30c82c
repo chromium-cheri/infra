@@ -142,6 +142,30 @@
       },
       "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c80d887_e41e4540",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T04:47:26Z",
+      "side": 1,
+      "message": "I still think changing subcommands usage to the way I proposed is better as current implementation requires to run `siso help` and `siso help \u003csubommand\u003e` to know all available flags.\nOr do you need more explanation about my proposal?",
+      "parentUuid": "b374d00e_e1153b8c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
