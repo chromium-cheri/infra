@@ -20,6 +20,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "047c77a5_bf278e79",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:40:53Z",
+      "side": 1,
+      "message": "Why do we have to call HashFS.Update on the depEntries now?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb421c3_6e8c17ca",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:40:53Z",
+      "side": 1,
+      "message": "This function seems to return True in a variety of cases, but I don\u0027t really understand them.\n\nCould you add a comment like this (assuming that my understanding of this functions\u0027s purpose is correct):\n\n// needOutputUpdate is used by GetActionResult to determine if an existing output\n// artifact is still valid and can be taken from the cache, or if it has to be\n// regenerated.\n//\n// We assume that we can use an existing output as is, unless:\n// - ...\n// - ...\n// - ...\n// - ...",
+      "range": {
+        "startLine": 162,
+        "startChar": 5,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab98086_679faec6",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:40:53Z",
+      "side": 1,
+      "message": "What is \"the previous action\" here?",
+      "range": {
+        "startLine": 183,
+        "startChar": 40,
+        "endLine": 183,
+        "endChar": 62
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea2334d_15da86db",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:40:53Z",
+      "side": 1,
+      "message": "Ninja\u0027s `cleandead` function is documented as: \"remove files produced by previous builds that are no longer in the build file\".\n\nThe \"builds\" is plural here, and this works because Ninja keeps appending to the same .ninja_log file for each incremental build, but doesn\u0027t reset it (unless we call `ninja -t clean`).\n\nBut using `LastGeneratedFiles` sounds like it would only work for the last (previous) build done by Siso, but not for files that were generated in earlier incremental builds?",
+      "range": {
+        "startLine": 463,
+        "startChar": 30,
+        "endLine": 463,
+        "endChar": 48
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a05b215_e9002194",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:40:53Z",
+      "side": 1,
+      "message": "Why do we have to normalize the names here now (and didn\u0027t have to do it before)?",
+      "range": {
+        "startLine": 626,
+        "startChar": 20,
+        "endLine": 626,
+        "endChar": 27
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e477d5_f8df65d9",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 3
@@ -248,6 +363,29 @@
         "startChar": 1,
         "endLine": 505,
         "endChar": 26
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85beaafe_2b15f6ce",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:40:53Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of adding more and more levels of sub-command hierarchies to our CLI, and I think we should fundamentally redesign how Siso\u0027s CLI interface works to make it simpler and more like Ninja\u0027s original CLI. For example, I think that the `ninja` subcommand should go away, and instead all of Siso\u0027s current subcommands just become \"subtools\" that the user can invoke via `-t`.\n\nBut it\u0027s OK for me to add it like this for now, because the above should be a separate discussion. :)",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 89
       },
       "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
