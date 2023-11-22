@@ -27,8 +27,8 @@ import (
 	"cloud.google.com/go/logging"
 	"cloud.google.com/go/profiler"
 	log "github.com/golang/glog"
+	"github.com/google/subcommands"
 	"github.com/google/uuid"
-	"github.com/maruel/subcommands"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/api/option"
 	mrpb "google.golang.org/genproto/googleapis/api/monitoredres"
@@ -68,7 +68,6 @@ func Cmd(authOpts cred.Options) *subcommands.Command {
 }
 
 type ninjaCmdRun struct {
-	subcommands.CommandRunBase
 	authOpts cred.Options
 	started  time.Time
 
@@ -135,9 +134,10 @@ type ninjaCmdRun struct {
 	startDir    string
 }
 
-// Run runs the `ninja` subcommand.
-func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+// Execute runs the `ninja` subcommand.
+func (c *ninjaCmdRun) Execute(_ context.Context, f *flag.FlagSet, _ ...interface{}) int {
 	c.started = time.Now()
+	// this won't work...
 	ctx := cli.GetContext(a, c, env)
 	err := parseFlagsFully(&c.Flags)
 	if err != nil {
