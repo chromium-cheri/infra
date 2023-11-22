@@ -46,6 +46,30 @@
       },
       "revId": "90fb81335a12fd0c10ab339a48901293324c9cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473af773_d5659e3c",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-11-22T23:52:45Z",
+      "side": 1,
+      "message": "You are right, good point.",
+      "parentUuid": "a0e0c2d4_d35c7102",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 10
+      },
+      "revId": "90fb81335a12fd0c10ab339a48901293324c9cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
