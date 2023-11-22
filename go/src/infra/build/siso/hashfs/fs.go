@@ -66,8 +66,9 @@ type HashFS struct {
 	// IOMetrics stores the metrics of I/O operations on the HashFS.
 	IOMetrics *iometrics.IOMetrics
 
-	digester digester
-	clean    bool
+	digester     digester
+	clean        bool
+	lastGenFiles sync.Map
 }
 
 // New creates a HashFS.
@@ -140,6 +141,20 @@ func (hfs *HashFS) Close(ctx context.Context) error {
 // IsClean returns whether hashfs is clean (i.e. sync with local disk).
 func (hfs *HashFS) IsClean() bool {
 	return hfs.clean
+}
+
+// LastGeneratedFiles returns a list of generated files (i.e. has cmdhash)
+// in the previous session.
+func (hfs *HashFS) LastGeneratedFiles() []string {
+	var names []string
+	hfs.lastGenFiles.Range(func(key, value any) bool {
+		k, ok := key.(string)
+		if ok {
+			names = append(names, k)
+		}
+		return true
+	})
+	return names
 }
 
 // FileSystem returns FileSystem interface at dir.
