@@ -242,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d58d6740_a9c4a9d9",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-22T08:00:55Z",
+      "side": 1,
+      "message": "-help is so common or default behavior of go flag package?\nhttps://pkg.go.dev/flag",
+      "parentUuid": "5024abac_0d95bd0c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e4f6c21_836626ff",
         "filename": "go/src/infra/build/siso/subcmd/help/help.go",
         "patchSetId": 2
