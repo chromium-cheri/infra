@@ -22,6 +22,52 @@
       },
       "revId": "54b2a0964d4508686bde70aca97b1e75017f0d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910c1eaa_7ca06a0b",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T08:55:04Z",
+      "side": 1,
+      "message": "Can be `return updateMtime(...)`?",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 4
+      },
+      "revId": "54b2a0964d4508686bde70aca97b1e75017f0d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef739b7_1389174f",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T08:55:04Z",
+      "side": 1,
+      "message": "Add comment about how to detect dead state?",
+      "range": {
+        "startLine": 485,
+        "startChar": 18,
+        "endLine": 485,
+        "endChar": 19
+      },
+      "revId": "54b2a0964d4508686bde70aca97b1e75017f0d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
