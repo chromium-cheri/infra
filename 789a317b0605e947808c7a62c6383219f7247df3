@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d205c8a9_3b69d3ec",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/vpd/vpd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-11-22T01:39:25Z",
+      "side": 1,
+      "message": "\u003e const `setVPDValuesCmdGlob` is unused\n\nPlease fix.",
+      "parentUuid": "bfc1223b_35e9faae",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "789a317b0605e947808c7a62c6383219f7247df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
