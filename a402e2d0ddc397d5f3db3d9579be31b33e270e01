@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd7af33f_97c65ca7",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:42:49Z",
+      "side": 1,
+      "message": "Actually, not even `ninja -t clean` removes / resets the log. Only if we use `gn clean` will it be deleted. Ninja on its own seems to be appending to it forever.",
+      "parentUuid": "4ea2334d_15da86db",
+      "range": {
+        "startLine": 463,
+        "startChar": 30,
+        "endLine": 463,
+        "endChar": 48
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a05b215_e9002194",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 3
