@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ff9521_c3968c65",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T06:35:16Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not end with punctuation or newlines\n\nPlease fix.",
+      "parentUuid": "417b05cd_2f1e54a1",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "b4288bb1f536024fbc306ae4013751a625f8f137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e8b525_ae2dcf25",
+        "filename": "go/src/infra/build/siso/ui/logui.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T06:35:16Z",
+      "side": 1,
+      "message": "\u003e \"messsage\" is a possible misspelling of \"message\".\n\nPlease fix.",
+      "parentUuid": "a96174b4_a15c5d7c",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "b4288bb1f536024fbc306ae4013751a625f8f137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c799232a_741fa496",
+        "filename": "go/src/infra/build/siso/ui/termui.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T06:35:16Z",
+      "side": 1,
+      "message": "\u003e \"messsage\" is a possible misspelling of \"message\".\n\nPlease fix.",
+      "parentUuid": "db2af3c1_17272691",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "b4288bb1f536024fbc306ae4013751a625f8f137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c451b9_74cad015",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-22T06:35:16Z",
+      "side": 1,
+      "message": "\u003e \"messsage\" is a possible misspelling of \"message\".\n\nPlease fix.",
+      "parentUuid": "f03dd481_e9594500",
+      "range": {
+        "startLine": 22,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "b4288bb1f536024fbc306ae4013751a625f8f137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
