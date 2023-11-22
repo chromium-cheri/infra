@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6161de4b_e3839da9",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-22T17:11:22Z",
+      "side": 1,
+      "message": "Probably will. Fixed.",
+      "parentUuid": "a6d57b8e_1e258006",
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68e9730_ec2132a7",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d473ccb0_cbbc2a85",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-22T17:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68e9730_ec2132a7",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 2
+      },
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fd94209_026d593e",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-11-21T22:52:01Z",
       "side": 1,
       "message": "```suggestion\n\t// Execute `bb batch` for this shard and collect the output.\n\tstepName :\u003d fmt.Sprintf(\"bb batch (%d of %d)\", shard.shardID+1, shard.nShards)\n```",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 77
+      },
+      "revId": "3fb4c7dfbee90fda0b133cc50dd54859335dca21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30605192_713b1f63",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-22T17:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd94209_026d593e",
       "range": {
         "startLine": 232,
         "startChar": 0,
