@@ -166,6 +166,30 @@
       },
       "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4b2cea_45223590",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:51:12Z",
+      "side": 1,
+      "message": "I think we should in general think about how to redesign the CLI, but this doesn\u0027t have to happen in this CL. And I think making this CL more complex and doing a bigger refactoring here might be wasted effort if we e.g. decide to completely remove the dependency on the `subcommands` library as part of the bigger redesign.\n\nThis CL seems to be a clear improvement over the current state - before, the user cannot know about or list the common flags at all. Now the user can list them.\n\nAnything more than that can be done in a future improvement.",
+      "parentUuid": "7c80d887_e41e4540",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
