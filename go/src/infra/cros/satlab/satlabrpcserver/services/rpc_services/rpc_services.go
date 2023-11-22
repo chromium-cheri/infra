@@ -21,6 +21,7 @@ import (
 
 	"infra/cmd/shivas/utils"
 	"infra/cros/dutstate"
+
 	"infra/cros/satlab/common/asset"
 	"infra/cros/satlab/common/dns"
 	"infra/cros/satlab/common/dut"
