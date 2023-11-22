@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c71771a_8b8ba063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2023-11-22T19:29:12Z",
+      "side": 1,
+      "message": "https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/58843cc40364dbc52888bb679be78627a45ee17c0b603d8048243bb3f959fc6c/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nhttps://logs.chromium.org/logs/chromeos/led/cdelagarza_google.com/58843cc40364dbc52888bb679be78627a45ee17c0b603d8048243bb3f959fc6c/+/u/cros_test_runner/u/step/44/log/1\n\nRdb request now shows the correct primary dut",
+      "revId": "06cd717b1319ef300c363c8b466169f6f2743e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
