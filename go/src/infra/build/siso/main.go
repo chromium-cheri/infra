@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"net/http"
@@ -17,23 +18,12 @@ import (
 	"runtime/trace"
 
 	log "github.com/golang/glog"
-	"github.com/maruel/subcommands"
+	"github.com/google/subcommands"
 
-	"go.chromium.org/luci/auth/client/authcli"
-	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
 
 	"infra/build/siso/auth/cred"
-	"infra/build/siso/subcmd/authcheck"
-	"infra/build/siso/subcmd/digraph"
-	"infra/build/siso/subcmd/fetch"
-	"infra/build/siso/subcmd/fscmd"
-	"infra/build/siso/subcmd/metricscmd"
 	"infra/build/siso/subcmd/ninja"
-	"infra/build/siso/subcmd/recall"
-	"infra/build/siso/subcmd/report"
-	"infra/build/siso/subcmd/scandeps"
-	"infra/build/siso/subcmd/version"
 	"infra/build/siso/ui"
 )
 
@@ -48,48 +38,53 @@ var (
 
 const versionStr = "siso v0.0.22"
 
-func getApplication(authOpts cred.Options) *cli.Application {
-	return &cli.Application{
-		Name:  "siso",
-		Title: "Ninja-compatible build system optimized for remote execution",
-		Commands: []*subcommands.Command{
-			subcommands.CmdHelp,
+func getApplication(globalFlags *flag.FlagSet, authOpts cred.Options) *subcommands.Commander {
+	c := subcommands.NewCommander(globalFlags, "siso")
+	c.Register(subcommands.HelpCommand(), "")
+	c.Register(subcommands.FlagsCommand(), "")
+	c.Register(ninja.Cmd(authOpts), "")
+	return c
+	// return &cli.Application{
+	// 	Name:  "siso",
+	// 	Title: "Ninja-compatible build system optimized for remote execution",
+	// 	Commands: []*subcommands.Command{
+	// 		subcommands.CmdHelp,
 
-			ninja.Cmd(authOpts),
-			digraph.Cmd(),
-			fscmd.Cmd(authOpts),
-			recall.Cmd(authOpts),
-			report.Cmd(),
-			fetch.Cmd(authOpts),
-			metricscmd.Cmd(),
-			scandeps.Cmd(),
-			authcheck.Cmd(authOpts),
+	// 		ninja.Cmd(authOpts),
+	// 		digraph.Cmd(),
+	// 		fscmd.Cmd(authOpts),
+	// 		recall.Cmd(authOpts),
+	// 		report.Cmd(),
+	// 		fetch.Cmd(authOpts),
+	// 		metricscmd.Cmd(),
+	// 		scandeps.Cmd(),
+	// 		authcheck.Cmd(authOpts),
 
-			authcli.SubcommandLogin(authOpts.LUCIAuth, "login", true),
-			authcli.SubcommandLogout(authOpts.LUCIAuth, "logout", true),
-			version.Cmd(versionStr),
-		},
-		EnvVars: map[string]subcommands.EnvVarDefinition{
-			"SISO_PROJECT": {
-				ShortDesc: "cloud project ID",
-			},
-			"SISO_REAPI_INSTANCE": {
-				Advanced:  true,
-				ShortDesc: "RE API instance name",
-				Default:   "default_instance",
-			},
-			"SISO_REAPI_ADDRESS": {
-				Advanced:  true,
-				ShortDesc: "RE API address",
-				Default:   "remotebuildexecution.googleapis.com:443",
-			},
-			"SISO_CREDENTIAL_HELPER": {
-				Advanced:  true,
-				ShortDesc: "credential helper",
-				Default:   "",
-			},
-		},
-	}
+	// 		authcli.SubcommandLogin(authOpts.LUCIAuth, "login", true),
+	// 		authcli.SubcommandLogout(authOpts.LUCIAuth, "logout", true),
+	// 		version.Cmd(versionStr),
+	// 	},
+	// 	EnvVars: map[string]subcommands.EnvVarDefinition{
+	// 		"SISO_PROJECT": {
+	// 			ShortDesc: "cloud project ID",
+	// 		},
+	// 		"SISO_REAPI_INSTANCE": {
+	// 			Advanced:  true,
+	// 			ShortDesc: "RE API instance name",
+	// 			Default:   "default_instance",
+	// 		},
+	// 		"SISO_REAPI_ADDRESS": {
+	// 			Advanced:  true,
+	// 			ShortDesc: "RE API address",
+	// 			Default:   "remotebuildexecution.googleapis.com:443",
+	// 		},
+	// 		"SISO_CREDENTIAL_HELPER": {
+	// 			Advanced:  true,
+	// 			ShortDesc: "credential helper",
+	// 			Default:   "",
+	// 		},
+	// 	},
+	// }
 }
 
 func main() {
@@ -98,8 +93,9 @@ func main() {
 }
 
 func sisoMain() int {
-	flag.Usage = func() {
-		fmt.Fprint(flag.CommandLine.Output(), `
+	globalFlags := flag.NewFlagSet("myapp", flag.ExitOnError)
+	globalFlags.Usage = func() {
+		fmt.Fprint(globalFlags.Output(), `
 Usage: siso [command] [arguments]
 
 Use "siso help" to display commands.
@@ -107,27 +103,28 @@ Use "siso help [command]" for more information about a command.
 Use "siso help -advanced" to display all commands.
 
 `)
-		fmt.Fprintf(flag.CommandLine.Output(), "flags of %s:\n", os.Args[0])
-		flag.PrintDefaults()
+		fmt.Fprintf(globalFlags.Output(), "flags of %s:\n", os.Args[0])
+		globalFlags.PrintDefaults()
 	}
 
-	// TODO(b/274361523): Ensure that these flags show up in `siso help`.
-	flag.StringVar(&pprofAddr, "pprof_addr", "", `listen address for "go tool pprof". e.g. "localhost:6060"`)
-	flag.StringVar(&cpuprofile, "cpuprofile", "", "write cpu profile to this file")
-	flag.StringVar(&memprofile, "memprofile", "", "write memory profile to this file")
-	flag.IntVar(&blockprofRate, "blockprof_rate", 0, "block profile rate")
-	flag.IntVar(&mutexprofFrac, "mutexprof_frac", 0, "mutex profile fraction")
-	flag.StringVar(&traceFile, "trace", "", "go trace output for `go tool trace`")
+	globalFlags.StringVar(&pprofAddr, "pprof_addr", "", `listen address for "go tool pprof". e.g. "localhost:6060"`)
+	globalFlags.StringVar(&cpuprofile, "cpuprofile", "", "write cpu profile to this file")
+	globalFlags.StringVar(&memprofile, "memprofile", "", "write memory profile to this file")
+	globalFlags.IntVar(&blockprofRate, "blockprof_rate", 0, "block profile rate")
+	globalFlags.IntVar(&mutexprofFrac, "mutexprof_frac", 0, "mutex profile fraction")
+	globalFlags.StringVar(&traceFile, "trace", "", "go trace output for `go tool trace`")
 
 	credHelper := cred.DefaultCredentialHelper()
 	if h, ok := os.LookupEnv("SISO_CREDENTIAL_HELPER"); ok {
 		credHelper = h
 	}
-	flag.StringVar(&credHelper, "credential_helper", credHelper, "path to a credential helper. see https://github.com/bazelbuild/proposals/blob/main/designs/2022-06-07-bazel-credential-helpers.md")
+	globalFlags.StringVar(&credHelper, "credential_helper", credHelper, "path to a credential helper. see https://github.com/bazelbuild/proposals/blob/main/designs/2022-06-07-bazel-credential-helpers.md")
 
 	var printVersion bool
-	flag.BoolVar(&printVersion, "version", false, "print version")
-	flag.Parse()
+	globalFlags.BoolVar(&printVersion, "version", false, "print version")
+
+	// Parse now, exit early on flag error.
+	globalFlags.Parse(os.Args[1:])
 
 	// Flush the log on exit to not lose any messages.
 	defer log.Flush()
@@ -143,12 +140,12 @@ Use "siso help -advanced" to display all commands.
 	}()
 
 	authOpts := cred.AuthOpts(credHelper)
-	if printVersion {
-		a := getApplication(authOpts)
-		c := version.Cmd(versionStr)
-		r := c.CommandRun()
-		return r.Run(a, nil, nil)
-	}
+	// if printVersion {
+	// 	a := getApplication(globalFlags, authOpts)
+	// 	c := version.Cmd(versionStr)
+	// 	r := c.CommandRun()
+	// 	return r.Run(a, nil, nil)
+	// }
 
 	if blockprofRate > 0 {
 		runtime.SetBlockProfileRate(blockprofRate)
@@ -224,5 +221,6 @@ Use "siso help -advanced" to display all commands.
 	ui.Init()
 	defer ui.Restore()
 
-	return subcommands.Run(getApplication(authOpts), nil)
+	ctx := context.Background()
+	return int(getApplication(globalFlags, authOpts).Execute(ctx))
 }
