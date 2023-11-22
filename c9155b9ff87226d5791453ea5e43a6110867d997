@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153182b5_c70ef4a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-22T21:07:49Z",
+      "side": 1,
+      "message": "Stack trace was:\n```\nTraceback (most recent call last):\n  File \"/workspace/services/api_svc_v1.py\", line 111, in wrapper\n    ret \u003d func(self, mar, *args, **kwargs)\n  File \"/workspace/services/api_svc_v1.py\", line 1197, in groups_update\n    self._services.usergroup.UpdateMembers(\n  File \"/workspace/services/usergroup_svc.py\", line 274, in UpdateMembers\n    self.memberships_2lc.InvalidateAllKeys(cnxn, all_affected)\n  File \"/workspace/services/caches.py\", line 286, in InvalidateAllKeys\n    self._DeleteFromMemcache(keys)\n  File \"/workspace/services/caches.py\", line 342, in _DeleteFromMemcache\n    logger.log(\n  File \"/workspace/framework/logger.py\", line 21, in log\n    logger.log_struct(struct)\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/cloud/logging_v2/logger.py\", line 209, in log_struct\n    self._do_log(client, StructEntry, info, **kw)\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/cloud/logging_v2/logger.py\", line 158, in _do_log\n    client.logging_api.write_entries([api_repr])\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/cloud/logging_v2/_gapic.py\", line 160, in write_entries\n    self._gapic_api.write_log_entries(request\u003drequest)\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/cloud/logging_v2/services/logging_service_v2/client.py\", line 631, in write_log_entries\n    response \u003d rpc(request, retry\u003dretry, timeout\u003dtimeout, metadata\u003dmetadata,)\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/api_core/gapic_v1/method.py\", line 145, in __call__\n    return wrapped_func(*args, **kwargs)\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/api_core/retry.py\", line 286, in retry_wrapped_func\n    return retry_target(\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/api_core/retry.py\", line 189, in retry_target\n    return target()\n  File \"/layers/google.python.pip/pip/lib/python3.9/site-packages/google/api_core/grpc_helpers.py\", line 69, in error_remapped_callable\n    six.raise_from(exceptions.from_grpc_error(exc), exc)\n  File \"\u003cstring\u003e\", line 3, in raise_from\ngoogle.api_core.exceptions.InvalidArgument: 400 Log entry with size 705.4K exceeds maximum size of 256.0K\n```",
+      "revId": "c9155b9ff87226d5791453ea5e43a6110867d997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
