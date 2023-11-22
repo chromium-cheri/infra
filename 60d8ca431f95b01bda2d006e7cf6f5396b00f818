@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba25161c_a661cd57",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-11-22T22:33:05Z",
+      "side": 1,
+      "message": "They\u0027re already printed above.",
+      "revId": "60d8ca431f95b01bda2d006e7cf6f5396b00f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f9c6bb_91ee49f4",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-11-22T22:33:05Z",
+      "side": 1,
+      "message": "Unintentional.",
+      "revId": "60d8ca431f95b01bda2d006e7cf6f5396b00f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
