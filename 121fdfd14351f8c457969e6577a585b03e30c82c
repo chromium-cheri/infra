@@ -288,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a58e4e_65c4b29a",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-22T10:02:09Z",
+      "side": 1,
+      "message": "Thanks for the discussion.\n\nWith the knowledge that some of us would like to see larger changes to how Siso operates as a CLI, whether that be replacement of `subcommands` with something else or dropping it altogether, I think it\u0027s very much worth having this discussion but it would be good to hold it in a separate venue. b/273428761 might be a good place to continue this discussion, in fact maybe its scope should be widened to reconsidering how Siso works as a CLI?\n\nOther changes suggested here are fine but require larger changes and I am very much worried we\u0027re getting into bikeshedding territory here.",
+      "parentUuid": "ccd26075_32b66bbf",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e4f6c21_836626ff",
@@ -301,6 +325,30 @@
       "writtenOn": "2023-11-22T07:52:40Z",
       "side": 1,
       "message": "What about this?\n\n```suggestion\n\t\tfmt.Println(\"Common flags accepted by all commands:\")\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a1d929_2338f2ca",
+        "filename": "go/src/infra/build/siso/subcmd/help/help.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-11-22T10:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e4f6c21_836626ff",
       "range": {
         "startLine": 38,
         "startChar": 15,
