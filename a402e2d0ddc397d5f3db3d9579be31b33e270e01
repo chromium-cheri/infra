@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec2c82e_c3ef3917",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-22T07:37:34Z",
+      "side": 1,
+      "message": "there are non ninja generated files under the dir?\n(i.e. gn gen would generate some files)\nand we should not remove such files.",
+      "parentUuid": "04e477d5_f8df65d9",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "977dbd13_2a3eeca7",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-22T07:26:25Z",
       "side": 1,
       "message": "Please add a comment how this field is used.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140d684e_71d19688",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-22T07:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977dbd13_2a3eeca7",
       "range": {
         "startLine": 71,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62046bc_98eab12d",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-22T07:37:34Z",
+      "side": 1,
+      "message": "no.\nit is the place when siso startup and loads .siso_fs_state into internal entry.",
+      "parentUuid": "08eb931f_6dde9685",
+      "range": {
+        "startLine": 253,
+        "startChar": 3,
+        "endLine": 256,
+        "endChar": 0
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb8fde0_14eec478",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9296595d_908e5979",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-22T07:37:34Z",
+      "side": 1,
+      "message": "c.subtool is \"\" unless \u0027-t\u0027 specified, so `c.subtool !\u003d \"cleeandead\"` is true unless `siso ninja -C .. -t cleandead` ?",
+      "parentUuid": "abb8fde0_14eec478",
+      "range": {
+        "startLine": 459,
+        "startChar": 55,
+        "endLine": 459,
+        "endChar": 80
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba974a8_89025007",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-11-22T07:32:19Z",
       "side": 1,
       "message": "Why do we need to have both fields?",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 505,
+        "endChar": 26
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a3d4cb_1dd9548a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-22T07:37:34Z",
+      "side": 1,
+      "message": "subtool is for `-t` option. `-t cleandead` just do cleandead operation and terminate.\n\n-cleandead can do cleandead before normal build.\n(we might want to make to true by default in future?)",
+      "parentUuid": "1ba974a8_89025007",
       "range": {
         "startLine": 504,
         "startChar": 1,
