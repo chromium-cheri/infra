@@ -190,6 +190,29 @@
       },
       "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4f6c21_836626ff",
+        "filename": "go/src/infra/build/siso/subcmd/help/help.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T07:52:40Z",
+      "side": 1,
+      "message": "What about this?\n\n```suggestion\n\t\tfmt.Println(\"Common flags accepted by all commands:\")\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "121fdfd14351f8c457969e6577a585b03e30c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
