@@ -232,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec323cc8_7ed2db2b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T08:50:09Z",
+      "side": 1,
+      "message": "Could you rename the function to `PreviouslyGeneratedFiles` then?\n\n\"last\" implies \"*the* last build\", and would not include the build before that.\n\n\"previously\" means \"at a previous or earlier time; before\", so it can mean \"all builds in the past\", like you intended.",
+      "parentUuid": "3f7d4bcb_de0bd17e",
+      "range": {
+        "startLine": 463,
+        "startChar": 30,
+        "endLine": 463,
+        "endChar": 48
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a05b215_e9002194",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 3
@@ -526,6 +550,30 @@
       "side": 1,
       "message": "subtool is for `-t` option. `-t cleandead` just do cleandead operation and terminate.\n\n-cleandead can do cleandead before normal build.\n(we might want to make to true by default in future?)",
       "parentUuid": "1ba974a8_89025007",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 505,
+        "endChar": 26
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a49401_2b05ed40",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-11-22T08:50:09Z",
+      "side": 1,
+      "message": "\u003e we might want to make to true by default in future?\n\nThat sounds like a good idea to me. :)\n\nBy the way, I don\u0027t think Bazel does that, and I wonder why..",
+      "parentUuid": "d0a3d4cb_1dd9548a",
       "range": {
         "startLine": 504,
         "startChar": 1,
