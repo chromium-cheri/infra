@@ -350,9 +350,15 @@ func processResponse(ctx context.Context, cmd *execute.Cmd, response *ppb.RunRes
 			return fmt.Errorf("failed to update hashfs from reproxy outputs: %w", err)
 		}
 	} else {
-		err := cmd.HashFS.UpdateFromLocal(ctx, cmd.ExecRoot, cmd.AllOutputs(), cmd.Restat, updatedTime, cmd.CmdHash)
+		err := cmd.HashFS.UpdateFromLocal(ctx, cmd.ExecRoot, cmd.Outputs, cmd.Restat, updatedTime, cmd.CmdHash)
 		if err != nil {
 			return fmt.Errorf("failed to update hashfs from local: %w", err)
+		}
+		if cmd.Depfile != "" {
+			err = cmd.HashFS.UpdateFromLocal(ctx, cmd.ExecRoot, []string{cmd.Depfile}, cmd.Restat, updatedTime, nil)
+			if err != nil {
+				return fmt.Errorf("failed to update hashfs from local[depfile]: %w", err)
+			}
 		}
 	}
 
@@ -428,7 +434,14 @@ func updateHashFSFromReproxy(ctx context.Context, cmd *execute.Cmd, actionLog *l
 	}
 	// TODO: Should handle output symlinks if they are used in Chromium builds?
 	ds := &reproxyOutputsDataSource{execRoot: cmd.ExecRoot, iometrics: cmd.HashFS.IOMetrics}
-	entries := cmd.EntriesFromResult(ctx, ds, actionResult)
-	clog.Infof(ctx, "remote output entries %d", len(entries))
-	return cmd.HashFS.Update(ctx, cmd.ExecRoot, entries, updatedTime, cmd.CmdHash, cmd.ActionDigest())
+	entries, depEntries := cmd.EntriesFromResult(ctx, ds, actionResult)
+	clog.Infof(ctx, "remote output entries %d+%d", len(entries), len(depEntries))
+	err := cmd.HashFS.Update(ctx, cmd.ExecRoot, entries, updatedTime, cmd.CmdHash, cmd.ActionDigest())
+	if err != nil {
+		return err
+	}
+	if len(depEntries) > 0 {
+		err = cmd.HashFS.Update(ctx, cmd.ExecRoot, depEntries, updatedTime, nil, cmd.ActionDigest())
+	}
+	return err
 }
