@@ -22,6 +22,30 @@
       },
       "revId": "90fb81335a12fd0c10ab339a48901293324c9cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e0c2d4_d35c7102",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-11-22T23:25:07Z",
+      "side": 1,
+      "message": "I believe that the variables in the if/else if wouldn\u0027t be visible in the else then.",
+      "parentUuid": "3aa601a7_2ceafccd",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 10
+      },
+      "revId": "90fb81335a12fd0c10ab339a48901293324c9cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
