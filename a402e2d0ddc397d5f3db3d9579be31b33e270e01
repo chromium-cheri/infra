@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2551370_ffc190a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:26:25Z",
+      "side": 1,
+      "message": "Can you add a test case? (maybe e2e?)",
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e477d5_f8df65d9",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:26:25Z",
+      "side": 1,
+      "message": "Btw, is it not possible to traverse `gen` or `out/{subdir}` dir to list up all gen files?",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977dbd13_2a3eeca7",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:26:25Z",
+      "side": 1,
+      "message": "Please add a comment how this field is used.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08eb931f_6dde9685",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:26:25Z",
+      "side": 1,
+      "message": "Is this the place that file generation events go through? \nWould updating mtime go to this path?\n\nIn any case, please leave a comment to clarify the intention.",
+      "range": {
+        "startLine": 253,
+        "startChar": 3,
+        "endLine": 256,
+        "endChar": 0
+      },
+      "revId": "a402e2d0ddc397d5f3db3d9579be31b33e270e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
