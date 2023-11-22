@@ -45,6 +45,8 @@ type traceEvents struct {
 	memstats runtime.MemStats
 	// resource usage record of siso.
 	rusage usageRecord
+	// system resource record
+	sys sysRecord
 
 	// iometrics to emit in trace json.
 	ioms []*iometrics.IOMetrics
@@ -84,6 +86,7 @@ func (te *traceEvents) loop(ctx context.Context) {
 	defer close(te.done)
 	runtime.ReadMemStats(&te.memstats)
 	te.rusage.get()
+	te.sys.get(ctx)
 	tmpname := te.fname + ".tmp"
 	f, err := os.Create(te.fname + ".tmp")
 	if err != nil {
@@ -105,6 +108,16 @@ func (te *traceEvents) loop(ctx context.Context) {
 	fmt.Fprintf(w, "[\n")
 	te.start = time.Now()
 	te.rusage.start = te.start
+	te.sys.start = te.start
+	te.write(ctx, w, traceEventObject{
+		Name: "process_name",
+		Ph:   "M",
+		Pid:  sysPid,
+		Tid:  sysTid,
+		Args: map[string]any{
+			"name": "sys",
+		},
+	})
 	te.write(ctx, w, traceEventObject{
 		Name: "process_name",
 		Ph:   "M",
@@ -188,7 +201,8 @@ func (te *traceEvents) loop(ctx context.Context) {
 }
 
 const (
-	sisoPid = iota + 1
+	sysPid = iota + 1
+	sisoPid
 	sisoSemaPid
 	sisoPreprocPid
 	sisoLocalPid
@@ -198,6 +212,7 @@ const (
 )
 
 const (
+	sysTid  = 1
 	sisoTid = 1
 )
 
@@ -240,6 +255,9 @@ func (te *traceEvents) sample(ctx context.Context, w io.Writer, t time.Time) {
 		te.write(ctx, w, o)
 	}
 	for _, o := range te.rusage.sample(ctx, t) {
+		te.write(ctx, w, o)
+	}
+	for _, o := range te.sys.sample(ctx, t) {
 		te.write(ctx, w, o)
 	}
 
@@ -395,6 +413,8 @@ type spanEventAttr struct {
 	output0     string
 	command     string
 	backtrace   string
+	prevID      string
+	prevOut     string
 }
 
 func newSpanEventAttr(attr map[string]any) spanEventAttr {
@@ -410,6 +430,8 @@ func newSpanEventAttr(attr map[string]any) spanEventAttr {
 		args = args[:7]
 		args = append(args, "...")
 	}
+	prevID, _ := attr["prev"].(string)
+	prevOut, _ := attr["prev_out"].(string)
 	return spanEventAttr{
 		id:          id,
 		description: description,
@@ -418,6 +440,8 @@ func newSpanEventAttr(attr map[string]any) spanEventAttr {
 		output0:     output0,
 		command:     strings.Join(args, " "),
 		backtrace:   strings.Join(backtraces, "<"),
+		prevID:      prevID,
+		prevOut:     prevOut,
 	}
 }
 
@@ -436,6 +460,8 @@ func (te *traceEvents) runPreprocSpanEvent(span trace.SpanData, attr spanEventAt
 			"action":      attr.action,
 			"command":     attr.command,
 			"backtrace":   attr.backtrace,
+			"prev_id":     attr.prevID,
+			"prev_out":    attr.prevOut,
 		},
 	}
 }
@@ -455,6 +481,8 @@ func (te *traceEvents) runLocalSpanEvent(span trace.SpanData, attr spanEventAttr
 			"action":      attr.action,
 			"command":     attr.command,
 			"backtrace":   attr.backtrace,
+			"prev_id":     attr.prevID,
+			"prev_out":    attr.prevOut,
 		},
 	}
 }
@@ -474,6 +502,8 @@ func (te *traceEvents) runRemoteSpanEvent(span trace.SpanData, attr spanEventAtt
 			"action":      attr.action,
 			"command":     attr.command,
 			"backtrace":   attr.backtrace,
+			"prev_id":     attr.prevID,
+			"prev_out":    attr.prevOut,
 		},
 	}
 }
@@ -493,6 +523,8 @@ func (te *traceEvents) rbeWorkerSpanEvent(span trace.SpanData, attr spanEventAtt
 			"action":      attr.action,
 			"command":     attr.command,
 			"backtrace":   attr.backtrace,
+			"prev_id":     attr.prevID,
+			"prev_out":    attr.prevOut,
 			"worker":      span.Attrs["worker"].(string),
 		},
 	}
