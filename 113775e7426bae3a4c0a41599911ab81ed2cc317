@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fed407_d45d1394",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:49:48Z",
+      "side": 1,
+      "message": "This condition is for \"generated\" files?",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "113775e7426bae3a4c0a41599911ab81ed2cc317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409cb365_72826e0e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:49:48Z",
+      "side": 1,
+      "message": "Having two fields seems duplicated. \n\nJust having `cleandead()` method that checks `subtool \u003d\u003d \"cleandead\"` would be enough?",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "113775e7426bae3a4c0a41599911ab81ed2cc317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2918bbfc_4f861f5f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:49:48Z",
+      "side": 1,
+      "message": "Ditto. I think `cleandead` isn\u0027t necessary.",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 0
+      },
+      "revId": "113775e7426bae3a4c0a41599911ab81ed2cc317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e77f020_6950159d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-22T07:49:48Z",
+      "side": 1,
+      "message": "Does it need to support `--cleandead` flag? \nNinja doesn\u0027t seem to support it, though.",
+      "range": {
+        "startLine": 642,
+        "startChar": 18,
+        "endLine": 642,
+        "endChar": 29
+      },
+      "revId": "113775e7426bae3a4c0a41599911ab81ed2cc317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
