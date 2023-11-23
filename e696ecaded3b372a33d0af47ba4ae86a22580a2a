@@ -16,6 +16,24 @@
       "message": "Ouch, this seems fragile. I wonder if we would be better off hardcoding a version that you can roll forward manually when you want to update?",
       "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669454c3_a1d12c59",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-23T01:20:50Z",
+      "side": 1,
+      "message": "Sounds good Brian, I will update the CL Monday next week, thanks.",
+      "parentUuid": "0a9c3598_54214909",
+      "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
