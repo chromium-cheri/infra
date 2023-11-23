@@ -5017,6 +5017,20 @@ wheel: <
 
 * *universal*
 
+## **looseversion**
+
+### 1.3.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/looseversion-py2_py3"
+  version: "version:1.3.0"
+>
+```
+
+
+* *universal*
+
 ## **lxml**
 
 ### 4.6.2
