@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4518da16_1e73bf1b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e33dfb8_2f25f914",
+      "range": {
+        "startLine": 486,
+        "startChar": 67,
+        "endLine": 486,
+        "endChar": 71
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b100df9_889a4684",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-24T05:02:17Z",
       "side": 1,
       "message": "Is there any case that this is satisfied, but above is not?",
+      "range": {
+        "startLine": 488,
+        "startChar": 7,
+        "endLine": 488,
+        "endChar": 10
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84edeb66_5dd0b80a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "fname becomes source? not sure.\nit is just the same logic as ninja\nhttps://github.com/ninja-build/ninja/blob/master/src/clean.cc#L127",
+      "parentUuid": "0b100df9_889a4684",
       "range": {
         "startLine": 488,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4c1d34_719cdc1b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cleandead_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "I don\u0027t think additional dependencies necessary here",
+      "parentUuid": "c2e1f985_3e526ce2",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632480f3_004aaf03",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-24T05:02:17Z",
       "side": 1,
       "message": "This can be inlined?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e51f3e_5eec8a35",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cleandead_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632480f3_004aaf03",
       "range": {
         "startLine": 55,
         "startChar": 20,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "996b31bb_c7296295",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/out/siso/build.ninja.0",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6173dcfb_72d0192c",
+      "range": {
+        "startLine": 6,
+        "startChar": 73,
+        "endLine": 6,
+        "endChar": 74
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb513e85_6f869199",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b862c16_cf29b8e6",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/out/siso/build.ninja.1",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb513e85_6f869199",
+      "range": {
+        "startLine": 6,
+        "startChar": 73,
+        "endLine": 6,
+        "endChar": 74
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37704f1e_8b4ccfe2",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-11-24T05:02:17Z",
       "side": 1,
       "message": "`\"w\"` for consistency?",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b74d9f_f1a6c0e5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/tools/clang++.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T05:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37704f1e_8b4ccfe2",
       "range": {
         "startLine": 22,
         "startChar": 28,
