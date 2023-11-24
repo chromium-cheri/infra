@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fb6f3f_a68cb3a3",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T03:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6790ce5a_a2c692c8",
+      "range": {
+        "startLine": 163,
+        "startChar": 37,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "54b2a0964d4508686bde70aca97b1e75017f0d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "910c1eaa_7ca06a0b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aec89be_6ef1bea0",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T03:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910c1eaa_7ca06a0b",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 4
+      },
+      "revId": "54b2a0964d4508686bde70aca97b1e75017f0d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ef739b7_1389174f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-22T08:55:04Z",
       "side": 1,
       "message": "Add comment about how to detect dead state?",
+      "range": {
+        "startLine": 485,
+        "startChar": 18,
+        "endLine": 485,
+        "endChar": 19
+      },
+      "revId": "54b2a0964d4508686bde70aca97b1e75017f0d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d025232_e5d2fa7c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T03:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef739b7_1389174f",
       "range": {
         "startLine": 485,
         "startChar": 18,
