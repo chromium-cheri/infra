@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e958f7_74260b40",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T06:14:51Z",
+      "side": 1,
+      "message": "it just checks depfile is up-to-date or not.",
+      "parentUuid": "9ab79e83_d7181826",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 39
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370fb850_19b88e71",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be20094a_0fb03059",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T06:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4745d709_3d5bacb6",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8a5b8b9_2c1559e9",
@@ -83,6 +131,30 @@
       "writtenOn": "2023-11-24T05:47:48Z",
       "side": 1,
       "message": "```suggestion\n\tpreviouslyGeneratedFiles sync.Map\n```\nor just `genFiles`",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1034d0_c9f8be36",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T06:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a5b8b9_2c1559e9",
       "range": {
         "startLine": 74,
         "startChar": 1,
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b89f7f_183300a0",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T06:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6fb69e_ddee597f",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c051d9c3_0eeee56b",
@@ -129,6 +225,30 @@
       "writtenOn": "2023-11-24T05:47:48Z",
       "side": 1,
       "message": "How much redundant memory does it consume? \nIf it\u0027s too much, should it store lastGenFiles only when `cleandead` is true?",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 20
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69cc311_9f83b8e3",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T06:14:51Z",
+      "side": 1,
+      "message": "I don\u0027t think it doesn\u0027t consume too much,\nbut it needs only once, so let\u0027s reset once it is used.",
+      "parentUuid": "c051d9c3_0eeee56b",
       "range": {
         "startLine": 255,
         "startChar": 4,
