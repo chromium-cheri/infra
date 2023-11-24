@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4745d709_3d5bacb6",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-24T05:47:48Z",
+      "side": 1,
+      "message": "```suggestion\n\t// holds generated files in previous builds.\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a5b8b9_2c1559e9",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-24T05:47:48Z",
+      "side": 1,
+      "message": "```suggestion\n\tpreviouslyGeneratedFiles sync.Map\n```\nor just `genFiles`",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6fb69e_ddee597f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-24T05:47:48Z",
+      "side": 1,
+      "message": "previous builds.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c051d9c3_0eeee56b",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-24T05:47:48Z",
+      "side": 1,
+      "message": "How much redundant memory does it consume? \nIf it\u0027s too much, should it store lastGenFiles only when `cleandead` is true?",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 20
+      },
+      "revId": "524e9c63e2e9125f97f72dc14ec3259b8d028f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
