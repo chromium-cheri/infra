@@ -184,11 +184,17 @@ func (re *RemoteExec) processResult(ctx context.Context, action digest.Digest, c
 		// Even when err was not nil, the outputs were populated to ActionResult for investigation.
 		return err
 	}
-	entries := cmd.EntriesFromResult(ctx, cmd.HashFS.DataSource(), result)
-	clog.Infof(ctx, "output entries %d", len(entries))
+	entries, depEntries := cmd.EntriesFromResult(ctx, cmd.HashFS.DataSource(), result)
+	clog.Infof(ctx, "output entries %d+%d", len(entries), len(depEntries))
 	err = cmd.HashFS.Update(ctx, cmd.ExecRoot, entries, now, cmd.CmdHash, action)
 	if err != nil {
 		return err
+	}
+	if len(depEntries) > 0 {
+		err = cmd.HashFS.Update(ctx, cmd.ExecRoot, depEntries, now, nil, action)
+		if err != nil {
+			return err
+		}
 	}
 	if len(result.GetStdoutRaw()) > 0 {
 		cmd.StdoutWriter().Write(result.GetStdoutRaw())
