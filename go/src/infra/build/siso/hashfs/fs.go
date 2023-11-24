@@ -68,6 +68,10 @@ type HashFS struct {
 
 	digester digester
 	clean    bool
+
+	// holds generated files in the last build.
+	// key: full path, value: true
+	lastGenFiles sync.Map
 }
 
 // New creates a HashFS.
@@ -140,6 +144,20 @@ func (hfs *HashFS) Close(ctx context.Context) error {
 // IsClean returns whether hashfs is clean (i.e. sync with local disk).
 func (hfs *HashFS) IsClean() bool {
 	return hfs.clean
+}
+
+// PreviouslyGeneratedFiles returns a list of generated files (i.e. has cmdhash)
+// in the previous session.
+func (hfs *HashFS) PreviouslyGeneratedFiles() []string {
+	var names []string
+	hfs.lastGenFiles.Range(func(key, value any) bool {
+		k, ok := key.(string)
+		if ok {
+			names = append(names, k)
+		}
+		return true
+	})
+	return names
 }
 
 // FileSystem returns FileSystem interface at dir.
