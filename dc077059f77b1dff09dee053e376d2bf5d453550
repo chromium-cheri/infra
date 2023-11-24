@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756b158b_4ff97233",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T08:53:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d693934b_4ddd3da0",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "dc077059f77b1dff09dee053e376d2bf5d453550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b5e21db_553d00c6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-24T07:20:20Z",
       "side": 1,
       "message": "This still doesn\u0027t address requirement to show command line of failed action?",
+      "revId": "dc077059f77b1dff09dee053e376d2bf5d453550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ac58d3_2a00649b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T08:53:27Z",
+      "side": 1,
+      "message": "dcheng favar wrap in a script?\n\nhttps://chat.google.com/room/AAAAqkI-BEQ/xn6LdXxAXhc/Q9ZdrmOGirQ?cls\u003d10",
+      "parentUuid": "6b5e21db_553d00c6",
       "revId": "dc077059f77b1dff09dee053e376d2bf5d453550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c36ae6f_c1121b39",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T08:53:27Z",
+      "side": 1,
+      "message": "why?",
+      "parentUuid": "94fd0019_8d512825",
+      "range": {
+        "startLine": 598,
+        "startChar": 46,
+        "endLine": 598,
+        "endChar": 49
+      },
+      "revId": "dc077059f77b1dff09dee053e376d2bf5d453550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c14cb2a2_ee96d093",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-11-24T07:20:20Z",
       "side": 1,
       "message": "the last?",
+      "range": {
+        "startLine": 600,
+        "startChar": 105,
+        "endLine": 600,
+        "endChar": 109
+      },
+      "revId": "dc077059f77b1dff09dee053e376d2bf5d453550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfc9026_556de76a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-24T08:53:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14cb2a2_ee96d093",
       "range": {
         "startLine": 600,
         "startChar": 105,
