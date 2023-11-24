@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e33dfb8_2f25f914",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "is met?",
+      "range": {
+        "startLine": 486,
+        "startChar": 67,
+        "endLine": 486,
+        "endChar": 71
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b100df9_889a4684",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "Is there any case that this is satisfied, but above is not?",
+      "range": {
+        "startLine": 488,
+        "startChar": 7,
+        "endLine": 488,
+        "endChar": 10
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e1f985_3e526ce2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cleandead_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "Use https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20231124032155-723d3fc455a1/common/system/filesystem#Copy ?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632480f3_004aaf03",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cleandead_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "This can be inlined?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6173dcfb_72d0192c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/out/siso/build.ninja.0",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "remove this?",
+      "range": {
+        "startLine": 6,
+        "startChar": 73,
+        "endLine": 6,
+        "endChar": 74
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb513e85_6f869199",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/out/siso/build.ninja.1",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "remvoe this?",
+      "range": {
+        "startLine": 6,
+        "startChar": 73,
+        "endLine": 6,
+        "endChar": 74
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37704f1e_8b4ccfe2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/tools/clang++.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-24T05:02:17Z",
+      "side": 1,
+      "message": "`\"w\"` for consistency?",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
