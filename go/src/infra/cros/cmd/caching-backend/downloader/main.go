@@ -23,6 +23,7 @@ package main
 
 import (
 	"archive/tar"
+	"bytes"
 	"compress/bzip2"
 	"compress/gzip"
 	"context"
@@ -327,6 +328,7 @@ func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Reque
 		return md
 	}
 
+	wantLength := br.length()
 	var rc io.ReadCloser
 	if br != nil {
 		rc, err = gsObject.NewRangeReader(ctx, br.start, br.length())
@@ -339,7 +341,16 @@ func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Reque
 	}
 	defer rc.Close()
 
-	n, err := io.Copy(w, rc)
+	buf, err := io.ReadAll(rc)
+	if err != nil {
+		log.Printf("%s readall failed after %d", reqID, len(buf))
+		return metricData{status: http.StatusInternalServerError}
+	}
+	if l := len(buf); int64(l) != br.length() {
+		log.Printf("%s length mismatch: want %d, got %d", reqID, wantLength, l)
+		return metricData{status: http.StatusInternalServerError}
+	}
+	n, err := io.Copy(w, bytes.NewReader(buf))
 	status := http.StatusOK
 	if err != nil {
 		log.Printf("%s copy to body failed at byte %v: %s", reqID, n, err)
@@ -359,7 +370,7 @@ func writeHeaderAndStatusOK(objAttr *storage.ObjectAttrs, br *byteRange, w http.
 		w.Header().Set("Content-Hash-MD5", base64.StdEncoding.EncodeToString(objAttr.MD5))
 	}
 
-	if br != nil {
+	if br.rangeRequest {
 		// end cannot be more than size-1.
 		if br.end > objAttr.Size-1 {
 			br.updateEnd(objAttr.Size - 1)
@@ -370,6 +381,7 @@ func writeHeaderAndStatusOK(objAttr *storage.ObjectAttrs, br *byteRange, w http.
 		w.Header().Set("Content-Length", strconv.FormatInt(br.length(), 10))
 		w.WriteHeader(http.StatusPartialContent)
 	} else {
+		br.updateEnd(objAttr.Size - 1)
 		w.Header().Set("Content-Length", strconv.FormatInt(objAttr.Size, 10))
 		w.WriteHeader(http.StatusOK)
 	}
@@ -410,7 +422,8 @@ func parseURL(url string) (*gsObjectName, error) {
 func parseRange(s string) (*byteRange, error) {
 	//s should be bytes=start-end or ""
 	if s == "" {
-		return nil, nil
+		// `end` will be updated later to indicates the content length.
+		return &byteRange{rangeRequest: false, start: 0, end: 0}, nil
 	}
 	i := strings.Index(s, "-")
 	if s[:6] != "bytes=" || i == -1 {
@@ -427,11 +440,12 @@ func parseRange(s string) (*byteRange, error) {
 	if start > end {
 		return nil, fmt.Errorf("start value %d cannot be larger than end value %d", start, end)
 	}
-	return &byteRange{start: start, end: end}, nil
+	return &byteRange{rangeRequest: true, start: start, end: end}, nil
 }
 
 type byteRange struct {
-	start, end int64
+	rangeRequest bool
+	start, end   int64
 }
 
 func (r *byteRange) updateEnd(newEnd int64) {
