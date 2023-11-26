@@ -34,6 +34,24 @@
       "parentUuid": "0a9c3598_54214909",
       "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fab44b1_606c0d14",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-26T18:25:18Z",
+      "side": 1,
+      "message": "Updated, PTAL. Also if there is a dynamic way to do this let me know.\nThanks",
+      "parentUuid": "669454c3_a1d12c59",
+      "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
