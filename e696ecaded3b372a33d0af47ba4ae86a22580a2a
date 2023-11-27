@@ -106,6 +106,24 @@
       "parentUuid": "c92238f0_027a4d58",
       "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c453e6e_89be2486",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-27T22:50:43Z",
+      "side": 1,
+      "message": "Looks fine, thanks.",
+      "parentUuid": "0b468a50_e4dd503c",
+      "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
