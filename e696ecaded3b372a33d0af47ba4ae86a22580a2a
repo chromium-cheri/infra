@@ -52,6 +52,24 @@
       "parentUuid": "669454c3_a1d12c59",
       "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef40299_a77b941b",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-27T00:44:55Z",
+      "side": 1,
+      "message": "I should have inspected the original version you had more closely -- I had assumed it was scraping a full HTML page, but it\u0027s just a default directory listing. We do have something similar in https://source.chromium.org/chromium/infra/infra/+/main:3pp/cpython3/fetch.py and it has not really caused us any problems.\n\nIf having the latest versions built quickly is important for you, you can change it back to the dynamic version of this, just be aware we might have to change it if we find that it is breaking our builders often.",
+      "parentUuid": "7fab44b1_606c0d14",
+      "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
