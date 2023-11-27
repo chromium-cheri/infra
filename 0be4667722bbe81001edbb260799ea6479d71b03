@@ -46,6 +46,30 @@
       },
       "revId": "0be4667722bbe81001edbb260799ea6479d71b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b11d412_0d3532e3",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-11-27T21:14:55Z",
+      "side": 1,
+      "message": "im fine with us following prior art. If its causes issues we will add more checks then.",
+      "parentUuid": "877b94c0_f8e5aeb7",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "0be4667722bbe81001edbb260799ea6479d71b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
