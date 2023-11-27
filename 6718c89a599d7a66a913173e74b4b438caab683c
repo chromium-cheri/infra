@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b381c3_132f544f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-11-27T22:42:25Z",
+      "side": 1,
+      "message": "end-step-tag",
+      "range": {
+        "startLine": 7,
+        "startChar": 52,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "6718c89a599d7a66a913173e74b4b438caab683c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03721614_6b7fffab",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-11-27T22:42:25Z",
+      "side": 1,
+      "message": "```suggestion\n        compBuildSteps :\u003d compBuild.GetSteps()\n        var start :\u003d 0\n        if startStepTag !\u003d \"\" {\n          for i, compBuildStep :\u003d range compBuildSteps {\n            if containsTagKey(startStepTag, compBuildStep.GetTags()) {\n              start \u003d i\n              break\n            }\n          }\n        }\n\n        var displayedSteps []*buildbucket_pb.Step\n        for _, compBuildStep :\u003d range compBuildSteps[start:len(compBuildSteps)] {\n          displayedSteps \u003d append(displayedSteps, compBuildStep)\n          if endStepTag !\u003d \"\" \u0026\u0026 containsTagKey(endStepTag, compBuildStep.GetTags()) {\n            return displayedSteps, true\n          }\n        }\n        \n        return displayedSteps, false\n```\n\nI think something like this would make it a little easier to follow since it doesn\u0027t make the loop act as a state machine and instead has some code for finding the start followed by some code for copying steps from the start until it finds the end.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "6718c89a599d7a66a913173e74b4b438caab683c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
