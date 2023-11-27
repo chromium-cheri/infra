@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cc67b1_aa08f20c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-27T19:59:24Z",
+      "side": 1,
+      "message": "I think it just wasn\u0027t",
+      "parentUuid": "177f104e_2c86678f",
+      "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38cff1a8_3999c726",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-27T19:41:19Z",
       "side": 1,
       "message": "It seems a bit odd to be using all of `addPortEnv` now that the only intended action here is to set GOHOST{OS,ARCH} here. Maybe it\u0027d be cleaner to remove the accidental overlap?\n\n```\nenv :\u003d environ.FromCtx(ctx)\nenv.Set(\"GOHOSTOS\", ...\nenv.Set(\"GOHOSTARCH\", ...\nenv.SetInCtx(ctx)\n```\n\n(Or via a new `addEnv` helper.)",
+      "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec31e5e_cde90139",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-27T19:59:24Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "ae9f58ea_a063ab60",
       "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
