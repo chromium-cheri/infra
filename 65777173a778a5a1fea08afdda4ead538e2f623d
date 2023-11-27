@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf730ce3_9aa5c34e",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-27T03:37:18Z",
+      "side": 1,
+      "message": "These repeats multiple times. Should this be extracted? e.g. cmd.RecordOutputs()",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "65777173a778a5a1fea08afdda4ead538e2f623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2deb615f_b124db19",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-27T03:37:18Z",
+      "side": 1,
+      "message": "Similar to `cmd.HashFS.Update`, should these be extracted as a function? cmd.RecordOutputsFromLocal()",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "65777173a778a5a1fea08afdda4ead538e2f623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
