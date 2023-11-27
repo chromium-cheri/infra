@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9b5494_350c5270",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T06:39:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s better to return error here but ok.",
+      "parentUuid": "01b17925_c49fdb02",
+      "range": {
+        "startLine": 466,
+        "startChar": 5,
+        "endLine": 466,
+        "endChar": 8
+      },
+      "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61fd9834_99d06c81",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-27T06:21:15Z",
       "side": 1,
       "message": "Better to return err in error?",
+      "range": {
+        "startLine": 473,
+        "startChar": 3,
+        "endLine": 473,
+        "endChar": 6
+      },
+      "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42252586_7bde661e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T06:39:15Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "61fd9834_99d06c81",
       "range": {
         "startLine": 473,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a943985_8e8bc2c8",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b78db0b_1b716441",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 11
+      },
+      "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0116dcf_d75c0763",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-11-27T06:21:15Z",
       "side": 1,
       "message": "Better to use\nhttps://github.com/ninja-build/ninja/blob/a524bf3f6bacd1b4ad85d719eed2737d8562f27a/src/clean.cc#L141\n?",
+      "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca0c18d_b8819a06",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0116dcf_d75c0763",
       "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa63693_156c9cc3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055cc704_01802c27",
+      "range": {
+        "startLine": 503,
+        "startChar": 1,
+        "endLine": 503,
+        "endChar": 19
+      },
+      "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d5b0644_c241a9d5",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-11-27T06:21:15Z",
       "side": 1,
       "message": "No need to show nil?",
+      "range": {
+        "startLine": 1039,
+        "startChar": 52,
+        "endLine": 1039,
+        "endChar": 55
+      },
+      "revId": "9e6c0af7415777d6698cb4d1a94e300ef6b72fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79acb7bc_db446994",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5b0644_c241a9d5",
       "range": {
         "startLine": 1039,
         "startChar": 52,
