@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177f104e_2c86678f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-27T19:41:19Z",
+      "side": 1,
+      "message": "Please add a mention of what breaks/doesn\u0027t work when they\u0027re unset.\n\nIf explicitly setting GOOS/GOARCH starts to get in the way of something in the future, we may look at the commit message of this CL to understand the motivation for why it was set explicitly in the first place, so capturing it here even if briefly can be very useful.",
+      "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cff1a8_3999c726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-27T19:41:19Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9f58ea_a063ab60",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-27T19:41:19Z",
+      "side": 1,
+      "message": "It seems a bit odd to be using all of `addPortEnv` now that the only intended action here is to set GOHOST{OS,ARCH} here. Maybe it\u0027d be cleaner to remove the accidental overlap?\n\n```\nenv :\u003d environ.FromCtx(ctx)\nenv.Set(\"GOHOSTOS\", ...\nenv.Set(\"GOHOSTARCH\", ...\nenv.SetInCtx(ctx)\n```\n\n(Or via a new `addEnv` helper.)",
+      "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e69570_48a228dc",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-27T19:41:19Z",
+      "side": 1,
+      "message": "This should overwrite the top-level GOOS/GOHOST as I understand.",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "7b32f8fe5f478e4b53e69cb705ee9aa929415260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
