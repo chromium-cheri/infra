@@ -70,6 +70,24 @@
       "parentUuid": "7fab44b1_606c0d14",
       "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92238f0_027a4d58",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-27T17:23:30Z",
+      "side": 1,
+      "message": "Hi Brian, thanks for sharing. I will take a look at that and see if I can get it working for vmwaretools. Appreciate it.",
+      "parentUuid": "6ef40299_a77b941b",
+      "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
