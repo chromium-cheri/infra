@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2df7a7_b0168f51",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-11-27T20:54:41Z",
+      "side": 1,
+      "message": "should we check the returned status code before attempting to parse the response?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "0be4667722bbe81001edbb260799ea6479d71b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
