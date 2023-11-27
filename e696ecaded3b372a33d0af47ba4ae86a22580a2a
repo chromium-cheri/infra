@@ -88,6 +88,24 @@
       "parentUuid": "6ef40299_a77b941b",
       "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b468a50_e4dd503c",
+        "filename": "3pp/vmwaretools/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-27T20:50:18Z",
+      "side": 1,
+      "message": "Hi Brian,\n\nI took a look at cpython3 and I think using something similar in the puppet-agent package will be useful as it has a statically defined version in it and a similar folder structure as the cpython3 binary. However since vmwaretools has a latest directory with only the single binary I didn\u0027t go the route that cpython3 did. I did however make some changes to the regex to make it a bit less fragile. PTAL and sorry for all the CQ Dry Run spam. If your not happy with my changes I can go back to a static version.\n\n-Sam",
+      "parentUuid": "c92238f0_027a4d58",
+      "revId": "e696ecaded3b372a33d0af47ba4ae86a22580a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
