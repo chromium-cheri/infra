@@ -617,15 +617,30 @@ func (c *Cmd) RemoteFallbackResult() *rpb.ActionResult {
 	return c.remoteFallbackResult
 }
 
-// EntriesFromResult returns output file entries for the cmd and result.
-func (c *Cmd) EntriesFromResult(ctx context.Context, ds hashfs.DataSource, result *rpb.ActionResult) []merkletree.Entry {
-	var entries []merkletree.Entry
+// EntriesFromResult returns output file entries and depfile entries for the cmd and result.
+func (c *Cmd) EntriesFromResult(ctx context.Context, ds hashfs.DataSource, result *rpb.ActionResult) (entries, depEntries []merkletree.Entry) {
+	depfile := c.Depfile
+	for _, out := range c.Outputs {
+		if out == depfile {
+			depfile = ""
+			break
+		}
+	}
+
 	for _, f := range result.GetOutputFiles() {
 		if f.Digest == nil {
 			continue
 		}
-		fname := filepath.Join(c.Dir, f.Path)
+		fname := filepath.ToSlash(filepath.Join(c.Dir, f.Path))
 		d := digest.FromProto(f.Digest)
+		if fname == depfile {
+			depEntries = append(depEntries, merkletree.Entry{
+				Name:         fname,
+				Data:         digest.NewData(ds.Source(d, fname), d),
+				IsExecutable: f.IsExecutable,
+			})
+			continue
+		}
 		entries = append(entries, merkletree.Entry{
 			Name:         fname,
 			Data:         digest.NewData(ds.Source(d, fname), d),
@@ -636,7 +651,7 @@ func (c *Cmd) EntriesFromResult(ctx context.Context, ds hashfs.DataSource, resul
 		if s.Target == "" {
 			continue
 		}
-		fname := filepath.Join(c.Dir, s.Path)
+		fname := filepath.ToSlash(filepath.Join(c.Dir, s.Path))
 		entries = append(entries, merkletree.Entry{
 			Name:   fname,
 			Target: s.Target,
@@ -644,12 +659,12 @@ func (c *Cmd) EntriesFromResult(ctx context.Context, ds hashfs.DataSource, resul
 	}
 	for _, d := range result.GetOutputDirectories() {
 		// It just needs to add the directories here because it assumes that they have already been expanded by ninja State.
-		dname := filepath.Join(c.Dir, d.Path)
+		dname := filepath.ToSlash(filepath.Join(c.Dir, d.Path))
 		entries = append(entries, merkletree.Entry{
 			Name: dname,
 		})
 	}
-	return entries
+	return entries, depEntries
 }
 
 // ResultFromEntries updates result from entries.
