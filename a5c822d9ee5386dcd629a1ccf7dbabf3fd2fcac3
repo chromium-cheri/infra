@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f967748_35b255b1",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T08:49:45Z",
+      "side": 1,
+      "message": "yeah.\nrotateFiles just increments .N by every siso invocation.",
+      "parentUuid": "798b1458_e93f2fa0",
+      "range": {
+        "startLine": 433,
+        "startChar": 11,
+        "endLine": 433,
+        "endChar": 20
+      },
+      "revId": "a5c822d9ee5386dcd629a1ccf7dbabf3fd2fcac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c94778a9_281b739d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-27T01:00:52Z",
       "side": 1,
       "message": "It would be good if it keeps extension when rotating filename. e.g. 0.sh/0.bat",
+      "range": {
+        "startLine": 849,
+        "startChar": 38,
+        "endLine": 849,
+        "endChar": 47
+      },
+      "revId": "a5c822d9ee5386dcd629a1ccf7dbabf3fd2fcac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33452dd9_01a66340",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-11-27T08:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94778a9_281b739d",
       "range": {
         "startLine": 849,
         "startChar": 38,
