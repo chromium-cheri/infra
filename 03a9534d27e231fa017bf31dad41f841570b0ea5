@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6595447_2457a659",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T18:26:47Z",
+      "side": 1,
+      "message": "`name`, `path` are ambiguous (unclear which is referring to local file path vs gs file path).\n\nmaybe `UploadLog(ctx context.Context, gsFilename, localFilePath)`?",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f489b2c_1f2e2ff9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T18:26:47Z",
+      "side": 1,
+      "message": "not sure `feedback` is the best name for the dir holding logs (unless this is the existing convention, but even then we could rename). why not `satlab_logs`?",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b589a883_76caacdf",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T18:26:47Z",
+      "side": 1,
+      "message": "lets return something that we can construct the full path/link to the object with, rather than just the bucket name. something like gs path to the object. that way the logic around prepending `feedback`/anything else can be contained solely in this function and not known by any other part of the code",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f18979_ca5089d4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T18:26:47Z",
+      "side": 1,
+      "message": "nit: i would suggest moving this closer to line 1227, there are lots of file name declarations happening and its hard to keep sorted",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9359c54_15040cab",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T18:26:47Z",
+      "side": 1,
+      "message": "similar feedback otherwise, but this is dependent on the logic in `BucketService`. `UploadLog` should provide more information about the gs path",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
