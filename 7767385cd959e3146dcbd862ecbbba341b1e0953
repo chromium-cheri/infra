@@ -46,6 +46,29 @@
       },
       "revId": "7767385cd959e3146dcbd862ecbbba341b1e0953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba4db0b_41b4aa18",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-27T03:22:34Z",
+      "side": 1,
+      "message": "When the depfile is in `c.Outputs`, it\u0027s not included in `depEntries`. Is it OK? \nI think it should be explained in the doc or a comment.",
+      "range": {
+        "startLine": 636,
+        "startChar": 2,
+        "endLine": 636,
+        "endChar": 23
+      },
+      "revId": "7767385cd959e3146dcbd862ecbbba341b1e0953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
