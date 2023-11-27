@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5bb714_4e05805f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T17:16:21Z",
+      "side": 1,
+      "message": "only potential issue I can see is that using `Dims` will allow a user to set two separate dims with the same `Key` and silently override one. ideally we can prevent that in the frontend",
+      "revId": "37173939736dcea1ec5db1ea4bc6186adc4976e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dc6e42_dc414f08",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T17:16:21Z",
+      "side": 1,
+      "message": "nit- remove whitespace",
+      "revId": "37173939736dcea1ec5db1ea4bc6186adc4976e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc5e09d_72429201",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T17:16:21Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "revId": "37173939736dcea1ec5db1ea4bc6186adc4976e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786407a4_8baf265d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/proto/satlabrpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T17:16:21Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "revId": "37173939736dcea1ec5db1ea4bc6186adc4976e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac09491f_81e0f87c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-27T17:16:21Z",
+      "side": 1,
+      "message": "nit: comments in go are full sentences, please end with `.`",
+      "revId": "37173939736dcea1ec5db1ea4bc6186adc4976e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
