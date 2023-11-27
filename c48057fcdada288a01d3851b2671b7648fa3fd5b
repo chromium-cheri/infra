@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0bc8654_f7492162",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-27T05:00:27Z",
+      "side": 1,
+      "message": "Could you leave a reference to there?",
+      "parentUuid": "84edeb66_5dd0b80a",
+      "range": {
+        "startLine": 488,
+        "startChar": 7,
+        "endLine": 488,
+        "endChar": 10
+      },
+      "revId": "c48057fcdada288a01d3851b2671b7648fa3fd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2e1f985_3e526ce2",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cleandead_test.go",
         "patchSetId": 8
