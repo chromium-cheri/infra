@@ -794,7 +794,8 @@ class Support3ppApi(recipe_api.RecipeApi):
                       packages=(),
                       platform='',
                       force_build=False,
-                      tryserver_affected_files=()):
+                      tryserver_affected_files=(),
+                      use_pkgbuild=False):
     """Executes entire {fetch,build,package,verify,upload} pipeline for all the
     packages listed, targeting the given platform.
 
@@ -824,6 +825,11 @@ class Support3ppApi(recipe_api.RecipeApi):
       with self.m.step.nest('compute affected packages') as p:
         packages = self._ComputeAffectedPackages(tryserver_affected_files)
         p.step_text = ','.join(packages) if packages else 'all packages'
+
+    if use_pkgbuild:
+      with self.m.step.nest('experimental pkgbuild'):
+        self._pkgbuild(platform, packages)
+        return [], set()
 
     unsupported = set()
 
@@ -864,3 +870,34 @@ class Support3ppApi(recipe_api.RecipeApi):
               self._build_resolved_spec, spec, version, force_build_packages,
               skip_upload))
     return self.m.defer.collect(deferred), unsupported
+
+  def _pkgbuild(self, platform='', packages=()):
+    base_dir = self.m.path['start_dir'].join('_pkgbuild')
+
+    self.m.file.ensure_directory('mkdir -p [pkgbuild]', base_dir)
+    self.m.cipd.ensure(
+      base_dir,
+      (self.m.cipd.EnsureFile().
+       add_package(
+         'infra/tools/luci/pkgbuild/%s' % platform_for_host(self.m), 'latest')
+       ))
+
+    storage_dir = base_dir.join('store')
+
+    platform = platform or platform_for_host(self.m)
+    args = [
+        base_dir.join('pkgbuild'),
+        '-logging-level',
+        'info',
+        '-cipd-package-prefix',
+        self.package_prefix(),
+        '-storage-dir',
+        storage_dir,
+        '-target-platform',
+        platform,
+    ]
+    for d in self._package_roots:
+      args.extend(('-spec-pool', d))
+    args.extend(packages)
+
+    self.m.step('build packages', args)
