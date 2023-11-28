@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40db75ae_38d3b8f8",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-28T06:35:51Z",
+      "side": 1,
+      "message": "Discussed offline. I slightly prefer copying the slice in `UpdateFromLocal` just before sorting it.",
+      "range": {
+        "startLine": 700,
+        "startChar": 1,
+        "endLine": 702,
+        "endChar": 0
+      },
+      "revId": "dad0009705e6b3b735abf212ea94309474e0f74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
