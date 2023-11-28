@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "626f0698_cc34cbbb",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-28T14:37:14Z",
+      "side": 1,
+      "message": "do we need to stay in `feedback`? im thinking it might be easier to create a new/separate folder:\n- easier to understand naming\n- splits moblab and satlab logs",
+      "parentUuid": "e4b4fc1a_1ad2f731",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b589a883_76caacdf",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
         "patchSetId": 5
@@ -141,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a431ca6_ea883b7e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-28T14:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4582a6f_9ef0379c",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9359c54_15040cab",
@@ -154,6 +190,24 @@
       "writtenOn": "2023-11-27T18:26:47Z",
       "side": 1,
       "message": "similar feedback otherwise, but this is dependent on the logic in `BucketService`. `UploadLog` should provide more information about the gs path",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7737215b_639f3f6a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-28T14:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9359c54_15040cab",
       "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

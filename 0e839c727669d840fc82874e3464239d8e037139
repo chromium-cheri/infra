@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "523f2417_f6355b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-28T14:37:14Z",
+      "side": 1,
+      "message": "some testing would be good (`bucket_services_impl` should be fairly easy to test, `rpc_services` might be too much trouble or require some refactoring)",
+      "revId": "0e839c727669d840fc82874e3464239d8e037139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533cbf1d_c264d3b7",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-28T14:37:14Z",
+      "side": 1,
+      "message": "why do we need the logic in lines 240-244? i dont follow how the `localFilePath` ever matters to the gs path?\n\ncan we just return \n\n```\nstrings.Join([]string{b.client.GetBucketName(), d, p}, \"/\")\n```",
+      "revId": "0e839c727669d840fc82874e3464239d8e037139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7206717e_a41aeee2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-11-28T14:37:14Z",
+      "side": 1,
+      "message": "nit- `GCSOBjectURLTemplate` since this is more general now?",
+      "revId": "0e839c727669d840fc82874e3464239d8e037139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
