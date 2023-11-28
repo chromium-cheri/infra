@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -695,7 +696,9 @@ func (c *Cmd) RecordOutputsFromLocal(ctx context.Context, now time.Time) error {
 			return fmt.Errorf("failed to update hashfs from local[depfile]: %w", err)
 		}
 	}
-	err := c.HashFS.UpdateFromLocal(ctx, c.ExecRoot, c.Outputs, c.Restat, now, c.CmdHash)
+	// copy outputs to avoid sort cmd.Outputs in UpdateFromLocal.
+	outputs := slices.Clone(c.Outputs)
+	err := c.HashFS.UpdateFromLocal(ctx, c.ExecRoot, outputs, c.Restat, now, c.CmdHash)
 	if err != nil {
 		return fmt.Errorf("failed to update hashfs from local: %w", err)
 	}
