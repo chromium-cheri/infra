@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdabdb7b_d04e9768",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-28T00:42:05Z",
+      "side": 1,
+      "message": "We\u0027re trying to get rid of usage of this module because it\u0027s deprecated in python 3.11. Could you switch to packaging.version ?",
+      "revId": "1c98df38d544d6132c786ff90584e469123a3fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b61ca7fb_99d1abcd",
         "filename": "3pp/puppet-agent/fetch.py",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2023-11-28T00:24:07Z",
       "side": 1,
       "message": "can this be any number of digits in the first octet? If not lets bind it to a range, possibly `\\d{1,2}`. Similar questions for the rest of the octets.",
+      "range": {
+        "startLine": 32,
+        "startChar": 45,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "1c98df38d544d6132c786ff90584e469123a3fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c14e4f_b042fd91",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-28T00:42:05Z",
+      "side": 1,
+      "message": "It should specifically be {MAJOR_VERSION}, right, rather than an arbitrary integer?",
+      "parentUuid": "b61ca7fb_99d1abcd",
       "range": {
         "startLine": 32,
         "startChar": 45,
