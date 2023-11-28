@@ -1,0 +1,36 @@
+// Copyright 2022 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package infra.cmd.mallet.internal.models;
+
+option go_package = "infra/cmd/mallet/internal/models;modelspb";
+
+message  BotToken {
+    repeated string project = 1;
+}
+message BotAuth {
+    BotToken require_gce_vm_token = 1;
+    string require_service_account = 2;
+    bool require_luci_machine_token = 3;
+    string ip_whitelist = 4;
+}
+
+message BotGroup {
+    string name = 1;
+    repeated string owners = 2;
+    repeated string bot_id = 3;
+    repeated string bot_id_prefix = 4;
+    repeated string dimensions = 5;
+    repeated BotAuth auth = 6;
+    string system_service_account = 7;
+    string bot_config_script = 8;
+    string logs_cloud_project = 9;
+}
+
+message BotGroups {
+    repeated string trusted_dimensions = 1;
+    repeated BotGroup bot_group =2;
+}
