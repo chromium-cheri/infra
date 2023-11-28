@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd4381f_d99e64a0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cleandead_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-28T08:18:38Z",
+      "side": 1,
+      "message": "Hmm, it might be good to have a helper if it happens too often.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "2c542e545c307f4efd65bee61956e12a62796240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
