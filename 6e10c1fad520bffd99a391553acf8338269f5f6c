@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27b7bbe_24347037",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-28T05:52:52Z",
+      "side": 1,
+      "message": "It seems like `packages` may be empty if running in non-tryserver mode? (because we haven\u0027t yet executed line 840 to default it to all packages)\n\nYou could consider moving the assignment of `packages` and `platform` up above this conditional, which would also avoid the duplication of setting the platform in `_pkgbuild`.",
+      "revId": "6e10c1fad520bffd99a391553acf8338269f5f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59a11cd_d677db4f",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-28T05:52:52Z",
+      "side": 1,
+      "message": "Add a short comment for this function?",
+      "revId": "6e10c1fad520bffd99a391553acf8338269f5f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
