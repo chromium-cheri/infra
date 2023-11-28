@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "684d7c4f_1a1fd105",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-28T00:42:56Z",
+      "side": 1,
+      "message": "Thank you. I will make a change.",
+      "parentUuid": "d6595447_2457a659",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f489b2c_1f2e2ff9",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-27T18:26:47Z",
       "side": 1,
       "message": "not sure `feedback` is the best name for the dir holding logs (unless this is the existing convention, but even then we could rename). why not `satlab_logs`?",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b4fc1a_1ad2f731",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-28T00:42:56Z",
+      "side": 1,
+      "message": "The `feedback` folder is now being used in Moblab.",
+      "parentUuid": "5f489b2c_1f2e2ff9",
       "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1e3effc_956e3bde",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-28T00:42:56Z",
+      "side": 1,
+      "message": "I think we can simply return the `gs_path` directly and then use it to compose the URL.",
+      "parentUuid": "b589a883_76caacdf",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09f18979_ca5089d4",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2023-11-27T18:26:47Z",
       "side": 1,
       "message": "nit: i would suggest moving this closer to line 1227, there are lots of file name declarations happening and its hard to keep sorted",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4582a6f_9ef0379c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-28T00:42:56Z",
+      "side": 1,
+      "message": "Okay, got it.",
+      "parentUuid": "09f18979_ca5089d4",
       "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
