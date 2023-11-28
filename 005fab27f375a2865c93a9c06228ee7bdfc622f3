@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181facfc_faa6dd6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-28T16:29:54Z",
+      "side": 1,
+      "message": "Looks like it\u0027s missing the packaging module\n\n`ModuleNotFoundError: No module named \u0027packaging\u0027`",
+      "revId": "005fab27f375a2865c93a9c06228ee7bdfc622f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
