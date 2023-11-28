@@ -22,6 +22,30 @@
       },
       "revId": "cc8bf27a6b80cb490a0441ef8663a214382ea7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2932634b_0b1fde80",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1187200
+      },
+      "writtenOn": "2023-11-28T23:14:48Z",
+      "side": 1,
+      "message": "yeah, I do intend to follow up as necessary with more info about the troublesome messages, but wanted to start here because its faster and I don\u0027t know yet which specific logs are most problematic.",
+      "parentUuid": "88b4b4b8_2dbc5817",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 55
+      },
+      "revId": "cc8bf27a6b80cb490a0441ef8663a214382ea7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
