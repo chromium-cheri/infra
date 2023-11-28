@@ -223,7 +223,9 @@ func (d *DUTServicesImpl) pingDUTs(ctx context.Context, potentialIPs []string) (
 	out, err := d.commandExecutor.Exec(exec.Command(paths.Fping, args...))
 
 	if err != nil {
-		xerr, ok := err.(*exec.ExitError)
+		// Unwrap the error here because `Exec` use `fmt.Errorf`
+		ee := errors.Unwrap(err)
+		xerr, ok := ee.(*exec.ExitError)
 		// For reference:
 		// fping will return exit status 1 if some hosts were unreachable.
 		// https://fping.org/fping.1.html
