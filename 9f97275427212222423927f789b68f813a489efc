@@ -69,6 +69,24 @@
       "parentUuid": "226513dd_c34de835",
       "revId": "9f97275427212222423927f789b68f813a489efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5425b6c3_be0a44ee",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-28T01:03:12Z",
+      "side": 1,
+      "message": "The server will return after we have read the entire file (EOF) or encountered any errors.",
+      "parentUuid": "976ca9c1_c1c80249",
+      "revId": "9f97275427212222423927f789b68f813a489efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
