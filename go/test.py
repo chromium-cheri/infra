@@ -82,6 +82,14 @@ def get_adapter_path():
   return os.path.join(ADAPTER_DIR, adapter_fname)
 
 
+def print_and_run(command: list[str]) -> int:
+  print(f'$ {" ".join(command)}')
+  ret = subprocess.Popen(command).wait()
+  if ret:
+    print(f'## {" ".join(command)} had exit code {ret}')
+  return ret
+
+
 def run_vet(package_root):
   """Runs 'go vet <package_root>/...'
 
@@ -99,10 +107,10 @@ def run_vet(package_root):
 
   # TODO: adapt results of go vet to resultdb.
 
-  return subprocess.Popen(command).wait()
+  return print_and_run(command)
 
 
-def run_tests(package_root):
+def run_tests(package_root, clear_gobin=True):
   """Runs 'go test <package_root>/...'.
 
   Returns:
@@ -112,7 +120,8 @@ def run_tests(package_root):
     print('Can\'t find Go executable in PATH.')
     print('Use python3 test.py')
     return 1
-  clean_go_bin()
+  if clear_gobin:
+    clean_go_bin()
   command = ['go', 'test', '%s/...' % package_root]
 
   prev_env = os.environ.copy()
@@ -122,10 +131,26 @@ def run_tests(package_root):
     os.environ['GOCONVEY_REPORTER'] = 'silent'
     command = [get_adapter_path(), 'go', '--'] + command
   try:
-    return subprocess.Popen(command).wait()
+    return print_and_run(command)
   finally:
     os.environ.clear()
     os.environ.update(prev_env)
+
+
+def run_build(package_root):
+  """Runs 'go build <package_root>/...'.
+
+  Returns:
+    0 if everything builds.
+  """
+  if not check_go_available():
+    print('Can\'t find Go executable in PATH.')
+    print('Use python3 test.py')
+    return 1
+  clean_go_bin()
+  return print_and_run([
+    'go', 'build', '%s/...' % package_root
+  ])
 
 
 def run_all(package_root):
@@ -137,7 +162,11 @@ def run_all(package_root):
 
   # Always run every applicable action so we give the user as much information
   # as possible.
-  results = [run_vet(package_root), run_tests(package_root)]
+  results = [
+    run_build(package_root),
+    run_vet(package_root),
+    run_tests(package_root, clear_gobin=False),
+  ]
 
   for res in results:
     if res:
