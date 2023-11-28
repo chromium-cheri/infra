@@ -22,6 +22,30 @@
       },
       "revId": "f26000b67af7cb70505af2d2437d4fd3e464e55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f040468_2d2fc898",
+        "filename": "go/test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-28T22:09:07Z",
+      "side": 1,
+      "message": "copied pasta mostly",
+      "parentUuid": "f97e87d9_e412b563",
+      "range": {
+        "startLine": 141,
+        "startChar": 20,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "f26000b67af7cb70505af2d2437d4fd3e464e55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
