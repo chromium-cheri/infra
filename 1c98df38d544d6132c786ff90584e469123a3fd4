@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98449d1d_5bedba4d",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-28T16:18:41Z",
+      "side": 1,
+      "message": "Not a problem, updated. PTAL.",
+      "parentUuid": "bdabdb7b_d04e9768",
+      "revId": "1c98df38d544d6132c786ff90584e469123a3fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b61ca7fb_99d1abcd",
         "filename": "3pp/puppet-agent/fetch.py",
         "patchSetId": 1
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "It should specifically be {MAJOR_VERSION}, right, rather than an arbitrary integer?",
       "parentUuid": "b61ca7fb_99d1abcd",
+      "range": {
+        "startLine": 32,
+        "startChar": 45,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "1c98df38d544d6132c786ff90584e469123a3fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488b509d_8585e2a6",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2023-11-28T16:18:41Z",
+      "side": 1,
+      "message": "Updated, PTAL.",
+      "parentUuid": "e9c14e4f_b042fd91",
       "range": {
         "startLine": 32,
         "startChar": 45,
