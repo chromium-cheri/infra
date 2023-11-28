@@ -13,7 +13,9 @@ import (
 // IExecCommander is a interface to define which functions
 // we can use in a commander.
 type IExecCommander interface {
-	Exec(*exec.Cmd) ([]byte, error)
+	CombinedOutput(*exec.Cmd) ([]byte, error)
+
+	Output(*exec.Cmd) ([]byte, error)
 
 	Start(*exec.Cmd) error
 
@@ -23,12 +25,16 @@ type IExecCommander interface {
 // ExecCommander is a wrapper uses to execute a command.
 type ExecCommander struct{}
 
-func (e *ExecCommander) Exec(cmd *exec.Cmd) ([]byte, error) {
+func (e *ExecCommander) CombinedOutput(cmd *exec.Cmd) ([]byte, error) {
 	s, err := cmd.CombinedOutput()
 	if err != nil {
 		return s, fmt.Errorf("%w: %s", err, string(s[:]))
 	}
 	return s, err
+}
+
+func (e *ExecCommander) Output(cmd *exec.Cmd) ([]byte, error) {
+	return cmd.Output()
 }
 
 func (e *ExecCommander) Start(cmd *exec.Cmd) error {
@@ -47,7 +53,14 @@ type FakeCommander struct {
 	FakeFn    func(*exec.Cmd) ([]byte, error)
 }
 
-func (f *FakeCommander) Exec(in *exec.Cmd) ([]byte, error) {
+func (f *FakeCommander) CombinedOutput(in *exec.Cmd) ([]byte, error) {
+	if f.FakeFn != nil {
+		return f.FakeFn(in)
+	}
+	return []byte(f.CmdOutput), f.Err
+}
+
+func (f *FakeCommander) Output(in *exec.Cmd) ([]byte, error) {
 	if f.FakeFn != nil {
 		return f.FakeFn(in)
 	}
