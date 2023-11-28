@@ -277,19 +277,15 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 	result := []Device{}
 	for _, r := range res {
 		macAddress := ipToMACMap[r.IP]
-		if r.Error != nil {
-			result = append(result, Device{IP: r.IP, IsConnected: false, MACAddress: macAddress})
-		} else {
-			// we check the some DUTs which install the stable image but they can
-			// open the ssh connection.
-			hasTestImage := strings.Contains(strings.ToLower(r.Value), constants.ChromeosTestImageReleaseTrack)
-			result = append(result, Device{IP: r.IP, IsConnected: hasTestImage, MACAddress: macAddress})
-		}
+		hasTestImage := r.Error == nil && strings.Contains(strings.ToLower(r.Value), constants.ChromeosTestImageReleaseTrack)
+		// we check the some DUTs which install the stable image but they can
+		// open the ssh connection.
+		result = append(result, Device{IP: r.IP, IsPingable: true, HasTestImage: hasTestImage, MACAddress: macAddress})
 	}
 
 	for _, r := range inactiveIPs {
 		macAddress := ipToMACMap[r]
-		result = append(result, Device{IP: r, IsConnected: false, MACAddress: macAddress})
+		result = append(result, Device{IP: r, IsPingable: false, HasTestImage: false, MACAddress: macAddress})
 	}
 
 	return result, nil

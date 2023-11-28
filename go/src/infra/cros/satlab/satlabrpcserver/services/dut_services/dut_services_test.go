@@ -220,8 +220,9 @@ func TestGetConnectedIPsShouldWork(t *testing.T) {
 			// As the fping command check the return IP matches this
 			// pattern `192.168.231.x`. but our ssh server is hosted
 			// in local.
-			IsConnected: false,
-			MACAddress:  "00:14:3d:14:c4:02",
+			IsPingable:   false,
+			HasTestImage: false,
+			MACAddress:   "00:14:3d:14:c4:02",
 		},
 	}
 
