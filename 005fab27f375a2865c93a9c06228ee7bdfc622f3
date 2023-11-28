@@ -16,6 +16,29 @@
       "message": "Looks like it\u0027s missing the packaging module\n\n`ModuleNotFoundError: No module named \u0027packaging\u0027`",
       "revId": "005fab27f375a2865c93a9c06228ee7bdfc622f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b71f49e_f97f5d07",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-11-28T19:51:00Z",
+      "side": 1,
+      "message": "does this return an object that will work with `\u003e` comparison?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "005fab27f375a2865c93a9c06228ee7bdfc622f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

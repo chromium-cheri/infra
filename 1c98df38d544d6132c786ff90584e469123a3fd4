@@ -105,6 +105,30 @@
       },
       "revId": "1c98df38d544d6132c786ff90584e469123a3fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd732a89_d64fc0e2",
+        "filename": "3pp/puppet-agent/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2023-11-28T19:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488b509d_8585e2a6",
+      "range": {
+        "startLine": 32,
+        "startChar": 45,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "1c98df38d544d6132c786ff90584e469123a3fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
