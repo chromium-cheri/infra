@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2480b5f_2379a950",
+        "filename": "go/test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-11-28T21:30:49Z",
+      "side": 1,
+      "message": "does this need to run in each function, or can it be ran in `run_all` once?",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "4ab7a1bdb78f1ef5c7a6f80bb448cf1d1aea2d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
