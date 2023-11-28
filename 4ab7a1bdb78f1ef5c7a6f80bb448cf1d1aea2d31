@@ -46,6 +46,30 @@
       },
       "revId": "4ab7a1bdb78f1ef5c7a6f80bb448cf1d1aea2d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4282a10a_ba6e4d4c",
+        "filename": "go/test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-11-28T21:39:38Z",
+      "side": 1,
+      "message": "turns out that these symbols aren\u0027t used in any other files that I can tell, so did a little refactor.",
+      "parentUuid": "9feab0cd_d97d0c55",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "4ab7a1bdb78f1ef5c7a6f80bb448cf1d1aea2d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
