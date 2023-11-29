@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4ad0cf_d3af1558",
+        "filename": "go/src/infra/cros/fleetcost/internal/cli/commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-29T23:29:29Z",
+      "side": 1,
+      "message": "So, more concretely, there is a design doc, but the ping RPC is not described there. Basically, this is our team\u0027s first cloud run projec, so we\u0027re rolling out the dev instance with just a ping RPC as a proof of concept. Later, the other RPCs will be added to it.",
+      "parentUuid": "2fc2aba9_290e4c65",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "a2630178215a2567e40aaa2b04bffd1f096bc5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb11cad_a65dd8c8",
