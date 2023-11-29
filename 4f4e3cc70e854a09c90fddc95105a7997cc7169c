@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6977999c_35bffdb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-29T21:38:21Z",
+      "side": 1,
+      "message": "I expect there may be a situation in the future where we may need to relax setting GOHOST* everywhere, but I don\u0027t see a problem with trying it and using it for now, if it works. Definitely worth trying.\n\nThanks for adding \u0027go env\u0027 output.",
+      "revId": "4f4e3cc70e854a09c90fddc95105a7997cc7169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dd6bf8_b01f9925",
+        "filename": "go/src/infra/experimental/golangbuild/allmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-29T21:38:21Z",
+      "side": 1,
+      "message": "Let\u0027s include \"go env\" output in non-sharded builders too, unless this info is already available elsewhere in this mode.",
+      "revId": "4f4e3cc70e854a09c90fddc95105a7997cc7169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
