@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b61c3eec_830ec4ce",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-29T00:14:53Z",
+      "side": 1,
+      "message": "I can change it to `satlab_logs`. Thank you.",
+      "parentUuid": "626f0698_cc34cbbb",
+      "revId": "03a9534d27e231fa017bf31dad41f841570b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b589a883_76caacdf",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
         "patchSetId": 5
