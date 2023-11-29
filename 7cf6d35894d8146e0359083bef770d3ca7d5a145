@@ -33,6 +33,24 @@
       "message": "lets document `Output` vs `CombinedOutput` vs `Start` vs `Wait`. if possible, combining some of these in a future CL would be good too",
       "revId": "7cf6d35894d8146e0359083bef770d3ca7d5a145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba95b0d_559c80ad",
+        "filename": "go/src/infra/cros/satlab/common/utils/executor/single_commander.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-29T00:24:37Z",
+      "side": 1,
+      "message": "Thank you. I will document `Output`, `CombinedOutput`, `Start`, and `Wait`.",
+      "parentUuid": "86de1f91_5ed56e60",
+      "revId": "7cf6d35894d8146e0359083bef770d3ca7d5a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
