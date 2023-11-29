@@ -34,6 +34,24 @@
       "parentUuid": "9edc8466_306ced77",
       "revId": "02786d154f5fc8a9309afeb7c00047d556bd2ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eba9e7_c0077b74",
+        "filename": "go/src/infra/cros/fleetcost/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-11-29T22:19:47Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "a4f357f4_4123844b",
+      "revId": "02786d154f5fc8a9309afeb7c00047d556bd2ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
