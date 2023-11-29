@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0533ad_6b8c898d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-29T05:54:08Z",
+      "side": 1,
+      "message": "Nits: Indentation is a bit strange here",
+      "revId": "31656a79a763b818d00f1126058b1cb4ce3e50a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8233f5_c28bf764",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-29T05:54:08Z",
+      "side": 1,
+      "message": "Perhaps I am missing something here, but is the \"m\" here correct?\n\nAlso the \"GROUP BY\" in line 98 seems a bit strange... which statement does it belong to?",
+      "revId": "31656a79a763b818d00f1126058b1cb4ce3e50a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
