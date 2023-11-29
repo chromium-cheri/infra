@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f84734_b8313c33",
+        "filename": "go/src/infra/cros/fleetcost/internal/cli/commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-11-29T23:23:47Z",
+      "side": 1,
+      "message": "why do one want to ping a fleet cost instance?  Do you have design doc?",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "a2630178215a2567e40aaa2b04bffd1f096bc5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb11cad_a65dd8c8",
+        "filename": "go/src/infra/cros/fleetcost/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2023-11-29T23:23:47Z",
+      "side": 1,
+      "message": "what is shivas.auth?",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "a2630178215a2567e40aaa2b04bffd1f096bc5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
