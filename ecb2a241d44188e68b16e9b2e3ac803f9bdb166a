@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090d65d8_dd295853",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2023-11-29T20:23:23Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this part of Monorail, is the chrome version a user input? \nIf not does it make sense to create the labels ahead of time?",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "ecb2a241d44188e68b16e9b2e3ac803f9bdb166a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
