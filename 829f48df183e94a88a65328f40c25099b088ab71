@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2112c0_873e6084",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2023-11-29T08:35:06Z",
+      "side": 1,
+      "message": "Why is UNSET_SCORE not used here, despite being used in lines 196, 200 and 241?",
+      "revId": "829f48df183e94a88a65328f40c25099b088ab71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
