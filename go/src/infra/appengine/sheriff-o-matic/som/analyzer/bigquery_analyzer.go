@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	analysisbqpb "go.chromium.org/luci/analysis/proto/bq"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
@@ -138,6 +139,8 @@ type TestFailure struct {
 	Realm       bigquery.NullString
 	VariantHash bigquery.NullString
 	ClusterName bigquery.NullString
+	RefHash     bigquery.NullString
+	Segments    []*analysisbqpb.Segment
 }
 
 type bqBucket struct {
@@ -380,7 +383,36 @@ func processBQResults(ctx context.Context, failureRows []failureRow) ([]*message
 					TestID:      test.TestID.StringVal,
 					Realm:       test.Realm.StringVal,
 					VariantHash: test.VariantHash.StringVal,
+					RefHash:     test.RefHash.StringVal,
 					ClusterName: test.ClusterName.StringVal,
+				}
+				var curSegment *analysisbqpb.Segment
+				var prevSegment *analysisbqpb.Segment
+				if len(test.Segments) > 0 {
+					curSegment = test.Segments[0]
+					result.CurStartHour = curSegment.StartHour.AsTime()
+					result.CurCounts = step.Counts{
+						UnexpectedResults: curSegment.Counts.UnexpectedResults,
+						TotalResults:      curSegment.Counts.TotalResults,
+					}
+				}
+				if len(test.Segments) > 1 {
+					prevSegment = test.Segments[1]
+					isDeterministic := (curSegment.Counts.UnexpectedResults/curSegment.Counts.TotalResults == 1) && (prevSegment.Counts.UnexpectedResults/prevSegment.Counts.TotalResults == 0)
+					result.PrevEndHour = prevSegment.EndHour.AsTime()
+					result.PrevCounts = step.Counts{
+						UnexpectedResults: prevSegment.Counts.UnexpectedResults,
+						TotalResults:      prevSegment.Counts.TotalResults,
+					}
+					result.RegressionStartPosition = curSegment.StartPositionLowerBound_99Th
+					result.RegressionEndPosition = curSegment.StartPositionUpperBound_99Th
+					// Special case when the failure is deterministic.
+					// The regression range can be narrowed down to the range between
+					// the last passed build (exclusive) and the first failed build (inclusive).
+					if isDeterministic {
+						result.RegressionStartPosition = prevSegment.EndPosition
+						result.RegressionEndPosition = curSegment.StartPosition
+					}
 				}
 				reason.Tests = append(reason.Tests, result)
 			}
