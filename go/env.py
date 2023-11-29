@@ -59,6 +59,7 @@ if sys.platform == 'win32':
     # TODO: The quoting here is probably insufficient for all corner cases.
     # We strip "'" because cmd.exe doesn't like it in PATH for some reason.
     print('set %s=%s' % (key, shlex.quote(value).strip("'")))
+
   def unset_env_var(key):
     print('set %s=' % (key,))
 else:
@@ -67,7 +68,8 @@ else:
     # We will only use the $'...' notation if there was an escaped character
     # in the string.
     print('export %s=%s%s;' % (key, ('$') if orig_value != value else
-                              (''), shlex.quote(value)))
+                               (''), shlex.quote(value)))
+
   def unset_env_var(key):
     print('unset %s;' % (key,))
 
