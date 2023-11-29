@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156763ad_0a94b6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-29T00:33:28Z",
+      "side": 1,
+      "message": "mohrr@ and hypan@ this is just an FYI -- I don\u0027t think it will affect package scripts outside of infra/3pp, those will use whatever .vpython3 is in scope for them.",
+      "revId": "95220b394e78b5bdd90b79131ab130892d8b81ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
