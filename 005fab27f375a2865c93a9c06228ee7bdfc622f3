@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a18e3575_800c8c66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-29T01:56:34Z",
+      "side": 1,
+      "message": "You\u0027ll need to rebase this to pick up https://chromium-review.googlesource.com/c/infra/infra/+/5060469 , then it should find the packaging module.",
+      "revId": "005fab27f375a2865c93a9c06228ee7bdfc622f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b71f49e_f97f5d07",
         "filename": "3pp/puppet-agent/fetch.py",
         "patchSetId": 2
