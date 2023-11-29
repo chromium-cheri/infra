@@ -467,7 +467,9 @@ def main() -> None:
       'patchPhase',
       'configurePhase',
       'buildPhase',
+      'checkPhase',
       'installPhase',
+      'installCheckPhase',
   ):
     if exe.env.get(_phase_hook('dont', phase)):
       continue
