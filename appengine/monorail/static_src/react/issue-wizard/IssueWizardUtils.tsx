@@ -136,12 +136,6 @@ export function buildIssueLabels(category: string, osName: string, chromeVersion
       label: 'OS-'+os
     })
   }
-  const mainChromeVersion = chromeVersion.split('.').length > 0 ? chromeVersion.split('.')[0] : null;
-  if (mainChromeVersion !== null) {
-    labels.push({
-      label:'Needs-Triage-M'+mainChromeVersion
-    });
-  }
 
   if (configLabels) {
     configLabels.forEach((v) => {
