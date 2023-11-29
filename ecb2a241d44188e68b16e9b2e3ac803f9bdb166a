@@ -22,6 +22,30 @@
       },
       "revId": "ecb2a241d44188e68b16e9b2e3ac803f9bdb166a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f03371_c6d99289",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2023-11-29T20:25:10Z",
+      "side": 1,
+      "message": "oh whoops didn\u0027t read the description, lgtm.",
+      "parentUuid": "090d65d8_dd295853",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "ecb2a241d44188e68b16e9b2e3ac803f9bdb166a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
