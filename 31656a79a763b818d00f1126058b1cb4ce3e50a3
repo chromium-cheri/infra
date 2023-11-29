@@ -69,6 +69,24 @@
       "parentUuid": "4c8233f5_c28bf764",
       "revId": "31656a79a763b818d00f1126058b1cb4ce3e50a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289ba784_38370856",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-29T06:32:09Z",
+      "side": 1,
+      "message": "Oh, ok. The correct indentation really made it easier to read :P.",
+      "parentUuid": "83786757_37dd466c",
+      "revId": "31656a79a763b818d00f1126058b1cb4ce3e50a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
