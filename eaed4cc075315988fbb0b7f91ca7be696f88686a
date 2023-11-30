@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c54afb8_86f26785",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-30T03:19:20Z",
+      "side": 1,
+      "message": "Update it to use float division.",
+      "parentUuid": "f69397a7_d855805c",
+      "range": {
+        "startLine": 401,
+        "startChar": 171,
+        "endLine": 401,
+        "endChar": 175
+      },
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9434aa_c87c97a4",
@@ -126,6 +150,24 @@
       "writtenOn": "2023-11-30T00:34:19Z",
       "side": 1,
       "message": "Note that in change point analysis, both the lower and the upper bound are inclusive.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_variant_branch_row.proto;l\u003d98?q\u003dstart_position_lower_bound_99th\n\nSo I think we should -1 here?",
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bdc8ec_2ffe687a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-30T03:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9434aa_c87c97a4",
       "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
