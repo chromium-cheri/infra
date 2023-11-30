@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d782ab9_b7a0b155",
+        "filename": "build/packages/vpython-nobundle.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2023-11-30T21:03:15Z",
+      "side": 0,
+      "message": "I\u0027m not sure how this works, but I read the comment at the top of this file as saying this list should have the platforms that are not part of vpython.yaml.",
+      "parentUuid": "9eb7cd9e_e028dcfb",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "fb74745172aeeef882c1fb9842fe69d05888bbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74972a05_fee4cb5a",
         "filename": "build/packages/vpython3-nobundle.yaml",
         "patchSetId": 6
