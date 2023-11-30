@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46cc2dd_def1d4c5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-11-30T01:23:27Z",
+      "side": 1,
+      "message": "I had another look at it. I realised that using `analysisbqpb.Segment` is probably not going to work because these field names are snake_case in the bigquery result and PascalCase in the struct. I will update the query to read only thing we need and create another struct to capture it. \n\nBTW is there a way to run these cron job for testing before submit the code? I know I can upload it to staging manually, but I am not sure if it is a good idea to mess with staging with uncommitted code.",
+      "parentUuid": "8a6e768e_9e082a77",
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69397a7_d855805c",
