@@ -76,3 +76,5 @@ var ToResponseBuildStatusMap = map[build_service.BuildStatus]pb.BuildItem_BuildS
 	build_service.RUNNING:   pb.BuildItem_BUILD_STATUS_RUNNING,
 	build_service.ABORTED:   pb.BuildItem_BUILD_STATUS_ABORTED,
 }
+
+const ServoNotDetected = "NOT DETECTED"

@@ -913,7 +913,7 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 			}
 			// TODO Make UI handle this to display appropriate thing instead of setting it here.
 			if isServoConnected && servoSerial == "" {
-				servoSerial = "NOT DETECTED"
+				servoSerial = constants.ServoNotDetected
 			}
 		}
 		duts = append(duts, &pb.Dut{
@@ -926,7 +926,7 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 		})
 	}
 
-	return &pb.ListDutsResponse{Duts: duts}, nil
+	return &pb.ListDutsResponse{Duts: u.SortDUTs(duts)}, nil
 }
 
 // DeleteDuts the RPC service for deleting DUTs
