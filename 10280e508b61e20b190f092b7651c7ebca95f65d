@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ce0265_6bfeb37a",
+        "filename": "go/src/infra/cros/fleetcost/api/service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-30T00:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2a72b69_e4f1843d",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "10280e508b61e20b190f092b7651c7ebca95f65d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3676d45b_e420b37b",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e \"Reponse\" is a possible misspelling of \"Response\".\n\nPlease fix.",
       "parentUuid": "6c0e1e82_b79df61d",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "10280e508b61e20b190f092b7651c7ebca95f65d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0550c993_19ab3768",
+        "filename": "go/src/infra/cros/fleetcost/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-11-30T00:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3676d45b_e420b37b",
       "range": {
         "startLine": 28,
         "startChar": 7,
