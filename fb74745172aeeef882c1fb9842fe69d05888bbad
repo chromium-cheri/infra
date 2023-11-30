@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb7cd9e_e028dcfb",
+        "filename": "build/packages/vpython-nobundle.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T20:57:12Z",
+      "side": 0,
+      "message": "why is this removed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "fb74745172aeeef882c1fb9842fe69d05888bbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74972a05_fee4cb5a",
+        "filename": "build/packages/vpython3-nobundle.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T20:57:12Z",
+      "side": 0,
+      "message": "here too",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "fb74745172aeeef882c1fb9842fe69d05888bbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
