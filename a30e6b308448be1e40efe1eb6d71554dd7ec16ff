@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fae09b0_5f2e544b",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-30T19:02:13Z",
+      "side": 1,
+      "message": "You\u0027re right, I misinterpreted the context in which the return happens. Nothing to change then.",
+      "parentUuid": "79342524_9f4e6f73",
+      "revId": "a30e6b308448be1e40efe1eb6d71554dd7ec16ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf64e3e_a6ce1e58",
