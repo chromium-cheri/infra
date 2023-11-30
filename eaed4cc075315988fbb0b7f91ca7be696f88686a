@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aef639_6c5db8f0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T00:34:19Z",
+      "side": 1,
+      "message": "By using the segment proto from LUCI Analysis, in the future, if we extend the segment proto to add more fields (in bigquery), SoM may be broken due to the missing fields.\n\nWDTY about just query for the fields we need, and create a separate struct to capture the segment - instead of using the one from \"go.chromium.org/luci/analysis/proto/bq\"?",
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69397a7_d855805c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T00:34:19Z",
+      "side": 1,
+      "message": "Is it using integer division or float division?",
+      "range": {
+        "startLine": 401,
+        "startChar": 171,
+        "endLine": 401,
+        "endChar": 175
+      },
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9434aa_c87c97a4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T00:34:19Z",
+      "side": 1,
+      "message": "Note that in change point analysis, both the lower and the upper bound are inclusive.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_variant_branch_row.proto;l\u003d98?q\u003dstart_position_lower_bound_99th\n\nSo I think we should -1 here?",
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
