@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf64e3e_a6ce1e58",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-30T18:48:22Z",
+      "side": 1,
+      "message": "I think we want to maintain the property that we don\u0027t execute anything in the coordinator mode, since \"go env\" itself may have been changed, so this should continue to be done in testRunner.Run (and in allRunner.Run).",
+      "revId": "a30e6b308448be1e40efe1eb6d71554dd7ec16ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
