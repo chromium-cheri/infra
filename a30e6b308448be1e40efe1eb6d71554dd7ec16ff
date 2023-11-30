@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695f945d_63930dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-30T18:56:51Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "a30e6b308448be1e40efe1eb6d71554dd7ec16ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e77a9b_652c153a",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-11-30T18:56:51Z",
+      "side": 1,
+      "message": "I think it would be better to always run \u0027go env\u0027, not just when something fails. In most cases people will ignore it—it won\u0027t take up much space in the UI because it\u0027ll be collapsed by default. But when trying to understand why something happened (or didn\u0027t happen), it seems helpful to have it available.",
+      "revId": "a30e6b308448be1e40efe1eb6d71554dd7ec16ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf64e3e_a6ce1e58",
