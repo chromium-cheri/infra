@@ -8,11 +8,13 @@ import (
 	"log"
 	"math"
 	"os"
+	"sort"
 
 	"golang.org/x/crypto/ssh"
 
 	cmd_common "infra/cros/cmd/common_lib/common"
 	"infra/cros/satlab/common/site"
+	pb "infra/cros/satlab/satlabrpcserver/proto"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
 )
 
@@ -54,4 +56,45 @@ func AddLoggingContext(ctx context.Context) context.Context {
 		`%{message}`
 	logCfg := cmd_common.LoggerConfig{Out: logFile, Format: format}
 	return logCfg.Use(ctx)
+}
+
+// getPriority get the DUT priority
+func getPriority(d *pb.Dut) int {
+	if d.Hostname == "" && d.IsConnected && d.ServoSerial != constants.ServoNotDetected {
+		return 0
+	} else if d.Hostname != "" && d.IsConnected {
+		return 1
+	} else if d.Hostname != "" && !d.IsConnected {
+		return 2
+	} else if d.ServoSerial == constants.ServoNotDetected {
+		return 3
+	} else {
+		return 4
+	}
+}
+
+// SortDUTs sort the list of DUTs. If the priority is the same.
+// We compare the IP address.
+//
+// The order is following
+// 1. unenrolled DUTs that connected.
+// 2. enrolled DUTs that connected.
+// 3. enrolled DUTs that are not connected.
+// 4. DUTs with servo connectivity issues.
+// 5. DUTs with connection issues. (not pingable and no test image)
+func SortDUTs(in []*pb.Dut) []*pb.Dut {
+	out := make([]*pb.Dut, len(in))
+	copy(out, in)
+
+	sort.SliceStable(out, func(i, j int) bool {
+		pi := getPriority(out[i])
+		pj := getPriority(out[j])
+		if pi == pj {
+			return out[i].Address < out[j].Address
+		} else {
+			return pi < pj
+		}
+	})
+
+	return out
 }
