@@ -16,6 +16,24 @@
       "message": "Does this mean we lose the package immediately? If not LGTM.",
       "revId": "9bfa56d37ae6059e9285690ffc008ced938eeeff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243792c5_fdc87b11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-11-30T00:48:20Z",
+      "side": 1,
+      "message": "No. It only means nobody can use this yaml file to upload the cipd package anymore which nobody is doing that today. The cipd package instances won\u0027t be deleted unless we explicitly delete that.",
+      "parentUuid": "b4441262_261fbeb2",
+      "revId": "9bfa56d37ae6059e9285690ffc008ced938eeeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
