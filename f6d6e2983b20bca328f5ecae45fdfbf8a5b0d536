@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e8bf80_daa9a307",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec/build-support/setup-hook.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-11-30T01:05:20Z",
+      "side": 1,
+      "message": "It seems like we are varying the terminology for this phase across the different locations -- some places it is called \"verify\", some places it is called \"test\", and here it is called \"check\". What do you think about consistently using \"verify\" since that is what\u0027s already in the proto?",
+      "revId": "f6d6e2983b20bca328f5ecae45fdfbf8a5b0d536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
