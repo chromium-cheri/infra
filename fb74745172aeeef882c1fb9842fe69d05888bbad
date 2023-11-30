@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "657d5af2_af6b663b",
+        "filename": "build/packages/vpython-nobundle.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-11-30T21:31:28Z",
+      "side": 0,
+      "message": "Ah... This is a list of platform that do not have **cpython** package. This packages is present only on these platforms: https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/cpython3 https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/cpython\n\nSo linux-riscv64 should stay here and instead linux-riscv64 should be removed from vpython.yaml (and same for vpython3.yaml). \n\nI believe it means your linux RISCV64 bots should have functioning python in PATH of sufficient version.",
+      "parentUuid": "3d782ab9_b7a0b155",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "fb74745172aeeef882c1fb9842fe69d05888bbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74972a05_fee4cb5a",
         "filename": "build/packages/vpython3-nobundle.yaml",
         "patchSetId": 6
