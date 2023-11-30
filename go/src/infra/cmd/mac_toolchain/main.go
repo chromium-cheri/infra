@@ -9,6 +9,7 @@ import (
 	"flag"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
@@ -51,6 +52,9 @@ const IosPackageName = "ios"
 
 // Maximum number of days to keep an iOS runtime within Xcode since last used
 const MaxIOSRuntimeKeepDays = "14"
+
+// Maximum number of days to keep an iOS runtime within Xcode since last used
+const MaxXcodeLaunchWaitTime = 5 * time.Minute
 
 // KindType is the type for enum values for the -kind argument.
 type KindType string
