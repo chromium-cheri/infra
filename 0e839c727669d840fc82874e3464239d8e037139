@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60bcd517_778cc3ec",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/bucket_services/bucket_services_impl.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-11-30T00:16:20Z",
+      "side": 1,
+      "message": "The issue is that the URL we return in Moblab is the parent folder.\n\nIf we use the URL template provided by Moblab, we will need to make some modifications to it as the URL is unable to access the file\u0027s details.",
+      "parentUuid": "e5eb9e7b_590d90b2",
+      "revId": "0e839c727669d840fc82874e3464239d8e037139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7206717e_a41aeee2",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/utils/constants/constants.go",
         "patchSetId": 8
