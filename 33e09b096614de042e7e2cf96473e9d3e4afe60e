@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967f644f_095b8544",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T03:39:43Z",
+      "side": 1,
+      "message": "nits: Perhaps\n```\nisCurFailDeterministic :\u003d (curSegment.CountUnexpectedResults.Int64 \u003d\u003d curSegment.CountTotalResults.Int64)\n```\n\nSimilarly:\n```\nisPrevPassDeterministic :\u003d (prevSegment.CountUnexpectedResults.Int64 \u003d\u003d 0)\n```\n\nIs easier to read?",
+      "range": {
+        "startLine": 420,
+        "startChar": 31,
+        "endLine": 420,
+        "endChar": 128
+      },
+      "revId": "33e09b096614de042e7e2cf96473e9d3e4afe60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
