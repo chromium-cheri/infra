@@ -34,6 +34,24 @@
       "parentUuid": "abf64e3e_a6ce1e58",
       "revId": "a30e6b308448be1e40efe1eb6d71554dd7ec16ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f92e0fe_6bab4e69",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1568168
+      },
+      "writtenOn": "2023-11-30T18:53:26Z",
+      "side": 1,
+      "message": "Yeah, this step is going to run make.bash, so it better be okay running untrusted code.",
+      "parentUuid": "993f96f0_9599a7d5",
+      "revId": "a30e6b308448be1e40efe1eb6d71554dd7ec16ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
