@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6e768e_9e082a77",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T01:05:13Z",
+      "side": 1,
+      "message": "I meant if we extend [1] to add a new field NewField to the segment, then in the `luci-analysis.internal.test_variant_segments` table, the new field will present.\n\nWhen we queried for it [2], we will get all the fields for the segment, including the NewField, but SoM still have the old proto without the new field.\n\nI was concerned about that, but according to the documentation about iterator:\n\n```\nIf dst is pointer to a struct, each column in the schema will be matched\nwith an exported field of the struct that has the same name, ignoring case.\nUnmatched schema columns and struct fields will be ignored.```\n\nSo I think we are ok here, because unmatched fields will be ignored.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_variant_branch_row.proto;l\u003d80\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql;l\u003d101?q\u003drecent_tests_with_changepoint_analysis",
+      "parentUuid": "86b1e6fb_bef63951",
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69397a7_d855805c",
