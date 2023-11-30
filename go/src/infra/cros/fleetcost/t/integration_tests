@@ -17,9 +17,16 @@ main() {
   readonly selfdir="$(dirname -- "$0")" || die 'cannot find self dir'
   cd -- "$selfdir" || die 'cannot chdir'
 
+  source ./test_lifecycle.sh
+
+  readonly td="$(mktemp -d)" || die 'cannot make temporary directory'
+
   readonly fleetcost="../fleetcost"
+  readonly fleetcostserver="../fleetcostserver"
 
   test -f "$fleetcost" || die 'cannot find fleetcost binary'
+
+  setup
 
   "$fleetcost" ping --help
   case "$?" in
