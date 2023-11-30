@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644d0c26_da62a7a2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-11-30T01:25:20Z",
+      "side": 1,
+      "message": "No one is using staging, so I think it\u0027s ok to test it (just remember to switch back when you finished testing).",
+      "parentUuid": "f46cc2dd_def1d4c5",
+      "revId": "eaed4cc075315988fbb0b7f91ca7be696f88686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69397a7_d855805c",
