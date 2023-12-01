@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "354d532d_8b621784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-12-01T23:30:59Z",
+      "side": 1,
+      "message": "Thought about if this is certainly backwards and forwards compat?",
+      "revId": "90865109fbec55eeac08e19e124f62fef22abbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9cb0aa94_6a87d0b8",
         "filename": "go/src/infra/cros/internal/pointless/build_checker.go",
         "patchSetId": 2
