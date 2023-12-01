@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f400072_a9bb299d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-01T17:36:57Z",
+      "side": 1,
+      "message": "Thanks. I hope we won\u0027t need it many more times, but if/when we do, it will be extremely useful.",
+      "revId": "00c3413618597d876108a4e76a4495ff702e1d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880d201c_db46266a",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-01T17:36:57Z",
+      "side": 1,
+      "message": "Have you considered if it\u0027d work better to switch to %q or maybe %+q over %v (i.e., %s for strings) above? That would help us spot unusual or non-printable characters, or likely have an easier time being confident they\u0027re absent.\n\n(Also, VersionFile will be multiple lines for releases and %q/%+q would keep it as a single line, though it being only 2 lines isn\u0027t a big deal.)",
+      "revId": "00c3413618597d876108a4e76a4495ff702e1d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
