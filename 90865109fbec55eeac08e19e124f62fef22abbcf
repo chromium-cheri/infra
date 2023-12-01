@@ -63,6 +63,30 @@
       },
       "revId": "90865109fbec55eeac08e19e124f62fef22abbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364e8ab1_7363d5c4",
+        "filename": "go/src/infra/cros/internal/pointless/build_checker_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2023-12-01T23:40:06Z",
+      "side": 1,
+      "message": "Hmm, yeah, probably. I blindly made the Tricium warning go away, but you\u0027re right we prolly ought to have acted on `err`. I\u0027ll switch it to do that.",
+      "parentUuid": "02f78716_cc1d1116",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 17
+      },
+      "revId": "90865109fbec55eeac08e19e124f62fef22abbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
