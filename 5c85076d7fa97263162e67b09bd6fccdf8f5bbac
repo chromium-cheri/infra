@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adfd4b6_bcbfe744",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-12-01T01:22:08Z",
+      "side": 1,
+      "message": "Why it\u0027s hardcoded to localhost?",
+      "revId": "5c85076d7fa97263162e67b09bd6fccdf8f5bbac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
