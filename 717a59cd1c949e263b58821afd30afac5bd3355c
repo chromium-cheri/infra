@@ -16,6 +16,24 @@
       "message": "why is err being ignored? fields would be nil and you then try to access fields[StepKey]",
       "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19dac70_299690a6",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-12-01T07:53:02Z",
+      "side": 1,
+      "message": "The idea is to check the `StepKey` in the fields, If it passes failed, it will return a nil (empty map in Golang). If it passes successfully, it will return some data.",
+      "parentUuid": "a35eb1c6_fdfda89d",
+      "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
