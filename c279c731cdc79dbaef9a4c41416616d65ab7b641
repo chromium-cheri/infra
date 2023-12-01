@@ -45,6 +45,30 @@
       },
       "revId": "c279c731cdc79dbaef9a4c41416616d65ab7b641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f435db_d4c554ea",
+        "filename": "go/src/infra/tools/dirmd/proto/component_def.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-01T06:23:12Z",
+      "side": 1,
+      "message": "It\u0027s to be compatible with the internal google3 textproto: https://source.corp.google.com/piper///depot/google3/java/com/google/devtools/buganizer/tools/ingestion/config/specs/chromium_prod_component_mappings.textproto",
+      "parentUuid": "229b42c2_1ce9e7e2",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "c279c731cdc79dbaef9a4c41416616d65ab7b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
