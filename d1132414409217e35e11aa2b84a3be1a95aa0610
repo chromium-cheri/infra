@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a334b12_9f2e04c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-01T22:55:39Z",
+      "side": 1,
+      "message": "This breaks `make build`, see https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/28909/overview\n\nLooks like some commas are missing, I don\u0027t know why \u0027make build\u0027 is so pedantic.",
+      "revId": "d1132414409217e35e11aa2b84a3be1a95aa0610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
