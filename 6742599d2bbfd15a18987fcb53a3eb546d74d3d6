@@ -33,6 +33,24 @@
       "message": "It seems you could keep the \"Log the ID and the inputs\" as one section (instead of splitting into two parts) if you move this \"Construct the final ID\" step above, if you think that\u0027d be an improvement.",
       "revId": "6742599d2bbfd15a18987fcb53a3eb546d74d3d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f928ef_f0427f33",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-01T19:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02792de4_002dfb00",
+      "revId": "6742599d2bbfd15a18987fcb53a3eb546d74d3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
