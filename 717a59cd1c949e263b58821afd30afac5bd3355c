@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35eb1c6_fdfda89d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2023-12-01T05:26:19Z",
+      "side": 1,
+      "message": "why is err being ignored? fields would be nil and you then try to access fields[StepKey]",
+      "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
