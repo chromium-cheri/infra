@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685fabd4_fb50fb10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-12-01T18:16:34Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "f7780d8af6e2acadf125e00750bf20842a264618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ceb0fb5_5abea5ae",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-12-01T18:16:34Z",
+      "side": 1,
+      "message": "Update this?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "f7780d8af6e2acadf125e00750bf20842a264618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
