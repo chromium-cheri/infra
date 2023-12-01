@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72287c35_11813cd3",
+        "filename": "go/src/infra/tools/dirmd/proto/component_def.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-01T06:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da4a695_38b1e576",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "c279c731cdc79dbaef9a4c41416616d65ab7b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "229b42c2_1ce9e7e2",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "It\u0027s to be compatible with the internal google3 textproto: https://source.corp.google.com/piper///depot/google3/java/com/google/devtools/buganizer/tools/ingestion/config/specs/chromium_prod_component_mappings.textproto",
       "parentUuid": "229b42c2_1ce9e7e2",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "c279c731cdc79dbaef9a4c41416616d65ab7b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc6b516_00f3194c",
+        "filename": "go/src/infra/tools/dirmd/proto/component_def.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-01T06:26:51Z",
+      "side": 1,
+      "message": "Also, keeping it separate from existing files likely keeps it cleaner for deprecation.",
+      "parentUuid": "00f435db_d4c554ea",
       "range": {
         "startLine": 18,
         "startChar": 2,
