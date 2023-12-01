@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ea6b10_c8aa1a98",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-01T03:34:22Z",
+      "side": 1,
+      "message": "Could you put this into the standard python docstring format? (see comments for ensure_uploaded for an example)",
+      "revId": "21186096db2ba56b930a31804d15b57218aefc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
