@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd2acca_c614ba3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-01T14:32:26Z",
+      "side": 1,
+      "message": "seems reasonable but im not confident in my knowledge of this module/blast radius- Chris, do you mind taking a look?",
+      "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0f2a0d_3d5136c4",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-01T14:32:26Z",
+      "side": 1,
+      "message": "nit `parse the fields`, please also make full sentence",
+      "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a35eb1c6_fdfda89d",
