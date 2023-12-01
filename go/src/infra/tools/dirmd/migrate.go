@@ -1,86 +1,75 @@
-// Copyright 2020 The LUCI Authors. All rights reserved.
-// Use of this source code is governed under the Apache License, Version 2.0
-// that can be found in the LICENSE file.
+// Copyright 2023 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 package dirmd
 
 import (
-	"io/ioutil"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
-	"google.golang.org/protobuf/proto"
 
 	dirmdpb "infra/tools/dirmd/proto"
 )
 
-// The file implements migrating metadata from legacy OWNERS files into
-// DIR_METADATA files.
-// TODO(crbug.com/1104246): delete this file.
+// TODO(crbug.com/1505875) - Remove this once migration is complete.
 
 var emptyMD = &dirmdpb.Metadata{}
 var emptyMonorail = &dirmdpb.Monorail{}
 
-// MigrateMetadata moves metadata from legacy OWNERS of the given directory into
-// DIR_METADATA file.
-func MigrateMetadata(dir string) error {
-	md, owners, err := ReadOwners(dir)
+// MigrateMetadata migrates Monorail Component to a Buganizer Component ID.
+func MigrateMetadata(dir string, cM map[string]int64) error {
+	md, err := ReadMetadata(dir, true)
 	if err != nil {
 		return err
 	}
-	if md == nil || proto.Equal(md, emptyMD) {
-		return nil
-	}
-	if err = writeMD(filepath.Join(dir, Filename), md); err != nil {
-		return err
-	}
-	return writeOwners(filepath.Join(dir, OwnersFilename), owners)
-}
 
-func writeMD(path string, md *dirmdpb.Metadata) error {
-	// Clear Monorail.Project field, since it's redundant for Chromium
-	// DIR_METADATA files as "chromium" is set as project on the root.
-	if md.Monorail != nil {
-		md.Monorail.Project = ""
-	}
-	if proto.Equal(md.Monorail, emptyMonorail) {
-		md.Monorail = nil
-	}
-	return ioutil.WriteFile(path, []byte(prototext.Format(md)), 0644)
-}
-
-// filterEmptyLines filters out duplicate empty lines, and empty lines at the
-// beginning and end of the file.
-func filterEmptyLines(lines []string) (filtered []string) {
-	if lines == nil {
-		return nil
-	}
-	lastLineEmpty := true
-	filtered = make([]string, 0, len(lines))
-	for _, line := range lines {
-		// Skip duplicate empty lines
-		if line == "" && lastLineEmpty {
-			continue
+	if ok := applyBuganizerID(md, cM); ok {
+		// Write the updated metadata if it has been updated with Buganizer
+		// information.
+		if err = writeMD(filepath.Join(dir, Filename), md); err != nil {
+			return err
 		}
-		lastLineEmpty = line == ""
-		filtered = append(filtered, line)
 	}
-	// Make sure there is a newline at the end of file.
-	if len(filtered) != 0 && filtered[len(filtered)-1] != "" {
-		filtered = append(filtered, "")
-	}
-	return filtered
+
+	return nil
 }
 
-func writeOwners(path string, lines []string) error {
-	// Filter empty lines from OWNERS files that might be left behind when
-	// moving metadata out.
-	lines = filterEmptyLines(lines)
-	// Remove the resulting OWNERS file if all contents were moved.
-	if len(lines) == 0 {
-		return os.Remove(path)
+// applyBuganizerID applies a Buganizer ComponentID to the metadata if the
+// Monorail component is mapped to an ID in the provided mapping.
+func applyBuganizerID(md *dirmdpb.Metadata, cM map[string]int64) bool {
+	if md == nil {
+		return false
 	}
-	return ioutil.WriteFile(path, []byte(strings.Join(lines, "\n")), 0644)
+	// Skip if DIR_METADATA already has a Buganizer component defined.
+	if md.Buganizer != nil || md.BuganizerPublic != nil {
+		return false
+	}
+	// Skip if Monorail/Component metadata undefined.
+	if md.Monorail == nil || md.Monorail.Component == "" {
+		return false
+	}
+
+	// Lower case the component
+	mC := strings.ToLower(md.Monorail.Component)
+	val, ok := cM[mC]
+	if !ok {
+		// There are a handful of Monorail components listed in DIR_METADATA
+		// that are non existent in both Monorail and the actual mapping.
+		fmt.Printf("[ERROR] %s is missing from mapping.\n", md.Monorail.Component)
+		return false
+	}
+	md.Buganizer = &dirmdpb.Buganizer{
+		ComponentId: val,
+	}
+
+	return true
+}
+
+// writeMD wries themetadata to the path.
+func writeMD(path string, md *dirmdpb.Metadata) error {
+	return os.WriteFile(path, []byte(prototext.Format(md)), 0644)
 }
