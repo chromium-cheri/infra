@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78a36af_4c5210ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer to create a new sub-command instead of changing the functionality of this existing command.\n\nSince this should be a temporary command, I\u0027m fine with copying and reusing some code from migrate - based on the current patchset, there\u0027s not much to share anyway",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a2ff1b_7ddc1bef",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "Should also check if r.migrationFilepath is absolute?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b922d83_c3a6e129",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "nit: just `cm`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69e0e9a_169fcc7e",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "I think this part could be in run() instead.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57383c4_a6470441",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "what about mixins? Will you handle them in a separate CL?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b01d153_3274a790",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "You also skip if strings.ToLower(md.Monorail.Project) !\u003d \"\" \u0026\u0026 strings.ToLower(md.Monorail.Project) !\u003d \"chromium\"",
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c9a6dd_15b8dfd1",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "nit: should this be a warning instead?",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66a0016_6d24e8cc",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-02T00:03:50Z",
+      "side": 1,
+      "message": "logging.Warningf()?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
