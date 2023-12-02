@@ -16,6 +16,23 @@
       "message": "Fix to re-land this CL.",
       "revId": "05301b276537b16f7fe94fa8f404a32ec93dff15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6e5806_223704f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-12-02T00:23:52Z",
+      "side": 1,
+      "message": "I think this CL can be closed now right?",
+      "revId": "05301b276537b16f7fe94fa8f404a32ec93dff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
