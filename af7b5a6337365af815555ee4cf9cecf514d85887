@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "878bcd9f_6e4b7574",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-03T00:05:23Z",
+      "side": 1,
+      "message": "SG. Is the concern that the existing migration command may still be used?",
+      "parentUuid": "d78a36af_4c5210ab",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a2ff1b_7ddc1bef",
         "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
         "patchSetId": 4
@@ -106,6 +130,30 @@
       "writtenOn": "2023-12-02T00:03:50Z",
       "side": 1,
       "message": "what about mixins? Will you handle them in a separate CL?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fda884_92b93d8a",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-03T00:05:23Z",
+      "side": 1,
+      "message": "Good catch. Do you think it\u0027s safe to assume that mixin metadata are defined under COMMON_METADATA, or do you think I\u0027ll have to read and parse if mixin is defined and update that mixin file?",
+      "parentUuid": "d57383c4_a6470441",
       "range": {
         "startLine": 43,
         "startChar": 5,
