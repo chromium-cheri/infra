@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ebb815_6521ccf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-04T19:54:14Z",
+      "side": 1,
+      "message": "is this cl full code or proxy configs will come later? (context: i do not see place where we set a new config)",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "0bb5c2e3ecc6710214988e0e292688d2cefa15e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5354e170_20958c03",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-04T19:54:14Z",
+      "side": 1,
+      "message": "please return error from dial. maybe also print with details as we do not expect failure here.",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "0bb5c2e3ecc6710214988e0e292688d2cefa15e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86204825_fdaf59d7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-04T19:54:14Z",
+      "side": 1,
+      "message": "please description for the fields. What for we use this configs.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "0bb5c2e3ecc6710214988e0e292688d2cefa15e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ed424c_c6b1c2a6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-04T19:54:14Z",
+      "side": 1,
+      "message": "please pass `c.tlsConfig` to create provider with only used name changed.",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "0bb5c2e3ecc6710214988e0e292688d2cefa15e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
