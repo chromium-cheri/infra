@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc3e390_3645991c",
+        "filename": "docker/fleet_systems/puppet/7.20.0.Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-12-04T22:48:31Z",
+      "side": 1,
+      "message": "Break each `\u0026\u0026` into its own `RUN` line? That\u0027d make it more readable",
+      "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
