@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0f3b75_c9988c0c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-04T03:28:24Z",
+      "side": 1,
+      "message": "```suggestion\n\tt.Run(\"failure_missing_targets\", func(t *testing.T) {\n```",
+      "range": {
+        "startLine": 246,
+        "startChar": 16,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "0d601ff17551d628e21d985ad14510f49a51a3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f33bee4_1ddd7f6e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_gn_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-04T03:28:24Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t// mark deprecated.stamp failed to simulate missing last failed targets in next build.\n```",
+      "range": {
+        "startLine": 266,
+        "startChar": 5,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "revId": "0d601ff17551d628e21d985ad14510f49a51a3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8b2b16_9581f50a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-04T03:28:24Z",
+      "side": 1,
+      "message": "What message would be displayed? Would it be actionable to users?",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 140
+      },
+      "revId": "0d601ff17551d628e21d985ad14510f49a51a3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36525c9d_14e287d9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-04T03:28:24Z",
+      "side": 1,
+      "message": "Probably this isn\u0027t necessary anymore. But not sure.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 0
+      },
+      "revId": "0d601ff17551d628e21d985ad14510f49a51a3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
