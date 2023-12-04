@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27cd4ca1_8e039b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dc9817_e92eef17",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "Maybe substitute raw with \"intermediate\"?",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c460c18_d88c197e",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "Let\u0027s add project to this to match LUCI\u0027s builder ID definition.",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc69af04_2f269a33",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "```suggestion\n\tbuilderRows :\u003d make(map[string]Row)\n```",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cca689_1bb6f4c7",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "Let\u0027s replace 1/5 with the named constants.",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c64e7db_12d510cf",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tbuilder, ok :\u003d builders[builderID]\n\t\tif !ok {\n\t\t\t// As rows are sorted by date in descending order, this row represents the most recent date\n\t\t\tbuilder \u003d row\n\t\t}\n\t\tif row.HealthScore \u003e\u003d 1 \u0026\u0026 row.HealthScore \u003c\u003d 5 {\n\t\t\tunhealthyDays[builderID] +\u003d 1\n\t\t} else if row.HealthScore \u003e\u003d 6 \u0026\u0026 row.HealthScore \u003c\u003d 10 {\n\t\t\thealthyDays[builderID] +\u003d 1\n\t\t}\n\t\tif bucketSpecs, ok :\u003d srcConfig.BucketSpecs[row.Bucket]; !ok {\n\t\t\tcontinue\n\t\t} else if _, ok :\u003d bucketSpecs[row.Builder]; !ok {\n\t\t\tcontinue\n\t\t} else {\n\t\t\t// TODO: read the period in the builder spec\n\t\t\tvar period \u003d 7\n\n\t\t\tdiffDate :\u003d civil.DateOf(input.Date.AsTime().UTC()).DaysSince(row.Date)\n\t\t\tif diffDate \u003e period {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tbuilder.HealthScore \u003d max(builder.HealthScore, row.HealthScore)\n\t\t\tbuilders[builderID] \u003d builder\n\t\t}\n\t}\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 2
+      },
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31540144_5f12b9b9",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "Just want to point out that if there\u0027s a new builder and let\u0027s say it\u0027s only run for one day, this logic could make it unhealthy/low value on day 1, since we don\u0027t require N days of data. I\u0027m debating whether this is good in my head, but leaning towards it\u0027s fine. I kind of like it this way -- instant feedback. WDYT?",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2745adbb_b4695c3c",
+        "filename": "go/src/infra/cr_builder_health/generate_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "This one would be considered \"slightly unhealthy\", right?",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170a6894_2681ba78",
+        "filename": "go/src/infra/cr_builder_health/generate_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-04T21:53:41Z",
+      "side": 1,
+      "message": "Let\u0027s replace 5 with a named constant.",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
