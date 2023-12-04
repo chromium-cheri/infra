@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850eb33e_3f03d9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-04T23:19:50Z",
+      "side": 1,
+      "message": "one comment; the rest of the CL LGTM",
+      "revId": "669f1a13cde0e0c1b93c21247132b702c351e1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cba3e7_d123cb23",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-04T23:19:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure I\u0027m a big fan of this, but I\u0027m willing to try it out.\n\nI think my biggest hang-up is the fact that the configuration can specify the installation directory, which may inadvertently conflict. otherwise I\u0027m on-board with a CIPD path + version.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 72
+      },
+      "revId": "669f1a13cde0e0c1b93c21247132b702c351e1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
