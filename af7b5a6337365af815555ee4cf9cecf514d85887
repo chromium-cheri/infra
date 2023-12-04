@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f224e87_1e70c4d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-04T19:32:32Z",
+      "side": 1,
+      "message": "Yes - I think maybe that doesn\u0027t really happen, but just in case",
+      "parentUuid": "878bcd9f_6e4b7574",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a2ff1b_7ddc1bef",
         "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
         "patchSetId": 4
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "Good catch. Do you think it\u0027s safe to assume that mixin metadata are defined under COMMON_METADATA, or do you think I\u0027ll have to read and parse if mixin is defined and update that mixin file?",
       "parentUuid": "d57383c4_a6470441",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f63827_0833a9ca",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-12-04T19:32:32Z",
+      "side": 1,
+      "message": "The latter.",
+      "parentUuid": "53fda884_92b93d8a",
       "range": {
         "startLine": 43,
         "startChar": 5,
