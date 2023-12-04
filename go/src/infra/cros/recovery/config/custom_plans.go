@@ -46,6 +46,25 @@ func ReserveDutConfig() *Configuration {
 	}
 }
 
+// UpdateCellularConfig launches a cellular repair and queries the hardware labels from the DUT.
+func UpdateCellularConfig() *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanCrOS: {
+				CriticalActions: []string{
+					"Audit cellular",
+					"Update cellular modem labels",
+					"Update cellular sim labels",
+				},
+				Actions: crosRepairActions(),
+			},
+		},
+	}
+}
+
 // RestoreHWIDFromInventoryConfig reads the configuration from the inventory.
 func RestoreHWIDFromInventoryConfig() *Configuration {
 	return &Configuration{
