@@ -52,6 +52,24 @@
       "parentUuid": "6e76d18f_3e16d0f2",
       "revId": "3d3cd574f829f4f069d678d1bf82ec0506db693f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db9820e_ed072a36",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsContext.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2023-12-04T20:05:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf943ef9_67b31327",
+      "revId": "3d3cd574f829f4f069d678d1bf82ec0506db693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
