@@ -22,6 +22,30 @@
       },
       "revId": "049b3a2100ae8d4f6eb0ebf6f54fa51a56cb2c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da5acdc_03f93c06",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-04T03:07:23Z",
+      "side": 0,
+      "message": "yeah.\n\nit reset nopt.checkFailedTargets to false, and continue.\nso next iteration will remove the file below.\n\n(rather than read failure of failedTarget in `if nopts.checkFailedTargets`)",
+      "parentUuid": "5fca80fc_864f604f",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 32
+      },
+      "revId": "049b3a2100ae8d4f6eb0ebf6f54fa51a56cb2c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
