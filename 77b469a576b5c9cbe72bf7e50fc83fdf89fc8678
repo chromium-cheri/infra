@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbe35d0_e421abe5",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2023-12-05T16:51:52Z",
+      "side": 0,
+      "message": "To clarify, this won\u0027t remove 3.0.0 from CIPD, right? Want to make sure I don\u0027t break existing vpython specs.",
+      "range": {
+        "startLine": 2181,
+        "startChar": 34,
+        "endLine": 2181,
+        "endChar": 39
+      },
+      "revId": "77b469a576b5c9cbe72bf7e50fc83fdf89fc8678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
