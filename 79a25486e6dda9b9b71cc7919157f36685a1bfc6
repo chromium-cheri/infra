@@ -22,6 +22,30 @@
       },
       "revId": "79a25486e6dda9b9b71cc7919157f36685a1bfc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32094a40_e32a3722",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-05T22:01:19Z",
+      "side": 1,
+      "message": "Note that if so, you can just update your tests to call that validate function and leave the tests to call GetAbsoluteCoverageDataOneYear for a E2E-like test.",
+      "parentUuid": "3d6df049_0aeb63d7",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 2
+      },
+      "revId": "79a25486e6dda9b9b71cc7919157f36685a1bfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
