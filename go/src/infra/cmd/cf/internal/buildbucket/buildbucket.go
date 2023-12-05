@@ -1,0 +1,379 @@
+// Copyright 2021 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package buildbucket provides a Buildbucket client with helper methods for
+// interacting with builds.
+package buildbucket
+
+import (
+	"context"
+	"fmt"
+	"infra/cmdsupport/cmdlib"
+	"strings"
+	"time"
+
+	"go.chromium.org/chromiumos/platform/dev-util/src/chromiumos/ctp/site"
+	"go.chromium.org/luci/auth/client/authcli"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/grpc"
+)
+
+const (
+	UserAgentTagKey    = "user_agent"
+	CrosfleetUserAgent = "crosfleet"
+)
+
+// BuildsClient is a subset of buildbucketpb.BuildsClient providing a smaller surface area for unit tests
+type BuildsClient interface {
+	GetBuild(context.Context, *buildbucketpb.GetBuildRequest, ...grpc.CallOption) (*buildbucketpb.Build, error)
+	ScheduleBuild(context.Context, *buildbucketpb.ScheduleBuildRequest, ...grpc.CallOption) (*buildbucketpb.Build, error)
+	SearchBuilds(ctx context.Context, in *buildbucketpb.SearchBuildsRequest, opts ...grpc.CallOption) (*buildbucketpb.SearchBuildsResponse, error)
+	CancelBuild(ctx context.Context, in *buildbucketpb.CancelBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error)
+}
+
+type Client struct {
+	client    BuildsClient
+	builderID *buildbucketpb.BuilderID
+}
+
+// NewClient returns a new client to interact with Buildbucket builds from the
+// given builder.
+func NewClient(ctx context.Context, builder *buildbucketpb.BuilderID, bbService string, authFlags authcli.Flags) (*Client, error) {
+	httpClient, err := cmdlib.NewHTTPClient(ctx, &authFlags)
+	if err != nil {
+		return nil, err
+	}
+
+	prpcClient := &prpc.Client{
+		C:       httpClient,
+		Host:    bbService,
+		Options: site.DefaultPRPCOptions,
+	}
+
+	return &Client{
+		client:    buildbucketpb.NewBuildsPRPCClient(prpcClient),
+		builderID: builder,
+	}, nil
+}
+
+// GetBuildsClient returns a builds client associated with the Client.
+func (c *Client) GetBuildsClient() BuildsClient {
+	return c.client
+}
+
+// GetBuilderId returns a builder ID associated with the Client.
+func (c *Client) GetBuilderID() *buildbucketpb.BuilderID {
+	return c.builderID
+}
+
+// NewClientForTesting returns a new client with only the builderID configured.
+func NewClientForTesting(builder *buildbucketpb.BuilderID) *Client {
+	return &Client{builderID: builder}
+}
+
+// WaitForBuildStart polls Buildbucket to check the status of the build with
+// the given ID, and returns the build once it has started the given step.
+// If the build has a status other than scheduled/started, both the build and
+// a printable error message are returned.
+func (c *Client) WaitForBuildStepStart(ctx context.Context, id int64, stepName string) (*buildbucketpb.Build, error) {
+	stepStarted := false
+	for {
+		build, err := c.GetBuild(ctx, id)
+		if err != nil {
+			return nil, err
+		}
+		switch s := build.Status; s {
+		case buildbucketpb.Status_SCHEDULED:
+			time.Sleep(10 * time.Second)
+		case buildbucketpb.Status_STARTED:
+			// For the purposes of this function, it is sufficient just to check
+			// that the step exists (i.e. the build has reached and started the
+			// step), and ignore the step's current status, since we already
+			// confirmed the build has the overall healthy status "started".
+			if containsStep(build.GetSteps(), stepName) {
+				// Use the stepStarted var to add one more polling interval
+				// to rule out edge cases where the step has started starts and
+				// is briefly green for <10 seconds before quickly failing.
+				if stepStarted {
+					return build, nil
+				}
+				stepStarted = true
+			}
+			time.Sleep(10 * time.Second)
+		default:
+			statusString := buildbucketpb.Status_name[int32(s)]
+			buildSummary := ""
+			if build.SummaryMarkdown != "" {
+				buildSummary = fmt.Sprintf("Build summary: %s", build.SummaryMarkdown)
+			}
+			return build, fmt.Errorf(`build finished in unexpected state %s
+%s
+For more details, please visit the build page at %s`, statusString, buildSummary, c.BuildURL(build.Id))
+		}
+	}
+}
+
+// getAllBuilds performs a SearchBuilds call with the given SearchBuildsRequest,
+// and returns all the builds that were found. For searches that return many
+// builds, this function avoids having to deal with search pagination logic.
+// This function only searches builds from the Client's builder.
+func (c *Client) getAllBuilds(ctx context.Context, searchBuildsRequest *buildbucketpb.SearchBuildsRequest) ([]*buildbucketpb.Build, error) {
+	// The Client is only designed to interact with builds from its builderID,
+	// so we set that builderID within this function to keep the caller's
+	// request simple.
+	searchBuildsRequest.Predicate.Builder = c.builderID
+	// Reset the PageToken to ensure we start at the beginning of the results.
+	searchBuildsRequest.PageToken = ""
+
+	var allBuilds []*buildbucketpb.Build
+	for {
+		response, err := c.client.SearchBuilds(ctx, searchBuildsRequest)
+		if err != nil {
+			return nil, err
+		}
+		allBuilds = append(allBuilds, response.Builds...)
+		if response.NextPageToken == "" {
+			break
+		}
+		searchBuildsRequest.PageToken = response.NextPageToken
+	}
+	return allBuilds, nil
+}
+
+// GetAllBuildsForUser finds returns all builds created by the given user
+// matching the given SearchBuildsRequest. This function expects the field
+// "builds.*.created_by" to be included in the field mask of the given
+// SearchBuildRequest.
+func (c *Client) GetAllBuildsByUser(ctx context.Context, user string, searchBuildsRequest *buildbucketpb.SearchBuildsRequest) ([]*buildbucketpb.Build, error) {
+	allBuilds, err := c.getAllBuilds(ctx, searchBuildsRequest)
+	if err != nil {
+		return nil, err
+	}
+	var buildsByUser []*buildbucketpb.Build
+	for _, build := range allBuilds {
+		if build.CreatedBy == fmt.Sprintf("user:%s", user) {
+			buildsByUser = append(buildsByUser, build)
+		}
+	}
+	return buildsByUser, nil
+}
+
+// GetAllBuildsWithTags returns all builds with the given tags matching the
+// given SearchBuildsRequest. (Technically, the SearchBuildsRequest could
+// include tags in the form []*buildbucketpb.StringPair; this function simply
+// allows passing tags in the simpler map[string]string form.)
+func (c *Client) GetAllBuildsWithTags(ctx context.Context, tags map[string]string, searchBuildsRequest *buildbucketpb.SearchBuildsRequest) ([]*buildbucketpb.Build, error) {
+	// Convert tags to []*buildbucketpb.StringPair and add to search request.
+	searchPredicate := searchBuildsRequest.Predicate
+	if searchPredicate == nil {
+		searchPredicate = &buildbucketpb.BuildPredicate{}
+	}
+	searchPredicate.Tags = bbTags(tags)
+
+	return c.getAllBuilds(ctx, searchBuildsRequest)
+}
+
+// AnyIncompleteBuildsWithTags returns a bool indicating whether there are any
+// scheduled or started builds matching the given tags. If any builds are found,
+// the first ID is returned.
+func (c *Client) AnyIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) (bool, int64, error) {
+	// Search for started builds first.
+	builds, err := c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+		Predicate: &buildbucketpb.BuildPredicate{
+			Status: buildbucketpb.Status_STARTED,
+		},
+	})
+	// If no started builds are found, search for scheduled ones.
+	if err == nil && len(builds) == 0 {
+		builds, err = c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+			Predicate: &buildbucketpb.BuildPredicate{
+				Status: buildbucketpb.Status_SCHEDULED,
+			},
+		})
+	}
+	if err != nil {
+		return false, 0, err
+	}
+	if len(builds) > 0 {
+		return true, builds[0].Id, nil
+	}
+	return false, 0, nil
+}
+
+// GetIncompleteBuildsWithTags returns any scheduled or started builds matching
+// the given tags.
+func (c *Client) GetIncompleteBuildsWithTags(ctx context.Context, tags map[string]string) ([]*buildbucketpb.Build, error) {
+	var builds []*buildbucketpb.Build
+	fieldsMask := &field_mask.FieldMask{Paths: []string{
+		"builds.*.id",
+		"builds.*.status",
+		"builds.*.input",
+	}}
+	startedBuilds, err := c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+		Predicate: &buildbucketpb.BuildPredicate{
+			Status: buildbucketpb.Status_STARTED,
+		},
+		Fields: fieldsMask,
+	})
+	if err != nil {
+		return nil, err
+	}
+	if startedBuilds != nil {
+		builds = append(builds, startedBuilds...)
+	}
+	scheduledBuilds, err := c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+		Predicate: &buildbucketpb.BuildPredicate{
+			Status: buildbucketpb.Status_SCHEDULED,
+		},
+		Fields: fieldsMask,
+	})
+	if err != nil {
+		return nil, err
+	}
+	if scheduledBuilds != nil {
+		builds = append(builds, scheduledBuilds...)
+	}
+	return builds, nil
+}
+
+// GetBuild gets a Buildbucket build by ID, with the given build fields
+// populated. If no fields are given, all fields will be populated.
+func (c *Client) GetBuild(ctx context.Context, ID int64, fields ...string) (*buildbucketpb.Build, error) {
+	if len(fields) == 0 {
+		fields = []string{"*"}
+	}
+	request := &buildbucketpb.GetBuildRequest{
+		Id:     ID,
+		Fields: &field_mask.FieldMask{Paths: fields},
+	}
+	build, err := c.client.GetBuild(ctx, request)
+	if err != nil {
+		return nil, errors.Annotate(err, "get build").Err()
+	}
+	return build, nil
+}
+
+// GetLatestGreenBuild gets the latest green build for the client's builder.
+// To optimize runtime, this call is only configured to populate the build's ID
+// and output properties. More fields can be added to the field mask if needed.
+func (c *Client) GetLatestGreenBuild(ctx context.Context) (*buildbucketpb.Build, error) {
+	searchBuildsRequest := &buildbucketpb.SearchBuildsRequest{
+		Predicate: &buildbucketpb.BuildPredicate{
+			Builder: c.builderID,
+			Status:  buildbucketpb.Status_SUCCESS,
+			Tags: []*buildbucketpb.StringPair{
+				{Key: "relevance", Value: "relevant"},
+			},
+		},
+		Fields: &field_mask.FieldMask{Paths: []string{
+			"builds.*.id",
+			"builds.*.output.properties",
+		}},
+	}
+	// Avoid the getAllBuilds function since it scrolls through all pages of
+	// the search result, and we only want the most recent build.
+	response, err := c.client.SearchBuilds(ctx, searchBuildsRequest)
+	if err != nil {
+		return nil, err
+	}
+	if len(response.Builds) == 0 {
+		return nil, fmt.Errorf("no green builds found for builder %s", c.builderID.Builder)
+	}
+	return response.Builds[0], nil
+}
+
+// BuildURL constructs the URL for the LUCI page of the build (of the client's
+// builder) with the given ID.
+func (c *Client) BuildURL(ID int64) string {
+	return fmt.Sprintf(
+		"https://ci.chromium.org/ui/p/%s/builders/%s/%s/b%d",
+		c.builderID.Project, c.builderID.Bucket, c.builderID.Builder, ID)
+}
+
+// bbDims converts the given map[string]string of bot dimensions to the
+// required []*buildbucketpb.RequestedDimension type for Buildbucket requests.
+func bbDims(dims map[string]string) []*buildbucketpb.RequestedDimension {
+	var bbDimList []*buildbucketpb.RequestedDimension
+	for key, val := range dims {
+		bbDimList = append(bbDimList, &buildbucketpb.RequestedDimension{
+			Key:   strings.Trim(key, " "),
+			Value: strings.Trim(val, " "),
+		})
+	}
+	return bbDimList
+}
+
+// bbTags converts the given map[string]string of Buildbucket tags to the
+// required []*buildbucketpb.StringPair type for Buildbucket requests.
+func bbTags(tags map[string]string) []*buildbucketpb.StringPair {
+	var bbTagList []*buildbucketpb.StringPair
+	for key, val := range tags {
+		bbTagList = append(bbTagList, &buildbucketpb.StringPair{
+			Key:   strings.Trim(key, " "),
+			Value: strings.Trim(val, " "),
+		})
+	}
+	return bbTagList
+}
+
+// FindDimValInRequestedDims finds the given dimension value in the build's
+// requested dimensions, which are of type []*buildbucketpb.RequestedDimension.
+//
+// Since the dimensions looped through are not of type
+// []*buildbucketpb.StringPair, some duplicate code is unfortunately required.
+func FindDimValInRequestedDims(dim string, build *buildbucketpb.Build) string {
+	requestedDims := build.GetInfra().GetBuildbucket().GetRequestedDimensions()
+	for _, d := range requestedDims {
+		if d.GetKey() == dim {
+			return d.GetValue()
+		}
+	}
+	return ""
+}
+
+// FindDimValInFinalDims finds the given dimension value in the build's
+// requested dimensions.
+func FindDimValInFinalDims(dim string, build *buildbucketpb.Build) string {
+	provisionedDims := build.GetInfra().GetSwarming().GetBotDimensions()
+	return findKeyValInStringPairs(dim, provisionedDims)
+}
+
+// FindTagVal finds the given tag value in the build's tags.
+func FindTagVal(tag string, build *buildbucketpb.Build) string {
+	return findKeyValInStringPairs(tag, build.Tags)
+}
+
+// findKeyValInStringPairs finds the given key's value in the given StringPairs.
+func findKeyValInStringPairs(key string, pairs []*buildbucketpb.StringPair) string {
+	for _, p := range pairs {
+		if p.GetKey() == key {
+			return p.GetValue()
+		}
+	}
+	return ""
+}
+
+// idMatch returns true if the given ID to match is found in the given ID list.
+func idMatch(idToMatch string, idList []string) bool {
+	for _, id := range idList {
+		if idToMatch == id {
+			return true
+		}
+	}
+	return false
+}
+
+// containsStep returns true if a step with the given name is found in the
+// given slice of steps.
+func containsStep(steps []*buildbucketpb.Step, stepName string) bool {
+	for _, step := range steps {
+		if step.Name == stepName {
+			return true
+		}
+	}
+	return false
+}
