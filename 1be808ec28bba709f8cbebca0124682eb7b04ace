@@ -16,6 +16,24 @@
       "message": "Break each `\u0026\u0026` into its own `RUN` line? That\u0027d make it more readable",
       "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d908b58_5771c8e5",
+        "filename": "docker/fleet_systems/puppet/7.20.0.Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-12-05T14:49:18Z",
+      "side": 1,
+      "message": "I\u0027ve seen it asked for both ways.  I prefer multiple RUNs but that is believed to take up more space because of all the intermediate layers during the build.  IDK.  Vadimsh at one point asked for a Dockerfile like this, so...\n\nI can\u0027t really find a good answer one way or another.  The verdict is to use multi-stage builds, but that\u0027s going to be kind of painful here I bet as these packages require libraries and deps all over the place and would assumingly only shave off like 20MB or so?\n\nFWIW a puppet 7.20.0 image using \u0026\u0026 and 2 RUN commands resulted in an image of 250MB.  Using 1 RUN command per statement resulted in an image of 252MB.",
+      "parentUuid": "1cc3e390_3645991c",
+      "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
