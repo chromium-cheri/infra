@@ -500,6 +500,8 @@ func (hfs *HashFS) Copy(ctx context.Context, root, src, dst string, mtime time.T
 	subdir := e.getDir()
 	if subdir != nil {
 		return fmt.Errorf("is a directory: %s", srcfname)
+	} else if e.target == "" {
+		hfs.digester.compute(ctx, srcfname, e)
 	}
 	lready := make(chan bool, 1)
 	lready <- true
@@ -879,6 +881,11 @@ type noDataSource struct{}
 
 func (noDataSource) Source(d digest.Digest, fname string) digest.Source {
 	return noSource{fname}
+}
+
+// NeedFlush reports fname need to flush based on OutputLocal option.
+func (hfs *HashFS) NeedFlush(ctx context.Context, execRoot, fname string) bool {
+	return hfs.opt.OutputLocal(ctx, filepath.ToSlash(filepath.Join(execRoot, fname)))
 }
 
 // Flush flushes cached information for files under execRoot to local disk.
