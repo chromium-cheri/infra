@@ -87,6 +87,30 @@
       },
       "revId": "1fdb4d1e2d2e88b611db1ce43ce177a201e59abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196db46b_b138bf7d",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-05T01:40:39Z",
+      "side": 1,
+      "message": "So SummaryCoverageData is the name of the datastore entity we use in the API. The data property of that entity gives us absolute cov numbers for the path/component in question.\n\nGetAbsoluteCoverageOverTimeRequest could be an alternative sounds more explanatory to me.",
+      "parentUuid": "6f87753f_9dab0600",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "1fdb4d1e2d2e88b611db1ce43ce177a201e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
