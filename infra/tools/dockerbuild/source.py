@@ -247,8 +247,7 @@ class Repository(object):
     # Single file.
     dest = os.path.join(dest_dir, os.path.basename(package_file))
     util.LOGGER.debug('Installing source from [%s] => [%s]', package_file, dest)
-    with concurrency.PROCESS_SPAWN_LOCK.shared():
-      shutil.copyfile(package_file_path, dest)
+    shutil.copyfile(package_file_path, dest)
     return dest
 
   def _create_cipd_package(self, package, src, package_path):
@@ -259,19 +258,16 @@ class Repository(object):
 
       path = os.path.join(download_dir, 'file')
       util.LOGGER.debug('Downloading source to: [%s]', path)
-      with concurrency.PROCESS_SPAWN_LOCK.shared():
-        with open(path, 'wb') as fd:
-          filename = self._DOWNLOAD_MAP[src.download_type](fd,
-                                                           src.download_meta)
-        # Move the downloaded "file" into the package under its download name
-        # and package it.
-        os.rename(path, os.path.join(package_dir, filename))
+      with open(path, 'wb') as fd:
+        filename = self._DOWNLOAD_MAP[src.download_type](fd, src.download_meta)
+      # Move the downloaded "file" into the package under its download name
+      # and package it.
+      os.rename(path, os.path.join(package_dir, filename))
 
       self._system.cipd.create_package(package, package_dir, package_path)
 
   def _unpack_archive(self, path, dest_dir, unpack_func, file_filter):
-    with self._system.temp_subdir(os.path.basename(
-        path)) as tdir, concurrency.PROCESS_SPAWN_LOCK.shared():
+    with self._system.temp_subdir(os.path.basename(path)) as tdir:
       unpack_func(path, tdir, file_filter)
 
       contents = os.listdir(tdir)

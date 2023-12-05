@@ -250,19 +250,14 @@ class System(object):
 
     stdout_lines = []
 
-    # Acquire an exclusive lock before running the subprocess. The lock is
-    # acquired in shared mode by threads writing files, to ensure the subprocess
-    # doesn't inherit file handles and keep them open. See the comment on
-    # PROCESS_SPAWN_LOCK for more detail.
-    with concurrency.PROCESS_SPAWN_LOCK.write():
-      # Flush any pending writes before executing. Not exactly sure, but this
-      # seems to reduce problems with shell scripts failing to execute with the
-      # error: "bash: bad interpreter: text file busy". Although it could just
-      # be that the extra time taken here reduces the chance of a race.
-      if sys.platform != 'win32':
-        subprocess.call('sync')
+    # Flush any pending writes before executing. Not exactly sure, but this
+    # seems to reduce problems with shell scripts failing to execute with the
+    # error: "bash: bad interpreter: text file busy". Although it could just
+    # be that the extra time taken here reduces the chance of a race.
+    if sys.platform != 'win32':
+      subprocess.call('sync')
 
-      proc = subprocess.Popen(args, **kwargs)
+    proc = subprocess.Popen(args, **kwargs)
 
     if kwargs['stdout'] is subprocess.PIPE:
       for stdout_line in iter(proc.stdout.readline, b""):
