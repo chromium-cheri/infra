@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbef0af_969aa466",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2023-12-05T01:30:12Z",
+      "side": 1,
+      "message": "I think we don\u0027t change year on editing a file in general, see more info in [go/copyright#the-year](http://go/copyright#the-year)",
+      "revId": "1897afdd22b09590c464807d89bfa78d360db531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
