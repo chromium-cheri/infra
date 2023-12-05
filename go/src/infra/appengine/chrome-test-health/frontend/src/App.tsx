@@ -9,7 +9,7 @@ import NavBar from './components/navbar/NavBar';
 import TestsPage from './pages/resources/TestsPage';
 import {
   ComponentContextProvider,
-  URL_ALL_COMPONENTS,
+  URL_ALL_COMPONENTS
   URL_COMPONENT,
 } from './features/components/ComponentContext';
 import { AuthContext } from './features/auth/AuthContext';
