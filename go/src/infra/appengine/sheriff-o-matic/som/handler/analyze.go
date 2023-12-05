@@ -21,9 +21,11 @@ import (
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/router"
 	"google.golang.org/appengine"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
+	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/appengine/sheriff-o-matic/som/model/gen"
@@ -208,6 +210,108 @@ func getKeyForAlert(ctx context.Context, bf *messages.BuildFailure, tree string)
 	return strings.Join(strs, model.AlertKeySeparator)
 }
 
+func attachLUCIBisectionTestAnalyses(c context.Context, failure *messages.BuildFailure, bisectionClient client.Bisection) error {
+	if failure.Reason == nil || failure.Reason.Kind() != "test" {
+		return nil
+	}
+	builder := failure.Builders[0]
+	// Bisection only support chromium and chrome.
+	if builder.Project != "chromium" && builder.Project != "chrome" {
+		return nil
+	}
+	bqFailure := failure.Reason.Raw.(*analyzer.BqFailure)
+	if len(bqFailure.Tests) == 0 {
+		return nil
+	}
+	tf := []*bisectionpb.BatchGetTestAnalysesRequest_TestFailureIdentifier{}
+	for _, t := range bqFailure.Tests {
+		// TODO(beining@): Skip non-deterministically failling tests when calling bisection RPC.
+		// Because there won't be a bisection for test that is not failing deterministically.
+		// This is an optimization to reduce the call volumn to Bisection.
+		tf = append(tf, &bisectionpb.BatchGetTestAnalysesRequest_TestFailureIdentifier{
+			TestId:      t.TestID,
+			VariantHash: t.VariantHash,
+			RefHash:     t.RefHash,
+		})
+	}
+	// Call LUCI Bisection BatchGetTestAnalyses RPC.
+	// TODO(beining@): Handle the case when there are more than 100 test failures.
+	// BatchGetTestAnalyses enfoce at most 100 test failures in one request.
+	// We need to batch the test failures and make multiple requests.
+	if len(tf) > 100 {
+		logging.Warningf(c, "%d tests failed in build %d step %v, only request bisection for the first 100 tests", len(tf), builder.LatestFailure, failure.StepAtFault.Step.Name)
+		// Truncate to ensure at most 100 test failures in the request.
+		tf = tf[:100]
+	}
+	resp, err := bisectionClient.BatchGetTestAnalyses(c, &bisectionpb.BatchGetTestAnalysesRequest{
+		Project:      builder.Project,
+		TestFailures: tf,
+		Fields:       &fieldmaskpb.FieldMask{Paths: []string{"analysis_id", "status", "culprit"}},
+	})
+	if err != nil {
+		return errors.Annotate(err, "batch get test analyses for build %d step %v", builder.LatestFailure, failure.StepAtFault.Step.Name).Err()
+	}
+	// Attach LUCI bisection results to tests.
+	testAnalyses := resp.GetTestAnalyses()
+	for k := range testAnalyses {
+		if testAnalyses[k] == nil {
+			continue
+		}
+		failure.Reason.Raw.(*analyzer.BqFailure).Tests[k].LUCIBisectionResult = &step.LUCIBisectionTestAnalysis{
+			AnalysisID: fmt.Sprint(testAnalyses[k].AnalysisId),
+			Status:     testAnalyses[k].Status.String(),
+			Culprit:    testAnalyses[k].Culprit,
+		}
+	}
+	return nil
+}
+
+func attachLUCIBisectionBuildFailureAnalyses(c context.Context, bf *messages.BuildFailure, bisectionClient client.Bisection) error {
+	stepName := bf.StepAtFault.Step.Name
+	if stepName != "compile" {
+		return nil
+	}
+	// bf.Builders exists for historical reasons, since SoM used to do autogrouping of failures
+	// of the same step name in the past.
+	// Now, it can only contain 1 builder.
+	if len(bf.Builders) == 0 {
+		return nil
+	}
+
+	builder := bf.Builders[0]
+
+	// Currently LUCI Bisection only supports "chromium"/"ci" failures
+	// Check here as we don't want to waste an RPC call.
+	if !(builder.Project == "chromium" && builder.Bucket == "ci") {
+		bf.LuciBisectionResult = &messages.LuciBisectionResult{
+			IsSupported: false,
+		}
+		return nil
+	}
+
+	bbid := builder.LatestFailure
+	res, err := bisectionClient.QueryBisectionResults(c, bbid, stepName)
+	if err != nil {
+		return errors.Annotate(err, "failed getting LUCI Bisection results for build %d", bbid).Err()
+	}
+
+	bf.LuciBisectionResult = &messages.LuciBisectionResult{
+		IsSupported: true,
+	}
+
+	if len(res.Analyses) > 0 {
+		bf.LuciBisectionResult.Analysis = res.Analyses[0]
+		bf.LuciBisectionResult.FailedBBID = strconv.FormatInt(res.Analyses[0].FirstFailedBbid, 10)
+		if len(res.Analyses[0].Culprits) > 0 {
+			logging.Infof(c, "Found LUCI Bisection culprit for build %d", bbid)
+		}
+		if res.Analyses[0].HeuristicResult != nil && res.Analyses[0].HeuristicResult.Status == bisectionpb.AnalysisStatus_FOUND {
+			logging.Infof(c, "Found LUCI Bisection heuristic result for build %d", bbid)
+		}
+	}
+	return nil
+}
+
 func attachLuciBisectionResults(c context.Context, failures []*messages.BuildFailure, bisectionClient client.Bisection) error {
 	// TODO (nqmtuan): supports queries for a list of bbids.
 	if bisectionClient == nil {
@@ -215,49 +319,11 @@ func attachLuciBisectionResults(c context.Context, failures []*messages.BuildFai
 	}
 	var errs []error
 	for _, bf := range failures {
-		stepName := bf.StepAtFault.Step.Name
-		// Currently LUCI Bisection only supports compile failures.
-		if stepName != "compile" {
-			continue
+		if err := attachLUCIBisectionBuildFailureAnalyses(c, bf, bisectionClient); err != nil {
+			errs = append(errs, err)
 		}
-		// bf.Builders exists for historical reasons, since SoM used to do autogrouping of failures
-		// of the same step name in the past.
-		// Now, it can only contain 1 builder.
-		if len(bf.Builders) == 0 {
-			continue
-		}
-
-		builder := bf.Builders[0]
-
-		// Currently LUCI Bisection only supports "chromium"/"ci" failures
-		// Check here as we don't want to waste an RPC call.
-		if !(builder.Project == "chromium" && builder.Bucket == "ci") {
-			bf.LuciBisectionResult = &messages.LuciBisectionResult{
-				IsSupported: false,
-			}
-			continue
-		}
-
-		bbid := builder.LatestFailure
-		res, err := bisectionClient.QueryBisectionResults(c, bbid, stepName)
-		if err != nil {
-			errs = append(errs, errors.Annotate(err, "failed getting LUCI Bisection results for build %d", bbid).Err())
-			continue
-		}
-
-		bf.LuciBisectionResult = &messages.LuciBisectionResult{
-			IsSupported: true,
-		}
-
-		if len(res.Analyses) > 0 {
-			bf.LuciBisectionResult.Analysis = res.Analyses[0]
-			bf.LuciBisectionResult.FailedBBID = strconv.FormatInt(res.Analyses[0].FirstFailedBbid, 10)
-			if len(res.Analyses[0].Culprits) > 0 {
-				logging.Infof(c, "Found LUCI Bisection culprit for build %d", bbid)
-			}
-			if res.Analyses[0].HeuristicResult != nil && res.Analyses[0].HeuristicResult.Status == bisectionpb.AnalysisStatus_FOUND {
-				logging.Infof(c, "Found LUCI Bisection heuristic result for build %d", bbid)
-			}
+		if err := attachLUCIBisectionTestAnalyses(c, bf, bisectionClient); err != nil {
+			errs = append(errs, err)
 		}
 	}
 	if len(errs) > 0 {
