@@ -4,12 +4,10 @@
 """Some utilities for concurrency."""
 
 from collections import deque
-import contextlib
 import logging
 import multiprocessing
 import sys
 import threading
-import time
 import traceback
 
 LOGGER = logging.getLogger('dockerbuild')
@@ -174,71 +172,3 @@ class KeyedLock():
         self.lock_dict[key] = lock = threading.Lock()
 
     return lock
-
-
-class RWLock():
-  """A simple single-writer, multi-reader lock, using a mutex and semaphore.
-
-  This is used to synchronise access to resources where the users fall into two
-  classes: reader and writer. Any number of readers can access the resource at
-  once, but none can access it while there are any writers.
-  """
-
-  def __init__(self):
-    self.read_lock = threading.Lock()
-    self.rw_semaphore = threading.Semaphore()
-    self.count = 0
-
-  @contextlib.contextmanager
-  def read(self):
-    # Increment the count, while holding the read lock.
-    with self.read_lock:
-      self.count += 1
-      # If we're the first reader, acquire the read-write semaphore. This has
-      # the effect of blocking any writers while allowing other readers.
-      if self.count == 1:
-        self.rw_semaphore.acquire()
-
-    # Critical section. Here we hold the read-write semaphore, if we're the
-    # first reader, or nothing if we're a later reader. So during this block
-    # we exclude any writers, but not any other readers.
-    yield
-
-    # Decrement the count, while holding the read lock.
-    with self.read_lock:
-      self.count -= 1
-      # If we're the last reader, release the read-write semaphore. Now writers
-      # will be able to access the resource. Here we see why this must be a
-      # semaphore, and not a mutex. If there are multiple readers that finish in
-      # a different sequence to which they started, then the final reader to
-      # finish may not be the same as the first reader to start.
-      if self.count == 0:
-        self.rw_semaphore.release()
-
-  def write(self):
-    # Writes are simple - just acquire the read-write semaphore. This will block
-    # if there are any concurrent readers or writers.
-    return self.rw_semaphore
-
-  def shared(self):
-    return self.read()
-
-  def exclusive(self):
-    return self.write()
-
-
-# This lock is used to make sure that no processes are spawned while a file is
-# open for writing. It's acquired in 'shared' mode by anything opening files,
-# and in 'exclusive' mode by System.run around spawning processes.
-#
-# On systems using `fork' to spawn new processes, the subprocess will
-# inherit any open file handles from the parent. If a process is spawned while
-# we have files open, that process will keep the file handle open much longer
-# than it should, which can cause issues with:
-#
-# * Multiple processes trying to write to the same file, which Windows seems not
-#   to like.
-# * Keeping temp files open when we're trying to delete them.
-# * Having binaries open in write mode when we try to execute them, which isn't
-#   allowed.
-PROCESS_SPAWN_LOCK = RWLock()
