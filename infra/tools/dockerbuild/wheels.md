@@ -10010,12 +10010,12 @@ wheel: <
 
 ## **uritemplate**
 
-### 3.0.0
+### 3.0.1
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/uritemplate-py2_py3"
-  version: "version:3.0.0"
+  version: "version:3.0.1"
 >
 ```
 
