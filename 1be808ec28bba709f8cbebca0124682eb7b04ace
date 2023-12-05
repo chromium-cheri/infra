@@ -34,6 +34,24 @@
       "parentUuid": "1cc3e390_3645991c",
       "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b81978_30a7075e",
+        "filename": "docker/fleet_systems/puppet/7.20.0.Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-12-05T19:22:42Z",
+      "side": 1,
+      "message": "2MB out of 250 seems like such a small cost that it\u0027s worth it to switch to multiple RUNs for readability. lgtm either way though",
+      "parentUuid": "8d908b58_5771c8e5",
+      "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
