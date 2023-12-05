@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c99beaaa_9805ab10",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-05T22:02:34Z",
+      "side": 1,
+      "message": "Sorry, what\u0027s this for?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 1
+      },
+      "revId": "8c1c2e020c444034a486f63eb2dab507c24189c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0345205c_7294eb35",
         "filename": "go/src/infra/appengine/chrome-test-health/main.go",
         "patchSetId": 2
