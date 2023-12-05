@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f951e93a_a5f74c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-05T16:32:05Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "669f1a13cde0e0c1b93c21247132b702c351e1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87cba3e7_d123cb23",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Thanks. I [commented](https://go-review.googlesource.com/c/build/+/547116/comment/92514635_6aec2a97/) on this in the other CL.",
       "parentUuid": "87cba3e7_d123cb23",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 72
+      },
+      "revId": "669f1a13cde0e0c1b93c21247132b702c351e1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b8f253_90ed5803",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-12-05T16:32:05Z",
+      "side": 1,
+      "message": "SGTM, thanks. do you mind documenting the justification?",
+      "parentUuid": "0128dfed_f1e90e5c",
       "range": {
         "startLine": 92,
         "startChar": 0,
