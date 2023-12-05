@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/gae/service/info"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
+	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/monitoring/messages"
 )
 
@@ -42,16 +43,115 @@ func (gi giMock) AccessToken(scopes ...string) (token string, expiry time.Time, 
 }
 
 type mockBisectionClient struct {
-	res *bisectionpb.QueryAnalysisResponse
+	QueryAnalysisResponse        *bisectionpb.QueryAnalysisResponse
+	BatchGetTestAnalysesResponse *bisectionpb.BatchGetTestAnalysesResponse
 }
 
 func (mbc *mockBisectionClient) QueryBisectionResults(c context.Context, bbid int64, stepName string) (*bisectionpb.QueryAnalysisResponse, error) {
-	return mbc.res, nil
+	return mbc.QueryAnalysisResponse, nil
+}
+
+func (mbc *mockBisectionClient) BatchGetTestAnalyses(c context.Context, req *bisectionpb.BatchGetTestAnalysesRequest) (*bisectionpb.BatchGetTestAnalysesResponse, error) {
+	return mbc.BatchGetTestAnalysesResponse, nil
 }
 
 func TestAttachLuciBisectionResults(t *testing.T) {
 	c := gaetesting.TestingContext()
-	Convey("not a compile failure", t, func() {
+	Convey("attachLUCIBisectionBuildFailureAnalyses", t, func() {
+		Convey("not a compile failure", func() {
+			bf := []*messages.BuildFailure{
+				{
+					Builders: []*messages.AlertedBuilder{
+						{
+							Project: "chromium",
+							Bucket:  "ci",
+						},
+					},
+					StepAtFault: &messages.BuildStep{
+						Step: &messages.Step{
+							Name: "step",
+						},
+					},
+				},
+			}
+			mockClient := &mockBisectionClient{
+				QueryAnalysisResponse: &bisectionpb.QueryAnalysisResponse{
+					Analyses: []*bisectionpb.Analysis{
+						{
+							AnalysisId: 12345,
+						},
+					},
+				},
+			}
+			err := attachLuciBisectionResults(c, bf, mockClient)
+			So(err, ShouldBeNil)
+			So(bf[0].LuciBisectionResult, ShouldBeNil)
+		})
+
+		Convey("compile failure, not chromium ci", func() {
+			bf := []*messages.BuildFailure{
+				{
+					Builders: []*messages.AlertedBuilder{
+						{
+							Project: "chromium",
+							Bucket:  "bucket",
+						},
+					},
+					StepAtFault: &messages.BuildStep{
+						Step: &messages.Step{
+							Name: "compile",
+						},
+					},
+				},
+			}
+			mockClient := &mockBisectionClient{
+				QueryAnalysisResponse: &bisectionpb.QueryAnalysisResponse{
+					Analyses: []*bisectionpb.Analysis{
+						{
+							AnalysisId: 12345,
+						},
+					},
+				},
+			}
+			err := attachLuciBisectionResults(c, bf, mockClient)
+			So(err, ShouldBeNil)
+			So(bf[0].LuciBisectionResult.IsSupported, ShouldEqual, false)
+			So(bf[0].LuciBisectionResult.Analysis, ShouldBeNil)
+		})
+
+		Convey("compile failure", func() {
+			bf := []*messages.BuildFailure{
+				{
+					Builders: []*messages.AlertedBuilder{
+						{
+							Project: "chromium",
+							Bucket:  "ci",
+						},
+					},
+					StepAtFault: &messages.BuildStep{
+						Step: &messages.Step{
+							Name: "compile",
+						},
+					},
+				},
+			}
+			mockClient := &mockBisectionClient{
+				QueryAnalysisResponse: &bisectionpb.QueryAnalysisResponse{
+					Analyses: []*bisectionpb.Analysis{
+						{
+							AnalysisId: 12345,
+						},
+					},
+				},
+			}
+			err := attachLuciBisectionResults(c, bf, mockClient)
+			So(err, ShouldBeNil)
+			So(bf[0].LuciBisectionResult.IsSupported, ShouldEqual, true)
+			So(bf[0].LuciBisectionResult.Analysis.AnalysisId, ShouldEqual, 12345)
+		})
+	})
+
+	Convey("attachLUCIBisectionTestAnalyses", t, func() {
 		bf := []*messages.BuildFailure{
 			{
 				Builders: []*messages.AlertedBuilder{
@@ -62,85 +162,44 @@ func TestAttachLuciBisectionResults(t *testing.T) {
 				},
 				StepAtFault: &messages.BuildStep{
 					Step: &messages.Step{
-						Name: "step",
+						Name: "test",
 					},
+				},
+				Reason: &messages.Reason{
+					Raw: (&analyzer.BqFailure{
+						Tests: []step.TestWithResult{{
+							TestID:      "test1",
+							VariantHash: "varianthash1",
+							RefHash:     "refhash1",
+						},
+							{
+								TestID:      "test2",
+								VariantHash: "varianthash2",
+								RefHash:     "refhash2",
+							}},
+						NumFailingTests: 2,
+					}).WithKind("test"),
 				},
 			},
 		}
 		mockClient := &mockBisectionClient{
-			res: &bisectionpb.QueryAnalysisResponse{
-				Analyses: []*bisectionpb.Analysis{
+			BatchGetTestAnalysesResponse: &bisectionpb.BatchGetTestAnalysesResponse{
+				TestAnalyses: []*bisectionpb.TestAnalysis{
+					nil, // No bisection for test1.
 					{
-						AnalysisId: 12345,
-					},
+						AnalysisId: 2,
+						Status:     3,
+					}, // Bisection for test2.
 				},
 			},
 		}
 		err := attachLuciBisectionResults(c, bf, mockClient)
 		So(err, ShouldBeNil)
-		So(bf[0].LuciBisectionResult, ShouldBeNil)
-	})
-
-	Convey("compile failure, not chromium ci", t, func() {
-		bf := []*messages.BuildFailure{
-			{
-				Builders: []*messages.AlertedBuilder{
-					{
-						Project: "chromium",
-						Bucket:  "bucket",
-					},
-				},
-				StepAtFault: &messages.BuildStep{
-					Step: &messages.Step{
-						Name: "compile",
-					},
-				},
-			},
-		}
-		mockClient := &mockBisectionClient{
-			res: &bisectionpb.QueryAnalysisResponse{
-				Analyses: []*bisectionpb.Analysis{
-					{
-						AnalysisId: 12345,
-					},
-				},
-			},
-		}
-		err := attachLuciBisectionResults(c, bf, mockClient)
-		So(err, ShouldBeNil)
-		So(bf[0].LuciBisectionResult.IsSupported, ShouldEqual, false)
-		So(bf[0].LuciBisectionResult.Analysis, ShouldBeNil)
-	})
-
-	Convey("compile failure", t, func() {
-		bf := []*messages.BuildFailure{
-			{
-				Builders: []*messages.AlertedBuilder{
-					{
-						Project: "chromium",
-						Bucket:  "ci",
-					},
-				},
-				StepAtFault: &messages.BuildStep{
-					Step: &messages.Step{
-						Name: "compile",
-					},
-				},
-			},
-		}
-		mockClient := &mockBisectionClient{
-			res: &bisectionpb.QueryAnalysisResponse{
-				Analyses: []*bisectionpb.Analysis{
-					{
-						AnalysisId: 12345,
-					},
-				},
-			},
-		}
-		err := attachLuciBisectionResults(c, bf, mockClient)
-		So(err, ShouldBeNil)
-		So(bf[0].LuciBisectionResult.IsSupported, ShouldEqual, true)
-		So(bf[0].LuciBisectionResult.Analysis.AnalysisId, ShouldEqual, 12345)
+		So(bf[0].Reason.Raw.(*analyzer.BqFailure).Tests[0].LUCIBisectionResult, ShouldBeNil)
+		So(bf[0].Reason.Raw.(*analyzer.BqFailure).Tests[1].LUCIBisectionResult, ShouldResemble, &step.LUCIBisectionResult{
+			AnalysisID: "2",
+			Status:     bisectionpb.AnalysisStatus(3).String(),
+		})
 	})
 }
 
