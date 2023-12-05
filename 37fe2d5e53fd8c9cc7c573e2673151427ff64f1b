@@ -81,6 +81,30 @@
       },
       "revId": "37fe2d5e53fd8c9cc7c573e2673151427ff64f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38da3e7_41ae1fd8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_copy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-05T09:19:13Z",
+      "side": 1,
+      "message": "Better to comment about that then?",
+      "parentUuid": "045cf20c_7fa71467",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "37fe2d5e53fd8c9cc7c573e2673151427ff64f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
