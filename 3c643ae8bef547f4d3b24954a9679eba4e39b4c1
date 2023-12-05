@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5bf53c_e1d53187",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2023-12-05T00:15:16Z",
+      "side": 0,
+      "message": "You don\u0027t need to lock anymore?",
+      "revId": "3c643ae8bef547f4d3b24954a9679eba4e39b4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
