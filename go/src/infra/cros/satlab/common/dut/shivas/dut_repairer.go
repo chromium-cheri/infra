@@ -48,7 +48,10 @@ func (u *DUTRepairer) Repair(
 ) (*DUTRepairResponse, error) {
 	args := u.constructArguments(action)
 	command := exec.CommandContext(ctx, args[0], args[1:]...)
-	out, err := u.Executor.CombinedOutput(command)
+	// Don't use `CombinedOutput` here because it returns
+	// `rpc error: code = NotFound` that means the DUT doesn't exist.
+	// As we check only the length of output.
+	out, err := u.Executor.Output(command)
 	if err != nil {
 		return nil, err
 	}
