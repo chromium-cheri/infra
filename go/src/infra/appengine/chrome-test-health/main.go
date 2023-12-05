@@ -80,6 +80,10 @@ type Client interface {
 type CoverageClient interface {
 	GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error)
 	GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error)
+	GetAbsoluteCoverageDataOneYear(
+		ctx context.Context,
+		req *api.GetAbsoluteCoverageDataOneYearRequest,
+	) (*api.GetAbsoluteCoverageDataOneYearResponse, error)
 }
 
 func main() {
@@ -249,6 +253,37 @@ func (covServer *coverageServer) GetCoverageSummary(ctx context.Context, req *ap
 		return nil, err
 	}
 	return resp, nil
+}
+
+func (covServer *coverageServer) GetAbsoluteCoverageDataOneYear(
+	ctx context.Context,
+	req *api.GetAbsoluteCoverageDataOneYearRequest,
+) (*api.GetAbsoluteCoverageDataOneYearResponse, error) {
+	requiredFields := []interface{}{
+		[]string{"Builder", req.Builder, `^[a-zA-Z0-9\-_.\(\) ]{1,128}$`},
+		[]string{"Bucket", req.Bucket, `^[a-z0-9\-_.]{1,100}$`},
+	}
+
+	for _, field := range requiredFields {
+		fieldName := field.([]string)[0]
+		fieldValue := field.([]string)[1]
+		fieldRegex := field.([]string)[2]
+		if isPresent := validatePresence(fieldValue); !isPresent {
+			return nil, appstatus.Errorf((codes.InvalidArgument), "%s is a required argument", fieldName)
+		}
+		if isValidFormat := validateFormat(fieldValue, fieldRegex); !isValidFormat {
+			return nil, appstatus.Errorf((codes.InvalidArgument), "%s is not provided in required format", fieldName)
+		}
+	}
+
+	isPathListPresent := validatePresence(req.Paths)
+	isComponentsListPresent := validatePresence(req.Components)
+
+	if !isPathListPresent && !isComponentsListPresent {
+		return nil, appstatus.Errorf((codes.InvalidArgument), "Either paths or components should be specified")
+	}
+
+	return nil, nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
