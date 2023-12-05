@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29038d0_1ed4e9f3",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T22:40:11Z",
+      "side": 0,
+      "message": "This was one of the things I didn\u0027t like: cwd and path passed to apply_golangci_lint should match one another (in a way that also depends on patch_root, see how \"infra/...\" prefix is in cwd, but not in the argument string).",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 65
+      },
+      "revId": "81ac48a8e8827c47c17e0b0a2ef09dcbc18d8553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
