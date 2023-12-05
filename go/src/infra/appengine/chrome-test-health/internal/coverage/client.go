@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	"go.chromium.org/luci/common/logging"
@@ -217,6 +218,33 @@ func (c *Client) GetCoverageSummary(ctx context.Context, req *api.GetCoverageSum
 	return &api.GetCoverageSummaryResponse{
 		Summary: combinedSummary,
 	}, nil
+}
+
+func (c *Client) getCoverageReportsForLastYear(
+	ctx context.Context,
+	bucket string,
+	builder string,
+) ([]entities.PostsubmitReport, error) {
+	records := []entities.PostsubmitReport{}
+	queryFilters := []datastorage.QueryFilter{
+		{Field: "gitiles_commit.project", Operator: "=", Value: "chromium/src"},
+		{Field: "gitiles_commit.server_host", Operator: "=", Value: "chromium.googlesource.com"},
+		{Field: "bucket", Operator: "=", Value: bucket},
+		{Field: "builder", Operator: "=", Value: builder},
+		{Field: "visible", Operator: "=", Value: true},
+		{Field: "modifier_id", Operator: "=", Value: 0},
+		{Field: "commit_timestamp", Operator: ">", Value: time.Now().Add(-time.Hour * 24 * 365)},
+	}
+
+	if err := c.coverageV1DsClient.Query(
+		ctx, &records, "PostsubmitReport",
+		queryFilters, "-commit_timestamp", 0,
+	); err != nil {
+		logging.Errorf(ctx, "PostsubmitReport: %w", err)
+		return nil, ErrInternalServerError
+	}
+
+	return records, nil
 }
 
 func (c *Client) GetAbsoluteCoverageDataOneYear(
