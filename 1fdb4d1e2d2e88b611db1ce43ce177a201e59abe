@@ -111,6 +111,30 @@
       },
       "revId": "1fdb4d1e2d2e88b611db1ce43ce177a201e59abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc89dd26_0959a85e",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-05T02:24:22Z",
+      "side": 1,
+      "message": "Renamed the API as discussed over chat.",
+      "parentUuid": "196db46b_b138bf7d",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "1fdb4d1e2d2e88b611db1ce43ce177a201e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
