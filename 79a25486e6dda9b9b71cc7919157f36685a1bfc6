@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6df049_0aeb63d7",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-05T22:00:30Z",
+      "side": 1,
+      "message": "nit: Not needed for this CL, but you can likely also refactor this into its own function\n```\nfunc (covServer *coverageServer) ValidateAbsoluteCoverageDataOneYearRequest(req), error {\n  ...\n  return err/nil\n}\n```\n\nThen\n\n```\nif err :\u003d ValidateAbsoluteCoverageDataOneYearReqeust(req); err !\u003d nil {\n  return nil, err\n} \n// other logic ...\n```",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 2
+      },
+      "revId": "79a25486e6dda9b9b71cc7919157f36685a1bfc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
