@@ -8,7 +8,6 @@ from google.appengine.api import taskqueue
 
 from common import constants
 from gae_libs.handlers.base_handler import BaseHandler, Permission
-from services.code_coverage import incremental_coverage
 
 
 class ExportIncrementalCoverageMetricsCron(BaseHandler):
@@ -28,11 +27,3 @@ class ExportIncrementalCoverageMetricsCron(BaseHandler):
         url='/coverage/task/incremental-coverage')
     return {'return_code': 200}
 
-
-class ExportIncrementalCoverageMetrics(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
-
-  def HandleGet(self):
-    start_time = time.time()
-    incremental_coverage.ExportIncrementalCoverage(int(start_time))
-    return {'return_code': 200}
