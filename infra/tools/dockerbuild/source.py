@@ -377,6 +377,47 @@ def local_directory(name, version, path):
 Repository._DOWNLOAD_MAP['local_directory'] = _download_local
 
 
+GitSource = collections.namedtuple(
+    'GitSource', ('system', 'repo', 'commit', 'setup_path', 'basename'))
+
+
+def _download_git(fd, meta):
+  with util.tempdir(meta.system.root, '-'.join([meta.basename,
+                                                meta.commit])) as git_root:
+    util.check_run(
+        meta.system,
+        None,
+        git_root,
+        ['git', 'clone', '-n', meta.repo, meta.basename],
+        # We must execute with close_fds=True, since we know the destination
+        # file descriptor is already open for write.
+        close_fds=True)
+    git_checkout = os.path.join(git_root, meta.basename)
+    util.check_run(
+        meta.system,
+        None,
+        git_checkout,
+        ['git', 'checkout', meta.commit],
+        # We must execute with close_fds=True, since we know the destination
+        # file descriptor is already open for write.
+        close_fds=True)
+
+    with tarfile.open(mode='w:bz2', fileobj=fd) as tf:
+      tf.add(
+          os.path.join(git_checkout, meta.setup_path),
+          arcname=meta.basename,
+          filter=lambda ti: None if os.path.basename(ti.name) == 'git' else ti)
+    return '%s.tar.bz2' % (meta.basename,)
+
+
+def git_source(name, version, src):
+  return Source(
+      name=name, version=version, download_type='git_source', download_meta=src)
+
+
+Repository._DOWNLOAD_MAP['git_source'] = _download_git
+
+
 def pypi_sdist(name, version, patches=(), patch_base=None):
   """Defines a Source whose remote data is a PyPi source distribution."""
 

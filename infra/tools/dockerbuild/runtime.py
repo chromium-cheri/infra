@@ -202,6 +202,12 @@ class System(object):
   #   separated from any existing value using the OS path separator. The same
   #   variable may appear multiple times; all values will be appended and will
   #   appear in the order given in env_prefix.
+  # close_fds: If true, close all file descriptors except for
+  #   stdin/stdout/stderr in the child process, as described in the
+  #   subprocess.Popen() documentation. In this mode,
+  #   concurrency.PROCESS_SPAWN_LOCK is acquired only in shared mode, since
+  #   we can safely execute the subprocess concurrently with open write handles.
+  #   See concurrency.py for more details.
   def run(self,
           args,
           cwd=None,
@@ -211,7 +217,8 @@ class System(object):
           stdin=_devnull,
           retcodes=None,
           env_prefix=None,
-          env_suffix=None):
+          env_suffix=None,
+          close_fds=False):
     # Fold environment augmentations into the default system environment.
     cwd = cwd or os.getcwd()
     util.LOGGER.debug(
@@ -221,9 +228,10 @@ class System(object):
     kwargs = {
         'cwd': cwd,
         'env': os.environ.copy(),
-        'stdin':  stdin,
+        'stdin': stdin,
         'stdout': stdout,
         'stderr': stderr,
+        'close_fds': close_fds,
     }
     if env is not None:
       kwargs['env'].update(env)
@@ -250,11 +258,14 @@ class System(object):
 
     stdout_lines = []
 
-    # Acquire an exclusive lock before running the subprocess. The lock is
-    # acquired in shared mode by threads writing files, to ensure the subprocess
-    # doesn't inherit file handles and keep them open. See the comment on
-    # PROCESS_SPAWN_LOCK for more detail.
-    with concurrency.PROCESS_SPAWN_LOCK.write():
+    process_lock = (
+        concurrency.PROCESS_SPAWN_LOCK.shared() if close_fds else
+        # Acquire an exclusive lock before running the subprocess. The lock is
+        # acquired in shared mode by threads writing files, to ensure the
+        # subprocess doesn't inherit file handles and keep them open. See the
+        # comment on PROCESS_SPAWN_LOCK for more detail.
+        concurrency.PROCESS_SPAWN_LOCK.write())
+    with process_lock:
       # Flush any pending writes before executing. Not exactly sure, but this
       # seems to reduce problems with shell scripts failing to execute with the
       # error: "bash: bad interpreter: text file busy". Although it could just

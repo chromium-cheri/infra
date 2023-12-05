@@ -2318,6 +2318,20 @@ wheel: <
 
 * *universal*
 
+## **expect_tests-py3**
+
+### 0.4.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/expect_tests-py3"
+  version: "version:0.4.0"
+>
+```
+
+
+* *universal*
+
 ## **ezt**
 
 ### 1.1
