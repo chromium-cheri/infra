@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0345205c_7294eb35",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-05T19:03:27Z",
+      "side": 1,
+      "message": "I recall these being used elsewhere. This should likely be a constant and re-used where additional validation is being done/should be done.",
+      "range": {
+        "startLine": 263,
+        "startChar": 35,
+        "endLine": 263,
+        "endChar": 66
+      },
+      "revId": "8c1c2e020c444034a486f63eb2dab507c24189c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e33813_3175c149",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-05T19:03:27Z",
+      "side": 1,
+      "message": "Do we expect that many more fields to be part of requiredFields that require a regex check? If it\u0027s only two, you can likely just check individually instead of relying on this loop and tuple structure.",
+      "range": {
+        "startLine": 267,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 37
+      },
+      "revId": "8c1c2e020c444034a486f63eb2dab507c24189c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
