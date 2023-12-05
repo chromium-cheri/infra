@@ -5,11 +5,13 @@ platforms:
   - dragonfly-amd64
   - freebsd-386
   - freebsd-amd64
+  - freebsd-arm
   - freebsd-arm64
   - freebsd-riscv64
   - illumos-amd64
   - linux-386
   - linux-amd64
+  - linux-arm
   - linux-arm64
   - linux-armv6l
   - linux-loong64
@@ -25,13 +27,16 @@ platforms:
   - mac-arm64
   - netbsd-386
   - netbsd-amd64
+  - netbsd-arm
   - netbsd-arm64
   - openbsd-386
   - openbsd-amd64
+  - openbsd-arm
   - openbsd-arm64
   - solaris-amd64
   - windows-386
   - windows-amd64
+  - windows-arm
   - windows-arm64
 go_packages:
   - go.chromium.org/luci/buildbucket/cmd/bb
