@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90e6e68_a729cfbd",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_copy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-05T08:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d291a0af_13aeff92",
+      "revId": "37fe2d5e53fd8c9cc7c573e2673151427ff64f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b379a429_0b4e53b3",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-05T07:58:30Z",
       "side": 1,
       "message": "No need to use variable for this?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "37fe2d5e53fd8c9cc7c573e2673151427ff64f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045cf20c_7fa71467",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_copy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-05T08:21:10Z",
+      "side": 1,
+      "message": "we don\u0027t want to use subtest name in setupFiles.",
+      "parentUuid": "b379a429_0b4e53b3",
       "range": {
         "startLine": 37,
         "startChar": 1,
