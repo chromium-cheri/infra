@@ -52,6 +52,24 @@
       "parentUuid": "8d908b58_5771c8e5",
       "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82442d24_ffaa6ffb",
+        "filename": "docker/fleet_systems/puppet/7.20.0.Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-12-05T19:40:47Z",
+      "side": 1,
+      "message": "Thanks.  Since it\u0027s already like this and tested and working I\u0027m just going to leave it alone but its nice to know its only 2MB.",
+      "parentUuid": "42b81978_30a7075e",
+      "revId": "1be808ec28bba709f8cbebca0124682eb7b04ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
