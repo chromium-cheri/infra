@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b31d1f_c6560f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-05T22:35:57Z",
+      "side": 1,
+      "message": "PTAL\n\nWhen trying to fix the breakage I realized that relying on cwd is kind of iffy and instead changed the API to require an absolute path.\n\nPatchset 1 is the original CL, Patchset 2 is changed I made.",
+      "revId": "bf29d6c49a6583db6ee83965dcfbdd52f189512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
