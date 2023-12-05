@@ -22,8 +22,9 @@ type clientMock struct {
 }
 
 type coverageClientMock struct {
-	lastGetProjectDefaultConfigReq *api.GetProjectDefaultConfigRequest
-	lastGetCoverageSummaryReq      *api.GetCoverageSummaryRequest
+	lastGetProjectDefaultConfigReq        *api.GetProjectDefaultConfigRequest
+	lastGetCoverageSummaryReq             *api.GetCoverageSummaryRequest
+	lastGetAbsoluteCoverageDataOneYearReq *api.GetAbsoluteCoverageDataOneYearRequest
 }
 
 func (cm *clientMock) UpdateSummary(_ context.Context, fromDate civil.Date, toDate civil.Date) error {
@@ -53,6 +54,14 @@ func (ccm *coverageClientMock) GetProjectDefaultConfig(ctx context.Context, req 
 func (ccm *coverageClientMock) GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error) {
 	ccm.lastGetCoverageSummaryReq = req
 	return &api.GetCoverageSummaryResponse{}, nil
+}
+
+// TO_BE_IMPLEMENTED
+func (ccm *coverageClientMock) GetAbsoluteCoverageDataOneYear(
+	ctx context.Context,
+	req *api.GetAbsoluteCoverageDataOneYearRequest,
+) (*api.GetAbsoluteCoverageDataOneYearResponse, error) {
+	return nil, nil
 }
 
 func TestValidatePresence(t *testing.T) {
