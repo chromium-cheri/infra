@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19dd4c2b_6325bc8e",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-05T18:11:54Z",
+      "side": 1,
+      "message": "That seems arbitrary but reasonable :). I\u0027m fine either way.",
+      "parentUuid": "bd5896f2_1431a919",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2745adbb_b4695c3c",
         "filename": "go/src/infra/cr_builder_health/generate_test.go",
         "patchSetId": 4
@@ -271,6 +289,24 @@
       "side": 1,
       "message": "It is basically healthy by definition. I changed the test description to (Slightly) healthy builders, btw.",
       "parentUuid": "2745adbb_b4695c3c",
+      "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d760dd_36972ed7",
+        "filename": "go/src/infra/cr_builder_health/generate_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-05T18:11:54Z",
+      "side": 1,
+      "message": "Haha is the glass half full or half empty?\n\nJokes aside, I still think slightly unhealthy makes more sense, because thus far in our system, \"healthy\" is the absence of any unhealthy-esque criteria.",
+      "parentUuid": "d285b80e_c4e7a890",
       "revId": "ba6507f1f7a635db288a64943afe6ce0cccf7ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
