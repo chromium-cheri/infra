@@ -188,8 +188,7 @@ class Builder(object):
     with system.temp_subdir('cipd_%s_%s' % wheel.spec.tuple) as tdir:
       for w in built_wheels:
         universal_wheel_path = os.path.join(tdir, w.universal_filename())
-        with concurrency.PROCESS_SPAWN_LOCK.shared():
-          shutil.copy(w.path(system.wheel_dir), universal_wheel_path)
+        shutil.copy(w.path(system.wheel_dir), universal_wheel_path)
       _, git_revision = system.check_run(['git', 'rev-parse', 'HEAD'])
       system.cipd.create_package(wheel.cipd_package(git_revision),
                                  tdir, pkg_path)
@@ -223,8 +222,7 @@ def StageWheelForPackage(system, wheel_dir, wheel, output_dir):
 
   source_path = _FindWheelInDirectory(wheel_dir)
   util.LOGGER.debug('Identified source wheel: %s', source_path)
-  with concurrency.PROCESS_SPAWN_LOCK.shared():
-    shutil.copy(source_path, dst)
+  shutil.copy(source_path, dst)
 
   return os.path.basename(source_path)
 
@@ -385,21 +383,11 @@ def _InstallCipdPythonPackage(system, cipd_platform, wheel, base_dir,
   if wheel.plat.dockcross_base:
     pkg_dir = os.path.join(
         base_dir, 'cipd_python_%s_%s' % (wheel.pyversion, cipd_platform))
-    # Grab a shared lock on the system process spawn RWLock while copying
-    # binaries. We copy to a subdirectory of `base_dir', which is a unique,
-    # per-build temporary directory. Since each directory is unique, we can copy
-    # to multiple directories in parallel without a problem.
-    #
-    # This one is particularly important as we're copying Python binaries, which
-    # are large enough to give a high chance of in-flight copies when a process
-    # is spawned, and are executed, which can't be done when they're open in
-    # write mode.
-    with concurrency.PROCESS_SPAWN_LOCK.shared():
-      # Don't copy the '__pycache__' bytecode cache directory, to avoid races
-      # between Python processes running out of the common dir and us.
-      shutil.copytree(common_dir, pkg_dir, ignore=lambda *_: {'__pycache__'})
-      # We must fix up paths every time the installation is copied.
-      _FixSysconfigPaths(pkg_dir, wheel.plat, work_root)
+    # Don't copy the '__pycache__' bytecode cache directory, to avoid races
+    # between Python processes running out of the common dir and us.
+    shutil.copytree(common_dir, pkg_dir, ignore=lambda *_: {'__pycache__'})
+    # We must fix up paths every time the installation is copied.
+    _FixSysconfigPaths(pkg_dir, wheel.plat, work_root)
   else:
     pkg_dir = common_dir
 

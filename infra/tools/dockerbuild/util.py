@@ -16,8 +16,6 @@ import urllib.request
 import requests
 import requests.exceptions
 
-from . import concurrency
-
 PKG_DIR = os.path.abspath(os.path.dirname(__file__))
 RESOURCES_DIR = os.path.join(PKG_DIR, 'resources')
 PATCHES_DIR = os.path.join(PKG_DIR, 'patches')
@@ -46,11 +44,10 @@ def copy_to(src, dest_dir):
 
   LOGGER.debug('Copy %r => %r', src, dst)
 
-  with concurrency.PROCESS_SPAWN_LOCK.shared():
-    if os.path.isdir(src):
-      shutil.copytree(src, dst, symlinks=True)
-    else:
-      shutil.copy(src, dst)
+  if os.path.isdir(src):
+    shutil.copytree(src, dst, symlinks=True)
+  else:
+    shutil.copy(src, dst)
   return dst
 
 

@@ -93,8 +93,7 @@ class Builder(object):
 
     # Symlink in our resources directory.
     resources = os.path.join(root, 'resources')
-    with concurrency.PROCESS_SPAWN_LOCK.shared():
-      shutil.copytree(util.RESOURCES_DIR, resources)
+    shutil.copytree(util.RESOURCES_DIR, resources)
 
     # Install the sources that we use.
     src_dir = util.ensure_directory(root, 'sources')
