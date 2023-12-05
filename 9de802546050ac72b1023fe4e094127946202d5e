@@ -22,6 +22,30 @@
       },
       "revId": "9de802546050ac72b1023fe4e094127946202d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3740f3ad_2a4f0c20",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Cleandead/out/siso/build.ninja.1",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-05T05:06:36Z",
+      "side": 1,
+      "message": "```\n$  ~/src/chromium/src/third_party/ninja/ninja -C out/siso -t cleandead\nCleaning... ninja: error: remove(gen/cache): Directory not empty\n0 files.\n$ echo $?\n1\n```\n\nninja also fails?",
+      "parentUuid": "07b7576b_480c6796",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "9de802546050ac72b1023fe4e094127946202d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
