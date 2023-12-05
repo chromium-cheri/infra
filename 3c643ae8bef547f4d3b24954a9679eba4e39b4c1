@@ -16,6 +16,24 @@
       "message": "You don\u0027t need to lock anymore?",
       "revId": "3c643ae8bef547f4d3b24954a9679eba4e39b4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70751b13_90c80c45",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-12-05T00:21:21Z",
+      "side": 0,
+      "message": "That\u0027s a good catch. I don\u0027t know how it got deleted (*accidentally*).\nSure, the locking is required here. Reverted.\nThank you!",
+      "parentUuid": "fe5bf53c_e1d53187",
+      "revId": "3c643ae8bef547f4d3b24954a9679eba4e39b4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
