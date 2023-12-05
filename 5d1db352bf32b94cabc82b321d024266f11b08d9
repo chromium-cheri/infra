@@ -46,6 +46,30 @@
       },
       "revId": "5d1db352bf32b94cabc82b321d024266f11b08d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628a373a_0921728e",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-12-05T00:20:56Z",
+      "side": 1,
+      "message": "Ack thanks for ref\n\nhttps://pkg.go.dev/crypto/tls#Dial too",
+      "parentUuid": "f8f3ce0e_47d60435",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "5d1db352bf32b94cabc82b321d024266f11b08d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
