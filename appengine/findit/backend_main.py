@@ -14,6 +14,7 @@ from handlers.code_coverage import export_gerrit_filter_coverage
 from handlers.code_coverage import fetch_source_file
 from handlers.code_coverage import process_coverage
 from handlers.code_coverage import update_postsubmit_report
+from handlers.code_coverage import post_review_to_gerrit
 
 # "code-coverage-backend" module.
 code_coverage_backend_handler_mappings = [
@@ -32,6 +33,8 @@ code_coverage_backend_handler_mappings = [
      export_gerrit_filter_coverage.ExportAllCoverageMetrics),
     ('.*/coverage/task/postsubmit-report/update',
      update_postsubmit_report.UpdatePostsubmitReport),
+    ('.*/coverage/task/low-coverage-blocking',
+     post_review_to_gerrit.PostReviewToGerrit),
 ]
 code_coverage_backend_web_application = webapp2.WSGIApplication(
     code_coverage_backend_handler_mappings, debug=False)

@@ -11,9 +11,6 @@ dispatch:
   - url: "*/coverage/task/incremental-coverage*"
     module: code-coverage-auxiliary-coverage-worker
 
-  - url: "*/coverage/task/low-coverage-blocking*"
-    module: code-coverage-auxiliary-coverage-worker
-
   - url: "*/coverage/cron/*"
     module: code-coverage-backend
 
