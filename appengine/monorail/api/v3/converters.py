@@ -434,7 +434,8 @@ class Converter(object):
           owner_modify_time=timestamp_pb2.Timestamp(
               seconds=issue.owner_modified_timestamp),
           star_count=issue.star_count,
-          phases=phases)
+          phases=phases,
+          migrated_id=issue.migrated_id)
       # TODO(crbug.com/monorail/5857): Set attachment_count unconditionally
       # after the underlying source of negative attachment counts has been
       # resolved and database has been repaired.

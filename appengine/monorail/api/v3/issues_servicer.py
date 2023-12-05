@@ -50,6 +50,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       project = we.GetProjectByName(rnc.IngestProjectFromIssue(request.name))
       mc.LookupLoggedInUserPerms(project)
       issue = we.GetIssue(issue_id, allow_viewing_deleted=True)
+      migrated_id = we.GetIssueMigratedID(project.name, issue.local_id)
+      issue.migrated_id = migrated_id
     return self.converter.ConvertIssue(issue)
 
   @monorail_servicer.PRPCMethod
