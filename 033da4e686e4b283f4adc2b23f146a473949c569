@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087e861c_1d4e1cec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T06:05:27Z",
+      "side": 1,
+      "message": "Do we want the remaining regression range too? I think it may be helpful for gardener to see the narrowed-down regression range.",
+      "revId": "033da4e686e4b283f4adc2b23f146a473949c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2151fb8a_0ca732a0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T06:05:27Z",
+      "side": 1,
+      "message": "Nits: failing",
+      "range": {
+        "startLine": 228,
+        "startChar": 48,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "revId": "033da4e686e4b283f4adc2b23f146a473949c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbbc5f7_acc748ce",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T06:05:27Z",
+      "side": 1,
+      "message": "I think the test failures for each step are truncated to 40, so perhaps we don\u0027t need to do this.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql;l\u003d151\n\nOn the other hand, perhaps we should batch the test failures from different steps together (in my other comment).",
+      "revId": "033da4e686e4b283f4adc2b23f146a473949c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaeef522_c1c78a14",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T06:05:27Z",
+      "side": 1,
+      "message": "May be \"attachLUCIBisectionCompileFailureAnalyses\"?",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 44
+      },
+      "revId": "033da4e686e4b283f4adc2b23f146a473949c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe851833_ace66417",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-05T06:05:27Z",
+      "side": 1,
+      "message": "If I understand correctly, this will send an RPC request for bisection for each (step) failure?\n\nFor example, if we have 3 step failures like https://screenshot.googleplex.com/5w74jH5GWixQmYe, it will send 3 requests to LUCI Bisection, each request consists of 1 test variant.\n\nI think we should batch those requests together and send as 1.",
+      "revId": "033da4e686e4b283f4adc2b23f146a473949c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
