@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197405aa_186d8374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T00:34:31Z",
+      "side": 1,
+      "message": "please hold till understand reason for the plan and tool.",
+      "revId": "30a9e9a68c8d9f161c23aa87c619502c34feb34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39265b7f_a84b1b2a",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T00:34:31Z",
+      "side": 1,
+      "message": "please add config to tree validator to see changes or any action changed\nhttps://crsrc.org/i/go/src/infra/cros/recovery/recovery_configs_unix_test.go;l\u003d25",
+      "revId": "30a9e9a68c8d9f161c23aa87c619502c34feb34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd1b950_0358b05b",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T00:34:31Z",
+      "side": 1,
+      "message": "do you need check the access to the DUT?\n\ndo we want to set dut to needs_repair state?",
+      "revId": "30a9e9a68c8d9f161c23aa87c619502c34feb34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
