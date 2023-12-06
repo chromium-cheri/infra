@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30d3593_8631b1ca",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T00:43:58Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method GetAbsoluteCoverageDataOneYear should be of the form \"GetAbsoluteCoverageDataOneYear ...\"\n\nPlease fix.",
+      "parentUuid": "059c1fd5_bd17db76",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "dcb4d1b5fb2ce1787fa1ffff8b2f8557f27765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
