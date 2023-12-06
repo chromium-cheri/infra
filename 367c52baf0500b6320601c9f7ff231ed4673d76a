@@ -33,6 +33,24 @@
       "message": "Optional nit: WDYT about adding a test for migrated_id to issues_servicer?",
       "revId": "367c52baf0500b6320601c9f7ff231ed4673d76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab64776_03c8bba1",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163624
+      },
+      "writtenOn": "2023-12-06T00:30:22Z",
+      "side": 1,
+      "message": "We could. but since its python it will likely require manipulating expected requests and responses. As noted in the description: \"Did not add a test because hopefully this is a smallish change and Monorail will go away one day\"",
+      "parentUuid": "3f5ad503_12b87319",
+      "revId": "367c52baf0500b6320601c9f7ff231ed4673d76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
