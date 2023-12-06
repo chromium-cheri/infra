@@ -16,6 +16,23 @@
       "message": "The main files of interest are-\n* appengine/monorail/api/v3/api_proto/issue_objects.proto\n* appengine/monorail/api/v3/converters.py\n* appengine/monorail/api/v3/issues_servicer.py",
       "revId": "367c52baf0500b6320601c9f7ff231ed4673d76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5ad503_12b87319",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-12-06T00:10:11Z",
+      "side": 1,
+      "message": "Optional nit: WDYT about adding a test for migrated_id to issues_servicer?",
+      "revId": "367c52baf0500b6320601c9f7ff231ed4673d76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
