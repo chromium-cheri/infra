@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e689284_0ec39c3f",
+        "filename": "build/images/daily/fleet_systems/puppet/3.8.7.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-12-06T19:02:51Z",
+      "side": 1,
+      "message": "Oops, I changed it to 3.8.5 because 3.8.7 was too hard to cobble together into an image and has minimal differences from a puppet parser point of view.",
+      "parentUuid": "f940a066_46eb7c0a",
+      "range": {
+        "startLine": 4,
+        "startChar": 55,
+        "endLine": 4,
+        "endChar": 71
+      },
+      "revId": "f2e2a847f9d4f3063e3525c0d9573d90d55e8bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "536bab66_d47ca695",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-06T18:45:02Z",
       "side": 1,
       "message": "I wonder what makes it 3.8.5? There\u0027s no version here anywhere.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "f2e2a847f9d4f3063e3525c0d9573d90d55e8bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6069e0e4_a6f48a9b",
+        "filename": "docker/fleet_systems/puppet/3.8.5.Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-12-06T19:02:51Z",
+      "side": 1,
+      "message": "3.8.5 is what shipped with ubuntu 16.04.  I can lock it down to a version if you prefer?",
+      "parentUuid": "536bab66_d47ca695",
       "range": {
         "startLine": 1,
         "startChar": 0,
