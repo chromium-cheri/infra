@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ce4058_463c17d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-06T20:17:32Z",
+      "side": 1,
+      "message": "Which formats does this affect?  util.go seems more general than just Tast.\n\nHave you checked whether this will impact any existing data through BigQuery?  It seems like this is necessary context to approve this CL.",
+      "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
