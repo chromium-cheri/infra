@@ -51,6 +51,24 @@
       "parentUuid": "3f5ad503_12b87319",
       "revId": "367c52baf0500b6320601c9f7ff231ed4673d76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3fa202_881a59af",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-12-06T00:32:05Z",
+      "side": 1,
+      "message": "Oops, sorry, I had missed that note in the description. Submitting without a test SGTM",
+      "parentUuid": "aab64776_03c8bba1",
+      "revId": "367c52baf0500b6320601c9f7ff231ed4673d76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
