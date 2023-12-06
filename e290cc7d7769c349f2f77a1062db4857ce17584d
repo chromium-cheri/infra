@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b953b7c7_b63c717f",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T22:20:44Z",
+      "side": 1,
+      "message": "This is actually aggregatedResults, not data.",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7a0a27_505c5b11",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T22:20:44Z",
+      "side": 1,
+      "message": "Rather, this is data?",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77be4a8e_0587df48",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
         "patchSetId": 1
