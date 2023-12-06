@@ -34,6 +34,23 @@
       "parentUuid": "97ce4058_463c17d0",
       "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1ce644_2404980d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-12-06T20:34:14Z",
+      "side": 1,
+      "message": "If it exceeds the limit, currently it\u0027ll just error out and won\u0027t upload anything?\n\nIs there a way to find out how common this is? I\u0027m thinking requirements could get pretty long and we\u0027d need to find a way to get to the full value as that info would be useful beyond just the truncated value.",
+      "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
