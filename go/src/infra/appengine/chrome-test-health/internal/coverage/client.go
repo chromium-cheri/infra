@@ -315,6 +315,24 @@ func (c *Client) getCoverageNumbersForPath(
 	return coverageNumbers
 }
 
+func (c *Client) aggregateCoverageReports(
+	data map[string]map[string]int64,
+	covDataSlice []CoveragePerDate,
+) {
+	for _, c := range covDataSlice {
+		_, hasDate := data[c.date]
+		if !hasDate {
+			m := make(map[string]int64)
+			m["covered"] = 0
+			m["total"] = 0
+			data[c.date] = m
+		}
+
+		data[c.date]["covered"] = data[c.date]["covered"] + int64(c.covered)
+		data[c.date]["total"] = data[c.date]["total"] + int64(c.total)
+	}
+}
+
 // GetAbsoluteCoverageDataOneYear TO_BE_IMPLEMENTED
 func (c *Client) GetAbsoluteCoverageDataOneYear(
 	ctx context.Context,
