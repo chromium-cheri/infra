@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2369063_56a51925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-12-06T19:06:49Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/5096923",
+      "revId": "f2e2a847f9d4f3063e3525c0d9573d90d55e8bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f940a066_46eb7c0a",
@@ -108,6 +125,30 @@
       "writtenOn": "2023-12-06T19:04:58Z",
       "side": 1,
       "message": "Maybe just add a comment that this this is the version that is shipped with Ubuntu 16.04 and it will be forever so, since Ubutnu 16.04 has EOLed in 2021.",
+      "parentUuid": "6069e0e4_a6f48a9b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "f2e2a847f9d4f3063e3525c0d9573d90d55e8bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755fb20e_9eeb50d0",
+        "filename": "docker/fleet_systems/puppet/3.8.5.Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2023-12-06T19:06:49Z",
+      "side": 1,
+      "message": "I\u0027ll lock it to `3.8.5-2ubuntu0.1` since that\u0027s what xenial offers.",
       "parentUuid": "6069e0e4_a6f48a9b",
       "range": {
         "startLine": 1,
