@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e963a262_f0443fb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T18:52:01Z",
+      "side": 1,
+      "message": "Please add more details to the commit message such that the user reading this knows exactly what\u0027s being added.",
+      "range": {
+        "startLine": 7,
+        "startChar": 64,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "b737c9c061a9aa4ed13a34baba6b1189a95e2b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "67d553a0_303e5dce",
