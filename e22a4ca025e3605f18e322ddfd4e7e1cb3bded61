@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bd62d2_87c88536",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T05:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ebad002_58365d6d",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 13
+      },
+      "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d902e4de_f01da3ab",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-12-06T04:46:44Z",
       "side": 1,
       "message": "Perhaps we should compare the length of testAnalyses and tests just in case something is wrong.",
+      "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8df36a_be469723",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T05:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d902e4de_f01da3ab",
       "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7357cd9_bc9a53fd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T05:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0893af3_206e1098",
+      "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e73a427b_8055398a",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb16188f_1da4d61b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T05:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73a427b_8055398a",
+      "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc3ff354_1889eec2",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-12-06T04:46:44Z",
       "side": 1,
       "message": "errs may be a slice of MultiError.\n\nPerhaps we should use Flatten()? https://pkg.go.dev/go.chromium.org/luci/common/errors#Flatten",
+      "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94905039_4cd65cb1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-12-06T05:37:25Z",
+      "side": 1,
+      "message": "updated. Just curious, why we want to flatten multi-dimension multiError ?",
+      "parentUuid": "dc3ff354_1889eec2",
       "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
