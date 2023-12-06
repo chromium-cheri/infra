@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d553a0_303e5dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T18:51:24Z",
+      "side": 1,
+      "message": "I think this CL will likely need a rebase on crrev/c/5086598?",
+      "revId": "b737c9c061a9aa4ed13a34baba6b1189a95e2b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465bda2b_3951a107",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T18:51:24Z",
+      "side": 1,
+      "message": "I\u0027d suggest to be more specific. \"Index not found error\" or something that details what the test is doing.",
+      "range": {
+        "startLine": 575,
+        "startChar": 9,
+        "endLine": 575,
+        "endChar": 52
+      },
+      "revId": "b737c9c061a9aa4ed13a34baba6b1189a95e2b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
