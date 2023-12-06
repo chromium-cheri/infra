@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ce030c_13349ec1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-06T00:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ea98e2_1e6d9f4d",
+      "range": {
+        "startLine": 7,
+        "startChar": 69,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "dcb4d1b5fb2ce1787fa1ffff8b2f8557f27765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e30d3593_8631b1ca",
@@ -38,6 +62,30 @@
       "side": 1,
       "message": "\u003e ST1020: comment on exported method GetAbsoluteCoverageDataOneYear should be of the form \"GetAbsoluteCoverageDataOneYear ...\"\n\nPlease fix.",
       "parentUuid": "059c1fd5_bd17db76",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "dcb4d1b5fb2ce1787fa1ffff8b2f8557f27765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d0582b_462b85fe",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-06T00:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30d3593_8631b1ca",
       "range": {
         "startLine": 222,
         "startChar": 0,
