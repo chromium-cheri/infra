@@ -186,6 +186,24 @@
       "parentUuid": "dc3ff354_1889eec2",
       "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231d2818_82af3203",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-12-06T05:42:11Z",
+      "side": 1,
+      "message": "I don\u0027t think it affect the correctness, as a multi-dimension MultiError is an error anyway. But it may affect the way the error is logged.\n\nAlso it just feel strange to have a 2-dimension array of error.",
+      "parentUuid": "94905039_4cd65cb1",
+      "revId": "e22a4ca025e3605f18e322ddfd4e7e1cb3bded61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
