@@ -6,7 +6,6 @@ package nic
 
 import (
 	"fmt"
-	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -74,10 +73,10 @@ func (c *deleteNic) innerRun(a subcommands.Application, args []string, env subco
 	if err := utils.PrintExistingNic(ctx, ic, args[0]); err != nil {
 		return err
 	}
-	prompt := utils.CLIPrompt(a.GetOut(), os.Stdin, false)
-	if prompt != nil && !prompt(fmt.Sprintf("Are you sure you want to delete Nic: %s", args[0])) {
-		return nil
-	}
+	// prompt := utils.CLIPrompt(a.GetOut(), os.Stdin, false)
+	// if prompt != nil && !prompt(fmt.Sprintf("Are you sure you want to delete Nic: %s", args[0])) {
+	// 	return nil
+	// }
 	_, err = ic.DeleteNic(ctx, &ufsAPI.DeleteNicRequest{
 		Name: ufsUtil.AddPrefix(ufsUtil.NicCollection, args[0]),
 	})

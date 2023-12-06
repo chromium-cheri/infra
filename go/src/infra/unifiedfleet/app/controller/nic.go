@@ -145,10 +145,9 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, mask *field_mask.FieldMask) 
 }
 
 func verifyNewMachine(ctx context.Context, newMachineName string) (*ufspb.Machine, error) {
-	// Get browser machine to associate the nic
-	machine, err := getBrowserMachine(ctx, newMachineName)
+	machine, err := registration.GetMachine(ctx, newMachineName)
 	if err != nil {
-		return nil, errors.Annotate(err, "UpdateNic - failed to get browser machine %s", newMachineName).Err()
+		return nil, errors.Annotate(err, "UpdateNic - unable to get machine %s", newMachineName).Err()
 	}
 	// check permission for the new machine realm
 	if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, machine.GetRealm()); err != nil {
@@ -366,22 +365,20 @@ func ReplaceNic(ctx context.Context, oldNic *ufspb.Nic, newNic *ufspb.Nic) (*ufs
 // validateDeleteNic validates if a nic can be deleted
 func validateDeleteNic(ctx context.Context, nic *ufspb.Nic) error {
 	machine, err := registration.GetMachine(ctx, nic.GetMachine())
-	if err != nil {
-		return errors.Annotate(err, "validateDeleteNic - unable to get machine %s", nic.GetMachine()).Err()
-	}
-	// Check permission
-	if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsDelete, machine.GetRealm()); err != nil {
-		return err
-	}
-
-	// Get the machinelse associated with the nic
-	lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", nic.GetMachine(), false)
-	if err != nil {
-		return errors.Annotate(err, "validateDeleteNic - failed to query host by machine %s", nic.GetMachine()).Err()
-	}
-	for _, lse := range lses {
-		if lse.GetNic() == nic.GetName() {
-			return status.Errorf(codes.InvalidArgument, "validateDeleteNic - nic %s is used by host %s", nic.GetName(), lse.GetName())
+	if err != nil && machine != nil {
+		// Check permission
+		if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, machine.GetRealm()); err != nil {
+			return err
+		}
+		// Get the machinelse associated with the nic
+		lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", nic.GetMachine(), false)
+		if err != nil {
+			return errors.Annotate(err, "validateDeleteNic - failed to query host by machine %s", nic.GetMachine()).Err()
+		}
+		for _, lse := range lses {
+			if lse.GetNic() == nic.GetName() {
+				return status.Errorf(codes.InvalidArgument, "validateDeleteNic - nic %s is used by host %s", nic.GetName(), lse.GetName())
+			}
 		}
 	}
 	return nil
@@ -420,12 +417,11 @@ func validateCreateNic(ctx context.Context, nic *ufspb.Nic, machine *ufspb.Machi
 // checks if nic, machine and resources referecned by the nic does not exist
 func validateUpdateNic(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic, mask *field_mask.FieldMask) error {
 	machine, err := registration.GetMachine(ctx, oldNic.GetMachine())
-	if err != nil {
-		return status.Errorf(codes.InvalidArgument, "machine %s not found", oldNic.GetMachine())
-	}
-	// Check permission
-	if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, machine.GetRealm()); err != nil {
-		return err
+	if err != nil && machine != nil {
+		// Check permission
+		if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, machine.GetRealm()); err != nil {
+			return err
+		}
 	}
 	// Aggregate resource to check if does not exist
 	var resourcesNotFound []*Resource

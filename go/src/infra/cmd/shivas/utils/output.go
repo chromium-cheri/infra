@@ -2152,6 +2152,12 @@ func GetSingleMachineLSE(ctx context.Context, ic ufsAPI.FleetClient, name string
 	})
 }
 
+func GetSingleNic(ctx context.Context, ic ufsAPI.FleetClient, name string) (proto.Message, error) {
+	return ic.GetNic(ctx, &ufsAPI.GetNicRequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.NicCollection, name),
+	})
+}
+
 // PrettyPrintListOfStruct takes a list of pointers to the struct and prints them in a tabular
 // format. It is best for flat structs. It does sprintf to all the fields in the struct.
 func PrettyPrintListOfStruct[X any](xs []*X) {

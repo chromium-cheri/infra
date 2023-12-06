@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"os"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 
@@ -93,41 +92,83 @@ func (c *ImportOSNicsRun) innerRun(a subcommands.Application, args []string, env
 	if err != nil {
 		return err
 	}
-	resp, err := sheetClient.Get(ctx, "1Lj2HiLT0dLBQXcLoRv3fArnlAkyYxZd6vVfQ-fBaEQI", []string{"ToR+Hydra Map(OS)"})
+	// resp, err := sheetClient.Get(ctx, "1Lj2HiLT0dLBQXcLoRv3fArnlAkyYxZd6vVfQ-fBaEQI", []string{"ToR+Hydra Map(OS)"})
+	// if err != nil {
+	// 	return err
+	// }
+
+	resp, err := sheetClient.Get(ctx, "17rVvTDxq4uSlXEjmedCuXsGsRTgmpVSMw_umA7YspBg", []string{"ToR Table"})
+	if err != nil {
+		return err
+	}
+	rackInfos := parseSwitchInfo(resp)
+	// shivasSwitchCmd := "shivas add switch -name %s -capacity 48 -rack %s\n"
+	// for _, r := range rackInfos {
+	// 	if r.ToR1 != "" {
+	// 		fmt.Printf(shivasSwitchCmd, r.ToR1, r.rackName)
+	// 	}
+	// 	if r.ToR2 != "" {
+	// 		fmt.Printf(shivasSwitchCmd, r.ToR2, r.rackName)
+	// 	}
+	// }
+
+	// Read TOR <=> Host mapping
+	resp, err = sheetClient.Get(ctx, "17rVvTDxq4uSlXEjmedCuXsGsRTgmpVSMw_umA7YspBg", []string{"STD (Dual ToR)"})
+	if err != nil {
+		return err
+	}
+	DualToRMapping, err := parseSTD(resp)
+	if err != nil {
+		return err
+	}
+	resp, err = sheetClient.Get(ctx, "17rVvTDxq4uSlXEjmedCuXsGsRTgmpVSMw_umA7YspBg", []string{"40D (Single ToR)"})
+	if err != nil {
+		return err
+	}
+	SingleToRMapping, err := parseSTD(resp)
 	if err != nil {
 		return err
 	}
 
-	rackInfos := parseSwitchInfo(resp)
-	shivasSwitchCmd := "shivas add switch -name %s -capacity 48 -rack %s\n"
-	for _, r := range rackInfos {
-		if r.ToR1 != "" {
-			fmt.Printf(shivasSwitchCmd, r.ToR1, r.rackName)
-		}
-		if r.ToR2 != "" {
-			fmt.Printf(shivasSwitchCmd, r.ToR2, r.rackName)
-		}
-	}
 	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions,
 	})
-	nicInfos, err := parseNicInfo(ctx, rackInfos, hostsToMacAddresses, ic)
+	nicInfos, err := parseNicInfo(ctx, rackInfos, hostsToMacAddresses, DualToRMapping, SingleToRMapping, ic)
 	if err != nil {
 		return err
 	}
-	shivasNicCmd := "shivas add nic -name %s:eth0 -switch %s -mac %s -machine %s -switch-port %d\n"
-	for _, n := range nicInfos {
-		if n.machineName != "" {
-			// deployed DUT
-			if n.macAddr == "" {
-				return fmt.Errorf("%s is deployed but cannot find its macaddress", n.hostName)
+	return printShivasNicCmd(ctx, ic, nicInfos)
+}
+
+type torMapping struct {
+	ToR1 map[int]string
+	ToR2 map[int]string
+}
+
+func parseSTD(torMap *sheets.Spreadsheet) (*torMapping, error) {
+	m := &torMapping{
+		ToR1: make(map[int]string),
+		ToR2: make(map[int]string),
+	}
+	for _, row := range torMap.Sheets[0].Data[0].RowData {
+		if strings.TrimSpace(row.Values[0].FormattedValue) == "1" {
+			port, err := strconv.Atoi(strings.TrimSpace(row.Values[1].FormattedValue))
+			if err != nil {
+				return nil, err
 			}
-			fmt.Printf(shivasNicCmd, n.hostName, n.switchName, n.macAddr, n.machineName, n.port)
+			m.ToR1[port] = strings.TrimSpace(row.Values[2].FormattedValue)
+		}
+		if strings.TrimSpace(row.Values[0].FormattedValue) == "2" {
+			port, err := strconv.Atoi(strings.TrimSpace(row.Values[1].FormattedValue))
+			if err != nil {
+				return nil, err
+			}
+			m.ToR2[port] = strings.TrimSpace(row.Values[2].FormattedValue)
 		}
 	}
-	return nil
+	return m, nil
 }
 
 func (c *ImportOSNicsRun) validateArgs() error {
@@ -142,6 +183,7 @@ type rackInfo struct {
 	ToR1     string
 	ToR2     string
 	column   int
+	rackType string
 }
 
 type hostInfo struct {
@@ -153,67 +195,85 @@ type hostInfo struct {
 }
 
 func parseSwitchInfo(torMap *sheets.Spreadsheet) []*rackInfo {
-	res := []*rackInfo{}
-	perRowRackMap := make(map[int]*rackInfo)
-	perRowMaxRackNum := 25
-	for _, row := range torMap.Sheets[0].Data[0].RowData {
-		firstColumn := strings.TrimSpace(row.Values[0].FormattedValue)
-		// Skip empty line
-		if firstColumn == "" {
+	var rackInfos []*rackInfo
+	for i, row := range torMap.Sheets[0].Data[0].RowData {
+		if i == 0 {
 			continue
 		}
-
-		if firstColumn == "footprint" {
-			curIndex := 1
-			for curIndex <= perRowMaxRackNum {
-				rackName := strings.TrimSpace(row.Values[curIndex+3].FormattedValue)
-				if rackName != "" {
-					perRowRackMap[curIndex] = &rackInfo{rackName: rackName, column: curIndex}
-				}
-				curIndex++
-			}
-		}
-		if firstColumn == "ToR2" {
-			curIndex := 1
-			for curIndex <= perRowMaxRackNum {
-				tor2 := strings.TrimSpace(row.Values[curIndex+3].FormattedValue)
-				if tor2 != "" && ifSwitch(tor2) {
-					perRowRackMap[curIndex].ToR2 = tor2
-				}
-				curIndex++
-			}
-		}
-		if firstColumn == "ToR1" {
-			curIndex := 1
-			for curIndex <= perRowMaxRackNum {
-				tor1 := strings.TrimSpace(row.Values[curIndex+3].FormattedValue)
-				if tor1 != "" && ifSwitch(tor1) {
-					perRowRackMap[curIndex].ToR1 = tor1
-				}
-				curIndex++
-			}
-
-			tempRacks := make([]*rackInfo, 0)
-			for _, v := range perRowRackMap {
-				tempRacks = append(tempRacks, v)
-			}
-			sort.SliceStable(tempRacks, func(i, j int) bool {
-				return tempRacks[i].column < tempRacks[j].column
-			})
-			res = append(res, tempRacks...)
-			// reset the per-row map
-			perRowRackMap = make(map[int]*rackInfo)
-		}
+		rackInfos = append(rackInfos, &rackInfo{
+			rackName: strings.TrimSpace(row.Values[1].FormattedValue),
+			ToR1:     strings.TrimSpace(row.Values[7].FormattedValue),
+			ToR2:     strings.TrimSpace(row.Values[6].FormattedValue),
+			rackType: strings.TrimSpace(row.Values[5].FormattedValue),
+		})
 	}
-	return res
+	return rackInfos
 }
 
-func parseNicInfo(ctx context.Context, racks []*rackInfo, hostsToMacAddresses map[string]string, ic ufsAPI.FleetClient) ([]*hostInfo, error) {
+func printShivasNicCmd(ctx context.Context, ic ufsAPI.FleetClient, nicInfo []*hostInfo) error {
+	var nicNames []string
+	for _, n := range nicInfo {
+		nicNames = append(nicNames, fmt.Sprintf("%s:eth0", n.hostName))
+	}
+	nics := utils.ConcurrentGet(ctx, ic, nicNames, utils.GetSingleNic)
+	nicExists := make(map[string]*ufspb.Nic, 0)
+	for _, h := range nics {
+		nic := h.(*ufspb.Nic)
+		nicExists[ufsUtil.RemovePrefix(nic.Name)] = nic
+	}
+	shivasAddNicCmd := "shivas add nic -name %s -switch %s -mac %s -machine %s -switch-port %d\n"
+	shivasUpdateNicCmd := "./shivas update nic -name %s -switch %s -mac %s -machine %s -switch-port %d\n"
+	shivasDeleteNicCmd := "./shivas delete nic %s\n"
+	var nicsToAdd []string
+	var nicsToUpdate []string
+	var nicsToDelete []string
+	for _, n := range nicInfo {
+		nicName := fmt.Sprintf("%s:eth0", n.hostName)
+		nic := nicExists[nicName]
+		if n.machineName == "" {
+			if nic != nil {
+				// the host doesn't exist anymore but its nic is not deleted correspondingly
+				nicsToDelete = append(nicsToDelete, fmt.Sprintf(shivasDeleteNicCmd, nicName))
+			}
+			continue
+		}
+		if n.macAddr == "" {
+			continue
+			// return fmt.Errorf("%s is deployed but cannot find its macaddress", n.hostName)
+		}
+		if nic == nil {
+			nicsToAdd = append(nicsToAdd, fmt.Sprintf(shivasAddNicCmd, nicName, n.switchName, n.macAddr, n.machineName, n.port))
+		} else {
+			if nic.GetSwitchInterface().GetSwitch() == n.switchName && strings.ToLower(nic.GetMacAddress()) == strings.ToLower(n.macAddr) && nic.GetMachine() == n.machineName && nic.GetSwitchInterface().GetPortName() == strconv.Itoa(n.port) {
+				continue
+			}
+			nicsToUpdate = append(nicsToUpdate, fmt.Sprintf(shivasUpdateNicCmd, nicName, n.switchName, n.macAddr, n.machineName, n.port))
+		}
+	}
+	for _, cmd := range nicsToDelete {
+		fmt.Printf(cmd)
+	}
+	// for _, cmd := range nicsToAdd {
+	// 	fmt.Printf(cmd)
+	// }
+	// for _, cmd := range nicsToUpdate {
+	// 	fmt.Printf(cmd)
+	// }
+	return nil
+}
+
+func parseNicInfo(ctx context.Context, racks []*rackInfo, hostsToMacAddresses map[string]string, DualToRMapping, SingleToRMapping *torMapping, ic ufsAPI.FleetClient) ([]*hostInfo, error) {
 	res := make([]*hostInfo, 0)
 	hostnames := make([]string, 0)
+	var torToUse map[int]string
 	for _, rack := range racks {
 		if rack.ToR1 != "" {
-			r, hosts, err := getHostsForTor1(rack.rackName, rack.ToR1)
+			if rack.rackType == "STD" {
+				torToUse = DualToRMapping.ToR1
+			} else if rack.rackType == "40D" {
+				torToUse = SingleToRMapping.ToR1
+			}
+			r, hosts, err := getHostsForTor1(rack.rackName, rack.ToR1, torToUse)
 			if err != nil {
 				return nil, err
 			}
@@ -221,7 +281,12 @@ func parseNicInfo(ctx context.Context, racks []*rackInfo, hostsToMacAddresses ma
 			hostnames = append(hostnames, hosts...)
 		}
 		if rack.ToR2 != "" {
-			r, hosts, err := getHostsForTor2(rack.rackName, rack.ToR2)
+			if rack.rackType == "STD" {
+				torToUse = DualToRMapping.ToR2
+			} else if rack.rackType == "40D" {
+				torToUse = SingleToRMapping.ToR2
+			}
+			r, hosts, err := getHostsForTor1(rack.rackName, rack.ToR2, torToUse)
 			if err != nil {
 				return nil, err
 			}
@@ -244,8 +309,8 @@ func parseNicInfo(ctx context.Context, racks []*rackInfo, hostsToMacAddresses ma
 }
 
 // Port mapping for Tor1 and Tor2:
-// https://docs.google.com/spreadsheets/d/1Qhr_ZttemysTern0NWjV6j9VVZn3Kbe_DfuF8BlzfKM/edit#gid=1942548728
-func getHostsForTor1(rackName, tor string) ([]*hostInfo, []string, error) {
+// https://docs.google.com/spreadsheets/d/17rVvTDxq4uSlXEjmedCuXsGsRTgmpVSMw_umA7YspBg/edit#gid=956279489
+func getHostsForTor1(rackName, tor string, torMap map[int]string) ([]*hostInfo, []string, error) {
 	prefix, err := getHostnamePrefix(rackName)
 	if err != nil {
 		return nil, nil, err
@@ -253,23 +318,14 @@ func getHostsForTor1(rackName, tor string) ([]*hostInfo, []string, error) {
 
 	res := make([]*hostInfo, 0)
 	hostnames := make([]string, 0)
-	for i := 1; i <= 14; i++ {
-		hostname := prefix + "host" + strconv.Itoa(56-(i-1)*2)
+	for k, v := range torMap {
+		hostname := prefix + v
+		hostnames = append(hostnames, hostname)
 		res = append(res, &hostInfo{
 			hostName:   hostname,
 			switchName: tor,
-			port:       i,
+			port:       k,
 		})
-		hostnames = append(hostnames, hostname)
-	}
-	for i := 35; i <= 48; i++ {
-		hostname := prefix + "host" + strconv.Itoa(55-(i-35)*2)
-		res = append(res, &hostInfo{
-			hostName:   hostname,
-			switchName: tor,
-			port:       i,
-		})
-		hostnames = append(hostnames, hostname)
 	}
 	return res, hostnames, nil
 }
