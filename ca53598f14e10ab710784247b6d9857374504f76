@@ -16,6 +16,24 @@
       "message": "what is the goal of the tools? \n\nmallet is just experimental tool and not for prod usage.",
       "revId": "ca53598f14e10ab710784247b6d9857374504f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0c2264_e487e1b6",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/update_cellular.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-12-06T01:03:45Z",
+      "side": 1,
+      "message": "The goal is to add a utility to help populate some cellular DUT information/labels.\n\nThe information generally only needs to be set once or twice during the DUTs life e.g. during:\n1. Initial deployment\n2. After replacing DUT SIM cards\n\nRight now, these labels are manually set using shivas, but that requires a lot of overhead on the lab team to populate them and sometimes they are not updated or are incorrectly set. We can reduce this overhead since the information is generally available on the DUT directly.\n\n\\\nThe probe doesn\u0027t need to be run regularly since these are static labels + the operation is pretty expensive. So mallet seems like the best way to trigger this probe task rather than adding it directly to the repair job.",
+      "parentUuid": "fda830a4_eedfc0d9",
+      "revId": "ca53598f14e10ab710784247b6d9857374504f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
