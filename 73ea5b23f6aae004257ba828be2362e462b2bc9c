@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de4faea_43601114",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-06T03:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b0cf481_cc0737a9",
+      "range": {
+        "startLine": 223,
+        "startChar": 17,
+        "endLine": 223,
+        "endChar": 46
+      },
+      "revId": "73ea5b23f6aae004257ba828be2362e462b2bc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca34d1e_b7e898b6",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74c2e57c_770201e2",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-06T03:06:20Z",
+      "side": 1,
+      "message": "Not right now. Regardless I\u0027ve extracted them out into constants.",
+      "parentUuid": "8ca34d1e_b7e898b6",
+      "range": {
+        "startLine": 230,
+        "startChar": 59,
+        "endLine": 230,
+        "endChar": 71
+      },
+      "revId": "73ea5b23f6aae004257ba828be2362e462b2bc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cc8ce50_974b502c",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-05T22:05:47Z",
       "side": 1,
       "message": "Please also check report content",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 34
+      },
+      "revId": "73ea5b23f6aae004257ba828be2362e462b2bc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78776395_8a4a16f6",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-06T03:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc8ce50_974b502c",
       "range": {
         "startLine": 562,
         "startChar": 2,
