@@ -51,6 +51,24 @@
       "message": "If it exceeds the limit, currently it\u0027ll just error out and won\u0027t upload anything?\n\nIs there a way to find out how common this is? I\u0027m thinking requirements could get pretty long and we\u0027d need to find a way to get to the full value as that info would be useful beyond just the truncated value.",
       "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d90d3a2_7032e302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-12-06T21:39:56Z",
+      "side": 1,
+      "message": "\u003e If it exceeds the limit, currently it\u0027ll just error out and won\u0027t upload anything?\n\nCorrect, the failing [build](https://ci.chromium.org/ui/p/chromeos/builders/test_runner/test_runner/b8762987406769217233/overview) didn\u0027t output any results for the [invocation](https://luci-milo.appspot.com/ui/inv/u-chromeos-test-2023-11-30-18-29-00-666e58e675b09d96/test-results?sortby\u003d\u0026groupby\u003d)\n\n\u003e Is there a way to find out how common this is?\n\nWe could probably look at RDB logs?\n\n\u003e we\u0027d need to find a way to get to the full value as that info would be useful beyond just the truncated value.\n\nI think the new pipeline will send the info via [properties](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto;l\u003d79) but it is till capped to \u003c\u003d 4096 bytes for the full message. If we want to have the complete information regardless of its size we would need to query it from somewhere else and join it in Testhaus",
+      "parentUuid": "cd1ce644_2404980d",
+      "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
