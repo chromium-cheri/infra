@@ -34,6 +34,24 @@
       "parentUuid": "fda830a4_eedfc0d9",
       "revId": "ca53598f14e10ab710784247b6d9857374504f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29e125e_ae81c8c8",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/update_cellular.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-06T01:13:45Z",
+      "side": 1,
+      "message": "can we include them to the deploy task, so re-run of that will repopulate labels?\n\nhaving separate tool is creates a gap in data and change deployment procedure, which we try to avoid.",
+      "parentUuid": "ff0c2264_e487e1b6",
+      "revId": "ca53598f14e10ab710784247b6d9857374504f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
