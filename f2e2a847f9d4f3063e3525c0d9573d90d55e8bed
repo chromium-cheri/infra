@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f940a066_46eb7c0a",
+        "filename": "build/images/daily/fleet_systems/puppet/3.8.7.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T18:45:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t exist: https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-docker-images-daily/1522/overview",
+      "range": {
+        "startLine": 4,
+        "startChar": 55,
+        "endLine": 4,
+        "endChar": 71
+      },
+      "revId": "f2e2a847f9d4f3063e3525c0d9573d90d55e8bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536bab66_d47ca695",
+        "filename": "docker/fleet_systems/puppet/3.8.5.Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-06T18:45:02Z",
+      "side": 1,
+      "message": "I wonder what makes it 3.8.5? There\u0027s no version here anywhere.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "f2e2a847f9d4f3063e3525c0d9573d90d55e8bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
