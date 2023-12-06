@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7cff3b_79e1d2e9",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T22:23:05Z",
+      "side": 1,
+      "message": "Would it make sense to have this return the modified object?\n\nie/\n\n```\ntest :\u003d map[x]y\nfor data :\u003d range dataSet {\n    test \u003d c.aggregateReports(test, data)\n}\n```",
+      "range": {
+        "startLine": 318,
+        "startChar": 17,
+        "endLine": 318,
+        "endChar": 41
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b953b7c7_b63c717f",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
         "patchSetId": 1
