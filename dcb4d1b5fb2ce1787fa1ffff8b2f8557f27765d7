@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53ea98e2_1e6d9f4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T00:44:26Z",
+      "side": 1,
+      "message": "Please add more details of this change here as well.",
+      "range": {
+        "startLine": 7,
+        "startChar": 69,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "dcb4d1b5fb2ce1787fa1ffff8b2f8557f27765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e30d3593_8631b1ca",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
         "patchSetId": 7
