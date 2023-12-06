@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77be4a8e_0587df48",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T21:59:08Z",
+      "side": 1,
+      "message": "nit:\n\n```\nif _, ok :\u003d data[c.date]; !ok {\n  data[c.date] \u003d map[string]int64{\n    \"covered\": 0,\n    \"total\": 0,\n  }\n```",
+      "range": {
+        "startLine": 325,
+        "startChar": 3,
+        "endLine": 328,
+        "endChar": 19
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a790dae_06fff699",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-06T21:59:08Z",
+      "side": 1,
+      "message": "Do we need tests where coverage data slice is not complete?",
+      "range": {
+        "startLine": 662,
+        "startChar": 2,
+        "endLine": 662,
+        "endChar": 14
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
