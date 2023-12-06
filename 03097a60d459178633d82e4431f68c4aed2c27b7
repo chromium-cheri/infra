@@ -16,6 +16,24 @@
       "message": "Which formats does this affect?  util.go seems more general than just Tast.\n\nHave you checked whether this will impact any existing data through BigQuery?  It seems like this is necessary context to approve this CL.",
       "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafbcbe6_9c7a7b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-12-06T20:31:26Z",
+      "side": 1,
+      "message": "All formats as this is a limit imposed by results sink in the proto definition [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/common.proto;l\u003d62;drc\u003dcedd88f159cce6e0dd910d45777c07c43167bd84). I think we should trim all values as otherwise the tag will be invalid",
+      "parentUuid": "97ce4058_463c17d0",
+      "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
