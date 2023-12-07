@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db33f25d_413d3626",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-07T16:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb7cff3b_79e1d2e9",
+      "range": {
+        "startLine": 318,
+        "startChar": 17,
+        "endLine": 318,
+        "endChar": 41
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b953b7c7_b63c717f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-06T22:20:44Z",
       "side": 1,
       "message": "This is actually aggregatedResults, not data.",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3cd2d5_bbaa039e",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-07T16:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b953b7c7_b63c717f",
       "range": {
         "startLine": 319,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce4a1ac_8148bf8b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-07T16:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7a0a27_505c5b11",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77be4a8e_0587df48",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e546d2_49a5a6ed",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-07T16:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77be4a8e_0587df48",
+      "range": {
+        "startLine": 325,
+        "startChar": 3,
+        "endLine": 328,
+        "endChar": 19
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a790dae_06fff699",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-12-06T21:59:08Z",
       "side": 1,
       "message": "Do we need tests where coverage data slice is not complete?",
+      "range": {
+        "startLine": 662,
+        "startChar": 2,
+        "endLine": 662,
+        "endChar": 14
+      },
+      "revId": "e290cc7d7769c349f2f77a1062db4857ce17584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d878adc6_129b6ab6",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-07T16:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a790dae_06fff699",
       "range": {
         "startLine": 662,
         "startChar": 2,
