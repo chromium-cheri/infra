@@ -7,7 +7,13 @@ set -e
 set -x
 set -o pipefail
 
-PREFIX="$1"
-
 cd "govc"
-go build -o "$PREFIX"
+
+PREFIX="$1"
+PKGPATH='github.com/vmware/govmomi/govc/flags'
+COMMIT="$(git rev-parse HEAD)"
+BUILD_DATE="$(date -u)"
+
+go build -ldflags="-X '${PKGPATH}.BuildVersion=${_3PP_VERSION}'
+                   -X '${PKGPATH}.BuildCommit=${COMMIT}'
+                   -X '${PKGPATH}.BuildDate=${BUILD_DATE}'" -o "$PREFIX"
