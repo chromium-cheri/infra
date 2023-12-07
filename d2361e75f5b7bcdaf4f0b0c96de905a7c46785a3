@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e872cf45_b3941510",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-07T22:29:58Z",
+      "side": 1,
+      "message": "is it l4,l7 levels? if so please add example to the message.",
+      "revId": "d2361e75f5b7bcdaf4f0b0c96de905a7c46785a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2d59f6_00f61235",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-07T22:29:58Z",
+      "side": 1,
+      "message": "i think it was expected to use `l` instead of err.",
+      "range": {
+        "startLine": 332,
+        "startChar": 86,
+        "endLine": 332,
+        "endChar": 89
+      },
+      "revId": "d2361e75f5b7bcdaf4f0b0c96de905a7c46785a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff248f83_2cd2e2f0",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-07T22:29:58Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "8faca9a8_b31fabde",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "revId": "d2361e75f5b7bcdaf4f0b0c96de905a7c46785a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
