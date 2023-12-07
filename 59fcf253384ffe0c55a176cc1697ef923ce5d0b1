@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1957a2da_7bbf3e44",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-07T20:48:59Z",
+      "side": 1,
+      "message": "Ah! Thank you for the additional context.\n\nI spent some cycles trying to figure out whether it is feasible to replace this tool with the existing cli client. We are actively trying to deprecate the old swarming API this tool is using, hence my interest. \n\nIs this script used in any automation or is it just something engineers run \"ad hoc\"? \n\nHere is what I understand the script to be doing (pls correct me if I got this totally wrong):\n1. accepts a list of botIds. It retrieves `botInfo` of each bot. If the `get` succeeds, then retrieve the last task executed on that bot.\n2. If the `terminate` flag is specified, terminate all the listed bots. Before terminating a bot, check that there are no `pending` tasks assigned specifically to that bot.  \n\nIt can also output results as a csv. It handled authenticating with swarming server too. \n\nI think the existing `swarming cli` tool covers most of the use cases of this script, if combined with some additional `unix` pipes etc. But it isn\u0027t as specific to this use-case. \n\nI tried to replicate the \"wait for pending and then terminate\" mentioned above. I\u0027ve edited this chain of commands a bit for \"brevity\". It assumes `SWARMING_SERVER` environment variable is set. \n\n```\nswarming tasks -tag \u0027id:\u003cbotid\u003e\u0027 -limit 1 -start \"unix-start-time\"\n| jq \u0027.[] | .task_id\u0027 \n| xargs swarming collect -wait\n| swarming bot -terminate \u003cbotid\u003e -wait\n```\n\nThis will only work if the bot is specifically assigned to work on a task - seen in `tag`.  \n\nCurrently, the tool does not support any `csv` outputs but will output results as json which could be converted to `csv` using `jq`. \n\nIt is probably possible for small modifications to the existing swarming `cli` could make it more user friendly to use in this fashion. \n\nIf you\u0027re not looking for an exact replication - I am hoping `swarming` will already suit folks needs.",
+      "parentUuid": "716b0fa4_bb037407",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
