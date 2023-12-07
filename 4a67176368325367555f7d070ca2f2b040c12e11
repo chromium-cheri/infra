@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d801284_01f2ca4d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-07T01:41:08Z",
+      "side": 1,
+      "message": "```suggestion\n// NeedFlush returns whether the file needs to be flushed based on OutputLocal option.\n```",
+      "range": {
+        "startLine": 887,
+        "startChar": 13,
+        "endLine": 887,
+        "endChar": 27
+      },
+      "revId": "4a67176368325367555f7d070ca2f2b040c12e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4946f219_97479e86",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 4
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "it just reports whether it needs to flush or not.\nit doesn\u0027t flush.",
       "parentUuid": "4946f219_97479e86",
+      "range": {
+        "startLine": 888,
+        "startChar": 19,
+        "endLine": 888,
+        "endChar": 28
+      },
+      "revId": "4a67176368325367555f7d070ca2f2b040c12e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547e5594_19dbc765",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-07T01:41:08Z",
+      "side": 1,
+      "message": "Ah, ack.",
+      "parentUuid": "05fa87de_56e2c611",
       "range": {
         "startLine": 888,
         "startChar": 19,
