@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7c38dd5_69256aff",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-07T22:40:00Z",
+      "side": 1,
+      "message": "This is the app label we use to select the downloader pods. This change is not directly related to L4 or L7, as downloader is actually the upstream of the L7.",
+      "parentUuid": "e872cf45_b3941510",
+      "revId": "d2361e75f5b7bcdaf4f0b0c96de905a7c46785a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f2d59f6_00f61235",
         "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
         "patchSetId": 1
@@ -55,6 +73,54 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "8faca9a8_b31fabde",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "revId": "d2361e75f5b7bcdaf4f0b0c96de905a7c46785a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80621534_9d4f8399",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-07T22:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2d59f6_00f61235",
+      "range": {
+        "startLine": 332,
+        "startChar": 86,
+        "endLine": 332,
+        "endChar": 89
+      },
+      "revId": "d2361e75f5b7bcdaf4f0b0c96de905a7c46785a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd718474_1de578df",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-07T22:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff248f83_2cd2e2f0",
       "range": {
         "startLine": 332,
         "startChar": 0,
