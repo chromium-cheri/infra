@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dea79c3_a735c9cb",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-07T01:45:42Z",
+      "side": 1,
+      "message": "only when len(cmdhash) \u003e 0 ?\n\nI\u0027m not sure it\u0027s good change",
+      "parentUuid": "a811be69_18e23c0d",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 57
+      },
+      "revId": "c26dc6adb596b53b834f100d731c842ba302e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95fa44b2_df424351",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-07T01:38:32Z",
       "side": 1,
       "message": "Please leave an explanation. Especially, it\u0027s not clear the fallback after L214.",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "c26dc6adb596b53b834f100d731c842ba302e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa42c4ec_25a3ffbf",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-07T01:45:42Z",
+      "side": 1,
+      "message": "it\u0027s not fallback.\nit\u0027s the case src is not directory (when called recusrively).",
+      "parentUuid": "95fa44b2_df424351",
       "range": {
         "startLine": 181,
         "startChar": 5,
