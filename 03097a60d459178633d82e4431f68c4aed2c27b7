@@ -69,6 +69,24 @@
       "parentUuid": "cd1ce644_2404980d",
       "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14800305_a1bc313d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-12-07T00:06:21Z",
+      "side": 1,
+      "message": "Matthew, do you think if it\u0027s worth putting truncation logic on RDB server side instead of erroring out?",
+      "parentUuid": "bafbcbe6_9c7a7b24",
+      "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
