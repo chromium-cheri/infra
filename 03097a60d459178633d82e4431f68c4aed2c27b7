@@ -87,6 +87,24 @@
       "parentUuid": "bafbcbe6_9c7a7b24",
       "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2cb5f6_1a94d8a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-12-07T06:27:00Z",
+      "side": 1,
+      "message": "ah, sorry I misunderstood by the CL description.\n\nSince this is an existing ResultDB limit there is no concern here.  Truncating it in result adapter is fine.",
+      "parentUuid": "14800305_a1bc313d",
+      "revId": "03097a60d459178633d82e4431f68c4aed2c27b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
