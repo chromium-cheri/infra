@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c2183cd_5c62fa94",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-07T21:04:00Z",
+      "side": 1,
+      "message": "I think reimplementing this in bash will be a mess. A compromise would be use https://pkg.go.dev/go.chromium.org/luci/swarming/client/swarming#Client and https://pkg.go.dev/go.chromium.org/luci/swarming/client/swarming#NewClient to get a low-level client and then implement the high-level logic on top of it. If it lacks some methods, they can be added.\n\nI also don\u0027t mind landing this as is, with an expectation that the Swarming team doesn\u0027t support this client and it will break when we turn off \"/_ah/api/\" API.",
+      "parentUuid": "1957a2da_7bbf3e44",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
