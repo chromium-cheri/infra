@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c0cfd7_818d998c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-07T17:12:15Z",
+      "side": 1,
+      "message": "Is this just landing some existing code? Because there are actual RPC client libraries to use for this, if not (otherwise definitely follow up CLs 😊). CC\u0027ing jonahhooper for consultation re: swarming client stuff. It would be good to look for opportunities to extend the existing swarming client to be more usable too.",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf2bb0b_1d2a42b3",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-07T17:12:15Z",
+      "side": 1,
+      "message": "Recommend using https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20231207042521-05030ddfa999/swarming/proto/api_v2#TaskState driectly. It includes masks for killed/done etc. too",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fbbb73_88115835",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-07T17:12:15Z",
+      "side": 1,
+      "message": "Definitely recommend using the protos though. jonahhooper@ would be great to consult.",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
