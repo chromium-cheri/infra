@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28a2d2a_541b8723",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "nit: rm empty line",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0990141_789b234a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "we already have a lot of similar logic in CLI: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go\n\ncould we put the actual logic to start the container in `common`, and only have thin wrappers for CLI/server to call that common logic?",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e38f544_e1173870",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "any reason to suppress error here?",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678b0c39_b83ade3c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "micronit: maybe \u003cblah\u003e, nil here",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d88779_63002c9f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "seems like we use `logging.Infof` (or appropriate level) in the server code: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go#101",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654f69d6_7ed2933b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "nit: can simplify with `CutSuffix`: https://pkg.go.dev/strings#CutSuffix",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0902daf8_6cb86a96",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-07T16:33:07Z",
+      "side": 1,
+      "message": "micronit: add period",
+      "revId": "471bf2e8b2c3e04d7887168fbb3aa3a945aae2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
