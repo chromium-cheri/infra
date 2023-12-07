@@ -93,6 +93,30 @@
       },
       "revId": "04cc57b02efc72c8dbdcc91e817b7d86ad67b814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bac18e4_2e2c583b",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-07T02:04:33Z",
+      "side": 1,
+      "message": "Ah, my err. nvm.",
+      "parentUuid": "8e7468d9_19259f76",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 24
+      },
+      "revId": "04cc57b02efc72c8dbdcc91e817b7d86ad67b814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
