@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "402cf153_e0a6f7aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-07T17:20:21Z",
+      "side": 1,
+      "message": "Quite sorry, I am green enough to not know how to run Tricium before mailing for review. Sometime after you started reviewing this and now, I had resolved those issues.\n\nBelow I question if we should check this in as is then update to more established methods of communication with the swarming server, or start the rewrite now.",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffffb5a3_7549d3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-07T17:20:21Z",
+      "side": 1,
+      "message": "Yes! Indeed there is a better way to do this. After dropping the \"write it in google3 approach\", I started going for minimal viable product because this is so widely used.",
+      "parentUuid": "11c0cfd7_818d998c",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf2bb0b_1d2a42b3",
@@ -37,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee48e302_a4b5ff9e",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-07T17:20:21Z",
+      "side": 1,
+      "message": "I am interested in doing this. Let me know if we check it in and change to this, or do it live.",
+      "parentUuid": "7cf2bb0b_1d2a42b3",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
@@ -48,6 +101,24 @@
       "writtenOn": "2023-12-07T17:12:15Z",
       "side": 1,
       "message": "Definitely recommend using the protos though. jonahhooper@ would be great to consult.",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fc4d18_74961660",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-07T17:20:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2fbbb73_88115835",
       "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
