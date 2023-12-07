@@ -33,6 +33,23 @@
       "message": "Hi Robbie! Any thoughts about this?",
       "revId": "66a09bef5cfa6b5ca327aae4a737add4b41ba1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11465d9_e8256e9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-07T00:14:10Z",
+      "side": 1,
+      "message": "Oh my goodness! Sorry for not seeing/reviewing this earlier 😞\n\nThis looks good to me - the only thing I would be worried about is the coupling to `git` here (i.e. we couldn\u0027t replace the git checkout with a tarball and have this still work), but I don\u0027t have a better suggestion than what you have here.",
+      "revId": "66a09bef5cfa6b5ca327aae4a737add4b41ba1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
