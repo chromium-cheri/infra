@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "716b0fa4_bb037407",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "Hello, I understand you perfectly. This is actually a tool that has been in use for many years by the sys-admins of this team. The purpose of this CL to have code that is wide use checked in ASAP.\n\nI am much more interested both in having similar functionality in `swarming` proper, and/or using the proper API, but one step at a time.\n\nIf appropriate I can add deprecation notices within the source code and client output.",
+      "parentUuid": "619711cd_4e7fa16b",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
