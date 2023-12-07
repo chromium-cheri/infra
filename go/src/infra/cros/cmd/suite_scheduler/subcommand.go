@@ -47,7 +47,7 @@ type suiteSchedulerCommand interface {
 	validate() error
 }
 
-func main() {
+func mains() {
 	opts := chromeinfra.DefaultAuthOptions()
 	s := &suiteSchedulerApplication{
 		getApplication(opts),
