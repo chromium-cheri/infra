@@ -22,6 +22,30 @@
       },
       "revId": "067d252de1982b3fe38bf01ddfdd6bce391111c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120afabb_7aa486c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-08T02:53:08Z",
+      "side": 1,
+      "message": "Done\n\nyeah, wonder not repro reliably. any log when rebuild again as expected?",
+      "parentUuid": "c9dcdbb5_1ef75276",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "067d252de1982b3fe38bf01ddfdd6bce391111c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
