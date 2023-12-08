@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a1e6a1_d7df8776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-08T15:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56895a7f_857b273d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 10
+      },
+      "revId": "d7f809cb4b581f66162d28f0d260d44a53bba71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "541dd1b5_3b37a56e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-08T02:33:13Z",
       "side": 1,
       "message": "nit: unimplemented",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "d7f809cb4b581f66162d28f0d260d44a53bba71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355e7a72_50b980fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-08T15:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541dd1b5_3b37a56e",
       "range": {
         "startLine": 13,
         "startChar": 45,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53839af8_aca18f4b",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-08T15:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823ebdb0_812447d8",
+      "range": {
+        "startLine": 165,
+        "startChar": 23,
+        "endLine": 165,
+        "endChar": 27
+      },
+      "revId": "d7f809cb4b581f66162d28f0d260d44a53bba71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc810cd_8bf3f951",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-08T02:33:13Z",
       "side": 1,
       "message": "I\u0027m not sure I fully understand this.",
+      "range": {
+        "startLine": 166,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 71
+      },
+      "revId": "d7f809cb4b581f66162d28f0d260d44a53bba71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1066b83_8aa72bdf",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-08T15:00:28Z",
+      "side": 1,
+      "message": "I meant a file could be changed multiple times a day so to keep it unique we want to have a unique combination of (file_change, CL number). Lmk if I should mention this in the comments.",
+      "parentUuid": "2dc810cd_8bf3f951",
       "range": {
         "startLine": 166,
         "startChar": 3,
