@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57956fdc_62a669e7",
+        "filename": "build/packages/bb.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-08T21:00:14Z",
+      "side": 1,
+      "message": "Even though GOARCH is \u0027arm\u0027, it seems this needs to be \u0027armv6l\u0027 (as was done for GOOS\u003dlinux GOARCH\u003darm above, line 14) because that\u0027s how build.py currently computes \u0027platform\u0027 [here](https://source.chromium.org/chromium/infra/infra/+/main:build/build.py;l\u003d964-1016;drc\u003d4031046288511ec83e091bb8a76209bed7e1c86b), otherwise it\u0027ll get skipped. But I suspect the swarming bot will also [report](https://chromium.googlesource.com/infra/luci/luci-py/+/86d3f19987c87f876e1f0861c700ba188be29f0b/client/cipd.py#307) its cipd_platform as \u0027netbsd-armv6l\u0027 instead of \u0027netbsd-arm\u0027, so I understand this the way to go at least in the short term.\n\nDone in PS 3.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e440bb4c0e6b46060550efe727ac6954859a3be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
