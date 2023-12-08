@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d837d02d_b22aeb8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-12-08T01:09:35Z",
+      "side": 1,
+      "message": "+bryner since they reviewed the Intel equivalent a while back.\n\nThis has been tested to work locally for me, although I always worry that HTML scraping like this will randomly break. Hopefully we can find a dedicated endpoint to use like we do for NVIDIA sometime in the future, but for now, this should unblock driver installation for the upcoming AMD fleet.",
+      "revId": "f15699edc16859cbd60ee5e739eb7ab366752a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
