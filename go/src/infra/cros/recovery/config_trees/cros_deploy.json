@@ -12396,6 +12396,54 @@
                   "run_control": "ALWAYS_RUN"
                 },
                 {
+                  "name": "Try cold reset DUT by servo",
+                  "docs": [
+                    "Try to cold-reset DUT by servo and do not wait.",
+                    "The action may fail if the servo is missing or unresponsive."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Is servod running",
+                      "docs": [
+                        "Verify that servo host specified in setup and servod is running."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Setup has servo info",
+                          "exec_name": "dut_servo_host_present",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Verify servod is responsive",
+                          "conditions": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_echo",
+                          "exec_args": [
+                            "ssh_check:false"
+                          ],
+                          "timeout": "10s",
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "exec_name": "servo_set",
+                  "exec_args": [
+                    "command:power_state",
+                    "string_value:reset",
+                    "timeout:30"
+                  ],
+                  "allow_fail_after_recovery": true,
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
                   "name": "Wait to be pingable (normal boot)",
                   "docs": [
                     "Wait DUT to be pingable after some action on it.",
@@ -12562,6 +12610,54 @@
                       "exec_args": [
                         "command:servo_pd_role",
                         "expected_string_value:src"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Try cold reset DUT by servo",
+                      "docs": [
+                        "Try to cold-reset DUT by servo and do not wait.",
+                        "The action may fail if the servo is missing or unresponsive."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:reset",
+                        "timeout:30"
                       ],
                       "allow_fail_after_recovery": true,
                       "run_control": "ALWAYS_RUN"
@@ -31101,6 +31197,54 @@
                       "exec_args": [
                         "command:servo_pd_role",
                         "expected_string_value:src"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Try cold reset DUT by servo",
+                      "docs": [
+                        "Try to cold-reset DUT by servo and do not wait.",
+                        "The action may fail if the servo is missing or unresponsive."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Is servod running",
+                          "docs": [
+                            "Verify that servo host specified in setup and servod is running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Setup has servo info",
+                              "exec_name": "dut_servo_host_present",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            },
+                            {
+                              "name": "Verify servod is responsive",
+                              "conditions": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_echo",
+                              "exec_args": [
+                                "ssh_check:false"
+                              ],
+                              "timeout": "10s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "sample_pass",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_set",
+                      "exec_args": [
+                        "command:power_state",
+                        "string_value:reset",
+                        "timeout:30"
                       ],
                       "allow_fail_after_recovery": true,
                       "run_control": "ALWAYS_RUN"
@@ -80069,6 +80213,54 @@
                           "run_control": "ALWAYS_RUN"
                         },
                         {
+                          "name": "Try cold reset DUT by servo",
+                          "docs": [
+                            "Try to cold-reset DUT by servo and do not wait.",
+                            "The action may fail if the servo is missing or unresponsive."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Is servod running",
+                              "docs": [
+                                "Verify that servo host specified in setup and servod is running."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                },
+                                {
+                                  "name": "Verify servod is responsive",
+                                  "conditions": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    }
+                                  ],
+                                  "exec_name": "servod_echo",
+                                  "exec_args": [
+                                    "ssh_check:false"
+                                  ],
+                                  "timeout": "10s",
+                                  "run_control": "ALWAYS_RUN"
+                                }
+                              ],
+                              "exec_name": "sample_pass",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_set",
+                          "exec_args": [
+                            "command:power_state",
+                            "string_value:reset",
+                            "timeout:30"
+                          ],
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
                           "name": "Wait to be pingable (normal boot)",
                           "docs": [
                             "Wait DUT to be pingable after some action on it.",
@@ -81206,6 +81398,54 @@
                           "exec_args": [
                             "command:servo_pd_role",
                             "expected_string_value:src"
+                          ],
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Try cold reset DUT by servo",
+                          "docs": [
+                            "Try to cold-reset DUT by servo and do not wait.",
+                            "The action may fail if the servo is missing or unresponsive."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Is servod running",
+                              "docs": [
+                                "Verify that servo host specified in setup and servod is running."
+                              ],
+                              "dependencies": [
+                                {
+                                  "name": "Setup has servo info",
+                                  "exec_name": "dut_servo_host_present",
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                },
+                                {
+                                  "name": "Verify servod is responsive",
+                                  "conditions": [
+                                    {
+                                      "name": "Setup has servo info",
+                                      "exec_name": "dut_servo_host_present",
+                                      "run_control": "RERUN_AFTER_RECOVERY"
+                                    }
+                                  ],
+                                  "exec_name": "servod_echo",
+                                  "exec_args": [
+                                    "ssh_check:false"
+                                  ],
+                                  "timeout": "10s",
+                                  "run_control": "ALWAYS_RUN"
+                                }
+                              ],
+                              "exec_name": "sample_pass",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_set",
+                          "exec_args": [
+                            "command:power_state",
+                            "string_value:reset",
+                            "timeout:30"
                           ],
                           "allow_fail_after_recovery": true,
                           "run_control": "ALWAYS_RUN"
