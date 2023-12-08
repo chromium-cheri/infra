@@ -22,6 +22,30 @@
       },
       "revId": "720e6fcfcd507fb897585c24ae19623fe4c46bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be9212d_3eea0f7d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Fail_Reproxy/out/siso/build.ninja",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-08T04:06:37Z",
+      "side": 1,
+      "message": "ah, actually it\u0027s irrelevant\nsince siso config uses stamp handler,\nbut yeah, it\u0027s for Windows.",
+      "parentUuid": "8905a1e7_d226e56f",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "720e6fcfcd507fb897585c24ae19623fe4c46bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
