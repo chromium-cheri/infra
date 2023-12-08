@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0771c9d3_b1e997da",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-08T17:20:47Z",
+      "side": 1,
+      "message": "Do you need to also check that it\u0027s a relative path to the project root?",
+      "range": {
+        "startLine": 304,
+        "startChar": 22,
+        "endLine": 304,
+        "endChar": 38
+      },
+      "revId": "7bd3c01919e3f59542efaeb275f8fcef856a0d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
