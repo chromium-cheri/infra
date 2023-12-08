@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7976c8ca_9325c5c3",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-08T02:26:14Z",
+      "side": 1,
+      "message": "lgtm % have we thought of pagination or response size for this API? if not, please add a todo",
+      "range": {
+        "startLine": 338,
+        "startChar": 28,
+        "endLine": 338,
+        "endChar": 45
+      },
+      "revId": "b2c4074dfb786bb0a3e8c11acfa6715b49bc38f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
