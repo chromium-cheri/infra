@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "422d02be_7b281774",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-08T14:50:08Z",
+      "side": 1,
+      "message": "My team has no expectation of support for a deprecated API. I will do anything I can to not delay your progress.\n\nIn the end we have some use cases we would like to solve in the most amicable way possible.\n\nFor some further context related to real usage:\n\nWe are concerned with most typically:\n  1) turn ups of hardware - 100s of bots\n  2) all hardware repairs - 1s to 10s of bots generally\n  3) seamless (as in: don\u0027t break running jobs) OS upgrades and OS updates - 100s of bots\n  4) datacenter maintenance (power events in MTV etc) 10s - 10000s of bots\n\n\nI would use findswarm with a list of bots (like 20 - 60 or so) with `-terminate`, then as the jobs complete and the bot stops its jobs I can then update the OS, or power it down for facility maintenance, etc. In this scenario I don\u0027t know and don\u0027t care about task IDs or any other details, I just need the bot to eventually stop doing important work so I can power it off.\n\nFor bot turnups I verify new racks of machines are communicating with the swarming server correctly. Here is an example of usage on an up and coming rack of machines: https://paste.googleplex.com/5363445629714432?raw\n\nFor bot repairs, we don\u0027t know what swarming server the bot is a part of. We know nothing about it except it\u0027s name. UFS is beginning to support having a field with the swarming server but that is not available everywhere and I don\u0027t know when it will be. In this case `findswarm $bot` tells us a lot, which swarming server, which pool, etc. This is useful for repairs. If we need to replace the OS or replace the hardware, we need to know which swarming server to return the bot to.\n\nFor use case #4 I generally the entirety of output from each of the known swarming servers with custom tooling, and use findswarm to \"terminate\" the entire datacenter. We\u0027ve done this several times with the power outages in CA. I don\u0027t expect custom tooling to turn of a datacenter but I mention it here because it\u0027s somewhat related.\n\nThis functionality is pretty core to our work, so I am very interested in implementing it with the new API.\n\nSomeone please decide if we check this in. Either way I will start looking at the API and the source for `swarming` and see if it looks like a fit.",
+      "parentUuid": "0c2183cd_5c62fa94",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
