@@ -46,6 +46,30 @@
       },
       "revId": "067d252de1982b3fe38bf01ddfdd6bce391111c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51bda5f5_9403a497",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-08T03:13:36Z",
+      "side": 1,
+      "message": "I attached the logs. http://b/314340745#comment23",
+      "parentUuid": "120afabb_7aa486c5",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "067d252de1982b3fe38bf01ddfdd6bce391111c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
