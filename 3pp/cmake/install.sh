@@ -32,7 +32,11 @@ cmake .. \
   -DCMAKE_USE_OPENSSL:BOOL=ON \
   -DOPENSSL_ROOT_DIR:STRING="${CMAKE_DEPS_PREFIX}" \
   -DBUILD_TESTING:BOOL=ON \
-  -DCMAKE_CXX_STANDARD:STRING=14
+  -DCMAKE_CXX_STANDARD:STRING=14 \
+  # These tests do not work on builders because they do not have SDKs for \
+  # OS's other than macOS. \
+  -DCMake_TEST_XcFramework:BOOL=OFF
+
 # Our dockcross environment should automatically set the CMAKE toolchain to
 # enable cross-compilation.
 
