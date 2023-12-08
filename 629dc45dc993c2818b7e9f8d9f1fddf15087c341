@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563b9810_a7617d7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-08T21:37:22Z",
+      "side": 1,
+      "message": "LGTN % nit",
+      "revId": "629dc45dc993c2818b7e9f8d9f1fddf15087c341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c29214_6e8ab80a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-08T21:37:22Z",
+      "side": 1,
+      "message": "nit: if devices moved out of special pool then it will keep labels, right? i think good to think about that. but it is not critical.",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 368,
+        "endChar": 5
+      },
+      "revId": "629dc45dc993c2818b7e9f8d9f1fddf15087c341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
