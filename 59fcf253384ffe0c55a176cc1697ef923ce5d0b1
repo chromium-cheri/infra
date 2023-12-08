@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6357bf63_87cd6a9d",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2023-12-08T15:14:02Z",
+      "side": 1,
+      "message": "Oh, and btw I would much prefer JSON to CSV, we had not gotten around to implementing it yet.",
+      "parentUuid": "422d02be_7b281774",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
