@@ -22,6 +22,30 @@
       },
       "revId": "7bd3c01919e3f59542efaeb275f8fcef856a0d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271478ed_ecbed6c5",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-08T18:42:41Z",
+      "side": 1,
+      "message": "I meant to add the validation on the request. See this package: https://pkg.go.dev/path/filepath#Clean",
+      "parentUuid": "0771c9d3_b1e997da",
+      "range": {
+        "startLine": 304,
+        "startChar": 22,
+        "endLine": 304,
+        "endChar": 38
+      },
+      "revId": "7bd3c01919e3f59542efaeb275f8fcef856a0d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
