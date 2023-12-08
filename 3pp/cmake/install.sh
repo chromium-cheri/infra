@@ -25,6 +25,7 @@ fi
 # Use the cmake in path to bootstrap cmak'ing cmake!
 # Force CMAKE_CXX_STANDARD to 14 because C++17 is buggy on gcc10.
 # See also: https://github.com/scikit-build/cmake-python-distributions/issues/221
+# Disable framework tests on Mac because the buiders only have the macOS SDK.
 cmake .. \
   -GNinja \
   -DCMAKE_BUILD_TYPE:STRING=Release \
@@ -32,7 +33,9 @@ cmake .. \
   -DCMAKE_USE_OPENSSL:BOOL=ON \
   -DOPENSSL_ROOT_DIR:STRING="${CMAKE_DEPS_PREFIX}" \
   -DBUILD_TESTING:BOOL=ON \
-  -DCMAKE_CXX_STANDARD:STRING=14
+  -DCMAKE_CXX_STANDARD:STRING=14 \
+  -DCMake_TEST_XcFramework:BOOL=OFF
+
 # Our dockcross environment should automatically set the CMAKE toolchain to
 # enable cross-compilation.
 
