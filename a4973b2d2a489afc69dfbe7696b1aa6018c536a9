@@ -22,6 +22,30 @@
       },
       "revId": "a4973b2d2a489afc69dfbe7696b1aa6018c536a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17478684_146e2fd9",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-08T18:41:13Z",
+      "side": 1,
+      "message": "Talked offline. Data is stored in Datastore for Findit relative to chromium/src already.",
+      "parentUuid": "bd70d627_b2c9dd2f",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 54
+      },
+      "revId": "a4973b2d2a489afc69dfbe7696b1aa6018c536a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
