@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8905a1e7_d226e56f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Fail_Reproxy/out/siso/build.ninja",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-08T03:23:07Z",
+      "side": 1,
+      "message": "Why isn\u0027t this just touch like GN\u0027s ninja? For Windows?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "720e6fcfcd507fb897585c24ae19623fe4c46bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
