@@ -211,6 +211,30 @@
       },
       "revId": "d7f809cb4b581f66162d28f0d260d44a53bba71f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74191a0b_455d98a1",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-09T00:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f2ecef_c57d8fde",
+      "range": {
+        "startLine": 166,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 71
+      },
+      "revId": "d7f809cb4b581f66162d28f0d260d44a53bba71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
