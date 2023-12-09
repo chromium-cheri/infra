@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e333b8_0e8b2458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-12-09T00:45:03Z",
+      "side": 1,
+      "message": "This is not being called since the storage layer hasn\u0027t been implemented yet. Once the proposal is solidified that will be introduced in a follow up.",
+      "revId": "627b5a600b8661349f65c4b04bcdd1f1ba2eb53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
