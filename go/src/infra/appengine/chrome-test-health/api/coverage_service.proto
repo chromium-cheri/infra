@@ -25,6 +25,10 @@ service Coverage {
   // GetAbsoluteCoverageDataOneYear returns absolute coverage numbers for the last
   // 365 days.
   rpc GetAbsoluteCoverageDataOneYear(GetAbsoluteCoverageDataOneYearRequest) returns (GetAbsoluteCoverageDataOneYearResponse);
+
+  // GetIncrementalCoverageDataOneYear returns incremental coverage numbers for the last
+  // 365 days.
+  rpc GetIncrementalCoverageDataOneYear(GetIncrementalCoverageDataOneYearRequest) returns (GetIncrementalCoverageDataOneYearResponse);
 }
 
 message BuilderConfig {
@@ -150,4 +154,33 @@ message GetAbsoluteCoverageDataOneYearResponse {
   // Each item of this list signifies Absolute Coverage percentage for a
   // particular date.
   repeated AbsoluteCoverage reports = 1;
+}
+
+message GetIncrementalCoverageDataOneYearRequest {
+  // List of source paths relative to the project root.
+  // E.g: [//, /media/cast/net/rtp/frame_buffer.cc]
+  repeated string paths = 1;
+}
+
+// IncrementalCoverage signifies percentage of file changes covered.
+// A file could be changed multiple times a day so to keep it unique we want to
+// have a unique combination of (file_change, CL number). Hence a file change is
+// defined by a combination of cl number and file_path.
+// A File change is said to be incrementally covered if the percentage of
+// incremental coverage for it exceeds 70%.
+message IncrementalCoverage {
+  // Date is of the format "YYYY-MM-DD"
+  string date = 1;
+  // file_changes_covered field signifies the number of file changes that are
+  // incrementally covered on the date
+  int64 file_changes_covered = 2;
+  // Total number of file changes made on the date
+  int64 total_file_changes = 3;
+}
+
+// GetIncrementalCoverageDataOneYearResponse returns the incremental coverage data.
+message GetIncrementalCoverageDataOneYearResponse {
+  // Each item of this list signifies percentage of file changes which are
+  // incrementally covered for a particular date.
+  repeated IncrementalCoverage reports = 1;
 }
