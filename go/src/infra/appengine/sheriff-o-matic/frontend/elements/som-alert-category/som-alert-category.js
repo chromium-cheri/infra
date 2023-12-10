@@ -79,7 +79,9 @@ class SomAlertCategory extends Polymer.mixinBehaviors(
     let alerts = Polymer.dom(this.root).querySelectorAll('.alert-item');
     for (let i = 0; i < alerts.length; i++) {
       let a = alerts[i];
-      keys[a.alert.key] = a.checked;
+      // if (a) {
+      //   keys[a.alert.key] = a.checked;
+      // }
     }
     this._checkedAlertKeys = keys;
   }

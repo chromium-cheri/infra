@@ -15,62 +15,15 @@ import TableRow from '@mui/material/TableRow';
 import Link from '@mui/material/Link';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
+import {Culprit, GitilesCommit, HeuristicAnalysis, LuciBisectionResult, NthSectionAnalysis, RegressionRange} from './server_json';
+
+// Allow use of Google Analytics to pass the type checker.
+declare const ga: any;
 
 interface LuciBisectionResultSectionProps {
   result: LuciBisectionResult | null;
 }
 
-interface LuciBisectionResult {
-  analysis: LuciBisectionAnalysis;
-  is_supported: boolean;
-  failed_bbid: string;
-}
-
-interface LuciBisectionAnalysis {
-  analysis_id: string;
-  heuristic_result: HeuristicAnalysis;
-  nth_section_result: NthSectionAnalysis;
-  culprits: Culprit[];
-}
-
-interface HeuristicAnalysis {
-  suspects: HeuristicSuspect[];
-}
-
-interface HeuristicSuspect {
-  // TODO (nqmtuan): Also display if a verification is in progress.
-  reviewUrl: string;
-  justification: string;
-  score: number;
-  confidence_level: number;
-}
-
-interface NthSectionAnalysis {
-  suspect: NthSectionSuspect;
-  remaining_nth_section_range: RegressionRange;
-}
-
-interface NthSectionSuspect {
-  reviewUrl: string;
-  reviewTitle: string;
-}
-
-interface RegressionRange {
-  last_passed: GitilesCommit;
-  first_failed: GitilesCommit;
-}
-
-interface GitilesCommit {
-  host: string;
-  project: string;
-  ref: string;
-  id: string;
-}
-
-interface Culprit {
-  review_url: string;
-  review_title: string;
-}
 
 interface LuciBisectionCulpritSectionProps {
   culprits: Culprit[];

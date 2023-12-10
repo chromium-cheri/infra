@@ -1,4 +1,7 @@
 import { QueryClient } from "react-query";
+import createCache from '@emotion/cache';
+import { EmotionCache } from "@emotion/react";
+import { createContext } from "react";
 
 export type TreesJson = TreeJson[];
 
@@ -44,6 +47,7 @@ export interface AlertExtensionJson {
     regression_ranges: RegressionRangeJson[];
     suspected_cls: null;
     tree_closer: false;
+    luci_bisection_result: LuciBisectionResult;
 }
 
 // TODO: AlertBuilderJson fields were added based on example data.  There may be missing or incorrect fields.
@@ -95,6 +99,18 @@ export interface AlertReasonTestJson {
     realm: string;
     variant_hash: string;
     cluster_name: string;
+    cur_counts: TestResultCountsJson;
+    prev_counts: TestResultCountsJson;
+    cur_start_hour: string;
+    prev_end_hour: string;
+    ref_hash: string;
+    regression_end_position: number;
+    regression_start_position: number;
+}
+
+export interface TestResultCountsJson {
+    total_results: number;
+    unexpected_results: number;
 }
 
 // TODO: RegressionRangeJson fields were added based on example data.  There may be missing or incorrect fields.
@@ -107,6 +123,146 @@ export interface RegressionRangeJson {
     url: string;
 }
 
+// TODO: AnnotationJson fields were added based on example data.  There may be missing or incorrect fields.
+export interface AnnotationJson {
+    KeyDigest: string;
+    ModificationTime: string;
+    Tree: string;
+    bug_data: { [id: number]: AnnotationBugDataJson };
+    bugs: BugId[];
+    comments: null;
+    group_id: string;
+    key: string;
+    snoozeTime: number | null;
+}
+
+export interface BugId {
+    id: number;
+    projectId: string;
+}
+
+export interface AnnotationBugDataJson {
+    id: string;
+    projectId: string;
+    status: string;
+    summary: string;
+}
+
+export interface BugQueueJson {
+    issues: BugJson[];
+    extras: {
+        priority_field: string;
+    };
+}
+
+export interface BugJson {
+    name: string;
+    summary: string;
+    state: number;
+    status: {
+        status: string;
+        derivation: number;
+    };
+    reporter: string;
+    owner?: {
+        user: string;
+        derivation: number;
+    };
+    labels: {
+        label: string;
+        derivation: number;
+    }[];
+    attachment_count?: number;
+    components?: {
+        component: string,
+        derivation: number;
+    }[];
+    cc_users?: {
+        user: string;
+        derivation: number;
+    }[];
+    field_values: {
+        field: string;
+        value: string;
+        derivation: number;
+    }[];
+    create_time: {
+        seconds: number;
+    };
+    modify_time: {
+        seconds: number;
+    };
+    component_modify_time: {
+        seconds: number;
+    };
+    status_modify_time: {
+        seconds: number;
+    };
+    owner_modify_time: {
+        seconds: number;
+    };
+    star_count: number;
+}
+
+export interface LuciBisectionResult {
+    analysis: LuciBisectionAnalysis;
+    is_supported: boolean;
+    failed_bbid: string;
+}
+
+export interface LuciBisectionAnalysis {
+    analysis_id: string;
+    heuristic_result: HeuristicAnalysis;
+    nth_section_result: NthSectionAnalysis;
+    culprits: Culprit[];
+}
+
+export interface HeuristicAnalysis {
+    suspects: HeuristicSuspect[];
+}
+
+export interface HeuristicSuspect {
+    // TODO (nqmtuan): Also display if a verification is in progress.
+    reviewUrl: string;
+    justification: string;
+    score: number;
+    confidence_level: number;
+}
+
+export interface NthSectionAnalysis {
+    suspect: NthSectionSuspect;
+    remaining_nth_section_range: RegressionRange;
+}
+
+export interface NthSectionSuspect {
+    reviewUrl: string;
+    reviewTitle: string;
+}
+
+export interface RegressionRange {
+    last_passed: GitilesCommit;
+    first_failed: GitilesCommit;
+}
+
+export interface GitilesCommit {
+    host: string;
+    project: string;
+    ref: string;
+    id: string;
+}
+
+export interface Culprit {
+    review_url: string;
+    review_title: string;
+}
+
+
 // Create a React Query client to share globally.
 // TODO: once a full conversion to React is complete, move this to the file with the main App component.
 export const queryClient = new QueryClient()
+
+export const modalCache = createCache({
+    key: 'som',
+});
+
+export const EmotionCacheContext: React.Context<EmotionCache> = createContext(modalCache);

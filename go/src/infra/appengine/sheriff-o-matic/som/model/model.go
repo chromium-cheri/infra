@@ -148,6 +148,13 @@ type annotationRemove struct {
 	GroupID  bool          `json:"group_id"`
 }
 
+// Rule is a rule which sheriff-o-matic uses to groups alerts.
+type Rule struct {
+	Tree   *datastore.Key `gae:"$parent" json:"-"`
+	ID     string         `gae:"$id" json:"id"`
+	Filter string         `json:"filter"`
+}
+
 func appendToBugList(knownBugs []MonorailBug, newBug MonorailBug) []MonorailBug {
 	for _, knownBug := range knownBugs {
 		if knownBug.BugID == newBug.BugID && knownBug.ProjectID == newBug.ProjectID {

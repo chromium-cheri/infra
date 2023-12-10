@@ -4,8 +4,9 @@ import { Alert, Button, CircularProgress, Dialog, DialogActions, DialogContent, 
 import { render } from 'react-dom';
 import { useMutation, QueryClientProvider } from 'react-query';
 
-import { AlertBuilderJson, AlertJson, queryClient, TreeJson, treeJsonFromName } from './server_json';
+import { AlertBuilderJson, AlertJson, BugId, modalCache, queryClient, TreeJson, treeJsonFromName } from './server_json';
 import { isTrooperAlertType } from './alert_types';
+import { CacheProvider } from '@emotion/react';
 
 interface FileBugDialogProps {
     alerts: AlertJson[];
@@ -35,19 +36,21 @@ export const FileBugDialog = (props: FileBugDialogProps) => {
         </Dialog>
     }
 
-    return <Dialog open={props.open} onClose={props.onClose}>
-        <DialogTitle>File a new bug</DialogTitle>
-        <DialogContent>
-            {linkBugMutation.isError ? <Alert severity='error'>Error linking bug: {(linkBugMutation.error as Error).message}</Alert> : null}
-            <Typography>Please use <Link target="_blank" href={fileBugLink(props.tree, props.alerts)}>this link to create a bug</Link> for this alert.</Typography>
-            <Typography>Once it is created, please copy the bug id into the box to link the bug.</Typography>
-            <TextField sx={{ marginTop: '10px' }} label="Bug ID" autoFocus value={bugId} onChange={e => setBugId(e.target.value)} />
-        </DialogContent>
-        <DialogActions>
-            <Button onClick={() => props.onClose()}>Close</Button>
-            <Button onClick={() => linkBugMutation.mutate({ bugId })}>Link Bug</Button>
-        </DialogActions>
-    </Dialog>;
+    return <CacheProvider value={modalCache}>
+        <Dialog open={props.open} onClose={props.onClose}>
+            <DialogTitle>File a new bug</DialogTitle>
+            <DialogContent>
+                {linkBugMutation.isError ? <Alert severity='error'>Error linking bug: {(linkBugMutation.error as Error).message}</Alert> : null}
+                <Typography>Please use <Link target="_blank" href={fileBugLink(props.tree, props.alerts)}>this link to create a bug</Link> for this alert.</Typography>
+                <Typography>Once it is created, please copy the bug id into the box to link the bug.</Typography>
+                <TextField sx={{ marginTop: '10px' }} label="Bug ID" autoFocus value={bugId} onChange={e => setBugId(e.target.value)} />
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={() => props.onClose()}>Close</Button>
+                <Button onClick={() => linkBugMutation.mutate({ bugId })}>Link Bug</Button>
+            </DialogActions>
+        </Dialog>
+    </CacheProvider>;
 }
 
 const monorailProjectId = (tree: TreeJson): string => {
@@ -78,9 +81,8 @@ const bugSummary = (tree: TreeJson, alerts: AlertJson[]): string => {
 }
 
 const alertIsTestFailure = (alert: AlertJson): boolean => {
-    return alert.type === 'test-failure' ||
-        (alert.extension && alert.extension.reason && alert.extension.reason.step
-            && alert.extension.reason.step.includes('test'));
+    return (alert.type === 'test-failure')
+        || alert.extension?.reason?.step?.includes('test');
 }
 
 const bugComment = (tree: TreeJson, alerts: AlertJson[]): string => {
@@ -93,7 +95,7 @@ const bugComment = (tree: TreeJson, alerts: AlertJson[]): string => {
             } else {
                 result += alert.title + '\n\n';
             }
-            const failuresInfo = [];
+            const failuresInfo: string[] = [];
             for (const builder of alert.extension.builders) {
                 failuresInfo.push(builderFailureInfo(builder));
             }
@@ -165,7 +167,7 @@ const bugLabels = (tree: TreeJson, alerts: AlertJson[]): string[] => {
     return labels;
 }
 
-const linkBug = async (tree: TreeJson, alerts: AlertJson[], bugId: string): Promise<void> => {
+export const linkBug = async (tree: TreeJson, alerts: AlertJson[], bugId: string): Promise<void> => {
     const data = {
         bugs: [{
             id: bugId,
@@ -176,6 +178,11 @@ const linkBug = async (tree: TreeJson, alerts: AlertJson[], bugId: string): Prom
     const promises = alerts.map((alert) => post('/api/v1/annotations/' + tree.name + '/add', { ...data, key: alert.key }));
     await Promise.all(promises);
 }
+
+export const unlinkBug = async (tree: TreeJson, alert: AlertJson, bugs: BugId[]): Promise<void> => {
+    await post('/api/v1/annotations/' + tree.name + '/remove', { bugs, key: alert.key });
+}
+
 const post = async (path: string, data: any): Promise<any> => {
     const response = await fetch(path, {
         method: 'POST',
@@ -183,7 +190,7 @@ const post = async (path: string, data: any): Promise<any> => {
         body: JSON.stringify({
             xsrf_token: (window as any).xsrfToken,
             data,
-          }),
+        }),
     })
     if (!response.ok) {
         throw new Error(await response.text())
@@ -194,7 +201,7 @@ const post = async (path: string, data: any): Promise<any> => {
 export class SomFileBugDialog extends HTMLElement {
     props: FileBugDialogProps = {
         alerts: [],
-        tree: null,
+        tree: null as unknown as TreeJson,
         open: false,
         onClose: () => { },
     };
@@ -210,14 +217,19 @@ export class SomFileBugDialog extends HTMLElement {
     }
 
     open(treeName: string, alerts: AlertJson[]) {
-        this.props.open = true;
-        this.props.tree = treeJsonFromName(treeName);
-        this.props.alerts = alerts;
-        this.render();
+        const tree = treeJsonFromName(treeName);
+        if (tree) {
+            this.props.open = true;
+            this.props.tree = tree;
+            this.props.alerts = alerts;
+            this.render();
+        } else {
+            throw new Error(`Cannot open bug dialog: cannot find JSON for tree ${treeName}`);
+        }
     }
 
     render() {
-        if (!this.isConnected) {
+        if (!this.isConnected || !this.props.tree) {
             return;
         }
         render(<QueryClientProvider client={queryClient}>
