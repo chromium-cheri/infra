@@ -143,6 +143,12 @@ func UpdatePackageToProd(cipdInstalledPath string, outWriter io.Writer, errWrite
 	return UpdatePackage(cipdInstalledPath, "prod", outWriter, errWriter)
 }
 
+// getPkgName appends the platform magic var to the cipd installed path to make
+// a valid package name.
+func getPkgName(cipdInstalledPath string) string {
+	return fmt.Sprintf("%s${platform}", cipdInstalledPath)
+}
+
 // UpdatePackage updates a given package by its cipd path to given tag.
 func UpdatePackage(cipdInstalledPath, refTag string, outWriter io.Writer, errWriter io.Writer) error {
 	d, err := executableDir()
@@ -153,8 +159,9 @@ func UpdatePackage(cipdInstalledPath, refTag string, outWriter io.Writer, errWri
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("cipd", "ensure", "-root", root, "-ensure-file", "-")
-	cmd.Stdin = strings.NewReader(fmt.Sprintf("%s${platform} %s", cipdInstalledPath, refTag))
+	// Use install rather than ensure to prevent other packages from being
+	// overwritten.
+	cmd := exec.Command("cipd", "install", "-root", root, getPkgName(cipdInstalledPath), refTag)
 	cmd.Stdout = outWriter
 	cmd.Stderr = errWriter
 	if err := cmd.Run(); err != nil {
