@@ -301,6 +301,11 @@ func (covServer *coverageServer) GetIncrementalCoverageDataOneYear(
 	ctx context.Context,
 	req *api.GetIncrementalCoverageDataOneYearRequest,
 ) (*api.GetIncrementalCoverageDataOneYearResponse, error) {
+	isPathListPresent := validatePresence(req.Paths)
+	if !isPathListPresent {
+		return nil, appstatus.Errorf((codes.InvalidArgument), "Paths should be specified")
+	}
+
 	return nil, nil
 }
 

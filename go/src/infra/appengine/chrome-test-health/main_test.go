@@ -519,6 +519,29 @@ func TestGetAbsoluteCoverageDataOneYear(t *testing.T) {
 	})
 }
 
+func TestGetIncrementalCoverageDataOneYear(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	mock := &coverageClientMock{}
+	srv := &coverageServer{
+		Client: mock,
+	}
+	request := &api.GetIncrementalCoverageDataOneYearRequest{
+		Paths: []string{"//p1/p2/"},
+	}
+
+	Convey("Should fail", t, func() {
+		Convey("Missing paths", func() {
+			req := request
+			req.Paths = []string{}
+			resp, err := srv.GetIncrementalCoverageDataOneYear(ctx, req)
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "Paths should be specified")
+			So(resp, ShouldBeNil)
+		})
+	})
+}
+
 func TestGetProjectDefaultConfig(t *testing.T) {
 	t.Parallel()
 
