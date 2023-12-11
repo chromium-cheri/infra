@@ -16,6 +16,24 @@
       "message": "How did you find this issue? Can you share a link of job or a bug?",
       "revId": "dd5d186e5c4e761b35e03a0a0ae7d1afd8be603d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eff3e1a_9b0e9384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-11T09:51:00Z",
+      "side": 1,
+      "message": "I tried to refactor Update and UpdateFromLocal to support restat for remote, and noticed this.\n\nI think there is actual issue since mtime is correctly updated, so even if IsUpdated false, input mtime becomes newer than output so next step of rest will run when restat step updates the output.",
+      "parentUuid": "393d217a_76bdc0e5",
+      "revId": "dd5d186e5c4e761b35e03a0a0ae7d1afd8be603d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
