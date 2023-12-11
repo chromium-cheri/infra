@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b141a6f6_b706179f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-11T16:23:37Z",
+      "side": 1,
+      "message": "Wow, this is convoluted but seems like what is needed at the moment.\n\nHypothetically, if the version was fixed in the fetch script, and the recipe had a way to natively specify the referer URL, would that be enough to allow using the \u0027normal\u0027 workflow and also avoid scraping the HTML (i.e. just construct the download URL programmatically)?\n\nThe Mac failure you see here should be fixed once https://chromium-review.googlesource.com/c/infra/infra/+/5106948 is submitted.",
+      "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
