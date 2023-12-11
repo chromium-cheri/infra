@@ -403,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26550cf2_57742c60",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T21:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5721ca5a_2eb7d116",
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72c9a6dd_15b8dfd1",
