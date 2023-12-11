@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1e4e03_f2b4cc75",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-12-11T23:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b942a1d6_bbe3a9af",
+      "range": {
+        "startLine": 371,
+        "startChar": 10,
+        "endLine": 371,
+        "endChar": 13
+      },
+      "revId": "fc70fbcaf587f97768116e0270205f49e3fb9342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54155994_86044c7b",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-12-09T01:21:07Z",
       "side": 1,
       "message": "nit: please add note that it is ok not to find machine as that mean we do not have a nic.",
+      "revId": "fc70fbcaf587f97768116e0270205f49e3fb9342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb55656a_4127636d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-12-11T23:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54155994_86044c7b",
       "revId": "fc70fbcaf587f97768116e0270205f49e3fb9342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
