@@ -16,6 +16,24 @@
       "message": "Wow, this is convoluted but seems like what is needed at the moment.\n\nHypothetically, if the version was fixed in the fetch script, and the recipe had a way to natively specify the referer URL, would that be enough to allow using the \u0027normal\u0027 workflow and also avoid scraping the HTML (i.e. just construct the download URL programmatically)?\n\nThe Mac failure you see here should be fixed once https://chromium-review.googlesource.com/c/infra/infra/+/5106948 is submitted.",
       "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110178c0_7db7a96a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-12-11T19:49:04Z",
+      "side": 1,
+      "message": "\u003e Hypothetically, if the version was fixed in the fetch script, and the recipe had a way to natively specify the referer URL, would that be enough to allow using the \u0027normal\u0027 workflow and also avoid scraping the HTML (i.e. just construct the download URL programmatically)?\n\nI don\u0027t think that will get us what we want - the idea is to automatically pull in new versions of the driver once they become available, so having a fixed version in the script isn\u0027t viable.\n\nFor NVIDIA, we\u0027re able to query the most recent driver version and get its download link using a generated URL [1]. I believe this originally came from someone looking into where NVIDIA\u0027s software looks when automatic driver updates are enabled. I\u0027d be very surprised if AMD didn\u0027t have something similar that we could use, but we\u0027ll have to either find work someone else has done or do some investigation ourselves.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:3pp/nvidia_gtx_1660_drivers/pull_current_nvidia_drivers.py;l\u003d85?q\u003d-file:%5Eout%20-file:%5Egen%20pull_current_nvidia_drivers.py",
+      "parentUuid": "b141a6f6_b706179f",
+      "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
