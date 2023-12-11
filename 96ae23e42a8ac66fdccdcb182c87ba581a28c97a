@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf17676_18a03d07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T21:10:21Z",
+      "side": 1,
+      "message": "I think this needs some clarification. Where would there be missing dates? In the response?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "96ae23e42a8ac66fdccdcb182c87ba581a28c97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dc2c13_8a846870",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T21:10:21Z",
+      "side": 1,
+      "message": "Please be as detailed in this commit message part.",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "96ae23e42a8ac66fdccdcb182c87ba581a28c97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
