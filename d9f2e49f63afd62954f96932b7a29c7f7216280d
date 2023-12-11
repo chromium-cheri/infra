@@ -91,6 +91,30 @@
       },
       "revId": "d9f2e49f63afd62954f96932b7a29c7f7216280d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0125608b_e0e0593b",
+        "filename": "go/src/infra/appengine/chrome-test-health/api/coverage_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T21:30:20Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:appengine/findit/handlers/code_coverage/process_coverage.py;l\u003d47?q\u003dappengine%2Ffindit%2Fhandlers%2Fcode_coverage%2Fprocess_coverage.py\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "85230992_b0f98086",
+      "range": {
+        "startLine": 170,
+        "startChar": 39,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "d9f2e49f63afd62954f96932b7a29c7f7216280d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
