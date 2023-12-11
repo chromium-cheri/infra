@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b7958a_ae14c5af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f224e87_1e70c4d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a2ff1b_7ddc1bef",
@@ -85,6 +109,30 @@
       "writtenOn": "2023-12-02T00:03:50Z",
       "side": 1,
       "message": "Should also check if r.migrationFilepath is absolute?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d360a26b_de26514a",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a2ff1b_7ddc1bef",
       "range": {
         "startLine": 58,
         "startChar": 6,
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd7f683_786c754f",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b922d83_c3a6e129",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e69e0e9a_169fcc7e",
@@ -131,6 +203,30 @@
       "writtenOn": "2023-12-02T00:03:50Z",
       "side": 1,
       "message": "I think this part could be in run() instead.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1d29f4_45cd9696",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e69e0e9a_169fcc7e",
       "range": {
         "startLine": 62,
         "startChar": 1,
@@ -212,6 +308,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57af6076_1c8a0084",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f63827_0833a9ca",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b01d153_3274a790",
@@ -225,6 +345,24 @@
       "writtenOn": "2023-12-02T00:03:50Z",
       "side": 1,
       "message": "You also skip if strings.ToLower(md.Monorail.Project) !\u003d \"\" \u0026\u0026 strings.ToLower(md.Monorail.Project) !\u003d \"chromium\"",
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc90bf8c_eefd5611",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "I think the project field is generally inherited from the root DIR_METADATA, so many of the files actually do not specify it. Since this code is reading the metadata file directly, having this enforcement will likely cause a significant reduction in migration. wdyt?",
+      "parentUuid": "7b01d153_3274a790",
       "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -265,6 +403,54 @@
       "writtenOn": "2023-12-02T00:03:50Z",
       "side": 1,
       "message": "logging.Warningf()?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5357bf66_1903ba0f",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72c9a6dd_15b8dfd1",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "af7b5a6337365af815555ee4cf9cecf514d85887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f35ad9_164f8792",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T17:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66a0016_6d24e8cc",
       "range": {
         "startLine": 62,
         "startChar": 2,
