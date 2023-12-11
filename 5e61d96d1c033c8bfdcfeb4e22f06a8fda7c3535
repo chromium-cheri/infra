@@ -16,6 +16,24 @@
       "message": "Do you have a plan for a better way to access gcloud credentials inside a derivation?",
       "revId": "5e61d96d1c033c8bfdcfeb4e22f06a8fda7c3535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1e96db_ff5f46ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-12-11T22:34:03Z",
+      "side": 1,
+      "message": "I don\u0027t have a clear plan other than symlink gcloud to the derivation. Another option is save the image to cipd so we can import it inside derivation.\nWe will explore these options when working on building dockcross images using pkgbuild.",
+      "parentUuid": "925ce195_607037a9",
+      "revId": "5e61d96d1c033c8bfdcfeb4e22f06a8fda7c3535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
