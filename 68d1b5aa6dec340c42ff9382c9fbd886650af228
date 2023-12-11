@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10b4009_6a1a4b19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T21:07:54Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "68d1b5aa6dec340c42ff9382c9fbd886650af228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50e6399_38908cb9",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-11T21:07:54Z",
+      "side": 1,
+      "message": "nit: I know they resolve to the same value, but should we use their constant?\n\nSee https://go.dev/src/time/format.go - DateOnly",
+      "range": {
+        "startLine": 386,
+        "startChar": 34,
+        "endLine": 386,
+        "endChar": 46
+      },
+      "revId": "68d1b5aa6dec340c42ff9382c9fbd886650af228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
