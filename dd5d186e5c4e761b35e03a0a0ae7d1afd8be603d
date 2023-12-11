@@ -34,6 +34,64 @@
       "parentUuid": "393d217a_76bdc0e5",
       "revId": "dd5d186e5c4e761b35e03a0a0ae7d1afd8be603d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90007273_1505ef93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-11T12:59:45Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "3eff3e1a_9b0e9384",
+      "revId": "dd5d186e5c4e761b35e03a0a0ae7d1afd8be603d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89924d1c_c45705e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-11T12:59:45Z",
+      "side": 1,
+      "message": "The fix looks good.",
+      "revId": "dd5d186e5c4e761b35e03a0a0ae7d1afd8be603d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e6fa9e_9e4ad433",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-11T12:59:45Z",
+      "side": 1,
+      "message": "At glance, I wasn\u0027t able to find the difference from `TestUpdateFromLocal_Restat_update`. \nCan you point out the differences? Ideally, please leave comments on the test cases.",
+      "range": {
+        "startLine": 715,
+        "startChar": 5,
+        "endLine": 715,
+        "endChar": 40
+      },
+      "revId": "dd5d186e5c4e761b35e03a0a0ae7d1afd8be603d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
