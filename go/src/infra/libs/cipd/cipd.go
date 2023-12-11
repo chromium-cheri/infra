@@ -153,8 +153,7 @@ func UpdatePackage(cipdInstalledPath, refTag string, outWriter io.Writer, errWri
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("cipd", "ensure", "-root", root, "-ensure-file", "-")
-	cmd.Stdin = strings.NewReader(fmt.Sprintf("%s${platform} %s", cipdInstalledPath, refTag))
+	cmd := exec.Command("cipd", "install", "-root", root, cipdInstalledPath, refTag)
 	cmd.Stdout = outWriter
 	cmd.Stderr = errWriter
 	if err := cmd.Run(); err != nil {
