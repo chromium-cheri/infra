@@ -293,10 +293,14 @@ func (covServer *coverageServer) GetAbsoluteCoverageDataOneYear(
 		return nil, appstatus.Errorf((codes.InvalidArgument), "Either paths or components should be specified")
 	}
 
-	return nil, nil
+	resp, err := covServer.Client.GetAbsoluteCoverageDataOneYear(ctx, req)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching the absolute coverage stats: %s", err)
+		return nil, err
+	}
+	return resp, nil
 }
 
-// GetIncrementalCoverageDataOneYear TO_BE_IMPLEMENTED
 func (covServer *coverageServer) GetIncrementalCoverageDataOneYear(
 	ctx context.Context,
 	req *api.GetIncrementalCoverageDataOneYearRequest,
@@ -306,7 +310,12 @@ func (covServer *coverageServer) GetIncrementalCoverageDataOneYear(
 		return nil, appstatus.Errorf((codes.InvalidArgument), "Paths should be specified")
 	}
 
-	return nil, nil
+	resp, err := covServer.Client.GetIncrementalCoverageDataOneYear(ctx, req)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching the incremental coverage stats: %s", err)
+		return nil, err
+	}
+	return resp, nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
