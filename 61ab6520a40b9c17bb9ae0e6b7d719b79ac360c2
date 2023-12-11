@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f19d6ba_7cde31fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-11T19:27:49Z",
+      "side": 1,
+      "message": "This won\u0027t actually do anything, we don\u0027t have builders set up for this architecture (nor linux-mips, actually)\n\nI believe the standard way to plug in these unsupported architectures is to install the tool (ninja, here) yourself and make sure it is in $PATH.\n\nsokcevic@ or iannucci@ maybe you can offer more detail?",
+      "revId": "61ab6520a40b9c17bb9ae0e6b7d719b79ac360c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
