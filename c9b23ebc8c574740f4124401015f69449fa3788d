@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729ea515_2ed8aaf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-12-11T22:19:44Z",
+      "side": 1,
+      "message": "`cipd install` is buggy and unfinished, I can\u0027t predict what will happen long term with this change.",
+      "revId": "c9b23ebc8c574740f4124401015f69449fa3788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
