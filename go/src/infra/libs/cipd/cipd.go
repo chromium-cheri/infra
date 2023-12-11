@@ -143,6 +143,10 @@ func UpdatePackageToProd(cipdInstalledPath string, outWriter io.Writer, errWrite
 	return UpdatePackage(cipdInstalledPath, "prod", outWriter, errWriter)
 }
 
+func getPkgName(cipdInstalledPath string) string {
+	return fmt.Sprintf("%s${platform}", cipdInstalledPath)
+}
+
 // UpdatePackage updates a given package by its cipd path to given tag.
 func UpdatePackage(cipdInstalledPath, refTag string, outWriter io.Writer, errWriter io.Writer) error {
 	d, err := executableDir()
@@ -153,7 +157,7 @@ func UpdatePackage(cipdInstalledPath, refTag string, outWriter io.Writer, errWri
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("cipd", "install", "-root", root, cipdInstalledPath, refTag)
+	cmd := exec.Command("cipd", "install", "-root", root, getPkgName(cipdInstalledPath), refTag)
 	cmd.Stdout = outWriter
 	cmd.Stderr = errWriter
 	if err := cmd.Run(); err != nil {
