@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc02bd3d_33d0ec5b",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-11T15:32:53Z",
+      "side": 1,
+      "message": "Sounds good! I\u0027ve approved, but with the expectation that `findswarm` will not be supported when the `v1` API is turned off. Feel free to reach out if you have any questions about either the `v2` API or the `swarming` cli tool!",
+      "parentUuid": "6357bf63_87cd6a9d",
+      "revId": "59fcf253384ffe0c55a176cc1697ef923ce5d0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fbbb73_88115835",
         "filename": "go/src/infra/fleet/findswarm/findswarm.go",
         "patchSetId": 3
