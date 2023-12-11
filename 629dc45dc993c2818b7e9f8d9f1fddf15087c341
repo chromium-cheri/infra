@@ -39,6 +39,30 @@
       },
       "revId": "629dc45dc993c2818b7e9f8d9f1fddf15087c341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c1d507_76ce1132",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2023-12-11T20:26:42Z",
+      "side": 1,
+      "message": "SG, will keep in mind, all of the devices in this pool are self-managed by the connectivity team so there\u0027s no real risk of devices being moved between pools. Worst case devices would be decommissioned and re-deployed so labels would be cleared anyway.",
+      "parentUuid": "a9c29214_6e8ab80a",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 368,
+        "endChar": 5
+      },
+      "revId": "629dc45dc993c2818b7e9f8d9f1fddf15087c341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
