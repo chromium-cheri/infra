@@ -17,6 +17,11 @@ def main():
   with open(options.input) as r:
     data = r.read()
 
+  # error
+  if "error" in data:
+    sys.stderr.write("error\n")
+    return 1
+
   if os.path.exists(options.output):
     oldData = ""
     with open(options.output) as r:
@@ -24,10 +29,6 @@ def main():
     # for restat
     if data == oldData:
       return 0
-    # error
-    if "error" in oldData:
-      sys.stderr.write("error\n")
-      return 1
   with open(options.output, "w") as w:
     w.write(data)
   return 0
