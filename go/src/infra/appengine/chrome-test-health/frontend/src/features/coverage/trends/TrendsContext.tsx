@@ -215,7 +215,7 @@ export const TrendsContextProvider = (props: TrendsContextProviderProps) => {
         (response: GetProjectDefaultConfigResponse) => {
           let platform = params.platform;
           let filteredPlatform = filterPlatform(response.builderConfig, platform);
-          if (filteredPlatform == null) {
+          if (filterPlatform == null) {
             filteredPlatform = response.builderConfig[0];
             platform = filteredPlatform.platform;
           }
