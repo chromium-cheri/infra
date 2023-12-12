@@ -819,7 +819,16 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []merkle
 func (hfs *HashFS) UpdateFromLocal(ctx context.Context, root string, inputs []string, restat bool, updatedTime time.Time, cmdhash []byte) error {
 	ctx, span := trace.NewSpan(ctx, "fs-update-local")
 	defer span.Close(nil)
-	hfs.Forget(ctx, root, inputs)
+	// checks mtime before forget. i.e. get mtime for last restat before local exec.
+	mtimes := make(map[string]time.Time)
+	if restat {
+		for _, fname := range inputs {
+			fi, err := hfs.Stat(ctx, root, fname)
+			if err == nil {
+				mtimes[fname] = fi.ModTime()
+			}
+		}
+	}
 	// copy outputs to avoid sort cmd.Outputs in RecordOutputsFromLocal.
 	inputs = slices.Clone(inputs)
 	// sort inputs, so check dir containing files first. b/300385880
@@ -830,10 +839,7 @@ func (hfs *HashFS) UpdateFromLocal(ctx context.Context, root string, inputs []st
 		e := newLocalEntry()
 		var mtime time.Time
 		if restat {
-			fi, err := hfs.Stat(ctx, root, fname)
-			if err == nil {
-				mtime = fi.ModTime()
-			}
+			mtime = mtimes[fname]
 		} else {
 			e.mtime = updatedTime
 		}
