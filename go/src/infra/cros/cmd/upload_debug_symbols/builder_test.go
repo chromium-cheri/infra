@@ -8,8 +8,12 @@ package main
 
 import (
 	"archive/tar"
+	"bytes"
 	"compress/gzip"
 	"context"
+	"debug/elf"
+	"encoding/binary"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"infra/cros/internal/gs"
@@ -45,6 +49,65 @@ func initCrashConnectionMock(mockURL, mockKey string, responseMap map[string]str
 		key:    mockKey,
 		client: &mockClient{expectedResponses: responseMap},
 	}
+}
+
+func buildFakeELFWithNote(buildID string) []byte {
+	var buf bytes.Buffer
+
+	decoded, err := hex.DecodeString(buildID)
+	if err != nil {
+		return nil
+	}
+
+	idLen := len(decoded)
+	sectionHeaderOffset := 52 + 1 + 10 + 19 + 16 + idLen
+
+	buf.Grow(sectionHeaderOffset + 2*40)
+
+	h := elf.Header32{
+		Ident:     [16]byte{0x7F, 'E', 'L', 'F', 0x1, 0x1, 0x1},
+		Type:      1,
+		Machine:   3,
+		Version:   1,
+		Shoff:     uint32(sectionHeaderOffset),
+		Ehsize:    0x34,
+		Shentsize: 0x28,
+		Shnum:     3,
+		Shstrndx:  1,
+	}
+	binary.Write(&buf, binary.LittleEndian, h)
+
+	buf.Write([]byte{0})
+	buf.Write([]byte(".shstrtab\x00"))
+	buf.Write([]byte(".note.gnu.build-id\x00"))
+
+	noteStart := buf.Len()
+	binary.Write(&buf, binary.LittleEndian, []uint32{0x4, uint32(idLen), 3})
+	buf.Write([]byte("GNU\x00"))
+	buf.Write(decoded)
+	noteEnd := buf.Len()
+
+	binary.Write(&buf, binary.LittleEndian, elf.Section32{Name: 0})
+
+	binary.Write(&buf, binary.LittleEndian, elf.Section32{
+		Name:      1,
+		Type:      uint32(elf.SHT_STRTAB),
+		Off:       52,
+		Size:      30,
+		Addralign: 0x1,
+	})
+
+	binary.Write(&buf, binary.LittleEndian, elf.Section32{
+		Name:      0xb,
+		Type:      uint32(elf.SHT_NOTE),
+		Flags:     uint32(elf.SHF_ALLOC),
+		Addr:      uint32(noteStart),
+		Off:       uint32(noteStart),
+		Addralign: 0x4,
+		Size:      uint32(noteEnd - noteStart),
+	})
+
+	return buf.Bytes()
 }
 
 // TestDownloadZippedSymbols ensures that we are fetching from the correct service and
@@ -217,7 +280,7 @@ func TestUnpackTarball(t *testing.T) {
 	}
 
 	// Call the Function
-	symbolPaths, err := unpackTarball(tarPath, debugSymbolsDir)
+	symbolPaths, err := unpackTarball(tarPath, debugSymbolsDir, false)
 	if err != nil {
 		t.Error("error: " + err.Error())
 	}
@@ -236,7 +299,104 @@ func TestUnpackTarball(t *testing.T) {
 			t.Errorf("error: unexpected symbol file returned %s", path)
 		}
 	}
+}
 
+// TestUnpackSplitdebugTarball confirms that we can properly unpack a given tarball and
+// return filepaths to it's contents. Basic testing pulled from
+// https://pkg.go.dev/archive/tar#pkg-overview.
+func TestUnpackSplitdebugTarball(t *testing.T) {
+	// Create working directory and tarball.
+	testDir, err := ioutil.TempDir("", "tarballTest")
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+	debugSymbolsDir, err := ioutil.TempDir(testDir, "symbols")
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+	defer os.RemoveAll(testDir)
+
+	// Generate file information.
+	tarPath := filepath.Join(testDir, "test.tar")
+	inputFile, err := os.Create(tarPath)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+
+	tarWriter := tar.NewWriter(inputFile)
+	// Struct for file info
+	type file struct {
+		name     string
+		body     []byte
+		modeType fs.FileMode
+	}
+
+	// Create an array holding some basic info to build headers. Contains regular
+	// files and directories.
+	files := []file{
+		{"/test1.so.debug", buildFakeELFWithNote("AF4F6FA6CCBDEF455039C8DE869C8A2F40"), 0600},
+		{"./test2.so.debug", buildFakeELFWithNote("BF4F6FA6CCBDEF455039C8DE869C8A2F41"), 0600},
+		{"b/c", nil, fs.ModeDir},
+		// Different Debug ID as other test1.so.debug so should be included.
+		{"b/c/test1.so.debug", buildFakeELFWithNote("DF4F6FA6CCBDEF455039C8DE869C8A2F42"), 0600},
+		{"../test3.so.debug", buildFakeELFWithNote("0F4F6FA6CCBDEF455039C8DE869C8A2F43"), 0600},
+		{"a/b/c/d/", nil, fs.ModeDir},
+		{"./test4.so.debug", buildFakeELFWithNote("CF4F6FA6CCBDEF455039C8DE869C8A2F44"), 0600},
+		// Same Debug ID as previous file so should not be included.
+		{"a/b/c/d/test4.so.debug", buildFakeELFWithNote("CF4F6FA6CCBDEF455039C8DE869C8A2F44"), 0600},
+		{"a/shouldntadd.txt", []byte("not a symbol file\x00"), 0600},
+	}
+
+	// List of files we expect to see return after the test call.
+	expectedSymbolFiles := map[string]bool{
+		debugSymbolsDir + "/test1.so.debug":   false,
+		debugSymbolsDir + "/test1.so.debug-1": false,
+		debugSymbolsDir + "/test2.so.debug":   false,
+		debugSymbolsDir + "/test3.so.debug":   false,
+		debugSymbolsDir + "/test4.so.debug":   false,
+	}
+
+	// Write the mock files to the tarball.
+	for _, file := range files {
+		hdr := &tar.Header{
+			Name: file.name,
+			Mode: int64(file.modeType),
+			Size: int64(len(file.body)),
+		}
+		if err := tarWriter.WriteHeader(hdr); err != nil {
+			t.Error("error: " + err.Error())
+		}
+
+		if file.modeType == 0600 {
+			if _, err := tarWriter.Write(file.body); err != nil {
+				t.Error("error: " + err.Error())
+			}
+		}
+	}
+	if err := tarWriter.Close(); err != nil {
+		t.Error("error: " + err.Error())
+	}
+
+	// Call the Function
+	symbolPaths, err := unpackTarball(tarPath, debugSymbolsDir, true)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+	if symbolPaths == nil || len(symbolPaths) <= 0 {
+		t.Error("error: Empty list of paths returned")
+	}
+	// Verify that we received a list pointing to all the expected files and no
+	// others.
+	for _, path := range symbolPaths {
+		if val, ok := expectedSymbolFiles[path]; ok {
+			if val {
+				t.Error("error: symbol file appeared multiple times in function return")
+			}
+			expectedSymbolFiles[path] = true
+		} else {
+			t.Errorf("error: unexpected symbol file returned %s", path)
+		}
+	}
 }
 
 // TestUnpackKernelTarball confirms that we can properly unpack a given tarball and
@@ -401,6 +561,132 @@ func TestGenerateConfigs(t *testing.T) {
 	mockCrash := initCrashConnectionMock("google.com", "1234", map[string]string{"google.com/symbols:checkStatuses?key=1234": string(mockResponseBody)})
 
 	tasks, err := generateConfigs(context.Background(), mockPaths, 0, false, mockCrash)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+	// Check that returns aren't nil.
+	if tasks == nil {
+		t.Error("error: recieved tasks when nil was expected")
+	}
+
+	// Verify that we received a list pointing to all the expected files and no
+	// others.
+	for _, task := range tasks {
+		if val, ok := expectedTasks[task]; ok {
+			if val {
+				t.Errorf("error: task %v appeared multiple times in function return", task)
+			}
+			expectedTasks[task] = true
+		} else {
+			t.Errorf("error: unexpected task returned %+v", task)
+		}
+	}
+
+	for task, value := range expectedTasks {
+		if value == false {
+			t.Errorf("error: task for file %s never seen", task.debugFile)
+		}
+	}
+}
+
+// TestGenerateSplitdebugConfigs validates that proper task configs are generated when a
+// list of filepaths are given.
+func TestGenerateSplitdebugConfigs(t *testing.T) {
+	// Init the mock files and verifying structures.
+	expectedTasks := map[taskConfig]bool{}
+	type responseInfo struct {
+		filename string
+		symbol   string
+		status   string
+		// Local path to write the file to. Used for dupe debug symbols
+		// (mimicking behavior in unpackTarball)
+		localPath string
+	}
+	mockResponses := []*responseInfo{
+		{
+			filename:  "test1.so",
+			symbol:    "0F4F6FA6CCBDEF455039C8DE869C8A2F40",
+			status:    "FOUND",
+			localPath: "test1.so.debug",
+		}, {
+			filename:  "test1.so",
+			symbol:    "AF4F6FA6CCBDEF455039C8DE869C8A2F41",
+			status:    "MISSING",
+			localPath: "test1.so.debug-1",
+		}, {
+			filename:  "test2.so",
+			symbol:    "0F4F6FA6CCBDEF455039C8DE869C8A2F40",
+			status:    "FOUND",
+			localPath: "test2.so.debug",
+		}, {
+			filename:  "test3.so",
+			symbol:    "0F4F6FA6CCBDEF455039C8DE869C8A2F40",
+			status:    "Missing",
+			localPath: "test3.so.debug",
+		},
+		{
+			filename:  "test4.so",
+			symbol:    "0F4F6FA6CCBDEF455039C8DE869C8A2F40",
+			status:    "MISSING",
+			localPath: "test4.so.debug",
+		},
+		{
+			filename:  "test5.so",
+			symbol:    "0F4F6FA6CCBDEF455039C8DE869C8A2F40",
+			status:    "STATUS_UNSPECIFIED",
+			localPath: "test5.so.debug",
+		},
+		{
+			filename:  "test6.so",
+			symbol:    "0F4F6FA6CCBDEF455039C8DE869C8A2F40",
+			status:    "STATUS_UNSPECIFIED",
+			localPath: "test6.so.debug",
+		},
+	}
+
+	// Make the expected request body.
+	responseBody := filterResponseBody{Pairs: []filterResponseStatusPair{}}
+
+	// Test for all 3 cases found in http://google3/net/crash/symbolcollector/symbol_collector.proto?l=19
+	for _, response := range mockResponses {
+		symbol := filterSymbolFileInfo{response.filename, response.symbol}
+		responseBody.Pairs = append(responseBody.Pairs, filterResponseStatusPair{SymbolId: symbol, Status: response.status})
+	}
+	mockResponseBody, err := json.Marshal(responseBody)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+
+	// Mock the symbol files locally.
+	testDir, err := ioutil.TempDir("", "configGenTest")
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+	defer os.RemoveAll(testDir)
+
+	mockPaths := []string{}
+	for _, response := range mockResponses {
+		localPath := response.filename
+		if response.localPath != "" {
+			localPath = response.localPath
+		}
+		mockPath := filepath.Join(testDir, localPath)
+		err = ioutil.WriteFile(mockPath, buildFakeELFWithNote(response.symbol), 0644)
+		if err != nil {
+			t.Error("error: " + err.Error())
+		}
+		task := taskConfig{mockPath, "DEBUG_ONLY", response.filename, response.symbol, false, false}
+
+		if response.status != "FOUND" {
+			expectedTasks[task] = false
+		}
+		mockPaths = append(mockPaths, mockPath)
+	}
+
+	// Init global variables and
+	mockCrash := initCrashConnectionMock("google.com", "1234", map[string]string{"google.com/symbols:checkStatuses?key=1234": string(mockResponseBody)})
+
+	tasks, err := generateSplitdebugConfigs(context.Background(), mockPaths, 0, false, mockCrash)
 	if err != nil {
 		t.Error("error: " + err.Error())
 	}

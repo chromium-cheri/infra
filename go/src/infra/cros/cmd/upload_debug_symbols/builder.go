@@ -13,6 +13,8 @@ import (
 	"bytes"
 	"compress/gzip"
 	"context"
+	"debug/elf"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -340,7 +342,7 @@ func getCmdUploadDebugSymbols(authOpts auth.Options) *subcommands.Command {
 			b.Flags.StringVar(&b.gsPath, "gs-path", "", ("[Required] Url pointing to the GS " +
 				"bucket storing the tarball."))
 			b.Flags.StringVar(&b.dataType, "data-type", "breakpad", ("Tarball content data type." +
-				"Can be breakpad or vmlinux."))
+				"Can be breakpad, splitdebug, or vmlinux."))
 			b.Flags.Uint64Var(&b.workerCount, "worker-count", 64, ("Number of worker threads" +
 				" to spawn."))
 			b.Flags.Uint64Var(&b.retryQuota, "retry-quota", 200, ("Number of total upload retries" +
@@ -428,7 +430,7 @@ func unzipSymbols(inputPath, outputPath string) error {
 // unpackTarball will take the local path of the fetched tarball and then unpack
 // it. It will then return a list of file paths pointing to the unpacked symbol
 // files. Searches for .so.sym files.
-func unpackTarball(inputPath, outputDir string) ([]string, error) {
+func unpackTarball(inputPath, outputDir string, splitDebug bool) ([]string, error) {
 	LogOut("Untarring files from %s and storing symbols in %s", inputPath, outputDir)
 	retArray := []string{}
 
@@ -460,7 +462,10 @@ func unpackTarball(inputPath, outputDir string) ([]string, error) {
 		// symbol file.
 		if header.FileInfo().Mode().IsRegular() {
 			// Check if the file is a symbol file.
-			if !strings.HasSuffix(header.Name, ".sym") {
+			if !splitDebug && !strings.HasSuffix(header.Name, ".sym") {
+				continue
+			}
+			if splitDebug && !strings.HasSuffix(header.Name, ".debug") {
 				continue
 			}
 			symBase := filepath.Base(header.Name)
@@ -490,9 +495,17 @@ func unpackTarball(inputPath, outputDir string) ([]string, error) {
 			// a symbol that was already uploaded.
 			// This wastes some file IO but is the easiest way to use the tar
 			// reader.
-			debugInfo, err := getDebugFileInformation(destFilePath)
-			if err != nil {
-				return nil, err
+			var debugInfo *filterSymbolFileInfo
+			if splitDebug {
+				debugInfo, err = getSplitdebugFileInformation(destFilePath)
+				if err != nil {
+					return nil, err
+				}
+			} else {
+				debugInfo, err = getDebugFileInformation(destFilePath)
+				if err != nil {
+					return nil, err
+				}
 			}
 			if _, exists := processedSymbols[debugInfo.DebugId]; exists {
 				if err := os.Remove(destFilePath); err != nil {
@@ -587,6 +600,41 @@ func getDebugFileInformation(filepath string) (*filterSymbolFileInfo, error) {
 	return nil, nil
 }
 
+// getSplitdebugFileInformation parses the given file and returns the debug ID and
+// debug filename, e.g. "352EE5D992DDBBBC19519D0ACB4B0B480", "libassistant.so".
+func getSplitdebugFileInformation(splitdebugFilepath string) (*filterSymbolFileInfo, error) {
+	// Get id from the GNU buildid not section of the file
+	file, err := elf.Open(splitdebugFilepath)
+	defer file.Close()
+	if err != nil {
+		return nil, err
+	}
+
+	// The file can be either <binary>.debug or <binary>.debug-N per unpackTarball.
+	debugFile, _, found := strings.Cut(filepath.Base(splitdebugFilepath), ".debug")
+	if !found {
+		return nil, errors.New("Not a splitdebug file " + splitdebugFilepath)
+	}
+
+	note := file.Section(".note.gnu.build-id")
+	if note == nil {
+		return nil, errors.New("splitdebug file missing build-id note")
+	}
+
+	noteData, err := note.Data()
+	if err != nil {
+		return nil, err
+	}
+
+	// Skip past the note header (12 bytes or 3 Elf32_Word elements) and "GNU\0"
+	DebugId := hex.EncodeToString(noteData[16:])
+
+	return &filterSymbolFileInfo{
+		DebugFile: debugFile,
+		DebugId:   strings.ToUpper(DebugId),
+	}, nil
+}
+
 // generateKernelDebugId will take a file path and generate debugId containing board and version info.
 func generateKernelDebugId(filepath string) (string, error) {
 	kernelApiFormat := regexp.MustCompile(`(?P<platform>[a-z\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
@@ -630,6 +678,39 @@ func generateConfigs(ctx context.Context, symbolFiles []string, retryQuota uint6
 	return tasks, nil
 }
 
+// generateSplitdebugConfigs will take a list of strings with containing the paths to the
+// unpacked splitdebug files. It will return a list of generated task configs
+// alongside the communication channels to be used.
+func generateSplitdebugConfigs(ctx context.Context, symbolFiles []string, retryQuota uint64, dryRun bool, crash crashConnectionInfo) ([]taskConfig, error) {
+	LogOut("Generating %d task configs", len(symbolFiles))
+
+	// The task should only sleep on retry.
+	shouldSleep := false
+
+	tasks := make([]taskConfig, len(symbolFiles))
+
+	// Generate task configurations.
+	for index, filepath := range symbolFiles {
+		debugInfo, err := getSplitdebugFileInformation(filepath)
+		if err != nil {
+			return nil, err
+		}
+		debugFile := debugInfo.DebugFile
+		debugId := debugInfo.DebugId
+
+		tasks[index] = taskConfig{filepath, "DEBUG_ONLY", debugFile, debugId, dryRun, shouldSleep}
+	}
+
+	// Filter out already uploaded debug symbols.
+	tasks, err := filterTasksAlreadyUploaded(ctx, tasks, dryRun, crash)
+	if err != nil {
+		return nil, err
+	}
+	LogOut("%d of %d splitdebug symbols were duplicates. %d splitdebug symbols will be sent for upload.", (len(symbolFiles) - len(tasks)), len(symbolFiles), len(tasks))
+
+	return tasks, nil
+}
+
 // generateKernelConfigs will take a string containing the path to the unpacked
 // kernel symbol file. It will return a list of generated task configs.
 func generateKernelConfigs(ctx context.Context, symbolFile string, debugId string, retryQuota uint64, dryRun bool, crash crashConnectionInfo) ([]taskConfig, error) {
@@ -641,7 +722,7 @@ func generateKernelConfigs(ctx context.Context, symbolFile string, debugId strin
 	tasks := make([]taskConfig, 1)
 
 	// Generate task configurations.
-	tasks[0] = taskConfig{symbolFile, "ELF", filepath.Base(symbolFile), debugId, dryRun, shouldSleep}
+	tasks[0] = taskConfig{symbolFile, "DEBUG_ONLY", filepath.Base(symbolFile), debugId, dryRun, shouldSleep}
 
 	// Filter out already uploaded debug symbols.
 	tasks, err := filterTasksAlreadyUploaded(ctx, tasks, dryRun, crash)
@@ -838,6 +919,9 @@ func (b *uploadDebugSymbols) validate() error {
 	if b.dataType == "vmlinux" && !(strings.HasSuffix(b.gsPath, "vmlinuz.tar.xz")) {
 		return fmt.Errorf("error: -gs-path must end with vmlinuz.tar.xz if -data-type is set as vmlinux. %s", b.gsPath)
 	}
+	if b.dataType == "splitdebug" && !(strings.HasSuffix(b.gsPath, "debug.tgz")) {
+		return fmt.Errorf("error: -gs-path must end with debug.tgz if -data-type is set as splitdebug. %s", b.gsPath)
+	}
 	if b.workerCount <= 0 {
 		return fmt.Errorf("error: -worker-count value must be greater than zero")
 	}
@@ -927,13 +1011,49 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 			return 1
 		}
 
-		symbolFiles, err := unpackTarball(tarbalPath, symbolDir)
+		symbolFiles, err := unpackTarball(tarbalPath, symbolDir, false)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1
 		}
 
 		tasks, err := generateConfigs(ctx, symbolFiles, b.retryQuota, b.dryRun, crash)
+		if err != nil {
+			LogErr(&crash, err.Error())
+			return 1
+		}
+
+		retcode, err = uploadSymbols(tasks, b.workerCount, b.retryQuota, b.staging, crash)
+		if err != nil {
+			LogErr(&crash, err.Error())
+			return 1
+		}
+	} else if b.dataType == "splitdebug" {
+		symbolDir, err := ioutil.TempDir(workDir, "splitdebug")
+		if err != nil {
+			LogErr(&crash, err.Error())
+			return 1
+		}
+
+		zippedSymbolsPath, err := downloadZippedSymbols(authClient, b.gsPath, workDir)
+		if err != nil {
+			LogErr(&crash, err.Error())
+			return 1
+		}
+
+		err = unzipSymbols(zippedSymbolsPath, tarbalPath)
+		if err != nil {
+			LogErr(&crash, err.Error())
+			return 1
+		}
+
+		symbolFiles, err := unpackTarball(tarbalPath, symbolDir, true)
+		if err != nil {
+			LogErr(&crash, err.Error())
+			return 1
+		}
+
+		tasks, err := generateSplitdebugConfigs(ctx, symbolFiles, b.retryQuota, b.dryRun, crash)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1
