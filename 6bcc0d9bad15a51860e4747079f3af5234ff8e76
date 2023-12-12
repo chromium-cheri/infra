@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cdb706_16353f82",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T18:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664ac768_954a89a2",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58430e8b_ab9992e3",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-12-12T18:07:35Z",
       "side": 1,
       "message": "Any reason why we\u0027re switching the response object to the actual data itself? In the future if we have to change this callback response we can easily append onto `GetIncrementalTrendsResponse`.\n\nMight be worth using the response and then using `resp.trends` for this reason.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38e0391_0b37c95d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T18:33:10Z",
+      "side": 1,
+      "message": "This API\u0027s response is likely not to change. Done this for the sake of simplifying code in context and other areas.",
+      "parentUuid": "58430e8b_ab9992e3",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd15e10_20708fe8",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T18:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89f0e2d_ab8323b9",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2371471c_fe88e3c9",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-12-12T18:07:35Z",
       "side": 1,
       "message": "return d1.valueOf() - d2.valueOf();\nspacing ^",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a592d58f_b6e6edfb",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T18:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2371471c_fe88e3c9",
       "range": {
         "startLine": 85,
         "startChar": 4,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7155c39_2dc35145",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T18:33:10Z",
+      "side": 1,
+      "message": "Typo, my bad!",
+      "parentUuid": "bdf6108d_478a9d62",
+      "range": {
+        "startLine": 218,
+        "startChar": 14,
+        "endLine": 218,
+        "endChar": 28
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d466aa6_f10e92d3",
@@ -152,6 +272,24 @@
       "writtenOn": "2023-12-12T18:07:35Z",
       "side": 1,
       "message": "Not this -\u003e `expect(screen.getByTestId(\u0027platformTest\u0027)).toBeInTheDocument();`\n\nShould be in this test case.",
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d5acce_d87bdc47",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsToolbar.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T18:33:10Z",
+      "side": 1,
+      "message": "Platform is not needed for incremental coverage trends. It\u0027s independent of that.",
+      "parentUuid": "6d466aa6_f10e92d3",
       "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
