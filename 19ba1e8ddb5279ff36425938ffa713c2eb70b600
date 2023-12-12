@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d319a2e_10605004",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsChart.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T20:50:56Z",
+      "side": 1,
+      "message": "I ran npm run fix it did not fix not sure why. Manually added the spacing.",
+      "parentUuid": "cd0744f7_f91a6b4e",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "19ba1e8ddb5279ff36425938ffa713c2eb70b600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eef39409_614f2a4b",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsContext.tsx",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-12T19:27:40Z",
       "side": 1,
       "message": "This should have been done in the previous CL no?",
+      "range": {
+        "startLine": 218,
+        "startChar": 10,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "19ba1e8ddb5279ff36425938ffa713c2eb70b600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d262f72_c46e85d7",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T20:50:56Z",
+      "side": 1,
+      "message": "Oh must have come up while resolving resolving conflicts. Fixed.",
+      "parentUuid": "eef39409_614f2a4b",
       "range": {
         "startLine": 218,
         "startChar": 10,
