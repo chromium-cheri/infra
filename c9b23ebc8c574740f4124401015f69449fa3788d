@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "650204b6_8b73b821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-12T00:55:57Z",
+      "side": 1,
+      "message": "(for reference, the way cipd is meant to be used is that the high level tool generates the entire ensure file for the target directory, and then runs `cipd ensure` with that. Incremental flows should be implemented by adding to the ensure file and then calling `cipd ensure` again, or using separate root directories to manage separately maintained states)",
+      "revId": "c9b23ebc8c574740f4124401015f69449fa3788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b38e72c_41cde34e",
