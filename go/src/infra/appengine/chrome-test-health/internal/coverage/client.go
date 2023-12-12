@@ -351,6 +351,56 @@ func (c *Client) GetAbsoluteCoverageDataOneYear(
 	}, nil
 }
 
+// getIncCoverageReportsForLastYear fetches the incremental code coverage reports
+// for the last 365 days.
+func (c *Client) getIncCoverageReportsForLastYear(
+	ctx context.Context,
+	path string,
+	unitTestsOnly bool,
+) ([]entities.CQSummaryCoverageData, error) {
+	records := []entities.CQSummaryCoverageData{}
+	queryFilters := []datastorage.QueryFilter{
+		{Field: "path", Operator: "=", Value: path},
+		{Field: "is_unit_test", Operator: "=", Value: unitTestsOnly},
+		{Field: "commit_timestamp", Operator: ">", Value: time.Now().Add(-time.Hour * 24 * 365)},
+	}
+
+	if err := c.coverageV2DsClient.Query(
+		ctx, &records, "CQSummaryCoverageData",
+		queryFilters, nil, 0,
+	); err != nil {
+		logging.Errorf(ctx, "CQSummaryCoverageData: %w", err)
+		return nil, ErrInternalServerError
+	}
+
+	return records, nil
+}
+
+// aggregateIncrementalCoverageReports takes in the incremental coverage
+// entities and return a map of date => [files covered, total file changes made]
+func (c *Client) aggregateIncrementalCoverageReports(
+	reports []*entities.CQSummaryCoverageData,
+) map[string]map[string]int64 {
+	aggregatedResults := map[string]map[string]int64{}
+	for _, report := range reports {
+		date := report.Timestamp.Format("2006-01-02")
+		filesCovered := report.FilesCovered
+		totalFilesChanged := report.TotalFilesChanged
+
+		if _, ok := aggregatedResults[date]; !ok {
+			aggregatedResults[date] = map[string]int64{
+				"covered": 0,
+				"total":   0,
+			}
+		}
+
+		aggregatedResults[date]["covered"] = aggregatedResults[date]["covered"] + int64(filesCovered)
+		aggregatedResults[date]["total"] = aggregatedResults[date]["total"] + int64(totalFilesChanged)
+	}
+
+	return aggregatedResults
+}
+
 // GetIncrementalCoverageDataOneYear TO_BE_IMPLEMENTED
 func (c *Client) GetIncrementalCoverageDataOneYear(
 	ctx context.Context,
