@@ -192,7 +192,8 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	params[scopes.ParamKeyBuildbucketID] = ""
 	ctx = scopes.WithParams(ctx, params)
 	ctx = setDevOptions(ctx)
-	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{c.dutSSHKeyPath})
+	sshConfigPath := "" // Don't import SSH configuration.
+	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{c.dutSSHKeyPath}, sshConfigPath)
 	if err != nil {
 		return errors.Annotate(err, "local recovery: create tlw access").Err()
 	}
