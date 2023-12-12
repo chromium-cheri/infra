@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7141dfd8_9d372090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-12T00:54:10Z",
+      "side": 1,
+      "message": "Oh, this is ONLY used by shivas (which I understand already uses cipd incorrectly in this way). I don\u0027t have an opinion on this then.",
+      "revId": "c9b23ebc8c574740f4124401015f69449fa3788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b38e72c_41cde34e",
