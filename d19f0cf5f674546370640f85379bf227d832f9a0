@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1533bab0_c3236ba9",
+        "filename": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-12T09:03:14Z",
+      "side": 1,
+      "message": "Better to call\nhttps://pkg.go.dev/google.golang.org/grpc#Server.GracefulStop\n?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "d19f0cf5f674546370640f85379bf227d832f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98527c0_d929b934",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Fail_Remote/tools/action.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-12T09:03:14Z",
+      "side": 1,
+      "message": "I prefer to use args if argparse is used.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "d19f0cf5f674546370640f85379bf227d832f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c546f719_28cf715e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Fail_Remote/tools/stamp.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-12-12T09:03:14Z",
+      "side": 1,
+      "message": "I prefer to use args if argparse is used.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "d19f0cf5f674546370640f85379bf227d832f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
