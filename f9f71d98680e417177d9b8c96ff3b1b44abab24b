@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb5c624_41ac1c52",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-12T03:11:04Z",
+      "side": 1,
+      "message": "\u003e Error return value of `c.rotateClient` is not checked\n\nPlease log an error",
+      "parentUuid": "fb8acc90_ddd613ea",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "f9f71d98680e417177d9b8c96ff3b1b44abab24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c079c7_78fd5b95",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-12T03:11:04Z",
+      "side": 1,
+      "message": "\u003e Error return value of `c.gsClient.close` is not checked\n\nPlease log an error. in cases issue with closing so we will see leaks\n\nI think we need check if gclient is not nil also.",
+      "parentUuid": "f5dc76ca_939e1ce1",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "f9f71d98680e417177d9b8c96ff3b1b44abab24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c502dc6_55e1f6e8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-12T03:11:04Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "657cb464_0a780092",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 0
+      },
+      "revId": "f9f71d98680e417177d9b8c96ff3b1b44abab24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed1b216_c96f1fc1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-12T03:11:04Z",
+      "side": 1,
+      "message": "is it option of what can be inside? (maybe set something like expected values as examples?",
+      "range": {
+        "startLine": 419,
+        "startChar": 16,
+        "endLine": 419,
+        "endChar": 31
+      },
+      "revId": "f9f71d98680e417177d9b8c96ff3b1b44abab24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
