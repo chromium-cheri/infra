@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03c9768_0151c37e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-12-12T19:48:21Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "56e702d93e0a1e34bc6a07bdaa746d9d438528c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c442d19_ed57ed8e",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-12-12T19:48:21Z",
+      "side": 1,
+      "message": "Should this be more strict?",
+      "range": {
+        "startLine": 127,
+        "startChar": 21,
+        "endLine": 127,
+        "endChar": 36
+      },
+      "revId": "56e702d93e0a1e34bc6a07bdaa746d9d438528c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
