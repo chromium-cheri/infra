@@ -94,7 +94,8 @@ func TestBuilderID(t *testing.T) {
 func TestCalculateIndicators(t *testing.T) {
 	t.Parallel()
 
-	var srcConfig = SrcConfig{
+	var srcConfig = make(map[string]SrcConfig)
+	srcConfig["project"] = SrcConfig{
 		BucketSpecs: map[string]BuilderSpecs{
 			"bucket": {
 				"existant-builder": BuilderSpec{
@@ -128,6 +129,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Weekend score is discarded", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: HEALTHY_SCORE,
@@ -137,6 +139,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   6, // Saturday
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: UNHEALTHY_SCORE,
@@ -159,6 +162,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Score in out-of-period date is discarded", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: UNHEALTHY_SCORE,
@@ -168,6 +172,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   1,
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: HEALTHY_SCORE,
@@ -189,6 +194,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Healthy & Healthy --> Healthy builder", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: HEALTHY_SCORE,
@@ -198,6 +204,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   2,
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: HEALTHY_SCORE,
@@ -219,6 +226,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Healthy & Unhealthy --> Healthy builder", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: HEALTHY_SCORE,
@@ -228,6 +236,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   2,
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: UNHEALTHY_SCORE,
@@ -249,6 +258,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Unhealthy & Unhealthy --> Unhealthy builder", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: UNHEALTHY_SCORE,
@@ -258,6 +268,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   2,
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: UNHEALTHY_SCORE,
@@ -279,6 +290,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Unhealthy & Low-value --> Unhealthy builder", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: UNHEALTHY_SCORE,
@@ -288,6 +300,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   2,
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: LOW_VALUE_SCORE,
@@ -309,6 +322,7 @@ func TestCalculateIndicators(t *testing.T) {
 	Convey("Low-value & Low-value --> Low-value builder", t, func() {
 		ctx := context.Background()
 		rowsWithHealthScores := []Row{{
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: LOW_VALUE_SCORE,
@@ -318,6 +332,7 @@ func TestCalculateIndicators(t *testing.T) {
 				Day:   2,
 			},
 		}, {
+			Project:     "project",
 			Bucket:      "bucket",
 			Builder:     existantBuilder,
 			HealthScore: LOW_VALUE_SCORE,
@@ -344,6 +359,7 @@ func TestGenerate(t *testing.T) {
 		ctx := context.Background()
 		client := &bbClientMock{}
 		rows := []Row{{
+			Project: "project",
 			Bucket:  "bucket",
 			Builder: existantBuilder,
 			Metrics: []*Metric{
@@ -366,6 +382,7 @@ func TestGenerate(t *testing.T) {
 		client := &bbClientMock{}
 		rows := []Row{
 			{
+				Project: "project",
 				Bucket:  "bucket",
 				Builder: nonExistantBuilder,
 				Metrics: []*Metric{
@@ -378,6 +395,7 @@ func TestGenerate(t *testing.T) {
 				},
 			},
 			{
+				Project: "project",
 				Bucket:  "bucket",
 				Builder: existantBuilder,
 				Metrics: []*Metric{
