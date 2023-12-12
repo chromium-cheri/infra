@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54466aeb_12ae08a3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/coverage.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "Wish we could somehow reuse these because we\u0027re just transforming the backend response into `CoverageTrend` at the end of the day so it seems weird to have the other two.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664ac768_954a89a2",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "One line this if possible",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58430e8b_ab9992e3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "Any reason why we\u0027re switching the response object to the actual data itself? In the future if we have to change this callback response we can easily append onto `GetIncrementalTrendsResponse`.\n\nMight be worth using the response and then using `resp.trends` for this reason.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89f0e2d_ab8323b9",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "Can we just put this in one line?\n\n`successCallback: (response: CoverageTrend[]) \u003d\u003e void,`",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2371471c_fe88e3c9",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/LoadTrends.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "return d1.valueOf() - d2.valueOf();\nspacing ^",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf6108d_478a9d62",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsContext.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "should still be `filteredPlatform`?",
+      "range": {
+        "startLine": 218,
+        "startChar": 14,
+        "endLine": 218,
+        "endChar": 28
+      },
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d466aa6_f10e92d3",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsToolbar.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-12T18:07:35Z",
+      "side": 1,
+      "message": "Not this -\u003e `expect(screen.getByTestId(\u0027platformTest\u0027)).toBeInTheDocument();`\n\nShould be in this test case.",
+      "revId": "6bcc0d9bad15a51860e4747079f3af5234ff8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
