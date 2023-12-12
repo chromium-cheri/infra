@@ -125,6 +125,14 @@ func servoHostPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// servoHostNotPresentExec verifies that servo host isn't present under DUT.
+func servoHostNotPresentExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.GetChromeos().GetServo() != nil {
+		return errors.Reason("servo host not present: data is present").Err()
+	}
+	return nil
+}
+
 // dutInAudioBoxExec checks if DUT is in audio box.
 func dutInAudioBoxExec(ctx context.Context, info *execs.ExecInfo) error {
 	if info.GetChromeos().GetAudio().GetInBox() {
@@ -215,6 +223,7 @@ func dutServoStateMandatesManualRepairExec(ctx context.Context, info *execs.Exec
 func init() {
 	// TODO(gregorynisbet): rename dut to chromeos to mark as data read from ChromeOS.
 	execs.Register("dut_servo_host_present", servoHostPresentExec)
+	execs.Register("dut_servo_host_not_present", servoHostNotPresentExec)
 	execs.Register("dut_has_board_name", hasDutBoardActionExec)
 	execs.Register("dut_has_model_name", hasDutModelActionExec)
 	execs.Register("dut_has_device_sku", hasDutDeviceSkuActionExec)
