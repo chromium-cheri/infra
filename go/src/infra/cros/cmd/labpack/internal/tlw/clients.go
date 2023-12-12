@@ -7,6 +7,7 @@ package tlw
 import (
 	"context"
 	"net/http"
+	"os"
 
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/luci/auth"
@@ -23,6 +24,13 @@ import (
 
 // It's the default path in lab drone & satlab drone to store the partner ssh key.
 const defaultPartnerKeyPathInDrone = "/creds/ssh_keys/partner_testing_rsa"
+
+// TODO(b/316011164): Make sure that
+// - This environment variable exists on Cloud Bot VMs
+// - It gets propagated to CFT containers.
+const cloudBotIdEnvVariable = "CLOUD_BOT_ID"
+const defaultPartnerKeyPathOnCloudBot = "/usr/local/etc/cloudbots/.ssh/partner_testing_rsa"
+const defaultSshConfigPathOnCloudBot = "/usr/local/etc/cloudbots/.ssh/config"
 
 // NewAccess creates TLW Access for recovery engine.
 func NewAccess(ctx context.Context, in *lab.LabpackInput) (context.Context, tlw.Access, error) {
@@ -56,8 +64,17 @@ func NewAccess(ctx context.Context, in *lab.LabpackInput) (context.Context, tlw.
 	params[scopes.ParamKeyBuildbucketID] = in.Bbid
 	ctx = scopes.WithParams(ctx, params)
 	// TODO(otabek@): Replace with access to F20 services.
-	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{defaultPartnerKeyPathInDrone})
-	return ctx, access, errors.Annotate(err, "create tlw access").Err()
+	partnerKeyPaths := []string{defaultPartnerKeyPathInDrone}
+	sshConfigPath := "" // Don't import SSH configuration by default.
+	if _, isCloudBot := os.LookupEnv(cloudBotIdEnvVariable); isCloudBot {
+		partnerKeyPaths = []string{defaultPartnerKeyPathOnCloudBot}
+		sshConfigPath = defaultSshConfigPathOnCloudBot
+	}
+	access, err := recovery.NewLocalTLWAccess(ic, csac, partnerKeyPaths, sshConfigPath)
+	if err != nil {
+		return nil, nil, errors.Annotate(err, "create tlw access").Err()
+	}
+	return ctx, access, nil
 }
 
 // httpClient returns an HTTP client with authentication set up.
