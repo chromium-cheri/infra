@@ -46,6 +46,30 @@
       },
       "revId": "ce32abdfee4f16f47d4f95820da52e13664ec8a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd794b7e_fbd4615a",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-12T01:35:00Z",
+      "side": 1,
+      "message": "better to rename isUpdated -\u003e isDirty or so?",
+      "parentUuid": "caa47b60_a5ccae84",
+      "range": {
+        "startLine": 774,
+        "startChar": 1,
+        "endLine": 777,
+        "endChar": 20
+      },
+      "revId": "ce32abdfee4f16f47d4f95820da52e13664ec8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
