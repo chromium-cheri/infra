@@ -958,6 +958,88 @@ func TestGetAbsoluteCoverageDataOneYear(t *testing.T) {
 	})
 }
 
+func TestGetIncrementalCoverageDataOneYear(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	client := Client{
+		coverageV1DsClient: mocks.NewIDataClient(t),
+	}
+
+	Convey("Should pass", t, func() {
+		reports := getMockCQSummaryReport()
+		mockDataClient := mocks.NewIDataClient(t)
+		mockDataClient.On(
+			"Query",
+			mock.AnythingOfType("backgroundCtx"),
+			mock.Anything,
+			"CQSummaryCoverageData",
+			mock.Anything,
+			mock.Anything,
+			mock.Anything,
+		).Return(
+			func(c context.Context, result interface{}, dataType string, queryFilters []datastorage.QueryFilter, order interface{}, limit int, options ...interface{}) error {
+				for _, rep := range reports {
+					matchesPath := queryFilters[0].Value == rep.Path
+					matchesIsUnitTests := queryFilters[1].Value == rep.IsUnitTest
+					t := queryFilters[2].Value.(time.Time)
+					matchesTime := t.Before(rep.Timestamp)
+					if matchesPath && matchesIsUnitTests && matchesTime {
+						res := reflect.ValueOf(result).Elem()
+						res.Set(reflect.Append(res, reflect.ValueOf(rep).Elem()))
+						return nil
+					}
+				}
+				return nil
+			},
+		)
+		client.coverageV2DsClient = mockDataClient
+
+		Convey("Valid", func() {
+			req := &api.GetIncrementalCoverageDataOneYearRequest{
+				Paths:         []string{"//a/b/"},
+				UnitTestsOnly: false,
+			}
+			res, err := client.GetIncrementalCoverageDataOneYear(ctx, req)
+			So(err, ShouldBeNil)
+			So(len(res.Reports), ShouldBeGreaterThan, 0)
+			expectedRes := &api.GetIncrementalCoverageDataOneYearResponse{
+				Reports: []*api.IncrementalCoverage{
+					{Date: "2023-11-17", FileChangesCovered: 7, TotalFileChanges: 10},
+				},
+			}
+			So(res, ShouldResemble, expectedRes)
+		})
+	})
+
+	Convey("Should fail", t, func() {
+		Convey("CQSummaryCoverageData fetch error", func() {
+			mockDataClient := mocks.NewIDataClient(t)
+			mockDataClient.On(
+				"Query",
+				mock.AnythingOfType("backgroundCtx"),
+				mock.Anything,
+				"CQSummaryCoverageData",
+				mock.Anything,
+				mock.Anything,
+				mock.Anything,
+			).Return(
+				func(c context.Context, result interface{}, dataType string, queryFilters []datastorage.QueryFilter, order interface{}, limit int, options ...interface{}) error {
+					return fmt.Errorf("CQSummaryCoverageData: %s", "entity not found")
+				},
+			)
+			client.coverageV2DsClient = mockDataClient
+			req := &api.GetIncrementalCoverageDataOneYearRequest{
+				Paths:         []string{"//a/b/"},
+				UnitTestsOnly: false,
+			}
+			res, err := client.GetIncrementalCoverageDataOneYear(ctx, req)
+			So(err, ShouldNotBeNil)
+			So(err, ShouldResemble, ErrInternalServerError)
+			So(res, ShouldBeNil)
+		})
+	})
+}
+
 func TestAggregateCoverageReports(t *testing.T) {
 	t.Parallel()
 	client := Client{}
@@ -1003,5 +1085,29 @@ func TestAggregateCoverageReports(t *testing.T) {
 			So(existingMap["2023-11-20"], ShouldResemble, map[string]int64{"covered": 133, "total": 220})
 			So(existingMap["2023-11-21"], ShouldResemble, map[string]int64{"covered": 150, "total": 200})
 		})
+	})
+}
+
+func TestAggregateIncrementalCoverageReports(t *testing.T) {
+	t.Parallel()
+	client := Client{}
+
+	Convey("Should aggregate inc coverage numbers", t, func() {
+		data := getMockCQSummaryReport()
+		data = append(data, &entities.CQSummaryCoverageData{
+			Timestamp:         time.Date(2023, 11, 17, 20, 34, 58, 0, time.UTC),
+			Change:            4042362,
+			Patchset:          3,
+			IsUnitTest:        false,
+			Path:              "//a/b/",
+			DataType:          "dirs",
+			FilesCovered:      12,
+			TotalFilesChanged: 13,
+		},
+		)
+		m := client.aggregateIncrementalCoverageReports(data)
+
+		So(m["2023-11-17"], ShouldResemble, map[string]int64{"covered": 19, "total": 23})
+		So(m["2021-11-18"], ShouldResemble, map[string]int64{"covered": 5, "total": 10})
 	})
 }
