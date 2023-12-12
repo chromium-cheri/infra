@@ -62,6 +62,54 @@
       },
       "revId": "c20e15d9fea180ee926103b9e0af6ab2debfb6d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc0f229_e8942324",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T22:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1880d189_4b637505",
+      "range": {
+        "startLine": 370,
+        "startChar": 16,
+        "endLine": 370,
+        "endChar": 19
+      },
+      "revId": "c20e15d9fea180ee926103b9e0af6ab2debfb6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4daa74_d7e0f157",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-12T22:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "169a92b5_3a677617",
+      "range": {
+        "startLine": 370,
+        "startChar": 21,
+        "endLine": 370,
+        "endChar": 22
+      },
+      "revId": "c20e15d9fea180ee926103b9e0af6ab2debfb6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
