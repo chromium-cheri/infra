@@ -8,6 +8,7 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"time"
@@ -48,13 +49,14 @@ var (
 	cov   *coverageServer
 	// RPC-level ACLs.
 	rpcACL = rpcacl.Map{
-		"/discovery.Discovery/*":                           serviceAccessGroup,
-		"/test_resources.Stats/UpdateMetricsTable":         dataOwnersGroup,
-		"/test_resources.Stats/ListComponents":             serviceAccessGroup,
-		"/test_resources.Stats/FetchTestMetrics":           serviceAccessGroup,
-		"/test_resources.Stats/FetchDirectoryMetrics":      serviceAccessGroup,
-		"/test_resources.Coverage/GetProjectDefaultConfig": serviceAccessGroup,
-		"/test_resources.Coverage/GetCoverageSummary":      serviceAccessGroup,
+		"/discovery.Discovery/*":                                     serviceAccessGroup,
+		"/test_resources.Stats/UpdateMetricsTable":                   dataOwnersGroup,
+		"/test_resources.Stats/ListComponents":                       serviceAccessGroup,
+		"/test_resources.Stats/FetchTestMetrics":                     serviceAccessGroup,
+		"/test_resources.Stats/FetchDirectoryMetrics":                serviceAccessGroup,
+		"/test_resources.Coverage/GetProjectDefaultConfig":           serviceAccessGroup,
+		"/test_resources.Coverage/GetCoverageSummary":                serviceAccessGroup,
+		"/test_resources.Coverage/GetIncrementalCoverageDataOneYear": serviceAccessGroup,
 	}
 	// Data set to work with
 	dataSet = flag.String(
@@ -90,6 +92,10 @@ type CoverageClient interface {
 		ctx context.Context,
 		req *api.GetAbsoluteCoverageDataOneYearRequest,
 	) (*api.GetAbsoluteCoverageDataOneYearResponse, error)
+	GetIncrementalCoverageDataOneYear(
+		ctx context.Context,
+		req *api.GetIncrementalCoverageDataOneYearRequest,
+	) (*api.GetIncrementalCoverageDataOneYearResponse, error)
 }
 
 func main() {
@@ -288,12 +294,30 @@ func (covServer *coverageServer) GetAbsoluteCoverageDataOneYear(
 		return nil, appstatus.Errorf((codes.InvalidArgument), "Either paths or components should be specified")
 	}
 
-	resp, err := covServer.Client.GetAbsoluteCoverageDataOneYear(ctx, req)
-	if err != nil {
-		logging.Errorf(ctx, "Error fetching the absolute coverage stats: %s", err)
-		return nil, err
+	return nil, nil
+}
+
+// GetIncrementalCoverageDataOneYear TO_BE_IMPLEMENTED
+func (covServer *coverageServer) GetIncrementalCoverageDataOneYear(
+	ctx context.Context,
+	req *api.GetIncrementalCoverageDataOneYearRequest,
+) (*api.GetIncrementalCoverageDataOneYearResponse, error) {
+	isPathListPresent := validatePresence(req.Paths)
+	if !isPathListPresent {
+		return nil, appstatus.Errorf((codes.InvalidArgument), "Paths should be specified")
 	}
-	return resp, nil
+
+	for _, path := range req.Paths {
+		if !pathRelativeToRoot(path) {
+			return nil, appstatus.Errorf(
+				(codes.InvalidArgument),
+				"Path %s is not relative to root, it should start with //",
+				path,
+			)
+		}
+	}
+
+	return nil, nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
@@ -378,6 +402,12 @@ func validatePresence(value interface{}) bool {
 		return false
 	}
 	return true
+}
+
+// pathRelativeToRoot checks if the given path is relative to
+// project root, ie: //
+func pathRelativeToRoot(path string) bool {
+	return strings.HasPrefix(path, "//") && filepath.IsAbs(path)
 }
 
 // validateFormat takes in a value, pattern as arguments and
