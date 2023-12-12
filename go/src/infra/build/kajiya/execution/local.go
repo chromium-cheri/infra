@@ -5,13 +5,18 @@
 package execution
 
 import (
+	"archive/tar"
 	"bytes"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
+	"sync"
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	remote "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -27,13 +32,18 @@ import (
 const fastCopy = true
 
 type Executor struct {
-	execDir string
-	cas     *blobstore.ContentAddressableStorage
+	cas                *blobstore.ContentAddressableStorage
+	baseDir            string
+	imagesDir          string
+	sandboxesDir       string
+	treesDir           string
+	imageMutexes       sync.Map
+	materializeMutexes sync.Map
 }
 
-func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
-	if execDir == "" {
-		return nil, fmt.Errorf("execDir must be set")
+func New(baseDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
+	if baseDir == "" {
+		return nil, fmt.Errorf("baseDir must be set")
 	}
 
 	if cas == nil {
@@ -41,13 +51,31 @@ func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, e
 	}
 
 	// Create the data directory if it doesn't exist.
-	if err := os.MkdirAll(execDir, 0755); err != nil {
-		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
+	if err := os.MkdirAll(baseDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", baseDir, err)
+	}
+
+	imagesDir := filepath.Join(baseDir, "images")
+	if err := os.MkdirAll(imagesDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", baseDir, err)
+	}
+
+	sandboxesDir := filepath.Join(baseDir, "tmp")
+	if err := os.MkdirAll(sandboxesDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", baseDir, err)
+	}
+
+	treesDir := filepath.Join(baseDir, "trees")
+	if err := os.MkdirAll(treesDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", baseDir, err)
 	}
 
 	return &Executor{
-		execDir: execDir,
-		cas:     cas,
+		cas:          cas,
+		baseDir:      baseDir,
+		imagesDir:    imagesDir,
+		sandboxesDir: sandboxesDir,
+		treesDir:     treesDir,
 	}, nil
 }
 
@@ -65,57 +93,71 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 		}
 	}
 
-	// Get the input root from the CAS.
-	inputRoot, err := e.getDirectory(action.InputRootDigest)
+	// Prepare the container image for the action.
+	containerImage := e.getContainerImage(action, cmd)
+	if containerImage == "" {
+		return nil, fmt.Errorf("container image must be set in platform properties")
+	}
+	imagePath, err := e.fetchImage(containerImage)
 	if err != nil {
-		if os.IsNotExist(err) {
-			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(action.InputRootDigest))
-		} else {
-			return nil, err
-		}
+		return nil, fmt.Errorf("failed to fetch container image: %v", err)
 	}
 
-	// Build an execution directory for the action. If the input root is nil, it means that its
-	// digest was not found in the CAS, so we skip this part and just return an error next.
-	var execDir string
-	if inputRoot != nil {
-		execDir, err = os.MkdirTemp(e.execDir, "*")
-		defer e.deleteExecutionDirectory(execDir)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create execution directory: %v", err)
-		}
-		mb, err := e.materializeDirectory(execDir, inputRoot)
-		if err != nil {
-			return nil, fmt.Errorf("failed to materialize input root: %v", err)
-		}
-		missingBlobs = append(missingBlobs, mb...)
+	// Materialize the input root and all of its subdirectories.
+	mb, err := e.materializeTree(action.InputRootDigest)
+	if err != nil {
+		return nil, fmt.Errorf("failed to materialize input root: %v", err)
 	}
+	missingBlobs = append(missingBlobs, mb...)
 
 	// If there were any missing blobs, we fail early and return the list to the client.
 	if len(missingBlobs) > 0 {
 		return nil, e.formatMissingBlobsError(missingBlobs)
 	}
 
-	// If a working directory was specified, verify that it exists.
-	workDir := execDir
+	// Build a temporary execution directory for the action.
+	sandboxDir, err := os.MkdirTemp(e.sandboxesDir, "*")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create sandbox directory: %v", err)
+	}
+	defer e.deleteSandbox(sandboxDir)
+
+	// Create the writable directory for the overlay filesystem.
+	overlayUpperDir := filepath.Join(sandboxDir, "overlay-upper")
+	if err := os.Mkdir(overlayUpperDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", overlayUpperDir, err)
+	}
+	overlayWorkDir := filepath.Join(sandboxDir, "overlay-work")
+	if err := os.Mkdir(overlayWorkDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %v", overlayWorkDir, err)
+	}
+
+	// If a working directory was specified, ensure that it exists.
+	workDir := filepath.Join(e.treesDir, action.InputRootDigest.Hash)
+
 	if cmd.WorkingDirectory != "" {
 		if !filepath.IsLocal(cmd.WorkingDirectory) {
 			return nil, fmt.Errorf("working directory %q points outside of input root", cmd.WorkingDirectory)
 		}
-		workDir = filepath.Join(execDir, cmd.WorkingDirectory)
-		if err := os.MkdirAll(workDir, 0755); err != nil {
-			return nil, fmt.Errorf("could not create working directory: %v", err)
+		workDir = filepath.Join(workDir, cmd.WorkingDirectory)
+
+		resolvedWorkDir, err := evalSymlinks(workDir, e.treesDir)
+		if err != nil {
+			return nil, fmt.Errorf("failed to resolve working directory: %v", err)
+		}
+		if err := os.MkdirAll(filepath.Join(overlayUpperDir, resolvedWorkDir), 0755); err != nil {
+			return nil, fmt.Errorf("failed to create working directory %q: %v", workDirInOverlay, err)
 		}
 	}
 
 	// Create the directories required by all output files and directories.
-	outputPaths, err := e.createOutputPaths(cmd, workDir)
+	outputPaths, err := e.collectOutputPaths(cmd)
 	if err != nil {
 		return nil, err
 	}
 
 	// Execute the command.
-	actionResult, err := e.executeCommand(execDir, cmd)
+	actionResult, err := e.executeCommand(sandboxDir, action.InputRootDigest.Hash, imagePath, cmdStr)
 	if err != nil {
 		return nil, fmt.Errorf("failed to execute command: %v", err)
 	}
@@ -184,9 +226,238 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 	return actionResult, nil
 }
 
-// createOutputPaths creates the directories required by all output files and directories.
+// evalSymlinks returns the path after the evaluation of any symbolic links.
+// If the path does not exist, it is resolved as far as possible.
+// The returned path is relative to the `parent` directory.
+// If the path would escape the `parent` directory, an error is returned.
+func evalSymlinks(path string, parent string) (string, error) {
+	if !filepath.IsAbs(path) {
+		return "", fmt.Errorf("path %q must be absolute", path)
+	}
+
+	// The path might not exist, in which case we strip off the last component
+	// repeatedly until we find a path that exists. The stripped off components
+	// are added to the end of the path after the symlink resolution.
+	var stripped []string
+	for {
+		if !strings.HasPrefix(path, parent) {
+			return "", fmt.Errorf("path %q escapes parent %q", path, parent)
+		}
+
+		if _, err := os.Lstat(path); err == nil {
+			// The path exists, so we can stop.
+			break
+		}
+
+		if !os.IsNotExist(err) {
+			return "", err
+		}
+
+		// The path does not exist, so we strip off the last component.
+		var name string
+		path, name = filepath.Split(path)
+		stripped = append(stripped, name)
+	}
+
+	// Resolve any symlinks in the path.
+	path, err = filepath.EvalSymlinks(path)
+	if err != nil {
+		return "", err
+	}
+
+	// Add the stripped off components back to the path.
+	for i := len(stripped) - 1; i >= 0; i-- {
+		path = filepath.Join(path, stripped[i])
+	}
+
+	// Strip off the parent directory.
+	if !strings.HasPrefix(path, parent) {
+		return "", fmt.Errorf("path %q escapes parent %q", path, parent)
+	}
+	path = path[len(parent):]
+
+	return path, nil
+}
+
+// getContainerImage returns the container image to use for the given action.
+func (e *Executor) getContainerImage(action *remote.Action, cmd *remote.Command) string {
+	// REAPI v2.2+ clients set the container image in the action itself.
+	platform := action.Platform
+	if platform == nil {
+		// REAPI v2.1 and earlier clients set the container image in the command.
+		platform = cmd.Platform
+	}
+	if platform != nil {
+		for _, prop := range platform.Properties {
+			if prop.Name == "container-image" {
+				return prop.Value
+			}
+		}
+	}
+	return ""
+}
+
+// fetchImage fetches the container image for the given action and extracts it into the image directory.
+// It returns the path to the extracted image.
+func (e *Executor) fetchImage(containerImage string) (string, error) {
+	// Verify that the image URL starts with "docker://" and strip it.
+	if !strings.HasPrefix(containerImage, "docker://") {
+		return "", fmt.Errorf("container image URL must start with docker://")
+	}
+	containerImage = containerImage[len("docker://"):]
+
+	// Ensure that the image URL has a valid @sha256 suffix and extract it.
+	if !strings.Contains(containerImage, "@sha256:") {
+		return "", fmt.Errorf("container image URL must have a @sha256 suffix")
+	}
+	containerHash := containerImage[strings.LastIndex(containerImage, "@sha256:")+len("@sha256:"):]
+	if h, err := hex.DecodeString(containerHash); err != nil || len(h) != 32 {
+		return "", fmt.Errorf("container image hash must be a valid SHA256 hash")
+	}
+
+	// Check if we already have the image.
+	imagePath := filepath.Join(e.imagesDir, containerHash)
+	if _, err := os.Stat(imagePath); err == nil {
+		return imagePath, nil
+	}
+
+	// If we don't have the image, lock the image hash and check again.
+	imageMutex, _ := e.imageMutexes.LoadOrStore(containerHash, &sync.Mutex{})
+	imageMutex.(*sync.Mutex).Lock()
+	defer imageMutex.(*sync.Mutex).Unlock()
+	if _, err := os.Stat(imagePath); err == nil {
+		return imagePath, nil
+	}
+
+	// Create a container for the image required by the action.
+	containerName := fmt.Sprintf("kajiya-%s", containerHash)
+	c := exec.Command("docker", "create", "--name", containerName, containerImage)
+	if outErr, err := c.CombinedOutput(); err != nil {
+		if outErr != nil && len(outErr) > 0 {
+			return "", fmt.Errorf("failed to create container: %v: %s", err, outErr)
+		}
+		return "", fmt.Errorf("failed to create container: %v", err)
+	}
+
+	// Delete the container when we're done.
+	defer func() {
+		c := exec.Command("docker", "rm", containerName)
+		if outErr, err := c.CombinedOutput(); err != nil {
+			if outErr != nil && len(outErr) > 0 {
+				log.Printf("🚨 failed to remove container: %v: %s", err, outErr)
+			} else {
+				log.Printf("🚨 failed to remove container: %v", err)
+			}
+		}
+	}()
+
+	// Export the container and extracts the generated tar archive into to a subdirectory
+	// of our image directory using Go's archive/tar package.
+	tmpImagePath, err := os.MkdirTemp(e.imagesDir, containerHash+".tmp-*")
+	if err != nil {
+		return "", fmt.Errorf("failed to create temporary image directory: %v", err)
+	}
+	defer os.RemoveAll(tmpImagePath)
+
+	c = exec.Command("docker", "export", containerName)
+	stdout, err := c.StdoutPipe()
+	if err != nil {
+		return "", fmt.Errorf("failed to get stdout pipe: %v", err)
+	}
+	if err := c.Start(); err != nil {
+		return "", fmt.Errorf("failed to start command: %v", err)
+	}
+	if err := extractTar(stdout, tmpImagePath); err != nil {
+		return "", fmt.Errorf("failed to extract tar archive: %v", err)
+	}
+	if err := c.Wait(); err != nil {
+		return "", fmt.Errorf("failed to wait for command: %v", err)
+	}
+
+	// We need the directories /work and /trees to be present in the image directory.
+	for _, dir := range []string{"work", "trees"} {
+		p := filepath.Join(tmpImagePath, dir)
+		if err := os.Mkdir(p, 0755); err != nil {
+			return "", fmt.Errorf("failed to create directory %s: %v", p, err)
+		}
+	}
+
+	// If we got here, we successfully extracted the image, so we can move it to its final location.
+	if err := os.Rename(tmpImagePath, imagePath); err != nil {
+		return "", fmt.Errorf("failed to rename image directory: %v", err)
+	}
+
+	return imagePath, nil
+}
+
+// extractTar extracts the given tar archive into the given directory.
+func extractTar(archive io.ReadCloser, destDir string) error {
+	defer archive.Close()
+
+	// Create a new tar reader.
+	tr := tar.NewReader(archive)
+
+	// Extract each file in the archive.
+	for {
+		hdr, err := tr.Next()
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				break
+			}
+			return fmt.Errorf("failed to read tar header: %v", err)
+		}
+
+		// Ensure that the file is not outside the destination directory.
+		if !filepath.IsLocal(hdr.Name) {
+			return fmt.Errorf("tar file %q points outside of destination directory", hdr.Name)
+		}
+
+		// Create the right type of file.
+		switch hdr.Typeflag {
+		case tar.TypeDir:
+			if err := os.MkdirAll(filepath.Join(destDir, hdr.Name), 0755); err != nil {
+				return fmt.Errorf("failed to create directory: %v", err)
+			}
+		case tar.TypeReg:
+			f, err := os.Create(filepath.Join(destDir, hdr.Name))
+			if err != nil {
+				return fmt.Errorf("failed to create file: %v", err)
+			}
+			if _, err := io.Copy(f, tr); err != nil {
+				return fmt.Errorf("failed to copy file contents: %v", err)
+			}
+			if err := f.Close(); err != nil {
+				return fmt.Errorf("failed to close file: %v", err)
+			}
+		case tar.TypeSymlink:
+			if err := os.Symlink(hdr.Linkname, filepath.Join(destDir, hdr.Name)); err != nil {
+				return fmt.Errorf("failed to create symlink: %v", err)
+			}
+		default:
+			return fmt.Errorf("unknown tar header type: %v", hdr.Typeflag)
+		}
+
+		// If the file has a mode, set it.
+		if hdr.Mode != 0 {
+			if err := os.Chmod(filepath.Join(destDir, hdr.Name), os.FileMode(hdr.Mode)); err != nil {
+				return fmt.Errorf("failed to set mode: %v", err)
+			}
+		}
+
+		// If the file has a mtime, set it.
+		if !hdr.ModTime.IsZero() {
+			if err := os.Chtimes(filepath.Join(destDir, hdr.Name), hdr.ModTime, hdr.ModTime); err != nil {
+				return fmt.Errorf("failed to set mtime: %v", err)
+			}
+		}
+	}
+
+	return nil
+}
+
+// collectOutputPaths creates the directories required by all output files and directories.
 // It transforms and returns the list of output paths so that they're relative to our current working directory.
-func (e *Executor) createOutputPaths(cmd *remote.Command, workDir string) (outputPaths []string, err error) {
+func (e *Executor) collectOutputPaths(cmd *remote.Command) (outputPaths []string, err error) {
 	if cmd.OutputPaths != nil {
 		// REAPI v2.1+
 		outputPaths = cmd.OutputPaths
@@ -197,10 +468,9 @@ func (e *Executor) createOutputPaths(cmd *remote.Command, workDir string) (outpu
 		outputPaths = append(outputPaths, cmd.OutputDirectories...)
 	}
 	for _, outputPath := range outputPaths {
-		// We need to create the parent directories of the output path, because the command
-		// may not create them itself.
-		if err := os.MkdirAll(filepath.Join(workDir, filepath.Dir(outputPath)), 0755); err != nil {
-			return nil, fmt.Errorf("failed to create parent directories for %q: %v", outputPath, err)
+		// Ensure that the output path is not outside the working directory.
+		if !filepath.IsLocal(outputPath) {
+			return nil, fmt.Errorf("output path %q points outside of working directory", outputPath)
 		}
 	}
 	return outputPaths, nil
@@ -260,15 +530,54 @@ func (e *Executor) getCommand(d *remote.Digest) (*remote.Command, error) {
 	return cmd, nil
 }
 
-// materializeDirectory recursively materializes the given directory in the
+// materializeTree recursively materializes the given directory in the
 // local filesystem. The directory itself is created at the given path, and
 // all files and subdirectories are created under that path.
-func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missingBlobs []digest.Digest, err error) {
+func (e *Executor) materializeTree(dirDigest *remote.Digest) (missingBlobs []digest.Digest, err error) {
+	// Return early, if the directory is already materialized.
+	path := filepath.Join(e.treesDir, dirDigest.Hash)
+	if _, err := os.Stat(path); err == nil {
+		return nil, nil
+	}
+
+	// If we're already materializing this directory, wait for the other goroutine to finish.
+	materializeMutex, _ := e.materializeMutexes.LoadOrStore(dirDigest.Hash, &sync.Mutex{})
+	materializeMutex.(*sync.Mutex).Lock()
+	defer materializeMutex.(*sync.Mutex).Unlock()
+
+	// Check again if the directory is already materialized, because another goroutine
+	// may have already finished materializing it while we were waiting for the mutex.
+	if _, err := os.Stat(path); err == nil {
+		return nil, nil
+	}
+
+	// Get the directory message from the CAS.
+	d, err := e.getDirectory(dirDigest)
+	if err != nil {
+		if os.IsNotExist(err) {
+			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(dirDigest))
+			return missingBlobs, nil
+		}
+		return nil, fmt.Errorf("failed to get subdirectory: %v", err)
+	}
+
+	// Create a temporary directory in which we'll materialize the files.
+	tmpPath, err := os.MkdirTemp(e.treesDir, "*")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create temporary directory: %v", err)
+	}
+	defer func() {
+		if tmpPath != "" {
+			if err := os.RemoveAll(tmpPath); err != nil {
+				log.Printf("🚨 failed to remove temporary directory: %v", err)
+			}
+		}
+	}()
+
 	// First, materialize all the input files in the directory.
 	for _, fileNode := range d.Files {
-		filePath := filepath.Join(path, fileNode.Name)
-		err = e.materializeFile(filePath, fileNode)
-		if err != nil {
+		filePath := filepath.Join(tmpPath, fileNode.Name)
+		if err := e.materializeFile(filePath, fileNode); err != nil {
 			if os.IsNotExist(err) {
 				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(fileNode.Digest))
 				continue
@@ -279,25 +588,14 @@ func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missi
 
 	// Next, materialize all the subdirectories.
 	for _, sdNode := range d.Directories {
-		sdPath := filepath.Join(path, sdNode.Name)
-		err = os.Mkdir(sdPath, 0755)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create subdirectory: %v", err)
-		}
-
-		sd, err := e.getDirectory(sdNode.Digest)
-		if err != nil {
-			if os.IsNotExist(err) {
-				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(sdNode.Digest))
-				continue
-			}
-			return nil, fmt.Errorf("failed to get subdirectory: %v", err)
-		}
-
-		sdMissingBlobs, err := e.materializeDirectory(sdPath, sd)
+		sdMissingBlobs, err := e.materializeTree(sdNode.Digest)
 		missingBlobs = append(missingBlobs, sdMissingBlobs...)
 		if err != nil {
 			return nil, fmt.Errorf("failed to materialize subdirectory: %v", err)
+		}
+
+		if err := os.Symlink(filepath.Join("..", sdNode.Digest.Hash), filepath.Join(tmpPath, sdNode.Name)); err != nil {
+			return nil, fmt.Errorf("failed to create symlink: %v", err)
 		}
 	}
 
@@ -307,15 +605,30 @@ func (e *Executor) materializeDirectory(path string, d *remote.Directory) (missi
 	if d.NodeProperties != nil {
 		if d.NodeProperties.Mtime != nil {
 			time := d.NodeProperties.Mtime.AsTime()
-			if err := os.Chtimes(path, time, time); err != nil {
+			if err := os.Chtimes(tmpPath, time, time); err != nil {
 				return nil, fmt.Errorf("failed to set mtime: %v", err)
 			}
 		}
 
 		if d.NodeProperties.UnixMode != nil {
-			if err := os.Chmod(path, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
+			if err := os.Chmod(tmpPath, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
 				return nil, fmt.Errorf("failed to set mode: %v", err)
 			}
+		}
+	}
+
+	// If we got here, we successfully materialized the directory, so we can
+	// move it to its final location.
+	if len(missingBlobs) == 0 {
+		if err := os.Rename(tmpPath, path); err != nil {
+			// It's fine if the directory already exists, because it means that
+			// another request already materialized it.
+			if !os.IsExist(err) {
+				return nil, fmt.Errorf("failed to rename directory: %v", err)
+			}
+		} else {
+			// If we moved the directory successfully, we don't need to delete it anymore.
+			tmpPath = ""
 		}
 	}
 
@@ -340,7 +653,7 @@ func (e *Executor) materializeFile(filePath string, fileNode *remote.FileNode) e
 
 	if fastCopy {
 		// Fast copy is enabled, so we just create a hard link to the file in the CAS.
-		err := e.cas.LinkTo(fileDigest, filePath)
+		err = e.cas.LinkTo(fileDigest, filePath)
 		if err != nil {
 			return fmt.Errorf("failed to link to file in CAS: %v", err)
 		}
@@ -392,25 +705,34 @@ func (e *Executor) formatMissingBlobsError(blobs []digest.Digest) error {
 	return s.Err()
 }
 
-// executeCommand runs cmd in the input root execDir, which must already have been prepared by the caller.
+// executeCommand runs cmd in the input root baseDir, which must already have been prepared by the caller.
 // If we were able to execute the command, a valid ActionResult will be returned and error is nil.
 // This includes the case where we ran the command, and it exited with an exit code != 0.
 // However, if something went wrong during preparation or while spawning the process, an error is returned.
-func (e *Executor) executeCommand(execDir string, cmd *remote.Command) (*remote.ActionResult, error) {
-	if cmd.Platform != nil {
-		for _, prop := range cmd.Platform.Properties {
-			if prop.Name == "container-image" {
-				// TODO: Implement containerized execution for actions that ask to run inside a given container image.
-			}
-		}
+func (e *Executor) executeCommand(execDir string, inputRoot string, imageDir string, cmd *remote.Command) (*remote.ActionResult, error) {
+	workDir := "/work"
+	if cmd.WorkingDirectory != "" {
+		workDir = filepath.Join(workDir, cmd.WorkingDirectory)
 	}
-
-	c := exec.Command(cmd.Arguments[0], cmd.Arguments[1:]...)
-	c.Dir = filepath.Join(execDir, cmd.WorkingDirectory)
-
+	overlayUpperDir := filepath.Join(execDir, "overlay-upper")
+	overlayWorkDir := filepath.Join(execDir, "overlay-work")
+	args := []string{
+		"--quiet",
+		"--nice_level", "0",
+		"--chroot", imageDir,
+		"--cwd", workDir,
+		"--bindmount_ro", fmt.Sprintf("%s:/trees", e.treesDir),
+		"--mount", fmt.Sprintf("overlay:/work:overlay:lowerdir=%s,upperdir=%s,workdir=%s", inputRoot, overlayUpperDir, overlayWorkDir),
+		"--env", "HOME=/work",
+		"--env", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+	}
 	for _, env := range cmd.EnvironmentVariables {
-		c.Env = append(c.Env, fmt.Sprintf("%s=%s", env.Name, env.Value))
+		args = append(args, "--env", fmt.Sprintf("%s=%s", env.Name, env.Value))
 	}
+	args = append(args, "--")
+	args = append(args, cmd.Arguments...)
+
+	c := exec.Command("/home/philwo/bin/nsjail", args...)
 
 	var stdout, stderr bytes.Buffer
 	c.Stdout = &stdout
@@ -491,8 +813,8 @@ func (e *Executor) buildMerkleTree(path string) (dirs []*remote.Directory, err e
 	return append([]*remote.Directory{dir}, dirs...), nil
 }
 
-func (e *Executor) deleteExecutionDirectory(dir string) {
+func (e *Executor) deleteSandbox(dir string) {
 	if err := os.RemoveAll(dir); err != nil {
-		log.Printf("🚨 failed to remove execution directory: %v", err)
+		log.Printf("🚨 failed to remove sandbox: %v", err)
 	}
 }
