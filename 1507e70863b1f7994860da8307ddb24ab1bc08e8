@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157d8ee8_383240a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-12T18:51:46Z",
+      "side": 1,
+      "message": "LGTM % nits!",
+      "revId": "1507e70863b1f7994860da8307ddb24ab1bc08e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d70df12_e4ea966c",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-12T18:51:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tsrcConfigs :\u003d map[string]SrcConfig {\n\t  \"chromium\": *chromiumSrcConfig\n\t  \"chrome\": *chromeSrcConfig\n\t}\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "1507e70863b1f7994860da8307ddb24ab1bc08e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea2ff02_8ed5063f",
+        "filename": "go/src/infra/cr_builder_health/generate_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-12T18:51:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tvar srcConfig \u003d map[string]SrcConfig{\n\t    \"project\": SrcConfig{\n```",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "1507e70863b1f7994860da8307ddb24ab1bc08e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e89d53e_cf3d3ec9",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-12-12T18:51:46Z",
+      "side": 1,
+      "message": "```suggestion\nfunc getSrcConfig(buildCtx context.Context, gerritHost string, repoHost string, repoName string) (*SrcConfig, error) {\n```\nI would rename these.",
+      "revId": "1507e70863b1f7994860da8307ddb24ab1bc08e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
