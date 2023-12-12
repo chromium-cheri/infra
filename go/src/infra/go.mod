@@ -20,6 +20,7 @@ require (
 	cloud.google.com/go/trace v1.10.1
 	github.com/Microsoft/go-winio v0.6.1
 	github.com/PaesslerAG/jsonpath v0.1.1
+	github.com/Showmax/go-fqdn v1.0.0
 	github.com/StackExchange/wmi v1.2.1
 	github.com/VividCortex/godaemon v1.0.0
 	github.com/aclements/go-moremath v0.0.0-20210112150236-f10218a38794
