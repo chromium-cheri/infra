@@ -22,6 +22,30 @@
       },
       "revId": "ce32abdfee4f16f47d4f95820da52e13664ec8a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa47b60_a5ccae84",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-12T01:29:49Z",
+      "side": 1,
+      "message": "updated time is time when the step finished.\n\nisUpdated means whether file has been updated by the step or not.\n\nso, we need update updated time every case, but isUpdated\u003dtrue only when mtime has been updated (in other words, isUpdated\u003dfalse if mtime is not changed)",
+      "parentUuid": "2416ac72_e953c016",
+      "range": {
+        "startLine": 774,
+        "startChar": 1,
+        "endLine": 777,
+        "endChar": 20
+      },
+      "revId": "ce32abdfee4f16f47d4f95820da52e13664ec8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
