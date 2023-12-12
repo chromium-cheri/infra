@@ -16,6 +16,23 @@
       "message": "High level overview lgtm but I\u0027ll let Pittman weigh in.",
       "revId": "1b850a4ef18f9bca65566882d27717f17db721ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f73b75_891bd383",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2023-12-12T20:38:15Z",
+      "side": 1,
+      "message": "The `Showmax/go-fqdn` lib has issues on Windows. See castore for a solution.\n\nhttps://crrev.com/i/6621556",
+      "revId": "1b850a4ef18f9bca65566882d27717f17db721ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
