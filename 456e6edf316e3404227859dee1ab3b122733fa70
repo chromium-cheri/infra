@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d19f81_4e8c6106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-12T03:19:41Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "456e6edf316e3404227859dee1ab3b122733fa70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574f0e2a_1b7ed098",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-12T03:19:41Z",
+      "side": 1,
+      "message": "nit: seems we can inline the code\n```\nif machine, err :\u003d registration.GetMachine(ctx, oldNic.GetMachine()); err \u003d\u003d nil \u0026\u0026 machine !\u003d nil {\n...\n```\n\nas we not expect to use machine outside it.\n\nMayb print if these cases for logs to see if that is happening",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 421,
+        "endChar": 34
+      },
+      "revId": "456e6edf316e3404227859dee1ab3b122733fa70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
