@@ -16,6 +16,24 @@
       "message": "I don\u0027t have any code-level comments; it\u0027s fine with me if you want to put this into experimental/ to continue iterating on it. Please have a look at sokcevic\u0027s comments though relating to depot_tools.\n\nIn general let\u0027s make sure we are not spending more effort trying to parse the existing build dependencies than it would take to put them into a better format.",
       "revId": "9ed0215225bb25ed7331aaf78101494a5d9f388f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c8b7de_7a38c63b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-13T00:11:17Z",
+      "side": 1,
+      "message": "Done - I think what I have here is the right balance between \u0027it works right now, today, for a minimal set of targets\u0027 and \u0027this is a super robust tool which parses everything to achieve maximal flexibility\u0027.\n\nChanging install-build-deps on my own, just for this, would have been a much longer endeavour - this approach let us get an \u0027end to end\u0027 output from chromium, so we can use it as effectively a complexity burndown list/chart thing.",
+      "parentUuid": "2b0295bd_15649de0",
+      "revId": "9ed0215225bb25ed7331aaf78101494a5d9f388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

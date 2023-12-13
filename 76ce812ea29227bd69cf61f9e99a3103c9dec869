@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bf1a29_bf5af2b1",
+        "filename": "go/src/infra/experimental/crderiveinputs/embed/gclient/gclient_eval.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-13T00:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18198189_703b2d88",
+      "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3192832f_8e897fd2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9d5635_a6ef1adb",
+        "filename": "go/src/infra/experimental/crderiveinputs/embed/scripts/gclient_deps_parser.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-13T00:11:17Z",
+      "side": 1,
+      "message": "Yes, though I don\u0027t think it returns enough information to recursively evaluate deps - I also wanted to be 100% sure that it never did any `git` invocations and it was hard to know that for sure (e.g. that I could give it the raw contents of DEPS and have it work on that). I think when I tried it, it wanted to walk the filesystem to find `.gclient`, etc.\n\n100% agree that this code as it lives in this CL is fragile. Everything in here should be simplified one way or another (e.g. moving to different/more standard spec formats, moving logic from here into depot_tools, etc.)",
+      "parentUuid": "3192832f_8e897fd2",
+      "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f052a5ba_16bc0b90",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-11-17T19:20:59Z",
       "side": 1,
       "message": "Two suggestions:\n* create a shell script that updates depot_tools content of embed. Ideally information about commit hash is also stored somewhere\n* OR use git clone depot_tools and checkout to specific hash (git client is already available)",
+      "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbe53f5_5c3ca205",
+        "filename": "go/src/infra/experimental/crderiveinputs/gclient.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-13T00:11:17Z",
+      "side": 1,
+      "message": "I added a shell script - I don\u0027t want to pull in more than just this one file (so don\u0027t want to use git clone). I considered using the version pinned by the chromium/src DEPS, but I didn\u0027t want to cross the line into executing any code from the commit we\u0027re evaluating (so it needs to be pinned with this tool, I think).\n\nScript also applies the appropriate edits to gclient_eval.py to remove the dependency on the (extremely heavyweight) gclient_utils.py.",
+      "parentUuid": "f052a5ba_16bc0b90",
       "revId": "76ce812ea29227bd69cf61f9e99a3103c9dec869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
