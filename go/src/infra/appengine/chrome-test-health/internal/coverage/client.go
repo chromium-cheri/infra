@@ -394,7 +394,6 @@ func (c *Client) aggregateIncrementalCoverageReports(
 				"total":   0,
 			}
 		}
-
 		aggregatedResults[date]["covered"] = aggregatedResults[date]["covered"] + int64(filesCovered)
 		aggregatedResults[date]["total"] = aggregatedResults[date]["total"] + int64(totalFilesChanged)
 	}
