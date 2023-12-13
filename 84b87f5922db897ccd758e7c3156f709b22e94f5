@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffac86e4_a7222e97",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-13T01:02:54Z",
+      "side": 1,
+      "message": "i think all this parts can be loaded before recovery lib and shared by context. \n \n it can simplify reading and avoid extra hoops in the code.\n It also will hold all logic in a labpack only as drone execution model.\n It also can be reused in mallet to test with local ssh configs if needed.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "84b87f5922db897ccd758e7c3156f709b22e94f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

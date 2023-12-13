@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c910134_855940d2",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-13T01:02:54Z",
+      "side": 1,
+      "message": "can we move them to env variables? to avoid having values in the tools?\n\nhaving it in env can reduce needs of default value and check if that is cloud-bot or not, and logic to pass it down.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "f8ae85bcfc469b4c0d667270b9ffdaac720f5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c17bad1_5a3a3027",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-13T01:02:54Z",
+      "side": 1,
+      "message": "i like simplicity , and wonder if change user in main prover cal affect other connections where provider used. are we sure no other connection will be affected?\n\nold logic guaranty it by creating new provider always and do not share it between calls.",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 40
+      },
+      "revId": "f8ae85bcfc469b4c0d667270b9ffdaac720f5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5a71e4_2af002b9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-13T01:02:54Z",
+      "side": 1,
+      "message": "please add description to consts/structs or better understanding the code.\n\ndue that is ssh config we read. please add unittests to understand scope we support.\n\nCan we avoid involde ssh config for proxies and use something more that json/text based configs which as more stable source of data?",
+      "revId": "f8ae85bcfc469b4c0d667270b9ffdaac720f5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
