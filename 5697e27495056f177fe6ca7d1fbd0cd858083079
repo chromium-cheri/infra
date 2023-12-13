@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac6c97a_3ccedf6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2023-12-13T17:50:11Z",
+      "side": 1,
+      "message": "Note: May be we should explore the option of updating Satlab/Shivas CLI through UI as we are expecting most of our partners to use UI instead of CLI, because (UI action internally runs CLI  commands via RPC)",
+      "revId": "5697e27495056f177fe6ca7d1fbd0cd858083079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0140a96d_879594ba",
