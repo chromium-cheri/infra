@@ -6,18 +6,24 @@ package puppet
 
 import (
 	"context"
+	"crypto/x509"
+	"encoding/pem"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
+
+	fqdn "github.com/Showmax/go-fqdn"
+	"gopkg.in/yaml.v2"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
-	"gopkg.in/yaml.v2"
+	"go.chromium.org/luci/common/tsmon/types"
 )
 
 var (
@@ -51,6 +57,9 @@ var (
 	isCanary = metric.NewBool("puppet/is_canary",
 		"Whether Puppet installs canary versions of CIPD packages on this machine",
 		nil)
+	certExpiry = metric.NewInt("puppet/cert_expiry",
+		"Time until the agent cert expires",
+		&types.MetricMetadata{Units: types.Seconds})
 )
 
 type lastRunData struct {
@@ -71,6 +80,14 @@ func Register() {
 			logging.Warningf(c, "Failed to get puppet last_run_summary.yaml path: %v", err)
 		} else if err = updateLastRunStats(c, path); err != nil {
 			logging.Warningf(c, "Failed to update puppet metrics: %v", err)
+		}
+
+		if path, err := puppetCertDir(); err != nil {
+			logging.Warningf(c, "Failed to get puppet cert file: %v", err)
+		} else if fqdnHost, err := fqdn.FqdnHostname(); err != nil {
+			logging.Warningf(c, "Failed to get FQDN hostname: %v", err)
+		} else if err = updateCertExpiry(c, path, fqdnHost); err != nil {
+			logging.Warningf(c, "Failed to update puppet cert expiry: %v", err)
 		}
 
 		if path, err := puppetConfFile(); err != nil {
@@ -119,6 +136,30 @@ func updateLastRunStats(c context.Context, path string) error {
 			times.Set(c, v, k)
 		}
 	}
+
+	return nil
+}
+
+func updateCertExpiry(c context.Context, path string, fqdnName string) error {
+	certFilename := fqdnName + ".pem"
+	certPath := filepath.Join(path, certFilename)
+	data, err := os.ReadFile(certPath)
+	if err != nil {
+		return fmt.Errorf("error reading puppet cert at %s: %w", certPath, err)
+	}
+
+	block, _ := pem.Decode([]byte(data))
+	if block == nil {
+		return fmt.Errorf("error parsing certificate PEM at %s", certPath)
+	}
+
+	cert, err := x509.ParseCertificate(block.Bytes)
+	if err != nil {
+		return fmt.Errorf("error parsing certificate at %s: %w", certPath, err)
+	}
+
+	notAfterTime := cert.NotAfter
+	certExpiry.Set(c, notAfterTime.Unix()-clock.Now(c).Unix())
 
 	return nil
 }
