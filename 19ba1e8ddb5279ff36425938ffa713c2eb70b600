@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeacdbee_0f25341c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsChart.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-13T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d319a2e_10605004",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "19ba1e8ddb5279ff36425938ffa713c2eb70b600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef39409_614f2a4b",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Oh must have come up while resolving resolving conflicts. Fixed.",
       "parentUuid": "eef39409_614f2a4b",
+      "range": {
+        "startLine": 218,
+        "startChar": 10,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "19ba1e8ddb5279ff36425938ffa713c2eb70b600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad1dbbd_a4cb0233",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/trends/TrendsContext.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-13T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d262f72_c46e85d7",
       "range": {
         "startLine": 218,
         "startChar": 10,
