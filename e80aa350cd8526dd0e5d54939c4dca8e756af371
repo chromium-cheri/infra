@@ -46,6 +46,30 @@
       },
       "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f83d4e0_ce33464b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-12-13T00:04:25Z",
+      "side": 1,
+      "message": "I get something like this\n\n```\ncould not find crash api key\n```",
+      "parentUuid": "110e5270_20c98895",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 145
+      },
+      "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
