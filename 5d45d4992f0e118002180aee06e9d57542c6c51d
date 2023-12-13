@@ -33,6 +33,24 @@
       "message": "@yuxuanch@google.com up to you whether this can go in before the prod freeze. If it works as expected then it should also benefit the Fuchsia migration.",
       "revId": "5d45d4992f0e118002180aee06e9d57542c6c51d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5596327d_fa2439f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163624
+      },
+      "writtenOn": "2023-12-13T22:19:37Z",
+      "side": 1,
+      "message": "I meant- Up to you whether this should be *deployed* before the prod freeze",
+      "parentUuid": "020b9437_4a47972c",
+      "revId": "5d45d4992f0e118002180aee06e9d57542c6c51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
