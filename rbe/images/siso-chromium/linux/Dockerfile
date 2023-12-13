@@ -9,6 +9,8 @@ RUN dpkg --add-architecture i386
 # wayland_scanner requires libwayland-client0
 # libc6:i386, libgcc1:i386 is required for nacl_x86_glibc
 # rpm, dpkg-dev, devscripts: for packaging
+#
+# time: to collect command rusage
 RUN apt-get update && \
  DEBIAN_FRONTEND=noninteractive apt-get install -y \
    build-essential \
@@ -24,4 +26,5 @@ RUN apt-get update && \
    libxml2 \
    python3 \
    rpm \
+   time \
    && rm -rf /var/lib/apt/lists/*
