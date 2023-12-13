@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b4a187_c55074f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-13T01:16:31Z",
+      "side": 1,
+      "message": "LGTM\n\nI love the script, it make live easier",
+      "revId": "52d6413b624b6bda50a862ac3362681e9d476bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff63ba7c_eb0e279b",
+        "filename": "go/src/infra/cros/cmd/labpack/push-paris",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-13T01:16:31Z",
+      "side": 1,
+      "message": "nit: Can i ask to add details of the script here in case future changes.",
+      "revId": "52d6413b624b6bda50a862ac3362681e9d476bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
