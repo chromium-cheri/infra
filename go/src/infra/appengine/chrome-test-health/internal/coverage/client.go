@@ -377,12 +377,68 @@ func (c *Client) getIncCoverageReportsForLastYear(
 	return records, nil
 }
 
-// GetIncrementalCoverageDataOneYear TO_BE_IMPLEMENTED
+// aggregateIncrementalCoverageReports takes in the incremental coverage
+// entities and return a map of date => [files covered, total file changes made]
+func (c *Client) aggregateIncrementalCoverageReports(
+	reports []*entities.CQSummaryCoverageData,
+) map[string]map[string]int64 {
+	aggregatedResults := map[string]map[string]int64{}
+	for _, report := range reports {
+		date := report.Timestamp.Format("2006-01-02")
+		filesCovered := report.FilesCovered
+		totalFilesChanged := report.TotalFilesChanged
+
+		if _, ok := aggregatedResults[date]; !ok {
+			aggregatedResults[date] = map[string]int64{
+				"covered": 0,
+				"total":   0,
+			}
+		}
+
+		aggregatedResults[date]["covered"] = aggregatedResults[date]["covered"] + int64(filesCovered)
+		aggregatedResults[date]["total"] = aggregatedResults[date]["total"] + int64(totalFilesChanged)
+	}
+
+	return aggregatedResults
+}
+
+// GetIncrementalCoverageDataOneYear returns incremental coverage numbers for
+// the last 365 days.
 func (c *Client) GetIncrementalCoverageDataOneYear(
 	ctx context.Context,
 	req *api.GetIncrementalCoverageDataOneYearRequest,
 ) (*api.GetIncrementalCoverageDataOneYearResponse, error) {
-	return nil, nil
+	// TODO (see crbug/1509667): Introduce Pagination & response
+	// size optimization for GetIncrementalCoverageDataOneYear API
+	unitTestsOnly := req.UnitTestsOnly
+	paths := req.Paths
+
+	reportsLastYear := []*entities.CQSummaryCoverageData{}
+	for _, path := range paths {
+		reports, err := c.getIncCoverageReportsForLastYear(ctx, path, unitTestsOnly)
+		if err != nil {
+			return nil, err
+		}
+		for _, rep := range reports {
+			reportsLastYear = append(reportsLastYear, &rep)
+		}
+	}
+
+	aggregatedResults := c.aggregateIncrementalCoverageReports(reportsLastYear)
+
+	finalReports := []*api.IncrementalCoverage{}
+	for date, numbers := range aggregatedResults {
+		incCov := &api.IncrementalCoverage{
+			Date:               date,
+			FileChangesCovered: numbers["covered"],
+			TotalFileChanges:   numbers["total"],
+		}
+		finalReports = append(finalReports, incCov)
+	}
+
+	return &api.GetIncrementalCoverageDataOneYearResponse{
+		Reports: finalReports,
+	}, nil
 }
 
 // ---------- HELPER FUNCTIONS --------------------
