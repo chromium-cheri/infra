@@ -71,3 +71,9 @@ sudo tc qdisc del dev lo root
 # Check current status
 tc -s qdisc ls dev lo
 ```
+
+## Sandboxing
+
+- https://docs.docker.com/engine/install/ubuntu/
+- https://gvisor.dev/docs/user_guide/install/
+- https://github.com/google/nsjail

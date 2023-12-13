@@ -62,12 +62,12 @@ func (s Service) GetActionResult(ctx context.Context, request *remote.GetActionR
 	response, err := s.getActionResult(request)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {
-			log.Printf("⚠️ GetActionResult(%v) => Cache miss", request.ActionDigest)
+			//log.Printf("⚠️ GetActionResult(%v) => Cache miss", request.ActionDigest)
 		} else {
 			log.Printf("🚨 GetActionResult(%v) => Error: %v", request.ActionDigest, err)
 		}
 	} else {
-		log.Printf("🎉 GetActionResult(%v) => Cache hit", request.ActionDigest)
+		//log.Printf("🎉 GetActionResult(%v) => Cache hit", request.ActionDigest)
 	}
 	return response, err
 }
@@ -100,7 +100,7 @@ func (s Service) UpdateActionResult(ctx context.Context, request *remote.UpdateA
 	if err != nil {
 		log.Printf("🚨 UpdateActionResult(%v) => Error: %v", request.ActionDigest, err)
 	} else {
-		log.Printf("✅ UpdateActionResult(%v) => OK", request.ActionDigest)
+		//log.Printf("✅ UpdateActionResult(%v) => OK", request.ActionDigest)
 	}
 	return response, err
 }
