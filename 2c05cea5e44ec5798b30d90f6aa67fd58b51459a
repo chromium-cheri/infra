@@ -34,6 +34,24 @@
       "parentUuid": "709f894a_4ebd4a40",
       "revId": "2c05cea5e44ec5798b30d90f6aa67fd58b51459a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2083bb4_55f62277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-12-13T00:31:26Z",
+      "side": 1,
+      "message": "Added a bug for this, which includes more summary, example input and example output.",
+      "parentUuid": "86b6263e_6733af56",
+      "revId": "2c05cea5e44ec5798b30d90f6aa67fd58b51459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
