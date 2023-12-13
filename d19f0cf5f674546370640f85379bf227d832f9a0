@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fc0e7019_35f34caf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-13T07:41:52Z",
+      "side": 1,
+      "message": "That\u0027s impressive!",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "d19f0cf5f674546370640f85379bf227d832f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4032208b_659ba3e0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -14,6 +37,29 @@
       "writtenOn": "2023-12-13T07:13:00Z",
       "side": 1,
       "message": "ping",
+      "revId": "d19f0cf5f674546370640f85379bf227d832f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7f60ad_8843f015",
+        "filename": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-13T07:41:52Z",
+      "side": 1,
+      "message": "Why does Fake need to Fake itself to `ExecFunc`?",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 23
+      },
       "revId": "d19f0cf5f674546370640f85379bf227d832f9a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
