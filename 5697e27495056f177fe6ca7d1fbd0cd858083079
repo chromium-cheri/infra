@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8d6a4f_ebd13ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-13T18:06:15Z",
+      "side": 1,
+      "message": "Will definitely tackle UI as a follow up. However, I don\u0027t think most of the UI function is through the Satlab CLI, and the parts using the Shivas CLI we want to refactor in the near future. \n\nIt would be nice to update the satlabrpcserver binary automatically but its a bit less clear to me how we can do that",
+      "parentUuid": "5ac6c97a_3ccedf6c",
+      "revId": "5697e27495056f177fe6ca7d1fbd0cd858083079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0140a96d_879594ba",
