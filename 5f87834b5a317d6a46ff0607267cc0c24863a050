@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8284e69b_ced644e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-13T16:18:56Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "5f87834b5a317d6a46ff0607267cc0c24863a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d10c44c_4a018b75",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-13T16:18:56Z",
+      "side": 1,
+      "message": "I suggest also documenting that attachTestsFailed requires a non-nil error, so that this behavior is documented, and not just there in the implementation. (Knowing how to use it correctly shouldn\u0027t require reading its code in addition to docs.) Something like:\n\n```suggestion\n// attachTestsFailed marks the error as having failing tests.\n// It panics if the error is nil.\n```",
+      "revId": "5f87834b5a317d6a46ff0607267cc0c24863a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40c82b5_543912d6",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-13T16:18:56Z",
+      "side": 1,
+      "message": "(optional nit) You could write \u0027returns true if\u0027 as \u0027reports whether\u0027 if you like that phrase better.",
+      "range": {
+        "startLine": 232,
+        "startChar": 20,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "5f87834b5a317d6a46ff0607267cc0c24863a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
