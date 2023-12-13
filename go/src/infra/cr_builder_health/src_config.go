@@ -54,8 +54,6 @@ type AverageThresholds struct {
 	Average float32 `json:"average"`
 }
 
-const explanationPrefix = "Builder was above the"
-
 const HEALTHY_SCORE = 10
 const UNHEALTHY_SCORE = 5
 const LOW_VALUE_SCORE = 1
@@ -143,7 +141,6 @@ func compareThresholdsHelper(row *Row, problemSpec *ProblemSpec, metric *Metric)
 	if metric.Value > metric.Threshold {
 		metric.HealthScore = problemSpec.Score
 		row.HealthScore = problemSpec.Score
-		row.ScoreExplanation += fmt.Sprintf("%s %s threshold in the %s ProblemSpec", explanationPrefix, metric.Type, problemSpec.Name)
 	}
 }
 
