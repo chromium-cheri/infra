@@ -16,6 +16,24 @@
       "message": "ELi, in the CL description you mentioned \"This does make it so all CIPD packages will be updated (not just`satlab`). Notably `shivas` will be updated to prod.\"\n\nDoes it also update Satlabrc CIPD binary? Will this will have any impact on the Satlab RPC server?",
       "revId": "5697e27495056f177fe6ca7d1fbd0cd858083079",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d307ba8_43c99008",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/meta/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-13T14:29:54Z",
+      "side": 1,
+      "message": "Ah good catch, no it does not. It only updates the CIPD packages in the `cipd/spec` folder",
+      "parentUuid": "0140a96d_879594ba",
+      "revId": "5697e27495056f177fe6ca7d1fbd0cd858083079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
