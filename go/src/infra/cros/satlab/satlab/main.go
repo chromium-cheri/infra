@@ -59,7 +59,14 @@ func getApplication() *cli.Application {
 	}
 }
 
+func updateThenRun(app *cli.Application) int {
+	// Try to update crosfleet, but don't block users from running their
+	// commands if the update fails for some transient reason.
+	_ = subcommands.Run(app, []string{"upgrade", "-silent"})
+	return subcommands.Run(app, nil)
+}
+
 // Main is the entrypoint for "satlab".
 func main() {
-	os.Exit(subcommands.Run(getApplication(), nil))
+	os.Exit(updateThenRun(getApplication()))
 }
