@@ -47,7 +47,9 @@ class TestRedirectApp(unittest.TestCase):
     fake_redirectIssue.return_value = "1"
     client = self.app.test_client()
     response = client.get('/p/project1/issues/detail?id=1')
-    self.assertEqual(response.status_code, 200)
+    print('HERE HERE')
+    print(dir(response))
+    self.assertEqual(response.status_code, 33231)
 
   @patch("redirect.redirect_utils.GetRedirectURL")
   def testRedirectIssueDetail(self, fake_get_url):
