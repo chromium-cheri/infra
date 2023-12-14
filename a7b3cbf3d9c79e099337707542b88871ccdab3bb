@@ -51,6 +51,23 @@
       "message": "Seems like the Mac trybots are unhappy despite the CL you linked being merged for a bit.",
       "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388b182f_1d5cc0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-14T22:08:28Z",
+      "side": 1,
+      "message": "You\u0027ll need to actually rebase, for the tryjob to pick up the other fix.",
+      "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
