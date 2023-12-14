@@ -121,6 +121,9 @@ function fixFetchTestMetricsResponse(resp: FetchTestMetricsResponse) {
       test.variants.forEach((variant) => fixMetricsDateMap(variant.metrics));
     }
   });
+  if (resp.lastPage === undefined) {
+    resp.lastPage = false;
+  }
 }
 
 function fixMetricsDateMap(map: MetricsDateMap) {
@@ -168,6 +171,7 @@ export interface DirectoryNode {
   type: DirectoryNodeType,
   name: string,
   metrics: MetricsDateMap,
+  expanded?: boolean,
 }
 
 export interface FetchDirectoryMetricsResponse {

@@ -88,6 +88,7 @@ type DataAction =
   nodes: DirectoryNode[],
   tests: TestDateMetricData[],
   onExpand?: (node: Node) => void,
+  footer?: JSX.Element[],
  }
 
 function findNode(nodes: Node[], id: string): Node | undefined {
@@ -125,6 +126,7 @@ export function getLoadedParentIds(
 }
 
 function createTestNode(test: TestDateMetricData): Test {
+  console.log(test);
   return {
     id: test.testId,
     name: test.testName,
@@ -185,6 +187,7 @@ export function dataReducer(state: Node[], action: DataAction): Node[] {
     const parentNode = findNode(state, action.parentId);
     if (parentNode !== undefined) {
       parentNode.rows = nodes;
+      console.log(parentNode);
       (parentNode as Path).loaded = true;
       if (action.type === 'merge_test') {
         parentNode.footer = action.footer;
@@ -221,6 +224,7 @@ function rebuildState(
       parents.set(parentId, []);
     }
     parents.get(parentId)?.push(node);
+    node.expanded = node.loaded;
   });
   tests.forEach((test) => {
     const node = createTestNode(test);
@@ -235,6 +239,7 @@ function rebuildState(
       if (isPath(node) && parents.has(node.id)) {
         node.rows = parents.get(node.id) || [];
         node.loaded = true;
+        node.expanded = node.loaded;
         populate(node.rows);
       }
     });

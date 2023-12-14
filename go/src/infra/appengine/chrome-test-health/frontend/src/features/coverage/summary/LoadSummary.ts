@@ -37,6 +37,7 @@ export interface Node extends Row<Node> {
 }
 
 export interface Path extends Node {
+  [x: string]: any;
   path: string,
   type: DirectoryNodeType,
   loaded: boolean,
