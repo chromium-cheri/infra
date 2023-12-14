@@ -34,6 +34,24 @@
       "parentUuid": "25ad0c4a_3ea50977",
       "revId": "0804f08b3f033992ef1a7e1d1fcefca67c8e2147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd54650f_aeeda3fa",
+        "filename": "appengine/cr-buildbucket/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-12-14T15:23:24Z",
+      "side": 1,
+      "message": "ok, sgtm.",
+      "parentUuid": "d3c8b216_ca6f356c",
+      "revId": "0804f08b3f033992ef1a7e1d1fcefca67c8e2147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
