@@ -34,6 +34,23 @@
       "parentUuid": "b141a6f6_b706179f",
       "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7861711f_9187d6bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2023-12-14T01:22:33Z",
+      "side": 1,
+      "message": "Seems like the Mac trybots are unhappy despite the CL you linked being merged for a bit.",
+      "revId": "a7b3cbf3d9c79e099337707542b88871ccdab3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
