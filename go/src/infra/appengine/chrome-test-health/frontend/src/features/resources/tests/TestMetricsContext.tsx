@@ -40,6 +40,8 @@ type TestMetricsContextProviderProps = {
   timelineMetric: MetricType,
   directoryView: boolean,
   children?: React.ReactNode,
+  expDir?: string,
+  expTest?: string[],
 }
 
 export interface Node extends Row<Node> {
@@ -205,7 +207,7 @@ function createFooterLink(parentId: string, components: string[], params: Params
     directoryView: false,
     timelineView: false,
     date: params.date,
-  });
+  }, '', '');
   return (
     <>
       <Link
@@ -219,6 +221,19 @@ function createFooterLink(parentId: string, components: string[], params: Params
       </Link>
     </>
   );
+}
+
+// Given a parent id, generate all possible paths we need to expand
+function generateParentIds(parentId: string): string[] {
+  const parentIds: string[] = [];
+  let currentId = '/';
+  parentId.split('/').forEach((dir) => {
+    if (dir !== '') {
+      currentId += '/' + dir;
+      parentIds.push(currentId);
+    }
+  })
+  return parentIds;
 }
 
 export const TestMetricsContextProvider = (props : TestMetricsContextProviderProps) => {
@@ -308,7 +323,13 @@ export const TestMetricsContextProvider = (props : TestMetricsContextProviderPro
       // If we're not switching to directory view, we will need to reload
       // the tree with the current loaded/expanded state.
       if (directoryView) {
-        const [directories, filenames] = getLoadedParentIds(data);
+        let [directories, filenames] = getLoadedParentIds(data);
+        if (directories.length === 0 && props.expDir != undefined) {
+          directories = generateParentIds(props.expDir);
+        }
+        if (filenames.length === 0 && props.expTest != undefined) {
+          filenames = props.expTest;
+        }
 
         // The rebuildState callback allows us to dispatch both RPC requests
         // at the same time and merge the data once we get both responses back,
