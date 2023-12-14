@@ -97,6 +97,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678891bf_20649dcc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-14T01:54:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63d892a7_8cfa8e00",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "f9f71d98680e417177d9b8c96ff3b1b44abab24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c502dc6_55e1f6e8",
@@ -182,6 +206,30 @@
       "side": 1,
       "message": "The HTTP range header is just in format of of \"bytes\u003d\u003cstart\u003e-\u003cend\u003e\" as shown in the comment.",
       "parentUuid": "1ed1b216_c96f1fc1",
+      "range": {
+        "startLine": 419,
+        "startChar": 16,
+        "endLine": 419,
+        "endChar": 31
+      },
+      "revId": "f9f71d98680e417177d9b8c96ff3b1b44abab24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85bd3ba0_7775b216",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-14T01:54:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4aa106b7_6fc0b591",
       "range": {
         "startLine": 419,
         "startChar": 16,
