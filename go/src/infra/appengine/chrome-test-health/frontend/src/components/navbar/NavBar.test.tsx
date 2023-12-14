@@ -5,13 +5,14 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithComponents } from '../../features/components/testUtils';
 import NavBar from './NavBar';
+import { BrowserRouter } from 'react-router-dom';
 
 describe('when rendering the navbar', () => {
   it('should set the component', () => {
     const updateMock = jest.fn();
     renderWithComponents(
-        <NavBar/>,
-        { api: { updateComponents: updateMock } },
+      <BrowserRouter><NavBar /></BrowserRouter>,
+      { api: { updateComponents: updateMock } },
     );
     const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
     expect(inputFields).toHaveLength(1);
@@ -25,8 +26,8 @@ describe('when rendering the navbar', () => {
   it('should set empty array when no components', () => {
     const updateMock = jest.fn();
     renderWithComponents(
-        <NavBar/>,
-        { api: { updateComponents: updateMock } },
+      <BrowserRouter><NavBar /></BrowserRouter>,
+      { api: { updateComponents: updateMock } },
     );
     const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
     expect(inputFields).toHaveLength(1);
@@ -40,8 +41,8 @@ describe('when rendering the navbar', () => {
   it('should set multiple components', () => {
     const updateMock = jest.fn();
     renderWithComponents(
-        <NavBar/>,
-        { api: { updateComponents: updateMock } },
+      <BrowserRouter><NavBar /></BrowserRouter>,
+      { api: { updateComponents: updateMock } },
     );
     const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
     expect(inputFields).toHaveLength(1);
@@ -55,8 +56,8 @@ describe('when rendering the navbar', () => {
   it('should not set duplicate components', () => {
     const updateMock = jest.fn();
     renderWithComponents(
-        <NavBar/>,
-        { api: { updateComponents: updateMock } },
+      <BrowserRouter><NavBar /></BrowserRouter>,
+      { api: { updateComponents: updateMock } },
     );
     const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
     expect(inputFields).toHaveLength(1);
@@ -70,8 +71,8 @@ describe('when rendering the navbar', () => {
   it('should not set empty components', () => {
     const updateMock = jest.fn();
     renderWithComponents(
-        <NavBar/>,
-        { api: { updateComponents: updateMock } },
+      <BrowserRouter><NavBar /></BrowserRouter>,
+      { api: { updateComponents: updateMock } },
     );
     const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
     expect(inputFields).toHaveLength(1);
@@ -85,8 +86,8 @@ describe('when rendering the navbar', () => {
   it('should handle whitespace well', () => {
     const updateMock = jest.fn();
     renderWithComponents(
-        <NavBar/>,
-        { api: { updateComponents: updateMock } },
+      <BrowserRouter><NavBar /></BrowserRouter>,
+      { api: { updateComponents: updateMock } },
     );
     const inputFields = screen.getByTestId('componentsTextField').getElementsByTagName('input');
     expect(inputFields).toHaveLength(1);
@@ -95,5 +96,19 @@ describe('when rendering the navbar', () => {
     fireEvent.blur(input);
     expect(updateMock).toBeCalled();
     expect(updateMock).lastCalledWith(['A', 'B', 'C']);
+  });
+
+  it('should render coverage button', () => {
+    renderWithComponents(
+      <BrowserRouter><NavBar /></BrowserRouter>,
+    );
+    expect(screen.getByText('Coverage')).toBeInTheDocument();
+  });
+
+  it('should render resources button', () => {
+    renderWithComponents(
+      <BrowserRouter><NavBar /></BrowserRouter>,
+    );
+    expect(screen.getByText('Resources')).toBeInTheDocument();
   });
 });
