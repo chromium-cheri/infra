@@ -61,6 +61,7 @@ function pathNode(
     id: string,
     type: DirectoryNodeType,
     loaded: boolean,
+    expanded: boolean,
     nodes: Node[] = [],
     onExpand?: (node: Node) => void,
 ): Path {
@@ -74,6 +75,7 @@ function pathNode(
     type: type,
     loaded: loaded,
     rows: nodes,
+    expanded: expanded,
   };
 }
 
@@ -96,16 +98,16 @@ function testNode(
 describe('getLoadedParentIds', () => {
   it('it returns all loaded parent IDs for both directories and files', () => {
     const nodes: Path[] = [
-      pathNode('//chrome', DirectoryNodeType.DIRECTORY, true, [
-        pathNode('//chrome/app', DirectoryNodeType.DIRECTORY, true, [
-          pathNode('//chrome/app/theme', DirectoryNodeType.DIRECTORY, false),
-          pathNode('//chrome/app/app.cc', DirectoryNodeType.FILENAME, true, [
+      pathNode('//chrome', DirectoryNodeType.DIRECTORY, true, true, [
+        pathNode('//chrome/app', DirectoryNodeType.DIRECTORY, true, true, [
+          pathNode('//chrome/app/theme', DirectoryNodeType.DIRECTORY, false, false),
+          pathNode('//chrome/app/app.cc', DirectoryNodeType.FILENAME, true, false, [
             testNode('app', '//chrome/app/app.cc', false),
           ]),
         ]),
-        pathNode('//chrome/chrome.cc', DirectoryNodeType.FILENAME, false),
+        pathNode('//chrome/chrome.cc', DirectoryNodeType.FILENAME, false, false),
       ]),
-      pathNode('//root.cc', DirectoryNodeType.FILENAME, true, [
+      pathNode('//root.cc', DirectoryNodeType.FILENAME, true, true, [
         testNode('root', '//root.cc', false),
       ]),
     ];
@@ -168,7 +170,7 @@ describe('merge_test action', () => {
   });
 
   it('merge tests into existing state correctly', () => {
-    const state: Node[] = [pathNode('foo', DirectoryNodeType.FILENAME, false)];
+    const state: Node[] = [pathNode('foo', DirectoryNodeType.FILENAME, false, false)];
     const tests: TestDateMetricData[] = [{
       testId: '12',
       testName: 'name',
@@ -242,7 +244,7 @@ describe('merge_test action', () => {
         [MetricType.NUM_FAILURES, 2],
       ],
     });
-    const state: Node[] = [pathNode('/', DirectoryNodeType.DIRECTORY, false)];
+    const state: Node[] = [pathNode('/', DirectoryNodeType.DIRECTORY, false, false)];
     const tests: TestDateMetricData[] = [{
       testId: '12',
       testName: 'name',
@@ -290,7 +292,7 @@ describe('merge_dir action', () => {
   });
 
   it('merge a single directory node into existing state', () => {
-    const state: Node[] = [pathNode('/', DirectoryNodeType.DIRECTORY, false)];
+    const state: Node[] = [pathNode('/', DirectoryNodeType.DIRECTORY, false, false)];
     const nodes: DirectoryNode[] = [{
       id: '/a',
       type: DirectoryNodeType.FILENAME,
@@ -323,11 +325,11 @@ describe('merge_dir action', () => {
   // node had children
   it('merge a single directory node into nested second directory', () => {
     const state: Node[] = [
-      pathNode('/a', DirectoryNodeType.DIRECTORY, false, [
-        pathNode('/a/a', DirectoryNodeType.DIRECTORY, false),
-        pathNode('/a/b', DirectoryNodeType.DIRECTORY, false),
+      pathNode('/a', DirectoryNodeType.DIRECTORY, false, true, [
+        pathNode('/a/a', DirectoryNodeType.DIRECTORY, false, false),
+        pathNode('/a/b', DirectoryNodeType.DIRECTORY, false, false),
       ]),
-      pathNode('/b', DirectoryNodeType.DIRECTORY, false),
+      pathNode('/b', DirectoryNodeType.DIRECTORY, false, false),
     ];
     const nodes: DirectoryNode[] = [{
       id: '/b/a',
@@ -364,8 +366,8 @@ describe('rebuild_state action', () => {
     const state = dataReducer([], { type: 'rebuild_state', nodes, tests: [] });
 
     const expected: Node[] = [
-      pathNode('//chrome', DirectoryNodeType.DIRECTORY, false),
-      pathNode('//infra', DirectoryNodeType.DIRECTORY, false),
+      pathNode('//chrome', DirectoryNodeType.DIRECTORY, false, false),
+      pathNode('//infra', DirectoryNodeType.DIRECTORY, false, false),
     ];
     expect(state).toEqual(expected);
   });
@@ -390,10 +392,10 @@ describe('rebuild_state action', () => {
     const state = dataReducer([], { type: 'rebuild_state', nodes, tests: [] });
 
     const expected: Node[] = [
-      pathNode('//chrome', DirectoryNodeType.DIRECTORY, true, [
-        pathNode('//chrome/app', DirectoryNodeType.DIRECTORY, false),
+      pathNode('//chrome', DirectoryNodeType.DIRECTORY, true, true, [
+        pathNode('//chrome/app', DirectoryNodeType.DIRECTORY, false, false),
       ]),
-      pathNode('//infra', DirectoryNodeType.DIRECTORY, false),
+      pathNode('//infra', DirectoryNodeType.DIRECTORY, false, false),
     ];
     expect(state).toEqual(expected);
   });
@@ -425,12 +427,12 @@ describe('rebuild_state action', () => {
     const state = dataReducer([], { type: 'rebuild_state', nodes, tests });
 
     const expected: Node[] = [
-      pathNode('//chrome', DirectoryNodeType.DIRECTORY, true, [
-        pathNode('//chrome/app.cc', DirectoryNodeType.FILENAME, true, [
+      pathNode('//chrome', DirectoryNodeType.DIRECTORY, true, true, [
+        pathNode('//chrome/app.cc', DirectoryNodeType.FILENAME, true, true, [
           testNode('app', '//chrome/app.cc', false),
         ]),
       ]),
-      pathNode('//infra', DirectoryNodeType.DIRECTORY, false),
+      pathNode('//infra', DirectoryNodeType.DIRECTORY, false, false),
     ];
     expect(state).toEqual(expected);
   });

@@ -221,6 +221,7 @@ function rebuildState(
       parents.set(parentId, []);
     }
     parents.get(parentId)?.push(node);
+    node.expanded = node.loaded;
   });
   tests.forEach((test) => {
     const node = createTestNode(test);
@@ -235,6 +236,7 @@ function rebuildState(
       if (isPath(node) && parents.has(node.id)) {
         node.rows = parents.get(node.id) || [];
         node.loaded = true;
+        node.expanded = node.loaded;
         populate(node.rows);
       }
     });

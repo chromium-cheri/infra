@@ -130,4 +130,34 @@ describe('when rendering the DataTableRow', () => {
     });
     expect(screen.getByTestId('footerTestId')).toBeInTheDocument();
   });
+  it('should render cellControls', async() => {
+    const columns: Column[] = [
+      {
+        name: 'Test',
+        align: 'left',
+        renderer: (_: Column, _row: Row<any>) => {
+          return ['name', 2, undefined, <div data-testid="cellControlsTestId">Test</div>];;
+        },
+      },
+    ];
+    const test: Row<any> = {
+      id: 'testId',
+      isExpandable: true,
+      rows: [
+        {
+          id: 'v1',
+          isExpandable: false,
+          rows: [],
+        },
+      ],
+    };
+    render(
+      <table>
+        <tbody>
+          <DataTableRow row={test} depth={0} columns={columns}/>
+        </tbody>
+      </table>,
+    );
+    expect(screen.getByTestId('cellControlsTestId')).toBeInTheDocument();
+  });
 });
