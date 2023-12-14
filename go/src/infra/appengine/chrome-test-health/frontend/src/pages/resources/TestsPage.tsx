@@ -11,6 +11,8 @@ import TestMetricsSearchParams, {
   DATE,
   DIRECTORY_VIEW,
   FILTER,
+  EXP_DIR,
+  EXP_TEST,
   PAGE,
   PERIOD,
   ROWS_PER_PAGE,
@@ -40,6 +42,8 @@ function TestsPage() {
       String(params.get(TIMELINE_VIEW_METRIC)) as MetricType : MetricType.AVG_CORES,
     timelineView: params.get(TIMELINE_VIEW) === 'true',
     directoryView: params.get(DIRECTORY_VIEW) === 'true',
+    expDir: params.get(EXP_DIR) || '',
+    expTest: params.get(EXP_TEST) || '',
   };
   return (
     <TestMetricsContextProvider {...props}>
