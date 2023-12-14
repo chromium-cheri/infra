@@ -9,10 +9,13 @@ import (
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/cli"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/satlab/common/dut"
+	"infra/cros/satlab/common/services/ufs"
+	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/executor"
 )
 
@@ -46,6 +49,7 @@ type addDUTCmd struct {
 	subcommands.CommandRunBase
 
 	authFlags authcli.Flags
+	envFlags  site.EnvFlags
 
 	dut.AddDUT
 }
@@ -62,6 +66,11 @@ func (c *addDUTCmd) Run(a subcommands.Application, args []string, env subcommand
 // InnerRun is the implementation of run.
 func (c *addDUTCmd) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
+
+	_, err := ufs.NewUFSClient(ctx, c.envFlags.GetUFSService(), &c.authFlags)
+	if err != nil {
+		return errors.Annotate(err, "Authentication Failed").Err()
+	}
 
 	return c.TriggerRun(ctx, &executor.ExecCommander{}, os.Stdout)
 }
