@@ -1,0 +1,5 @@
+Source URL: https://chromium.googlesource.com/chromium/tools/depot_tools
+Source Commit: d9dab49dc651e5c5104a3793fb5113cc474dc673
+Edits:
+  * Remove gclient_utils import from gclient_eval.py
+  * Replace gclient_utils.Error in gclient_eval with ValueError
