@@ -22,6 +22,30 @@
       },
       "revId": "b9a0a1c0a8f951cf7e7cf6b84699422a68d7cd25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9510b35_93ca2a7d",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-14T07:02:39Z",
+      "side": 1,
+      "message": "I was also wondering where is the best place to put this logic. \nAt this moment, `globals` is private in `build/ninjabuild` package. \nSo I can\u0027t do that in reproxyexec.go.\n\nPutting the logic here doesn\u0027t require changing private/public, interfaces.",
+      "parentUuid": "2c54fc87_1bd4700e",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 2
+      },
+      "revId": "b9a0a1c0a8f951cf7e7cf6b84699422a68d7cd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
