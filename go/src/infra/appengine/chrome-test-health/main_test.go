@@ -64,6 +64,10 @@ func (ccm *coverageClientMock) GetAbsoluteCoverageDataOneYear(
 	return &api.GetAbsoluteCoverageDataOneYearResponse{}, nil
 }
 
+func (ccm *coverageClientMock) UpdatePresubmitData(_ context.Context) error {
+	return nil
+}
+
 func TestValidatePresence(t *testing.T) {
 	t.Parallel()
 

@@ -1,0 +1,14 @@
+package entities
+
+import "time"
+
+type CQSummaryCoverageData struct {
+	Timestamp         time.Time `datastore:"timestamp"`
+	Change            int64     `datastore:"change"`
+	Patchset          int64     `datastore:"patchset"`
+	IsUnitTest        bool      `datastore:"is_unit_test"`
+	Path              string    `datastore:"path"`
+	DataType          string    `datastore:"data_type"`
+	FilesCovered      int64     `datastore:"files_covered"`
+	TotalFilesChanged int64     `datastore:"total_files_changed"`
+}

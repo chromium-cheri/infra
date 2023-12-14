@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"time"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
@@ -17,6 +18,8 @@ import (
 	"infra/appengine/chrome-test-health/api"
 	"infra/appengine/chrome-test-health/datastorage"
 	"infra/appengine/chrome-test-health/internal/coverage/entities"
+
+	"cloud.google.com/go/datastore"
 )
 
 var (
@@ -194,6 +197,11 @@ func (c *Client) GetCoverageSummary(ctx context.Context, req *api.GetCoverageSum
 	bucket := req.Bucket
 	builder := c.getModifedBuilder(req.Builder, &unitTestsOnly)
 
+	err := c.UpdatePresubmitData(ctx)
+	if err != nil {
+		logging.Errorf(ctx, "%s", err)
+	}
+
 	var dataType string
 	var nodes []string
 	if path != "" {
@@ -247,7 +255,7 @@ func (c *Client) getCoverageReportsForLastYear(
 		{Field: "builder", Operator: "=", Value: builder},
 		{Field: "visible", Operator: "=", Value: true},
 		{Field: "modifier_id", Operator: "=", Value: 0},
-		{Field: "commit_timestamp", Operator: ">", Value: time.Now().Add(-time.Hour * 24 * 365)},
+		{Field: "commit_timestamp", Operator: ">", Value: time.Now().Add(-time.Hour * 24 * 1)},
 	}
 
 	if err := c.coverageV1DsClient.Query(
@@ -351,6 +359,29 @@ func (c *Client) GetAbsoluteCoverageDataOneYear(
 	}, nil
 }
 
+func (c *Client) UpdatePresubmitData(
+	ctx context.Context,
+) error {
+	presubmitData, err := c.getPresubmitReportsForLastYear(ctx)
+	if err != nil {
+		logging.Errorf(ctx, "Error fetching Presubmit Reports")
+	}
+	patchsetMap := c.getMaxPatchsetToChange(presubmitData)
+
+	for _, data := range presubmitData {
+		err := c.storeSinglePresubmitData(
+			ctx,
+			&data,
+			patchsetMap,
+		)
+		if err != nil {
+			logging.Errorf(ctx, "Error storing CQ Cov data for this Presubmit Report: %s", err)
+		}
+	}
+
+	return nil
+}
+
 // ---------- HELPER FUNCTIONS --------------------
 func (c *Client) getCoverageNumbersHelper(
 	ctx context.Context,
@@ -399,4 +430,199 @@ func (c *Client) getCoverageNumbersHelper(
 		}
 	}
 	return coverageNumbers
+}
+
+// createCqSummaryData takes in the new set of paths for which
+// incremental code coverage data need to be created on the datastore
+// This function also takes in few other arguments like timestamp, CL change
+// number and the patchset to pinpoint the exact change where the files/dirs where
+// changed
+func (c *Client) createCqSummaryData(
+	ctx context.Context,
+	timestamp time.Time,
+	change int64,
+	patchset int64,
+	isUnitTest bool,
+	// pathData is a map of the form {"//a/b/c.ext" => [3, 4, 1]}
+	// the key is the file/dir path, the valueis a slice with 3 elements. Explained below:
+	// Index 0: Number of files (which are children of the above path) changed in the CL
+	// 					that's incrementally covered. Note that if the path is a file then number of
+	// 					files changed could be either 0 or 1
+	// Index 1: Total number of files (which are children of the above path)
+	// 					changed in the CL. Note that if the path is a file then this value
+	// 					could only take the value 1
+	// Index 2: 0 of the path is a file path, 1 if the path is a dir path
+	pathData map[string][]int64,
+) error {
+	newSummaryCovData := []*entities.CQSummaryCoverageData{}
+	keys := []*datastore.Key{}
+
+	for path, data := range pathData {
+		dataType := "files"
+		if data[2] == 1 {
+			dataType = "dirs"
+		}
+
+		// By default add the given file path and it's coverage data to the final set
+		// of CQ summary data to be created
+		newSummaryCovData = append(newSummaryCovData, &entities.CQSummaryCoverageData{
+			Timestamp:         timestamp,
+			Change:            change,
+			Patchset:          patchset,
+			IsUnitTest:        isUnitTest,
+			Path:              path,
+			DataType:          dataType,
+			FilesCovered:      data[0],
+			TotalFilesChanged: data[1],
+		})
+
+		isUnitTestsLiteral := "all"
+		if isUnitTest {
+			isUnitTestsLiteral = "unit"
+		}
+		// This key will be unique since a path can only
+		// be changed once per CL
+		key := datastore.NameKey(
+			"CQSummaryCoverageData",
+			fmt.Sprintf("%d$%s$%s$%s", change, dataType, path, isUnitTestsLiteral),
+			nil,
+		)
+		keys = append(keys, key)
+	}
+
+	// create a new datastore client
+	project := "chrome-test-health-staging"
+	dsClient, err := datastore.NewClient(ctx, project)
+	if err != nil {
+		logging.Errorf(ctx, "Error with %s's datastore connection", project)
+		return err
+	}
+
+	// Put all the entities (in the final-set) on the datastore
+	// If an entity with the key exists, it will update that entity
+	keys, err = dsClient.PutMulti(ctx, keys, newSummaryCovData)
+	if err != nil {
+		fmt.Println("Here")
+		logging.Errorf(ctx, "Error putting entities in %s's datastore: %s", project, err)
+		return err
+	}
+	return nil
+}
+
+// getPresubmitReportsForLastYear gets the Presubmit Coverage Reports from the
+// datastore for the last 365 days
+func (c *Client) getPresubmitReportsForLastYear(
+	ctx context.Context,
+) ([]entities.PresubmitCoverageData, error) {
+	records := []entities.PresubmitCoverageData{}
+	queryFilters := []datastorage.QueryFilter{
+		{Field: "cl_patchset.server_host", Operator: "=", Value: "chromium-review.googlesource.com"},
+		{Field: "update_timestamp", Operator: ">", Value: time.Now().Add(-time.Hour * 24 * 365)},
+	}
+
+	if err := c.coverageV1DsClient.Query(
+		ctx, &records, "PresubmitCoverageData",
+		queryFilters, nil, 5,
+	); err != nil {
+		logging.Errorf(ctx, "PresubmitCoverageData: %w", err)
+		return nil, ErrInternalServerError
+	}
+
+	return records, nil
+}
+
+// getMaxPatchsetToChange returns a map. The key is the CL number
+// and value is the latest patchset number for which we have
+// presubmit reports for
+func (c *Client) getMaxPatchsetToChange(
+	presubmitData []entities.PresubmitCoverageData,
+) map[int64]int64 {
+	highestPatchsetMap := make(map[int64]int64)
+	for _, data := range presubmitData {
+		change := data.Change
+		patchset := data.Patchset
+		if val, ok := highestPatchsetMap[change]; !ok {
+			highestPatchsetMap[change] = patchset
+		} else {
+			if patchset > val {
+				highestPatchsetMap[change] = patchset
+			}
+		}
+	}
+	return highestPatchsetMap
+}
+
+// For each Presubmit Report, process the file coverage data and store it
+// in the datastore
+func (c *Client) storeSinglePresubmitData(
+	ctx context.Context,
+	presubmit *entities.PresubmitCoverageData,
+	maxPatchsetMap map[int64]int64,
+) error {
+	m := map[string][]int64{}
+	change := presubmit.Change
+	patchset := presubmit.Patchset
+	// if the patchset is not the latest patchset don't store it
+	if maxPatchsetMap[change] != patchset {
+		return nil
+	}
+
+	// For this presubmit data IncrementalPercentages is an array that stores
+	// which files changed along with their incremental cov stats
+	percentages := presubmit.IncrementalPercentages
+
+	// Go over each changed files
+	for _, pathData := range percentages {
+		path := pathData.Path
+		covered := pathData.CoveredLines
+		total := pathData.TotalLines
+		percentage := (covered * 100) / total
+
+		// A file is considered covered if the incremental coverage on it is
+		// greater than 70%
+		isCovered := (percentage >= 70)
+
+		// For each path walk over the path in reverse and store the files
+		// changed & covered in the CL
+		filesCovered := 0
+		if isCovered {
+			filesCovered = 1
+		}
+
+		m[path] = []int64{int64(filesCovered), 1, 0}
+		curr := path
+		parent := fmt.Sprintf("/%s", filepath.Dir(curr))
+		for parent != curr {
+			if val, ok := m[parent]; ok {
+				m[parent][0] = val[0] + m[path][0]
+				m[parent][1] = val[1] + m[path][1]
+				m[parent][2] = 1
+			} else {
+				m[parent] = []int64{m[path][0], m[path][1], 1}
+			}
+			curr = parent
+			parent = fmt.Sprintf("/%s", filepath.Dir(curr))
+		}
+	}
+
+	// Add / at the end of each dir path
+	finalMap := map[string][]int64{}
+	for k, v := range m {
+		if v[2] == 0 || k == "//" {
+			finalMap[k] = []int64{v[0], v[1], v[2]}
+			continue
+		}
+
+		finalMap[fmt.Sprintf("%s/", k)] = []int64{v[0], v[1], v[2]}
+	}
+
+	// create the CQ summary data from the computed finalMap
+	return c.createCqSummaryData(
+		ctx,
+		presubmit.UpdateTimestamp,
+		presubmit.Change,
+		presubmit.Patchset,
+		false,
+		finalMap,
+	)
 }

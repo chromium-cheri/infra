@@ -84,6 +84,7 @@ type Client interface {
 }
 
 type CoverageClient interface {
+	UpdatePresubmitData(ctx context.Context) error
 	GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error)
 	GetCoverageSummary(ctx context.Context, req *api.GetCoverageSummaryRequest) (*api.GetCoverageSummaryResponse, error)
 	GetAbsoluteCoverageDataOneYear(
@@ -117,6 +118,7 @@ func main() {
 		}
 
 		cron.RegisterHandler("update-daily-summary", updateDailySummary)
+		cron.RegisterHandler("update-presubmit-data", updatePresubmitData)
 
 		// All RPC APIs.
 		api.RegisterStatsServer(srv, stats)
@@ -289,6 +291,20 @@ func (covServer *coverageServer) GetAbsoluteCoverageDataOneYear(
 	}
 
 	return nil, nil
+}
+
+func updatePresubmitData(ctx context.Context) error {
+	go func() {
+		deadlineCtx, cancel := context.WithDeadline(context.Background(), time.Now().Add(time.Hour*2))
+		defer cancel()
+		err := cov.Client.UpdatePresubmitData(deadlineCtx)
+		if err != nil {
+			logging.Errorf(deadlineCtx, "Presubmit: Failed backfilling data")
+		} else {
+			logging.Infof(deadlineCtx, "Presubmit: Succeeded backfilling data")
+		}
+	}()
+	return nil
 }
 
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
