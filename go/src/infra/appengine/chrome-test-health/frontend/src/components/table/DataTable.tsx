@@ -36,12 +36,19 @@ export interface Row<T extends Row<T>> {
   onExpand?: (row: T) => void,
   rows?: T[],
   footer?: JSX.Element,
+  expanded?: boolean,
 }
 
 export interface Column {
   name: string,
   // Can return undefined to render no cell, or an optional colSpan
-  renderer: <T extends Row<any>>(column: Column, row: T) => string | [string, number] | [string, number|undefined, SxProps<Theme>] | undefined,
+  renderer: <T extends Row<any>>(column: Column, row: T) =>
+    string |
+    JSX.Element |
+    [string | JSX.Element, number] |
+    [string | JSX.Element, number | undefined, SxProps<Theme>] |
+    [string | JSX.Element, number | undefined, SxProps<Theme> | undefined, JSX.Element] |
+    undefined,
   align: any,
   isSortedBy?: boolean,
   isSortAscending?: boolean,
