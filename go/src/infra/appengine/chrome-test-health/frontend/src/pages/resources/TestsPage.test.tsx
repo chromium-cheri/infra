@@ -45,6 +45,8 @@ describe('when rendering the TestsPage', () => {
           sortIndex: 0,
           timelineView: false,
           directoryView: false,
+          expTest: '',
+          expDir: '',
         }),
     );
     // Adding this check here to verify dates are correct
@@ -57,7 +59,7 @@ describe('when rendering the TestsPage', () => {
       return mockContext(props);
     });
     window.location.search = 'https://localhost/?placeholder'+
-    '=placeholder&p=10&rows=500&filter=filter&period=1&sort=2&asc=true&sidx=2&tl=true&dir=true';
+    '=placeholder&p=10&rows=500&filter=filter&period=1&sort=2&asc=true&sidx=2&tl=true&dir=true&expd=test&expt=test';
     renderWithBrowserRouter(<TestsPage/>);
     expect(mockContext).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -70,6 +72,8 @@ describe('when rendering the TestsPage', () => {
           sortIndex: 2,
           timelineView: true,
           directoryView: true,
+          expTest: 'test',
+          expDir: 'test',
         }),
     );
     // Adding this check here to verify dates are correct

@@ -20,7 +20,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 function DataTableRow(props: DataTableRowProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(props.row.expanded);
   const rotate = isOpen ? 'rotate(0deg)' : 'rotate(270deg)';
   const row = props.row;
 
@@ -42,6 +42,7 @@ function DataTableRow(props: DataTableRowProps) {
             const contents = Array.isArray(cell) ? cell[0] : cell;
             const colSpan = Array.isArray(cell) ? cell[1] : undefined;
             const cellSx = (Array.isArray(cell) && cell.length===3) ? cell[2] : {};
+            const cellControls = (Array.isArray(cell) && cell.length===4) ? cell[3] : '';
             if (contents === undefined) {
               return;
             }
@@ -68,6 +69,7 @@ function DataTableRow(props: DataTableRowProps) {
                   ) : null
                 }
                 {contents}
+                {cellControls}
               </TableCell>
             );
           })
