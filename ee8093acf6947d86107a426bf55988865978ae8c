@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec4c035_49eb27d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-14T21:47:21Z",
+      "side": 1,
+      "message": "Could just mention that you\u0027re wrapping renderWithContext with BrowserRouter or omit this message",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "ee8093acf6947d86107a426bf55988865978ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ce33e9_f70adb57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-14T21:47:21Z",
+      "side": 1,
+      "message": "Can you send a screenshot link of the Navbar? Thanks :D",
+      "revId": "ee8093acf6947d86107a426bf55988865978ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748eb641_7f31ff82",
+        "filename": "go/src/infra/appengine/chrome-test-health/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-14T21:47:21Z",
+      "side": 1,
+      "message": "Why are we changing this file?",
+      "revId": "ee8093acf6947d86107a426bf55988865978ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e877a9f_c7a95889",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-14T21:47:21Z",
+      "side": 1,
+      "message": "Wrap the Browser Router in the `renderWithComponents` code. So it should wrap it in `../features/components/testUtils.tsx `\nThat will remove all these wraps in this file.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "ee8093acf6947d86107a426bf55988865978ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c80809_8c470e1d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-14T21:47:21Z",
+      "side": 1,
+      "message": "We could probably put this under one test. `it should render navigation correctly`\n\nAnd put the two expect statements in the same test.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "ee8093acf6947d86107a426bf55988865978ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
