@@ -3,11 +3,16 @@
 // found in the LICENSE file.
 
 import Paper from '@mui/material/Paper';
-import { useContext } from 'react';
-import { MetricType, SortType } from '../../../api/resources';
+import { useContext, useState } from 'react';
+import { Alert, Button, Snackbar, Tooltip } from '@mui/material';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import { ComponentContext } from '../../../features/components/ComponentContext';
+import { DirectoryNodeType, MetricType, SortType } from '../../../api/resources';
 import { formatNumber, formatTime } from '../../../utils/formatUtils';
 import DataTable, { Column, PaginatorProps, Row } from '../../../components/table/DataTable';
-import { Node, TestMetricsContext } from './TestMetricsContext';
+import { Node, Path, TestMetricsContext } from './TestMetricsContext';
+import styles from './TestMetricsTable.module.css';
+import { createSearchParams } from './TestMetricsSearchParams';
 
 export function getFormatter(metricType: MetricType) {
   return metricType === MetricType.TOTAL_RUNTIME || metricType === MetricType.AVG_RUNTIME ? formatTime : formatNumber;
@@ -15,15 +20,62 @@ export function getFormatter(metricType: MetricType) {
 
 function TestMetricsTable() {
   const { data, lastPage, isLoading, api, params, datesToShow } = useContext(TestMetricsContext);
+  const { components } = useContext(ComponentContext);
+  const [openAlert, setOpenAlert] = useState(false);
 
+  const handleClipboardButtonClick = (dir: string, test: string) => {
+    setOpenAlert(true);
+    const searchParams = createSearchParams(components, {
+      ...params,
+      directoryView: true,
+      date: params.date,
+    }, dir, test);
+    navigator.clipboard.writeText(window.location.host + window.location.pathname + '?' + decodeURIComponent(searchParams.toString()));
+  };
+
+  const handleClose = () => {
+    setOpenAlert(false);
+  };
+
+  const createCopyLink = (parentIds: string, fileName: string) => {
+    return <>
+        <Button
+          size="small"
+          className={styles.clipboard}
+          onClick={() => handleClipboardButtonClick(parentIds, fileName)}
+          style ={{ padding: 0, marginLeft: 15, minWidth: 0 }}
+        >
+          <Tooltip title="Copy link of view to clipboard">
+            <ContentCopyIcon/>
+          </Tooltip>
+        </Button>
+        <Snackbar
+            open={openAlert}
+            autoHideDuration={5000}
+            onClose={handleClose}
+            anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+          >
+            <Alert onClose={handleClose} variant='standard' severity="info" sx={{ width: '100%' }}>
+              Link copied to clipboard
+            </Alert>
+          </Snackbar>
+    </>
+  }
   function constructColumns() {
     const cols: Column[] = [{
       name: 'Test',
       renderer: (_: Column, row: Row<Node>) => {
-        const node = row as Node;
+        const node = row as Path;
         if (node.subname) {
           return node.name;
         } else {
+          // Make the change here and insert a JSX element
+          if (node.type === DirectoryNodeType.DIRECTORY) {
+            return [node.name, 2, undefined, createCopyLink(node.id, '')];
+          }
+          if (node.type === DirectoryNodeType.FILENAME) {
+            return [node.name, 2, undefined, createCopyLink(node.id, node.id)];
+          }
           return [node.name, 2];
         }
       },
