@@ -46,6 +46,30 @@
       },
       "revId": "b9a0a1c0a8f951cf7e7cf6b84699422a68d7cd25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d1b080_19dd110b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-12-14T07:35:24Z",
+      "side": 1,
+      "message": "Ah, that makes this harder. Since we already mutate REProxyConfig per-step with `cmd.action.fix` then this should be fine.\n\nMy remaining concern is it seems strange to have reproxy-only code here. To confirm, is this only an issue with reproxy?",
+      "parentUuid": "a9510b35_93ca2a7d",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 2
+      },
+      "revId": "b9a0a1c0a8f951cf7e7cf6b84699422a68d7cd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
