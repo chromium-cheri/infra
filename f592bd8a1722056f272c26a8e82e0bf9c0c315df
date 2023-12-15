@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3e4b40_bf6cc4c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-15T23:22:01Z",
+      "side": 1,
+      "message": "Not very familiar with the code, so just review on readability level.",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced99598_ae735d9b",
@@ -71,6 +88,40 @@
       "writtenOn": "2023-12-15T22:27:33Z",
       "side": 1,
       "message": "How do we handle panics currently? Like what are the implications if this hits?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f44ee7_7525029f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-15T23:22:01Z",
+      "side": 1,
+      "message": "I think return an error maybe better?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9315f1c_6acb3716",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-15T23:22:01Z",
+      "side": 1,
+      "message": "Maybe not in this CL, can we refactor the two List... functions here? They are too similar.",
       "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +167,52 @@
         "startChar": 4,
         "endLine": 440,
         "endChar": 23
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57803ed7_2b24deb6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-15T23:22:01Z",
+      "side": 1,
+      "message": "nit: s//sorted list/",
+      "range": {
+        "startLine": 537,
+        "startChar": 33,
+        "endLine": 537,
+        "endChar": 37
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7351654_29b0d945",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2023-12-15T23:22:01Z",
+      "side": 1,
+      "message": "IIUC, the capacity can be bigger than len(m) as the value of a key can be a list also, right?",
+      "range": {
+        "startLine": 542,
+        "startChar": 42,
+        "endLine": 542,
+        "endChar": 45
       },
       "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
