@@ -96,6 +96,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3bd589_63380b85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-12-15T23:01:27Z",
+      "side": 1,
+      "message": "Since eventually this will also replace the vmlinux.debug that is used to do symbol matching with kdump (currently they are matched as board-version), can you describe how to get the same debugId from kdump binary or the running kernel?",
+      "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11118ce9_bf62ea84",
