@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e2ebf5_8e6c4a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-12-15T17:49:43Z",
+      "side": 1,
+      "message": "I was curious how you knew the attachTestsFailed logic would work as you intended. :) Thanks.",
+      "parentUuid": "7bf780e0_4a4c19de",
+      "revId": "5f87834b5a317d6a46ff0607267cc0c24863a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d10c44c_4a018b75",
