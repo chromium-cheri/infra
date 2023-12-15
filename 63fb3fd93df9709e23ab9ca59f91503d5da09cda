@@ -16,6 +16,23 @@
       "message": "Hi Chenlin--added you since you seem to be in OWNERS.  Let me know if you need anything else from me; I haven\u0027t committed to infra/infra before :)",
       "revId": "63fb3fd93df9709e23ab9ca59f91503d5da09cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f3ca0c_9a949804",
+        "filename": "3pp/codeql/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-12-15T02:37:19Z",
+      "side": 1,
+      "message": "I didn\u0027t find the information in the codeql-action repo. Is the linux64 package somehow supports both amd64 and arm64?",
+      "revId": "63fb3fd93df9709e23ab9ca59f91503d5da09cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
