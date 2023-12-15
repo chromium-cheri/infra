@@ -16,6 +16,160 @@
       "message": "LGTM!",
       "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b0415e_703cd2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "Jeez this is a massive CL haha. LGTM for the most part. Got some questions but also trusting that these changes work as intended after your testing.",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced99598_ae735d9b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "If there was no limit before, does this change anything for us? Or is this max sensibly big enough where it shouldn\u0027t hit?",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb16db3f_20374bb9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "How do we handle panics currently? Like what are the implications if this hits?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d582787d_b6e6527f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "What\u0027s the ... reason... for using `Reason` vs `Annotate`? I see you switched it to `Annotate` for line 302.",
+      "range": {
+        "startLine": 324,
+        "startChar": 14,
+        "endLine": 324,
+        "endChar": 27
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c519bd55_a58844c1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "Can you create a bug for this and add bug number?",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 23
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416cddc8_6674e251",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "Delete line?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbf6d64_d8b4be52",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "Pls add docstring. Also why `must`? Doesn\u0027t seem descriptive here. Why not just `strToTimestamp` or something?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe57e19e_c03d057d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2023-12-15T22:27:33Z",
+      "side": 1,
+      "message": "Delete?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
