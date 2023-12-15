@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c6006e_211ef13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-15T19:14:39Z",
+      "side": 1,
+      "message": "Had some small nits but otherwise looks good!",
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06d17ab_09a46896",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/mock/swarming.mock.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-15T19:14:39Z",
+      "side": 1,
+      "message": "Super nit - feel free to ignore: noticed `swarmingv2` and `apipb` are both used. Perhaps using `swarmingv2` everywhere would be a bit better for consistency?",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49b5b8b_ac1f13de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-15T19:14:39Z",
+      "side": 1,
+      "message": "Uber super nit: `maxSwarmingIterationsLarge` could just be `maxSwarmingIterations`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e2e499_cd853a23",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-15T19:14:39Z",
+      "side": 1,
+      "message": "It will probably be useful to set the `userAgent` to `crossskylabadmin` or something related.\n\nThe default `userAgent`, defined here may not be helpful IMO - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/prpc/client.go;l\u003d76?q\u003dfilepath:prpc%2Fclient.go",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcad5c0_cd359ae5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-15T19:14:39Z",
+      "side": 1,
+      "message": "It would make more sense to me to make this the `default:` branch - is there a specific reason to return an error if there is an \"unknown\" state?",
+      "range": {
+        "startLine": 437,
+        "startChar": 1,
+        "endLine": 437,
+        "endChar": 161
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f902194_28256001",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-12-15T19:14:39Z",
+      "side": 1,
+      "message": "IUUC, there is no need to sort these values from the APIs perspective (they are sorted on the server) but I assume this may be necessary for more consistent unit test results so feel free to ignore.",
+      "range": {
+        "startLine": 543,
+        "startChar": 1,
+        "endLine": 543,
+        "endChar": 19
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
