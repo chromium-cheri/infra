@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c0fe80_67162f73",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-15T07:53:34Z",
+      "side": 1,
+      "message": "If there are multiple requests for the same action, only the first one runs and the others hit the cache, right? (unless `SkipCacheLookup\u003dtrue` is specified.)\n\nTechnically, a request with `SkipCacheLookup\u003dtrue` doesn\u0027t need to wait other requests. But, it would be a nit optimization.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "cff0d1bd5a6dc43344813f8a97047cbb4124072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
