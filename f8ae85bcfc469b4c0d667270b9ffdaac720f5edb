@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce200525_dd83200d",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-12-15T17:32:56Z",
+      "side": 1,
+      "message": "We want to avoid to introduce multiple env variables (jumphost, ssh ciphers, hostname, CA root file location, etc). Any modification (like timeout) into TLS parameters would require new env variable. The decision to maintain a SOT - ssh config which is used by CLI ssh client as well as Go client implementation.\n\nAnother argument is the current presence of `defaultPartnerKeyPathInDrone` path.\nWe should not pass this path to SSH provider on CloudBot VMs as it does not exist.\nPer our conversation, once this argument is deprecated and removed, we could encapsulate entire logic in the SSH provider (e.g. check for CloudBot context and execute a different initialization path).",
+      "parentUuid": "9c910134_855940d2",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "f8ae85bcfc469b4c0d667270b9ffdaac720f5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c17bad1_5a3a3027",
