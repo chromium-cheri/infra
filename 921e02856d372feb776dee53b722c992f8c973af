@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70aab07b_ff76b1b7",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-15T08:20:04Z",
+      "side": 1,
+      "message": "FYI:\nI have seen a similar logic in Swarming bot code. \nBut, the permission change is attempted only after the first attempt failed to remove the tree. \nhttps://source.chromium.org/chromium/infra/infra/+/main:luci/client/utils/file_path.py;l\u003d965;drc\u003dce7fff1ec636e94f086e86e2e54917ea8926b1c5\n(There are also other minor techniques you might be interested in.)\n\nI think Swarming wanted to avoid the overhead because the tree is large (chromim/src checkout + build directory).  \nThe overhead might be acceptable for kajiya, though.",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "921e02856d372feb776dee53b722c992f8c973af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
