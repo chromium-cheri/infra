@@ -161951,6 +161951,54 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
+          "name": "Check Ubuntu device",
+          "docs": [
+            "Recovery checks preformed only for Ubuntu router devices."
+          ],
+          "conditions": [
+            {
+              "name": "Is Ubuntu",
+              "docs": [
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_UBUNTU."
+              ],
+              "exec_name": "wifi_router_device_type_in_list",
+              "exec_args": [
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_UBUNTU"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch system product name from Ubuntu device",
+              "docs": [
+                "Retrieves the Ubuntu device's system product name from the device and stores it in the controller state for later reference."
+              ],
+              "exec_name": "wifi_router_ubuntu_fetch_system_product_name",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Fetch network controller name from Ubuntu device",
+              "docs": [
+                "Retrieves the Ubuntu device's network controller name from the device and stores it in the controller state for later reference."
+              ],
+              "exec_name": "wifi_router_ubuntu_fetch_network_controller_name",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Update model and features based on this Ubuntu device",
+              "docs": [
+                "Sets model based on data read from the Ubuntu device and sets the ",
+                "features based on known, hardcoded values based on model."
+              ],
+              "exec_name": "wifi_router_update_model_and_features",
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "exec_name": "sample_pass",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
           "name": "Reboot device",
           "docs": [
             "Reboots the device over ssh and waits for it to be ssh-able again."
