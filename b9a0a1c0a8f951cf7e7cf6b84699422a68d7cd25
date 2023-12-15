@@ -70,6 +70,30 @@
       },
       "revId": "b9a0a1c0a8f951cf7e7cf6b84699422a68d7cd25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faf268d_1d18ca64",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-15T06:17:22Z",
+      "side": 1,
+      "message": "The native mode also has the same issue. \nI left a TODO in `hashfs/fs.go`, where you can find another workaround that Ukai-san made a while ago.",
+      "parentUuid": "06d1b080_19dd110b",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 2
+      },
+      "revId": "b9a0a1c0a8f951cf7e7cf6b84699422a68d7cd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
