@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8764e252_6bd78c51",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/mock/swarming.mock.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-15T21:30:44Z",
+      "side": 1,
+      "message": "This file is generated. I don\u0027t see an option to control what it calls libraries internally.",
+      "parentUuid": "a06d17ab_09a46896",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49b5b8b_ac1f13de",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-15T19:14:39Z",
       "side": 1,
       "message": "Uber super nit: `maxSwarmingIterationsLarge` could just be `maxSwarmingIterations`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6517e3a_aabd5888",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-15T21:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49b5b8b_ac1f13de",
       "range": {
         "startLine": 69,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168b0668_8d31fc0f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-15T21:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e2e499_cd853a23",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcad5c0_cd359ae5",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10c3497_9a152e65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-15T21:30:44Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO here, but I\u0027d like to keep the number of changes to the old logic in this CL as low as possible.\n\nI promise I will fix this after this CL lands and is pushed (but admittedly that could take a while with the holiday freeze.)\n\nWDYT",
+      "parentUuid": "9fcad5c0_cd359ae5",
+      "range": {
+        "startLine": 437,
+        "startChar": 1,
+        "endLine": 437,
+        "endChar": 161
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f902194_28256001",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-12-15T19:14:39Z",
       "side": 1,
       "message": "IUUC, there is no need to sort these values from the APIs perspective (they are sorted on the server) but I assume this may be necessary for more consistent unit test results so feel free to ignore.",
+      "range": {
+        "startLine": 543,
+        "startChar": 1,
+        "endLine": 543,
+        "endChar": 19
+      },
+      "revId": "791a4a6fd8e8f5c3f349e6cd071d4f12b9d858f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5867338_ec16c728",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-15T21:30:44Z",
+      "side": 1,
+      "message": "That is 100% the goal here. I\u0027m trying to avoid closing the tree for ... idk maybe half an hour ... in the future due to not iterating over things in a fixed order.",
+      "parentUuid": "4f902194_28256001",
       "range": {
         "startLine": 543,
         "startChar": 1,
