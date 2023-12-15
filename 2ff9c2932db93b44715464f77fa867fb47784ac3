@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00277b4f_fef50ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-12-15T03:12:05Z",
+      "side": 1,
+      "message": "Note: This is dependent upon the enum update merging and being rolled into infra, which should be done soon. I was able to test it locally with the change successfully.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/config/+/5125005",
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
