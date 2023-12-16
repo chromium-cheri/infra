@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"infra/cros/cmd/labservice/internal/ufs/cache"
+	"infra/cros/cmd/labservice/internal/ufs/wifisecret"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	manufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
@@ -58,6 +59,12 @@ func (inv *Inventory) GetDutTopology(ctx context.Context, id string) (*labapi.Du
 	if err != nil {
 		return nil, status.Errorf(codes.FailedPrecondition, "get dut topology: ID %q: %s", id, err)
 	}
+	wf, err := wifisecret.NewFinder(ctx, inv.client)
+	if err != nil {
+		return nil, status.Errorf(codes.FailedPrecondition, "get dut topology: ID %q: %s", id, err)
+	}
+	defer wf.Close()
+
 	dt := &labapi.DutTopology{
 		Id: &labapi.DutTopology_Id{Value: id},
 	}
@@ -66,6 +73,11 @@ func (inv *Inventory) GetDutTopology(ctx context.Context, id string) (*labapi.Du
 		if err != nil {
 			return nil, status.Errorf(codes.FailedPrecondition, "get dut topology: ID %q: %s", id, err)
 		}
+		w, err := wf.GetSecretForMachine(ctx, deviceInfo.machineLse)
+		if err != nil {
+			return nil, status.Errorf(codes.FailedPrecondition, "get dut topology: ID %q: %s", id, err)
+		}
+		d.WifiSecret = w
 		dt.Duts = append(dt.Duts, d)
 	}
 	return dt, nil
