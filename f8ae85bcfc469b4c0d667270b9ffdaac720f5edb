@@ -110,6 +110,24 @@
       "message": "please add description to consts/structs or better understanding the code.\n\ndue that is ssh config we read. please add unittests to understand scope we support.\n\nCan we avoid involde ssh config for proxies and use something more that json/text based configs which as more stable source of data?",
       "revId": "f8ae85bcfc469b4c0d667270b9ffdaac720f5edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffd042c_ab576272",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2023-12-16T01:30:01Z",
+      "side": 1,
+      "message": "Done. I also updated implementation to utilize *ssh.ClientConfig.\nIt allows:\n- to keep the default SSH configuration as a structure\n- to initialize/extend configuration with the passed ssh.ClientConfig value",
+      "parentUuid": "fe5a71e4_2af002b9",
+      "revId": "f8ae85bcfc469b4c0d667270b9ffdaac720f5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
