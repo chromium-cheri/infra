@@ -47,7 +47,8 @@ class TestRepo(test_util.TestBasis):
       self.capture_stdio(r2.reify)
       yield r2
     finally:
-      os.environ = prev_env
+      os.environ.clear()
+      os.environ.update(prev_env)
 
   def testEmptyRepo(self):
     r = git2.Repo('doesnt_exist')
