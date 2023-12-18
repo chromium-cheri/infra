@@ -69,8 +69,8 @@ func (r *ImageRepository) GetImageURL(action *remote.Action, cmd *remote.Command
 	return ""
 }
 
-// FetchImage fetches the container image for the given action and extracts it into the image directory.
-// It returns the path to the extracted image.
+// FetchImage fetches the container image for the given action and extracts it into the image
+// directory. It returns the path to the extracted image.
 func (r *ImageRepository) FetchImage(containerImage string) (string, error) {
 	if r.dockerPath == "" {
 		return "", fmt.Errorf("docker executable not found, can't fetch image")
