@@ -111,6 +111,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee716f50_4ba3da0f",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-18T02:50:59Z",
+      "side": 1,
+      "message": "Ah, good catch. Just let it fail for simplicity?",
+      "parentUuid": "8e0e96b7_ee3f2759",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5658d74f_e04d2fcb",
         "filename": "go/src/infra/build/kajiya/execution/images.go",
         "patchSetId": 8
