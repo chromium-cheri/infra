@@ -69,6 +69,30 @@
       },
       "revId": "c60a6ad9df3790cd41757bc616efdf266a864416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1406e3d3_47268ef2",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T06:37:56Z",
+      "side": 1,
+      "message": "it would not be local info if it is not called after Forget.\n\nretrieve might not be necessary as get prefix\ngo/go-style/decisions#getters",
+      "parentUuid": "37099188_80e4263d",
+      "range": {
+        "startLine": 886,
+        "startChar": 19,
+        "endLine": 886,
+        "endChar": 32
+      },
+      "revId": "c60a6ad9df3790cd41757bc616efdf266a864416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
