@@ -160,6 +160,7 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 		b.teardownRSP(ctx, step)
 	}()
 
+	step.cmd.RecordPreOutputs(ctx)
 	runCmd := b.runStrategy(ctx, step)
 	err = runCmd(ctx, step)
 	clog.Infof(ctx, "done err=%v", err)
