@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log"
 	"os"
 	"os/exec"
@@ -31,9 +32,9 @@ type Executor struct {
 	sandboxBase string
 }
 
-func New(sandboxBase string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
-	if sandboxBase == "" {
-		return nil, fmt.Errorf("sandboxBase must be set")
+func New(baseDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
+	if baseDir == "" {
+		return nil, fmt.Errorf("baseDir must be set")
 	}
 
 	if cas == nil {
@@ -41,13 +42,18 @@ func New(sandboxBase string, cas *blobstore.ContentAddressableStorage) (*Executo
 	}
 
 	// Create the data directory if it doesn't exist.
+	if err := os.MkdirAll(baseDir, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %w", baseDir, err)
+	}
+
+	sandboxBase := filepath.Join(baseDir, "tmp")
 	if err := os.MkdirAll(sandboxBase, 0755); err != nil {
 		return nil, fmt.Errorf("failed to create directory %q: %w", sandboxBase, err)
 	}
 
 	return &Executor{
-		sandboxBase: sandboxBase,
 		cas:         cas,
+		sandboxBase: sandboxBase,
 	}, nil
 }
 
@@ -492,6 +498,16 @@ func (e *Executor) buildMerkleTree(path string) (dirs []*remote.Directory, err e
 }
 
 func (e *Executor) deleteSandbox(dir string) {
+	// Walk through all directories inside the sandbox and give ourselves permission to delete
+	// everything. This is necessary, because actions can create directories or files with wrong
+	// permissions, causing os.RemoveAll to fail to delete them.
+	_ = filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+		if d.IsDir() {
+			_ = os.Chmod(path, 0700)
+		}
+		return nil
+	})
+
 	if err := os.RemoveAll(dir); err != nil {
 		log.Printf("🚨 failed to remove sandbox: %v", err)
 	}
