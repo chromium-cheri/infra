@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5846ed_25810ba2",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-12-18T03:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c42589_889d1029",
+      "revId": "5b3aa804444b747d14e9a0c4fe3afd105929e0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8458c754_1830593e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-18T02:03:38Z",
       "side": 1,
       "message": "what is next?\n\nit will run command in empty dir if inputRoot is nil?",
+      "revId": "5b3aa804444b747d14e9a0c4fe3afd105929e0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab60b4ca_601c8010",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-12-18T03:24:31Z",
+      "side": 1,
+      "message": "If inputRoot is nil, then it means `e.getDirectory(action.InputRootDigest)` above returned a missing blob for the `action.InputRootDigest`, so we exit in line 94 and return all collected missing blobs in line 94 to the client.\n\nThe idea was to collect as many missing blobs as possible and then return them all at once to the client if there were any.\n\nHowever, reading this again, it\u0027s more complicated than necessary. In this case we can just return already in the error handling above, which makes this code easier to understand.",
+      "parentUuid": "8458c754_1830593e",
       "revId": "5b3aa804444b747d14e9a0c4fe3afd105929e0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

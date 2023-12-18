@@ -22,6 +22,30 @@
       },
       "revId": "4f5bd6f296179eee016c2cfe517857d1cf860f98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63a330a_65dd1b7f",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-12-18T03:24:31Z",
+      "side": 1,
+      "message": "I like `sandboxBase`. :) Fixed!",
+      "parentUuid": "c8652251_d41dcbca",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "4f5bd6f296179eee016c2cfe517857d1cf860f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
