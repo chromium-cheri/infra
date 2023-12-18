@@ -25,9 +25,6 @@ import (
 	"infra/build/kajiya/blobstore"
 )
 
-// TODO: Make this configurable via a flag.
-const fastCopy = true
-
 type Executor struct {
 	cas         *blobstore.ContentAddressableStorage
 	images      *ImageRepository
@@ -360,27 +357,12 @@ func (e *Executor) materializeFile(filePath string, fileNode *remote.FileNode) e
 		perm |= 0111
 	}
 
-	if fastCopy {
-		// Fast copy is enabled, so we just create a hard link to the file in the CAS.
-		err := e.cas.LinkTo(fileDigest, filePath)
-		if err != nil {
-			return fmt.Errorf("failed to link to file in CAS: %v", err)
-		}
+	if err := e.cas.LinkTo(fileDigest, filePath); err != nil {
+		return fmt.Errorf("failed to link to file in CAS: %w", err)
+	}
 
-		err = os.Chmod(filePath, perm)
-		if err != nil {
-			return fmt.Errorf("failed to set mode: %v", err)
-		}
-	} else {
-		fileBytes, err := e.cas.Get(fileDigest)
-		if err != nil {
-			return fmt.Errorf("failed to get file from CAS: %v", err)
-		}
-
-		err = os.WriteFile(filePath, fileBytes, perm)
-		if err != nil {
-			return fmt.Errorf("failed to write file: %v", err)
-		}
+	if err := os.Chmod(filePath, perm); err != nil {
+		return fmt.Errorf("failed to set mode: %w", err)
 	}
 
 	if fileNode.NodeProperties != nil && fileNode.NodeProperties.Mtime != nil {
@@ -419,9 +401,9 @@ func (e *Executor) buildNsjailArgs(sandboxDir string, imageDir string, cmd *remo
 	workDir := filepath.Join("/mnt", cmd.WorkingDirectory)
 	searchPath := []string{"/usr/local/sbin", "/usr/local/bin", "/usr/sbin", "/usr/bin", "/sbin", "/bin"}
 
-	// If we're not using a container image, it means the action should be executed
-	// on the host, so we need to set the image path to "/". Otherwise, nsjail will
-	// run the command in a completely empty root filesystem, which will fail.
+	// If we're not using a container image, it means the action should be executed on the host, so
+	// we need to set the image path to "/". Otherwise, nsjail will run the command in a completely
+	// empty root filesystem, which will fail.
 	if imageDir == "" {
 		imageDir = "/"
 	}
@@ -436,8 +418,8 @@ func (e *Executor) buildNsjailArgs(sandboxDir string, imageDir string, cmd *remo
 		"--env", "PATH=" + strings.Join(searchPath, ":"),
 	}
 
-	// We don't need to set the values of the environment variables here because we
-	// already set them in the environment of the nsjail process.
+	// We don't need to set the values of the environment variables here because we already set them
+	// in the environment of the nsjail process.
 	for _, env := range cmd.EnvironmentVariables {
 		args = append(args, "--env", env.Name)
 	}
@@ -448,13 +430,12 @@ func (e *Executor) buildNsjailArgs(sandboxDir string, imageDir string, cmd *remo
 	//   OSError: [Errno 38] Function not implemented
 	args = append(args, "--tmpfsmount", "/dev/shm")
 
-	// nsjail applies rather strict resource limits by default, which can cause
-	// some tools to fail. We disable them here for now, until we figure out
-	// a set of limits that works for most tools.
+	// nsjail applies rather strict resource limits by default, which can cause some tools to fail.
+	// We disable them here for now, until we figure out a set of limits that works for most tools.
 	args = append(args, "--disable_rlimits")
 
-	// nsjail doesn't look up argv[0] in PATH, so we need to resolve it ourselves
-	// and pass it to nsjail via --exec_file.
+	// nsjail doesn't look up argv[0] in PATH, so we need to resolve it ourselves and pass it to
+	// nsjail via --exec_file.
 	if !strings.ContainsAny(cmd.Arguments[0], "/") {
 		for _, p := range searchPath {
 			if _, err := os.Stat(filepath.Join(imageDir, p, cmd.Arguments[0])); err == nil {
@@ -470,7 +451,8 @@ func (e *Executor) buildNsjailArgs(sandboxDir string, imageDir string, cmd *remo
 // executeCommand runs cmd in the sandboxDir, which must already have been prepared by the caller.
 // If we were able to execute the command, a valid ActionResult will be returned and error is nil.
 // This includes the case where we ran the command, and it exited with an exit code != 0.
-// However, if something went wrong during preparation or while spawning the process, an error is returned.
+// However, if something went wrong during preparation or while spawning the process, an error is
+// returned.
 func (e *Executor) executeCommand(sandboxDir string, action *remote.Action, cmd *remote.Command) (*remote.ActionResult, error) {
 	var args []string
 
@@ -486,8 +468,8 @@ func (e *Executor) executeCommand(sandboxDir string, action *remote.Action, cmd 
 		// If nsjail is available, we use it to sandbox the command.
 		args = e.buildNsjailArgs(sandboxDir, imageDir, cmd)
 	} else {
-		// Otherwise, we just run the command directly on the host.
-		// However, we can only do this if the action doesn't require a container image.
+		// Otherwise, we just run the command directly on the host. However, we can only do this if
+		// the action doesn't require a container image.
 		if imageURL != "" {
 			return nil, fmt.Errorf("action requires container image, but nsjail is not available")
 		}
@@ -506,10 +488,9 @@ func (e *Executor) executeCommand(sandboxDir string, action *remote.Action, cmd 
 	c.Stderr = &stderr
 
 	if err := c.Run(); err != nil {
-		// ExitError just means that the command returned a non-zero exit code.
-		// In that case we just set the ExitCode in the ActionResult to it.
-		// However, other errors mean that something went wrong, and we need to
-		// return them to the caller.
+		// ExitError just means that the command returned a non-zero exit code. In that case we just
+		// set the ExitCode in the ActionResult to it. However, other errors mean that something
+		// went wrong, and we need to return them to the caller.
 		if exitErr := (&exec.ExitError{}); !errors.As(err, &exitErr) {
 			return nil, err
 		}
