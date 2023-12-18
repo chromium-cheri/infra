@@ -93,6 +93,30 @@
       },
       "revId": "c60a6ad9df3790cd41757bc616efdf266a864416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bd47d9_db577f1f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-18T06:43:05Z",
+      "side": 1,
+      "message": "\u003e retrieve might not be necessary as get prefix\n\nIt\u0027s confusing because `update` is a verb. I thought it \"updates the entries for the given paths\".",
+      "parentUuid": "1406e3d3_47268ef2",
+      "range": {
+        "startLine": 886,
+        "startChar": 19,
+        "endLine": 886,
+        "endChar": 32
+      },
+      "revId": "c60a6ad9df3790cd41757bc616efdf266a864416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
