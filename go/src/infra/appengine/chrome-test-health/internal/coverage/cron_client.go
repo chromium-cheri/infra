@@ -73,3 +73,23 @@ func (c *CronClient) getPresubmitReportsForLastDay(
 
 	return records, nil
 }
+
+// getMaxPatchsetToChangeMap returns a map. The key is the CL number and value is
+// the latest patchset number for which we have presubmit reports
+func (c *CronClient) getMaxPatchsetToChangeMap(
+	presubmitData []entities.PresubmitCoverageData,
+) map[int64]int64 {
+	highestPatchsetMap := make(map[int64]int64)
+	for _, data := range presubmitData {
+		change := data.Change
+		patchset := data.Patchset
+		if val, ok := highestPatchsetMap[change]; !ok {
+			highestPatchsetMap[change] = patchset
+		} else {
+			if patchset > val {
+				highestPatchsetMap[change] = patchset
+			}
+		}
+	}
+	return highestPatchsetMap
+}
