@@ -46,6 +46,29 @@
       },
       "revId": "c60a6ad9df3790cd41757bc616efdf266a864416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37099188_80e4263d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-18T06:32:50Z",
+      "side": 1,
+      "message": "Is `retrieveLocalUpdateEntries` more representative?",
+      "range": {
+        "startLine": 886,
+        "startChar": 19,
+        "endLine": 886,
+        "endChar": 32
+      },
+      "revId": "c60a6ad9df3790cd41757bc616efdf266a864416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
