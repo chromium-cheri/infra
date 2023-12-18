@@ -15,7 +15,7 @@ import (
 
 const (
 	analyzerName   = "ShellCheck"
-	bundledBinPath = "bin/shellcheck/shellcheck"
+	bundledBinPath = "shellcheck_subtool/bin/shellcheck"
 )
 
 var (
