@@ -59,18 +59,9 @@ func NewTreeRepository(baseDir string, cas *blobstore.ContentAddressableStorage)
 	}, nil
 }
 
-// StageDirectory downloads the given directory from the CAS and writes it to
-// the given path. If the directory already exists, it is overwritten.
-func (t *TreeRepository) StageDirectory(dirDigest *remote.Digest, path string) ([]digest.Digest, error) {
-	// First, ensure that the directory tree has been materialized.
-	root, missingBlobs, err := t.materializeDirectory(dirDigest, "")
-	if err != nil {
-		return nil, fmt.Errorf("failed to materialize directory: %w", err)
-	}
-	if len(missingBlobs) > 0 {
-		return missingBlobs, nil
-	}
-
+// StageDirectory stages the directory tree represented by the given root node
+// at the given path.
+func (t *TreeRepository) StageDirectory(root *TreeNode, path string) error {
 	// Traverse the tree and copy files and directories.
 	stack := []*TreeNode{root}
 	for len(stack) > 0 {
@@ -84,18 +75,18 @@ func (t *TreeRepository) StageDirectory(dirDigest *remote.Digest, path string) (
 		// Copy all files from the source directory to the destination directory.
 		dentries, err := os.ReadDir(sourceDir)
 		if err != nil {
-			return nil, fmt.Errorf("failed to read directory: %w", err)
+			return fmt.Errorf("failed to read directory: %w", err)
 		}
 		for _, d := range dentries {
 			srcPath := filepath.Join(sourceDir, d.Name())
 			destPath := filepath.Join(destDir, d.Name())
 			if d.IsDir() {
 				if err := os.Mkdir(destPath, 0755); err != nil {
-					return nil, fmt.Errorf("failed to create directory: %w", err)
+					return fmt.Errorf("failed to create directory: %w", err)
 				}
 			} else {
 				if err := blobstore.FastCopy(srcPath, destPath); err != nil {
-					return nil, fmt.Errorf("failed to create hardlink: %w", err)
+					return fmt.Errorf("failed to create hardlink: %w", err)
 				}
 			}
 		}
@@ -104,12 +95,16 @@ func (t *TreeRepository) StageDirectory(dirDigest *remote.Digest, path string) (
 		stack = append(stack, node.Children...)
 	}
 
-	return nil, nil
+	return nil
 }
 
-// materializeDirectory recursively materializes the given directory in the
+// MaterializeDirectory recursively materializes the given directory in the
 // local filesystem. The directory itself is created at the given path, and
 // all files and subdirectories are created under that path.
+func (t *TreeRepository) MaterializeDirectory(dirDigest *remote.Digest) (root *TreeNode, missingBlobs []digest.Digest, err error) {
+	return t.materializeDirectory(dirDigest, "")
+}
+
 func (t *TreeRepository) materializeDirectory(dirDigest *remote.Digest, nodePath string) (node *TreeNode, missingBlobs []digest.Digest, err error) {
 	path := filepath.Join(t.baseDir, dirDigest.Hash)
 	treeExistsOnDisk := false
