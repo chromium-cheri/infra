@@ -16,6 +16,63 @@
       "message": "Note: This is dependent upon the enum update merging and being rolled into infra, which should be done soon. I was able to test it locally with the change successfully.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/config/+/5125005",
       "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c416ebd2_f49153ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-18T03:46:07Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1060f47b_56f085ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/ubuntu.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-18T03:46:07Z",
+      "side": 1,
+      "message": "please add description of usage.\n\nmaybe call it `preferablePCINetworkControllersNames`",
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05212cd2_66594814",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/ubuntu.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-12-18T03:46:07Z",
+      "side": 1,
+      "message": "nit: probably check if state is not nil",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
