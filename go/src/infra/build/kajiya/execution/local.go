@@ -91,31 +91,19 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 		}
 	}
 
-	// Get the input root from the CAS.
-	inputRoot, err := e.cas.GetDirectory(action.InputRootDigest)
-	if err != nil {
-		if os.IsNotExist(err) {
-			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(action.InputRootDigest))
-		} else {
-			return nil, err
-		}
-	}
-
 	// Build a sandbox directory for the action. If the input root is nil, it means that its
 	// digest was not found in the CAS, so we skip this part and just return an error next.
-	var sandboxDir string
-	if inputRoot != nil {
-		sandboxDir, err = os.MkdirTemp(e.sandboxBase, "*")
-		defer e.deleteSandbox(sandboxDir)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create sandbox directory: %w", err)
-		}
-		mb, err := e.trees.MaterializeDirectory(sandboxDir, inputRoot)
-		if err != nil {
-			return nil, fmt.Errorf("failed to materialize input root: %w", err)
-		}
-		missingBlobs = append(missingBlobs, mb...)
+	sandboxDir, err := os.MkdirTemp(e.sandboxBase, "*")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create sandbox directory: %w", err)
 	}
+	defer e.deleteSandbox(sandboxDir)
+
+	mb, err := e.trees.StageDirectory(action.InputRootDigest, sandboxDir)
+	if err != nil {
+		return nil, fmt.Errorf("failed to materialize input root: %w", err)
+	}
+	missingBlobs = append(missingBlobs, mb...)
 
 	// If there were any missing blobs, we fail early and return the list to the client.
 	if len(missingBlobs) > 0 {
@@ -158,6 +146,7 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 		if err != nil {
 			if os.IsNotExist(err) {
 				// Ignore non-existing output files.
+				log.Printf("🚨 output file %q does not exist, ignoring", joinedPath)
 				continue
 			}
 			return nil, fmt.Errorf("failed to stat output path %q: %w", outputPath, err)
