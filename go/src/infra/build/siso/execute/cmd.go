@@ -730,19 +730,9 @@ func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.
 	return nil
 }
 
-func hashfsUpdateFromLocal(ctx context.Context, hfs *hashfs.HashFS, root string, inputs []string, restat bool, updatedTime time.Time, cmdhash []byte) error {
+func hashfsUpdateFromLocal(ctx context.Context, hfs *hashfs.HashFS, root string, inputs []string, restat bool, updatedTime time.Time, cmdhash []byte, pre map[string]hashfs.UpdateEntry) error {
 	ctx, span := trace.NewSpan(ctx, "fs-update-local")
 	defer span.Close(nil)
-
-	m := make(map[string]hashfs.UpdateEntry)
-	if restat {
-		// retrieve entries stored in hashfs.
-		// TODO: record this before local execution.
-		entries := hfs.RetrieveUpdateEntries(ctx, root, inputs)
-		for _, ent := range entries {
-			m[ent.Entry.Name] = ent
-		}
-	}
 
 	// forget and retrieve entries from local disk.
 	hfs.Forget(ctx, root, inputs)
@@ -754,7 +744,7 @@ func hashfsUpdateFromLocal(ctx context.Context, hfs *hashfs.HashFS, root string,
 		ent.CmdHash = cmdhash
 		ent.UpdatedTime = updatedTime
 		ent.IsLocal = true
-		pent := m[ent.Entry.Name]
+		pent := pre[ent.Entry.Name]
 		if !restat {
 			ent.ModTime = updatedTime
 			ent.IsChanged = true
@@ -770,13 +760,20 @@ func hashfsUpdateFromLocal(ctx context.Context, hfs *hashfs.HashFS, root string,
 
 // RecordOutputsFromLocal records cmd's outputs from local disk in hashfs.
 func (c *Cmd) RecordOutputsFromLocal(ctx context.Context, now time.Time) error {
+	pre := make(map[string]hashfs.UpdateEntry)
+	if c.Restat {
+		// retrieve entries stored in hashfs.
+		for _, ent := range c.preOutputEntries {
+			pre[ent.Entry.Name] = ent
+		}
+	}
 	if c.Depfile != "" {
-		err := hashfsUpdateFromLocal(ctx, c.HashFS, c.ExecRoot, []string{c.Depfile}, c.Restat, now, nil)
+		err := hashfsUpdateFromLocal(ctx, c.HashFS, c.ExecRoot, []string{c.Depfile}, c.Restat, now, nil, pre)
 		if err != nil {
 			return fmt.Errorf("failed to update hashfs from local[depfile]: %w", err)
 		}
 	}
-	err := hashfsUpdateFromLocal(ctx, c.HashFS, c.ExecRoot, c.Outputs, c.Restat, now, c.CmdHash)
+	err := hashfsUpdateFromLocal(ctx, c.HashFS, c.ExecRoot, c.Outputs, c.Restat, now, c.CmdHash, pre)
 	if err != nil {
 		return fmt.Errorf("failed to update hashfs from local: %w", err)
 	}
