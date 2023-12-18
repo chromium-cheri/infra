@@ -625,13 +625,22 @@ func (c *Cmd) RemoteFallbackResult() *rpb.ActionResult {
 // entriesFromResult returns output file entries and depfile entries for the cmd and result.
 // if depfile is in output, its entry is in entries, not depEntries to have
 // cmdhash in the entry.
-func (c *Cmd) entriesFromResult(ctx context.Context, ds hashfs.DataSource, result *rpb.ActionResult) (entries, depEntries []merkletree.Entry) {
+func (c *Cmd) entriesFromResult(ctx context.Context, ds hashfs.DataSource, result *rpb.ActionResult, now time.Time) []hashfs.UpdateEntry {
+	entries := make([]hashfs.UpdateEntry, 0, len(c.Outputs)+1) // +1 for Depfile
 	depfile := c.Depfile
 	for _, out := range c.Outputs {
 		if out == depfile {
 			depfile = ""
 			break
 		}
+	}
+
+	modeForFile := func(f *rpb.OutputFile) fs.FileMode {
+		mode := fs.FileMode(0644)
+		if f.IsExecutable {
+			mode |= 0111
+		}
+		return mode
 	}
 
 	for _, f := range result.GetOutputFiles() {
@@ -641,17 +650,33 @@ func (c *Cmd) entriesFromResult(ctx context.Context, ds hashfs.DataSource, resul
 		fname := filepath.ToSlash(filepath.Join(c.Dir, f.Path))
 		d := digest.FromProto(f.Digest)
 		if fname == depfile {
-			depEntries = append(depEntries, merkletree.Entry{
-				Name:         fname,
-				Data:         digest.NewData(ds.Source(d, fname), d),
-				IsExecutable: f.IsExecutable,
+			entries = append(entries, hashfs.UpdateEntry{
+				Entry: merkletree.Entry{
+					Name:         fname,
+					Data:         digest.NewData(ds.Source(d, fname), d),
+					IsExecutable: f.IsExecutable,
+				},
+				Mode:    modeForFile(f),
+				ModTime: now,
+				// no cmdhash for depfile.
+				Action:      c.actionDigest,
+				UpdatedTime: now,
+				IsChanged:   true,
 			})
 			continue
 		}
-		entries = append(entries, merkletree.Entry{
-			Name:         fname,
-			Data:         digest.NewData(ds.Source(d, fname), d),
-			IsExecutable: f.IsExecutable,
+		entries = append(entries, hashfs.UpdateEntry{
+			Entry: merkletree.Entry{
+				Name:         fname,
+				Data:         digest.NewData(ds.Source(d, fname), d),
+				IsExecutable: f.IsExecutable,
+			},
+			Mode:        modeForFile(f),
+			ModTime:     now,
+			CmdHash:     c.CmdHash,
+			Action:      c.actionDigest,
+			UpdatedTime: now,
+			IsChanged:   true,
 		})
 	}
 	for _, s := range result.GetOutputSymlinks() {
@@ -659,19 +684,35 @@ func (c *Cmd) entriesFromResult(ctx context.Context, ds hashfs.DataSource, resul
 			continue
 		}
 		fname := filepath.ToSlash(filepath.Join(c.Dir, s.Path))
-		entries = append(entries, merkletree.Entry{
-			Name:   fname,
-			Target: s.Target,
+		entries = append(entries, hashfs.UpdateEntry{
+			Entry: merkletree.Entry{
+				Name:   fname,
+				Target: s.Target,
+			},
+			Mode:        0644 | fs.ModeSymlink,
+			ModTime:     now,
+			CmdHash:     c.CmdHash,
+			Action:      c.actionDigest,
+			UpdatedTime: now,
+			IsChanged:   true,
 		})
 	}
 	for _, d := range result.GetOutputDirectories() {
 		// It just needs to add the directories here because it assumes that they have already been expanded by ninja State.
 		dname := filepath.ToSlash(filepath.Join(c.Dir, d.Path))
-		entries = append(entries, merkletree.Entry{
-			Name: dname,
+		entries = append(entries, hashfs.UpdateEntry{
+			Entry: merkletree.Entry{
+				Name: dname,
+			},
+			Mode:        0755 | fs.ModeDir,
+			ModTime:     now,
+			CmdHash:     c.CmdHash,
+			Action:      c.actionDigest,
+			UpdatedTime: now,
+			IsChanged:   true,
 		})
 	}
-	return entries, depEntries
+	return entries
 }
 
 func hashfsUpdate(ctx context.Context, hfs *hashfs.HashFS, execRoot string, entries []merkletree.Entry, mtime time.Time, cmdhash []byte, action digest.Digest) error {
@@ -713,18 +754,12 @@ func (c *Cmd) RecordPreOutputs(ctx context.Context) {
 
 // RecordOutputs records cmd's outputs from action result in hashfs.
 func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.Time) error {
-	entries, depEntries := c.entriesFromResult(ctx, ds, c.actionResult)
-	clog.Infof(ctx, "output entries %d+%d", len(entries), len(depEntries))
-	err := hashfsUpdate(ctx, c.HashFS, c.ExecRoot, entries, now, c.CmdHash, c.actionDigest)
+	entries := c.entriesFromResult(ctx, ds, c.actionResult, now)
+	// TODO: restat for same content
+	clog.Infof(ctx, "output entries %d", len(entries))
+	err := c.HashFS.Update(ctx, c.ExecRoot, entries)
 	if err != nil {
 		return fmt.Errorf("failed to update hashfs from remote: %w", err)
-	}
-	if len(depEntries) == 0 {
-		return nil
-	}
-	err = hashfsUpdate(ctx, c.HashFS, c.ExecRoot, depEntries, now, nil, c.actionDigest)
-	if err != nil {
-		return fmt.Errorf("failed to update hashfs from remote[depfile]: %w", err)
 	}
 	return nil
 }
