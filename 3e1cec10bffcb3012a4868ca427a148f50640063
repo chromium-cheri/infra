@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e3076f_073b7731",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-18T06:50:13Z",
+      "side": 1,
+      "message": "Hmm, can we avoid repetition of this logic, somehow?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "3e1cec10bffcb3012a4868ca427a148f50640063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
