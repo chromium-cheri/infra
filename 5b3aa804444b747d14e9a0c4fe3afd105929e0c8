@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c42589_889d1029",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:03:38Z",
+      "side": 1,
+      "message": "ah, prefer *pb suffix for proto buf package.",
+      "revId": "5b3aa804444b747d14e9a0c4fe3afd105929e0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8458c754_1830593e",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:03:38Z",
+      "side": 1,
+      "message": "what is next?\n\nit will run command in empty dir if inputRoot is nil?",
+      "revId": "5b3aa804444b747d14e9a0c4fe3afd105929e0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
