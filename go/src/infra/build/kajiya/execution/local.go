@@ -27,13 +27,13 @@ import (
 const fastCopy = true
 
 type Executor struct {
-	execDir string
-	cas     *blobstore.ContentAddressableStorage
+	cas         *blobstore.ContentAddressableStorage
+	sandboxBase string
 }
 
-func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
-	if execDir == "" {
-		return nil, fmt.Errorf("execDir must be set")
+func New(sandboxBase string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
+	if sandboxBase == "" {
+		return nil, fmt.Errorf("sandboxBase must be set")
 	}
 
 	if cas == nil {
@@ -41,13 +41,13 @@ func New(execDir string, cas *blobstore.ContentAddressableStorage) (*Executor, e
 	}
 
 	// Create the data directory if it doesn't exist.
-	if err := os.MkdirAll(execDir, 0755); err != nil {
-		return nil, fmt.Errorf("failed to create directory %q: %v", execDir, err)
+	if err := os.MkdirAll(sandboxBase, 0755); err != nil {
+		return nil, fmt.Errorf("failed to create directory %q: %w", sandboxBase, err)
 	}
 
 	return &Executor{
-		execDir: execDir,
-		cas:     cas,
+		sandboxBase: sandboxBase,
+		cas:         cas,
 	}, nil
 }
 
@@ -75,16 +75,16 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 		}
 	}
 
-	// Build an execution directory for the action. If the input root is nil, it means that its
+	// Build a sandbox directory for the action. If the input root is nil, it means that its
 	// digest was not found in the CAS, so we skip this part and just return an error next.
-	var execDir string
+	var sandboxDir string
 	if inputRoot != nil {
-		execDir, err = os.MkdirTemp(e.execDir, "*")
-		defer e.deleteExecutionDirectory(execDir)
+		sandboxDir, err = os.MkdirTemp(e.sandboxBase, "*")
+		defer e.deleteSandbox(sandboxDir)
 		if err != nil {
-			return nil, fmt.Errorf("failed to create execution directory: %v", err)
+			return nil, fmt.Errorf("failed to create sandbox directory: %w", err)
 		}
-		mb, err := e.materializeDirectory(execDir, inputRoot)
+		mb, err := e.materializeDirectory(sandboxDir, inputRoot)
 		if err != nil {
 			return nil, fmt.Errorf("failed to materialize input root: %v", err)
 		}
@@ -97,12 +97,12 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 	}
 
 	// If a working directory was specified, verify that it exists.
-	workDir := execDir
+	workDir := sandboxDir
 	if cmd.WorkingDirectory != "" {
 		if !filepath.IsLocal(cmd.WorkingDirectory) {
 			return nil, fmt.Errorf("working directory %q points outside of input root", cmd.WorkingDirectory)
 		}
-		workDir = filepath.Join(execDir, cmd.WorkingDirectory)
+		workDir = filepath.Join(sandboxDir, cmd.WorkingDirectory)
 		if err := os.MkdirAll(workDir, 0755); err != nil {
 			return nil, fmt.Errorf("could not create working directory: %v", err)
 		}
@@ -115,7 +115,7 @@ func (e *Executor) Execute(action *remote.Action) (*remote.ActionResult, error) 
 	}
 
 	// Execute the command.
-	actionResult, err := e.executeCommand(execDir, cmd)
+	actionResult, err := e.executeCommand(sandboxDir, cmd)
 	if err != nil {
 		return nil, fmt.Errorf("failed to execute command: %v", err)
 	}
@@ -392,12 +392,12 @@ func (e *Executor) formatMissingBlobsError(blobs []digest.Digest) error {
 	return s.Err()
 }
 
-// executeCommand runs cmd in the input root execDir, which must already have been prepared by the caller.
+// executeCommand runs cmd in the sandboxDir, which must already have been prepared by the caller.
 // If we were able to execute the command, a valid ActionResult will be returned and error is nil.
 // This includes the case where we ran the command, and it exited with an exit code != 0.
 // However, if something went wrong during preparation or while spawning the process, an error is returned.
-func (e *Executor) executeCommand(execDir string, cmd *remote.Command) (*remote.ActionResult, error) {
-	if cmd.Platform != nil {
+func (e *Executor) executeCommand(sandboxDir string, cmd *remote.Command) (*remote.ActionResult, error) {
+	if cmd.Platform != nil { //nolint:staticcheck // Required for support of REAPI clients using v2.1 or earlier.
 		for _, prop := range cmd.Platform.Properties {
 			if prop.Name == "container-image" {
 				// TODO: Implement containerized execution for actions that ask to run inside a given container image.
@@ -406,7 +406,7 @@ func (e *Executor) executeCommand(execDir string, cmd *remote.Command) (*remote.
 	}
 
 	c := exec.Command(cmd.Arguments[0], cmd.Arguments[1:]...)
-	c.Dir = filepath.Join(execDir, cmd.WorkingDirectory)
+	c.Dir = filepath.Join(sandboxDir, cmd.WorkingDirectory)
 
 	for _, env := range cmd.EnvironmentVariables {
 		c.Env = append(c.Env, fmt.Sprintf("%s=%s", env.Name, env.Value))
@@ -491,8 +491,8 @@ func (e *Executor) buildMerkleTree(path string) (dirs []*remote.Directory, err e
 	return append([]*remote.Directory{dir}, dirs...), nil
 }
 
-func (e *Executor) deleteExecutionDirectory(dir string) {
+func (e *Executor) deleteSandbox(dir string) {
 	if err := os.RemoveAll(dir); err != nil {
-		log.Printf("🚨 failed to remove execution directory: %v", err)
+		log.Printf("🚨 failed to remove sandbox: %v", err)
 	}
 }
