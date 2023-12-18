@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9fc29a_66aebd1a",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "update the comment \u003e `If the input root is nil, ...` ?",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df87145_74b7f472",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "prefer pb suffix",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20917047_f88d7ff8",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "doc comment on exported type?",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1970f2df_3bdc6655",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "sounds like single flight?\nhttps://pkg.go.dev/golang.org/x/sync/singleflight",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccdc470_17470742",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "doc comment on exported type?\n\nbtw need to be exported?",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4809ba_2dddc7b4",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "doc comment on exported func?",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e55b65b_7d456557",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:58:16Z",
+      "side": 1,
+      "message": "unnecessary\n\ngo/go-style/decisions#literal-zero-value-fields",
+      "revId": "1f2a99a99b8d6bfacd07d772ffd210c67adf1583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
