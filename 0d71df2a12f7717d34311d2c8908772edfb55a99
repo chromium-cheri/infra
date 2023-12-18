@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531fe77b_84f8f517",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-18T02:24:11Z",
+      "side": 1,
+      "message": "nit: Shall we use `repb` consistently for Siso, Kajiya?\n\n@ukai@google.com\n\nhttps://github.com/bazelbuild/remote-apis/blob/7e33c12ee96192f12b7fbb089e6fe1af6a29ef14/README.md#go-for-non-bazel-build-systems",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
