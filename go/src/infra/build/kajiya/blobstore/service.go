@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package cas implements the REAPI ContentAddressableStorage and ByteStream services.
+// Package blobstore implements the REAPI ContentAddressableStorage and ByteStream services.
 package blobstore
 
 import (
@@ -105,7 +105,7 @@ func parseReadResource(name string) (d digest.Digest, err error) {
 
 // parseWriteResource parses a WriteRequest.ResourceName and returns the validated Digest and upload ID.
 // The resource name must be of the form: {instance_name}/uploads/{uuid}/blobs/{hash}/{size}[/{optionalmetadata}]
-func parseWriteResource(name string) (d digest.Digest, u string, err error) {
+func parseWriteResource(name string) (d digest.Digest, u uuid.UUID, err error) {
 	fields := strings.Split(name, "/")
 
 	// Strip any parts before "uploads", as they'll belong to an instance name.
@@ -120,11 +120,10 @@ func parseWriteResource(name string) (d digest.Digest, u string, err error) {
 		return d, u, status.Errorf(codes.InvalidArgument, "invalid resource name, must follow format {instance_name}/uploads/{uuid}/blobs/{hash}/{size}[/{optionalmetadata}]: %s", name)
 	}
 
-	uuid, err := uuid.Parse(fields[1])
+	u, err = uuid.Parse(fields[1])
 	if err != nil {
 		return d, u, status.Errorf(codes.InvalidArgument, "invalid resource name, second component is not a UUID: %s", fields[1])
 	}
-	u = uuid.String()
 
 	hash := fields[3]
 
@@ -181,7 +180,10 @@ func (s *Service) read(request *bytestream.ReadRequest, server bytestream.ByteSt
 	if err != nil {
 		return status.Errorf(codes.Internal, "failed to open file: %v", err)
 	}
-	defer f.Close() // OK to ignore error here, since we're only reading.
+	defer func() {
+		// Safe to ignore, because we're only reading.
+		_ = f.Close()
+	}()
 
 	// Send the requested data to the client in chunks.
 	for {
@@ -193,7 +195,7 @@ func (s *Service) read(request *bytestream.ReadRequest, server bytestream.ByteSt
 				return status.Errorf(codes.Internal, "failed to send data to client: %v", err)
 			}
 		}
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
@@ -236,7 +238,7 @@ func (s *Service) write(server bytestream.ByteStream_WriteServer) (resource stri
 	for {
 		// Receive a request from the client.
 		request, err := server.Recv()
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			// If the client closed the connection without ever sending a request, return an error.
 			if resource == "" {
 				return resource, status.Error(codes.InvalidArgument, "no resource name provided")
@@ -277,12 +279,12 @@ func (s *Service) write(server bytestream.ByteStream_WriteServer) (resource stri
 				return resource, status.Errorf(codes.InvalidArgument, "must set resource name on first request")
 			}
 			resource = request.ResourceName
-			var uuid string
-			expectedDigest, uuid, err = parseWriteResource(request.ResourceName)
+			var u uuid.UUID
+			expectedDigest, u, err = parseWriteResource(request.ResourceName)
 			if err != nil {
 				return resource, err
 			}
-			tempPath = filepath.Join(s.uploadDir, uuid)
+			tempPath = filepath.Join(s.uploadDir, u.String())
 		} else {
 			// Ensure that the resource name is either not set, or the same as the first request.
 			if request.ResourceName != "" && request.ResourceName != resource {
