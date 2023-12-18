@@ -48,6 +48,8 @@ from testing import testing_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from redirect import redirectissue
+from api.api_proto import common_pb2
+
 
 def _Issue(project_id, local_id):
   # TODO(crbug.com/monorail/8124): Many parts of monorail's codebase
@@ -2016,6 +2018,12 @@ class WorkEnvTest(unittest.TestCase):
     with self.assertRaises(exceptions.NoSuchIssueException):
       with self.work_env as we:
         _actual = we.GetIssueByLocalID(789, 1)
+
+  def testExtractMigratedIdFromLabels(self):
+    with self.work_env as we:
+      actual = we.ExtractMigratedIdFromLabels(
+          ['test-label', 'migrated-to-b-123', 'cob-migrated-to-b-456'])
+    self.assertEqual('123', actual)
 
   @mock.patch("redirect.redirectissue.RedirectIssue.Get")
   def testGetIssueMigratedID(self, mockRedirect):
