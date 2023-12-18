@@ -34,6 +34,24 @@
       "parentUuid": "8e7820e2_00f5918d",
       "revId": "d9014cfe91adf3da3d4658b4dea00e7479e5d6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be20174_b301cb0b",
+        "filename": "go/src/infra/cros/satlab/common/dut/shivas/dut_repairer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2023-12-18T16:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e554b7_4d0fc961",
+      "revId": "d9014cfe91adf3da3d4658b4dea00e7479e5d6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
