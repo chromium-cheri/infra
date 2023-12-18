@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03c841e_0b3aff58",
+        "filename": "go/src/infra/build/kajiya/blobstore/reapi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:41:14Z",
+      "side": 1,
+      "message": "prefer pb suffix\ngo/go-style/decisions#import-renaming",
+      "revId": "a666b3d7f0f6f8ca98e5476d3eb6bb527e51217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaa0d8e_4f63f56d",
+        "filename": "go/src/infra/build/kajiya/blobstore/reapi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:41:14Z",
+      "side": 1,
+      "message": "drop get prefix\ngo/go-style/decisions#getters\n\nmaybe, \n\nProto(d *remotepb.Digest, m proto.Message) error \n\nworks for both directory and command ?",
+      "revId": "a666b3d7f0f6f8ca98e5476d3eb6bb527e51217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737ad2cf_d7c3a957",
+        "filename": "go/src/infra/build/kajiya/blobstore/reapi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:41:14Z",
+      "side": 1,
+      "message": "drop get prefix",
+      "revId": "a666b3d7f0f6f8ca98e5476d3eb6bb527e51217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
