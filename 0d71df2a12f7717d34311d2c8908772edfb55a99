@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcedd8c0_6252033b",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-12-18T03:24:54Z",
+      "side": 1,
+      "message": "OK! I renamed `remote` and `remotepb` in all CLs to `repb`. 👍",
+      "parentUuid": "531fe77b_84f8f517",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3692efd1_68d16e67",
