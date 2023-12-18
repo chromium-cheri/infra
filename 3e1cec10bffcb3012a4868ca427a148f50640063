@@ -22,6 +22,30 @@
       },
       "revId": "3e1cec10bffcb3012a4868ca427a148f50640063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e73f9d_7d1c6781",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T06:52:22Z",
+      "side": 1,
+      "message": "in future CL these would not be repetitions, like https://chromium-review.googlesource.com/c/infra/infra/+/5124789",
+      "parentUuid": "52e3076f_073b7731",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "3e1cec10bffcb3012a4868ca427a148f50640063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

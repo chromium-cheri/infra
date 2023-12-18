@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6d8e06_40eaa333",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T06:52:22Z",
+      "side": 0,
+      "message": "implement restat for remote actions.",
+      "parentUuid": "1b912224_a3060e04",
+      "revId": "9b306d980227124d0d3157a0b0ac7114e4ed22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5996aa6c_c0d7b9b4",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-18T06:50:13Z",
       "side": 0,
       "message": "Is there any motivation to move this logic to caller side?",
+      "revId": "9b306d980227124d0d3157a0b0ac7114e4ed22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6fae175_157e104f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T06:52:22Z",
+      "side": 0,
+      "message": "retrieve UpdateEntry before running command etc.",
+      "parentUuid": "5996aa6c_c0d7b9b4",
       "revId": "9b306d980227124d0d3157a0b0ac7114e4ed22c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
