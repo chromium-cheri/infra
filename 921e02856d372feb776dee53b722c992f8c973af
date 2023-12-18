@@ -22,6 +22,30 @@
       },
       "revId": "921e02856d372feb776dee53b722c992f8c973af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec247ab_4f37e8d5",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-12-18T03:24:40Z",
+      "side": 1,
+      "message": "Thank you for that context! That\u0027s a good point.\n\nFor Kajiya, when we use overlayfs for the sandboxing strategy, it will always create a few directories that need to be chmod\u0027ed before we can delete them (in the \"workdir\" of each layer mount).\n\nIn the beginning I used a glob() to only change the permissions for these directories, but then I remembered that in Bazel we also have this kind of logic and I thought it\u0027s probably simpler to just go through the whole tree and solve the case of actions creating non-writable directories, too.\n\nOne optimization I want to add in one of the next CLs is to delete the sandboxes in the asynchronously in the background. Currently it is deleted before the `ActionResult` is sent to the client, which is inefficient.\n\nIf the method is still a hotspot, let\u0027s try to optimize it more then.",
+      "parentUuid": "70aab07b_ff76b1b7",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "921e02856d372feb776dee53b722c992f8c973af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
