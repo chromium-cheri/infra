@@ -22,6 +22,329 @@
       },
       "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbc8c41_6f4d4564",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "prefer pb suffix for proto buf package",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3692efd1_68d16e67",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "doc comment on exported type",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e4d8bb_248d3b7d",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "sounds like single flight?\nhttps://pkg.go.dev/golang.org/x/sync/singleflight",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09463d85_41f17127",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "doc comment on exported func",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0e96b7_ee3f2759",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "better to use flag to control this?\n\nI think it\u0027s not good idea to fallback to disable...",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5658d74f_e04d2fcb",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "drop get prefix?\ngo/go-style/decisions#getters",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b126371b_4d6349af",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "better to include containerImage vlaue in error message?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4b89db_56f6fa38",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "strings.TrimPrefix ?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62c04e9_c85a3049",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "better to include containerImage value in error message?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f280f3_c67b4901",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "better to include containerHash value in error message?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbd01b4_280bdcf4",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "no need to use r.dockerPath ?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73014acb_679021f7",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "use r.dockerPath ?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a799bf5_22e5aaca",
+        "filename": "go/src/infra/build/kajiya/execution/images.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "use r.dockerPath ?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd0451f_fd5c7777",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "prefer pb suffix",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05797939_6f7168fc",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "doc comment on exported type",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e624defd_492fc46d",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "doc comment on exported func",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c038851f_13ea6852",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "better to use flag to control this?\n\nI think it\u0027s not good idea to fallback to disable...",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92fe936_15a2489f",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "need to include sbin in search path?\n\nhttps://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s16.html",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ebebf0_3e87babf",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-18T02:35:46Z",
+      "side": 1,
+      "message": "TODO: suppoort InputRootAbsolutePath ?",
+      "revId": "0d71df2a12f7717d34311d2c8908772edfb55a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
