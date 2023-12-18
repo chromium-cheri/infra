@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f739330f_7b50c855",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2023-12-18T06:57:07Z",
+      "side": 1,
+      "message": "This is exactly the same hashfsUpdate function as above in `cache.go`, right? Can we find a clean way how we would not have to duplicate this logic?",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 166
+      },
+      "revId": "3e4232061c7be60f2b8dbeb4e4dc2fc9c85b8dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
