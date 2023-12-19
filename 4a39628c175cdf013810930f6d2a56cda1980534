@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c02567c_07b44de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-19T07:35:23Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "4a39628c175cdf013810930f6d2a56cda1980534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75744e10_db1af0d3",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "maybe, but we might want to call it twice?\n- before handler, and compare it handler\u0027s output when handler finish command\n- after handler - because handler may change outputs\n\nso I think better to keep it as is.",
       "parentUuid": "75744e10_db1af0d3",
+      "revId": "4a39628c175cdf013810930f6d2a56cda1980534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7076f000_33443c03",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-19T07:35:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "daeaed3a_7efa337d",
       "revId": "4a39628c175cdf013810930f6d2a56cda1980534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
