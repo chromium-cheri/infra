@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6399db68_ae404509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-12-19T18:24:23Z",
+      "side": 1,
+      "message": "LGTM with one comment to resolve before submitting",
+      "revId": "ceea126a7e3521a4dfb65b68c9019a5547cade18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae908a77_9b9c55fe",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2023-12-19T18:24:23Z",
+      "side": 1,
+      "message": "This guard clause was in the original code but has now been removed: \n\n```\nif project_name is None or local_id is None:\n      logging.warning(\u0027No project name or local id: %r:%r\u0027, project_name, local_id)\n      return None\n```\n\nDid we mean to remove this bit of code? And if so, have we confirmed that this clause is safe to remove?",
+      "revId": "ceea126a7e3521a4dfb65b68c9019a5547cade18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
