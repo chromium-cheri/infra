@@ -16,6 +16,24 @@
       "message": "Should this be called only once? (Ideally checking if it was before running the current build.) \n```suggestion\n\tif len(c.preOutputEntries) \u003e 0 {\n\t\treturn\n\t}\n\tc.preOutputEntries \u003d c.HashFS.RetrieveUpdateEntries(ctx, c.ExecRoot, c.AllOutputs())\n```",
       "revId": "4a39628c175cdf013810930f6d2a56cda1980534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daeaed3a_7efa337d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-12-19T05:05:44Z",
+      "side": 1,
+      "message": "maybe, but we might want to call it twice?\n- before handler, and compare it handler\u0027s output when handler finish command\n- after handler - because handler may change outputs\n\nso I think better to keep it as is.",
+      "parentUuid": "75744e10_db1af0d3",
+      "revId": "4a39628c175cdf013810930f6d2a56cda1980534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
