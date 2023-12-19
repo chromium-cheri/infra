@@ -146,6 +146,24 @@
       "parentUuid": "11118ce9_bf62ea84",
       "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dd4c1f_d89444cf",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-12-19T23:43:04Z",
+      "side": 1,
+      "message": "\u003e Another alternative would be to take both the .debug file and the .sym file and then parse the sym file for the build-id and find the corresponding debug file. Then we can keep the id generation logic in one place and \"tack on\" another file to upload natively if we uploaded the breakpad symbols.\n\nI\u0027m going to take this approach. It looks like the `debug_id` field in the upload url is the id generated from the breakpad symbols and not the elf note\u0027s build-id (as much as I think parsing the elf for the note was cool it seems to be almost useless). The breakpad tarball has `\u003cexe\u003e/\u003cdebug_id\u003e/\u003cexe\u003e.sym` and the debug tarball has `\u003cpath\u003e/\u003cto\u003e/\u003cexe\u003e.debug` so we\u0027ll have to do some funky matching logic based on the basename of `\u003cexe\u003e.debug` and then if there\u0027s a collision (e.g. libc) we\u0027ll have to either parse the `debug_id` by running `dump_syms -i` or read the build-id out like this CL already does. I\u0027m leaning towards not running `dump_syms` in the collision case and relying on the build-id note instead. I haven\u0027t analyzed a sample tarball to see if any collisions are missing the build-id note.",
+      "parentUuid": "6da8d733_b56981d2",
+      "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
