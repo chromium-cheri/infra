@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfe0c1d_c91cd5f4",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T17:11:09Z",
+      "side": 1,
+      "message": "nit: Else clause likely not needed here.",
+      "range": {
+        "startLine": 359,
+        "startChar": 3,
+        "endLine": 359,
+        "endChar": 9
+      },
+      "revId": "430dba11bedc2b760ae524f8a4dde450c130e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e26f593_5922793d",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T17:11:09Z",
+      "side": 1,
+      "message": "What was the goal of adding this log here? I\u0027d like us to move towards adding beneficial logs so that when we\u0027re debugging we\u0027re not flooded with messages that don\u0027t have much meaning.",
+      "range": {
+        "startLine": 360,
+        "startChar": 30,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "430dba11bedc2b760ae524f8a4dde450c130e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
