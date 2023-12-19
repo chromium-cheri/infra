@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456a51d0_3f46fd34",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T04:54:16Z",
+      "side": 1,
+      "message": "Cron should likely live in its own package.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "b5314eca24665f430872c7e81de0d577de33cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57dc083c_0fc495a3",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T04:54:16Z",
+      "side": 1,
+      "message": "nit: F",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "b5314eca24665f430872c7e81de0d577de33cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabd36bb_9366192b",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T04:54:16Z",
+      "side": 1,
+      "message": "This will require you to:\n* create an empty cron client\n* then call init() on it.\n\nThis can likely be updated to NewClient(ctx, finditcloudproject, chrometesthealthcloudproject)) and return the client instantiated as needed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "b5314eca24665f430872c7e81de0d577de33cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14443354_1481d633",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T04:54:16Z",
+      "side": 1,
+      "message": "See msg above.\n\nclient, err :\u003d client.NewClient(src.Context, srv.Options.CloudProhject, *finditCloudProject)",
+      "range": {
+        "startLine": 221,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 32
+      },
+      "revId": "b5314eca24665f430872c7e81de0d577de33cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0631fea_907b77bd",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T04:54:16Z",
+      "side": 1,
+      "message": "Why is this an internal go func()?",
+      "range": {
+        "startLine": 357,
+        "startChar": 1,
+        "endLine": 357,
+        "endChar": 12
+      },
+      "revId": "b5314eca24665f430872c7e81de0d577de33cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
