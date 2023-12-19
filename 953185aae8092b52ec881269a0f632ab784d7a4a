@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526a4b66_99e13de4",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_subtool.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2023-12-19T23:04:39Z",
+      "side": 1,
+      "message": "Nice use of sed to eliminate the now-redundant grep as well :)",
+      "parentUuid": "711a6ff0_afb7dcb5",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "953185aae8092b52ec881269a0f632ab784d7a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da686fde_f6027eeb",
