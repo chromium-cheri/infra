@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8b7d1d_730a0731",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T05:00:28Z",
+      "side": 1,
+      "message": "I don\u0027t think this else clause is needed. \nif it\u0027s ok, it\u0027ll default into it.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "21270550b3656b37dca7bd8682de08f78bc0a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
