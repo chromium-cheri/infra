@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "459c2bea_fa766dd5",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-19T11:07:18Z",
+      "side": 1,
+      "message": "It does mean that. How does getPresubmitReportsOneDay sound?",
+      "parentUuid": "6c024869_89063ba6",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "9094a49a0bccd7aa84bbb3b37b1d5a6be6e332c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a80afa8e_42bbcd7e",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/errors.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-19T04:58:44Z",
       "side": 1,
       "message": "nit: I",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "9094a49a0bccd7aa84bbb3b37b1d5a6be6e332c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a755b2_deefb46d",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/errors.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-19T11:07:18Z",
+      "side": 1,
+      "message": "This needs to be small case otherwise tricium complains: \"Error strings need to start with small case\"",
+      "parentUuid": "a80afa8e_42bbcd7e",
       "range": {
         "startLine": 10,
         "startChar": 38,
