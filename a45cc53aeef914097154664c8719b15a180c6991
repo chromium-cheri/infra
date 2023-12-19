@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c594890_b0f35ed1",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-12-19T15:50:00Z",
+      "side": 1,
+      "message": "Added more tests.",
+      "parentUuid": "61eac050_8d3ed6ea",
+      "revId": "a45cc53aeef914097154664c8719b15a180c6991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70481114_633194e6",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4735978_c95db1f4",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-12-19T15:50:00Z",
+      "side": 1,
+      "message": "Refactored the existing logic and tested the new logic to extract migrated id from labels locally.",
+      "parentUuid": "70481114_633194e6",
+      "range": {
+        "startLine": 1643,
+        "startChar": 0,
+        "endLine": 1645,
+        "endChar": 9
+      },
+      "revId": "a45cc53aeef914097154664c8719b15a180c6991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e14b7a1_706e6733",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-12-18T19:39:01Z",
       "side": 1,
       "message": "Nit: It might be a good idea to add a comment that this list should stay in sync with https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/reducers/issueV0.js;l\u003d37",
+      "revId": "a45cc53aeef914097154664c8719b15a180c6991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aadaca0_3ccab7c6",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2023-12-19T15:50:00Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2e14b7a1_706e6733",
       "revId": "a45cc53aeef914097154664c8719b15a180c6991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
