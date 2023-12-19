@@ -113,6 +113,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43aa11b3_774f672c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-12-19T23:53:09Z",
+      "side": 1,
+      "message": "On a running kernel the build-id is in `/sys/kernel/notes`. I\u0027m not sure how to parse that directly to output a pretty formatted build-id like `readelf -n` would. In a kdump file, the note segment contains the build-id of the crashing kernel. It\u0027s [this macro](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/include/linux/crash_core.h;l\u003d46;drc\u003d6f991cc363a3269866476b8ff10a112768d3d45c) in [crash_core](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/kernel/crash_core.c;l\u003d610;drc\u003de2a8f20dd8e9df695f736e51cd9115ae55be92d1).\n\nIt seems that on crash we\u0027ll have to convert that build-id to a UUID that breakpad generates when it makes the breakpad symbols for vmlinux. That would be [this function](https://source.chromium.org/chromium/chromium/src/+/main:third_party/breakpad/breakpad/src/common/linux/file_id.cc;l\u003d182;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8) in the breakpad code that does some byte swapping and truncation of the build-id.",
+      "parentUuid": "7f3bd589_63380b85",
+      "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11118ce9_bf62ea84",
