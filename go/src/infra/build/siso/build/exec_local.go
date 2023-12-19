@@ -41,7 +41,7 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 	if err != nil {
 		return err
 	}
-	b.prevOutputEntries(ctx, step)
+	step.cmd.RecordPreOutputs(ctx)
 
 	stateMessage := "local exec"
 	sema := b.localSema
