@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262b815f_eebba5f6",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T18:11:51Z",
+      "side": 1,
+      "message": "is `go fmt` okay with this formatting?",
+      "range": {
+        "startLine": 114,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec44e6c_b467ebd2",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T18:11:51Z",
+      "side": 1,
+      "message": "nit: rename to something more relevant, maybe pathData? since it\u0027s taking paths (whether it be a dir/file to its report)",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14348a6e_348f04fa",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T18:11:51Z",
+      "side": 1,
+      "message": "Could this logic be embedded into the nested for loop above? This would avoid needing another dict just for the formatted paths.\n```\nie/\nfor parent !\u003d curr {\n  key :\u003d formatPath(parent)\n  if p, ok :\u003d splitMap[key]; !ok {\n     // add a default here\n  }\n  \n  // handle remaining\n  parent \u003d fmt.Sprintf(...)\n}\n```",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c644cbb1_c625355d",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-19T18:11:51Z",
+      "side": 1,
+      "message": "Formatting seems off here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
