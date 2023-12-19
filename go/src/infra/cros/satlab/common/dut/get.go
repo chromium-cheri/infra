@@ -141,9 +141,14 @@ func (g *GetDUT) TriggerRun(
 		return nil, errors.Annotate(err, "get dut - decode json list failed").Err()
 	}
 
+	// ignore mismatches due to shivas using a different version of the proto.
+	o := protojson.UnmarshalOptions{
+		DiscardUnknown: true,
+	}
+
 	for _, j := range messages {
 		data := &ufsModels.MachineLSE{}
-		err = protojson.Unmarshal(j, data)
+		err = o.Unmarshal(j, data)
 		if err != nil {
 			return nil, errors.Annotate(err, "get dut - decode json list failed").Err()
 		}
