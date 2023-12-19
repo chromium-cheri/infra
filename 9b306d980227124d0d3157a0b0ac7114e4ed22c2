@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1182867_c888db80",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-12-19T02:04:44Z",
+      "side": 0,
+      "message": "Can you file a bug?",
+      "parentUuid": "ce6d8e06_40eaa333",
+      "revId": "9b306d980227124d0d3157a0b0ac7114e4ed22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5996aa6c_c0d7b9b4",
