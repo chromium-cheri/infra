@@ -138863,6 +138863,17 @@
               "exec_args": [
                 "key:stable_device_secret_DO_NOT_SHARE"
               ],
+              "recoveries": [
+                {
+                  "name": "Set random stable device secret",
+                  "docs": [
+                    "Set a random stable device secret in RO_VPD"
+                  ],
+                  "exec_name": "cros_set_random_ro_vpd_stable_device_secret",
+                  "allow_fail_after_recovery": true,
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
               "allow_fail_after_recovery": true,
               "run_control": "RERUN_AFTER_RECOVERY"
             },
