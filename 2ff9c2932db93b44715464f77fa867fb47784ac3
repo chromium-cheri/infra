@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec295fd_75bc6c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-12-19T19:23:51Z",
+      "side": 1,
+      "message": "Addressed comments, rebased to tot and confirmed needed config changes were rolled in, unit tests pass",
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1060f47b_56f085ee",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af522ed_ffd647be",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/ubuntu.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-12-19T19:23:51Z",
+      "side": 1,
+      "message": "Went with `pCINetworkControllerFullToShortName` and added a comment.",
+      "parentUuid": "1060f47b_56f085ee",
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05212cd2_66594814",
@@ -65,6 +100,30 @@
       "writtenOn": "2023-12-18T03:46:07Z",
       "side": 1,
       "message": "nit: probably check if state is not nil",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "2ff9c2932db93b44715464f77fa867fb47784ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f872c802_c215cf64",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/ubuntu.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2023-12-19T19:23:51Z",
+      "side": 1,
+      "message": "state is always non-nil for these controllers as it is part of the initialization.",
+      "parentUuid": "05212cd2_66594814",
       "range": {
         "startLine": 107,
         "startChar": 1,
