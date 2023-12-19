@@ -128,6 +128,24 @@
       "message": "I discovered that there\u0027s a .debug-id/ directory in the debug.tgz which is a build-id symlink tree that can be iterated and pretty easily tell me the filepath and the build-id without having to parse elf files to match the dump_syms program. I\u0027ll rewrite this CL to follow the symlinks instead. Once I ran the dryrun I ran into debug file that didn\u0027t have a build-id in it. The breakpad program generates one based on a hash of the text section. Either way, it\u0027s better to not duplicate that logic so I\u0027ll just rely on the symlink tree being there.",
       "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da8d733_b56981d2",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-12-19T02:29:53Z",
+      "side": 1,
+      "message": "I ran into yet another problem. Some debug files in the debug.tgz don\u0027t exist in the .build-id/ directory. It looks like portage makes that [link](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/portage_tool/bin/estrip;l\u003d238;drc\u003d0f84dee817ae52e89cca63c65a14534327637d7c) but not all the time. I\u0027m leaning towards copying the dump_syms logic and [hashing](https://source.chromium.org/chromium/chromium/src/+/main:third_party/breakpad/breakpad/src/common/linux/file_id.cc;l\u003d139;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8) the first page of the .text section. I\u0027ve come to this conclusion because breakpad is what\u0027s generating the hash if there isn\u0027t a build-id, and portage doesn\u0027t have that sort of logic at all. If we want to match breakpad (which I suspect we do because we use it to generate minidumps), we\u0027ll have to follow the same method that it follows.\n\nAnother alternative would be to take both the .debug file and the .sym file and then parse the sym file for the build-id and find the corresponding debug file. Then we can keep the id generation logic in one place and \"tack on\" another file to upload natively if we uploaded the breakpad symbols.",
+      "parentUuid": "11118ce9_bf62ea84",
+      "revId": "e80aa350cd8526dd0e5d54939c4dca8e756af371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
