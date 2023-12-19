@@ -755,7 +755,9 @@ func (c *Cmd) RecordPreOutputs(ctx context.Context) {
 // RecordOutputs records cmd's outputs from action result in hashfs.
 func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.Time) error {
 	entries := c.entriesFromResult(ctx, ds, c.actionResult, now)
-	// TODO: restat for same content
+	if c.Restat {
+		entries = c.computeOutputEntries(ctx, entries)
+	}
 	clog.Infof(ctx, "output entries %d", len(entries))
 	err := c.HashFS.Update(ctx, c.ExecRoot, entries)
 	if err != nil {
@@ -770,7 +772,48 @@ func retrieveLocalOutputEntries(ctx context.Context, hfs *hashfs.HashFS, root st
 	return hfs.RetrieveUpdateEntries(ctx, root, inputs)
 }
 
-func (c *Cmd) computeOutputEntries(ctx context.Context, entries []hashfs.UpdateEntry, restat bool, updatedTime time.Time, cmdhash []byte) []hashfs.UpdateEntry {
+func (c *Cmd) computeOutputEntries(ctx context.Context, entries []hashfs.UpdateEntry) []hashfs.UpdateEntry {
+	pre := make(map[string]hashfs.UpdateEntry)
+	for _, ent := range c.preOutputEntries {
+		pre[ent.Entry.Name] = ent
+	}
+	// check all entries (except empty file) are the same.
+	matched := false
+	for _, ent := range entries {
+		pent := pre[ent.Entry.Name]
+		if pent.Entry.Target != ent.Entry.Target {
+			clog.Infof(ctx, "restat output changed %s: symlink %s -> %s", ent.Entry.Name, pent.Entry.Target, ent.Entry.Target)
+			return entries
+		}
+		if pent.Entry.Data.Digest().SizeBytes == 0 && ent.Entry.Data.Digest().SizeBytes == 0 {
+			// stamp file? ignore
+			continue
+		}
+		if pent.Entry.Data.Digest() != ent.Entry.Data.Digest() {
+			clog.Infof(ctx, "restat output changed %s: %s -> %s", ent.Entry.Name, pent.Entry.Data.Digest(), ent.Entry.Data.Digest())
+			return entries
+		}
+		matched = true
+	}
+	if !matched {
+		// only empty file?
+		clog.Infof(ctx, "restat output empty only?")
+		return entries
+	}
+	clog.Infof(ctx, "restat output no change")
+	// no change
+	ret := make([]hashfs.UpdateEntry, 0, len(entries))
+	for _, ent := range entries {
+		pent := pre[ent.Entry.Name]
+		ent.ModTime = pent.ModTime // keep modtime
+		ent.IsChanged = false
+		ret = append(ret, ent)
+	}
+	return ret
+
+}
+
+func (c *Cmd) computeOutputEntriesFromLocal(ctx context.Context, entries []hashfs.UpdateEntry, restat bool, updatedTime time.Time, cmdhash []byte) []hashfs.UpdateEntry {
 	pre := make(map[string]hashfs.UpdateEntry)
 	if restat {
 		// retrieve entries stored in hashfs.
@@ -803,14 +846,14 @@ func (c *Cmd) computeOutputEntries(ctx context.Context, entries []hashfs.UpdateE
 func (c *Cmd) RecordOutputsFromLocal(ctx context.Context, now time.Time) error {
 	if c.Depfile != "" {
 		entries := retrieveLocalOutputEntries(ctx, c.HashFS, c.ExecRoot, []string{c.Depfile})
-		entries = c.computeOutputEntries(ctx, entries, c.Restat, now, nil)
+		entries = c.computeOutputEntriesFromLocal(ctx, entries, c.Restat, now, nil)
 		err := c.HashFS.Update(ctx, c.ExecRoot, entries)
 		if err != nil {
 			return fmt.Errorf("failed to update hashfs from local[depfile]: %w", err)
 		}
 	}
 	entries := retrieveLocalOutputEntries(ctx, c.HashFS, c.ExecRoot, c.Outputs)
-	entries = c.computeOutputEntries(ctx, entries, c.Restat, now, c.CmdHash)
+	entries = c.computeOutputEntriesFromLocal(ctx, entries, c.Restat, now, c.CmdHash)
 	err := c.HashFS.Update(ctx, c.ExecRoot, entries)
 	if err != nil {
 		return fmt.Errorf("failed to update hashfs from local: %w", err)
