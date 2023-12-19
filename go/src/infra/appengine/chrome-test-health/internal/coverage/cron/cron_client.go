@@ -6,6 +6,8 @@ package cron
 
 import (
 	"context"
+	"fmt"
+	"path/filepath"
 	"time"
 
 	"go.chromium.org/luci/common/logging"
@@ -28,6 +30,12 @@ type CronClient struct {
 	coverageV1DsClient datastorage.IDataClient
 	// References to Chrome-test-health's datastore
 	coverageV2DsClient datastorage.IDataClient
+}
+
+type IncrementalCoverageData struct {
+	CoveredFiles int
+	TotalFiles   int
+	IsDir        bool
 }
 
 func NewClient(ctx context.Context, finditCloudProject string, chromeTestHealthCloudProject string) (*CronClient, error) {
@@ -98,4 +106,86 @@ func (c *CronClient) getMaxPatchsetToChangeMap(
 		}
 	}
 	return highestPatchsetMap
+}
+
+// splitSinglePresubmitData splits the incremental coverage percentage list
+// for the given Presubmit entity into individual elements comprising of
+// file/dir path and their incremental coverage statistics.
+func (c *CronClient) splitSinglePresubmitData(
+	presubmit *entities.PresubmitCoverageData,
+	maxPatchsetMap map[int64]int64,
+	isUnitTest bool,
+) map[string]IncrementalCoverageData {
+	// Changelog number
+	change := presubmit.Change
+	// Patchset number
+	patchset := presubmit.Patchset
+	// Ignore if patchset is not latest
+	if maxPatchsetMap[change] != patchset {
+		return nil
+	}
+
+	splitMap := map[string]IncrementalCoverageData{}
+	// For this presubmit data, IncrementalPercentages is an array that stores
+	// the files changed along with their incremental coverage stats
+	percentages := presubmit.IncrementalPercentages
+	if isUnitTest {
+		percentages = presubmit.IncrementalPercentagesUnit
+	}
+
+	// Go over each changed file
+	for _, pathData := range percentages {
+		path := pathData.Path
+		percentage := (pathData.CoveredLines * 100) / pathData.TotalLines
+		// For each path walk over the path in reverse and store the files
+		// changed & covered.
+		coveredFiles := 0
+		if percentage >= 70 {
+			coveredFiles = 1
+		}
+
+		splitMap[path] = IncrementalCoverageData{
+			CoveredFiles: coveredFiles, TotalFiles: 1, IsDir: false,
+		}
+		curr := path
+		parent := fmt.Sprintf("/%s", filepath.Dir(curr))
+		for parent != curr {
+			if p, ok := splitMap[parent]; ok {
+				incData := splitMap[parent]
+				incData.CoveredFiles = p.CoveredFiles + splitMap[path].CoveredFiles
+				incData.TotalFiles = p.TotalFiles + splitMap[path].TotalFiles
+				incData.IsDir = true
+				splitMap[parent] = incData
+			} else {
+				splitMap[parent] = IncrementalCoverageData{
+					CoveredFiles: splitMap[path].CoveredFiles,
+					TotalFiles:   splitMap[path].TotalFiles,
+					IsDir:        true,
+				}
+			}
+			curr = parent
+			parent = fmt.Sprintf("/%s", filepath.Dir(curr))
+		}
+	}
+
+	// Add / at the end of each dir path
+	finalMap := map[string]IncrementalCoverageData{}
+	for path, incData := range splitMap {
+		if !incData.IsDir || path == "//" {
+			finalMap[path] = incData
+			continue
+		}
+		finalMap[fmt.Sprintf("%s/", path)] = IncrementalCoverageData{
+			CoveredFiles: incData.CoveredFiles,
+			TotalFiles:   incData.TotalFiles,
+			IsDir:        incData.IsDir,
+		}
+	}
+
+	// Return the final map. Examples of this map are shown below:
+	// {
+	//		"//dir1/dir2/file.cc" => {CoveredFiles: 1, TotalFiles: 1, IsDir: false}
+	//    "//dir1/dir2/" => {CoveredFiles: 1, TotalFiles: 2, IsDir: true}
+	// }
+	return finalMap
 }
