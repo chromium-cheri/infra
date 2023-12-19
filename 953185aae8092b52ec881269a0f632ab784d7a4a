@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91243d99_2bafba8d",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_subtool.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002092
+      },
+      "writtenOn": "2023-12-19T22:56:16Z",
+      "side": 1,
+      "message": "Yeah it\u0027s just debugging - (I tend to like the extra verbosity, but also not fussed). Removed.\n\nI also noticed the `-e` is redundant with the first line copied over from update_shellcheck_from_cros_sdk.sh, so I\u0027ve dropped that too.",
+      "parentUuid": "b8e436b3_f80834df",
+      "revId": "953185aae8092b52ec881269a0f632ab784d7a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43cc48b0_04dc9f87",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-19T15:21:26Z",
       "side": 1,
       "message": "What is this for?  If the goal is to remove leading spaces, I think it would be more clear to explicitly remove them with sed instead of relying on a side effect of argument parsing.\n\nSeparately, if you just want the version here, would it be better to pass to `cut -d: -f2` as the final command instead?",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "953185aae8092b52ec881269a0f632ab784d7a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711a6ff0_afb7dcb5",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_subtool.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002092
+      },
+      "writtenOn": "2023-12-19T22:56:16Z",
+      "side": 1,
+      "message": "yeah it\u0027s to remove extra spaces - changed to a sed script.",
+      "parentUuid": "43cc48b0_04dc9f87",
       "range": {
         "startLine": 32,
         "startChar": 29,
@@ -60,6 +102,47 @@
         "endLine": 37,
         "endChar": 29
       },
+      "revId": "953185aae8092b52ec881269a0f632ab784d7a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02b5ff0_aba24d37",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_subtool.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002092
+      },
+      "writtenOn": "2023-12-19T22:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da686fde_f6027eeb",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "953185aae8092b52ec881269a0f632ab784d7a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7bdbba_4f2866da",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_subtool.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002092
+      },
+      "writtenOn": "2023-12-19T22:56:16Z",
+      "side": 1,
+      "message": "just noticed this became unused at some iteration (I had them in the commit message at some point but the old script didn\u0027t use them).\n\nRemoved - but LMK if you want them back in the message below.\n\nAlso ran `cros lint` to get shellcheck to have a look - seems apropos to at least have shellcheck\u0027s scripts linting clean 😊",
       "revId": "953185aae8092b52ec881269a0f632ab784d7a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
