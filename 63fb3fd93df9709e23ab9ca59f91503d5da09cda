@@ -68,6 +68,24 @@
       "parentUuid": "b0f3ca0c_9a949804",
       "revId": "63fb3fd93df9709e23ab9ca59f91503d5da09cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf123cb7_14090aed",
+        "filename": "3pp/codeql/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1201744
+      },
+      "writtenOn": "2023-12-20T21:03:06Z",
+      "side": 1,
+      "message": "changed to amd64 only",
+      "parentUuid": "c5bdcd5e_eba63ef0",
+      "revId": "63fb3fd93df9709e23ab9ca59f91503d5da09cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
