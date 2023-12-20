@@ -48,8 +48,10 @@ type Run struct {
 	TestArgs      string
 	SatlabId      string
 	CFT           bool
-	Local         bool
-	MaxTimeout    bool
+	// TRV2 determines whether we will use Test Runner V2
+	TRV2       bool
+	Local      bool
+	MaxTimeout bool
 	// Any configs related to results upload for this test run.
 	AddedDims map[string]string
 	Tags      map[string]string
@@ -127,7 +129,7 @@ func (c *Run) createCTPBuilder(ctx context.Context) (*builder.CTPBuilder, error)
 		AuthOptions:         &opt,
 		TestRunnerBuildTags: c.Tags,
 		TimeoutMins:         c.setTimeout(),
-		// TRV2:        true,
+		TRV2:                c.TRV2,
 	}
 
 	return bbClient, nil
@@ -165,6 +167,12 @@ func (c *Run) setTags() map[string]string {
 	} else if c.TestplanLocal != "" {
 		tags["test-plan-id"] = strings.TrimSuffix(c.TestplanLocal, ".json")
 	}
+
+	// add the remain tags.
+	for k, v := range c.Tags {
+		tags[k] = v
+	}
+
 	return tags
 }
 
