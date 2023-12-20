@@ -35,6 +35,20 @@ func (_m *IDataClient) Get(ctx context.Context, result interface{}, dataType str
 	return r0
 }
 
+// Put provides a mock function with given fields: ctx, entities, keys
+func (_m *IDataClient) Put(ctx context.Context, entities interface{}, keys interface{}) error {
+	ret := _m.Called(ctx, entities, keys)
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, interface{}, interface{}) error); ok {
+		r0 = rf(ctx, entities, keys)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // Query provides a mock function with given fields: ctx, result, dataType, queryFilters, order, limit, options
 func (_m *IDataClient) Query(ctx context.Context, result interface{}, dataType string, queryFilters []datastorage.QueryFilter, order interface{}, limit int, options ...interface{}) error {
 	var _ca []interface{}
