@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71029f11_28c10f9b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "This max is big enough that we should never hit it.",
+      "parentUuid": "ced99598_ae735d9b",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb16db3f_20374bb9",
@@ -109,6 +133,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326601e5_41618ca1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "I think we use them to trigger alerts. The decision to use panics in this way is controversial, so I changed them to errors.",
+      "parentUuid": "bb16db3f_20374bb9",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb8a3e1_2840f90f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f44ee7_7525029f",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9315f1c_6acb3716",
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3139cfe_c4540092",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "Ack, will defer to another CL.",
+      "parentUuid": "d9315f1c_6acb3716",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d582787d_b6e6527f",
@@ -139,6 +217,30 @@
       "writtenOn": "2023-12-15T22:27:33Z",
       "side": 1,
       "message": "What\u0027s the ... reason... for using `Reason` vs `Annotate`? I see you switched it to `Annotate` for line 302.",
+      "range": {
+        "startLine": 324,
+        "startChar": 14,
+        "endLine": 324,
+        "endChar": 27
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bf14b4_7b931fc6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "No reason. From what I can gather they do the same thing.",
+      "parentUuid": "d582787d_b6e6527f",
       "range": {
         "startLine": 324,
         "startChar": 14,
@@ -172,6 +274,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd227fd_8d8fabe5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c519bd55_a58844c1",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 23
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57803ed7_2b24deb6",
@@ -185,6 +311,30 @@
       "writtenOn": "2023-12-15T23:22:01Z",
       "side": 1,
       "message": "nit: s//sorted list/",
+      "range": {
+        "startLine": 537,
+        "startChar": 33,
+        "endLine": 537,
+        "endChar": 37
+      },
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7c1292_02c2f62b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57803ed7_2b24deb6",
       "range": {
         "startLine": 537,
         "startChar": 33,
@@ -235,6 +385,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d2daac_de2db4e6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "416cddc8_6674e251",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdbf6d64_d8b4be52",
@@ -248,6 +416,24 @@
       "writtenOn": "2023-12-15T22:27:33Z",
       "side": 1,
       "message": "Pls add docstring. Also why `must`? Doesn\u0027t seem descriptive here. Why not just `strToTimestamp` or something?",
+      "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a11f601_8fd33ae7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-12-20T01:29:45Z",
+      "side": 1,
+      "message": "`must` is a common go convention for a function that panics instead of returning an error.\n\nIt\u0027s used in `MustParse` for example in the regex library.",
+      "parentUuid": "fdbf6d64_d8b4be52",
       "revId": "f592bd8a1722056f272c26a8e82e0bf9c0c315df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
