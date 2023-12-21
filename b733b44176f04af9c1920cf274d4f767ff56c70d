@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb06097_d54012b9",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2023-12-21T18:20:11Z",
+      "side": 1,
+      "message": "nit:\n\nDRY; these methods are identical except the `Fetch\u003cInterval\u003e` Method right? could make a generic then pass in the method. Honestly such a nit idrc",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "b733b44176f04af9c1920cf274d4f767ff56c70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
