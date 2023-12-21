@@ -22,6 +22,30 @@
       },
       "revId": "b733b44176f04af9c1920cf274d4f767ff56c70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c592417_42b88572",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2023-12-21T21:47:36Z",
+      "side": 1,
+      "message": "I largely did it this way for logging and readability. I\u0027ll keep it as is for now but may refactor in the future. I absolutely understand it is overly verbose.",
+      "parentUuid": "1fb06097_d54012b9",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "b733b44176f04af9c1920cf274d4f767ff56c70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
