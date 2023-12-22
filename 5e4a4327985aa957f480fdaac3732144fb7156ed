@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7497d0c2_653c9b71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-22T01:30:34Z",
+      "side": 1,
+      "message": "There\u0027s a fundamental problem with this approach. You\u0027re moving the expanded state from the row component into the context. While this isn\u0027t a bad approach, you need to fully commit to that chat, which means that expanded state should be fully controlled by the context (row component doesn\u0027t have it\u0027s own useState for expanded) and the expanded state needs to persist across data loads (filter changes, timeline/snapshot view, etc).\n\nI think to do what you want, there is a simpler way that involves recording which node to expand, and then checking if the node being rendered matches the node to expand. Something like:\n```\nexport interface DataTableProps {\n  rows: Row\u003cany\u003e[],\n  columns: Column[],\n  isLoading?: boolean,\n  showPaginator?: boolean,\n  paginatorProps?: PaginatorProps,\n  highlightRowId?: string,\n  expandRowId?: string,\n}\n```\nWe should discuss in a GVC.",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed250ba_4a0d7465",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/resources.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-22T01:30:34Z",
+      "side": 1,
+      "message": "Seeing `expanded?` is always suspicious. Do you really need a tri-state here, or will `expanded: boolean` with a false default suffice?",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998cabe9_a926585e",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-22T01:30:34Z",
+      "side": 1,
+      "message": "Something to think about here, it may make sense to refactor this in the future to something like this:\n```\nexport interface RowCell {\n  value: string | JSX.Element,\n  colSpan?: number,\n  sxProps?: SxProps\u003cTheme\u003e,\n}\n\nexport interface Column {\n  ...\n  renderer: \u003cT extends Row\u003cany\u003e\u003e(column: Column, row: T) \u003d\u003e\n    undefined | string | JSX.Element | RowCell\n```\nI feel like 3 values in the tuple is right at the border.",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4471a6_a242748f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-22T01:30:34Z",
+      "side": 1,
+      "message": "Why append another element to the tuple? Can\u0027t the controls be contained in the first `JSX.Element` returned?",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80cc4af_7eab3661",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-22T01:30:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure you should use `useState` here, as you\u0027re already keeping state in `props.row.expanded`.",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9575c07d_b1fb9d35",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-22T01:30:34Z",
+      "side": 1,
+      "message": "This is not a good idea. Just because it\u0027s loaded doesn\u0027t mean it should be expanded.",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
