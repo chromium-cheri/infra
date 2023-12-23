@@ -1,20 +1,13 @@
 application: findit-for-me-staging
-module: code-coverage-backend
+service: code-coverage-backend
 version: 1
-runtime: python27
-api_version: 1
-threadsafe: true
+runtime: python38
+app_engine_apis: true
 instance_class: B8  # 1GB memory, 4.8GHz CPU.
 # TODO(crbug/1471522): Inform coverage devs when this is not enough
 manual_scaling:
   instances: 10
 
-handlers:
-# For cron jobs and task queues, enforce admin permission.
-- url: .*/coverage/(cron|task)/.*
-  script: backend_main.code_coverage_backend_web_application
-  secure: always
-  login: admin
 
 skip_files:
 - ^(.*/)?#.*#$
