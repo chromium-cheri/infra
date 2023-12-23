@@ -20,7 +20,7 @@ else:
 from google.appengine.ext import ndb
 
 from common.findit_http_client import FinditHttpClient
-from components import gitiles
+from common import gitiles
 from gae_libs.caches import PickledMemCache
 from libs.cache_decorator import Cached
 from model.code_coverage import CoveragePercentage

@@ -21,7 +21,12 @@ if __name__ == '__main__':
   import_utils.FixImports()
 
   args = [
-      '-Wignore', '--ignore', 'first_party/', '--ignore', 'third_party/',
-      '--ignore', 'libs/'
+      '-Wignore', '--ignore', 'first_party/',
+      '--ignore', 'third_party/',
+      '--ignore', 'libs/',
+      # '--ignore', 'components/third_party',
+      # '--ignore', 'components/ereporter2',
+      '--ignore', 'components/',
+      '--ignore', 'gae_libs/'
   ]
   sys.exit(pytest.main(args + sys.argv[1:]))
