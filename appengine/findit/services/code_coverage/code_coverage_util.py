@@ -11,7 +11,11 @@ import base64
 import difflib
 import json
 import logging
-import urllib2
+import six
+if six.PY2:
+  import urllib2 as urllib
+else:
+  import urllib3 as urllib
 
 from google.appengine.ext import ndb
 
@@ -270,7 +274,7 @@ def _GetChangeId(project, change):
     A string representing a change id according to:
     https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#change-id
   """
-  project_quoted = urllib2.quote(project, safe='')
+  project_quoted = urllib.quote(project, safe='')
   return '%s~%d' % (project_quoted, change)
 
 

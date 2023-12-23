@@ -7,12 +7,16 @@ import datetime
 import httplib2
 import json
 import logging
+import six
 import time
 
 from apiclient import discovery
 from google.protobuf import json_format
-from oauth2client import appengine as gae_oauth2client
 
+if six.PY2:
+  from oauth2client import appengine as gae_oauth2client
+else:
+  from google.auth import app_engine as gae_oauth2client
 # Bigquery authentication endpoint.
 _AUTH_ENDPOINT = 'https://www.googleapis.com/auth/bigquery'
 
@@ -36,8 +40,10 @@ def _GetBigqueryClient():
   """
   if hasattr(_GetBigqueryClient, 'client'):
     return getattr(_GetBigqueryClient, 'client')
-
-  credentials = gae_oauth2client.AppAssertionCredentials(scope=_AUTH_ENDPOINT)
+  if six.PY2:
+    credentials = gae_oauth2client.AppAssertionCredentials(scope=_AUTH_ENDPOINT)
+  else:
+    credentials = gae_oauth2client.Credentials(scope=_AUTH_ENDPOINT)
   http_auth = credentials.authorize(http=httplib2.Http(timeout=60))
   bigquery_client = discovery.build('bigquery', 'v2', http=http_auth)
 
