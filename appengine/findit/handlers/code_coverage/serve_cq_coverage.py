@@ -103,7 +103,7 @@ class ServeCodeCoverageData(BaseHandler):
     try:
       change = int(self.request.values.get('change'))
       patchset = int(self.request.values.get('patchset'))
-    except ValueError, ve:
+    except ValueError as ve:
       return BaseHandler.CreateError(
           error_message=(
               'Invalid value for change(%r) or patchset(%r): need int, %s' %

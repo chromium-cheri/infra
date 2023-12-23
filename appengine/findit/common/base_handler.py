@@ -8,6 +8,7 @@
 import collections
 import json
 import logging
+import six
 
 import flask
 import jinja2
@@ -190,7 +191,7 @@ class BaseHandler(object):
 
       # Order the dictionary so that simple and small data comes first.
       ordered_data = collections.OrderedDict(
-          sorted(data.iteritems(), key=lambda (k, v): _Compare(k, v)))
+          sorted(data.items(), key=lambda x: _Compare(x[0], x[1])))
       return json.dumps(ordered_data, indent=2, default=str)
 
     if response_format == 'html' and template is not None:
