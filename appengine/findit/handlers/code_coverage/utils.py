@@ -2,7 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import cloudstorage
+import six
+if six.PY2:
+  import cloudstorage as storage
+else:
+  from google.cloud import storage
 import logging
 
 from common.findit_http_client import FinditHttpClient
@@ -210,8 +214,8 @@ def WriteFileContentToGs(gs_path, content):  # pragma: no cover.
     gs_path (str): Path to the file, in the format /bucket/object.
     content (str): Content of the file.
   """
-  write_retry_params = cloudstorage.RetryParams(backoff_factor=2)
-  with cloudstorage.open(
+  write_retry_params = storage.RetryParams(backoff_factor=2)
+  with storage.open(
       gs_path, 'w', content_type='text/plain',
       retry_params=write_retry_params) as f:
     f.write(content)
@@ -229,7 +233,7 @@ def GetFileContentFromGs(gs_path):  # pragma: no cover.
   Returns:
     The content of the file if it exists, otherwise None."""
   try:
-    with cloudstorage.open(gs_path) as f:
+    with storage.open(gs_path) as f:
       return f.read()
-  except cloudstorage.NotFoundError:
+  except storage.NotFoundError:
     return None
