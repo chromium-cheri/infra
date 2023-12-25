@@ -5,7 +5,7 @@
 from six.moves import urllib
 import time
 
-from interceptor import LoggingInterceptor
+from common.http.interceptor import LoggingInterceptor
 
 
 class RetryHttpClient(object):
