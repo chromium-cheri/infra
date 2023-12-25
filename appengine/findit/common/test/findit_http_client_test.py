@@ -4,7 +4,11 @@
 
 import logging
 import mock
-import urlparse
+import six
+if six.PY2:
+  import urlparse
+else:
+  import urllib.parse as urlparse
 
 from testing_utils import testing
 
