@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c31e25_47550d8f",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-12-26T23:20:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8e39f3b_402286bd",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c644cbb1_c625355d",
