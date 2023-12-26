@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de0d93d_886c1d0c",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T22:54:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad83fb07_f0279224",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "9094a49a0bccd7aa84bbb3b37b1d5a6be6e332c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a80afa8e_42bbcd7e",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "ah, then likely format the remainder to lower case too?",
       "parentUuid": "e8a755b2_deefb46d",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "9094a49a0bccd7aa84bbb3b37b1d5a6be6e332c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b38505_7dae303c",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/errors.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T22:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f88c261e_3d5d76a6",
       "range": {
         "startLine": 10,
         "startChar": 38,
