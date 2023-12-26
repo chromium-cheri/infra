@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53e1b613_bf503f60",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T23:07:49Z",
+      "side": 1,
+      "message": "It did not complain but changed it to single line regardless since it feels odd having multi-line args.",
+      "parentUuid": "262b815f_eebba5f6",
+      "range": {
+        "startLine": 114,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ec44e6c_b467ebd2",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-19T18:11:51Z",
       "side": 1,
       "message": "nit: rename to something more relevant, maybe pathData? since it\u0027s taking paths (whether it be a dir/file to its report)",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed630dfc_8e0d3acd",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T23:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec44e6c_b467ebd2",
       "range": {
         "startLine": 128,
         "startChar": 1,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8e39f3b_402286bd",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T23:07:49Z",
+      "side": 1,
+      "message": "The reason I kept it in a separate loop is because the key/value we add in the above for loop is being reused in successive iterations. It might complicate the logic a bit if we plan to do that.\n\nI found the current way to be easy to understand. Lmk if that makes sense.",
+      "parentUuid": "14348a6e_348f04fa",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c644cbb1_c625355d",
         "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-19T18:11:51Z",
       "side": 1,
       "message": "Formatting seems off here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "5aad80196c4bc70bd49b14f17d42df1c7e44794a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a8072b_5df7f4bc",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/cron/cron_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T23:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c644cbb1_c625355d",
       "range": {
         "startLine": 187,
         "startChar": 2,
