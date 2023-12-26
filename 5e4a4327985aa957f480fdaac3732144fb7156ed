@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c042139_31fa5530",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-26T19:57:42Z",
+      "side": 1,
+      "message": "Consider something like:\n```\nconst [isOpen, setIsOpen] \u003d useState(false);\nuseEffect(() \u003d\u003e {\n  if (props.row.id \u003d\u003d\u003d props.expandRowId) {\n    setIsOpen(true);\n    props.expandParent();\n  }\n}, [props.row.id, props.expandRowId]);\n```",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9575c07d_b1fb9d35",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.ts",
         "patchSetId": 15
@@ -99,6 +116,23 @@
       "writtenOn": "2023-12-22T01:30:34Z",
       "side": 1,
       "message": "This is not a good idea. Just because it\u0027s loaded doesn\u0027t mean it should be expanded.",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bb4da6_11956fac",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2023-12-26T19:57:42Z",
+      "side": 1,
+      "message": "Need to figure out how to use an initial set of directories and filenames on initial load without including them in all subsequent loads. One possible idea is adding `[directoriesToLoad, filenamesToLoad]` into the load signature and calling it from the context API.",
       "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
