@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "524573ef_5df4461a",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T22:50:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfe0c1d_c91cd5f4",
+      "range": {
+        "startLine": 359,
+        "startChar": 3,
+        "endLine": 359,
+        "endChar": 9
+      },
+      "revId": "430dba11bedc2b760ae524f8a4dde450c130e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e26f593_5922793d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-19T17:11:09Z",
       "side": 1,
       "message": "What was the goal of adding this log here? I\u0027d like us to move towards adding beneficial logs so that when we\u0027re debugging we\u0027re not flooded with messages that don\u0027t have much meaning.",
+      "range": {
+        "startLine": 360,
+        "startChar": 30,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "430dba11bedc2b760ae524f8a4dde450c130e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ad2f65_ad3f9a49",
+        "filename": "go/src/infra/appengine/chrome-test-health/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2023-12-26T22:50:32Z",
+      "side": 1,
+      "message": "Agreed removed for this one too",
+      "parentUuid": "6e26f593_5922793d",
       "range": {
         "startLine": 360,
         "startChar": 30,
