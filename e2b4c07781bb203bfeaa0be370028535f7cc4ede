@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55f5df3_12340397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-12-26T19:21:12Z",
+      "side": 1,
+      "message": "It\u0027s generally not desired to keep copies of the same code. Are other apps going to be updated to py3? Should we mark this CL as a temporary workaround before that?",
+      "range": {
+        "startLine": 14,
+        "startChar": 115,
+        "endLine": 14,
+        "endChar": 136
+      },
+      "revId": "e2b4c07781bb203bfeaa0be370028535f7cc4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1706e38_f4ecc6f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2023-12-26T19:21:12Z",
+      "side": 1,
+      "message": "Code lgtm w/ question in comment",
+      "revId": "e2b4c07781bb203bfeaa0be370028535f7cc4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
