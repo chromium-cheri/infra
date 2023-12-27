@@ -2604,6 +2604,20 @@ SPECS.update({
     )
 })
 
+# GitUniversalSource. These are packages which produce universal (pure-python)
+# wheels, but are only available from a git repository.
+from .wheel_wheel import GitUniversalSource
+
+SPECS.update({
+    s.spec.tag: s for s in assert_sorted(
+        'GitUniversalSource',
+        GitUniversalSource(
+            'expect_tests', '0.4.0',
+            'https://chromium.googlesource.com/infra/testing/expect_tests',
+            '0e9db9d630030791cf4cdca3dc6762b093204c4e'),
+    )
+})
+
 SPEC_NAMES = sorted(SPECS.keys())
 DEFAULT_SPEC_NAMES = sorted(
     [s.spec.tag for s in SPECS.values() if s.spec.default])
