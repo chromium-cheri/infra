@@ -10,17 +10,20 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
-	"google.golang.org/api/iterator"
-
 	compute "cloud.google.com/go/compute/apiv1"
 	"cloud.google.com/go/compute/apiv1/computepb"
-
 	monitoring "cloud.google.com/go/monitoring/apiv3/v2"
 	"cloud.google.com/go/monitoring/apiv3/v2/monitoringpb"
+	"google.golang.org/api/iterator"
+	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	gceproviderpb "go.chromium.org/luci/gce/api/config/v1"
 )
 
 const USAGE = `
@@ -49,6 +52,14 @@ NOTE: need to run 'gcloud auth application-default login' locally first.
 type quotaVals struct {
 	max  int64
 	used int64
+}
+
+func (q quotaVals) GetUsagePercent() float64 {
+	return 100 * float64(q.used) / float64(q.max)
+}
+
+func (q quotaVals) String() string {
+	return fmt.Sprintf("%.2f%% (%d of %d)", q.GetUsagePercent(), q.used, q.max)
 }
 
 type regionQuotas struct {
@@ -102,21 +113,92 @@ func queryTimeSeriesQuota(ctx context.Context, client *monitoring.MetricClient, 
 	return client.ListTimeSeries(ctx, monitoringRequest)
 }
 
-func main() {
-	ctx := context.Background()
-	project, _, _ := parseFlags()
+func loadCfg(cfgPath string) *gceproviderpb.Configs {
+	in, err := os.ReadFile(cfgPath)
+	if err != nil {
+		log.Fatalln("Error reading cfg file:", err)
+	}
+	configs := &gceproviderpb.Configs{}
+	opts := prototext.UnmarshalOptions{
+		DiscardUnknown: true,
+	}
+	if err := opts.Unmarshal(in, configs); err != nil {
+		log.Fatalln("Failed to parse gce config:", err)
+	}
+	return configs
+}
 
-	quotasPerRegion := make(map[string]*regionQuotas)
-	quotaPerNetwork := make(map[string]*quotaVals)
+func zoneToRegion(zone string, possibleRegions []string) string {
+	for _, region := range possibleRegions {
+		if strings.HasPrefix(zone, region) {
+			return region
+		}
+	}
+	log.Fatalln("Couldn't find region for: ", zone)
+	return zone
+}
 
+// getFamilyAndCoresFromType returns the family (eg: "e2" or "n1") and the
+// core count of the machine type.
+func getFamilyAndCoresFromType(machineType string) (string, int64) {
+	// FIXME: Expand this as new machine types are encountered?
+	if machineType == "g1-small" {
+		return "g1", 1
+	} else if machineType == "e2-medium" {
+		return "e2", 2
+	}
+	// Regex matches e.g. "n1-standard-8" and pulls out "n1" as the family
+	// and "8" as the core count.
+	var machineTypeRe = regexp.MustCompile(`^(.*)-.*-(\d+)$`)
+	matches := machineTypeRe.FindSubmatch([]byte(machineType))
+	if len(matches) != 3 {
+		log.Fatalln("Unknown machine type: ", machineType)
+	}
+	cores, err := strconv.Atoi(string(matches[2]))
+	if err != nil {
+		log.Fatalln("Uknown core count in machine type: ", machineType)
+	}
+	return string(matches[1]), int64(cores)
+}
+
+// getDiskStats returns the amount (HDD, remote SSD, local SSD) in GB that the
+// disk will take-up.
+func getDiskStats(disk *gceproviderpb.Disk) (int64, int64, int64) {
+	if disk.Size == 0 {
+		log.Fatalln("Disk doesn't have a size: ", disk)
+	}
+	if disk.Type != "" {
+		parts := strings.Split(disk.Type, "/")
+		diskType := parts[len(parts)-1]
+		if diskType == "local-ssd" {
+			return 0, 0, disk.Size
+		} else if diskType == "pd-ssd" {
+			return 0, disk.Size, 0
+		} else {
+			log.Fatalln("Unknown disk type: ", diskType)
+		}
+
+	}
+	// If no type is specified, safe to assume it's HDD.
+	return disk.Size, 0, 0
+}
+
+func getRegionQuotas(ctx context.Context, project string) (map[string]*regionQuotas, []string) {
 	// Get regions and their quotas. Simply calling ListRegion will get
 	// a variety of quota info for each region, which includes most of
 	// what we care about.
+	var regionNames []string
+	quotasPerRegion := make(map[string]*regionQuotas)
 	c, err := compute.NewRegionsRESTClient(ctx)
 	if err != nil {
 		log.Fatalln("Error init'ing gcloud client:", err)
 	}
-	defer c.Close()
+	defer func() {
+		if err = c.Close(); err != nil {
+			log.Fatalln(err)
+		}
+	}()
+
 	req := &computepb.ListRegionsRequest{
 		Project: project,
 	}
@@ -147,8 +229,12 @@ func main() {
 			}
 		}
 		quotasPerRegion[*resp.Name] = &quotas
+		regionNames = append(regionNames, *resp.Name)
 	}
+	return quotasPerRegion, regionNames
+}
 
+func getLocalSSDQuotas(ctx context.Context, project string, quotasPerRegion map[string]*regionQuotas) {
 	// Get local-SSD per region per vm-family quotas. Need to query a quota
 	// metric for this. Note: we query the "limit" here and then calculate
 	// the expected "usage" later on by reading gce-provider vms.cfg files.
@@ -156,7 +242,11 @@ func main() {
 	if err != nil {
 		log.Fatalln(err)
 	}
-	defer client.Close()
+	defer func() {
+		if err = client.Close(); err != nil {
+			log.Fatalln(err)
+		}
+	}()
 	timeSeriesIterator := queryTimeSeriesQuota(ctx, client, "local_ssd_total_storage_per_vm_family/limit", project)
 	for {
 		timeSeriesResp, err := timeSeriesIterator.Next()
@@ -182,10 +272,22 @@ func main() {
 		// project.
 		regionQuota.localSSDPerFamilyQuota[machineFamily] = &quotaVals{max: timeSeriesResp.Points[0].Value.GetInt64Value()}
 	}
+}
 
+func getNetworkQuotas(ctx context.Context, project string) map[string]*quotaVals {
 	// Get the number of instances per network. Also need to query a quota
 	// metric for this.
-	timeSeriesIterator = queryTimeSeriesQuota(ctx, client, "instances_per_vpc_network/limit", project)
+	client, err := monitoring.NewMetricClient(ctx)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	defer func() {
+		if err = client.Close(); err != nil {
+			log.Fatalln(err)
+		}
+	}()
+	quotasPerNetwork := make(map[string]*quotaVals)
+	timeSeriesIterator := queryTimeSeriesQuota(ctx, client, "instances_per_vpc_network/limit", project)
 	for {
 		timeSeriesResp, err := timeSeriesIterator.Next()
 		if err == iterator.Done {
@@ -216,8 +318,186 @@ func main() {
 				break
 			}
 		}
-		quotaPerNetwork[networkName] = &quotaVals{max: timeSeriesResp.Points[0].Value.GetInt64Value()}
+		quotasPerNetwork[networkName] = &quotaVals{max: timeSeriesResp.Points[0].Value.GetInt64Value()}
+	}
+	return quotasPerNetwork
+}
+
+func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quotasPerRegion map[string]*regionQuotas, quotasPerNetwork map[string]*quotaVals) {
+	// Read vms.cfg
+	var configs []*gceproviderpb.Config
+	for _, cfgPath := range cfgPaths {
+		thisConfig := loadCfg(cfgPath)
+		configs = append(configs, thisConfig.Vms...)
 	}
 
-	// TODO: Finish the rest.
+	// Parse vms.cfg
+	for _, config := range configs {
+		if config.Attributes.Project != project {
+			continue
+		}
+		region := zoneToRegion(config.Attributes.Zone, regionNames)
+
+		// Get max num instances
+		maxInstances := config.Amount.Max
+		for _, scheduledChange := range config.Amount.Change {
+			if scheduledChange.Max > maxInstances {
+				maxInstances = scheduledChange.Max
+			}
+		}
+		quotasPerRegion[region].instancesQuota.used += int64(maxInstances)
+
+		// Get network
+		if len(config.Attributes.NetworkInterface) != 1 || config.Attributes.NetworkInterface[0].Network == "" {
+			log.Fatalln("Unknown network config on ", config.Prefix)
+		}
+		network := config.Attributes.NetworkInterface[0].Network
+		network, _ = strings.CutPrefix(network, "global/networks/")
+		quotasPerNetwork[network].used += int64(maxInstances)
+
+		// Get IP address
+		if len(config.Attributes.NetworkInterface[0].AccessConfig) > 1 {
+			log.Fatalln("Unknown access config on ", config.Prefix)
+		} else if len(config.Attributes.NetworkInterface[0].AccessConfig) == 1 {
+			quotasPerRegion[region].ipsQuota.used += int64(maxInstances)
+		}
+
+		// Get core count
+		parts := strings.Split(config.Attributes.MachineType, "/")
+		mt := parts[len(parts)-1]
+		family, cores := getFamilyAndCoresFromType(mt)
+		maxCores := int64(maxInstances) * cores
+		if family == "n2" {
+			quotasPerRegion[region].n2CpusQuota.used += maxCores
+		} else {
+			quotasPerRegion[region].cpusQuota.used += maxCores
+		}
+
+		// Get disk info
+		var totalHDD, totalRemoteSSD, totalLocalSSD int64
+		for _, disk := range config.Attributes.Disk {
+			hdd, remoteSSD, localSSD := getDiskStats(disk)
+			totalHDD += hdd
+			totalRemoteSSD += remoteSSD
+			totalLocalSSD += localSSD
+		}
+		quotasPerRegion[region].hddQuota.used += int64(maxInstances) * totalHDD
+		quotasPerRegion[region].remoteSSDQuota.used += int64(maxInstances) * totalRemoteSSD
+		if totalLocalSSD > 0 {
+			quotasPerRegion[region].localSSDPerFamilyQuota[family].used += int64(maxInstances) * totalLocalSSD
+		}
+	}
+}
+
+func findQuotaErrors(quotasPerRegion map[string]*regionQuotas, quotasPerNetwork map[string]*quotaVals, isVerbose bool) []string {
+	cutoffPercent := 90.0 // FIXME: Make this a cmd-line arg?
+	var quotaErrors []string
+	// Check network quotas.
+	for network, quota := range quotasPerNetwork {
+		percent := quota.GetUsagePercent()
+		desc := fmt.Sprintf("Instances in network %s at %s", network, quota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+	}
+
+	// Check per-region quotas.
+	for region, quotas := range quotasPerRegion {
+		percent := quotas.instancesQuota.GetUsagePercent()
+		desc := fmt.Sprintf("Instances in region %s at %s", region, quotas.instancesQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.ipsQuota.GetUsagePercent()
+		desc = fmt.Sprintf("IPs in %s at %s", region, quotas.ipsQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.cpusQuota.GetUsagePercent()
+		desc = fmt.Sprintf("CPUs in %s at %s", region, quotas.cpusQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.n2CpusQuota.GetUsagePercent()
+		desc = fmt.Sprintf("N2 CPUs in %s at %s", region, quotas.n2CpusQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.hddQuota.GetUsagePercent()
+		desc = fmt.Sprintf("HDD in %s at %s", region, quotas.hddQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.remoteSSDQuota.GetUsagePercent()
+		desc = fmt.Sprintf("Remote SSDs in %s at %s", region, quotas.remoteSSDQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		// Check local SSD quota in this region.
+		for vmFamily, quota := range quotas.localSSDPerFamilyQuota {
+			percent = quota.GetUsagePercent()
+			desc = fmt.Sprintf("Local SSDs for %s in %s at %s", vmFamily, region, quota)
+			if percent >= cutoffPercent {
+				quotaErrors = append(quotaErrors, desc)
+			}
+			if isVerbose && percent > 0 {
+				fmt.Println(desc)
+			}
+		}
+	}
+	return quotaErrors
+}
+
+func main() {
+	ctx := context.Background()
+	project, isVerbose, cfgPaths := parseFlags()
+
+	// Query GCE for all relevant quotas for the project.
+	quotasPerRegion, regionNames := getRegionQuotas(ctx, project)
+	getLocalSSDQuotas(ctx, project, quotasPerRegion)
+	quotasPerNetwork := getNetworkQuotas(ctx, project)
+
+	// Parse vms.cfgs and determine max quota usage for all deployments for
+	// the oroject.
+	parseCfgFiles(project, cfgPaths, regionNames, quotasPerRegion, quotasPerNetwork)
+
+	// Find where used > max for all quotas.
+	quotaErrors := findQuotaErrors(quotasPerRegion, quotasPerNetwork, isVerbose)
+	if len(quotaErrors) > 0 {
+		if isVerbose {
+			fmt.Println()
+		}
+		fmt.Print("UH OH! One more quotas at or near the max\n")
+		for _, quotaError := range quotaErrors {
+			fmt.Println(quotaError)
+		}
+		os.Exit(1)
+	}
 }
