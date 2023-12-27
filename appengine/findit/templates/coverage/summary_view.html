@@ -167,7 +167,7 @@
             {% endif %}
           {% endif %}
           </select>
-          {% for name, value in platform_select.params.iteritems() %}
+          {% for name, value in platform_select.params.items() %}
             <input type="hidden" name="{{name}}" value="{{value}}"/>
           {% endfor %}
           <input type = "hidden" name = "modifier_id" value = "{{modifier_id}}"/>          

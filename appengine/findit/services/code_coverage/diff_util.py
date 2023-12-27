@@ -65,6 +65,7 @@ def parse_added_line_num_from_unified_diff(diff_lines):
   current_offset = None
 
   for line in diff_lines:
+    logging.error(type(line))
     # E.g. '+++ dev/null'
     if line.startswith('+++ /dev/null'):
       current_file = None
