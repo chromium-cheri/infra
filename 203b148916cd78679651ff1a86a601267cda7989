@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91118e03_14fb4880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2023-12-27T17:51:23Z",
+      "side": 1,
+      "message": "PTAL, I also updated .expect_tests to make sure dockerbuild is excluded when running python 2 tests.",
+      "revId": "203b148916cd78679651ff1a86a601267cda7989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
