@@ -15,8 +15,8 @@ import jinja2
 
 from common import constants
 from gae_libs import appengine_util
-from gae_libs import token
-from gae_libs.http import auth_util
+from common import token
+from common.http import auth_util
 
 JINJA_ENVIRONMENT = jinja2.Environment(
     loader=jinja2.FileSystemLoader(constants.HTML_TEMPLATE_DIR),
@@ -185,7 +185,8 @@ class BaseHandler(object):
         length_value = 1
         if isinstance(value, (list, dict)):
           length_value = 2 + len(value)
-        if isinstance(value, (str, basestring)) and len(value) > 100:
+        if isinstance(value,
+                      (six.binary_type, six.string_types)) and len(value) > 100:
           length_value = 10 + len(value)
         return (length_value, key)
 

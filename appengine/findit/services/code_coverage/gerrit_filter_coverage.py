@@ -450,7 +450,7 @@ def ExportCoverage(modifier_id, run_id):
     report = query.fetch(limit=1)[0]
     builder_to_latest_report[builder] = report
   # manifest is supposed to be same across all chromium coverage builders
-  manifest = builder_to_latest_report.values()[0].manifest
+  manifest = list(builder_to_latest_report.values())[0].manifest
   file_content_queue = queue.Queue()
   files_deleted_at_latest = defaultdict(list)
   interesting_lines_per_builder_per_file = defaultdict(lambda: defaultdict(set))
