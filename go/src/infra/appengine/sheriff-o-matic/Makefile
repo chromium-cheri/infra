@@ -52,7 +52,7 @@ update_bq_prod: bqtools
 	bqschemaupdater -proto-dir ./som/model/gen -table sheriff-o-matic.events.annotations -message gen.SOMAnnotationEvent
 
 deploy_staging: build
-	$(GAE_PY) upload -A sheriff-o-matic-staging --app-dir . default analyzer
+	$(GAE_PY) upload -A sheriff-o-matic-staging --app-dir . default
 
 deploy_prod: build
 	$(GAE_PY) upload -A sheriff-o-matic --app-dir . default analyzer

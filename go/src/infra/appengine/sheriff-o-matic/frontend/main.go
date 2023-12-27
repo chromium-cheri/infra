@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
@@ -27,6 +28,8 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 
+	sompb "infra/appengine/sheriff-o-matic/proto/v1"
+	"infra/appengine/sheriff-o-matic/rpc"
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/handler"
 	monorailv3 "infra/monorailv2/api/v3/api_proto"
@@ -150,6 +153,20 @@ func requireGoogler(c *router.Context, next router.Handler) {
 	}
 }
 
+func accessControlAllowAll(c *router.Context) {
+	c.Writer.Header().Add("Access-Control-Allow-Origin", "*")
+	c.Writer.Header().Add("Access-Control-Allow-Headers", "authorization")
+	c.Writer.Header().Add("Access-Control-Allow-Methods", "GET,PUT,POST,DELETE")
+	c.Writer.WriteHeader(200)
+}
+
+func accessControlAllowMW(c *router.Context, next router.Handler) {
+	c.Writer.Header().Add("Access-Control-Allow-Origin", "*")
+	c.Writer.Header().Add("Access-Control-Allow-Headers", "authorization")
+	c.Writer.Header().Add("Access-Control-Allow-Methods", "GET,PUT,POST,DELETE")
+	next(c)
+}
+
 func noopHandler(ctx *router.Context) {}
 
 func getXSRFToken(ctx *router.Context) {
@@ -244,7 +261,7 @@ func (s *SOMHandlers) refreshAnnotationsPeriodically(ctx context.Context) {
 func (s *SOMHandlers) getAnnotationsHandler(ctx *router.Context) {
 	ah := newAnnotationHandler(ctx.Request.Context(), s)
 	activeKeys := map[string]interface{}{}
-	activeAlerts := handler.GetAlerts(ctx, true, false)
+	activeAlerts := handler.GetAlertsCommonHandler(ctx, true, false)
 	for _, alrt := range activeAlerts.Alerts {
 		activeKeys[alrt.Key] = nil
 	}
@@ -285,13 +302,24 @@ func main() {
 			auth.Authenticate(srv.CookieAuth),
 		)
 		protected := router.NewMiddlewareChain(
-			auth.Authenticate(srv.CookieAuth),
+			auth.Authenticate(srv.CookieAuth, &auth.GoogleOAuth2Method{
+				Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
+			}),
 			requireGoogler,
+			accessControlAllowMW,
 		)
+		// Register pPRC servers.
+		srv.ConfigurePRPC(func(s *prpc.Server) {
+			s.AccessControl = prpc.AllowOriginAll
+			// TODO(crbug/1082369): Remove this workaround once field masks can be decoded.
+			s.HackFixFieldMasksForJSON = true
+		})
 
+		sompb.RegisterAlertsServer(srv, rpc.NewAlertsServer())
 		srv.RunInBackground("som.refresh_annotations", somHandlers.refreshAnnotationsPeriodically)
 		srv.RunInBackground("som.refresh_bugqueue", somHandlers.refreshBugQueuePeriodically)
 
+		srv.Routes.OPTIONS("/api/*path", nil, accessControlAllowAll)
 		srv.Routes.GET("/api/v1/alerts/:tree", protected, handler.GetAlertsHandler)
 		srv.Routes.GET("/api/v1/unresolved/:tree", protected, handler.GetUnresolvedAlertsHandler)
 		srv.Routes.GET("/api/v1/resolved/:tree", protected, handler.GetResolvedAlertsHandler)
