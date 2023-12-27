@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa4fe2c_489fa985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-12-27T18:45:09Z",
+      "side": 1,
+      "message": "Added some unittest coverage for the cfg file reading + parsing. Had to move some code around.",
+      "parentUuid": "f408e452_155c30e7",
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf2150e3_ca144d9b",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "734881d8_3d39c205",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-12-27T18:45:09Z",
+      "side": 1,
+      "message": "It\u0027s only used in the next loop. However, the format of each cfg file is a little weird:\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/gce/api/config/v1/config.proto;drc\u003d49696b810942f00f7ad460fb21cc37bb95c37bdc;l\u003d305-309\n\nEach file is a list of Configs. So (unless I\u0027m missing something obvious) getting rid of this for loop would mean have two nested loops in the next loop:\n```\nfor cfgPath in cfgPaths {\n  configs \u003d loadCfg(cfgPath)\n  for vm in configs.vms {\n    ...\n  }\n}\n```\n\nI think I\u0027d prefer two for loops next to each other over two nested for loops. I\u0027m fine with changing it though if you disagree.",
+      "parentUuid": "bf2150e3_ca144d9b",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b0b32d6_8111a781",
         "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
         "patchSetId": 3
@@ -54,6 +96,30 @@
       "writtenOn": "2023-06-13T00:14:34Z",
       "side": 1,
       "message": "I\u0027d recommend having loadCfg return the *gceproviderpb.Config instead of taking a pointer to a proto as an argument. Since the the function isn\u0027t doing any merging or anything else that depends on the current state of the proto object, it makes sense to allocate the proto in the function itself.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 46
+      },
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9aa89e9_2e81a29b",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-12-27T18:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0b32d6_8111a781",
       "range": {
         "startLine": 250,
         "startChar": 0,
