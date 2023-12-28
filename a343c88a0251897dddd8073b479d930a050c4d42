@@ -16,6 +16,24 @@
       "message": "please add tests",
       "revId": "a343c88a0251897dddd8073b479d930a050c4d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f337e56_6506794a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2023-12-28T00:57:23Z",
+      "side": 1,
+      "message": "I will add the test case after refactoring the common logic (next CL). The logic currently uses services directly, making it difficult to write a test case at this time.",
+      "parentUuid": "9e9318ee_543b3227",
+      "revId": "a343c88a0251897dddd8073b479d930a050c4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
