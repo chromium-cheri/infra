@@ -19,6 +19,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
+
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmd/shivas/utils"
@@ -41,9 +43,13 @@ import (
 	"infra/cros/satlab/satlabrpcserver/platform/cpu_temperature"
 	pb "infra/cros/satlab/satlabrpcserver/proto"
 	"infra/cros/satlab/satlabrpcserver/services/bucket_services"
+	"infra/cros/satlab/satlabrpcserver/services/buildbucket_services"
 	"infra/cros/satlab/satlabrpcserver/services/dut_services"
 	u "infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
+
+	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
@@ -1283,4 +1289,78 @@ func (s *SatlabRpcServiceServer) DownloadLog(_ *pb.DownloadLogRequest, server pb
 	}
 
 	return nil
+}
+
+func (s *SatlabRpcServiceServer) ListJobs(ctx context.Context, in *pb.GetJobsRequest) (*pb.GetJobsResponse, error) {
+	logging.Infof(ctx, "gRPC Service triggered: list_jobs")
+	if err := s.validateServices(); err != nil {
+		logging.Errorf(ctx, "gRPC Service error: list_dut_tasks: need to login before using this")
+		return nil, err
+	}
+
+	logging.Infof(ctx, "Before builder ")
+	builder := &buildbucketpb.BuilderID{
+		Project: site.GetLUCIProject(),
+		Bucket:  site.GetCTPBucket(),
+		Builder: "test_runner",
+	}
+	logging.Infof(ctx, "builder %v", builder)
+
+	c, err := buildbucket_services.NewClient(ctx, builder)
+
+	if err != nil {
+		logging.Errorf(ctx, "Failed to create a buildbucket connector %v\n", err)
+	}
+	logging.Infof(ctx, "before time")
+	startTime := &timestamppb.Timestamp{Seconds: in.CreatedTimeGt}
+	endTime := &timestamppb.Timestamp{Seconds: in.CreatedTimeLt}
+
+	logging.Infof(ctx, "time %v", in)
+
+	logging.Infof(ctx, "starttime %v, endtime %v", startTime, endTime)
+
+	fieldsMask := &field_mask.FieldMask{Paths: []string{
+		"builds.*.created_by",
+		"builds.*.id",
+		"builds.*.status",
+		"builds.*.tags",
+	}}
+
+	timeRange := &buildbucketpb.TimeRange{
+		StartTime: startTime,
+		EndTime:   endTime,
+	}
+
+	logging.Infof(ctx, "time %v", timeRange)
+	tags := parseDims(in.GetDims())
+
+	logging.Infof(ctx, "Tags %v", tags)
+
+	builds, err := c.GetAllBuildsWithTags(ctx, tags, &buildbucketpb.SearchBuildsRequest{
+		Predicate: &buildbucketpb.BuildPredicate{
+			CreateTime: timeRange,
+			Status:  buildbucketpb.Status_SUCCESS,
+		},
+		Fields: fieldsMask,
+		PageSize: int32(in.GetPageSize()),
+	})
+	logging.Infof(ctx, "After GetAllBuildsWithTags")
+	if err != nil {
+		logging.Errorf(ctx, "gRPC Service error: list_jobs: %v", err)
+		return nil, err
+	}
+	jobs := []*pb.Job{}
+
+	for _, build := range builds {
+		jobs = append(jobs, &pb.Job{
+			Name:   buildbucket_services.FindTagVal("display_name", build),
+			Status: pb.Job_JobStatus(build.Status),
+			JobId:  int32(build.Id),
+		})
+	}
+
+	return &pb.GetJobsResponse{
+		Jobs: jobs,
+	}, nil
+
 }

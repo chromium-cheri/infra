@@ -122,6 +122,8 @@ const (
 	BotoAccessKeyId = "gs_access_key_id"
 	// BotoSecretAccessKey is the boto secret key of the boto config
 	BotoSecretAccessKey = "gs_secret_access_key"
+	// BuildBucketeHost is the host of the LUCI buildbucket address
+	BuildBucketeHost = "cr-buildbucket.appspot.com"
 )
 
 const SatlabSetupInstruction = `

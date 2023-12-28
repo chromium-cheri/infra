@@ -47,6 +47,9 @@ service SatlabRpcService {
   rpc list_enrolled_duts (ListEnrolledDutsRequest) returns (ListEnrolledDutsResponse);
   rpc list_duts (ListDutsRequest) returns (ListDutsResponse);
 
+  // get Job list
+  rpc list_jobs(GetJobsRequest) returns (GetJobsResponse);
+
   // setup
   rpc set_cloud_configuration (SetCloudConfigurationRequest) returns (SetCloudConfigurationResponse);
   rpc get_cloud_configuration (GetCloudConfigurationRequest) returns (GetCloudConfigurationResponse);
@@ -546,4 +549,85 @@ message DownloadLogRequest {}
 // NEXT_TAG = 2
 message DownloadLogResponse {
   bytes file_chunk = 1;
+}
+
+// NEXT_TAG = 14
+message Job {
+  // NEXT_TAG = 3
+  enum Relationship {
+    RELATIONSHIP_NOT_SET = 0;
+    SUITE = 1;
+    CHILD = 2;
+    TESTPLAN = 3;
+  }
+
+  // NEXT_TAG = 8
+  enum JobStatus {
+    STATUS_UNSPECIFIED = 0;
+    SCHEDULED = 1;
+    STARTED = 2;
+    ENDED_MASK = 3;
+    SUCCESS = 4;
+    FAILURE = 5;
+    INFRA_FAILURE = 6;
+    CANCELED = 7;
+  }
+
+  int32 job_id = 1;
+  string name = 2;
+  int64 created_time_sec_utc = 3;
+  int64 start_time_sec_utc = 4;
+  int64 finished_time_sec_utc = 5;
+  JobStatus status = 6;
+  int32 parent_job_id = 7;
+  string hostname = 8;
+  string label_pool = 9;
+  string partner_pool = 10;
+  string satlab_id = 11;
+  string results_link = 12;
+  string task_link = 13;
+}
+
+// NEXT_TAG = 11
+message GetNumJobsRequest {
+  string id_filter = 3;
+  string name_filter = 4;
+  // Timestamp int's are in second granularity.
+  int64 created_time_lt = 5;
+  int64 created_time_gt = 6;
+  Job.JobStatus status_filter = 7;
+  // Relationship denotes whether a job is a test/testplan/suite.
+  Job.Relationship rel_filter = 8;
+  string parent_id_filter = 9;
+  string dut_hostname_filter = 10;
+}
+
+// NEXT_TAG = 2
+message GetNumJobsResponse {
+  int32 num_jobs = 1;
+}
+
+// NEXT_TAG = 10
+message GetJobsRequest {
+  string id_filter = 1;
+  string name_filter = 2;
+  string sort_by = 3;
+  // Timestamp int's are in second granularity.
+  int64 created_time_lt = 4;
+  int64 created_time_gt = 5;
+  Job.JobStatus status_filter = 6;
+  repeated Dim dims = 7;
+  // Relationship denotes whether a job is a test/testplan/suite.
+  Job.Relationship rel_filter = 8;
+  string page_token = 9;
+  int64 page_size = 10;
+}
+
+// NEXT_TAG = 3
+message GetJobsResponse {
+  // A page token, the next token for retrieving the subsequent page.
+  // if it is empty, means it is at the end, no more plans
+  // that we can read from the bucket
+  string next_page_token = 1;
+  repeated Job jobs = 2;
 }
