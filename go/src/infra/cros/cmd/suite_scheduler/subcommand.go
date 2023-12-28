@@ -25,6 +25,7 @@ func getApplication(authOpts auth.Options) *subcommands.DefaultApplication {
 		Commands: []*subcommands.Command{
 			subcommands.CmdHelp,
 			suschSubCommands.GetConfigParserCommand(authOpts),
+			suschSubCommands.GetbbCommand(authOpts),
 			authcli.SubcommandInfo(authOpts, "auth-info", false),
 			authcli.SubcommandLogin(authOpts, "auth-login", false),
 			authcli.SubcommandLogout(authOpts, "auth-logout", false),
