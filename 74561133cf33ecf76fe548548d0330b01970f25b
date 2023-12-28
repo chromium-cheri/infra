@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbd43a6_68af6e10",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/LoadSummary.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-28T23:00:47Z",
+      "side": 1,
+      "message": "`return sortData(state, false);`",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "74561133cf33ecf76fe548548d0330b01970f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b5aec3_e0427965",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/coverage/summary/SummaryTable.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-12-28T23:00:47Z",
+      "side": 1,
+      "message": "No need to make a const, just put it inside the method.",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "74561133cf33ecf76fe548548d0330b01970f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
