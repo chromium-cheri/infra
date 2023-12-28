@@ -51,7 +51,17 @@
 //		"input": {
 //			"properties": {
 //				"project": "go",
+//				"bootstrap_version": "1.20.6",
+//				"host": {
+//					"goarch": "amd64",
+//					"goos": "linux"
+//				},
+//				"target": {
+//					"goarch": "amd64",
+//					"goos": "linux"
+//				},
 //				"tools_cache": "tools",
+//				"git_cache": "gitcache",
 //				"$recipe_engine/cq": {
 //					"active": true,
 //					"runMode": "DRY_RUN"
