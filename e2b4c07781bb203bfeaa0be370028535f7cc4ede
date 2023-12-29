@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8dc382ad_cfd79ca7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2023-12-29T10:49:52Z",
+      "side": 1,
+      "message": "Findit is going to be deprecated soon as the new code coverage is available. This python3 migration is only to maintain business continuity in the meanwhile. I\u0027m not sure of migration status of other apps. But from the perspective of coverage, we won\u0027t be relying on any common code in the near future. Therefore I think copying over the code wouldn\u0027t hurt",
+      "parentUuid": "c55f5df3_12340397",
+      "range": {
+        "startLine": 14,
+        "startChar": 115,
+        "endLine": 14,
+        "endChar": 136
+      },
+      "revId": "e2b4c07781bb203bfeaa0be370028535f7cc4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a1706e38_f4ecc6f8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
