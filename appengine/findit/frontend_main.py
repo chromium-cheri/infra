@@ -4,7 +4,7 @@
 
 from flask import Flask
 
-import gae_ts_mon
+# import gae_ts_mon
 
 from gae_libs import appengine_util
 from handlers import config
@@ -34,5 +34,5 @@ code_coverage_frontend_web_application = Flask(__name__)
 for url, endpoint, view_func, methods in handler_mappings:
   code_coverage_frontend_web_application.add_url_rule(
       url, endpoint=endpoint, view_func=view_func, methods=methods)
-if appengine_util.IsInProductionApp():
-  gae_ts_mon.initialize_prod(code_coverage_frontend_web_application)
+# if appengine_util.IsInProductionApp():
+#   gae_ts_mon.initialize_prod(code_coverage_frontend_web_application)

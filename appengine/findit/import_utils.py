@@ -43,7 +43,7 @@ def _ImportProtocolBuffer():
 
 
 def _FirstPartyDir():
-  return os.path.join(os.path.dirname(__file__), 'first_party')
+  return os.path.join(os.path.dirname(__file__), 'first_party', 'gae_ts_mon')
 
 
 def _ThirdPartyDir():
