@@ -16,6 +16,46 @@
       "message": "go.mod lgtm",
       "revId": "b5baf592bc4f1ed83df31643aa5d73a54888f5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508f06cc_f7fe6421",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-02T20:38:12Z",
+      "side": 1,
+      "message": "Should we logging the error and leave `WifiSecret` empty instead of hard fail `GetDutTopology` upon failing to get secrets? My concern is if things goes wrong this could bring down all tests while most of them doesn\u0027t depend on secrets.",
+      "revId": "b5baf592bc4f1ed83df31643aa5d73a54888f5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbefc081_1a787d52",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/wifisecret/wifisecret.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-02T20:38:12Z",
+      "side": 1,
+      "message": "nit: use `GetSecretForMachineLSE`? Since both `Machine` and `MachineLSE` are valid object in UFS.",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "b5baf592bc4f1ed83df31643aa5d73a54888f5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
