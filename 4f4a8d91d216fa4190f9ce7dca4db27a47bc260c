@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da42162c_2f6af7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:05:20Z",
+      "side": 1,
+      "message": "Have not reviewed the entire CL yet.",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3a69ee_caf47a60",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:05:20Z",
+      "side": 1,
+      "message": "Why this change?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7fe516_a8b2e335",
+        "filename": "go/src/infra/cros/internal/env/env.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:05:20Z",
+      "side": 1,
+      "message": "Recommend using `path/filepath`.\n```suggestion\n\tDefaultSSHConfigPathOnCloudBot  \u003d filepath.Join(defaultCloudBotSSHDir, \"config\")\n\tDefaultPartnerKeyPathOnCloudBot \u003d filepath.Join(defaultCloudBotSSHDir, \"partner_testing_rsa\")\n)\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57171161_49c459b2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:05:20Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
