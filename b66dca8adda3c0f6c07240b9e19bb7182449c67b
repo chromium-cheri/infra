@@ -22,6 +22,30 @@
       },
       "revId": "b66dca8adda3c0f6c07240b9e19bb7182449c67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac49418b_37283d58",
+        "filename": "go/src/infra/appengine/chrome-test-health/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2024-01-02T23:08:43Z",
+      "side": 1,
+      "message": "Thanks Vadim! Fix landed here: https://chromium-review.googlesource.com/c/infra/infra/+/5160957",
+      "parentUuid": "81da06a6_e3482495",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "b66dca8adda3c0f6c07240b9e19bb7182449c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
