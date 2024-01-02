@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e1558d_eb149ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:33:11Z",
+      "side": 1,
+      "message": "Finished first pass.",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3a69ee_caf47a60",
@@ -77,6 +94,57 @@
       "writtenOn": "2024-01-02T22:05:20Z",
       "side": 1,
       "message": "Nice!",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183cf271_e3e720ca",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:33:11Z",
+      "side": 1,
+      "message": "Do you need to export this outside the package? I guess you are just moving this from the existing place which itself just uses it in one place which is from the `localproxy` package.",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc6e6bd_f01554eb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:33:11Z",
+      "side": 1,
+      "message": "Nit: You can reduce the indentation this goes into and make it easier to read.\n\n```\nhc :\u003d c.getHostConfig(host)\nif hc \u003d\u003d nil {\n\treturn nil\n}\np :\u003d hc.section.proxy\nif p \u003d\u003d nil {\n\treturn nil\n}\npc :\u003d p.config\nif pc \u003d\u003d nil {\n\treturn nil\n}\n...\n```\n\nSame of `GetSSHConfig`.",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b0327d_effd2c55",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-01-02T22:33:11Z",
+      "side": 1,
+      "message": "Nit: Similar to the other comment around reducing nesting.",
       "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
