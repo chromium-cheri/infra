@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92107725_0bd1dc49",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-01-02T18:53:39Z",
+      "side": 1,
+      "message": "Seems a little weird to me to allocate the slice just to avoid a nested loop. If the goal is to reduce indentation of the per-config logic, I would make a nested function and then just call that from the nested loop. Otherwise, can you add a comment to indicate that the slice is just used for flattening the structure of the configs so it can be easily looped over?",
+      "parentUuid": "734881d8_3d39c205",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "69d881a209c76f571187f36438c6fff5d9ecb1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b0b32d6_8111a781",
         "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
         "patchSetId": 3
