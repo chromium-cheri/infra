@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81da06a6_e3482495",
+        "filename": "go/src/infra/appengine/chrome-test-health/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-02T22:38:54Z",
+      "side": 1,
+      "message": "this is unnecessary, it results in invalid YAML that \"gcloud app deploy\" doesn\u0027t like: https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8759976444179189585/overview\n\njust \n\n```\ncron:\n- ....\n- ....\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "b66dca8adda3c0f6c07240b9e19bb7182449c67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
