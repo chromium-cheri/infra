@@ -50,6 +50,24 @@
       "message": "The same properties are likely needed here too, if you want to update this.",
       "revId": "46f421ff7f55651880524c423e9047162c99ddf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf19e170_d69770e1",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1564522
+      },
+      "writtenOn": "2024-01-02T20:46:02Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ab1d3591_06c0dc93",
+      "revId": "46f421ff7f55651880524c423e9047162c99ddf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
