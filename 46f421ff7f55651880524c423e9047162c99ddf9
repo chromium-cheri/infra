@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65da093_a2a39121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-02T20:37:58Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "46f421ff7f55651880524c423e9047162c99ddf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1d3591_06c0dc93",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-02T20:37:58Z",
+      "side": 1,
+      "message": "The same properties are likely needed here too, if you want to update this.",
+      "revId": "46f421ff7f55651880524c423e9047162c99ddf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
