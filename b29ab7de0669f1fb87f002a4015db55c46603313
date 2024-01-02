@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705ba9bb_e31aa683",
+        "filename": "appengine/findit/common/net.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-02T20:00:10Z",
+      "side": 1,
+      "message": "Could you update the docstring for the removed arguments?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "b29ab7de0669f1fb87f002a4015db55c46603313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
