@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a575bc_32032f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-01-03T15:51:08Z",
+      "side": 1,
+      "message": "Hey @otabek@google.com, unit tests are passing in my environment, but checks are failing on this CL. Is it possible to do a clean revert, or do I need to revert just the .go changes and re-train the tests?\n```\njosephsussman@josephsussman11:~/repos/chromium/infra_internal/infra/go/src/infra/cros/recovery$ make trees \u0026\u0026 go clean \u0026\u0026 go build \u0026\u0026 go test\n# Generate config tree files\nRECOVERY_GENERATE_CONFIG_TREE\u003dON go test -run TestConfigTreeChanges\nPASS\nok  \tinfra/cros/recovery\t0.236s\n......\n6 total assertions\n\n\n6 total assertions\n\nPASS\nok  \tinfra/cros/recovery\t13.324s\n```",
+      "revId": "197c29cdcc870329675605fc358ce0940b0b3c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
