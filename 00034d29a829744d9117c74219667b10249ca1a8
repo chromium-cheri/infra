@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8102e47_8a82113d",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T18:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d508aaf_db991a70",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464c8ffa_39723bb8",
@@ -121,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f3b275b_b8ee9bb9",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T18:51:52Z",
+      "side": 1,
+      "message": "\u003e getDroneTarget should return the SatlabBox ID if Run.SatlabID is not set\n\nset `Run.Local` to true to get that behavior, I don\u0027t think we should change the behavior of `getDroneTarget`\n\n\u003e I was planning set Satlab ID while triggering tasks from UI \n\nWould we ever allow users to run across multiple Satlabs? I could see larger partners preferring this functionality.",
+      "parentUuid": "4e2da53f_68b922b2",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b45f03c5_55d5af9c",
         "filename": "go/src/infra/cros/satlab/common/run/run.go",
         "patchSetId": 3
@@ -156,6 +192,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90a98409_4d245db8",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T18:51:52Z",
+      "side": 1,
+      "message": "No strong opinion, it seems like it\u0027s still [generally preferred](https://go.dev/tour/flowcontrol/11)/to me is a bit more readable\n\n```\nswitch {\n\tcase c.Testplan !\u003d \"\":\n\t\t// TODO(prasadv): Move this value to proto enum\n\t\ttags[\"test-type\"] \u003d \"testplan\"\n\t\ttags[\"test-plan-id\"] \u003d strings.TrimSuffix(c.Testplan, \".json\")\n\tcase c.TestplanLocal !\u003d \"\":\n\t\ttags[\"test-type\"] \u003d \"testplan\"\n\t\ttags[\"test-plan-id\"] \u003d strings.TrimSuffix(c.TestplanLocal, \".json\")\n\tcase c.Suite !\u003d \"\":\n\t\t// TODO(prasadv): Move this value to proto enum\n\t\ttags[\"test-type\"] \u003d \"suite\"\n\t\ttags[\"label-suite\"] \u003d c.Suite\n\tcase c.Tests !\u003d nil:\n\t\t// TODO(prasadv): Move this value to proto enum\n\t\ttags[\"test-type\"] \u003d \"test\"\n}\n```",
+      "parentUuid": "9d3804d7_76097776",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f53d3747_ae1b9195",
         "filename": "go/src/infra/cros/satlab/common/run/run.go",
         "patchSetId": 3
@@ -185,6 +239,24 @@
       "side": 1,
       "message": "I was trying to make this consistent with crosfleet, as it uses label-suite tag\nsrc/infra/cmd/crosfleet/internal/run/suite.go Line 147\n\nLet me know if you still prefer changing this?",
       "parentUuid": "f53d3747_ae1b9195",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a488f1_e1e5dab1",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T18:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de337d4e_0b2a6a75",
       "revId": "00034d29a829744d9117c74219667b10249ca1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
