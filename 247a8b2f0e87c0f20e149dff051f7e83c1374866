@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b31360_5841340c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-01-03T18:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf8791a_e54c4925",
+      "range": {
+        "startLine": 440,
+        "startChar": 20,
+        "endLine": 440,
+        "endChar": 34
+      },
+      "revId": "247a8b2f0e87c0f20e149dff051f7e83c1374866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c9c10a_05be9c25",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-21T18:20:28Z",
       "side": 1,
       "message": "g.GetInvocation().GetTestArgs() to be null-safe",
+      "range": {
+        "startLine": 441,
+        "startChar": 10,
+        "endLine": 441,
+        "endChar": 28
+      },
+      "revId": "247a8b2f0e87c0f20e149dff051f7e83c1374866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3698e2_5f4cb403",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-01-03T18:48:22Z",
+      "side": 1,
+      "message": "Invocation is a method of the struct; not proto. But did `getify` the TestArgs()",
+      "parentUuid": "38c9c10a_05be9c25",
       "range": {
         "startLine": 441,
         "startChar": 10,
