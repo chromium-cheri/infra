@@ -39,6 +39,30 @@
       },
       "revId": "2c51eb86778f7898f57564b6c6b127c424a54c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3cfa08e_1241abdf",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-01-03T22:16:12Z",
+      "side": 1,
+      "message": "Updated it to use url.JoinPaths",
+      "parentUuid": "fbbdd4d8_f6f0077e",
+      "range": {
+        "startLine": 71,
+        "startChar": 48,
+        "endLine": 71,
+        "endChar": 123
+      },
+      "revId": "2c51eb86778f7898f57564b6c6b127c424a54c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
