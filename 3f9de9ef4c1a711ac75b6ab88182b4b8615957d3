@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa170a82_6756daae",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 0,
+      "message": "ditto (under `else:`).",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2461350_5d5e2696",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 0,
+      "message": "Is this not useful anymore?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e5506d_a3c2bd73",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 0,
+      "message": "Could you confirm if `make test` (and other removed arguments) not used? If not used, please also remove the examples in `help` argument definition.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4292c1_98b49619",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 0,
+      "message": "This is under `else:`. Could you confirm this should be removed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

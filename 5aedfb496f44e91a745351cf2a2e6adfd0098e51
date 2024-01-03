@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a73b76_dd150214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 1,
+      "message": "lgtm after comments are resolved",
+      "revId": "5aedfb496f44e91a745351cf2a2e6adfd0098e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c339ef_08f9932b",
+        "filename": "appengine/findit/handlers/code_coverage/serve_ci_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 1,
+      "message": "nit: add more information for clearity. e.g. `\u0027file_content type: %s\u0027 % type(file_content)`",
+      "range": {
+        "startLine": 523,
+        "startChar": 24,
+        "endLine": 523,
+        "endChar": 42
+      },
+      "revId": "5aedfb496f44e91a745351cf2a2e6adfd0098e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be2a434_04d712cf",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-03T20:58:53Z",
+      "side": 1,
+      "message": "Those looks not current if `test` argument is being removed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "5aedfb496f44e91a745351cf2a2e6adfd0098e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
