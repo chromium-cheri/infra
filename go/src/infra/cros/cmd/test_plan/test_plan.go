@@ -1,4 +1,4 @@
-// Copyright 2023 The Chromium Authors
+// Copyright 2024 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 package main
@@ -32,6 +32,7 @@ func app(authOpts auth.Options) *cli.Application {
 			subcommands.CmdHelp,
 
 			subcommands.Section("Test Planning"),
+			testplancli.CmdGenerate,
 			testplancli.CmdRelevantPlans(authOpts),
 			testplancli.CmdValidate(authOpts),
 			testplancli.CmdMigrationStatus(authOpts),
