@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fd27f8_cc544f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2024-01-03T13:12:29Z",
+      "side": 1,
+      "message": "@jeffyoon@google.com just a heads up. I had to implement the filepaths getDir function myself. This is because our supplied paths are in UNIX format and filepaths.Dir uses OS specific separators (Eg: / for unix, \\ for windows) -- therefore this lib function cannot be directly used for our use-case",
+      "revId": "1c1a8e09005402bb78c6a116ac8cc4dc29447e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
