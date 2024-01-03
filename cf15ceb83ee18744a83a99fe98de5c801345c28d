@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1b1f8d_84b11afa",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-01-03T00:22:44Z",
+      "side": 1,
+      "message": "The ip in chromeos8 is `10.128.176.xx`.",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "cf15ceb83ee18744a83a99fe98de5c801345c28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
