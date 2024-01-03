@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e234622_586d3205",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-03T21:42:03Z",
+      "side": 1,
+      "message": "please keep it private if no public access is required.\n```suggestion\nfunc readFileFromURL(ctx context.Context, sshRunner ssh.Runner, downloadTimeout time.Duration, downloadURL string) (string, error) {\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 5,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "ed7fceb789caa271b4ab09bc0ed65d03e3f199a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab76ac1_0749a756",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-03T21:42:03Z",
+      "side": 1,
+      "message": "nit: can we use linux.CurlURL like for btpeers?",
+      "range": {
+        "startLine": 309,
+        "startChar": 42,
+        "endLine": 309,
+        "endChar": 53
+      },
+      "revId": "ed7fceb789caa271b4ab09bc0ed65d03e3f199a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981925e8_a85baec3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-03T21:42:03Z",
+      "side": 1,
+      "message": "please use path.Join() \n```suggestion\n\tconst wifiRouterConfigFileDownloadURL \u003d path.Join(wifiRouterArtifactsGCSPublicURLBasePath, \"wifi_router_config_prod.json\")\n```",
+      "range": {
+        "startLine": 373,
+        "startChar": 41,
+        "endLine": 373,
+        "endChar": 114
+      },
+      "revId": "ed7fceb789caa271b4ab09bc0ed65d03e3f199a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
