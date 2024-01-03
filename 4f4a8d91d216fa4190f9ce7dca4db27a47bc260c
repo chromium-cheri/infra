@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf17f92_ed1465e3",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/tlw/clients.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-03T00:21:38Z",
+      "side": 1,
+      "message": "To follow a general pattern: if there is a non-nil error the return value is undefined. No point to return value (context) in case of error.",
+      "parentUuid": "ae3a69ee_caf47a60",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be7fe516_a8b2e335",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-02T22:05:20Z",
       "side": 1,
       "message": "Recommend using `path/filepath`.\n```suggestion\n\tDefaultSSHConfigPathOnCloudBot  \u003d filepath.Join(defaultCloudBotSSHDir, \"config\")\n\tDefaultPartnerKeyPathOnCloudBot \u003d filepath.Join(defaultCloudBotSSHDir, \"partner_testing_rsa\")\n)\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45588845_45f916a5",
+        "filename": "go/src/infra/cros/internal/env/env.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-03T00:21:38Z",
+      "side": 1,
+      "message": "Done. However, it downgrades the constants to vars.",
+      "parentUuid": "be7fe516_a8b2e335",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -115,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991cfa68_d6ce3c5f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-03T00:21:38Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. I moved the constant from ssh.go as this place is more appropriate. And yes, it is used in 1 place outside of the package.",
+      "parentUuid": "183cf271_e3e720ca",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fc6e6bd_f01554eb",
@@ -132,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2753304_0854dab8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-03T00:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc6e6bd_f01554eb",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16b0327d_effd2c55",
@@ -145,6 +229,24 @@
       "writtenOn": "2024-01-02T22:33:11Z",
       "side": 1,
       "message": "Nit: Similar to the other comment around reducing nesting.",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957c0e26_e4bafc88",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-03T00:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b0327d_effd2c55",
       "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
