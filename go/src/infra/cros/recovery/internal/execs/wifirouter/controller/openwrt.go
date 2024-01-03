@@ -36,7 +36,7 @@ const (
 
 	// openWrtArchiveBaseGCSPath is the base GCS object path for all OpenWrt
 	// image archive files.
-	openWrtArchiveBaseGCSPath = wifiRouterArtifactsGCSBasePath + "/openwrt_images/"
+	openWrtArchiveBaseGCSPath = wifiRouterArtifactsGCSObjectBasePath + "/openwrt_images/"
 
 	// openWrtArchiveFileExt is the file extension for all OpenWrt image archive
 	// files.

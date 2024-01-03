@@ -24,9 +24,17 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
-// wifiRouterArtifactsGCSBasePath is the base Google Cloud Storage path for
-// all wifi-related ChromeOS connectivity test artifact GCS objects.
-const wifiRouterArtifactsGCSBasePath = "gs://chromeos-connectivity-test-artifacts/wifi_router"
+const (
+	// wifiRouterArtifactsGCSObjectBasePath is the base Google Cloud Storage
+	// Object path for all wifi-related ChromeOS connectivity test artifact GCS
+	// objects.
+	wifiRouterArtifactsGCSObjectBasePath = "gs://chromeos-connectivity-test-artifacts/wifi_router"
+
+	// wifiRouterArtifactsGCSObjectBasePath is the base Google Cloud Storage
+	// public URL path for all wifi-related ChromeOS connectivity test artifact
+	// GCS objects.
+	wifiRouterArtifactsGCSPublicURLBasePath = "https://storage.googleapis.com/chromeos-connectivity-test-artifacts/wifi_router"
+)
 
 const (
 	// defaultPostRebootSSHDelay is the default amount of time to wait after
@@ -278,19 +286,31 @@ func ReadFileFromCacheServer(ctx context.Context, sshRunner ssh.Runner, cacheAcc
 	if err != nil {
 		return "", errors.Annotate(err, "failed to enrich download URL from cache server with tracking IDs for file path %q", srcFilePath).Err()
 	}
+	// Download and read file from cache server on router.
+	fileContents, err := ReadFileFromURL(ctx, sshRunner, downloadTimeout, downloadURL)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to download %q from cache server", downloadURL).Err()
+	}
+	return fileContents, nil
+}
 
-	// Download file from cache server to router with wget and output to stdout.
-	// Retry every second until the timeout is reached, as it make take some
-	// time for the cache server to prepare the file.
+// ReadFileFromURL downloads a file from the provided URL through
+// the router host and then returns its contents as a string. No temporary file
+// is used on the router host, as its contents are taken from the stdout of
+// wget.
+//
+// If the download fails, it will be reattempted every 1 second up until the
+// downloadTimeout is reached.
+func ReadFileFromURL(ctx context.Context, sshRunner ssh.Runner, downloadTimeout time.Duration, downloadURL string) (string, error) {
 	var lastStdout string
 	var lastHTTPErrorCode int
 	if err := retry.WithTimeout(ctx, time.Second, downloadTimeout, func() error {
 		var err error
 		lastStdout, _, lastHTTPErrorCode, err = ssh.WgetURL(ctx, sshRunner, downloadTimeout, downloadURL, "-q", "-O", "-")
 		return err
-	}, fmt.Sprintf("router host download %q from cache server", downloadURL)); err != nil {
+	}, fmt.Sprintf("router host download %q", downloadURL)); err != nil {
 		reportCacheFailedMetric(ctx, downloadURL, lastHTTPErrorCode)
-		return "", errors.Annotate(err, "failed to download %q from cache server to router with wget", downloadURL).Err()
+		return "", errors.Annotate(err, "failed to download %q from router with wget", downloadURL).Err()
 	}
 	return lastStdout, nil
 }
@@ -344,17 +364,20 @@ func reportCacheFailedMetric(ctx context.Context, sourcePath string, httpRespons
 }
 
 // fetchWifiRouterConfig downloads the production WifiRouterConfig JSON file
-// from GCS via the cache server through the router and returns its unmarshalled
+// from GCS via its public URL through the router and returns its unmarshalled
 // contents.
+//
+// Note: We use the public URL here rather than the cache to ensure we always
+// use the latest version of the config file from GCS.
 func fetchWifiRouterConfig(ctx context.Context, sshRunner ssh.Runner, cacheAccess CacheAccess, dutName string) (*labapi.WifiRouterConfig, error) {
-	const wifiRouterConfigFileGCSPath = wifiRouterArtifactsGCSBasePath + "/wifi_router_config_prod.json"
-	wifiRouterConfigJSON, err := ReadFileFromCacheServer(ctx, sshRunner, cacheAccess, dutName, 30*time.Second, wifiRouterConfigFileGCSPath)
+	const wifiRouterConfigFileDownloadURL = wifiRouterArtifactsGCSPublicURLBasePath + "/wifi_router_config_prod.json"
+	wifiRouterConfigJSON, err := ReadFileFromURL(ctx, sshRunner, 30*time.Second, wifiRouterConfigFileDownloadURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to read %q on the router through the cache server", wifiRouterConfigFileGCSPath).Err()
+		return nil, errors.Annotate(err, "failed to read %q on the router", wifiRouterConfigFileDownloadURL).Err()
 	}
 	config := &labapi.WifiRouterConfig{}
 	if err := protojson.Unmarshal([]byte(wifiRouterConfigJSON), config); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal WifiRouterConfig from %q", wifiRouterConfigFileGCSPath).Err()
+		return nil, errors.Annotate(err, "failed to unmarshal WifiRouterConfig from %q", wifiRouterConfigFileDownloadURL).Err()
 	}
 	return config, nil
 }
