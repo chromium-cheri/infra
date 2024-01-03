@@ -47,8 +47,13 @@ var targetOverrideModels = map[string]string{
 	"limozeen":   "lazor",
 	// Volteer board.
 	"lillipup": "lindar",
-	// Screebo board
+	// Rex board.
+	"rex":        "rex0", // EVT b/313364449
 	"screebo4es": "screebo4es",
+	// Nissa board.
+	"pujjo1e":      "pujjo",
+	"pujjoteen":    "pujjo",
+	"pujjoteen15w": "pujjo",
 }
 
 // targetOverrideHwidSkus holds a map of hwid that need to override its firmware target.
