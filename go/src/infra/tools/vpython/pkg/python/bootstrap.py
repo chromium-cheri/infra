@@ -38,7 +38,8 @@ if 'wheels' in os.environ:
 # correctness if .pyc can't be written to the directory anyway.
 try:
   subprocess.check_call([
-      sys.executable, ISOLATION_FLAG, '-m', 'compileall', os.environ['out']
+      sys.executable, ISOLATION_FLAG, '-m', 'compileall', '-j',
+      str(os.cpu_count() or 1), os.environ['out']
   ])
 except subprocess.CalledProcessError as e:
   print('complieall failed and ignored: {}'.format(e.returncode))
