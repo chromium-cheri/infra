@@ -15,6 +15,7 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cros/cmd/labpack/internal/site"
+	"infra/cros/internal/env"
 	"infra/cros/recovery"
 	"infra/cros/recovery/scopes"
 	"infra/cros/recovery/tlw"
@@ -55,9 +56,16 @@ func NewAccess(ctx context.Context, in *lab.LabpackInput) (context.Context, tlw.
 	params[scopes.ParamKeySwarmingTaskID] = in.SwarmingTaskId
 	params[scopes.ParamKeyBuildbucketID] = in.Bbid
 	ctx = scopes.WithParams(ctx, params)
+	partnerKeyPath := defaultPartnerKeyPathInDrone
+	if env.IsCloudBot() {
+		partnerKeyPath = env.DefaultPartnerKeyPathOnCloudBot
+	}
 	// TODO(otabek@): Replace with access to F20 services.
-	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{defaultPartnerKeyPathInDrone})
-	return ctx, access, errors.Annotate(err, "create tlw access").Err()
+	access, err := recovery.NewLocalTLWAccess(ic, csac, []string{partnerKeyPath})
+	if err != nil {
+		return nil, nil, errors.Annotate(err, "create tlw access").Err()
+	}
+	return ctx, access, nil
 }
 
 // httpClient returns an HTTP client with authentication set up.
