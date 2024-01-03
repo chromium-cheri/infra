@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c50bcd9_56e4952e",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T15:10:11Z",
+      "side": 1,
+      "message": "probably more convenient to have the tags in both places but do we need all tags on both the CTP and TR builds?",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464c8ffa_39723bb8",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T15:10:11Z",
+      "side": 1,
+      "message": "for the (current) UI logic, we never set either `Run.Local` or `Run.SatlabID`, so `getDroneTarget` will always return `\"\", nil` and this won\u0027t be useful. right now, if I use the UI to schedule a test, it will run on any DUTs on any Satlab.\n\nwe *could* update the UI to start using one of those fields (likely just setting `c.Local` to be true, so that everything would run on that box), but it is worth noting that would reduce SfP functionality",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8282540_849c1c9b",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T15:10:11Z",
+      "side": 1,
+      "message": "\u003e ST1003: var satlabId should be satlabID\n\nPlease fix.",
+      "parentUuid": "00edfced_1b7d1602",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45f03c5_55d5af9c",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T15:10:11Z",
+      "side": 1,
+      "message": "nit- Go-idiomatic to write this using `switch` statement (https://go.dev/doc/effective_go#switch)",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53d3747_ae1b9195",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-03T15:10:11Z",
+      "side": 1,
+      "message": "maybe `tags[\"suite\"]`? we dont use `label-` prefix anywhere else",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
