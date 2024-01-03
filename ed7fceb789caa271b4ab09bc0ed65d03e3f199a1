@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a495b3_60ff24d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-01-03T22:15:39Z",
+      "side": 1,
+      "message": "Done, also did this for other functions in this file.",
+      "parentUuid": "2e234622_586d3205",
+      "range": {
+        "startLine": 304,
+        "startChar": 5,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "ed7fceb789caa271b4ab09bc0ed65d03e3f199a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ab76ac1_0749a756",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f8c17a_494966ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-01-03T22:15:39Z",
+      "side": 1,
+      "message": "This is all setup to use the ssh runner that runs commands from the router. The routers do not support curl, just busybox wget. Technically that could work if we changed it to run from the repair drone, but I think it\u0027s fine to do it from the router like this.",
+      "parentUuid": "8ab76ac1_0749a756",
+      "range": {
+        "startLine": 309,
+        "startChar": 42,
+        "endLine": 309,
+        "endChar": 53
+      },
+      "revId": "ed7fceb789caa271b4ab09bc0ed65d03e3f199a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "981925e8_a85baec3",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-03T21:42:03Z",
       "side": 1,
       "message": "please use path.Join() \n```suggestion\n\tconst wifiRouterConfigFileDownloadURL \u003d path.Join(wifiRouterArtifactsGCSPublicURLBasePath, \"wifi_router_config_prod.json\")\n```",
+      "range": {
+        "startLine": 373,
+        "startChar": 41,
+        "endLine": 373,
+        "endChar": 114
+      },
+      "revId": "ed7fceb789caa271b4ab09bc0ed65d03e3f199a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cd8641_837a9b59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-01-03T22:15:39Z",
+      "side": 1,
+      "message": "Updated it to use url.JoinPath as path.Join breaks the base url (it removes a slash from the protocol).",
+      "parentUuid": "981925e8_a85baec3",
       "range": {
         "startLine": 373,
         "startChar": 41,
