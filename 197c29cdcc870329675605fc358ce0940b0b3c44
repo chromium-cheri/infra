@@ -34,6 +34,24 @@
       "parentUuid": "41a575bc_32032f2b",
       "revId": "197c29cdcc870329675605fc358ce0940b0b3c44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76768e19_ae58d393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-01-03T18:41:05Z",
+      "side": 1,
+      "message": "Looks like re-train did the trick! One last question: when is the next PARIS deploy scheduled?",
+      "parentUuid": "80c246e4_fc14b4b1",
+      "revId": "197c29cdcc870329675605fc358ce0940b0b3c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
