@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d508aaf_db991a70",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-03T18:35:39Z",
+      "side": 1,
+      "message": "Yes, I would prefer setting it in both builders to make it easier for querying results",
+      "parentUuid": "7c50bcd9_56e4952e",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "464c8ffa_39723bb8",
         "filename": "go/src/infra/cros/satlab/common/run/run.go",
         "patchSetId": 3
@@ -59,6 +77,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1fabaa_7444d4a4",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-03T18:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8282540_849c1c9b",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2da53f_68b922b2",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-03T18:35:39Z",
+      "side": 1,
+      "message": "Yes, I was planning set Satlab ID while triggering tasks from UI and more over I think getDroneTarget should return the SatlabBox ID if Run.SatlabID is not set.",
+      "parentUuid": "464c8ffa_39723bb8",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b45f03c5_55d5af9c",
@@ -78,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d3804d7_76097776",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-03T18:35:39Z",
+      "side": 1,
+      "message": "Sorry If didn\u0027t understand this correctly, but here the conditional check is for different variables.\nc.Testplan, c.Suite, c.Test, not sure if it makes sense to use switch here with different variable checks.",
+      "parentUuid": "b45f03c5_55d5af9c",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f53d3747_ae1b9195",
         "filename": "go/src/infra/cros/satlab/common/run/run.go",
         "patchSetId": 3
@@ -89,6 +167,24 @@
       "writtenOn": "2024-01-03T15:10:11Z",
       "side": 1,
       "message": "maybe `tags[\"suite\"]`? we dont use `label-` prefix anywhere else",
+      "revId": "00034d29a829744d9117c74219667b10249ca1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de337d4e_0b2a6a75",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-03T18:35:39Z",
+      "side": 1,
+      "message": "I was trying to make this consistent with crosfleet, as it uses label-suite tag\nsrc/infra/cmd/crosfleet/internal/run/suite.go Line 147\n\nLet me know if you still prefer changing this?",
+      "parentUuid": "f53d3747_ae1b9195",
       "revId": "00034d29a829744d9117c74219667b10249ca1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
