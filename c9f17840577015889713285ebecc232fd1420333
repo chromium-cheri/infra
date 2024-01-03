@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3c3880_7777f0fc",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-03T12:34:38Z",
+      "side": 1,
+      "message": "Temporary change for testing. Will be removed before submission",
+      "range": {
+        "startLine": 359,
+        "startChar": 32,
+        "endLine": 359,
+        "endChar": 38
+      },
+      "revId": "c9f17840577015889713285ebecc232fd1420333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
