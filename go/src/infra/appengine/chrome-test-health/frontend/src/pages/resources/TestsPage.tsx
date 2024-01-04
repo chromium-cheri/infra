@@ -4,13 +4,15 @@
 
 import { Box } from '@mui/material';
 import TestMetricsTable from '../../features/resources/tests/TestMetricsTable';
-import { TestMetricsContextProvider } from '../../features/resources/tests/TestMetricsContext';
+import { TestMetricsContextProvider, generateIds } from '../../features/resources/tests/TestMetricsContext';
 import TestMetricsToolbar from '../../features/resources/tests/TestMetricsToolbar';
 import TestMetricsSearchParams, {
   ASCENDING,
   DATE,
   DIRECTORY_VIEW,
   FILTER,
+  EXP_DIR,
+  EXP_TEST,
   PAGE,
   PERIOD,
   ROWS_PER_PAGE,
@@ -40,12 +42,15 @@ function TestsPage() {
       String(params.get(TIMELINE_VIEW_METRIC)) as MetricType : MetricType.AVG_CORES,
     timelineView: params.get(TIMELINE_VIEW) === 'true',
     directoryView: params.get(DIRECTORY_VIEW) === 'true',
+    expDir: params.get(EXP_DIR) || '',
+    expTest: params.get(EXP_TEST) || '',
   };
   return (
     <TestMetricsContextProvider {...props}>
       <TestMetricsToolbar/>
       <Box sx={{ margin: '10px 20px' }}>
-        <TestMetricsTable/>
+        {/* eslint-disable react/prop-types */}
+        <TestMetricsTable expandRowId={generateIds(props.expDir)}/>
       </Box>
       <TestMetricsSearchParams/>
     </TestMetricsContextProvider>
