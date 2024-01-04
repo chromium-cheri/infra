@@ -43,6 +43,11 @@ func cleanVolume() error {
 	// Shell command to clean folder contents.
 	command := []string{"sh", "-c", "rm -rf /_data/*"}
 
+	// Pull stable nginx image
+	if _, err := cli.ImagePull(context.Background(), name, types.ImagePullOptions{}); err != nil {
+		return err
+	}
+
 	// Creating a container and binding it to data folder present in default_cache.
 	resp, err := cli.ContainerCreate(context.Background(),
 		&container.Config{
