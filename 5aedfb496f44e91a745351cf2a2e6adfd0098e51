@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28af3bda_fded92cc",
+        "filename": "appengine/findit/handlers/code_coverage/serve_ci_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-04T07:56:45Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "a2c339ef_08f9932b",
+      "range": {
+        "startLine": 523,
+        "startChar": 24,
+        "endLine": 523,
+        "endChar": 42
+      },
+      "revId": "5aedfb496f44e91a745351cf2a2e6adfd0098e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be2a434_04d712cf",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-03T20:58:53Z",
       "side": 1,
       "message": "Those looks not current if `test` argument is being removed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "5aedfb496f44e91a745351cf2a2e6adfd0098e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acac0e9_6edf2b54",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-04T07:56:45Z",
+      "side": 1,
+      "message": "replaced it with pytest",
+      "parentUuid": "9be2a434_04d712cf",
       "range": {
         "startLine": 30,
         "startChar": 0,

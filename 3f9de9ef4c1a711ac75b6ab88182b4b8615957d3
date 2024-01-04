@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b204efa_32fa5ff4",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-04T07:56:45Z",
+      "side": 0,
+      "message": "yes, it is a safe change. These imports are unused",
+      "parentUuid": "fa170a82_6756daae",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2461350_5d5e2696",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-03T20:58:53Z",
       "side": 0,
       "message": "Is this not useful anymore?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d9b4f6_0d87e21c",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-04T07:56:45Z",
+      "side": 0,
+      "message": "yes, not useful",
+      "parentUuid": "c2461350_5d5e2696",
       "range": {
         "startLine": 65,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1630f094_85c63c72",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-04T07:56:45Z",
+      "side": 0,
+      "message": "fixed",
+      "parentUuid": "b5e5506d_a3c2bd73",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c4292c1_98b49619",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-03T20:58:53Z",
       "side": 0,
       "message": "This is under `else:`. Could you confirm this should be removed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "3f9de9ef4c1a711ac75b6ab88182b4b8615957d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfd6a42_7b12c460",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-04T07:56:45Z",
+      "side": 0,
+      "message": "Yes, it is a safe change. These imports are unused",
+      "parentUuid": "3c4292c1_98b49619",
       "range": {
         "startLine": 18,
         "startChar": 2,
