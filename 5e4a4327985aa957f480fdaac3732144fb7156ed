@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffad02be_06afead6",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/resources.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-04T20:33:34Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "fed250ba_4a0d7465",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "998cabe9_a926585e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02b5504_b7985f44",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-04T20:33:34Z",
+      "side": 1,
+      "message": "Updated to only use undefined | RowCell.\n\nI went for the neater approach where everything is under the interface so users know exactly which parameter they need to fill out.",
+      "parentUuid": "998cabe9_a926585e",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec4471a6_a242748f",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-12-22T01:30:34Z",
       "side": 1,
       "message": "Why append another element to the tuple? Can\u0027t the controls be contained in the first `JSX.Element` returned?",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1104a9f9_998f2acd",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-04T20:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4471a6_a242748f",
       "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c5108c_81f066b0",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-04T20:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80cc4af_7eab3661",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afac85dd_74983063",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-04T20:33:34Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "2c042139_31fa5530",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9575c07d_b1fb9d35",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-12-22T01:30:34Z",
       "side": 1,
       "message": "This is not a good idea. Just because it\u0027s loaded doesn\u0027t mean it should be expanded.",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1ea34a_cd4350d5",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/LoadTestMetrics.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-04T20:33:34Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "9575c07d_b1fb9d35",
       "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
