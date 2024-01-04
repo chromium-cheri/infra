@@ -24,6 +24,7 @@ import (
 // roVPDKeys is the list of keys from RO_VPD that should be persisted and flashed in the recovery process.
 var roVPDKeys = []string{
 	"wifi_sar",
+	"attested_device_id",
 }
 
 const (
