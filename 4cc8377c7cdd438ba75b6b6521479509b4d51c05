@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50bc2b0_7046a842",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/meta/autoupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-04T17:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f02b03af_20d2f190",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4cc8377c7cdd438ba75b6b6521479509b4d51c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42bb760c_a44a33bf",
@@ -38,6 +62,24 @@
       "writtenOn": "2024-01-04T17:32:08Z",
       "side": 1,
       "message": "what is the situation that this flag is useful?",
+      "revId": "4cc8377c7cdd438ba75b6b6521479509b4d51c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e577113_17b1247e",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/meta/autoupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-04T17:43:57Z",
+      "side": 1,
+      "message": "Nothing specific but easy to add, figure it might be useful when\n- testing a new Satlab CLI binary (one way to prevent the CLI from reverting to the `prod` version)\n- users who want more control over Satlab updates (can run `satlab upgrade` manually)\n\nNo strong opinion on this tho",
+      "parentUuid": "42bb760c_a44a33bf",
       "revId": "4cc8377c7cdd438ba75b6b6521479509b4d51c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
