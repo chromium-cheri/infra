@@ -33,6 +33,24 @@
       "message": "nit: good to print errors if the key is not present?",
       "revId": "74512c1c64d35d71c96b68eb826e89d2051c9291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a6205a_b53dea38",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2024-01-04T17:31:25Z",
+      "side": 1,
+      "message": "Yeah, this would be a nice addition I think.",
+      "parentUuid": "fdd8cc03_ac7e25a2",
+      "revId": "74512c1c64d35d71c96b68eb826e89d2051c9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
