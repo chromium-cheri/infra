@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df2e96b_09ca770e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-04T15:58:54Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "74512c1c64d35d71c96b68eb826e89d2051c9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd8cc03_ac7e25a2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-04T15:58:54Z",
+      "side": 1,
+      "message": "nit: good to print errors if the key is not present?",
+      "revId": "74512c1c64d35d71c96b68eb826e89d2051c9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
