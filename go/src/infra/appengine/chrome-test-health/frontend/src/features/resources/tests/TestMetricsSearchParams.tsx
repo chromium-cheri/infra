@@ -19,6 +19,8 @@ export const TIMELINE_VIEW = 'tl';
 export const TIMELINE_VIEW_METRIC = 'tlm';
 export const DIRECTORY_VIEW = 'dir';
 export const SORT_INDEX = 'sidx';
+export const EXP_DIR = 'expd';
+export const EXP_TEST = 'expt';
 
 export function createSearchParams(components: string[], params: Params) {
   const search = new URLSearchParams();
@@ -54,6 +56,12 @@ export function createSearchParams(components: string[], params: Params) {
   } else {
     search.delete(TIMELINE_VIEW_METRIC);
     search.delete(SORT_INDEX);
+  }
+  if (params.expDir !== '') {
+    search.set(EXP_DIR, params.expDir);
+  }
+  if (params.expTest !== '') {
+    search.set(EXP_TEST, params.expTest);
   }
   return search;
 }

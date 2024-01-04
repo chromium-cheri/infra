@@ -19,6 +19,7 @@ export interface DataTableProps {
   isLoading?: boolean,
   showPaginator?: boolean,
   paginatorProps?: PaginatorProps,
+  expandRowId?: string[],
 }
 
 export interface PaginatorProps {
@@ -34,14 +35,22 @@ export interface Row<T extends Row<T>> {
   id: string,
   isExpandable?: boolean,
   onExpand?: (row: T) => void,
+  expanded?: boolean,
   rows?: T[],
   footer?: JSX.Element,
+}
+
+export interface RowCell {
+  value: string,
+  colSpan?: number,
+  sxProps?: SxProps<Theme>,
+  addValues?: JSX.Element,
 }
 
 export interface Column {
   name: string,
   // Can return undefined to render no cell, or an optional colSpan
-  renderer: <T extends Row<any>>(column: Column, row: T) => string | [string, number] | [string, number|undefined, SxProps<Theme>] | undefined,
+  renderer: <T extends Row<any>>(column: Column, row: T) => undefined | RowCell,
   align: any,
   isSortedBy?: boolean,
   isSortAscending?: boolean,
@@ -101,7 +110,14 @@ function DataTable(props: DataTableProps) {
             {
               props.rows.length > 0 ?
               props.rows.map(
-                  (row) => <DataTableRow key={row.id} row={row} depth={0} columns={props.columns}/>,
+                  (row) =>
+                    <DataTableRow
+                      key={row.id}
+                      row={row}
+                      depth={0}
+                      columns={props.columns}
+                      expandRowId={props.expandRowId}
+                    />,
               ) : messageRow(props.columns.length, props.isLoading ? 'Loading...' : 'No data available' )
             }
           </TableBody>
