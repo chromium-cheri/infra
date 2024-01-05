@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b929ba7_ecf2c7ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-05T22:31:21Z",
+      "side": 1,
+      "message": "SGTM % a copy paste error, also + anu review from UFS owner perspective.",
+      "revId": "c83762d7e6c2fc43688baf0e3e91e5167fab283e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3504af0_31e0677d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-05T22:31:21Z",
+      "side": 1,
+      "message": "`DefaultWifi`",
+      "range": {
+        "startLine": 972,
+        "startChar": 54,
+        "endLine": 972,
+        "endChar": 68
+      },
+      "revId": "c83762d7e6c2fc43688baf0e3e91e5167fab283e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
