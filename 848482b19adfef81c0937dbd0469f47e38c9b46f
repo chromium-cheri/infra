@@ -16,6 +16,23 @@
       "message": "+Otabek, I remembered that sshpool has some issues so that PARIS doesn\u0027t use it anymore?",
       "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ffbaf8_94a72d54",
+        "filename": "go/src/infra/libs/sshpool/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:13:48Z",
+      "side": 1,
+      "message": "i think that is the same code as in crrev.com/c/5118028, please apply change here also, maybe we can share it to reduce maintenance cost of duplicate code? for example: `go/src/infra/cros/internal/sshconfig/sshconfig.go` ?",
+      "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
