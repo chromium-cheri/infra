@@ -51,6 +51,24 @@
       "parentUuid": "c0ffbaf8_94a72d54",
       "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbea325b_58bc66ba",
+        "filename": "go/src/infra/libs/sshpool/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T18:02:51Z",
+      "side": 1,
+      "message": "yes, we remove dit in paris, but TLS/provision still uses it as we did not migrated from it. Not sure if we ok to migrate from it as part of this initiative, as it can take time to do so.",
+      "parentUuid": "83cccaf9_cfbed5fa",
+      "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
