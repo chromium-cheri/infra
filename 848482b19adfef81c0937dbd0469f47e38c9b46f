@@ -87,6 +87,24 @@
       "parentUuid": "cbea325b_58bc66ba",
       "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f35a3b9_e486bcf0",
+        "filename": "go/src/infra/libs/sshpool/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-05T18:51:14Z",
+      "side": 1,
+      "message": "The goal of this CL is to extend the ssh pool functionality with Transport Layer Security (TLS) protocol. It will allow PARIS to establish connection from GCloud to DUTs located in SFO36 through reverse proxy.\nNote: please not to be confused with the deprecated ChromeOS TLS (Test Lab Services).\n\nPARIS ssh pool usage and its future are beyond the scope of this CL. The scope of this CL is to integrate the existing PARIS architecture with Cloud bots.\n\nBtw, the TLS service (and ssh pool package) was introduced by this CL: https://chromium-review.googlesource.com/c/infra/infra/+/5031409\nIIUC, it was done to capture some additional logs during provision.\nThe deprecation or refactoring of this solution is at your team\u0027s discretion.",
+      "parentUuid": "4c720a20_b311469c",
+      "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
