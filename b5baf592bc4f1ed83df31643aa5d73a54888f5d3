@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0252484e_32de014a",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-01-05T06:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508f06cc_f7fe6421",
+      "revId": "b5baf592bc4f1ed83df31643aa5d73a54888f5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbefc081_1a787d52",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-01-02T20:38:12Z",
       "side": 1,
       "message": "nit: use `GetSecretForMachineLSE`? Since both `Machine` and `MachineLSE` are valid object in UFS.",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "b5baf592bc4f1ed83df31643aa5d73a54888f5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fa2ad1_3aec3a9f",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/wifisecret/wifisecret.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-01-05T06:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbefc081_1a787d52",
       "range": {
         "startLine": 53,
         "startChar": 17,
