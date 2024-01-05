@@ -148,6 +148,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96edb483_3a06e95e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:07:41Z",
+      "side": 1,
+      "message": "can we use this functionality from shared lib which will be shared with sshpool? https://chromium-review.googlesource.com/c/infra/infra/+/5142722/2/go/src/infra/libs/sshpool/config.go\n\n(they both in the same repository)",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "183cf271_e3e720ca",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
         "patchSetId": 20
