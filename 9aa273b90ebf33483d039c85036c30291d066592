@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022c25f2_3291c258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "LGTM % comments.\n\nalso i remove partner key and i hope it will simplify code even more during rebase.",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffaf868b_85e5f216",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "please add note that `The timeout specified to established connection only. That is not an execution timeout.`\n\n(based on history of often question of timeout)",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b712502_88c5de05",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "nit: do we need keep it public? do we create it outside the package?",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54b502e_66d19813",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "q: is it logic to keep first dded asterisks config as a last item? if so please add it as details of the method.",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 42
+      },
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0fd7b3_9bb4a15d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "please, keep it private if not used outside of package.\n\nif only used for testing, please specify it or move to test file.",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85e08f4_13d49a3d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "please, keep it private if not used outside of package.\n\nif only used for testing, please specify it or move to test file.",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95473752_a66adb2f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T02:04:36Z",
+      "side": 1,
+      "message": "please, keep it private if not used outside of package.",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
