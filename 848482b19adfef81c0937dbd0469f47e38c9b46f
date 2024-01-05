@@ -141,6 +141,24 @@
       "parentUuid": "8e76d572_04ac28a4",
       "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cdde2b_2fdd3ac7",
+        "filename": "go/src/infra/libs/sshpool/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-05T19:03:30Z",
+      "side": 1,
+      "message": "btw the thread started from making config files shareable for paris and TLS if possible to reduce duplicates if possible, as if we find issue it will requires double fix for that.",
+      "parentUuid": "4dc36098_df2c9131",
+      "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
