@@ -159,6 +159,24 @@
       "parentUuid": "4dc36098_df2c9131",
       "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc734a2_a5622c24",
+        "filename": "go/src/infra/libs/sshpool/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-05T19:25:19Z",
+      "side": 1,
+      "message": "To clarify, ssh pool is used by TLS server. PARIS runs TLS server.\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cros/recovery/internal/tls/tls.go#34\nWithout updating ssh pool, this functionality will be broken.\n\nI will address all other questions on Monday, since I\u0027m OOO today.",
+      "parentUuid": "72cdde2b_2fdd3ac7",
+      "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
