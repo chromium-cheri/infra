@@ -22,7 +22,6 @@ WIN_ENABLED_PACKAGES = [
   'infra/libs/gitiles',
   'infra/libs/process_invocation',
   'infra/libs/service_utils',
-  'infra/libs/state_machine',
 
   'packages/infra_libs/infra_libs/infra_types',
   'packages/infra_libs/infra_libs/logs',
