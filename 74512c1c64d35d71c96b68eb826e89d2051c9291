@@ -51,6 +51,24 @@
       "parentUuid": "fdd8cc03_ac7e25a2",
       "revId": "74512c1c64d35d71c96b68eb826e89d2051c9291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b58de48_54541116",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1400492
+      },
+      "writtenOn": "2024-01-05T08:47:49Z",
+      "side": 1,
+      "message": "Made the logging informational because attested_device_id isn\u0027t always present.",
+      "parentUuid": "68a6205a_b53dea38",
+      "revId": "74512c1c64d35d71c96b68eb826e89d2051c9291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
