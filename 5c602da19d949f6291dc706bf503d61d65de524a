@@ -16,6 +16,24 @@
       "message": "What happens to he unimplemented endpoint? Is there a generic error?",
       "revId": "5c602da19d949f6291dc706bf503d61d65de524a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8d0362_f4c385c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-01-05T00:14:47Z",
+      "side": 1,
+      "message": "It returns the unimplemented error, e.g.\n\n    func (*UnimplementedFleetServer) CreateDrac(context.Context, *CreateDracRequest) (*models.Drac, error) {\n\treturn nil, status1.Errorf(codes.Unimplemented, \"method CreateDrac not implemented\")\n    }",
+      "parentUuid": "da265e12_ad3d7c1e",
+      "revId": "5c602da19d949f6291dc706bf503d61d65de524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
