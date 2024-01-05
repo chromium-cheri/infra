@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e847913e_24cf5b02",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-01-05T21:49:26Z",
+      "side": 1,
+      "message": "I\u0027m afraid this would be too conservative given that the build timeout is 10hr. Looking at [past build](https://screenshot.googleplex.com/6rBCy2A7J7Kc7Du), some of the steps are taking ~30min and we have in total 1821 repos to update. Assuming each repo take 10min on average, that would take ~19hrs for the build to complete. I guess we can start with this and see if we need to adjust timeout or concurrency number accordingly since the builder seems to be pretty broken now.",
+      "revId": "980d9bf8989de5dafaa8ba192abeb4018385a4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
