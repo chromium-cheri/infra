@@ -69,6 +69,24 @@
       "parentUuid": "83cccaf9_cfbed5fa",
       "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c720a20_b311469c",
+        "filename": "go/src/infra/libs/sshpool/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-01-05T18:19:01Z",
+      "side": 1,
+      "message": "Probably a question to Sergey, could we use this opportunity to avoid using sshpool for new initiatives, or we want to refactor them in the future? given sshpool causes some connection issues before.",
+      "parentUuid": "cbea325b_58bc66ba",
+      "revId": "848482b19adfef81c0937dbd0469f47e38c9b46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
