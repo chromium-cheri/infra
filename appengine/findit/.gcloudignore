@@ -12,7 +12,6 @@
 ^(.*/)?#.*#$
 .*_test\.py
 tests\.py
-^(.*/)?\..*$
 .*\.md
 ^(.*/)?README
 ._gae_py*
@@ -24,6 +23,5 @@ package-lock.json
 .expect_tests.cfg
 .expect_tests_pretest.py
 node_modules/
-third_party/
 local_libs/
 lib/

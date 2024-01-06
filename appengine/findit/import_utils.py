@@ -10,14 +10,19 @@ import sys
 
 def FixImports():
   """Adds third_party packages to their respective package namespaces."""
-  _AddFirstPartyToPath()
   _AddPipelinesToPath()
   _ImportProtocolBuffer()
+  _AddFirstPartyToPath()
+  _AddThirdPartyToPath()
 
 
 def _AddFirstPartyToPath():
   """Adds first_party/ to sys.path."""
   sys.path.append(_FirstPartyDir())
+
+def _AddThirdPartyToPath():
+  """Adds first_party/ to sys.path."""
+  sys.path.append(_ThirdPartyDir())
 
 
 def _AddPipelinesToPath():
