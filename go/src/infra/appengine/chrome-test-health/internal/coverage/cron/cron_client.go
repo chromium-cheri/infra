@@ -63,44 +63,71 @@ func NewClient(ctx context.Context, finditCloudProject string, chromeTestHealthC
 	return &c, nil
 }
 
-// UpdatePresubmitData fetches presubmit data for the last 24 hours, processes
-// it and stores it to the datastore
+// UpdatePresubmitData fetches presubmit data since the last updated timestamp
+// for the next 30 days or the current time whichever is earlier.
 func (c *CronClient) UpdatePresubmitData(ctx context.Context) error {
-	presubmitData, err := c.getPresubmitReportsOneDay(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "Error fetching Presubmit Reports")
-		return err
-	}
-	patchsetMap := c.getMaxPatchsetToChangeMap(presubmitData)
+	startTime := c.getLatestCQDataTimestamp(ctx)
+	endTime := startTime.Add(time.Hour * 24 * 30)
 
-	for _, data := range presubmitData {
-		allTestsData := c.splitSinglePresubmitData(&data, patchsetMap, false)
-		err := c.createCqSummaryData(ctx, data.UpdateTimestamp, data.Change, data.Patchset, false, allTestsData)
+	for startTime.Before(endTime) {
+		// At a time we need to limit the number of records fetched, otherwise
+		// we get a memory limit exceeded error. A 1 hour interval fits comfortably
+		// for this data fetch.
+		presubmitData, err := c.getPresubmitReports(ctx, startTime, startTime.Add(time.Hour*1))
 		if err != nil {
-			logging.Errorf(ctx, "Error storing CQ Cov data for this Presubmit Report: %s", err)
+			logging.Errorf(ctx, "Error fetching Presubmit Reports")
 			return err
 		}
 
-		unitTestsData := c.splitSinglePresubmitData(&data, patchsetMap, true)
-		err = c.createCqSummaryData(ctx, data.UpdateTimestamp, data.Change, data.Patchset, true, unitTestsData)
-		if err != nil {
-			logging.Errorf(ctx, "Error storing CQ Cov data for this Presubmit Report: %s", err)
-			return err
+		patchsetMap := c.getMaxPatchsetToChangeMap(presubmitData)
+
+		for _, data := range presubmitData {
+			allTestsData := c.splitSinglePresubmitData(&data, patchsetMap, false)
+			err := c.createCqSummaryData(ctx, data.UpdateTimestamp, data.Change, data.Patchset, false, allTestsData)
+			if err != nil {
+				logging.Errorf(ctx, "Error storing CQ Cov data for this Presubmit Report: %s", err)
+				return err
+			}
+
+			unitTestsData := c.splitSinglePresubmitData(&data, patchsetMap, true)
+			err = c.createCqSummaryData(ctx, data.UpdateTimestamp, data.Change, data.Patchset, true, unitTestsData)
+			if err != nil {
+				logging.Errorf(ctx, "Error storing CQ Cov data for this Presubmit Report: %s", err)
+				return err
+			}
 		}
+		startTime = startTime.Add(time.Hour * 1)
 	}
 
 	return nil
 }
 
-// getPresubmitReportsOneDay gets the Presubmit Coverage Reports from the
-// datastore for the last 24 hours
-func (c *CronClient) getPresubmitReportsOneDay(
-	ctx context.Context,
-) ([]entities.PresubmitCoverageData, error) {
+// getLatestCQDataTimestamp returns the timestamp of the latest processed presubmit
+// data. This is required to know what time to start fetching the next set
+// of records from.
+func (c *CronClient) getLatestCQDataTimestamp(ctx context.Context) time.Time {
+	records := []entities.CQSummaryCoverageData{}
+	queryFilters := []datastorage.QueryFilter{}
+
+	c.coverageV2DsClient.Query(ctx, &records, "CQSummaryCoverageData", queryFilters, "-timestamp", 1)
+
+	// This case should only happen the first time which is when we want the latest
+	// timestamp to be an year back
+	if len(records) == 0 {
+		return time.Now().Add(-time.Hour * 24 * 365)
+	}
+
+	return records[0].Timestamp
+}
+
+// getPresubmitReports gets the Presubmit Coverage Reports inside the
+// provided time range
+func (c *CronClient) getPresubmitReports(ctx context.Context, startTime time.Time, endTime time.Time) ([]entities.PresubmitCoverageData, error) {
 	records := []entities.PresubmitCoverageData{}
 	queryFilters := []datastorage.QueryFilter{
 		{Field: "cl_patchset.server_host", Operator: "=", Value: chromiumHost},
-		{Field: "update_timestamp", Operator: ">", Value: time.Now().Add(-time.Hour * 24)},
+		{Field: "update_timestamp", Operator: ">", Value: startTime},
+		{Field: "update_timestamp", Operator: "<", Value: endTime},
 	}
 
 	if err := c.coverageV1DsClient.Query(

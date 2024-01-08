@@ -86,6 +86,42 @@ func getMockPresubmitData() []*entities.PresubmitCoverageData {
 	}
 }
 
+func getMockCQData() []*entities.CQSummaryCoverageData {
+	t := time.Now()
+	return []*entities.CQSummaryCoverageData{
+		{
+			Timestamp:         t.Add(-time.Hour * 4),
+			Change:            123,
+			Patchset:          1,
+			IsUnitTest:        false,
+			Path:              "//",
+			DataType:          "dirs",
+			FilesCovered:      10,
+			TotalFilesChanged: 20,
+		},
+		{
+			Timestamp:         t.Add(-time.Hour * 8),
+			Change:            1234,
+			Patchset:          1,
+			IsUnitTest:        false,
+			Path:              "//",
+			DataType:          "dirs",
+			FilesCovered:      10,
+			TotalFilesChanged: 20,
+		},
+		{
+			Timestamp:         t.Add(-time.Hour * 7),
+			Change:            1235,
+			Patchset:          1,
+			IsUnitTest:        false,
+			Path:              "//",
+			DataType:          "dirs",
+			FilesCovered:      10,
+			TotalFilesChanged: 20,
+		},
+	}
+}
+
 func TestUpdatePresubmitData(t *testing.T) {
 	t.Parallel()
 	client := CronClient{}
@@ -206,12 +242,12 @@ func TestUpdatePresubmitData(t *testing.T) {
 	})
 }
 
-func TestGetPresubmitReportsForLastYear(t *testing.T) {
+func TestGetPresubmitReports(t *testing.T) {
 	t.Parallel()
 	client := CronClient{}
 	ctx := context.Background()
 
-	Convey("Should return presubmit data for last day", t, func() {
+	Convey("Should return presubmit data for the interval", t, func() {
 		reports := getMockPresubmitData()
 		mockDataClient := mocks.NewIDataClient(t)
 		mockDataClient.On(
@@ -226,12 +262,15 @@ func TestGetPresubmitReportsForLastYear(t *testing.T) {
 			func(c context.Context, result interface{}, dataType string, queryFilters []datastorage.QueryFilter, order interface{}, limit int, options ...interface{}) error {
 				for _, rep := range reports {
 					matchesHost := queryFilters[0].Value == rep.ServerHost
-					t := queryFilters[1].Value.(time.Time)
-					matchesTime := t.Before(rep.UpdateTimestamp)
-					if matchesHost && matchesTime {
+					startTime := queryFilters[1].Value.(time.Time)
+					matchesStartTime := startTime.Before(rep.UpdateTimestamp)
+
+					endTime := queryFilters[2].Value.(time.Time)
+					matchesEndTime := endTime.After(rep.UpdateTimestamp)
+
+					if matchesHost && matchesStartTime && matchesEndTime {
 						res := reflect.ValueOf(result).Elem()
 						res.Set(reflect.Append(res, reflect.ValueOf(rep).Elem()))
-						return nil
 					}
 				}
 				return nil
@@ -239,11 +278,12 @@ func TestGetPresubmitReportsForLastYear(t *testing.T) {
 		)
 		client.coverageV1DsClient = mockDataClient
 
-		data, err := client.getPresubmitReportsOneDay(ctx)
+		data, err := client.getPresubmitReports(ctx, time.Now().Add(-time.Hour*50), time.Now())
 		So(err, ShouldBeNil)
-		So(data, ShouldHaveLength, 1)
+		So(data, ShouldHaveLength, 2)
 		expectedData := []entities.PresubmitCoverageData{
 			*reports[0],
+			*reports[1],
 		}
 		So(data, ShouldResemble, expectedData)
 	})
@@ -265,7 +305,7 @@ func TestGetPresubmitReportsForLastYear(t *testing.T) {
 		)
 		client.coverageV1DsClient = mockDataClient
 
-		reports, err := client.getPresubmitReportsOneDay(ctx)
+		reports, err := client.getPresubmitReports(ctx, time.Now().Add(-time.Hour*25), time.Now())
 		So(err, ShouldNotBeNil)
 		So(err, ShouldResemble, coverage.ErrInternalServerError)
 		So(reports, ShouldBeNil)
@@ -348,6 +388,70 @@ func TestGetDir(t *testing.T) {
 		Convey("For root path", func() {
 			parent := getDir("//")
 			So(parent, ShouldEqual, "//")
+		})
+	})
+}
+
+func TestGetLatestCQDataTimestamp(t *testing.T) {
+	t.Parallel()
+	client := CronClient{}
+	ctx := context.Background()
+
+	Convey("Should return the latest timestamp", t, func() {
+		Convey("When no record is present", func() {
+			mockDataClient := mocks.NewIDataClient(t)
+			mockDataClient.On(
+				"Query",
+				mock.AnythingOfType("backgroundCtx"),
+				mock.Anything,
+				"CQSummaryCoverageData",
+				mock.Anything,
+				mock.Anything,
+				mock.Anything,
+			).Return(
+				func(c context.Context, result interface{}, dataType string, queryFilters []datastorage.QueryFilter, order interface{}, limit int, options ...interface{}) error {
+					return nil
+				},
+			)
+			client.coverageV2DsClient = mockDataClient
+			resultTime := client.getLatestCQDataTimestamp(ctx)
+			timeFormat := "2006-01-02 15:04"
+			want := time.Now().Add(-time.Hour * 24 * 365).Format(timeFormat)
+			have := resultTime.Format(timeFormat)
+
+			So(want, ShouldEqual, have)
+		})
+
+		Convey("When at least 1 record is present", func() {
+			cqData := getMockCQData()
+			mockDataClient := mocks.NewIDataClient(t)
+			mockDataClient.On(
+				"Query",
+				mock.AnythingOfType("backgroundCtx"),
+				mock.Anything,
+				"CQSummaryCoverageData",
+				mock.Anything,
+				mock.Anything,
+				mock.Anything,
+			).Return(
+				func(c context.Context, result interface{}, dataType string, queryFilters []datastorage.QueryFilter, order interface{}, limit int, options ...interface{}) error {
+					t := time.Now().Add(-time.Hour * 30)
+					var rec entities.CQSummaryCoverageData
+					for _, data := range cqData {
+						if data.Timestamp.After(t) {
+							t = data.Timestamp
+							rec = *data
+						}
+					}
+					res := reflect.ValueOf(result).Elem()
+					res.Set(reflect.Append(res, reflect.ValueOf(rec)))
+
+					return nil
+				},
+			)
+			client.coverageV2DsClient = mockDataClient
+			resultTime := client.getLatestCQDataTimestamp(ctx)
+			So(resultTime, ShouldEqual, cqData[0].Timestamp)
 		})
 	})
 }
