@@ -51,6 +51,24 @@
       "parentUuid": "66442fbf_d7d294a4",
       "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fff2554_4bfe59a2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1330845
+      },
+      "writtenOn": "2024-01-08T23:53:27Z",
+      "side": 1,
+      "message": "For devices prior to the rename, the name `whitelabel_tag` must still be supported as the section is RO, and not modifiable on already-shipped devices.\n\n`cros_config` will check for both entries in VPD and treats them equivalently.",
+      "parentUuid": "aeef9e58_319e0024",
+      "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
