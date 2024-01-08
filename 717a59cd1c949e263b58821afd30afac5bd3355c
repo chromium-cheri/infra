@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9066bfab_b59416c8",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2024-01-08T15:41:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95c4b7f4_35b3888d",
+      "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a35eb1c6_fdfda89d",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "The idea is to check the `StepKey` in the fields, If it passes failed, it will return a nil (empty map in Golang). If it passes successfully, it will return some data.",
       "parentUuid": "a35eb1c6_fdfda89d",
+      "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16700bb_07a7258c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2024-01-08T15:41:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a19dac70_299690a6",
       "revId": "717a59cd1c949e263b58821afd30afac5bd3355c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
