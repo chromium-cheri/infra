@@ -70,6 +70,9 @@ func NonAtomicBatchUpdateDefaultWifis(ctx context.Context, wifis []*ufspb.Defaul
 
 func nonAtomicBatchCreateOrUpdateDefaultWifis(ctx context.Context, wifis []*ufspb.DefaultWifi, update bool) ([]*ufspb.DefaultWifi, error) {
 	wifiProtos := make([]proto.Message, len(wifis))
+	for i, w := range wifis {
+		wifiProtos[i] = w
+	}
 	if _, err := ufsds.PutAll(ctx, wifiProtos, newDefaultWifiEntry, update); err != nil {
 		return nil, err
 	}
