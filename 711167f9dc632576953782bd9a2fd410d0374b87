@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c2b497_7414b62a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/defaultwifi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-08T22:08:26Z",
+      "side": 1,
+      "message": "Please add unit tests for this",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "revId": "711167f9dc632576953782bd9a2fd410d0374b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
