@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5202eb09_e1befc93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330845
+      },
+      "writtenOn": "2024-01-08T23:38:02Z",
+      "side": 1,
+      "message": "IMO, we should be preserving the entirety of `RO_VPD, as it\u0027s meant to be RO and not modified from the original factory values.",
+      "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66442fbf_d7d294a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1330845
+      },
+      "writtenOn": "2024-01-08T23:38:02Z",
+      "side": 1,
+      "message": "Also add `whitelabel_tag` and `custom_label_tag`, which are also used by newer devices to identify the device.\n\n```suggestion\n\t\"customization_id\",\n\t\"whitelabel_tag\",\n\t\"custom_label_tag\",\n```",
+      "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
