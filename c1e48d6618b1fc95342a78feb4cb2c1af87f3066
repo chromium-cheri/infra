@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d00b26a_f51fcf34",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-08T18:21:14Z",
+      "side": 1,
+      "message": "```suggestion\n    bad_packages: List[Package] \u003d []\n```",
+      "revId": "c1e48d6618b1fc95342a78feb4cb2c1af87f3066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359b2d76_2224660a",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-08T18:21:14Z",
+      "side": 1,
+      "message": "Consider moving this outside the `if`, just in case some future dev makes another way for the loop to continue",
+      "revId": "c1e48d6618b1fc95342a78feb4cb2c1af87f3066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
