@@ -33,6 +33,24 @@
       "message": "Consider moving this outside the `if`, just in case some future dev makes another way for the loop to continue",
       "revId": "c1e48d6618b1fc95342a78feb4cb2c1af87f3066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b6d718_57c2840e",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-01-08T18:29:07Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "359b2d76_2224660a",
+      "revId": "c1e48d6618b1fc95342a78feb4cb2c1af87f3066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
