@@ -21,7 +21,6 @@ import (
 	"github.com/hashicorp/go-version"
 	"go.chromium.org/luci/common/logging"
 
-	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"infra/cmd/shivas/utils"
 	"infra/cros/dutstate"
 	"infra/cros/satlab/common/asset"
@@ -45,6 +44,8 @@ import (
 	"infra/cros/satlab/satlabrpcserver/services/dut_services"
 	u "infra/cros/satlab/satlabrpcserver/utils"
 	"infra/cros/satlab/satlabrpcserver/utils/constants"
+
+	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
