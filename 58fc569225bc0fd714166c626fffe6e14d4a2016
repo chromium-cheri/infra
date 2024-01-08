@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50242c02_d489a822",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-08T20:23:33Z",
+      "side": 0,
+      "message": "I manually triggers a try job here, seems to be working fine https://ci.chromium.org/ui/p/infra/builders/try/luci-go-try-frontend-jammy/b8759439356581651633/overview",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 38
+      },
+      "revId": "58fc569225bc0fd714166c626fffe6e14d4a2016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
