@@ -87,6 +87,24 @@
       "parentUuid": "5fff2554_4bfe59a2",
       "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e70354d_8311c9c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1330845
+      },
+      "writtenOn": "2024-01-08T23:56:44Z",
+      "side": 1,
+      "message": "If it\u0027s in `RW_VPD`, it will do nothing.  `cros_config` only uses `RO_VPD`.",
+      "parentUuid": "a197a7a9_b2b0fdc2",
+      "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
