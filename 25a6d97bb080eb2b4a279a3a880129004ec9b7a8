@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752d7eb1_8b2d02ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-08T23:17:39Z",
+      "side": 1,
+      "message": "When I run this on Brya release R117-15544.0.0 I get some missing debug ids, but it\u0027s fairly limited\n\n```\n2024/01/08 15:15:13.339054 Couldn\u0027t determine debugId for crosint\n2024/01/08 15:15:18.956997 Couldn\u0027t determine debugId for get_device_info\n2024/01/08 15:15:18.967851 Couldn\u0027t determine debugId for harvest\n2024/01/08 15:15:18.971324 Couldn\u0027t determine debugId for hardware_probe\n2024/01/08 15:15:18.973617 Couldn\u0027t determine debugId for merge\n2024/01/08 15:15:18.976280 Couldn\u0027t determine debugId for ffmpeg_md5sum\n2024/01/08 15:15:18.988533 Couldn\u0027t determine debugId for analyze\n2024/01/08 15:15:18.990776 Couldn\u0027t determine debugId for pass\n2024/01/08 15:15:18.999580 Couldn\u0027t determine debugId for trace_replay\n2024/01/08 15:15:19.003187 Couldn\u0027t determine debugId for validate\n2024/01/08 15:15:19.011669 Couldn\u0027t determine debugId for profile\n2024/01/08 15:15:19.054576 Couldn\u0027t determine debugId for d8\n2024/01/08 15:15:21.260353 Couldn\u0027t determine debugId for cros\n2024/01/08 15:15:21.680132 Couldn\u0027t determine debugId for local_test_runner\n2024/01/08 15:15:22.708370 Couldn\u0027t determine debugId for go-generate-chromeos-dbus-bindings\n2024/01/08 15:15:22.963813 Couldn\u0027t determine debugId for wpr\n2024/01/08 15:15:23.394294 Couldn\u0027t determine debugId for go-md2man\n2024/01/08 15:15:23.496270 Couldn\u0027t determine debugId for goldctl\n2024/01/08 15:15:23.510967 Couldn\u0027t determine debugId for test_scanner_capabilities\n2024/01/08 15:15:23.765323 Couldn\u0027t determine debugId for test_scan_source\n2024/01/08 15:15:24.705736 Couldn\u0027t determine debugId for u-boot\n2024/01/08 15:15:26.136697 Couldn\u0027t determine debugId for libglapi.so.0\n2024/01/08 15:15:26.137175 Couldn\u0027t determine debugId for libdrm.so\n2024/01/08 15:15:26.137677 Couldn\u0027t determine debugId for libGLESv2_mesa.so\n2024/01/08 15:15:26.138008 Couldn\u0027t determine debugId for libGLESv1_CM_mesa.so\n2024/01/08 15:15:26.139741 Couldn\u0027t determine debugId for libEGL_mesa.so\n2024/01/08 15:15:26.164368 Couldn\u0027t determine debugId for vulkan.cheets.so\n2024/01/08 15:15:26.244248 Couldn\u0027t determine debugId for libglapi.so.0\n2024/01/08 15:15:26.244705 Couldn\u0027t determine debugId for libdrm.so\n2024/01/08 15:15:26.245074 Couldn\u0027t determine debugId for libGLESv2_mesa.so\n2024/01/08 15:15:26.245354 Couldn\u0027t determine debugId for libGLESv1_CM_mesa.so\n2024/01/08 15:15:26.246631 Couldn\u0027t determine debugId for libEGL_mesa.so\n2024/01/08 15:15:26.265732 Couldn\u0027t determine debugId for vulkan.cheets.so\n```\n\nThey look like arcvm or go binaries that aren\u0027t getting picked up. If we add a build-id to the arcvm binaries I suspect we\u0027ll be fine.",
+      "revId": "25a6d97bb080eb2b4a279a3a880129004ec9b7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
