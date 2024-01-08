@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121ad6fb_6b7763ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-08T23:34:03Z",
+      "side": 1,
+      "message": "This was blocked on moving builders to Ubuntu Jammy, which was done in \nhttps://chromium.googlesource.com/infra/infra/+/2aa8e9e5d6c2ce55b5c07a1e9f27ec2c4a9308db\nhttps://chromium.googlesource.com/infra/infra/+/7b471e2c6b282eb8fc8e0db174d853b47a2cc8bd",
+      "revId": "186be5d5b46ac7935cfbd067a4a1b0c46b8bdb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
