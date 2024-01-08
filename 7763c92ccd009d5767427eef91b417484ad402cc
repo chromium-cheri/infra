@@ -33,6 +33,24 @@
       "message": "Also add `whitelabel_tag` and `custom_label_tag`, which are also used by newer devices to identify the device.\n\n```suggestion\n\t\"customization_id\",\n\t\"whitelabel_tag\",\n\t\"custom_label_tag\",\n```",
       "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeef9e58_319e0024",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-08T23:51:03Z",
+      "side": 1,
+      "message": "that seem works agains http://b/300666483#comment9 to remove whitelabel_tag, is there some difference in the models?",
+      "parentUuid": "66442fbf_d7d294a4",
+      "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
