@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af978eaa_4cb25195",
+        "filename": "go/src/infra/unifiedfleet/app/controller/defaultwifi_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-09T18:54:17Z",
+      "side": 1,
+      "message": "Add a test case for field mask update and failure\n\n+ AI suggestion\n```suggestion\n\n\t\t\tConvey(\"Update DefaultWifi for existing DefaultWifi with field mask - happy path\", func() {\n\t\t\t\tw3 :\u003d \u0026ufspb.DefaultWifi{\n\t\t\t\t\tName: \"zone_sfo36_os\",\n\t\t\t\t\tWifiSecret: \u0026ufspb.Secret{\n\t\t\t\t\t\tProjectId:  \"p1\",\n\t\t\t\t\t\tSecretName: \"s3\",\n\t\t\t\t\t}}\n\t\t\t\tresp, err :\u003d UpdateDefaultWifi(ctx, w3, \u0026ufspb.FieldMask{Paths: []string{\"name\", \"wifi_secret.secret_name\"}})\n\t\t\t\tSo(resp, ShouldNotBeNil)\n\t\t\t\tSo(resp, ShouldResembleProto, w3)\n\t\t\t\tchanges, err :\u003d history.QueryChangesByPropertyName(ctx, \"name\", \"defaultwifis/zone_sfo36_os\")\n\t\t\t\tSo(err, ShouldBeNil)\n\t\t\t\tSo(changes, ShouldHaveLength, 3)\n\t\t\t\tSo(changes[2].GetEventLabel(), ShouldEqual, \"defaultwifi.secret.secret_name\")\n\t\t\t\tSo(changes[2].GetOldValue(), ShouldEqual, \"s2\")\n\t\t\t\tSo(changes[2].GetNewValue(), ShouldEqual, \"s3\")\n\t\t\t})\n\n\t\t\tConvey(\"Update DefaultWifi for existing DefaultWifi with field mask - failure\", func() {\n\t\t\t\tw4 :\u003d \u0026ufspb.DefaultWifi{\n\t\t\t\t\tName: \"zone_sfo36_os\",\n\t\t\t\t\tWifiSecret: \u0026ufspb.Secret{\n\t\t\t\t\t\tProjectId:  \"p1\",\n\t\t\t\t\t\tSecretName: \"s4\",\n\t\t\t\t\t}}\n\t\t\t\tresp, err :\u003d UpdateDefaultWifi(ctx, w4, \u0026ufspb.FieldMask{Paths: []string{\"name\", \"wifi_secret.project_id\"}})\n\t\t\t\tSo(resp, ShouldBeNil)\n\t\t\t\tSo(err, ShouldNotBeNil)\n\t\t\t\tSo(err.Error(), ShouldContainSubstring, \"cannot update wifi_secret.project_id\")\n\n\t\t\t\tchanges, err :\u003d history.QueryChangesByPropertyName(ctx, \"name\", \"defaultwifis/zone_sfo36_os\")\n\t\t\t\tSo(err, ShouldBeNil)\n\t\t\t\tSo(changes, ShouldHaveLength, 2)\n\t\t\t})\n\t\t})\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 4
+      },
+      "revId": "a957732729dcc52a0e568fa174f309f43a075b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
