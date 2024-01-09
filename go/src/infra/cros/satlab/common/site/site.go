@@ -148,6 +148,22 @@ The following the are steps this script executes:
 --------------------------------------------------------------------------------
 `
 
+// Swarming task tags used to get task details.
+const (
+	BuildBucketIdTag = "buildbucket_build_id"
+	BuilderTag = "builder"
+	DisplayNameTag = "displayName"
+	DutNameTag = "dut_name"
+	ParentBuildBucketIdTag = "parent_buildbucket_id"
+	LabelPoolTag = "label-pool"
+	LabelSuiteTag = "label-suite"
+	SatlabIdTag = "satlab-id"
+	Suite = "suite"
+	TestPlan = "testplan"
+	TestPlanIdTag = "test-plan-id"
+	TestTypeTag = "test-type"
+)
+
 // CommonFlags controls some commonly-used CLI flags.
 type CommonFlags struct {
 	Verbose  bool
