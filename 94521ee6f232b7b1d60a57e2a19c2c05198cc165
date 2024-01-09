@@ -16,6 +16,24 @@
       "message": "Any test for this?",
       "revId": "94521ee6f232b7b1d60a57e2a19c2c05198cc165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89954233_d2a889f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-01-09T23:01:20Z",
+      "side": 1,
+      "message": "Unfortunately, there is no existing unit test for the data validation for me to easily extend. \n\nI can try to add some unit tests to validate the whole contract proto in a separate CL later on so that this CL can just focus on the new info population.",
+      "parentUuid": "a4917132_0885cd79",
+      "revId": "94521ee6f232b7b1d60a57e2a19c2c05198cc165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
