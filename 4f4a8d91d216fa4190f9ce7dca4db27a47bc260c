@@ -163,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8431de4e_21d4fc2c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:41:43Z",
+      "side": 1,
+      "message": "Since the sshpool package is going to be deprecated, I don\u0027t want to import any files from there. Such change will definitely require additional and quite large refactoring. For example, ssh pool accepts an existing ssh.Config\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cros/cmd/fleet-tlw/tlw.go#70\nwhile PARIS ssh client creates ssh.Config\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go#28\n\nIf we want to unify both packages, it should be done as a separate CL. It would include a significant number of changes here and there including \nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cros/cmd/fleet-tlw/wellknown_ssh_key.go\nand \nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cros/recovery/internal/localtlw/ssh/keys.go\nas the packages use RSA keys defined in different places.",
+      "parentUuid": "96edb483_3a06e95e",
+      "revId": "4f4a8d91d216fa4190f9ce7dca4db27a47bc260c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "183cf271_e3e720ca",
