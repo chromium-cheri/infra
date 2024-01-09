@@ -16,6 +16,23 @@
       "message": "Is serial the only thing we need to store? Also prefer not to do fields inline, so \n```\nmessage Dolos { \n    string serial \u003d 1;\n}\n```\nwould be better.",
       "revId": "798897e335b6b2943bee8c4bed17681ae86a3fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d19573_ccdaab16",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-01-09T01:35:57Z",
+      "side": 1,
+      "message": "we need firmware version also - lets not use channel - and just do a version number string.",
+      "revId": "798897e335b6b2943bee8c4bed17681ae86a3fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
