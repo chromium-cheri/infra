@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15e4c30_f5a5af57",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-09T01:17:42Z",
+      "side": 1,
+      "message": "nit: plans do not need to move.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "fbd161d611600208e94a858be5211786b83c7c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85d1902_22fef389",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-09T01:17:42Z",
+      "side": 1,
+      "message": "let\u0027s keep the order for deployment, as I think we want to deploy only when we know that DUT is ready.\n\ndeployment does not have any bad states for peripherals by default.",
+      "revId": "fbd161d611600208e94a858be5211786b83c7c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
