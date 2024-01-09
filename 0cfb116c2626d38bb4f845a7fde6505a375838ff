@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0942b7ea_85b28414",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-09T20:19:20Z",
+      "side": 1,
+      "message": "why not directly return a `*pb.ListJobsResponse`",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796251cb_21f271a1",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-09T20:19:20Z",
+      "side": 1,
+      "message": "IMO- should be throwing an error if `maxLimit \u003e 1000`\n\nif I put `maxLimit` as 1500, and only get 30 results, i would probably think there were just 30 results",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a2fe43_3b969164",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-09T20:19:20Z",
+      "side": 1,
+      "message": "why do we not want to do this for `test`? wouldnt we now be returning both the CTP and TR build?\n\nsimilarly- is it possible/will we expose to user a way to see all individual test runner builds for a suite/testplan?",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aee9182_c78e13ca",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-09T20:19:20Z",
+      "side": 1,
+      "message": "do we ever hit this? i think we always get at least an empty map from convertTagsSliceToMap",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e2c90a_93781357",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-09T20:19:20Z",
+      "side": 1,
+      "message": "why not default to `STATUS_NOT_SET`, if another state is added to Swarming API it could hit this default value",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
