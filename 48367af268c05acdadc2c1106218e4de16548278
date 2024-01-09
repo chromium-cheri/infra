@@ -39,6 +39,30 @@
       },
       "revId": "48367af268c05acdadc2c1106218e4de16548278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79ad6af_eeef888d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/defaultwifi_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-01-09T18:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109197c7_c928014c",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "48367af268c05acdadc2c1106218e4de16548278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
