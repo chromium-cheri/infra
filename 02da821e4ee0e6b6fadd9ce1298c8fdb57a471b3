@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb3bf94_e370da05",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/entities/findit_config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-09T09:46:51Z",
+      "side": 1,
+      "message": "We only need `CodeCoverageSettings` here. All other settings are removed from findit too",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "02da821e4ee0e6b6fadd9ce1298c8fdb57a471b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
