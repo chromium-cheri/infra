@@ -16,6 +16,24 @@
       "message": "lgtm % please check that we had unit tests covering this scenario. Surprised this logic wasn\u0027t caught prior with the test coverage.",
       "revId": "5e6a4690324615730fcf6ed3bd60939016899bee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a274f8ef_d6bb13d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2024-01-09T12:18:29Z",
+      "side": 1,
+      "message": "That\u0027s right. This case was not caught because our test results returned an array of a single item. The current implementation goes through that.\n\nFixed the tests to return an array with more than 1 item to cover this case.",
+      "parentUuid": "057e610c_43492f2c",
+      "revId": "5e6a4690324615730fcf6ed3bd60939016899bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
