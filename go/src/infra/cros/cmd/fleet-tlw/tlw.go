@@ -65,10 +65,12 @@ func newTLWServer(ufsService string, dutSSHSigner ssh.Signer, proxySSHSigner ssh
 	if dutSSHSigner != nil {
 		dutSSHSigners = append(dutSSHSigners, dutSSHSigner)
 	}
+	dutPoolConfig := sshpool.FromClientConfig(getSSHClientConfig(dutSSHSigners))
+	proxyPoolConfig := sshpool.FromClientConfig(getSSHClientConfigForProxy(proxySSHSigner))
 	s := &tlwServer{
 		lroMgr:    lro.New(),
-		dutPool:   sshpool.New(getSSHClientConfig(dutSSHSigners), nil),
-		proxyPool: sshpool.New(getSSHClientConfigForProxy(proxySSHSigner), nil),
+		dutPool:   sshpool.New(dutPoolConfig),
+		proxyPool: sshpool.New(proxyPoolConfig),
 		tMgr:      newTunnelManager(),
 		cFrontend: cache.NewFrontend(ce),
 		ufsClient: ufsClient,
