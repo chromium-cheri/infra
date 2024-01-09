@@ -105,6 +105,24 @@
       "parentUuid": "a197a7a9_b2b0fdc2",
       "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dea1e52_117185cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-09T01:26:01Z",
+      "side": 1,
+      "message": "based on offline chat, the `vpd` used RO by default, even thought the recommendation to include both tags as we expected that device should not have them by default in factory images when not expected and dues it we will not see them in our flows.",
+      "parentUuid": "1e70354d_8311c9c0",
+      "revId": "7763c92ccd009d5767427eef91b417484ad402cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
