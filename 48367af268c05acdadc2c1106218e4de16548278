@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7977e052_07a27cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-09T18:38:23Z",
+      "side": 1,
+      "message": "nits",
+      "revId": "48367af268c05acdadc2c1106218e4de16548278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109197c7_c928014c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/defaultwifi_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-09T18:38:23Z",
+      "side": 1,
+      "message": "DefaultWifi",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "48367af268c05acdadc2c1106218e4de16548278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
