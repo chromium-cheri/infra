@@ -12415,6 +12415,617 @@
       "allow_fail": true
     },
     {
+      "name": "bluetooth_peer",
+      "critical_actions": [
+        {
+          "name": "Set state: BROKEN",
+          "exec_name": "btpeer_state_broken",
+          "docs": [
+            "The device state BROKEN."
+          ],
+          "run_control": "RUN_ONCE"
+        },
+        {
+          "name": "Device is pingable",
+          "exec_name": "cros_ping",
+          "docs": [
+            "Wait device to be pingable.",
+            "Waiting time 15 seconds."
+          ],
+          "timeout": "15s",
+          "run_control": "ALWAYS_RUN"
+        },
+        {
+          "name": "Device is SSHable",
+          "exec_name": "cros_ssh",
+          "docs": [
+            "Try to wait device to be sshable.",
+            "Waiting time 150 seconds."
+          ],
+          "run_control": "ALWAYS_RUN"
+        },
+        {
+          "name": "Chameleond version is up to date",
+          "exec_name": "sample_pass",
+          "docs": [
+            "Checks if the chameleond version on the btpeer is outdated and updates it if it is."
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch btpeer chameleond release config from GCS",
+              "exec_name": "btpeer_fetch_btpeer_chameleond_release_config",
+              "docs": [
+                "Retrieves the production btpeer chameleond config from GCS and stores it in the exec state for later reference."
+              ],
+              "run_control": "RUN_ONCE"
+            },
+            {
+              "name": "Identify expected chameleond release bundle",
+              "exec_name": "btpeer_identify_expected_chameleond_release_bundle",
+              "docs": [
+                "Identifies the expected chameleond release bundle based off of the config and DUT host.",
+                "Note: For now this step ignores the DUT host and always selects the latest, non-next bundle."
+              ],
+              "run_control": "RUN_ONCE"
+            },
+            {
+              "name": "Fetch installed chameleond bundle commit from btpeer",
+              "exec_name": "btpeer_fetch_installed_chameleond_bundle_commit",
+              "docs": [
+                "Retrieves the chameleond commit of the currently installed chameleond version from a log file on the btpeer.",
+                "If it fails to retrieve the commit we assume the chameleond version is too old to have the needed log file and we recover by installing the expected chameleond bundle."
+              ],
+              "recoveries": [
+                {
+                  "name": "Install expected chameleond release bundle and then reboot device",
+                  "exec_name": "sample_pass",
+                  "docs": [
+                    "Installs/updates chameleond on the btpeer and then reboots the device."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Install expected chameleond release bundle",
+                      "exec_name": "btpeer_install_expected_chameleond_release_bundle",
+                      "docs": [
+                        "Installs/updates chameleond on the btpeer with the expected chameleond bundle.",
+                        "The expected bundle archive is downloaded from GCS to the btpeer through the cache, extracted, and installed via make."
+                      ],
+                      "timeout": "15m0s",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Reboot device",
+                      "exec_name": "btpeer_reboot",
+                      "docs": [
+                        "Reboots the device over ssh and waits for the device to become ssh-able again."
+                      ],
+                      "timeout": "5m0s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "run_control": "ALWAYS_RUN"
+            },
+            {
+              "name": "Btpeer has expected chameleond bundle installed",
+              "exec_name": "btpeer_assert_btpeer_has_expected_chameleond_release_bundle_installed",
+              "docs": [
+                "Checks if the installed chameleond commit matches the expected chameleond bundle commit.",
+                "If the check fails, it attempts to recover by updating chameleond with the expected bundle."
+              ],
+              "recoveries": [
+                {
+                  "name": "Install expected chameleond release bundle and then reboot device",
+                  "exec_name": "sample_pass",
+                  "docs": [
+                    "Installs/updates chameleond on the btpeer and then reboots the device."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Install expected chameleond release bundle",
+                      "exec_name": "btpeer_install_expected_chameleond_release_bundle",
+                      "docs": [
+                        "Installs/updates chameleond on the btpeer with the expected chameleond bundle.",
+                        "The expected bundle archive is downloaded from GCS to the btpeer through the cache, extracted, and installed via make."
+                      ],
+                      "timeout": "15m0s",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    },
+                    {
+                      "name": "Reboot device",
+                      "exec_name": "btpeer_reboot",
+                      "docs": [
+                        "Reboots the device over ssh and waits for the device to become ssh-able again."
+                      ],
+                      "timeout": "5m0s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Chameleond service is running",
+          "exec_name": "btpeer_assert_chameleond_service_is_running",
+          "docs": [
+            "Checks the status of the chameleond service on the device to see if it is running.",
+            "Fails if the service is not running and attempts recovery by rebooting."
+          ],
+          "recoveries": [
+            {
+              "name": "Reboot device",
+              "exec_name": "btpeer_reboot",
+              "docs": [
+                "Reboots the device over ssh and waits for the device to become ssh-able again."
+              ],
+              "timeout": "5m0s",
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "run_control": "ALWAYS_RUN"
+        },
+        {
+          "name": "Device has been rebooted recently",
+          "exec_name": "btpeer_assert_uptime_is_less_than_duration",
+          "docs": [
+            "Checks the device's uptime and fails if it is not less than one day.",
+            "Recovers by rebooting the device."
+          ],
+          "recoveries": [
+            {
+              "name": "Reboot device",
+              "exec_name": "btpeer_reboot",
+              "docs": [
+                "Reboots the device over ssh and waits for the device to become ssh-able again."
+              ],
+              "timeout": "5m0s",
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "exec_args": [
+            "duration_min:1440"
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Set state: WORKING",
+          "exec_name": "btpeer_state_working",
+          "docs": [
+            "The device state WORKING."
+          ],
+          "run_control": "RUN_ONCE"
+        }
+      ],
+      "allow_fail": true
+    },
+    {
+      "name": "wifi_router",
+      "critical_actions": [
+        {
+          "name": "Set WifiRouter state to BROKEN",
+          "exec_name": "wifi_router_set_state",
+          "docs": [
+            "Set the WifiRouter state to BROKEN"
+          ],
+          "exec_args": [
+            "state:BROKEN"
+          ],
+          "run_control": "RUN_ONCE"
+        },
+        {
+          "name": "Device is ping-able",
+          "exec_name": "cros_ping",
+          "timeout": "15s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Identify and set WifiRouter device_type",
+          "exec_name": "wifi_router_identify_device_type",
+          "docs": [
+            "Identifies the device type of the test AP by probing the device over ssh.",
+            "APs that fail to be identified as one of the supported device types will be left in a broken state."
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Check ChromeOS Gale device",
+          "exec_name": "sample_pass",
+          "docs": [
+            "Recovery checks preformed only for ChromeOS Gale router devices."
+          ],
+          "conditions": [
+            {
+              "name": "Is ChromeOS Gale",
+              "exec_name": "wifi_router_device_type_in_list",
+              "docs": [
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE."
+              ],
+              "exec_args": [
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Set Gale WifiRouter model and features",
+              "exec_name": "wifi_router_update_model_and_features",
+              "docs": [
+                "All ChromeOS Gale devices are expected to have the same model and ",
+                "features, so we can set these as hardcoded values."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device is on stable-version",
+              "exec_name": "cros_is_on_stable_version",
+              "docs": [
+                "Checks the ChromeOS image on the Gale device to see if it is on the stable-version."
+              ],
+              "recoveries": [
+                {
+                  "name": "Provision Gale device to stable version",
+                  "exec_name": "cros_provision",
+                  "docs": [
+                    "Install wifirouter stable os.",
+                    "Currently only has one version"
+                  ],
+                  "exec_args": [
+                    "device_type:wifi_router"
+                  ],
+                  "timeout": "1h0m0s",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_args": [
+                "device_type:wifi_router"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device has required wifi tools",
+              "exec_name": "cros_is_tool_present",
+              "docs": [
+                "check whether wifirouter critical tools present: ",
+                "tcpdump, hostapd, dnsmasq, netperf, iperf, iw"
+              ],
+              "dependencies": [
+                {
+                  "name": "cros_ssh",
+                  "exec_name": "cros_ssh",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "recoveries": [
+                {
+                  "name": "Provision Gale device to stable version",
+                  "exec_name": "cros_provision",
+                  "docs": [
+                    "Install wifirouter stable os.",
+                    "Currently only has one version"
+                  ],
+                  "exec_args": [
+                    "device_type:wifi_router"
+                  ],
+                  "timeout": "1h0m0s",
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_args": [
+                "tools:tcpdump,hostapd,dnsmasq,netperf,iperf,iw"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device has 50 percent tmp diskspace",
+              "exec_name": "cros_has_enough_storage_space_percentage",
+              "docs": [
+                "Check if there are more than 50 percent of diskspace in /tmp"
+              ],
+              "recoveries": [
+                {
+                  "name": "Clean up tmp space",
+                  "exec_name": "cros_run_shell_command",
+                  "docs": [
+                    "Clean up tmp space"
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Log usage report of tmp space",
+                      "exec_name": "wifi_router_log_usage_report_of_dir",
+                      "docs": [
+                        "Logs a usage report of the /tmp directory"
+                      ],
+                      "exec_args": [
+                        "path:/tmp"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_args": [
+                    "rm -Rf /tmp/*"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_args": [
+                "path:/tmp",
+                "expected:50"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Device has 50 percent stateful partition diskspace",
+              "exec_name": "cros_has_enough_storage_space_percentage",
+              "docs": [
+                "Check if there are more than 50 percent of diskspace in /mnt/stateful_partition"
+              ],
+              "recoveries": [
+                {
+                  "name": "Clean up stateful sub space",
+                  "exec_name": "cros_run_shell_command",
+                  "docs": [
+                    "Remove unneeded files in /mnt/stateful_partition that grow over time.",
+                    "Specifically './home/.shadow', './dev_image/telemetry', and './var/log/metrics/*'."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Log usage report of stateful partition diskspace",
+                      "exec_name": "wifi_router_log_usage_report_of_dir",
+                      "docs": [
+                        "Logs a usage report of the /mnt/stateful_partition directory"
+                      ],
+                      "exec_args": [
+                        "path:/mnt/stateful_partition"
+                      ],
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "exec_args": [
+                    "rm -Rf /mnt/stateful_partition/home/.shadow /mnt/stateful_partition/dev_image/telemetry /mnt/stateful_partition/var/log/metrics/*"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "exec_args": [
+                "path:/mnt/stateful_partition",
+                "expected:50"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Check OpenWrt device",
+          "exec_name": "sample_pass",
+          "docs": [
+            "Recovery checks preformed only for OpenWrt router devices."
+          ],
+          "conditions": [
+            {
+              "name": "Is OpenWrt",
+              "exec_name": "wifi_router_device_type_in_list",
+              "docs": [
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_OPENWRT."
+              ],
+              "exec_args": [
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_OPENWRT"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch OpenWrt OS image build info from device",
+              "exec_name": "wifi_router_openwrt_fetch_build_info",
+              "docs": [
+                "Retrieves the OpenWrt OS image build info from the device and stores it in the controller state for later reference."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Fetch OpenWrt image config from GCS",
+              "exec_name": "wifi_router_openwrt_fetch_config",
+              "docs": [
+                "Retrieves the production OpenWrt image config from GCS and stores it in the controller state for later reference."
+              ],
+              "run_control": "RUN_ONCE"
+            },
+            {
+              "name": "Identify expected OS image for this OpenWrt device",
+              "exec_name": "wifi_router_openwrt_identify_expected_image",
+              "docs": [
+                "Identifies the expected OS image for this OpenWrt device based off of its image build info, the image config, and the host.",
+                "The UUID of the expected image is stored in the controller state for later reference."
+              ],
+              "run_control": "RUN_ONCE"
+            },
+            {
+              "name": "Device has expected OpenWrt OS image",
+              "exec_name": "wifi_router_openwrt_has_expected_image",
+              "docs": [
+                "Checks if the UUID of the image installed on the device (from the image build info) matches the expected image UUID.",
+                "If the check fails, it attempts to recover by updating the image to the expected image."
+              ],
+              "recoveries": [
+                {
+                  "name": "Update OpenWrt OS image with expected image",
+                  "exec_name": "wifi_router_openwrt_update_to_expected_image",
+                  "docs": [
+                    "Updates the device to the expected image by preforming a sysupgrade with the expected OS image binary.",
+                    "The archive containing the expected image binary is downloaded from GCS to the OpenWrt device through the cache server and then extracted and used directly on the device.",
+                    "Once the new image is installed, the image build info is re-retrieved from the device and this new copy replaces the image build info in the controller state."
+                  ],
+                  "timeout": "10m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Reboot then update OpenWrt OS image with expected image",
+                  "exec_name": "sample_pass",
+                  "docs": [
+                    "Reboots the device before trying to update it.",
+                    "This allows the update to succeed even if the /tmp dir started off corrupted, since rebooting refreshes it."
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Reboot device",
+                      "exec_name": "wifi_router_reboot",
+                      "docs": [
+                        "Reboots the device over ssh and waits for it to be ssh-able again."
+                      ],
+                      "timeout": "3m20s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Update OpenWrt OS image with expected image",
+                      "exec_name": "wifi_router_openwrt_update_to_expected_image",
+                      "docs": [
+                        "Updates the device to the expected image by preforming a sysupgrade with the expected OS image binary.",
+                        "The archive containing the expected image binary is downloaded from GCS to the OpenWrt device through the cache server and then extracted and used directly on the device.",
+                        "Once the new image is installed, the image build info is re-retrieved from the device and this new copy replaces the image build info in the controller state."
+                      ],
+                      "timeout": "10m0s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Set WifiRouter model and features based on this OpenWrt device",
+              "exec_name": "wifi_router_update_model_and_features",
+              "docs": [
+                "Sets the WifiRouter model and features based on the image build info."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Check AsusWrt device",
+          "exec_name": "sample_pass",
+          "docs": [
+            "Recovery checks preformed only for AsusWrt router devices."
+          ],
+          "conditions": [
+            {
+              "name": "Is AsusWrt",
+              "exec_name": "wifi_router_device_type_in_list",
+              "docs": [
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_ASUSWRT."
+              ],
+              "exec_args": [
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_ASUSWRT"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch model from AsusWrt device",
+              "exec_name": "wifi_router_asuswrt_fetch_model",
+              "docs": [
+                "Retrieves the AsusWrt device's model name from the device and stores it in the controller state for later reference."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Update model and features based on this AsusWrt device",
+              "exec_name": "wifi_router_update_model_and_features",
+              "docs": [
+                "Sets model based on data read from the AsusWrt device and sets the ",
+                "features based on known, hardcoded values based on model."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Check Ubuntu device",
+          "exec_name": "sample_pass",
+          "docs": [
+            "Recovery checks preformed only for Ubuntu router devices."
+          ],
+          "conditions": [
+            {
+              "name": "Is Ubuntu",
+              "exec_name": "wifi_router_device_type_in_list",
+              "docs": [
+                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_UBUNTU."
+              ],
+              "exec_args": [
+                "device_types:WIFI_ROUTER_DEVICE_TYPE_UBUNTU"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Fetch system product name from Ubuntu device",
+              "exec_name": "wifi_router_ubuntu_fetch_system_product_name",
+              "docs": [
+                "Retrieves the Ubuntu device's system product name from the device and stores it in the controller state for later reference."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Fetch network controller name from Ubuntu device",
+              "exec_name": "wifi_router_ubuntu_fetch_network_controller_name",
+              "docs": [
+                "Retrieves the Ubuntu device's network controller name from the device and stores it in the controller state for later reference."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Update model and features based on this Ubuntu device",
+              "exec_name": "wifi_router_update_model_and_features",
+              "docs": [
+                "Sets model based on data read from the Ubuntu device and sets the ",
+                "features based on known, hardcoded values based on model."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Reboot device",
+          "exec_name": "wifi_router_reboot",
+          "docs": [
+            "Reboots the device over ssh and waits for it to be ssh-able again."
+          ],
+          "timeout": "3m20s",
+          "run_control": "ALWAYS_RUN"
+        },
+        {
+          "name": "Set WifiRouter state to WORKING",
+          "exec_name": "wifi_router_set_state",
+          "docs": [
+            "Set the WifiRouter state to WORKING"
+          ],
+          "exec_args": [
+            "state:WORKING"
+          ],
+          "run_control": "RUN_ONCE"
+        }
+      ],
+      "allow_fail": true
+    },
+    {
       "name": "cros",
       "critical_actions": [
         {
@@ -157433,617 +158044,6 @@
           "name": "Mark as good",
           "exec_name": "chameleon_state_working",
           "run_control": "RERUN_AFTER_RECOVERY"
-        }
-      ],
-      "allow_fail": true
-    },
-    {
-      "name": "bluetooth_peer",
-      "critical_actions": [
-        {
-          "name": "Set state: BROKEN",
-          "exec_name": "btpeer_state_broken",
-          "docs": [
-            "The device state BROKEN."
-          ],
-          "run_control": "RUN_ONCE"
-        },
-        {
-          "name": "Device is pingable",
-          "exec_name": "cros_ping",
-          "docs": [
-            "Wait device to be pingable.",
-            "Waiting time 15 seconds."
-          ],
-          "timeout": "15s",
-          "run_control": "ALWAYS_RUN"
-        },
-        {
-          "name": "Device is SSHable",
-          "exec_name": "cros_ssh",
-          "docs": [
-            "Try to wait device to be sshable.",
-            "Waiting time 150 seconds."
-          ],
-          "run_control": "ALWAYS_RUN"
-        },
-        {
-          "name": "Chameleond version is up to date",
-          "exec_name": "sample_pass",
-          "docs": [
-            "Checks if the chameleond version on the btpeer is outdated and updates it if it is."
-          ],
-          "dependencies": [
-            {
-              "name": "Fetch btpeer chameleond release config from GCS",
-              "exec_name": "btpeer_fetch_btpeer_chameleond_release_config",
-              "docs": [
-                "Retrieves the production btpeer chameleond config from GCS and stores it in the exec state for later reference."
-              ],
-              "run_control": "RUN_ONCE"
-            },
-            {
-              "name": "Identify expected chameleond release bundle",
-              "exec_name": "btpeer_identify_expected_chameleond_release_bundle",
-              "docs": [
-                "Identifies the expected chameleond release bundle based off of the config and DUT host.",
-                "Note: For now this step ignores the DUT host and always selects the latest, non-next bundle."
-              ],
-              "run_control": "RUN_ONCE"
-            },
-            {
-              "name": "Fetch installed chameleond bundle commit from btpeer",
-              "exec_name": "btpeer_fetch_installed_chameleond_bundle_commit",
-              "docs": [
-                "Retrieves the chameleond commit of the currently installed chameleond version from a log file on the btpeer.",
-                "If it fails to retrieve the commit we assume the chameleond version is too old to have the needed log file and we recover by installing the expected chameleond bundle."
-              ],
-              "recoveries": [
-                {
-                  "name": "Install expected chameleond release bundle and then reboot device",
-                  "exec_name": "sample_pass",
-                  "docs": [
-                    "Installs/updates chameleond on the btpeer and then reboots the device."
-                  ],
-                  "dependencies": [
-                    {
-                      "name": "Install expected chameleond release bundle",
-                      "exec_name": "btpeer_install_expected_chameleond_release_bundle",
-                      "docs": [
-                        "Installs/updates chameleond on the btpeer with the expected chameleond bundle.",
-                        "The expected bundle archive is downloaded from GCS to the btpeer through the cache, extracted, and installed via make."
-                      ],
-                      "timeout": "15m0s",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    },
-                    {
-                      "name": "Reboot device",
-                      "exec_name": "btpeer_reboot",
-                      "docs": [
-                        "Reboots the device over ssh and waits for the device to become ssh-able again."
-                      ],
-                      "timeout": "5m0s",
-                      "run_control": "ALWAYS_RUN"
-                    }
-                  ],
-                  "run_control": "ALWAYS_RUN"
-                }
-              ],
-              "run_control": "ALWAYS_RUN"
-            },
-            {
-              "name": "Btpeer has expected chameleond bundle installed",
-              "exec_name": "btpeer_assert_btpeer_has_expected_chameleond_release_bundle_installed",
-              "docs": [
-                "Checks if the installed chameleond commit matches the expected chameleond bundle commit.",
-                "If the check fails, it attempts to recover by updating chameleond with the expected bundle."
-              ],
-              "recoveries": [
-                {
-                  "name": "Install expected chameleond release bundle and then reboot device",
-                  "exec_name": "sample_pass",
-                  "docs": [
-                    "Installs/updates chameleond on the btpeer and then reboots the device."
-                  ],
-                  "dependencies": [
-                    {
-                      "name": "Install expected chameleond release bundle",
-                      "exec_name": "btpeer_install_expected_chameleond_release_bundle",
-                      "docs": [
-                        "Installs/updates chameleond on the btpeer with the expected chameleond bundle.",
-                        "The expected bundle archive is downloaded from GCS to the btpeer through the cache, extracted, and installed via make."
-                      ],
-                      "timeout": "15m0s",
-                      "run_control": "RERUN_AFTER_RECOVERY"
-                    },
-                    {
-                      "name": "Reboot device",
-                      "exec_name": "btpeer_reboot",
-                      "docs": [
-                        "Reboots the device over ssh and waits for the device to become ssh-able again."
-                      ],
-                      "timeout": "5m0s",
-                      "run_control": "ALWAYS_RUN"
-                    }
-                  ],
-                  "run_control": "ALWAYS_RUN"
-                }
-              ],
-              "run_control": "ALWAYS_RUN"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Chameleond service is running",
-          "exec_name": "btpeer_assert_chameleond_service_is_running",
-          "docs": [
-            "Checks the status of the chameleond service on the device to see if it is running.",
-            "Fails if the service is not running and attempts recovery by rebooting."
-          ],
-          "recoveries": [
-            {
-              "name": "Reboot device",
-              "exec_name": "btpeer_reboot",
-              "docs": [
-                "Reboots the device over ssh and waits for the device to become ssh-able again."
-              ],
-              "timeout": "5m0s",
-              "run_control": "ALWAYS_RUN"
-            }
-          ],
-          "run_control": "ALWAYS_RUN"
-        },
-        {
-          "name": "Device has been rebooted recently",
-          "exec_name": "btpeer_assert_uptime_is_less_than_duration",
-          "docs": [
-            "Checks the device's uptime and fails if it is not less than one day.",
-            "Recovers by rebooting the device."
-          ],
-          "recoveries": [
-            {
-              "name": "Reboot device",
-              "exec_name": "btpeer_reboot",
-              "docs": [
-                "Reboots the device over ssh and waits for the device to become ssh-able again."
-              ],
-              "timeout": "5m0s",
-              "run_control": "ALWAYS_RUN"
-            }
-          ],
-          "exec_args": [
-            "duration_min:1440"
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Set state: WORKING",
-          "exec_name": "btpeer_state_working",
-          "docs": [
-            "The device state WORKING."
-          ],
-          "run_control": "RUN_ONCE"
-        }
-      ],
-      "allow_fail": true
-    },
-    {
-      "name": "wifi_router",
-      "critical_actions": [
-        {
-          "name": "Set WifiRouter state to BROKEN",
-          "exec_name": "wifi_router_set_state",
-          "docs": [
-            "Set the WifiRouter state to BROKEN"
-          ],
-          "exec_args": [
-            "state:BROKEN"
-          ],
-          "run_control": "RUN_ONCE"
-        },
-        {
-          "name": "Device is ping-able",
-          "exec_name": "cros_ping",
-          "timeout": "15s",
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Identify and set WifiRouter device_type",
-          "exec_name": "wifi_router_identify_device_type",
-          "docs": [
-            "Identifies the device type of the test AP by probing the device over ssh.",
-            "APs that fail to be identified as one of the supported device types will be left in a broken state."
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Check ChromeOS Gale device",
-          "exec_name": "sample_pass",
-          "docs": [
-            "Recovery checks preformed only for ChromeOS Gale router devices."
-          ],
-          "conditions": [
-            {
-              "name": "Is ChromeOS Gale",
-              "exec_name": "wifi_router_device_type_in_list",
-              "docs": [
-                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE."
-              ],
-              "exec_args": [
-                "device_types:WIFI_ROUTER_DEVICE_TYPE_CHROMEOS_GALE"
-              ],
-              "run_control": "RUN_ONCE"
-            }
-          ],
-          "dependencies": [
-            {
-              "name": "Set Gale WifiRouter model and features",
-              "exec_name": "wifi_router_update_model_and_features",
-              "docs": [
-                "All ChromeOS Gale devices are expected to have the same model and ",
-                "features, so we can set these as hardcoded values."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Device is on stable-version",
-              "exec_name": "cros_is_on_stable_version",
-              "docs": [
-                "Checks the ChromeOS image on the Gale device to see if it is on the stable-version."
-              ],
-              "recoveries": [
-                {
-                  "name": "Provision Gale device to stable version",
-                  "exec_name": "cros_provision",
-                  "docs": [
-                    "Install wifirouter stable os.",
-                    "Currently only has one version"
-                  ],
-                  "exec_args": [
-                    "device_type:wifi_router"
-                  ],
-                  "timeout": "1h0m0s",
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_args": [
-                "device_type:wifi_router"
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Device has required wifi tools",
-              "exec_name": "cros_is_tool_present",
-              "docs": [
-                "check whether wifirouter critical tools present: ",
-                "tcpdump, hostapd, dnsmasq, netperf, iperf, iw"
-              ],
-              "dependencies": [
-                {
-                  "name": "cros_ssh",
-                  "exec_name": "cros_ssh",
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "recoveries": [
-                {
-                  "name": "Provision Gale device to stable version",
-                  "exec_name": "cros_provision",
-                  "docs": [
-                    "Install wifirouter stable os.",
-                    "Currently only has one version"
-                  ],
-                  "exec_args": [
-                    "device_type:wifi_router"
-                  ],
-                  "timeout": "1h0m0s",
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_args": [
-                "tools:tcpdump,hostapd,dnsmasq,netperf,iperf,iw"
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Device has 50 percent tmp diskspace",
-              "exec_name": "cros_has_enough_storage_space_percentage",
-              "docs": [
-                "Check if there are more than 50 percent of diskspace in /tmp"
-              ],
-              "recoveries": [
-                {
-                  "name": "Clean up tmp space",
-                  "exec_name": "cros_run_shell_command",
-                  "docs": [
-                    "Clean up tmp space"
-                  ],
-                  "dependencies": [
-                    {
-                      "name": "Log usage report of tmp space",
-                      "exec_name": "wifi_router_log_usage_report_of_dir",
-                      "docs": [
-                        "Logs a usage report of the /tmp directory"
-                      ],
-                      "exec_args": [
-                        "path:/tmp"
-                      ],
-                      "allow_fail_after_recovery": true,
-                      "run_control": "ALWAYS_RUN"
-                    }
-                  ],
-                  "exec_args": [
-                    "rm -Rf /tmp/*"
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_args": [
-                "path:/tmp",
-                "expected:50"
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Device has 50 percent stateful partition diskspace",
-              "exec_name": "cros_has_enough_storage_space_percentage",
-              "docs": [
-                "Check if there are more than 50 percent of diskspace in /mnt/stateful_partition"
-              ],
-              "recoveries": [
-                {
-                  "name": "Clean up stateful sub space",
-                  "exec_name": "cros_run_shell_command",
-                  "docs": [
-                    "Remove unneeded files in /mnt/stateful_partition that grow over time.",
-                    "Specifically './home/.shadow', './dev_image/telemetry', and './var/log/metrics/*'."
-                  ],
-                  "dependencies": [
-                    {
-                      "name": "Log usage report of stateful partition diskspace",
-                      "exec_name": "wifi_router_log_usage_report_of_dir",
-                      "docs": [
-                        "Logs a usage report of the /mnt/stateful_partition directory"
-                      ],
-                      "exec_args": [
-                        "path:/mnt/stateful_partition"
-                      ],
-                      "allow_fail_after_recovery": true,
-                      "run_control": "ALWAYS_RUN"
-                    }
-                  ],
-                  "exec_args": [
-                    "rm -Rf /mnt/stateful_partition/home/.shadow /mnt/stateful_partition/dev_image/telemetry /mnt/stateful_partition/var/log/metrics/*"
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "exec_args": [
-                "path:/mnt/stateful_partition",
-                "expected:50"
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Check OpenWrt device",
-          "exec_name": "sample_pass",
-          "docs": [
-            "Recovery checks preformed only for OpenWrt router devices."
-          ],
-          "conditions": [
-            {
-              "name": "Is OpenWrt",
-              "exec_name": "wifi_router_device_type_in_list",
-              "docs": [
-                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_OPENWRT."
-              ],
-              "exec_args": [
-                "device_types:WIFI_ROUTER_DEVICE_TYPE_OPENWRT"
-              ],
-              "run_control": "RUN_ONCE"
-            }
-          ],
-          "dependencies": [
-            {
-              "name": "Fetch OpenWrt OS image build info from device",
-              "exec_name": "wifi_router_openwrt_fetch_build_info",
-              "docs": [
-                "Retrieves the OpenWrt OS image build info from the device and stores it in the controller state for later reference."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Fetch OpenWrt image config from GCS",
-              "exec_name": "wifi_router_openwrt_fetch_config",
-              "docs": [
-                "Retrieves the production OpenWrt image config from GCS and stores it in the controller state for later reference."
-              ],
-              "run_control": "RUN_ONCE"
-            },
-            {
-              "name": "Identify expected OS image for this OpenWrt device",
-              "exec_name": "wifi_router_openwrt_identify_expected_image",
-              "docs": [
-                "Identifies the expected OS image for this OpenWrt device based off of its image build info, the image config, and the host.",
-                "The UUID of the expected image is stored in the controller state for later reference."
-              ],
-              "run_control": "RUN_ONCE"
-            },
-            {
-              "name": "Device has expected OpenWrt OS image",
-              "exec_name": "wifi_router_openwrt_has_expected_image",
-              "docs": [
-                "Checks if the UUID of the image installed on the device (from the image build info) matches the expected image UUID.",
-                "If the check fails, it attempts to recover by updating the image to the expected image."
-              ],
-              "recoveries": [
-                {
-                  "name": "Update OpenWrt OS image with expected image",
-                  "exec_name": "wifi_router_openwrt_update_to_expected_image",
-                  "docs": [
-                    "Updates the device to the expected image by preforming a sysupgrade with the expected OS image binary.",
-                    "The archive containing the expected image binary is downloaded from GCS to the OpenWrt device through the cache server and then extracted and used directly on the device.",
-                    "Once the new image is installed, the image build info is re-retrieved from the device and this new copy replaces the image build info in the controller state."
-                  ],
-                  "timeout": "10m0s",
-                  "run_control": "ALWAYS_RUN"
-                },
-                {
-                  "name": "Reboot then update OpenWrt OS image with expected image",
-                  "exec_name": "sample_pass",
-                  "docs": [
-                    "Reboots the device before trying to update it.",
-                    "This allows the update to succeed even if the /tmp dir started off corrupted, since rebooting refreshes it."
-                  ],
-                  "dependencies": [
-                    {
-                      "name": "Reboot device",
-                      "exec_name": "wifi_router_reboot",
-                      "docs": [
-                        "Reboots the device over ssh and waits for it to be ssh-able again."
-                      ],
-                      "timeout": "3m20s",
-                      "run_control": "ALWAYS_RUN"
-                    },
-                    {
-                      "name": "Update OpenWrt OS image with expected image",
-                      "exec_name": "wifi_router_openwrt_update_to_expected_image",
-                      "docs": [
-                        "Updates the device to the expected image by preforming a sysupgrade with the expected OS image binary.",
-                        "The archive containing the expected image binary is downloaded from GCS to the OpenWrt device through the cache server and then extracted and used directly on the device.",
-                        "Once the new image is installed, the image build info is re-retrieved from the device and this new copy replaces the image build info in the controller state."
-                      ],
-                      "timeout": "10m0s",
-                      "run_control": "ALWAYS_RUN"
-                    }
-                  ],
-                  "run_control": "RERUN_AFTER_RECOVERY"
-                }
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Set WifiRouter model and features based on this OpenWrt device",
-              "exec_name": "wifi_router_update_model_and_features",
-              "docs": [
-                "Sets the WifiRouter model and features based on the image build info."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Check AsusWrt device",
-          "exec_name": "sample_pass",
-          "docs": [
-            "Recovery checks preformed only for AsusWrt router devices."
-          ],
-          "conditions": [
-            {
-              "name": "Is AsusWrt",
-              "exec_name": "wifi_router_device_type_in_list",
-              "docs": [
-                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_ASUSWRT."
-              ],
-              "exec_args": [
-                "device_types:WIFI_ROUTER_DEVICE_TYPE_ASUSWRT"
-              ],
-              "run_control": "RUN_ONCE"
-            }
-          ],
-          "dependencies": [
-            {
-              "name": "Fetch model from AsusWrt device",
-              "exec_name": "wifi_router_asuswrt_fetch_model",
-              "docs": [
-                "Retrieves the AsusWrt device's model name from the device and stores it in the controller state for later reference."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Update model and features based on this AsusWrt device",
-              "exec_name": "wifi_router_update_model_and_features",
-              "docs": [
-                "Sets model based on data read from the AsusWrt device and sets the ",
-                "features based on known, hardcoded values based on model."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Check Ubuntu device",
-          "exec_name": "sample_pass",
-          "docs": [
-            "Recovery checks preformed only for Ubuntu router devices."
-          ],
-          "conditions": [
-            {
-              "name": "Is Ubuntu",
-              "exec_name": "wifi_router_device_type_in_list",
-              "docs": [
-                "Checks if the router's device type is WIFI_ROUTER_DEVICE_TYPE_UBUNTU."
-              ],
-              "exec_args": [
-                "device_types:WIFI_ROUTER_DEVICE_TYPE_UBUNTU"
-              ],
-              "run_control": "RUN_ONCE"
-            }
-          ],
-          "dependencies": [
-            {
-              "name": "Fetch system product name from Ubuntu device",
-              "exec_name": "wifi_router_ubuntu_fetch_system_product_name",
-              "docs": [
-                "Retrieves the Ubuntu device's system product name from the device and stores it in the controller state for later reference."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Fetch network controller name from Ubuntu device",
-              "exec_name": "wifi_router_ubuntu_fetch_network_controller_name",
-              "docs": [
-                "Retrieves the Ubuntu device's network controller name from the device and stores it in the controller state for later reference."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            },
-            {
-              "name": "Update model and features based on this Ubuntu device",
-              "exec_name": "wifi_router_update_model_and_features",
-              "docs": [
-                "Sets model based on data read from the Ubuntu device and sets the ",
-                "features based on known, hardcoded values based on model."
-              ],
-              "run_control": "RERUN_AFTER_RECOVERY"
-            }
-          ],
-          "run_control": "RERUN_AFTER_RECOVERY"
-        },
-        {
-          "name": "Reboot device",
-          "exec_name": "wifi_router_reboot",
-          "docs": [
-            "Reboots the device over ssh and waits for it to be ssh-able again."
-          ],
-          "timeout": "3m20s",
-          "run_control": "ALWAYS_RUN"
-        },
-        {
-          "name": "Set WifiRouter state to WORKING",
-          "exec_name": "wifi_router_set_state",
-          "docs": [
-            "Set the WifiRouter state to WORKING"
-          ],
-          "exec_args": [
-            "state:WORKING"
-          ],
-          "run_control": "RUN_ONCE"
         }
       ],
       "allow_fail": true
