@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f22696_183ee8c7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffaf868b_85e5f216",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b712502_88c5de05",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-05T02:04:36Z",
       "side": 1,
       "message": "nit: do we need keep it public? do we create it outside the package?",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba43ec21_2504a7a7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b712502_88c5de05",
       "revId": "9aa273b90ebf33483d039c85036c30291d066592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bf9f3b_247b7b22",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54b502e_66d19813",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 42
+      },
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0fd7b3_9bb4a15d",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-01-05T02:04:36Z",
       "side": 1,
       "message": "please, keep it private if not used outside of package.\n\nif only used for testing, please specify it or move to test file.",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a548f1_54682f9d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0fd7b3_9bb4a15d",
       "revId": "9aa273b90ebf33483d039c85036c30291d066592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af651dfe_25c5fbf6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85e08f4_13d49a3d",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95473752_a66adb2f",
@@ -122,6 +218,24 @@
       "writtenOn": "2024-01-05T02:04:36Z",
       "side": 1,
       "message": "please, keep it private if not used outside of package.",
+      "revId": "9aa273b90ebf33483d039c85036c30291d066592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76291274_1855f73a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-09T22:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95473752_a66adb2f",
       "revId": "9aa273b90ebf33483d039c85036c30291d066592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
