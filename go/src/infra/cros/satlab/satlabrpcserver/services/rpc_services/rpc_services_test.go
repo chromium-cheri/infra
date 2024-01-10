@@ -17,11 +17,13 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/mock"
-	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
+	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 
 	"infra/cros/satlab/common/dut"
 	"infra/cros/satlab/common/enumeration"
@@ -42,8 +44,6 @@ import (
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
 	ufspb "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
-
-	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 )
 
 type mockDeleteClient struct {
