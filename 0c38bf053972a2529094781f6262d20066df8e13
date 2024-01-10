@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca7eae0_705ec396",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-10T04:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280ce863_2ea17469",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 34
+      },
+      "revId": "0c38bf053972a2529094781f6262d20066df8e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "454dca91_1f60b714",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-01-10T04:49:45Z",
       "side": 1,
       "message": "```suggestion\n        // Delete sub directories of `dir` from `seen` because `os.MkdirAll` will create\n        // the intermediate directories, anyway.\n\tfor _, dir :\u003d range dirs {\n```",
+      "revId": "0c38bf053972a2529094781f6262d20066df8e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a5ac74_862d450b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-10T04:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454dca91_1f60b714",
       "revId": "0c38bf053972a2529094781f6262d20066df8e13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
