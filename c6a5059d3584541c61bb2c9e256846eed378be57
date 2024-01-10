@@ -42,6 +42,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7330283_9eddb14c",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-01-10T22:12:37Z",
+      "side": 1,
+      "message": "In case Nack(), should we propagate errors or log it for visibility and debugging?",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2e5e13_3ceb8de5",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-01-10T22:12:37Z",
+      "side": 1,
+      "message": "NIT: scheduleBatchViaBB looks like handling errs well, could be good idea to handle errors while calling in it goroutine as well.",
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5b250c4c_ef07480f",
