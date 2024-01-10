@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b426e091_549018f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-10T14:27:15Z",
+      "side": 1,
+      "message": "LGTM. \n\nI think if we want proper connectivity for dynamic buckets we should implement some similar logic here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/generators.star;l\u003d775\n\nand add a `scheduled` parameter to this https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/rules/dynamic_builder_template.star;l\u003d22\n\nCan be done down the line as there are no other usecases for dynamic_builder_template, just something we should be aware of. \n\nMaybe create a bug just so we know of the work we have to do?",
+      "revId": "8140e1bb2d3a4da5731fa887c1fa4162f1594317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
