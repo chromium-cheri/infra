@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3871beda_da107505",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-10T05:59:48Z",
+      "side": 1,
+      "message": "to support restat for remote execution\n(i.e. remote step output will be considered as clean if all outputs are the same as before)",
+      "parentUuid": "97bed7fd_21504c81",
+      "revId": "4a39628c175cdf013810930f6d2a56cda1980534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c02567c_07b44de6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
