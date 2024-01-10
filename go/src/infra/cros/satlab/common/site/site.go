@@ -453,3 +453,10 @@ func GetBotoPath() string {
 	}
 	return botoFilePath
 }
+
+// Default build timeout.
+const DefaultCTPTimeoutMins = 360
+
+// "Maximum" timeout that in reality is just a large number since we can't
+// know exact timeouts on our builders.
+const MaxIshCTPTimeoutMins = 2370
