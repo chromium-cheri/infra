@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d0ddbd8_185aa8df",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-10T07:17:08Z",
+      "side": 1,
+      "message": "Is it possible to explain why?\nhttp://go/tott/689",
+      "revId": "818dfde533b643ea01894d871443a39dc3fb17a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc49b243_f630efd4",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 4
