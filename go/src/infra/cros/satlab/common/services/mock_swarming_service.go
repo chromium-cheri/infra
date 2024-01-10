@@ -7,6 +7,8 @@ import (
 	"context"
 
 	"github.com/stretchr/testify/mock"
+
+	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
@@ -31,4 +33,13 @@ func (m *MockSwarmingService) ListBotTasks(ctx context.Context, hostname, cursor
 func (m *MockSwarmingService) ListBotEvents(ctx context.Context, hostname, cursor string, pageSize int) (*BotEventsIterator, error) {
 	args := m.Called(ctx, hostname, cursor, pageSize)
 	return args.Get(0).(*BotEventsIterator), args.Error(1)
+}
+
+func (m *MockSwarmingService) ListTasks(ctx context.Context, in *pb.ListJobsRequest) (*JobsIterator, error) {
+	args := m.Called(ctx, in.GetCreatedTimeGt(), in.GetCreatedTimeLt(), in.GetTags(), int32(in.GetLimit()),
+		swarmingapi.StateQuery(in.GetQueryStatus()),
+		swarmingapi.SortQuery(in.GetSortBy()),
+		in.GetPageToken())
+
+	return args.Get(0).(*JobsIterator), args.Error(1)
 }
