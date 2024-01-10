@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca9cc6b_570c8155",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-10T16:50:04Z",
+      "side": 1,
+      "message": "Remove this too",
+      "range": {
+        "startLine": 51,
+        "startChar": 65,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "cf1ada07c730b36cc03cfabb7a9e5ad05e523528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
