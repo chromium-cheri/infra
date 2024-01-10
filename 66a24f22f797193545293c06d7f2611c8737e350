@@ -22,6 +22,30 @@
       },
       "revId": "66a24f22f797193545293c06d7f2611c8737e350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18aa001_9d5d7d7a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/defaultwifi/delete_default_wifi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-01-10T17:08:58Z",
+      "side": 1,
+      "message": "Done.\n\nBTW, why is the default value of the flag in your link `true`?",
+      "parentUuid": "fa964d30_d1eb12fd",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "66a24f22f797193545293c06d7f2611c8737e350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
