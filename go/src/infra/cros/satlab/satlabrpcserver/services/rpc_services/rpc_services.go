@@ -19,9 +19,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
-	"go.chromium.org/luci/common/logging"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
+	"go.chromium.org/luci/common/logging"
+
 	"infra/cmd/shivas/utils"
 	"infra/cros/dutstate"
 	"infra/cros/satlab/common/asset"
@@ -1324,4 +1325,26 @@ func (s *SatlabRpcServiceServer) RepairDuts(ctx context.Context, in *pb.RepairDu
 	}
 
 	return &pb.RepairDutsResponse{Result: res}, nil
+}
+
+// ListJobs a GRPC call to list all jobs(swarming tasks) based on filters.
+func (s *SatlabRpcServiceServer) ListJobs(ctx context.Context, in *pb.ListJobsRequest) (*pb.ListJobsResponse, error) {
+	logging.Infof(ctx, "gRPC Service triggered: ListJobs")
+
+	if err := s.validateServices(); err != nil {
+		logging.Errorf(ctx, "gRPC Service error: ListJobs: need to login before using this")
+		return nil, err
+	}
+
+	r, err := s.swarmingService.ListTasks(ctx, in)
+
+	if err != nil {
+		logging.Errorf(ctx, "gRPC Service error: ListJobs: %w", err)
+		return nil, err
+	}
+
+	return &pb.ListJobsResponse{
+		NextPageToken: r.Cursor,
+		Jobs:          r.Jobs,
+	}, nil
 }
