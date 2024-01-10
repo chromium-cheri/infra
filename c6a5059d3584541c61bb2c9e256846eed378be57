@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14c3bc2_066685ba",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-01-10T22:25:01Z",
+      "side": 1,
+      "message": "Right now the error is printed to stderr in ln 203. I also added in TODOs to better propagate the error, e.g. line 182 where an ErrorGroup is suggested over a WaitGroup. Largely though I decided to make no major changes to the logic here since the Nack() logic is going to depend heavily on how we handle Database insertion.",
+      "parentUuid": "b7330283_9eddb14c",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc2e5e13_3ceb8de5",
@@ -78,6 +102,24 @@
       "writtenOn": "2024-01-10T22:12:37Z",
       "side": 1,
       "message": "NIT: scheduleBatchViaBB looks like handling errs well, could be good idea to handle errors while calling in it goroutine as well.",
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68a3002_9d6fc23e",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-01-10T22:25:01Z",
+      "side": 1,
+      "message": "see comment above about ErrorGroups.",
+      "parentUuid": "fc2e5e13_3ceb8de5",
       "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "I think in the case isn\u0027t begins, its\u0027 the dot after \"specified\" I do think that shouldn\u0027t have a dot per standard.",
       "parentUuid": "5b250c4c_ef07480f",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c40692_35aa554d",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/subcommands/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-01-10T22:25:01Z",
+      "side": 1,
+      "message": "oh man yeah i totally read that wrong. Let me fix that.",
+      "parentUuid": "7a0eff6a_1094b62e",
       "range": {
         "startLine": 49,
         "startChar": 0,
