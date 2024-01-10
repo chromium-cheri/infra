@@ -16,6 +16,23 @@
       "message": "Shame on me.",
       "revId": "816cadb980ae012deb7a8bb5e06c1ffdad780a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea198399_0e4462c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-01-10T00:16:43Z",
+      "side": 1,
+      "message": "Thanks @gredelston@google.com for catching this while porting to chromite.",
+      "revId": "816cadb980ae012deb7a8bb5e06c1ffdad780a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
