@@ -16,6 +16,54 @@
       "message": "Launched build from e2e testing\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform-staging/b8759255740663619313/overview",
       "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf47dc4_26255210",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-01-10T21:18:37Z",
+      "side": 1,
+      "message": "\u003e SA4010: this result of append is never used, except maybe in other appends\n\nUnused right now until we can implement LTS for build images. Resolving.",
+      "parentUuid": "1a9b7e35_56833e03",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b250c4c_ef07480f",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/subcommands/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-01-10T21:18:37Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not end with punctuation or newlines\n\nstring begins with punctuation because of flag names. Resolving",
+      "parentUuid": "35811113_fa29ef57",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "c6a5059d3584541c61bb2c9e256846eed378be57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
