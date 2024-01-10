@@ -92,6 +92,14 @@ func getGo(ctx context.Context, spec *buildSpec, requirePrebuilt bool) (err erro
 		return err
 	}
 
+	// If requested, reinstall the compiler and linker in race mode.
+	if spec.inputs.CompilerLinkerRaceMode {
+		cmd := spec.goCmd(ctx, ".", "install", "-race", "cmd/compile", "cmd/link")
+		if err := cmdStepRun(ctx, "go install -race cmd/compile cmd/link", cmd, false); err != nil {
+			return err
+		}
+	}
+
 	// Upload to CAS.
 	return uploadGoToCAS(ctx, spec, spec.goSrc, spec.goroot)
 }
