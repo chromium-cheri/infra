@@ -46,6 +46,30 @@
       },
       "revId": "18d098358157b480c60d5b1156ebe67578a656db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae99a46_b1958dc1",
+        "filename": "crdx/packages/log-veiwer/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-11T04:46:20Z",
+      "side": 1,
+      "message": "I have a CL sitting at my local branch uses react-virtuoso though.\nMilo has quite a few pages rendering a large list of items (e.g. the builder list page, the test results tab, the steps tab).\nThey are currently still in lit-element. But overtime we will migrate them to react and will likely use virtuoso for lazy-rendering/virtual window.",
+      "parentUuid": "18bab7ce_3c527cf1",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "18d098358157b480c60d5b1156ebe67578a656db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
