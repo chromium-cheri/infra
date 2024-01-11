@@ -51,6 +51,9 @@ type buildSpec struct {
 	invocation string // current ResultDB invocation
 
 	experiments map[string]struct{}
+
+	topLevelLogLinks []link
+	state            *build.State
 }
 
 func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]struct{}, st *build.State, inputs *golangbuildpb.Inputs) (*buildSpec, error) {
@@ -192,6 +195,7 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 		subrepoSrc:         subrepoSrc,
 		invokedSrc:         invokedSrc,
 		experiments:        experiments,
+		state:              st,
 	}, nil
 }
 
@@ -278,6 +282,12 @@ func (b *buildSpec) goTestArgs(patterns ...string) []string {
 		args = append(args, "-race")
 	}
 	return append(args, patterns...)
+}
+
+func (b *buildSpec) topLevelLog(name string) *build.Log {
+	log := b.state.Log(name)
+	b.topLevelLogLinks = append(b.topLevelLogLinks, link{name: name, url: log.UILink()})
+	return log
 }
 
 // distTestListCmd returns an exec.Cmd for executing `go tool dist test -list`.

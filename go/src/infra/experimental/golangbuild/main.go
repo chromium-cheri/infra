@@ -199,6 +199,14 @@ func main() {
 			if needNewLine {
 				fmt.Fprintln(&sb)
 			}
+			if len(spec.topLevelLogLinks) != 0 {
+				needNewLine = true
+				fmt.Fprintf(&sb, "Top-level logs:\n")
+				for _, link := range spec.topLevelLogLinks {
+					fmt.Fprintf(&sb, "* [%s](%s)\n", link.name, link.url)
+				}
+				fmt.Fprintln(&sb)
+			}
 		}
 		if runErr != nil {
 			testsFailed := errorTestsFailed(runErr)
