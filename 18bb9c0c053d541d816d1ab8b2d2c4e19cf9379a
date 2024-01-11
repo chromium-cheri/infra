@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab03b380_af86da13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "all nits from me",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf9c105_4843b43c",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: 60 second timeout seems high since this is a real time request",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e03fafa_dd4ccb1b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: rm space",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f7cc36_38293cb8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: i think this would spam logs in a not-useful way",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad3cf20_c827cfb2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit- go comments should be sentence, add period",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0096b1e_d8dc8733",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: complete sentence please",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be440f89_0ff9bbc6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: remove space",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5543b878_717e8abe",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: full sentence",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3677f9ef_110059d1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T23:48:53Z",
+      "side": 1,
+      "message": "nit: full sentence",
+      "revId": "18bb9c0c053d541d816d1ab8b2d2c4e19cf9379a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
