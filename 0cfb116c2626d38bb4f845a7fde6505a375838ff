@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6b4fa75_dafadf53",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-11T23:02:59Z",
+      "side": 1,
+      "message": "We can but I was thinking if we have to process or update this data before returning.",
+      "parentUuid": "0942b7ea_85b28414",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "796251cb_21f271a1",
         "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bbd4390_37907350",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-11T23:02:59Z",
+      "side": 1,
+      "message": "Agreed! actually I think ListTasks rpc might even through the error if limit is \u003e 1000, I\u0027ll remove \u003e1000 check",
+      "parentUuid": "796251cb_21f271a1",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25a2fe43_3b969164",
         "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-09T20:19:20Z",
       "side": 1,
       "message": "why do we not want to do this for `test`? wouldnt we now be returning both the CTP and TR build?\n\nsimilarly- is it possible/will we expose to user a way to see all individual test runner builds for a suite/testplan?",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f05031_ad83101c",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-11T23:02:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25a2fe43_3b969164",
       "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fc82573_52c025de",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-11T23:02:59Z",
+      "side": 1,
+      "message": "This is generic check for this function.",
+      "parentUuid": "1aee9182_c78e13ca",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5e2c90a_93781357",
         "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2024-01-09T20:19:20Z",
       "side": 1,
       "message": "why not default to `STATUS_NOT_SET`, if another state is added to Swarming API it could hit this default value",
+      "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427ef9cb_5548d4e3",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-11T23:02:59Z",
+      "side": 1,
+      "message": "Not sure if there is any instance where the TaskState is not set.\nMoreover, I can add a check if it STATUS_NOT_SET, but for other states, Cancel, killed, bot_died, are categoried as aborted to make it simple",
+      "parentUuid": "b5e2c90a_93781357",
       "revId": "0cfb116c2626d38bb4f845a7fde6505a375838ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
