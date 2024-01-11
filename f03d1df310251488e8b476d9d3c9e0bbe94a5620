@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5cfe2b_d56fca19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-01-11T00:01:03Z",
+      "side": 1,
+      "message": "this copy is all dead code, right?\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/hosts/cros_repair.py;drc\u003dde4975b4e7f25f899e25b36eda3b888563a5a78f\n\nI\u0027m trying to figure out what else is relevant to $BUG",
+      "revId": "f03d1df310251488e8b476d9d3c9e0bbe94a5620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
