@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c587139_71289e88",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cross_win_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T05:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3954dffc_e7120efb",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "3abcc2bccda2c253d518570f95f8fc26f72ea119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f75f026_b3ad38fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-11T04:59:18Z",
       "side": 1,
       "message": "Could you write explanation comment about what this test checks?",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "3abcc2bccda2c253d518570f95f8fc26f72ea119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b7832b_d35bcadd",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cross_win_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T05:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f75f026_b3ad38fb",
       "range": {
         "startLine": 86,
         "startChar": 5,
