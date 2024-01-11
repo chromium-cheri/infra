@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba92afe_8f5d7a7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:45:01Z",
+      "side": 1,
+      "message": "unnecessary?\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/docs/starlark_config.md#:~:text\u003dexecutables",
+      "parentUuid": "cbe44253_077cb99f",
+      "revId": "30b41aec3edf39555f1939658f49c5f4b0914055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "536f1501_989724a0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1638176c_9b70c799",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CrossWindows_Remote/tools/run_prog.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536f1501_989724a0",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "30b41aec3edf39555f1939658f49c5f4b0914055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037d9104_b83e8b6e",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-01-11T04:40:28Z",
       "side": 1,
       "message": "These are not used?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "30b41aec3edf39555f1939658f49c5f4b0914055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e68407_82100c94",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CrossWindows_Reproxy/tools/run_prog.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037d9104_b83e8b6e",
       "range": {
         "startLine": 5,
         "startChar": 0,
