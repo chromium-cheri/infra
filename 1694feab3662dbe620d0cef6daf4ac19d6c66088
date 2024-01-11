@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b771ec38_f3791e62",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cross_win_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "128a45c5_8a0f51f3",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "288c29c6_f0724ae4",
@@ -135,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93a1968_adde3767",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CrossWindows_Remote/tools/cp.bat",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288c29c6_f0724ae4",
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21fc8dfa_c252377b",
@@ -148,6 +190,24 @@
       "writtenOn": "2024-01-11T04:41:52Z",
       "side": 1,
       "message": "Is this file necessary?",
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399235b0_c44b2c3a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CrossWindows_Reproxy/tools/cp.bat",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21fc8dfa_c252377b",
       "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
