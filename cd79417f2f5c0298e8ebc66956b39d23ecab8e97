@@ -70,6 +70,47 @@
       "parentUuid": "2f23ab05_6d4f861d",
       "revId": "cd79417f2f5c0298e8ebc66956b39d23ecab8e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c65b06_bc864a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-11T04:33:28Z",
+      "side": 1,
+      "message": "ack, \nI thought we already have option as browser store this info in UFS, or i mistaken.",
+      "parentUuid": "64ed039a_08915a2c",
+      "revId": "cd79417f2f5c0298e8ebc66956b39d23ecab8e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dda67c_dddfed17",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-11T04:33:28Z",
+      "side": 1,
+      "message": "nit: just a question, what do yo think to call them as `ro_firmware` and `rw_firmware`.",
+      "range": {
+        "startLine": 192,
+        "startChar": 9,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "cd79417f2f5c0298e8ebc66956b39d23ecab8e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
