@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54da5479_c7877c32",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:33:16Z",
+      "side": 1,
+      "message": "we use absolute path in hashfs\u0027s entry init.",
+      "parentUuid": "58ad8bc3_d7bc4af5",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 54
+      },
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc08769_0a3ff9df",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-11T04:29:30Z",
       "side": 1,
       "message": "Do we want to remove this path at some point? If so, please leave a TODO.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e42556_5fef28bf",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-11T04:33:16Z",
+      "side": 1,
+      "message": "I think it is not used, so remote this now.",
+      "parentUuid": "7dc08769_0a3ff9df",
       "range": {
         "startLine": 53,
         "startChar": 0,
