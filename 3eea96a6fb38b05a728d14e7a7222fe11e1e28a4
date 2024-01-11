@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16b2240b_5ec11761",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-11T18:33:30Z",
+      "side": 1,
+      "message": "Might not need full info always. Besides, this depends on how long it takes for the RPC. If it\u0027s too long and there is not much use for the extra details, I\u0027d like to drop it",
+      "parentUuid": "688f3023_71273aaf",
+      "revId": "3eea96a6fb38b05a728d14e7a7222fe11e1e28a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85c69e5c_d937eefd",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-11T18:17:54Z",
       "side": 1,
       "message": "Please comment this out. You can\u0027t combine GoConvey with `t.Parallel` technically.\n\nCommenting it out signals to us that we\u0027re intentionally not using the parallel feature because of GoConvey (and reminds me to uncomment it when we finish replacing GoConvey with GoConvey2)",
+      "revId": "3eea96a6fb38b05a728d14e7a7222fe11e1e28a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcd1365_4ffb0c98",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 3932,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-11T18:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85c69e5c_d937eefd",
       "revId": "3eea96a6fb38b05a728d14e7a7222fe11e1e28a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
