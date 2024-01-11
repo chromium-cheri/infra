@@ -22,6 +22,30 @@
       },
       "revId": "18d098358157b480c60d5b1156ebe67578a656db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bab7ce_3c527cf1",
+        "filename": "crdx/packages/log-veiwer/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-11T04:43:47Z",
+      "side": 1,
+      "message": "A1: Not yet, but the first component to add will use it, the VirtualTree.\nA2L For both of our projects this will likely only be used by the log-viewer so I didn\u0027t want to add more dependencies to projects using this library, and perhaps even remove as a dependency from testhaus.",
+      "parentUuid": "99497a70_38369c78",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "18d098358157b480c60d5b1156ebe67578a656db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
