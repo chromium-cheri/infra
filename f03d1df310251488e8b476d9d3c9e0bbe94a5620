@@ -16,6 +16,47 @@
       "message": "this copy is all dead code, right?\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/hosts/cros_repair.py;drc\u003dde4975b4e7f25f899e25b36eda3b888563a5a78f\n\nI\u0027m trying to figure out what else is relevant to $BUG",
       "revId": "f03d1df310251488e8b476d9d3c9e0bbe94a5620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea930f8_40996165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-11T01:48:56Z",
+      "side": 1,
+      "message": "auto repair in autotest is not longer in use, except for moblab",
+      "parentUuid": "fe5cfe2b_d56fca19",
+      "revId": "f03d1df310251488e8b476d9d3c9e0bbe94a5620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2733129_9040d4d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/enrollment_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-11T01:48:56Z",
+      "side": 1,
+      "message": "from which version it is supported?\n\nwe have some. old version in the lab go/stable-version, so maybe we need support both cases as for old OS that seems is not working?",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "f03d1df310251488e8b476d9d3c9e0bbe94a5620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
