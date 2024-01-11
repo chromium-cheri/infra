@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4427e402_55ee8526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-01-11T01:51:56Z",
+      "side": 1,
+      "message": "hmm, well I\u0027m working on removing this cache file entirely. would that break moblab eventually, then? I can try to port this same change over there if I have to...",
+      "parentUuid": "aea930f8_40996165",
+      "revId": "f03d1df310251488e8b476d9d3c9e0bbe94a5620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2733129_9040d4d4",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-01-11T01:48:56Z",
       "side": 1,
       "message": "from which version it is supported?\n\nwe have some. old version in the lab go/stable-version, so maybe we need support both cases as for old OS that seems is not working?",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "f03d1df310251488e8b476d9d3c9e0bbe94a5620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4018f3f_00a915dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/enrollment_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-01-11T01:51:56Z",
+      "side": 1,
+      "message": "This always worked. It would be a tiny bit slower (as much as 1-2 seconds, instead of a few milliseconds) on older releases, since it would try to access the flash directly instead of a cached version, but is otherwise functional.",
+      "parentUuid": "a2733129_9040d4d4",
       "range": {
         "startLine": 48,
         "startChar": 38,
