@@ -122,17 +122,18 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 		cherryPick: false,
 	}
 
-	// For now, the internal repository is only supported for invokedSrc.
+	// For now, the internal repository is only supported for invokedSrc, so publicGoHost
+	// is used below..
+	//
 	// TODO: In the future, we will probably have subrepos in the security repository.
 	// Which version of Go will we want to test against in that case?
-	const publicGoHost = "go.googlesource.com"
-
 	var goSrc, subrepoSrc *sourceSpec
 	var err error
 	if isGoProject(invokedSrc.project) {
 		goSrc = invokedSrc
 		if !isGoProject(inputs.Project) {
 			// We're testing the tip of inputs.Project's main branch against a Go commit.
+			//
 			subrepoSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, inputs.Project, mainBranch)
 			if err != nil {
 				return nil, fmt.Errorf("sourceForBranch: %w", err)
