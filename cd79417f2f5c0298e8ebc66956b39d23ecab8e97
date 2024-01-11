@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0c8a40_3b76dd15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-11T01:40:26Z",
+      "side": 1,
+      "message": "LGTM\n\n\nIs there reason to put this data to the DUT state instead to labstation it self? http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto?l\u003d83\n\nI think having in labstation will keep more structured as the data is not expected to be changes so often as states.",
+      "revId": "cd79417f2f5c0298e8ebc66956b39d23ecab8e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
