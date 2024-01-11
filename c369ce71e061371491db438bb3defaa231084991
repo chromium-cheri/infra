@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1860a549_7da4bc3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-11T14:39:10Z",
+      "side": 1,
+      "message": "I understand this is needed for `View Jobs` page in Phase 2 but it still means a user can\u0027t launch any tests for devices not on their box. Do we have a long term plan to re-enable this functionality @prasadv@chromium.org",
+      "revId": "c369ce71e061371491db438bb3defaa231084991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
