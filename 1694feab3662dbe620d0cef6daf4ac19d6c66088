@@ -93,6 +93,63 @@
       },
       "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128a45c5_8a0f51f3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_cross_win_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-11T04:41:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\t\tStderrRaw: []byte(\"../../tools/cp: Permission denied\\n\"),\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288c29c6_f0724ae4",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CrossWindows_Remote/tools/cp.bat",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-11T04:41:52Z",
+      "side": 1,
+      "message": "Is this file necessary?",
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fc8dfa_c252377b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CrossWindows_Reproxy/tools/cp.bat",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-11T04:41:52Z",
+      "side": 1,
+      "message": "Is this file necessary?",
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
