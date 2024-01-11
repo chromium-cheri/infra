@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ad8bc3_d7bc4af5",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-11T04:29:30Z",
+      "side": 1,
+      "message": "Why does it need to normalize them to absolute paths for hashfs?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 54
+      },
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc08769_0a3ff9df",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-11T04:29:30Z",
+      "side": 1,
+      "message": "Do we want to remove this path at some point? If so, please leave a TODO.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "1694feab3662dbe620d0cef6daf4ac19d6c66088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
