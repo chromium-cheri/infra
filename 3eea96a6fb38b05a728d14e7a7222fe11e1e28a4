@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "572e37d0_ca684e98",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-11T18:35:41Z",
+      "side": 1,
+      "message": "Done. Marking resolved based on in person conversation.",
+      "parentUuid": "16b2240b_5ec11761",
+      "revId": "3eea96a6fb38b05a728d14e7a7222fe11e1e28a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85c69e5c_d937eefd",
