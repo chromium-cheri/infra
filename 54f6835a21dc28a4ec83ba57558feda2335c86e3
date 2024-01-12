@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "652e064a_56bef473",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-12T01:59:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a4389b8_b8074cf3",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 40
+      },
+      "revId": "54f6835a21dc28a4ec83ba57558feda2335c86e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710113c8_dead6f05",
