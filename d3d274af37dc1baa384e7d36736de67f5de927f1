@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd923ac_c5eda886",
+        "filename": "go/src/infra/tools/result_adapter/cmd_go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-12T22:05:25Z",
+      "side": 1,
+      "message": "nit: `r.VerboseTestOutput` so there\u0027s only one place with the default value",
+      "range": {
+        "startLine": 44,
+        "startChar": 47,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "d3d274af37dc1baa384e7d36736de67f5de927f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd96c9ba_906fbd65",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-12T22:05:25Z",
+      "side": 1,
+      "message": "nit: del",
+      "range": {
+        "startLine": 87,
+        "startChar": 44,
+        "endLine": 87,
+        "endChar": 47
+      },
+      "revId": "d3d274af37dc1baa384e7d36736de67f5de927f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54e103c_eaa3b39a",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-12T22:05:25Z",
+      "side": 1,
+      "message": "Did you forget to call sort.Strings?",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 8
+      },
+      "revId": "d3d274af37dc1baa384e7d36736de67f5de927f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
