@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b0c690_ada1db2d",
+        "filename": "go/src/infra/cros/satlab/common/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-12T20:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ecd062_05bda128",
+      "revId": "f4e46e154a1a97749886f9ab4506d5a0724300c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d1ee86_f318ed08",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-12T15:11:50Z",
       "side": 1,
       "message": "a simpler URL scheme is `http://ci.chromium.org/b/\u003cbuild id\u003e`, which redirects to the full link. prefer that since it will simplify a lot of this logic",
+      "revId": "f4e46e154a1a97749886f9ab4506d5a0724300c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f234a49_a417ba81",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-12T20:16:15Z",
+      "side": 1,
+      "message": "Agree! I thought so, but was not sure if the redirect works externally.\nAnyways I\u0027ll make this change as suggested.",
+      "parentUuid": "f8d1ee86_f318ed08",
       "revId": "f4e46e154a1a97749886f9ab4506d5a0724300c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "also- didnt realize we arent exporting the account id directly onto the satlab device, would definitely want to avoid parsing the zone string to do that since it will break UI for internal users (not P0 but nice to avoid)",
       "parentUuid": "8a191ee3_ff63ca49",
+      "revId": "f4e46e154a1a97749886f9ab4506d5a0724300c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0c9e4f_047c8d6b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-12T20:16:15Z",
+      "side": 1,
+      "message": "Correct! Added a TODO to tackle this later.",
+      "parentUuid": "8801249d_33da2977",
       "revId": "f4e46e154a1a97749886f9ab4506d5a0724300c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
