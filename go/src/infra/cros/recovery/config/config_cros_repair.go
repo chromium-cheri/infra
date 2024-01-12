@@ -2563,7 +2563,7 @@ func crosRepairActions() map[string]*Action {
 				"Wait to be SSHable (normal boot)",
 				"Print active devices",
 				"Is Flex booted from USB-drive",
-				"Run chromeos-install for Flex",
+				"Install Flex via the os_install_service",
 				"Sleep 10 seconds",
 				"Power OFF DUT by servo",
 				"Direct USB-drive to servo host",
@@ -2573,6 +2573,18 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Install Flex via the os_install_service": {
+			Docs: []string{
+				"Install Flex via a DBus call to the os_install_service."
+			},
+			Dependencies: []string{
+				"Is Flex device",
+			},
+			ExecName: "cros_install_flex",
+			ExecTimeout: &durationpb.Duration{Seconds: 600},
+			RunControl:  RunControl_ALWAYS_RUN,
+
 		},
 		"Run chromeos-install for Flex": {
 			Docs: []string{

@@ -269,9 +269,29 @@ func isTimeToForceDownloadImageToUsbKeyExec(ctx context.Context, info *execs.Exe
 	return errors.Reason("is time to force download image to usbkey: Fail count: %d", repairFailedCount).Err()
 }
 
+// Installs Flex via the os_install_service.
+//
+// The installation destination disk must be determined at runtime on ChromeOS Flex.
+installFlexViaOsInstallService(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	run := info.DefaultRunner()
+	// Send the StartOsInstall DBus message.
+	startInstallTimeout := argsMap.asDuration(ctx, "start_install_timeout", 2, time.Second)
+	startInstallCmd := `sudo -u chronos dbus-send --system --dest=org.chromium.OsInstallService
+ /org/chromium/OsInstallService org.chromium.OsInstallService.StartOsInstall`
+	_, err := run(ctx, startInstallTimeout,  startInstallCmd)
+	if err != nil {
+		return errors.Annotate(err, "unable to start the OS install ").Err()
+	// Listen for the OsInstallStatusChanged signal.
+	installTimeout := argsMap.AsDuration(ctx, "install_timeout", 600, time.Second)
+	signalMember := "OsInstallStatusChanged"
+	statusChangedCmd : `dbus-monitor --profile --system "sender=org.chromium.OsInstallService,member=$member"`
+}
+
 func init() {
 	execs.Register("cros_dev_mode_boot_from_servo_usb_drive", devModeBootFromServoUSBDriveExec)
 	execs.Register("cros_run_chromeos_install_command_after_boot_usbdrive", runChromeosInstallCommandWhenBootFromUSBDriveExec)
 	execs.Register("cros_install_in_recovery_mode", installFromUSBDriveInRecoveryModeExec)
 	execs.Register("cros_is_time_to_force_download_image_to_usbkey", isTimeToForceDownloadImageToUsbKeyExec)
+	execs.Register("cros_install_chromeos_flex", installFlexViaOsInstallService) 
 }
