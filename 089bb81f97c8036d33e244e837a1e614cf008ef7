@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e1c119_62845849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-12T16:59:33Z",
+      "side": 1,
+      "message": "Nice work on making this simple (and easy to maintain), and orthogonal to `CompileOnly`. So much nicer than its previous version. :)\n\nThanks.",
+      "revId": "089bb81f97c8036d33e244e837a1e614cf008ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869028d1_4ba2e4b2",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-12T16:59:33Z",
+      "side": 1,
+      "message": "What is the current working directory in this context?\n\nWould it be better to set it to some known, absolute directory, like `spec.goroot`, or is \".\" a better choice?",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "089bb81f97c8036d33e244e837a1e614cf008ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cea7949_0f824436",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-12T16:59:33Z",
+      "side": 1,
+      "message": "Do I understand it right that you decided to make this happen at runtime and not a part of cached Go toolchains because it\u0027s deemed a better trade-off this way? That is, it\u0027s fairly inexpensive to just go install -race those two commands on demand, and otherwise reuse existing toolchains? It seems good to me too.",
+      "revId": "089bb81f97c8036d33e244e837a1e614cf008ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
