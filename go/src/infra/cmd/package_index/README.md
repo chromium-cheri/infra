@@ -1,4 +1,4 @@
-package_index generates kzips for [Kythe](https://kythe.io/) to use in
+package_index generates kzips for [Kythe](https://kythe.io/) to use inn
 generating cross-references in Code Search.
 
 Googlers: For more information on package_index and its usage, refer to the
