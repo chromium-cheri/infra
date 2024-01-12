@@ -164,6 +164,8 @@ const (
 	TestPlan               = "testplan"
 	TestPlanIDTag          = "test-plan-id"
 	TestTypeTag            = "test-type"
+	MiloSite               = "https://luci-milo.appspot.com/"
+	TesthausUrlTempplate   = "https://tests.chromeos.goog/p/chromeos/search?union=AND&viewMode=List&"
 )
 
 // CommonFlags controls some commonly-used CLI flags.

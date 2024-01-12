@@ -1956,6 +1956,8 @@ func TestListTasksShouldSuccess(t *testing.T) {
 				Hostname:    "",
 				LabelPool:   "pool_1",
 				SatlabId:    "satlab-id",
+				TaskUrl:     "https://luci-milo.appspot.com//p/chromeos/builders/cros_test_platform/cros_test_platform/b1234",
+				ResultsUrl:  "https://tests.chromeos.goog/p/chromeos/search?union=AND&viewMode=List&filter=buildbucket_build_id~1234&accountId=satlab&days=30",
 			},
 		},
 	}

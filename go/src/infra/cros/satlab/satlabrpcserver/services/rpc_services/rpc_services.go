@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -1435,6 +1436,8 @@ func getJobDetails(ctx context.Context, taskInfo *swarmingapi.TaskResultResponse
 		// CTP task we don't need hostname as it is ran on GCE VM bots
 		job.Hostname = getDutHostName(taskInfo.GetBotDimensions())
 	}
+	job.TaskUrl = getMiloBuildLink(tagsInfo)
+	job.ResultsUrl = getTestResultsLink(tagsInfo)
 
 	logging.Infof(ctx, "Job with details %s, %s, %s", job.LabelPool, job.Name, job.Hostname)
 
@@ -1496,4 +1499,27 @@ func convertTagsSliceToMap(tags []string) map[string]string {
 	}
 
 	return tagsMap
+}
+
+// getMiloBuildLink returns the LUCI Milo build link.
+func getMiloBuildLink(info map[string]string) string {
+	builderName := site.DefaultTestRunnerBuilderName
+	if info[site.BuilderTag] == site.GetCTPBuilder() {
+		builderName = site.GetCTPBuilder()
+	}
+	return fmt.Sprintf("%s/p/%s/builders/%s/%s/b%s", site.MiloSite, site.GetLUCIProject(), site.GetCTPBucket(), builderName, info[site.BuildBucketIDTag])
+}
+
+// getTestResultsLink returns the testhaus result link.
+func getTestResultsLink(info map[string]string) string {
+	filters := fmt.Sprintf("%s~%s", site.BuildBucketIDTag, info[site.BuildBucketIDTag])
+	daysToFilter := 30
+	accountID := site.GetUFSZone()
+	re := regexp.MustCompile("[0-9]+")
+	n := re.FindAllString(accountID, -1)
+	if len(n) > 0 {
+		accountID = n[0]
+	}
+
+	return fmt.Sprintf("%sfilter=%s&accountId=%s&days=%d", site.TesthausUrlTempplate, filters, accountID, daysToFilter)
 }
