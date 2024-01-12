@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de7abcb_34a9fa0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-12T08:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b7fbc1_9cc4d714",
+      "revId": "818dfde533b643ea01894d871443a39dc3fb17a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0ddbd8_185aa8df",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-10T07:17:08Z",
       "side": 1,
       "message": "Is it possible to explain why?\nhttp://go/tott/689",
+      "revId": "818dfde533b643ea01894d871443a39dc3fb17a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac098073_d92639ba",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-12T08:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d0ddbd8_185aa8df",
       "revId": "818dfde533b643ea01894d871443a39dc3fb17a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b953c2_e4afe8a8",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-12T08:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc49b243_f630efd4",
+      "range": {
+        "startLine": 738,
+        "startChar": 14,
+        "endLine": 738,
+        "endChar": 34
+      },
+      "revId": "818dfde533b643ea01894d871443a39dc3fb17a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d839263d_fc32c193",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-01-10T07:01:39Z",
       "side": 1,
       "message": "Can you update this comment?",
+      "range": {
+        "startLine": 741,
+        "startChar": 0,
+        "endLine": 741,
+        "endChar": 39
+      },
+      "revId": "818dfde533b643ea01894d871443a39dc3fb17a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9892b86b_a687cb26",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-12T08:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d839263d_fc32c193",
       "range": {
         "startLine": 741,
         "startChar": 0,
