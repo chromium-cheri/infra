@@ -93,7 +93,7 @@ func HandleMixins(md *dirmdpb.Metadata, cm map[string]int64, root string) (map[s
 			continue
 		}
 
-		err = applyBuganizerID(mixin, cm)
+		err = applyBuganizerPublicID(mixin, cm)
 		if err != nil {
 			return toProcess, errors.Annotate(err, fmt.Sprintf("Mixin failure at %s", mfp)).Err()
 		}
@@ -120,7 +120,7 @@ func HandleMetadata(md *dirmdpb.Metadata, cm map[string]int64, dir string) (*dir
 		return md, nil
 	}
 
-	err := applyBuganizerID(md, cm)
+	err := applyBuganizerPublicID(md, cm)
 	if err != nil {
 		return nil, errors.Annotate(err, fmt.Sprintf("Failure at %s", dir)).Err()
 	}
@@ -128,9 +128,9 @@ func HandleMetadata(md *dirmdpb.Metadata, cm map[string]int64, dir string) (*dir
 	return md, nil
 }
 
-// applyBuganizerID applies a Buganizer ComponentID to the metadata if the
+// applyBuganizerPublicID applies a Buganizer ComponentID to the metadata if the
 // Monorail component is mapped to an ID in the provided mapping.
-func applyBuganizerID(md *dirmdpb.Metadata, cm map[string]int64) error {
+func applyBuganizerPublicID(md *dirmdpb.Metadata, cm map[string]int64) error {
 	// Lower case the component
 	lower := strings.ToLower(md.Monorail.Component)
 
@@ -140,7 +140,7 @@ func applyBuganizerID(md *dirmdpb.Metadata, cm map[string]int64) error {
 		// that are non existent in both Monorail and the actual mapping.
 		return errors.Reason(fmt.Sprintf("%s is missing from the provided mapping", md.Monorail.Component)).Err()
 	}
-	md.Buganizer = &dirmdpb.Buganizer{
+	md.BuganizerPublic = &dirmdpb.Buganizer{
 		ComponentId: val,
 	}
 
