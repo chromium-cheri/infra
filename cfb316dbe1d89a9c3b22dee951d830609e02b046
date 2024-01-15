@@ -49,6 +49,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15e94e77_e48f3a7d",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-15T07:32:07Z",
+      "side": 1,
+      "message": "+1 to update doc.",
+      "parentUuid": "e2f93bdd_92106e42",
+      "range": {
+        "startLine": 625,
+        "startChar": 21,
+        "endLine": 625,
+        "endChar": 92
+      },
+      "revId": "cfb316dbe1d89a9c3b22dee951d830609e02b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc2732e_89c8b23a",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-15T07:32:07Z",
+      "side": 1,
+      "message": "Should this part also be updated?",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "cfb316dbe1d89a9c3b22dee951d830609e02b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd132c1_17da37fb",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-15T07:32:07Z",
+      "side": 1,
+      "message": "Is this function still used?",
+      "range": {
+        "startLine": 718,
+        "startChar": 5,
+        "endLine": 718,
+        "endChar": 17
+      },
+      "revId": "cfb316dbe1d89a9c3b22dee951d830609e02b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc1a7d88_3ae357bf",
         "filename": "go/src/infra/build/siso/execute/cmd.go",
         "patchSetId": 3
