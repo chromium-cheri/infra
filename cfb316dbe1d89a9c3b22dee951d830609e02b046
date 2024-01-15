@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bbbd05_eba589e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-15T06:44:44Z",
+      "side": 1,
+      "message": "Why it is better to change return type for RecordOutputs?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "cfb316dbe1d89a9c3b22dee951d830609e02b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f93bdd_92106e42",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-15T06:44:44Z",
+      "side": 1,
+      "message": "No need to update this?",
+      "range": {
+        "startLine": 625,
+        "startChar": 21,
+        "endLine": 625,
+        "endChar": 92
+      },
+      "revId": "cfb316dbe1d89a9c3b22dee951d830609e02b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1a7d88_3ae357bf",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-15T06:44:44Z",
+      "side": 1,
+      "message": "Could you elaborate this TODO comment more?\nI cannot understand what actually we want to do.",
+      "range": {
+        "startLine": 758,
+        "startChar": 10,
+        "endLine": 758,
+        "endChar": 33
+      },
+      "revId": "cfb316dbe1d89a9c3b22dee951d830609e02b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
