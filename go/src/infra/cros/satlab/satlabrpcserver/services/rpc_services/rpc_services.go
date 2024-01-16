@@ -868,6 +868,12 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 		return nil, err
 	}
 
+	duts, err = s.UpdateBotStatus(ctx, duts)
+	if err != nil {
+		logging.Errorf(ctx, "gRPC Service error: list_duts: %w", err)
+		return nil, err
+	}
+
 	// Get the USB device connected to extract Cr50/Ti50 and Servo serials serial numbers
 	usbDevices, err := s.dutService.GetUSBDevicePaths(ctx)
 	if err != nil {
@@ -933,6 +939,68 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 	}
 
 	return &pb.ListDutsResponse{Duts: duts}, nil
+}
+
+func (s *SatlabRpcServiceServer) UpdateBotStatus(ctx context.Context, dutList []*pb.Dut) ([]*pb.Dut, error) {
+	logging.Infof(ctx, "UpdateBotStatus dutList %v", dutList)
+	satlabID, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+	// All Satlab drone names are set as "satlab-<serial number of satlab box>"
+	droneName := fmt.Sprintf("%s-%s", site.Satlab, satlabID)
+	req := &swarmingapi.BotsRequest{
+		Limit: int32(25),
+		Dimensions: []*swarmingapi.StringPair{
+			{
+				Key:   "drone",
+				Value: droneName,
+			},
+		},
+	}
+	botList, err := s.swarmingService.ListBots(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	// ouch, nested for loops
+	for _, dut := range dutList {
+		for _, bot := range botList.Items {
+			// botName := getDutHostName(bot.Dimensions)
+			// site.GetBotPrefix() is always suffixed with '-'
+			dutBotName := fmt.Sprintf("%s%s", site.GetBotPrefix(), dut.Name)
+			if dutBotName == bot.GetBotId() { //getDutHostName(bot.Dimensions) {
+				// create empty botStatus
+				botInfo := &pb.BotInfo{}
+				// check all different statuses
+				if bot.GetIsDead() {
+					botInfo.BotState = pb.BotInfo_DEAD
+				} else if bot.GetQuarantined() {
+					botInfo.BotState = pb.BotInfo_QUARANTINED
+				} else if bot.GetTaskId() != "" {
+					botInfo.BotState = pb.BotInfo_BUSY
+					botInfo.CurrentTask = createTaskLink(bot.TaskId)
+				} else if bot.GetTaskId() == "" {
+					botInfo.BotState = pb.BotInfo_IDLE
+				} else {
+					botInfo.BotState = pb.BotInfo_NO_STATE_SET
+				}
+				// append the tasks status to the Dut object
+				dut.BotInfo = botInfo
+				// exit the loop
+				break
+			}
+		}
+	}
+
+	return dutList, nil
+}
+
+func createTaskLink(taskID string) string {
+	// If task ID is empty, we can return an empty string
+	if taskID == "" {
+		return ""
+	}
+	return fmt.Sprintf("%s%s", site.TaskLinkTemplate, taskID)
 }
 
 // DeleteDuts the RPC service for deleting DUTs
