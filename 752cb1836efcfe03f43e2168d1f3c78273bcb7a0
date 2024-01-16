@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91f60287_4fc7b24d",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-16T02:20:00Z",
+      "side": 1,
+      "message": "Can you add an usage help like other helpers?",
+      "parentUuid": "c6f60622_372af387",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "752cb1836efcfe03f43e2168d1f3c78273bcb7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc4cd99_4bcb58cc",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-16T02:20:00Z",
+      "side": 1,
+      "message": "why does it sort by updated time?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "752cb1836efcfe03f43e2168d1f3c78273bcb7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33b46f3c_440fbfe9",
         "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
         "patchSetId": 2
