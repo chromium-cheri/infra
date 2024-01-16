@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c964a6_7be3b655",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-16T23:15:33Z",
+      "side": 1,
+      "message": "\u003e \"remainig\" is a possible misspelling of \"remaining\".\n\nPlease fix.",
+      "parentUuid": "497e6d1b_318f18c9",
+      "range": {
+        "startLine": 95,
+        "startChar": 46,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "46d8290f818b41da649a53976d66973b8bcb8e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af19930_ef06fde6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-16T23:15:33Z",
+      "side": 1,
+      "message": "\u003e \"remaning\" is a possible misspelling of \"remaining\".\n\nPlease fix.",
+      "parentUuid": "626c2918_b9d0d6c6",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "46d8290f818b41da649a53976d66973b8bcb8e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
