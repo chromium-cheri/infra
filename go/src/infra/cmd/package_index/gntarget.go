@@ -69,7 +69,7 @@ func NewGnTargets(gnTargetsPath string) *GnTargets {
 	gn := &GnTargets{
 		filePath: gnTargetsPath,
 		processors: []processor{protoTargetProcessor, mojomTargetProcessor,
-			torqueTargetProcessor},
+			torqueTargetProcessor, tsTargetProcessor},
 	}
 	return gn
 }
@@ -142,9 +142,11 @@ func (gnTargets *GnTargets) ProcessGnTargets(ctx context.Context, rootPath, outD
 		// Get and process the compilation unit.
 		unit, err := gnInterface.getUnit()
 		if err != nil {
+			panic(err)
 			return err
 		}
 		if unit == nil {
+			panic(err)
 			continue
 		}
 		targetUnitOut <- unit
