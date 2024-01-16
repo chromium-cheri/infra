@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91b7d80_711293a3",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-01-16T23:45:05Z",
+      "side": 1,
+      "message": "I imagine there\u0027s got to be a better way for ppl to determine recipe repo URLs.\n\nWhat about linking to [this](https://chrome-internal.googlesource.com/infra/infra_internal/+/18a55a99/infra/config/subprojects/recipes.star#65) file and telling ppl to inspect the URLs?\n\nrandymaldonado/yuanjunh: any ideas?",
+      "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
