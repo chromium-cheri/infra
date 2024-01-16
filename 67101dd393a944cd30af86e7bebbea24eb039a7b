@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d02c639_b3ec3b23",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-16T05:11:16Z",
+      "side": 1,
+      "message": "Can you extract this as a function? e.g.\n\n```\nfor _, s :\u003d range st.Entries {\n  ...\n  diff :\u003d getDiff(cur, base)\n  if diff \u003d\u003d nil {\n    continue\n  }\n  buf, err :\u003d json.MarshalIndent(diff, \"\", \" \")\n  ...\n}\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "67101dd393a944cd30af86e7bebbea24eb039a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
