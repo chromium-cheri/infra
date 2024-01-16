@@ -191,6 +191,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45dc61b_65b6c889",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-16T04:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93939c2f_27a32b32",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "752cb1836efcfe03f43e2168d1f3c78273bcb7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33b46f3c_440fbfe9",
