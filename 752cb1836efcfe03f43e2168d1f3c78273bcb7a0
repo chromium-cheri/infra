@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d89adba_8569cf99",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-16T02:53:00Z",
+      "side": 1,
+      "message": "$ siso ninja -C out/siso\n$ siso ninja -C out/siso --clobber\n$ siso ninja -C out/siso --clobber\n$ siso fs diff -C out/siso | jq .name \n\nlisted that file (file digest differs between build)",
+      "parentUuid": "8ea802b5_b1e0df12",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "752cb1836efcfe03f43e2168d1f3c78273bcb7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc4cd99_4bcb58cc",
@@ -109,6 +133,30 @@
       "writtenOn": "2024-01-16T02:20:00Z",
       "side": 1,
       "message": "why does it sort by updated time?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "752cb1836efcfe03f43e2168d1f3c78273bcb7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e603b812_dc766f4e",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-16T02:53:00Z",
+      "side": 1,
+      "message": "to get modified files in build order.",
+      "parentUuid": "5fc4cd99_4bcb58cc",
       "range": {
         "startLine": 65,
         "startChar": 0,
