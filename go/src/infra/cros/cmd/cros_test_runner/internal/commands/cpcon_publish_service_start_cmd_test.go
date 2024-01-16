@@ -24,7 +24,7 @@ func TestCpconPublishStartCmd_UnsupportedSK(t *testing.T) {
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosPublishTemplatedContainer(
-			containers.CrosCpconPublishTemplatedContainerType,
+			containers.CrosPublishTemplatedContainerType,
 			"container/image/path",
 			ctr)
 		exec := executors.NewCrosPublishExecutor(
@@ -44,7 +44,7 @@ func TestCpconPublishStartCmd_MissingDeps(t *testing.T) {
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosPublishTemplatedContainer(
-			containers.CrosCpconPublishTemplatedContainerType,
+			containers.CrosPublishTemplatedContainerType,
 			"container/image/path",
 			ctr)
 		exec := executors.NewCrosPublishExecutor(
@@ -64,7 +64,7 @@ func TestCpconPublishStartCmd_UpdateSK(t *testing.T) {
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosPublishTemplatedContainer(
-			containers.CrosCpconPublishTemplatedContainerType,
+			containers.CrosPublishTemplatedContainerType,
 			"container/image/path",
 			ctr)
 		exec := executors.NewCrosPublishExecutor(
@@ -86,7 +86,7 @@ func TestCpconPublishStartCmd_ExtractDepsSuccess(t *testing.T) {
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosPublishTemplatedContainer(
-			containers.CrosCpconPublishTemplatedContainerType,
+			containers.CrosPublishTemplatedContainerType,
 			"container/image/path",
 			ctr)
 		exec := executors.NewCrosPublishExecutor(
