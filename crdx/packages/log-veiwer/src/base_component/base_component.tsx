@@ -5,7 +5,5 @@
 import { Box } from '@mui/material';
 
 export function BaseComponent() {
-  return (
-    <Box>Base component</Box>
-  );
+  return <Box>Base component</Box>;
 }
