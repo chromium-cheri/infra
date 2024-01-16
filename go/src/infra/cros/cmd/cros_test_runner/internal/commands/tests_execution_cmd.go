@@ -87,6 +87,13 @@ func (cmd *TestsExecutionCmd) extractDepsFromHwTestStateKeeper(
 	}
 	cmd.TestSuites = sk.CftTestRequest.GetTestSuites()
 	cmd.TestArgs = sk.TestArgs
+	if bugId, found := sk.CftTestRequest.AutotestKeyvals["bugId"]; found {
+		cmd.TestArgs.Args = append(cmd.TestArgs.Args, &testapi.AutotestExecutionMetadata_Arg{
+			Flag:  "bugId",
+			Value: bugId,
+		})
+	}
+
 	cmd.TastArgs, _ = getTastExecutionMetadata(sk.CftTestRequest)
 
 	if sk.PrimaryDevice == nil || sk.PrimaryDevice.Dut == nil {
