@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd41c4b4_c03aa505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-16T15:58:00Z",
+      "side": 1,
+      "message": "Updated the CL to reflect this without highlighted rows.",
+      "parentUuid": "70a51a44_8d459789",
+      "revId": "5e4a4327985aa957f480fdaac3732144fb7156ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fed250ba_4a0d7465",
         "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/api/resources.ts",
         "patchSetId": 15
