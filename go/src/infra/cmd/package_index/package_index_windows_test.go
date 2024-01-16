@@ -284,7 +284,7 @@ func TestPackageIndexWindows(t *testing.T) {
 					So(dataContentOut, ShouldResemble, dataContentExpected)
 				}
 
-				// Check generated unit protos match expected.
+				// Check generated unit protos match expected. (FAIL)
 				So(len(unitInfo), ShouldEqual, len(unitMap))
 				for _, file := range unitInfo {
 					rcUnit, err := file.Open()
