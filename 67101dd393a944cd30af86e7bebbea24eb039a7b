@@ -22,6 +22,30 @@
       },
       "revId": "67101dd393a944cd30af86e7bebbea24eb039a7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64744ded_aa8e7cdc",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/diff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-16T05:12:36Z",
+      "side": 1,
+      "message": "or just `getDiffType` for the switch-cases.",
+      "parentUuid": "7d02c639_b3ec3b23",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "67101dd393a944cd30af86e7bebbea24eb039a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
