@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31deb952_0f6ff2ac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-16T18:40:04Z",
+      "side": 1,
+      "message": "Please also update https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/app/controller/change.go;l\u003d633",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "3ea83eaf170dd0279e04980a4a0b1e3defd97069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
