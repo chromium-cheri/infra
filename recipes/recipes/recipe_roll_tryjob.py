@@ -463,14 +463,17 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
 
   # expected != None at this point, so actual_footer must be None
   msg = FOOTER_ADD_TEMPLATE + EXTRA_MSG[expected_footer]
-  return _failing_step(
-      api, 'MISSING FOOTER IN CL MESSAGE',
-      msg.format(
+  expanded_message = msg.format(
           footer=expected_footer,
           up_id=upstream_id,
           down_id=downstream_id,
-          down_recipes=downstream_repo.recipes_py,
-      ))
+          down_recipes=downstream_repo.recipes_py)
+  if 'build_limited' in downstream_id:
+    expanded_message += """
+
+Hint: Acquire build_limited via "fetch infra_internal" and inspecting its
+".gclient_entries"."""
+  return _failing_step(api, 'MISSING FOOTER IN CL MESSAGE', expanded_message)
 
 
 def GenTests(api):
