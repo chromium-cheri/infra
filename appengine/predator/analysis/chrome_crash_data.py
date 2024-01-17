@@ -4,13 +4,13 @@
 
 import json
 import logging
+from functools import cached_property
 
 from analysis import detect_regression_range
 from analysis.chromecrash_parser import CracasCrashParser
 from analysis.chromecrash_parser import FracasCrashParser
 from analysis.crash_data import CrashData
 from analysis.dependency_analyzer import DependencyAnalyzer
-from decorators import cached_property
 
 
 class ChromeCrashData(CrashData):

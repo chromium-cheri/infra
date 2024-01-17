@@ -3,11 +3,11 @@
 # found in the LICENSE file.
 
 import logging
+from functools import cached_property
 
 from analysis.crash_data import CrashData, SIGNATURE_MAX_LENGTH
 from analysis.dependency_analyzer import DependencyAnalyzer
 from analysis.uma_sampling_profiler_parser import UMASamplingProfilerParser
-from decorators import cached_property
 
 # TODO(cweakliam): Rename CrashData to something more generic now that Predator
 # deals with regressions as well as crashes

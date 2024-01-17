@@ -5,10 +5,9 @@
 import logging
 import math
 import re
+from functools import cached_property
 
 import six
-
-from decorators import cached_property
 
 _CHROMIUM_REPO = 'https://chromium.googlesource.com/chromium/src/'
 _HYPER_BLAME_IGNORE_REVISIONS_PATH = '.git-blame-ignore-revs'

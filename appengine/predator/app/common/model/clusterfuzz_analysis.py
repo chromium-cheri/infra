@@ -8,7 +8,6 @@ from google.appengine.ext import ndb
 
 from analysis.type_enums import CrashClient
 from common.model.crash_analysis import CrashAnalysis
-from decorators import cached_property
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs.gitiles.gitiles_repository import GitilesRepository
 

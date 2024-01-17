@@ -3,8 +3,7 @@
 # found in the LICENSE file.
 
 import logging
-
-from decorators import cached_property
+from functools import cached_property
 
 
 class DependencyAnalyzer(object):

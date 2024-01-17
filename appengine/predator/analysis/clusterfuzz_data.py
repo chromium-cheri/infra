@@ -4,13 +4,13 @@
 
 import logging
 from collections import namedtuple
+from functools import cached_property
 
 from analysis import detect_regression_range
 from analysis.clusterfuzz_parser import ClusterfuzzParser
 from analysis.crash_data import CrashData
 from analysis.stacktrace import Stacktrace
 from analysis.type_enums import SanitizerType
-from decorators import cached_property
 from libs.deps.dependency import Dependency
 from libs.deps.dependency import DependencyRoll
 
