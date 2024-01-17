@@ -16,6 +16,75 @@
       "message": "wanted to share the overall structure of the change so-far. Let me know if you have any objections at the moment!",
       "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626174d5_204f3541",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/container_types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-01-17T15:54:30Z",
+      "side": 1,
+      "message": "is there any use-case for this in future?",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e240822b_fbb6a3ec",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-01-17T15:54:30Z",
+      "side": 1,
+      "message": "check for empty string\n```suggestion\n\n\tif sk.CpconPublishSrcDir \u003d\u003d \"\" {\n\t\treturn fmt.Errorf(\"Cmd %q missing dependency: CpconPublishSrcDir\", cmd.GetCommandType())\n\t}\n\tcmd.CpconPublishSrcDir \u003d sk.CpconPublishSrcDir\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 47
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb053d76_921f2d54",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-01-17T15:54:30Z",
+      "side": 1,
+      "message": "any particular reason for this port?",
+      "range": {
+        "startLine": 314,
+        "startChar": 54,
+        "endLine": 314,
+        "endChar": 59
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
