@@ -34,6 +34,47 @@
       "parentUuid": "581d80f5_487f1e2f",
       "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e451caa9_69f4e98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2024-01-17T16:27:12Z",
+      "side": 1,
+      "message": "I don\u0027t have much domain knowledge here either. Maybe @wutao@chromium.org has some opinions",
+      "parentUuid": "5da227b0_34436bb0",
+      "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f502a807_89adac5c",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2024-01-17T16:27:12Z",
+      "side": 1,
+      "message": "Add a bug?",
+      "range": {
+        "startLine": 961,
+        "startChar": 4,
+        "endLine": 961,
+        "endChar": 8
+      },
+      "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
