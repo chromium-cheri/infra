@@ -121,6 +121,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11085360_d4477e79",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-17T22:13:47Z",
+      "side": 1,
+      "message": "unfortunately we do actually need the whole repository. there are several files with a known location that are picked out of there indirectly by the command that we run. (specifically, cmd/bench builds and runs sweet/cmd/sweet and that depends on having access to files checked into the repository on the local filesystem. I think the other benchmark suite, bent, also needs to reference some local files, though those are easier to go:embed, I think, so we could change it to work with \"go run\".) I will add a comment explaining that.",
+      "parentUuid": "a1864d0d_5bec01f0",
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f84c80_1d271c11",
