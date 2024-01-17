@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c3c3f9_4f87d413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2024-01-17T19:47:38Z",
+      "side": 1,
+      "message": "update to use a go link pointing to the .star file and made it not build_internal specific.",
+      "revId": "7fbf05f9a25d43155115cea7eabc021c4aab2e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
