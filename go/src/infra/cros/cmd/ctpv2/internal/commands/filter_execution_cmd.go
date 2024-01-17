@@ -98,7 +98,7 @@ func (cmd *FilterExecutionCmd) extractDepsFromFilterStateKeeper(
 	// TODO (azrahman): remove these custom test plans call once ttcp filter stablized.
 	// Only to be used to test ttcp filter through led.
 	// if cmd.ContainerInfo.GetKey() == "ttcp-demo" {
-	// 	cmd.InputTestPlan = addNTests(100)
+	// 	cmd.InputTestPlan = addNTests(5)
 	// }
 
 	// if cmd.ContainerInfo.GetKey() == "ttcp-demo" {
