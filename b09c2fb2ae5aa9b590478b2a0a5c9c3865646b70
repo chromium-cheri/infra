@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d052004b_ec497d6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:43:34Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "b09c2fb2ae5aa9b590478b2a0a5c9c3865646b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884c26c4_5e61af59",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:43:34Z",
+      "side": 1,
+      "message": "Just checking if you think `topLevelLogLinks` belongs here given the current description of `buildSpec`. Or maybe the description just needs updated (e.g., \", and holds some of its state.\" or so) if this is indeed a good place for tracking the top-level log links.",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "b09c2fb2ae5aa9b590478b2a0a5c9c3865646b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8999d9_9d6fe6db",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:43:34Z",
+      "side": 1,
+      "message": "This is really neat. I might\u0027ve already said that earlier, but okay to repeat. :)",
+      "revId": "b09c2fb2ae5aa9b590478b2a0a5c9c3865646b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
