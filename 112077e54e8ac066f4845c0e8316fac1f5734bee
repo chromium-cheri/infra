@@ -34,6 +34,24 @@
       "parentUuid": "227baef1_8e981a6b",
       "revId": "112077e54e8ac066f4845c0e8316fac1f5734bee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2800e98c_bc3ce271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-17T01:21:34Z",
+      "side": 1,
+      "message": "Once we upload the native symbols under the correct debug ID we\u0027ll be able to find them on the crash server. The ones that got uploaded incorrectly will eventually expire out, so we\u0027ve wasted some space but otherwise it\u0027s fine. Luckily, we only uploaded native symbols when we couldn\u0027t find the debug id from the breakpad files. The number is smallish, so the wasted space is minimal.",
+      "parentUuid": "ed4dfd33_187c54e0",
+      "revId": "112077e54e8ac066f4845c0e8316fac1f5734bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
