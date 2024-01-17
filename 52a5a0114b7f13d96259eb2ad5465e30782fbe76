@@ -33,6 +33,24 @@
       "message": "Should we handle this error in here?",
       "revId": "52a5a0114b7f13d96259eb2ad5465e30782fbe76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b68ee5_f880ee90",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-01-17T06:32:01Z",
+      "side": 1,
+      "message": "Done. Thank you!",
+      "parentUuid": "41dec54e_4fe73055",
+      "revId": "52a5a0114b7f13d96259eb2ad5465e30782fbe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
