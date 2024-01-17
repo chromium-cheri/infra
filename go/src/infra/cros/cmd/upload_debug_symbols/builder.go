@@ -958,11 +958,7 @@ func generateSplitdebugConfigs(ctx context.Context, symbolFiles []string, retryQ
 		tasks[index] = taskConfig{file, "DEBUG_ONLY", debugFile, debugId, dryRun, shouldSleep}
 	}
 
-	// Filter out already uploaded debug symbols.
-	tasks, err := filterTasksAlreadyUploaded(ctx, tasks, dryRun, crash)
-	if err != nil {
-		return nil, err
-	}
+	// TODO: Filter once native symbols can be filtered.
 	LogOut("%d of %d splitdebug symbols were duplicates. %d splitdebug symbols will be sent for upload.", (len(symbolFiles) - len(tasks)), len(symbolFiles), len(tasks))
 
 	return tasks, nil

@@ -729,12 +729,12 @@ func TestGenerateSplitdebugConfigs(t *testing.T) {
 		{
 			filename:  "test1.so",
 			symbol:    "F4F6FA6CCBDEF455039C8DE869C8A2F40",
-			status:    "FOUND",
+			status:    "Missing", // TODO: Make "FOUND" once filtering native symbols works
 			localPath: "test1.so.debug",
 		}, {
 			filename:  "test2.so",
 			symbol:    "F4F6FA6CCBDEF455039C8DE869C8A2F40",
-			status:    "FOUND",
+			status:    "Missing", // TODO: Make "FOUND" once filtering native symbols works
 			localPath: "test2.so.debug",
 		}, {
 			filename:  "test3.so",
