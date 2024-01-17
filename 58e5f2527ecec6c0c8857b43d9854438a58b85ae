@@ -52,6 +52,24 @@
       "parentUuid": "d91b7d80_711293a3",
       "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426d3227_c90a85af",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-17T15:04:23Z",
+      "side": 1,
+      "message": "yes we have a mapping in that file https://chrome-internal.googlesource.com/infra/infra_internal/+/18a55a99/infra/config/subprojects/recipes.star#306\n\nBut also, what is wrong with just putting https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave as a go-link (go/build-limited-recipes or something similar)?\n\nThe likelihood of this repo changing location is very slim.",
+      "parentUuid": "b490ab61_7fe03d71",
+      "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
