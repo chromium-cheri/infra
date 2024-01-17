@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccdda12_467c4d60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T21:47:40Z",
+      "side": 1,
+      "message": "(nit) Please fix.",
+      "parentUuid": "5e8da342_60f4ae23",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ac9ff8_a4c8977a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T21:47:40Z",
+      "side": 1,
+      "message": "(nit) \u0027per se\u0027?",
+      "range": {
+        "startLine": 24,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 62
+      },
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a73dde_c3cfc025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T21:47:40Z",
+      "side": 1,
+      "message": "Makes sense. Thanks.",
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95be3dbc_da155a6c",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T21:47:40Z",
+      "side": 1,
+      "message": "This field seems unused now, and worth deleting to align with what the commit message says (i.e., remove the possibility of it accidentally being used and getting an empty string, etc.).",
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f006b88_9eaaa513",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T21:47:40Z",
+      "side": 1,
+      "message": "Please fix, unless it becomes used later in the stack. (Seems not to.)",
+      "parentUuid": "98b67afc_f6f83cca",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 0
+      },
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
