@@ -594,7 +594,17 @@ func unpackSplitdebugTarballs(splitdebugPath, breakpadPath, outputDir string) ([
 					return nil, nil, err
 				}
 			} else {
-				retBreakpadArray = append(retBreakpadArray, destFilePath)
+				debugDir := filepath.Join(outputDir, debugInfo.DebugId)
+				// There should only be one debug Id per symbol
+				if err := os.Mkdir(debugDir, 0750); err != nil {
+					return nil, nil, err
+				}
+				// Move the symbol file to the debug Id directory
+				debugFilePath := filepath.Join(debugDir, debugInfo.DebugFile+".sym")
+				if err := os.Rename(destFilePath, debugFilePath); err != nil {
+					return nil, nil, err
+				}
+				retBreakpadArray = append(retBreakpadArray, debugFilePath)
 				processedSymbols[debugInfo.DebugId] = true
 			}
 		}
@@ -610,7 +620,7 @@ func unpackSplitdebugTarballs(splitdebugPath, breakpadPath, outputDir string) ([
 	tarReader = tar.NewReader(splitdebugReader)
 
 	// Keep track of the symbols we've already processed for deduping purposes.
-	processedSymbols = map[string]bool{}
+	processedSplitdebugs := map[string]bool{}
 	uniqueSuffix = 1
 
 	// Iterate through the splitdebug tar file saving only the debug symbols.
@@ -681,20 +691,26 @@ func unpackSplitdebugTarballs(splitdebugPath, breakpadPath, outputDir string) ([
 			}
 
 			if _, exists := processedSymbols[debugId]; exists {
+				if _, exists := processedSplitdebugs[debugId]; exists {
+					if err := os.Remove(destFilePath); err != nil {
+						return nil, nil, err
+					}
+				} else {
+					// Move the symbol to the debug Id directory
+					debugDir := filepath.Join(outputDir, debugId)
+					debugFilePath := filepath.Join(debugDir, symName+".debug")
+					if err := os.Rename(destFilePath, debugFilePath); err != nil {
+						return nil, nil, err
+					}
+					retSplitdebugArray = append(retSplitdebugArray, debugFilePath)
+					processedSplitdebugs[debugId] = true
+				}
+			} else {
+				// No matching breakpad symbol, ignore
 				if err := os.Remove(destFilePath); err != nil {
 					return nil, nil, err
 				}
-			} else {
-				debugDir := filepath.Join(outputDir, debugId)
-				if err := os.Mkdir(debugDir, 0750); err != nil {
-					return nil, nil, err
-				}
-				debugFilePath := filepath.Join(debugDir, symName+".debug")
-				if err := os.Rename(destFilePath, debugFilePath); err != nil {
-					return nil, nil, err
-				}
-				retSplitdebugArray = append(retSplitdebugArray, debugFilePath)
-				processedSymbols[debugId] = true
+				LogOut("Couldn't find breakpad symbols for splitdebug %s", header.Name)
 			}
 		}
 	}
@@ -936,11 +952,11 @@ func generateConfigs(ctx context.Context, symbolFiles []string, retryQuota uint6
 	return tasks, nil
 }
 
-// generateSplitdebugConfigs will take a list of strings with containing the paths to the
-// unpacked splitdebug files. It will return a list of generated task configs
-// alongside the communication channels to be used.
+// generateSplitdebugConfigs will take a list of strings containing the paths
+// to the unpacked breakpad files. It will return a list of generated task
+// configs alongside the communication channels to be used.
 func generateSplitdebugConfigs(ctx context.Context, symbolFiles []string, retryQuota uint64, dryRun bool, crash crashConnectionInfo) ([]taskConfig, error) {
-	LogOut("Generating %d task configs", len(symbolFiles))
+	LogOut("Generating %d task configs", len(symbolFiles)*2)
 
 	// The task should only sleep on retry.
 	shouldSleep := false
@@ -948,14 +964,15 @@ func generateSplitdebugConfigs(ctx context.Context, symbolFiles []string, retryQ
 	tasks := make([]taskConfig, len(symbolFiles))
 
 	// Generate task configurations.
-	for index, file := range symbolFiles {
-		debugFile, _, found := strings.Cut(filepath.Base(file), ".debug")
-		if !found {
-			return nil, fmt.Errorf("Not a splitdebug file %s", file)
+	for index, filepath := range symbolFiles {
+		debugInfo, _, err := getDebugFileInformation(filepath)
+		if err != nil {
+			return nil, err
 		}
-		debugId := filepath.Base(filepath.Dir(file))
+		debugFile := debugInfo.DebugFile
+		debugId := debugInfo.DebugId
 
-		tasks[index] = taskConfig{file, "DEBUG_ONLY", debugFile, debugId, dryRun, shouldSleep}
+		tasks[index] = taskConfig{filepath, "BREAKPAD", debugFile, debugId, dryRun, shouldSleep}
 	}
 
 	// Filter out already uploaded debug symbols.
@@ -963,7 +980,22 @@ func generateSplitdebugConfigs(ctx context.Context, symbolFiles []string, retryQ
 	if err != nil {
 		return nil, err
 	}
-	LogOut("%d of %d splitdebug symbols were duplicates. %d splitdebug symbols will be sent for upload.", (len(symbolFiles) - len(tasks)), len(symbolFiles), len(tasks))
+
+	splitdebugTasks := make([]taskConfig, len(tasks))
+	for index, task := range tasks {
+		debugDir := filepath.Dir(task.symbolPath)
+		debugFile := task.debugFile + "*.debug"
+		matches, err := filepath.Glob(filepath.Join(debugDir, debugFile))
+		if len(matches) != 1 || err != nil {
+			// Ignore missing splitdebug files
+			continue
+		}
+
+		splitdebugTasks[index] = taskConfig{matches[0], "DEBUG_ONLY", task.debugFile, task.debugId, dryRun, shouldSleep}
+	}
+
+	tasks = append(tasks, splitdebugTasks...)
+	LogOut("%d of %d symbols were duplicates. %d symbols will be sent for upload.", ((len(symbolFiles) * 2) - len(tasks)), len(symbolFiles)*2, len(tasks))
 
 	return tasks, nil
 }
@@ -1314,24 +1346,17 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 			return 1
 		}
 
-		debugFiles, symbolFiles, err := unpackSplitdebugTarballs(splitdebugTarbalPath, tarbalPath, symbolDir)
+		_, symbolFiles, err := unpackSplitdebugTarballs(splitdebugTarbalPath, tarbalPath, symbolDir)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1
 		}
 
-		tasks, err := generateConfigs(ctx, symbolFiles, b.retryQuota, b.dryRun, crash)
+		tasks, err := generateSplitdebugConfigs(ctx, symbolFiles, b.retryQuota, b.dryRun, crash)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1
 		}
-
-		debugTasks, err := generateSplitdebugConfigs(ctx, debugFiles, b.retryQuota, b.dryRun, crash)
-		if err != nil {
-			LogErr(&crash, err.Error())
-			return 1
-		}
-		tasks = append(tasks, debugTasks...)
 
 		retcode, err = uploadSymbols(tasks, b.workerCount, b.retryQuota, b.staging, crash)
 		if err != nil {
