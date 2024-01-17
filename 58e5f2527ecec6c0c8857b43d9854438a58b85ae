@@ -70,6 +70,24 @@
       "parentUuid": "b490ab61_7fe03d71",
       "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d935ad08_5fd2d30a",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2024-01-17T15:43:09Z",
+      "side": 1,
+      "message": "I like that idea. I\u0027ve updated to use a go/ link and made all of you co-owners of it (please add a group if appropriate).\n\nIf there is a need to clone the repo via `fetch`, then the README.md of the repo should be updated to say so.",
+      "parentUuid": "426d3227_c90a85af",
+      "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
