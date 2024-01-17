@@ -2014,3 +2014,98 @@ func TestRemoveFlush(t *testing.T) {
 		})
 	}
 }
+
+func TestEntries(t *testing.T) {
+	ctx := context.Background()
+	execRoot := t.TempDir()
+	outDir := t.TempDir()
+	outRel, err := filepath.Rel(execRoot, outDir)
+	if err != nil || filepath.IsLocal(outRel) {
+		t.Fatalf("outDir %q is not out of execRoot %q: rel=%s, %v", outDir, execRoot, outRel, err)
+	}
+	t.Logf("execRoot=%s outDir=%s outRel=%s", execRoot, outDir, outRel)
+
+	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hashFS.Close(ctx)
+
+	mustFile := func(root, name, data string) merkletree.Entry {
+		err := hashFS.WriteFile(ctx, root, name, []byte(data), false, time.Now(), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ents, err := hashFS.Entries(ctx, root, []string{name})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("%s/%s=%s", root, name, ents[0].Data.Digest())
+		return ents[0]
+	}
+	mustSymlink := func(root, name, target string) {
+		err := hashFS.Symlink(ctx, root, target, name, time.Now(), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	entMap := make(map[string]merkletree.Entry)
+
+	entMap["out/file"] = mustFile(outDir, "file", "out/file")
+	entMap["out/subdir/file"] = mustFile(outDir, "subdir/file", "out/subdir/file")
+	mustSymlink(execRoot, "absEscapedSymlink", filepath.Join(outDir, "file"))
+	mustSymlink(execRoot, "absEscapedSymlinkDir", outDir)
+	mustSymlink(execRoot, "escapedSymlink", filepath.Join(outRel, "file"))
+	mustSymlink(execRoot, "escapedSymlinkDir", outRel)
+
+	entMap["file"] = mustFile(execRoot, "file", "file")
+	mustSymlink(execRoot, "localSymlink", "file")
+	entMap["subdir/file"] = mustFile(execRoot, "subdir/file", "subdir/file")
+	mustSymlink(execRoot, "subdir/localSymlink", "../file")
+
+	ents, err := hashFS.Entries(ctx, execRoot, []string{
+		"absEscapedSymlink",
+		"absEscapedSymlinkDir",
+		"absEscapedSymlinkDir/file",
+		"absEscapedSymlinkDir/subdir/file",
+		"escapedSymlink",
+		"escapedSymlinkDir",
+		"escapedSymlinkDir/file",
+		"escapedSymlinkDir/subdir/file",
+		"file",
+		"localSymlink",
+		"subdir/file",
+		"subdir/localSymlink",
+	})
+	if err != nil {
+		t.Fatalf("hashFS.Entries()=%v; want nil err", err)
+	}
+
+	entForPath := func(key, name string) merkletree.Entry {
+		ent := entMap[key]
+		ent.Name = name
+		return ent
+	}
+
+	want := []merkletree.Entry{
+		entForPath("out/file", "absEscapedSymlink"),
+		{Name: "absEscapedSymlinkDir"},
+		entForPath("out/file", "absEscapedSymlinkDir/file"),
+		entForPath("out/subdir/file", "absEscapedSymlinkDir/subdir/file"),
+		entForPath("out/file", "escapedSymlink"),
+		{Name: "escapedSymlinkDir"},
+		entForPath("out/file", "escapedSymlinkDir/file"),
+		entForPath("out/subdir/file", "escapedSymlinkDir/subdir/file"),
+		entForPath("file", "file"),
+		{Name: "localSymlink", Target: "file"},
+		entForPath("subdir/file", "subdir/file"),
+		{Name: "subdir/localSymlink", Target: "../file"},
+	}
+
+	if diff := cmp.Diff(want, ents, cmp.Transformer("digest", func(d digest.Data) digest.Digest {
+		return d.Digest()
+	})); diff != "" {
+		t.Errorf("inputRoot: -want +got:\n%s", diff)
+	}
+}
