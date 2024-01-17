@@ -34,6 +34,118 @@
       "parentUuid": "25b398b1_4299b879",
       "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4c8db2_3734be1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-01-17T03:40:03Z",
+      "side": 1,
+      "message": "Turned out to be win vs unix directory separators",
+      "parentUuid": "5c34e480_f1fc5919",
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05a3251_865bb922",
+        "filename": "go/src/infra/cmd/package_index/package_index_testdata/units_win.expected/ts-tsconfig.json.prototext",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-01-17T03:40:03Z",
+      "side": 1,
+      "message": "the two paths that actually contain `\\\\` in win tests",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f32df59_83340e8e",
+        "filename": "go/src/infra/cmd/package_index/typescript.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-01-17T03:40:03Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cmd/package_index` to fix this.\n\nPlease fix.",
+      "parentUuid": "0a7b983e_30e8373d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0453d1db_e3552c47",
+        "filename": "go/src/infra/cmd/package_index/typescript.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-01-17T03:40:03Z",
+      "side": 1,
+      "message": "`getTSConfig` returns a path separated with `\\\\` on windows. when tsconfig gets used later, the backslashes are propagated to the unit\u0027s `Argument` and first element in `sourceFiles` on L79 and L90 respectively. I\u0027m still not sure why that results in the ts unit being missing from the test, but at any rate the win test passes when the paths use forward slash",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d03518_699a9f12",
+        "filename": "go/src/infra/cmd/package_index/typescript.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-01-17T03:40:03Z",
+      "side": 1,
+      "message": "\u003e SA4021: x \u003d append(y) is equivalent to x \u003d y\n\nPlease fix.",
+      "parentUuid": "8de16248_aabd555a",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
