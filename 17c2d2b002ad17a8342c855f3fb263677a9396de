@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bbead02_cc41ede4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-17T19:58:56Z",
+      "side": 1,
+      "message": "I\u0027m going to modify this CL to pair the breakpad task with the splitdebug task. Then I can filter the tasks based on breakpad symbols like is already done today. We\u0027re going to have one taskConfig for breakpad+splitdebug basically.",
+      "parentUuid": "9f2b308c_fdf0b5cd",
+      "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f502a807_89adac5c",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 2
