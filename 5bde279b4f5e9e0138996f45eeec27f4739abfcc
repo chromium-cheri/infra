@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89356499_b36313de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-17T22:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ccdda12_467c4d60",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ac9ff8_a4c8977a",
@@ -38,6 +62,30 @@
       "writtenOn": "2024-01-17T21:47:40Z",
       "side": 1,
       "message": "(nit) \u0027per se\u0027?",
+      "range": {
+        "startLine": 24,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 62
+      },
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9765403_1cc64841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-17T22:10:16Z",
+      "side": 1,
+      "message": "thanks, fixed.",
+      "parentUuid": "d0ac9ff8_a4c8977a",
       "range": {
         "startLine": 24,
         "startChar": 56,
@@ -82,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b051ffc1_60d94de9",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-17T22:10:16Z",
+      "side": 1,
+      "message": "ah yes, thank you.",
+      "parentUuid": "95be3dbc_da155a6c",
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f006b88_9eaaa513",
@@ -96,6 +162,30 @@
       "side": 1,
       "message": "Please fix, unless it becomes used later in the stack. (Seems not to.)",
       "parentUuid": "98b67afc_f6f83cca",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 0
+      },
+      "revId": "5bde279b4f5e9e0138996f45eeec27f4739abfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48ca27a_63955df2",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-17T22:10:16Z",
+      "side": 1,
+      "message": "thanks, done",
+      "parentUuid": "9f006b88_9eaaa513",
       "range": {
         "startLine": 429,
         "startChar": 0,
