@@ -88,6 +88,24 @@
       "parentUuid": "426d3227_c90a85af",
       "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a731a81_1ce0e130",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-01-17T17:31:51Z",
+      "side": 1,
+      "message": "\u003e But also, what is wrong with just putting https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave as a go-link (go/build-limited-recipes or something similar)?\n\nThat\u0027s bespoke to just one recipe repo, while the same question might be had for all the others. Hence a solution that doesn\u0027t involve `if \u0027build_limited\u0027 in` would be ideal.\n\nBut it\u0027s yall\u0027s codebase, so I\u0027ll defer.\n\n\u003e The likelihood of this repo changing location is very slim\n\ngo/chops-code-inclusion-recipes.star",
+      "parentUuid": "d935ad08_5fd2d30a",
+      "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
