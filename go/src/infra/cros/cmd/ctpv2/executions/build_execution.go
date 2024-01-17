@@ -103,6 +103,7 @@ func executeFiltersInLuciBuild(
 		DockerKeyFileLocation: dockerKeyFile,
 		Ctr:                   ctr,
 		ContainerInfoQueue:    list.New(),
+		BuildState:            buildState,
 	}
 
 	// Generate config
