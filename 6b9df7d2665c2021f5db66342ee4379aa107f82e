@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076f872d_d8e35bdc",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:32:40Z",
+      "side": 1,
+      "message": "(nit) These cases can\u0027t both be true, and they\u0027re handling a related thing, so you could combine them horizontally like so:\n\n```Go\nif len(log.Log) \u003d\u003d 0 {\n    return ...\n} else if len(log.Log) \u003d\u003d 1 {\n    return ...\n}\n```\n\nMaybe it\u0027s not universal, but it seems slightly more readable that way. If you prefer the current style, feel free to leave it.\n\n(Also below for `revInfo.Commit.Parents`.)",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 3
+      },
+      "revId": "6b9df7d2665c2021f5db66342ee4379aa107f82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0158be_e677a224",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:32:40Z",
+      "side": 1,
+      "message": "Since `revInfo.Commit` is the only field being used, you could do:\n\n```\nvar commit *gerritpb.CommitInfo\n```\n\nThat way no need to think about or check for the likely-impossible possibility of revInfo !\u003d nil but revInfo.Commit \u003d\u003d nil.",
+      "revId": "6b9df7d2665c2021f5db66342ee4379aa107f82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
