@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a6f27e4_c0353ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-17T18:03:56Z",
+      "side": 1,
+      "message": "Sorry I needed to rewrite that first message. Here\u0027s an attempt to clarify:\n\n1. The crash uploader https API has a way to check if symbols are already uploaded.\n1. The API can only check if breakpad symbols are already uploaded.\n1. The API requires the debug ID (33 hex digits) and the filename (something like libshared.so.1).\n1. Per the recipe that runs this code, breakpad symbols are uploaded without splitdebug/native symbols and then we run the code to upload breakpad and splitdebug symbols.\n1. This CL is removing the deduplication logic for the splitdebug symbols because the API doesn\u0027t support checking for anything besides breakpad symbols on the server.\n\nIt seems like the API for uploading native symbols was mostly an addition to the breakpad symbol uploading code, so the assumption is that you upload both breakpad and splitdebug/native symbols at the same time. If we removed the breakpad uploading step from the recipe (which I intend to do eventually), then the deduplication logic would \"just work\" because a breakpad + splitdebug symbol pair would either be already uploaded, or not. If we don\u0027t remove the breakpad uploading step, then we have a problem because we can\u0027t upload any splitdebug/native symbols if we continue to check that the breakpad symbols haven\u0027t been uploaded yet.\n\nI\u0027m also thinking that maybe when we generate upload tasks for the splitdebug case we always generate a pair of breakpad and splitdebug/native symbols tasks. Then we can be sure that they have matching debug IDs and then we can use the breakpad symbol checking part so we don\u0027t have to wait for the server to add a way to check for native/splitdebug symbols.",
+      "parentUuid": "e451caa9_69f4e98f",
+      "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f502a807_89adac5c",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 2
