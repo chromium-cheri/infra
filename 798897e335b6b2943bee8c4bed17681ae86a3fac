@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67403f3_b57c4128",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1347380
+      },
+      "writtenOn": "2024-01-17T01:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706279b2_ea67f4c3",
+      "revId": "798897e335b6b2943bee8c4bed17681ae86a3fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d19573_ccdaab16",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-09T01:35:57Z",
       "side": 1,
       "message": "we need firmware version also - lets not use channel - and just do a version number string.",
+      "revId": "798897e335b6b2943bee8c4bed17681ae86a3fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39bb8b5_51d4fdcc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1347380
+      },
+      "writtenOn": "2024-01-17T01:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d19573_ccdaab16",
       "revId": "798897e335b6b2943bee8c4bed17681ae86a3fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
