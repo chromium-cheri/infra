@@ -139,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8474bc1c_a52b317d",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:16:31Z",
+      "side": 1,
+      "message": "Yep, I wouldn\u0027t go out of the way doing that unless you want to, thanks for considering it. Mentioned it just in case, but fetching 1 more repo is not a big deal compared to the work a benchmarking does run.",
+      "parentUuid": "11085360_d4477e79",
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f84c80_1d271c11",
