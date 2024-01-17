@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b92e069_63528142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2024-01-17T19:00:30Z",
+      "side": 1,
+      "message": "Stephen, could you clarify what you intend to do recipes side? Are you planning on uploading breakpad+splitdebug in one call (from recipes) to this tool, rather than two?",
+      "parentUuid": "2c7b1787_cd1e61cf",
+      "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f502a807_89adac5c",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 2
