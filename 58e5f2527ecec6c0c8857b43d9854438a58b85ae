@@ -106,6 +106,24 @@
       "parentUuid": "d935ad08_5fd2d30a",
       "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfe9f0c_b02db0c3",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-17T18:19:05Z",
+      "side": 1,
+      "message": "Oh got it. We could log `downstream_id` and link to go/chops-code-inclusion-recipes which points to https://chrome-internal.googlesource.com/infra/infra_internal/+/18a55a99/infra/config/subprojects/recipes.star#306\n\nand tell the user to checkout URLs based on `downstream_id` from there.",
+      "parentUuid": "4a731a81_1ce0e130",
+      "revId": "58e5f2527ecec6c0c8857b43d9854438a58b85ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
