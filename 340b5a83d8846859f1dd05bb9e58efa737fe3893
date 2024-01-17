@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a540df24_e8bbf74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-17T22:41:34Z",
+      "side": 1,
+      "message": "Not sure why this is needed since this dependency is managed in DEPS, not in go.mod https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS#56 but if it passes presubmit checks, I don\u0027t mind changing this version number (it is not used by anything as far as I understand).",
+      "revId": "340b5a83d8846859f1dd05bb9e58efa737fe3893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a4e3a6_2bc24a9c",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-01-17T22:41:34Z",
+      "side": 1,
+      "message": "This what makes it use DEPS\u0027ed copy.",
+      "revId": "340b5a83d8846859f1dd05bb9e58efa737fe3893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
