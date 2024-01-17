@@ -16,6 +16,24 @@
       "message": "So this works by having \u0027go test -json\u0027 calling test the binary with -v\u003dtest2json, but a different (!) -v flag in \u0027result_adapter\u0027 has the logic (added in crrev.com/c/5193848) to de-verbosify what goes to stdout (and not what goes to ResultDB). Makes sense-thanks!",
       "revId": "e7e55eb7cfd6f4e1921a8ed3569afa1ea3ecda33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be2dedf_cac0ac1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-17T22:09:59Z",
+      "side": 1,
+      "message": "yeah... perhaps I should\u0027ve picked a different flag name. oh well.",
+      "parentUuid": "aa544ef9_f7f2cb94",
+      "revId": "e7e55eb7cfd6f4e1921a8ed3569afa1ea3ecda33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
