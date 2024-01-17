@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7c0b28_6af31dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6545df0_5ea55bdf",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "(nit) Suggestion to improve clarity slightly:\n\n```suggestion\n  // - A valid git branch for the project, with \"refs/heads/\" prefix.\n```",
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a482ef54_2f6d6bb2",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "Is this because not only the main Go repo is supported, but x/ repos too (e.g., I see \u0027tools\u0027 in the repo dropdown at https://perf.golang.org/dashboard/)? (As opposed to because Inputs.Project might be different for the main Go repo on the go-internal host.) Yep, line 23 of perfmode.go confirms that.",
+      "range": {
+        "startLine": 226,
+        "startChar": 32,
+        "endLine": 226,
+        "endChar": 58
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4809017_25d581c4",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "(nit) Considering using \u0027golang.org/x repos\u0027 or \u0027x/ repos\u0027 to refer to these, since \u0027subrepositories\u0027 came from an older version control system and is somewhat less used now. Not a big deal either way.",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525bc248_b6ba0c54",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "Needs updating.",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1864d0d_5bec01f0",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "Fetching the benchmarks repo seems to be done only to run a go command in it. If desirable, note that you are also able to run it with something like `go run {import path}@{version}` or `go install {path}@{version}` to install it, to let the go command  do the work of fetching the repo (in reality, using the module mirror). version can be `latest` for latest tag, or `HEAD` for tip commit, or even the exact commit selected via `sourceForBranch` above.\n\nUp to you what you find works better in this context.",
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f84c80_1d271c11",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T22:08:47Z",
+      "side": 1,
+      "message": "Could use CutPrefix to simplify slighly, if you want:\n\n```suggestion\n\tif branch, ok :\u003d strings.CutPrefix(baseline, \"refs/heads/\"); ok {\n\t\treturn sourceForBranch(ctx, auth, publicGoHost, src.project, branch)\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 93
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
