@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50ee07a_c3cfc306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T20:57:19Z",
+      "side": 1,
+      "message": "Did you mean LUCI_CONTEXT (https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/client/LUCI_CONTEXT.md) or is LUCI_FAKEBUILD something different? I can\u0027t seem to find any mentions of it, can you clarify what it refers to?",
+      "range": {
+        "startLine": 12,
+        "startChar": 45,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "cad0ba609a5bf178ee6b9694ac0d7c0397d2eae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcddedb_be09d7b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-17T20:57:19Z",
+      "side": 1,
+      "message": "This seems reasonable-just want to clarify one question first.",
+      "revId": "cad0ba609a5bf178ee6b9694ac0d7c0397d2eae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
