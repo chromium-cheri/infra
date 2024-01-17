@@ -16,6 +16,24 @@
       "message": "An alternative to this is to reorder the recipe to upload splitdebug first, and then upload the splitdebug files before the breakpad files. This way, the breakpad file won\u0027t exist when we deduplicate unless some other builder has uploaded it. Then we can filter out all splitdebug files that have already been uploaded. This has one problem though, where the name of the splitdebug file doesn\u0027t match the name of the breakpad file. In that case, we have something like libshared.so.1.0.9.debug (native symbols/splitdebug) and libshared.so.1.sym (breakpad file). When we lookup the splitdebug file with libshared.so.1.0.9 as the name we\u0027ll never find the breakpad file that was uploaded as libshared.so.1.sym. We\u0027d have to find the breakpad file with a different name, but the same build id from the splitdebug file, which isn\u0027t really worth the time. I think we could re-order the logic and recipe to still deduplicate and accept that some duplicates won\u0027t be found until b/320562863 is resolved.",
       "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da227b0_34436bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-01-17T01:32:46Z",
+      "side": 1,
+      "message": "Unfortunately I\u0027m not studied up enough to really internalize the discussion here. @jackneus@google.com might be, or even perhaps @juahurta@google.com?",
+      "parentUuid": "581d80f5_487f1e2f",
+      "revId": "17c2d2b002ad17a8342c855f3fb263677a9396de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
