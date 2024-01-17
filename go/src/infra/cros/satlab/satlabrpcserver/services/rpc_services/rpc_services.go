@@ -21,6 +21,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
 
+	"github.com/golang/protobuf/ptypes/timestamp"
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
@@ -1363,10 +1364,11 @@ func (s *SatlabRpcServiceServer) ListJobs(ctx context.Context, in *pb.ListJobsRe
 	// Iterate through the list of tasks fetched from Swarming
 	for _, row := range resp.GetItems() {
 		// Extract the required information for UI from the Swarming task
-		job, err := getJobDetails(ctx, row)
+		job, err := s.GetJobDetails(ctx, row)
 		if err != nil {
 			continue
 		}
+
 		jobs = append(jobs, job)
 	}
 
@@ -1402,13 +1404,10 @@ func getListTasksRequestTags(in *pb.ListJobsRequest) []string {
 }
 
 // getJobDetails extracts tasks details used by Satlab UI.
-func getJobDetails(ctx context.Context, taskInfo *swarmingapi.TaskResultResponse) (*pb.Job, error) {
+func (s *SatlabRpcServiceServer) GetJobDetails(ctx context.Context, taskInfo *swarmingapi.TaskResultResponse) (*pb.Job, error) {
 	if taskInfo == nil {
 		return nil, errors.New("task is empty, cannot process task details")
 	}
-
-	logging.Infof(ctx, "Job with details %#v", taskInfo)
-
 	tagsInfo := convertTagsSliceToMap(taskInfo.GetTags())
 
 	if tagsInfo == nil {
@@ -1446,6 +1445,26 @@ func getJobDetails(ctx context.Context, taskInfo *swarmingapi.TaskResultResponse
 	}
 
 	logging.Infof(ctx, "Job with details %s, %s, %s", job.LabelPool, job.Name, job.Hostname)
+
+	logging.Infof(ctx, "\n\n **** Job with details %s, %v", tagsInfo[site.BuilderTag], job.Status)
+	// Add child task progress for Pending/Running Suite or Testplan Jobs
+
+	if tagsInfo[site.BuilderTag] == site.GetCTPBuilder() && (job.Status == pb.Job_RUNNING || job.Status == pb.Job_PENDING) {
+		tc, err := s.GetChildTasksCountByStatus(
+			ctx,
+			taskInfo.GetStartedTs(),
+			tagsInfo[site.BuildBucketIDTag],
+			[]swarmingapi.StateQuery{
+				swarmingapi.StateQuery_QUERY_PENDING_RUNNING,
+				swarmingapi.StateQuery_QUERY_ALL,
+			},
+		)
+		if err != nil {
+			logging.Infof(ctx, "job.StatusCount Error %v", err)
+		} else {
+			job.ChildStatusCount = tc
+		}
+	}
 
 	return &job, nil
 }
@@ -1528,4 +1547,42 @@ func getTestResultsLink(info map[string]string) string {
 	}
 
 	return fmt.Sprintf("%sfilters=%s&accountId=%s&days=%d", site.TesthausURLTemplate, filters, accountID, daysToFilter)
+}
+
+// ListJobs a GRPC call to list all jobs(swarming tasks) based on filters.
+func (s *SatlabRpcServiceServer) GetChildTasksCountByStatus(ctx context.Context, startTime *timestamp.Timestamp, jobID string, jobStates []swarmingapi.StateQuery) (*pb.TasksStatusCount, error) {
+	logging.Errorf(ctx, "\ngRPC Service: GetChildTasksCountByStatus:")
+	if startTime == nil || jobID == "" {
+		return nil, errors.New("start time and id cannot be empty, failed to process child task count")
+	}
+
+	// Define a tags list by setting a default tag of LUCI buildbucket for a given account.
+	tags := []string{
+		fmt.Sprintf("buildbucket_bucket:%s/%s", site.GetLUCIProject(), site.GetCTPBucket()),
+		fmt.Sprintf("%s:%s", site.ParentBuildBucketIDTag, jobID),
+		fmt.Sprintf("%s:%s", site.BuilderTag, site.DefaultTestRunnerBuilderName),
+	}
+	taskCounts := []*pb.TasksStatusCount_TaskCount{}
+	for _, state := range jobStates {
+		logging.Infof(ctx, "\nGetChildTasksCountByStatus: State", state)
+		resp, err := s.swarmingService.CountTasks(ctx, &swarmingapi.TasksCountRequest{
+			Start: startTime,
+			Tags:  tags,
+			State: state,
+		})
+		if err != nil {
+			logging.Errorf(ctx, "\ngRPC Service error: CountsTasks: %w", err)
+			continue
+		}
+		logging.Infof(ctx, "\nGetChildTasksCountByStatus:resp %v", resp)
+		taskCounts = append(taskCounts, &pb.TasksStatusCount_TaskCount{
+			State: pb.StateQuery(state),
+			Count: resp.GetCount()})
+		logging.Infof(ctx, "\nGetChildTasksCountByStatus:TASKCOUNT %v", taskCounts)
+	}
+	logging.Infof(ctx, "\nGetChildTasksCountByStatus:FINAL TASKCOUNT %v", taskCounts)
+
+	return &pb.TasksStatusCount{
+		TaskCount: taskCounts,
+	}, nil
 }
