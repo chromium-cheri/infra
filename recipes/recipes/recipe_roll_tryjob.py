@@ -463,20 +463,25 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
 
   # expected != None at this point, so actual_footer must be None
   msg = FOOTER_ADD_TEMPLATE + EXTRA_MSG[expected_footer]
-  return _failing_step(
-      api, 'MISSING FOOTER IN CL MESSAGE',
-      msg.format(
-          footer=expected_footer,
-          up_id=upstream_id,
-          down_id=downstream_id,
-          down_recipes=downstream_repo.recipes_py,
-      ))
+  expanded_message = msg.format(
+      footer=expected_footer,
+      up_id=upstream_id,
+      down_id=downstream_id,
+      down_recipes=downstream_repo.recipes_py)
+  if 'build_limited' in downstream_id:
+    expanded_message += """
+
+Hint: Find build_limited.git at go/build-limited-recipes
+"""
+  return _failing_step(api, 'MISSING FOOTER IN CL MESSAGE', expanded_message)
 
 
 def GenTests(api):
   REPO_URLS = {
       'build':
           'https://chromium.googlesource.com/chromium/tools/build',
+      'build_limited':
+          'https://chromium.googlesource.com/chromium/tools/build_limited',
       'depot_tools':
           'https://chromium.googlesource.com/chromium/tools/depot_tools',
       'recipe_engine':
@@ -543,11 +548,11 @@ def GenTests(api):
                         for k in footers
                     })))
 
-  def test(name, *footers, status='SUCCESS'):
+  def test(name, *footers, downstream_id='depot_tools', status='SUCCESS'):
     return test_with_changes(
         name,
         'recipe_engine',
-        'depot_tools', [CL_CHANGE_ACTUAL],
+        downstream_id, [CL_CHANGE_ACTUAL],
         *footers,
         status=status)
 
@@ -599,6 +604,12 @@ def GenTests(api):
     test('nontrivial_roll_match', NONTRIVIAL_ROLL_FOOTER)
     + api.step_data('post-train diff at upstream CL', retcode=1)
   )
+
+  yield (test(
+      'nontrivial_roll_match_with_hint',
+      downstream_id='build_limited',
+      status='FAILURE') +
+         api.step_data('post-train diff at upstream CL', retcode=1))
 
   # The current upstream main causes a crash in the downstream repo, but the
   # trivial CL fixes that.
