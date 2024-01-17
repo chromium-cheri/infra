@@ -301,11 +301,11 @@ func upload(task *taskConfig, crash crashConnectionInfo) bool {
 	message := bytes.Buffer{}
 	uploadLogger := log.New(&message, "", logFlags)
 	if task.dryRun {
-		uploadLogger.Printf("Would have uploaded %s to crash", task.debugFile)
+		uploadLogger.Printf("Would have uploaded %s (%s) as %s to crash", task.debugFile, task.debugId, task.symbolType)
 		LogOutNoFlags(message.String())
 		return true
 	}
-	uploadLogger.Printf("Uploading %s\n", task.debugFile)
+	uploadLogger.Printf("Uploading %s (%s) as %s type\n", task.debugFile, task.debugId, task.symbolType)
 
 	var uploadInfo crashUploadInformation
 	err := crashRetrieveUploadInformation(&uploadInfo, crash)
@@ -890,7 +890,7 @@ func debugIdFromBuildId(id string) (string, error) {
 	}
 
 	s := b.String()
-	return s[6:8] + s[4:6] + s[2:4] + s[0:2] + s[12:16] + s[8:12] + s[16:], nil
+	return s[6:8] + s[4:6] + s[2:4] + s[0:2] + s[10:12] + s[8:10] + s[14:16] + s[12:14] + s[16:], nil
 }
 
 // generateKernelDebugId will take a file path and generate debugId containing board and version info.
@@ -958,11 +958,7 @@ func generateSplitdebugConfigs(ctx context.Context, symbolFiles []string, retryQ
 		tasks[index] = taskConfig{file, "DEBUG_ONLY", debugFile, debugId, dryRun, shouldSleep}
 	}
 
-	// Filter out already uploaded debug symbols.
-	tasks, err := filterTasksAlreadyUploaded(ctx, tasks, dryRun, crash)
-	if err != nil {
-		return nil, err
-	}
+	// TODO: Filter once native symbols can be filtered.
 	LogOut("%d of %d splitdebug symbols were duplicates. %d splitdebug symbols will be sent for upload.", (len(symbolFiles) - len(tasks)), len(symbolFiles), len(tasks))
 
 	return tasks, nil
