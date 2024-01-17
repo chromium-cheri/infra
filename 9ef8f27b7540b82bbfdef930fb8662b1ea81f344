@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acffd1b2_b2e2362f",
+        "filename": "crdx/packages/log-veiwer/src/base_component/base_component.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-01-17T00:00:53Z",
+      "side": 1,
+      "message": "discussion:\nAbout the test suite name.\nI think it might be better to just use the export symbol. i.e. `BaseComponent` instead of `\u003cBaseComponent\u003e`.\n\nIn the future, if we make a test adapter to upload the test results to RDB, we likely will need to construct test IDs from the test suite name, which means any special character here will be included in the test ID. In RDB, non alphanumerical characters are treated as dividers. e.g. `Prefix/Bar` and `Prefix/Foo` are tests under the same group `Prefix`. While `PrefixFoo` and `PrefixBar` are totally independent tests.\n\nAlso, it\u0027s unnecessary to have `\u003c\u003e`. We have one test file per JS module. One JS module cannot multiple exports of the same name. We don\u0027t need `\u003c\u003e` to avoid name collisions. And usually the name of the component itself is enough to know that its a component.",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "9ef8f27b7540b82bbfdef930fb8662b1ea81f344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
