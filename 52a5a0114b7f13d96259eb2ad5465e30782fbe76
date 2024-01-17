@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a29ecf_3d5ccc90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-17T04:12:32Z",
+      "side": 1,
+      "message": "SGTM % a nit",
+      "revId": "52a5a0114b7f13d96259eb2ad5465e30782fbe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41dec54e_4fe73055",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-17T04:12:32Z",
+      "side": 1,
+      "message": "Should we handle this error in here?",
+      "revId": "52a5a0114b7f13d96259eb2ad5465e30782fbe76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
