@@ -16,6 +16,46 @@
       "message": "Once the 2 .proto changes are good I\u0027ll correct the merge conflict to avoid future conflicts with the discovery file. Checking to see if this is everything:\n\nI don\u0027t think the `string dolos_battery_config` field will work well. I suspect we\u0027ll want this as an object in the future so indicate attributes like `string vendor`, `float64 nominal_voltage`, or something to represent the number of series cells like the `2s`, `3s`.",
       "revId": "e4e994b6deacd2469646391e50fa3fbced0a89ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96529878_a681d0f9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-17T19:06:12Z",
+      "side": 1,
+      "message": "What this field will look like? Is it a serialized string?",
+      "revId": "e4e994b6deacd2469646391e50fa3fbced0a89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45359ec9_f8fd4b52",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-17T19:06:12Z",
+      "side": 1,
+      "message": "Would dolos use different servo info than the DUT it connected to?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "e4e994b6deacd2469646391e50fa3fbced0a89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
