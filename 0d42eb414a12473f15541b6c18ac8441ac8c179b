@@ -101,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b417a68_732eaa74",
+        "filename": "go/src/infra/cmd/package_index/typescript.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-01-17T18:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f32df59_83340e8e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0453d1db_e3552c47",
@@ -114,6 +138,30 @@
       "writtenOn": "2024-01-17T03:40:03Z",
       "side": 1,
       "message": "`getTSConfig` returns a path separated with `\\\\` on windows. when tsconfig gets used later, the backslashes are propagated to the unit\u0027s `Argument` and first element in `sourceFiles` on L79 and L90 respectively. I\u0027m still not sure why that results in the ts unit being missing from the test, but at any rate the win test passes when the paths use forward slash",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8284fc7_a7db11b6",
+        "filename": "go/src/infra/cmd/package_index/typescript.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-01-17T18:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0453d1db_e3552c47",
       "range": {
         "startLine": 52,
         "startChar": 18,
@@ -138,6 +186,30 @@
       "side": 1,
       "message": "\u003e SA4021: x \u003d append(y) is equivalent to x \u003d y\n\nPlease fix.",
       "parentUuid": "8de16248_aabd555a",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "0d42eb414a12473f15541b6c18ac8441ac8c179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558de993_ab99ea7e",
+        "filename": "go/src/infra/cmd/package_index/typescript.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-01-17T18:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d03518_699a9f12",
       "range": {
         "startLine": 95,
         "startChar": 0,
