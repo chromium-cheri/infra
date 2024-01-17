@@ -16,6 +16,24 @@
       "message": "I am setting this up so I can land this CL tomorrow (1/17) at ~9AM EST.\n\nSo far metrics show no signs of infra failures for any experimental builds:\n\nvi/chrome_infra/Appengine/buildbucket_backend_migration?duration\u003d6h\u0026project\u003dinfra\n\nIf there are any infra failures related to this release, then I will not submit this and will revert the 5% experiment and fix the issue.",
       "revId": "1298eab219f4cfc80bd4a1cc63bb47394b12d0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed64a8dd_930b4254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-01-17T13:37:08Z",
+      "side": 1,
+      "message": "Submitting.",
+      "parentUuid": "2700935b_eb96ea10",
+      "revId": "1298eab219f4cfc80bd4a1cc63bb47394b12d0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
