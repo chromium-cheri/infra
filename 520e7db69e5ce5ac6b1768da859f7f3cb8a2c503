@@ -16,6 +16,167 @@
       "message": "ping",
       "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05729982_6fa56637",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "Chromium builds",
+      "range": {
+        "startLine": 2021,
+        "startChar": 1,
+        "endLine": 2021,
+        "endChar": 7
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32941c72_79f2d18a",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "nit: `outDir` may sound the build dir of Chromium builds.\nShould this be called `outsideDir`, `externalDir` etc?",
+      "range": {
+        "startLine": 2021,
+        "startChar": 1,
+        "endLine": 2021,
+        "endChar": 7
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d41bf8_4b361cb4",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "How can outDir be under execRoot by calling t.TempDir twice?",
+      "range": {
+        "startLine": 2022,
+        "startChar": 0,
+        "endLine": 2026,
+        "endChar": 0
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08922aeb_42191261",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "ditto: createFile or makeFile?",
+      "range": {
+        "startLine": 2039,
+        "startChar": 1,
+        "endLine": 2039,
+        "endChar": 9
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df42e272_fff47636",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "createSymlink or makeSymlink?\n`must` sounds like an assertion.",
+      "range": {
+        "startLine": 2051,
+        "startChar": 1,
+        "endLine": 2051,
+        "endChar": 12
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89349e7f_8dd637c7",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "Would `/out/file` make it easier to understand?",
+      "range": {
+        "startLine": 2060,
+        "startChar": 9,
+        "endLine": 2060,
+        "endChar": 17
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8ed7c4_e3bbf1bc",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T07:09:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 2061,
+        "startChar": 9,
+        "endLine": 2061,
+        "endChar": 24
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
