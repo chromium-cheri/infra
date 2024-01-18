@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04eacdc3_e4b7ca2a",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "i dont see this used anywhere, if we dont set it as the return type of `ListBots` lets remove it (no strong opinion on whether `ListBots` should return a `swarmingapi.BotInfoListResponse` or a `BotsIterator`)",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1befae6_a97fb210",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "comment is for `ListBots`, not `ListBotEvents`, please change beginning",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469043d8_e18bbcab",
+        "filename": "go/src/infra/cros/satlab/common/services/swarming_service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "nit: Golang comments are full sentences, please add a `.` (https://tip.golang.org/doc/comment)",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7904dd_8fba4178",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "nit: include `dut.Hostname` in this log, otherwise i dont think it gives useful signal",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e2554e_248e15f8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "lets make this a standalone function rather than a method of `SatlabRpcServiceServer` to reduce coupling",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62e67e9_49a207ae",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "is line 1572 intended to be left in?",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bc8583_15e6f5c8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "nit: maybe pull out this logic (line 1576-1591) to another function (`generateBotInfo`?). IMO- this function is doing two fairly distinct things (search for a particular bots\u0027 BotInfo, translate the `swarmingapi.BotInfo` to `pb.BotInfo`) and my preference is to have make the boundary a bit more clear",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05454270_b21135f1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2024-01-18T15:14:35Z",
+      "side": 1,
+      "message": "nit: rm whitespace",
+      "revId": "a0465efec8bc4133e3fe93cb605670b34eb1f3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
