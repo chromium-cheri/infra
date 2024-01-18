@@ -72,16 +72,20 @@ type ISwarmingService interface {
 	// ListBotTasks list the bot tasks from swarming API.
 	ListBotTasks(ctx context.Context, hostname, cursor string, pageSize int) (*TasksIterator, error)
 
-	// ListBotEvents lsit the bot events from swarming API
+	// ListBotEvents list the bot events from swarming API
 	ListBotEvents(ctx context.Context, hostname, cursor string, pageSize int) (*BotEventsIterator, error)
 
 	// ListTasks lists the tasks from swarming API based on the tags passed.
-	// ListTasks(ctx context.Context, in *pb.ListJobsRequest) (*JobsIterator, error)
 	ListTasks(ctx context.Context, in *swarmingapi.TasksWithPerfRequest) (*swarmingapi.TaskListResponse, error)
+
+	// CountTasks returns the count of swarming tasks for given tags and filters
+	CountTasks(ctx context.Context, in *swarmingapi.TasksCountRequest) (*swarmingapi.TasksCount, error)
 }
 
 type TasksClient interface {
 	ListTasks(ctx context.Context, in *swarmingapi.TasksWithPerfRequest, opts ...grpc.CallOption) (*swarmingapi.TaskListResponse, error)
+	// CountTasks returns the count of swarming tasks for given tags and filters
+	CountTasks(ctx context.Context, in *swarmingapi.TasksCountRequest, opts ...grpc.CallOption) (*swarmingapi.TasksCount, error)
 }
 
 // SwarmingService is the implementation of ISwarmingService
@@ -229,4 +233,11 @@ func (s *SwarmingService) ListTasks(ctx context.Context, in *swarmingapi.TasksWi
 	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
 	return s.tasksClient.ListTasks(subCtx, in)
+}
+
+// CountTasks returns the count of swarming tasks for given tags and filters
+func (s *SwarmingService) CountTasks(ctx context.Context, in *swarmingapi.TasksCountRequest) (*swarmingapi.TasksCount, error) {
+	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+	defer cancel()
+	return s.tasksClient.CountTasks(subCtx, in)
 }
