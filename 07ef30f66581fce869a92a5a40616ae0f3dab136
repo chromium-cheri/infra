@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab864ba9_b9267aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-18T23:58:34Z",
+      "side": 1,
+      "message": "Actually one more thing, should we move protos to `api/v1/models/` for the purpose to better structure it?",
+      "revId": "07ef30f66581fce869a92a5a40616ae0f3dab136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
