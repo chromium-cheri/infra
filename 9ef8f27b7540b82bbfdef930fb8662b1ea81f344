@@ -22,6 +22,30 @@
       },
       "revId": "9ef8f27b7540b82bbfdef930fb8662b1ea81f344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31415112_dc228cd3",
+        "filename": "crdx/packages/log-veiwer/src/base_component/base_component.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-18T00:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acffd1b2_b2e2362f",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "9ef8f27b7540b82bbfdef930fb8662b1ea81f344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
