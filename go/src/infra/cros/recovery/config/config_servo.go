@@ -367,13 +367,14 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Verify that setup has two servo children.",
 					"Usually that is ccd_gsc|cr50 with servo_micro or c2d2.",
+					"Recover if only one servo child is present",
+					"Allow to continue if recovery fails",
 				},
 				Conditions: []string{
 					"is_dual_setup",
 				},
 				Dependencies: []string{
-					"Device is SSHable",
-					"Set state:TOPOLOGY_ISSUE",
+					"Servo topology min one child",
 				},
 				ExecName: "servo_topology_update",
 				ExecExtraArgs: []string{
@@ -395,6 +396,7 @@ func servoRepairPlan() *Plan {
 					"Reset GSC from DUT and stop servod",
 					"Create request to reboot labstation",
 				},
+				AllowFailAfterRecovery: true,
 			},
 			"Servo_v4(p1) main present": {
 				Docs: []string{

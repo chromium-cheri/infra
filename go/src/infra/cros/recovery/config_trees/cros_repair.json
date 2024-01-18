@@ -6902,7 +6902,9 @@
               "name": "Servo topology min two children",
               "docs": [
                 "Verify that setup has two servo children.",
-                "Usually that is ccd_gsc|cr50 with servo_micro or c2d2."
+                "Usually that is ccd_gsc|cr50 with servo_micro or c2d2.",
+                "Recover if only one servo child is present",
+                "Allow to continue if recovery fails"
               ],
               "conditions": [
                 {
@@ -6916,44 +6918,730 @@
               ],
               "dependencies": [
                 {
-                  "name": "Device is SSHable",
+                  "name": "Servo topology min one child",
                   "docs": [
-                    "Verify that device is reachable by SSH.",
-                    "Limited to 15 seconds."
+                    "Verify that setup has at least one servo child.",
+                    "Usually that is ccd_gsc|cr50 or servo_micro or c2d2."
                   ],
                   "dependencies": [
                     {
-                      "name": "Set state:NO_SSH",
+                      "name": "Device is SSHable",
+                      "docs": [
+                        "Verify that device is reachable by SSH.",
+                        "Limited to 15 seconds."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Set state:NO_SSH",
+                          "exec_name": "servo_set_servo_state",
+                          "exec_args": [
+                            "state:NO_SSH"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "cros_ssh",
+                      "timeout": "15s",
+                      "recoveries": [
+                        {
+                          "name": "Wait for labstation to load",
+                          "docs": [
+                            "Sometimes we can try to connect when labstation is the middle of reboot, so we wait.",
+                            "Labstation is expected to complete the reboot within 2 minutes."
+                          ],
+                          "exec_name": "cros_ssh",
+                          "timeout": "2m0s",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Set state:TOPOLOGY_ISSUE",
                       "exec_name": "servo_set_servo_state",
                       "exec_args": [
-                        "state:NO_SSH"
+                        "state:TOPOLOGY_ISSUE"
                       ],
                       "run_control": "ALWAYS_RUN"
                     }
                   ],
-                  "exec_name": "cros_ssh",
-                  "timeout": "15s",
+                  "exec_name": "servo_topology_update",
+                  "exec_args": [
+                    "min_child:1",
+                    "persist_topology:true"
+                  ],
                   "recoveries": [
                     {
-                      "name": "Wait for labstation to load",
+                      "name": "Stop servod",
                       "docs": [
-                        "Sometimes we can try to connect when labstation is the middle of reboot, so we wait.",
-                        "Labstation is expected to complete the reboot within 2 minutes."
+                        "Stop the servod daemon.",
+                        "Allowed to fail as can be run when servod is not running."
                       ],
-                      "exec_name": "cros_ssh",
-                      "timeout": "2m0s",
-                      "run_control": "RERUN_AFTER_RECOVERY"
+                      "dependencies": [
+                        {
+                          "name": "Save UART capture",
+                          "dependencies": [
+                            {
+                              "name": "Stop UART capture",
+                              "exec_name": "servod_stop_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servod_save_uart_capture",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_host_servod_stop",
+                      "allow_fail_after_recovery": true,
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Reboot servo device",
+                      "docs": [
+                        "Reboot servo device via servodtool"
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Device is SSHable",
+                          "docs": [
+                            "Verify that device is reachable by SSH.",
+                            "Limited to 15 seconds."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Set state:NO_SSH",
+                              "exec_name": "servo_set_servo_state",
+                              "exec_args": [
+                                "state:NO_SSH"
+                              ],
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "cros_ssh",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "servo_reboot",
+                      "exec_args": [
+                        "reboot_timeout:30",
+                        "wait_timeout:30"
+                      ],
+                      "timeout": "1m10s",
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "Toggle DTS Mode and Servo Role",
+                      "docs": [
+                        "Toggle dts mode and servo role to try and recover CCD."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "is_servo_type_ccd",
+                          "exec_name": "is_servo_type_ccd",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "servo_servod_dts_and_servo_role_toggle_exec",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Toggle PD once and stop",
+                      "docs": [
+                        "Toggle the servod command servo_pd_role only once. And then stop the servod afterwards.",
+                        "TODO(otabek): Add dependency for servo initialize."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Toggle PD once",
+                          "docs": [
+                            "Toggle the servod command servo_pd_role only once."
+                          ],
+                          "exec_name": "servo_servod_toggle_pd_role",
+                          "exec_args": [
+                            "toggle_times:1",
+                            "wait_in_retry:5",
+                            "wait_before_retry:1"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Toggle PD (5 times) and stop",
+                      "docs": [
+                        "Toggle the servod command servo_pd_role 5 times. And then stop the servod afterwards."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Is servo_v4(p1) used with type-c connector",
+                          "docs": [
+                            "Verify whether servo_V4(p1) device is connect to DUT using Type-C connection."
+                          ],
+                          "exec_name": "servo_check_servod_control",
+                          "exec_args": [
+                            "command:root.dut_connection_type",
+                            "expected_string_value:type-c"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Toggle PD 5 times",
+                          "docs": [
+                            "Toggle the servod command servo_pd_role 5 times."
+                          ],
+                          "exec_name": "servo_servod_toggle_pd_role",
+                          "exec_args": [
+                            "toggle_times:5",
+                            "wait_in_retry:5",
+                            "wait_before_retry:1"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "servo_host_servod_stop",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Try fake disconnect and stop",
+                      "docs": [
+                        "Try to repair servod by mimic reconnection of servo."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "is_servo_type_ccd",
+                          "exec_name": "is_servo_type_ccd",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Try fake disconnect",
+                          "conditions": [
+                            {
+                              "name": "is_servo_type_ccd",
+                              "exec_name": "is_servo_type_ccd",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_fake_disconnect_dut",
+                          "exec_args": [
+                            "delay_in_ms:100",
+                            "timeout_in_ms:2000"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Toggle CC line and stop",
+                      "docs": [
+                        "Try to repair servod by toggling cc and stop servod after."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Toggle CC lines",
+                          "docs": [
+                            "Toggle cc line connected between servo and DUT to wake up the connection."
+                          ],
+                          "conditions": [
+                            {
+                              "name": "is_servo_type_ccd",
+                              "exec_name": "is_servo_type_ccd",
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_servod_cc_toggle",
+                          "exec_args": [
+                            "cc_off_timeout:10",
+                            "cc_on_timeout:30"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Reboot by EC console and stop",
+                      "docs": [
+                        "Try to reboot DUT's EC by servod UART console and stop servod after that."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Reboot by DUT's EC UART",
+                          "docs": [
+                            "Try to reboot EC on DUT using servod command.",
+                            "It reboots just the embedded controllers on the DUT."
+                          ],
+                          "exec_name": "servo_set_ec_uart_cmd",
+                          "exec_args": [
+                            "wait_timeout:1",
+                            "value:reboot"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Cold reset the DUT by servod and stop",
+                      "docs": [
+                        "Try to reboot DUT by resetting power state command on servod."
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Cold reset by servod",
+                          "docs": [
+                            "Try to reboot DUT by resetting power state command on servod."
+                          ],
+                          "exec_name": "servo_power_state_reset",
+                          "exec_args": [
+                            "wait_timeout:1"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Reset GSC from DUT and stop servod",
+                      "docs": [
+                        "Try to reset GSC from DUT side to wake it up."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "DUT is SSHable",
+                          "docs": [
+                            "verify if DUT is SSH-able"
+                          ],
+                          "exec_name": "cros_ssh_dut",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Is servo_v4(p1) used with type-c connector",
+                          "docs": [
+                            "Verify whether servo_V4(p1) device is connect to DUT using Type-C connection."
+                          ],
+                          "exec_name": "servo_check_servod_control",
+                          "exec_args": [
+                            "command:root.dut_connection_type",
+                            "expected_string_value:type-c"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Reset GSC on DUT",
+                          "docs": [
+                            "Try to reflash cr50 firmware and reboot AP from DUT side to wake it up.",
+                            "The command recommended by cr50 team http://b/241161724#comment24.",
+                            "Reboot after the fw flash is successful."
+                          ],
+                          "conditions": [
+                            {
+                              "name": "DUT is SSHable",
+                              "docs": [
+                                "verify if DUT is SSH-able"
+                              ],
+                              "exec_name": "cros_ssh_dut",
+                              "timeout": "15s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "cros_run_command",
+                          "exec_args": [
+                            "host:dut",
+                            "command:trunks_send --raw 80010000000c200000000013"
+                          ],
+                          "allow_fail_after_recovery": true,
+                          "run_control": "RUN_ONCE"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "Reset EC from DUT and stop",
+                      "docs": [
+                        "Try to reset EC from DUT side to wake CR50 up and then stop the servod."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "DUT is SSHable",
+                          "docs": [
+                            "verify if DUT is SSH-able"
+                          ],
+                          "exec_name": "cros_ssh_dut",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "is_servo_type_ccd",
+                          "exec_name": "is_servo_type_ccd",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "cros_reset_ec",
+                          "docs": [
+                            "Try to reset EC from DUT side by running connads wake up the device as it will trigger recovering ec, cr50, and other fw."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "DUT is SSHable",
+                              "docs": [
+                                "verify if DUT is SSH-able"
+                              ],
+                              "exec_name": "cros_ssh_dut",
+                              "timeout": "15s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "cros_reset_ec",
+                          "exec_args": [
+                            "wait_timeout:30"
+                          ],
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Reset GSC from DUT and stop servod",
+                      "docs": [
+                        "Try to reset GSC from DUT side to wake it up."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "DUT is SSHable",
+                          "docs": [
+                            "verify if DUT is SSH-able"
+                          ],
+                          "exec_name": "cros_ssh_dut",
+                          "timeout": "15s",
+                          "run_control": "ALWAYS_RUN"
+                        },
+                        {
+                          "name": "Is servo_v4(p1) used with type-c connector",
+                          "docs": [
+                            "Verify whether servo_V4(p1) device is connect to DUT using Type-C connection."
+                          ],
+                          "exec_name": "servo_check_servod_control",
+                          "exec_args": [
+                            "command:root.dut_connection_type",
+                            "expected_string_value:type-c"
+                          ],
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "Reset GSC on DUT",
+                          "docs": [
+                            "Try to reflash cr50 firmware and reboot AP from DUT side to wake it up.",
+                            "The command recommended by cr50 team http://b/241161724#comment24.",
+                            "Reboot after the fw flash is successful."
+                          ],
+                          "conditions": [
+                            {
+                              "name": "DUT is SSHable",
+                              "docs": [
+                                "verify if DUT is SSH-able"
+                              ],
+                              "exec_name": "cros_ssh_dut",
+                              "timeout": "15s",
+                              "run_control": "ALWAYS_RUN"
+                            }
+                          ],
+                          "exec_name": "cros_run_command",
+                          "exec_args": [
+                            "host:dut",
+                            "command:trunks_send --raw 80010000000c200000000013"
+                          ],
+                          "allow_fail_after_recovery": true,
+                          "run_control": "RUN_ONCE"
+                        },
+                        {
+                          "name": "Stop servod",
+                          "docs": [
+                            "Stop the servod daemon.",
+                            "Allowed to fail as can be run when servod is not running."
+                          ],
+                          "dependencies": [
+                            {
+                              "name": "Save UART capture",
+                              "dependencies": [
+                                {
+                                  "name": "Stop UART capture",
+                                  "exec_name": "servod_stop_uart_capture",
+                                  "allow_fail_after_recovery": true,
+                                  "run_control": "RERUN_AFTER_RECOVERY"
+                                }
+                              ],
+                              "exec_name": "servod_save_uart_capture",
+                              "allow_fail_after_recovery": true,
+                              "run_control": "RERUN_AFTER_RECOVERY"
+                            }
+                          ],
+                          "exec_name": "servo_host_servod_stop",
+                          "allow_fail_after_recovery": true,
+                          "run_control": "ALWAYS_RUN"
+                        }
+                      ],
+                      "exec_name": "sample_pass",
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "Create request to reboot labstation",
+                      "docs": [
+                        "Try to create reboot flag file request.",
+                        "The action always fails as Servo will be fixed after reboot."
+                      ],
+                      "conditions": [
+                        {
+                          "name": "Is labstation",
+                          "docs": [
+                            "Condition to check if the servohost is a labstation."
+                          ],
+                          "exec_name": "servo_host_is_labstation",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "dependencies": [
+                        {
+                          "name": "cros_create_reboot_request",
+                          "exec_name": "cros_create_reboot_request",
+                          "run_control": "RERUN_AFTER_RECOVERY"
+                        }
+                      ],
+                      "exec_name": "sample_fail",
+                      "run_control": "ALWAYS_RUN"
                     }
                   ],
-                  "run_control": "ALWAYS_RUN"
-                },
-                {
-                  "name": "Set state:TOPOLOGY_ISSUE",
-                  "exec_name": "servo_set_servo_state",
-                  "exec_args": [
-                    "state:TOPOLOGY_ISSUE"
-                  ],
-                  "run_control": "ALWAYS_RUN"
+                  "run_control": "RERUN_AFTER_RECOVERY"
                 }
               ],
               "exec_name": "servo_topology_update",
@@ -7647,6 +8335,7 @@
                   "run_control": "ALWAYS_RUN"
                 }
               ],
+              "allow_fail_after_recovery": true,
               "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
