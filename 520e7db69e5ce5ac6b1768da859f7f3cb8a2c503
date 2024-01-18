@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29863a5b_4d23f6ba",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-18T09:49:54Z",
+      "side": 1,
+      "message": "The only possible pattern I can think of is naming collision. \nBut in that case, TempDir() would call Fatal internally.\nhttps://cs.opensource.google/go/go/+/refs/tags/go1.21.6:src/testing/testing.go;l\u003d1243",
+      "parentUuid": "800486bd_88e078f0",
+      "range": {
+        "startLine": 2022,
+        "startChar": 0,
+        "endLine": 2026,
+        "endChar": 0
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08922aeb_42191261",
