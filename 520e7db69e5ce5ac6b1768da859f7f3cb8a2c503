@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aef42b9_d5b4f3ac",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32941c72_79f2d18a",
+      "range": {
+        "startLine": 2021,
+        "startChar": 1,
+        "endLine": 2021,
+        "endChar": 7
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5606034c_c2f251af",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05729982_6fa56637",
+      "range": {
+        "startLine": 2021,
+        "startChar": 1,
+        "endLine": 2021,
+        "endChar": 7
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d41bf8_4b361cb4",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-18T07:09:03Z",
       "side": 1,
       "message": "How can outDir be under execRoot by calling t.TempDir twice?",
+      "range": {
+        "startLine": 2022,
+        "startChar": 0,
+        "endLine": 2026,
+        "endChar": 0
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800486bd_88e078f0",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "it should not, but make sure extDir is not under execRoot here.",
+      "parentUuid": "92d41bf8_4b361cb4",
       "range": {
         "startLine": 2022,
         "startChar": 0,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f31e0f_58ff2069",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08922aeb_42191261",
+      "range": {
+        "startLine": 2039,
+        "startChar": 1,
+        "endLine": 2039,
+        "endChar": 9
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df42e272_fff47636",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-01-18T07:09:03Z",
       "side": 1,
       "message": "createSymlink or makeSymlink?\n`must` sounds like an assertion.",
+      "range": {
+        "startLine": 2051,
+        "startChar": 1,
+        "endLine": 2051,
+        "endChar": 12
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c105ef2c_03c4e506",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df42e272_fff47636",
       "range": {
         "startLine": 2051,
         "startChar": 1,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f614487_72724fd3",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89349e7f_8dd637c7",
+      "range": {
+        "startLine": 2060,
+        "startChar": 9,
+        "endLine": 2060,
+        "endChar": 17
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8ed7c4_e3bbf1bc",
@@ -169,6 +313,30 @@
       "writtenOn": "2024-01-18T07:09:03Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 2061,
+        "startChar": 9,
+        "endLine": 2061,
+        "endChar": 24
+      },
+      "revId": "520e7db69e5ce5ac6b1768da859f7f3cb8a2c503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce81c35f_843f610a",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-18T08:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8ed7c4_e3bbf1bc",
       "range": {
         "startLine": 2061,
         "startChar": 9,
