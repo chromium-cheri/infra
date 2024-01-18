@@ -16,6 +16,52 @@
       "message": "Sorry I have no idea how to use `git cl upload`",
       "revId": "fca7e4426ea6b042000c30c4eb51bf590e89be28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe0e554_fe1cd941",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-18T03:31:56Z",
+      "side": 1,
+      "message": "Per symbol file?\n\nI also don\u0027t understand what the comment is trying to say. Yes, by definition, there\u0027s only one debug ID in a symbol file, which is why debugInfo.DebugId is a single variable not an array.\n\nAre you trying to say that there should only be one symbol file for a given debug ID? If so, that\u0027s wrong. For example, on my trogdor build, there\u0027s tcat.sym, toast.sym, and untoast.sym all with the debug id 0922C23ED9EE7BB400000000000000000. (The sym files are identical after the first line). perf.sym and trace.sym share 31505FABB9FCE40500000000000000000, and so on.",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 51
+      },
+      "revId": "fca7e4426ea6b042000c30c4eb51bf590e89be28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0417de_324a6bc1",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-18T03:31:56Z",
+      "side": 1,
+      "message": "Let\u0027s stick to the name \"symbol file\" not just \"symbol\"\n```suggestion\n\t\t\t\t// Move the symbol file to the debug Id directory\n```",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 48
+      },
+      "revId": "fca7e4426ea6b042000c30c4eb51bf590e89be28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
