@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091532ee_cd10ce85",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1347380
+      },
+      "writtenOn": "2024-01-18T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d74870_9a4e7cbf",
+      "revId": "e4e994b6deacd2469646391e50fa3fbced0a89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45359ec9_f8fd4b52",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Let\u0027s move discussion to b/311100094, these were based on haddowk@ comments",
       "parentUuid": "45359ec9_f8fd4b52",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "e4e994b6deacd2469646391e50fa3fbced0a89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ec11b3_0488f680",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1347380
+      },
+      "writtenOn": "2024-01-18T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4745874d_b20bba34",
       "range": {
         "startLine": 30,
         "startChar": 2,
