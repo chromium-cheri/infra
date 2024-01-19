@@ -8,6 +8,7 @@ package subcommands
 
 import (
 	"fmt"
+	"net/http"
 
 	"github.com/maruel/subcommands"
 
@@ -21,7 +22,10 @@ import (
 
 type runCommand struct {
 	subcommands.CommandRunBase
-	authFlags   authcli.Flags
+	authFlags  authcli.Flags
+	authOpts   *auth.Options
+	httpClient *http.Client
+
 	runID       string
 	prod        bool
 	newBuilds   bool
@@ -77,7 +81,7 @@ func (c *runCommand) Run(a subcommands.Application, args []string, env subcomman
 	// Launch execution path for NEW_BUILD type configs
 	if c.newBuilds {
 		common.Stdout.Println("Launching NEW_BUILDS")
-		err := run.NewBuilds(&c.authFlags)
+		err := run.NewBuilds(&c.authFlags, c.authOpts)
 		if err != nil {
 			common.Stderr.Println(err)
 			return 1
@@ -88,7 +92,7 @@ func (c *runCommand) Run(a subcommands.Application, args []string, env subcomman
 	// Launch execution path for all TIMED_EVENT configs
 	if c.timedEvents {
 		common.Stdout.Println("Launching TIMED_EVENTS")
-		err := run.TimedEvents()
+		err := run.TimedEvents(c.authOpts)
 		if err != nil {
 			common.Stderr.Println(err)
 			return 1
@@ -110,6 +114,7 @@ func GetRunCommand(authOpts auth.Options) *subcommands.Command {
 			cmd.authFlags = authcli.Flags{}
 			cmd.authFlags.Register(cmd.GetFlags(), authOpts)
 			cmd.setFlags()
+			cmd.authOpts = &authOpts
 			return cmd
 		},
 	}
