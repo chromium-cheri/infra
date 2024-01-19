@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43cd3edf_0404ed42",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-19T22:51:35Z",
+      "side": 1,
+      "message": "It is consistent with us already needing to use context.Value for tools root and CAS instance.",
+      "parentUuid": "94302cf7_a25bf95c",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "b09c2fb2ae5aa9b590478b2a0a5c9c3865646b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb8999d9_9d6fe6db",
         "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
         "patchSetId": 6
