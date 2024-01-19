@@ -52,6 +52,24 @@
       "parentUuid": "a7fe8903_d12ab6bd",
       "revId": "a62b62eb83710c02ad0c05ea06c90f49bb8a47dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3c0e93_6e492149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-01-19T23:10:14Z",
+      "side": 1,
+      "message": "@mruthven@chromium.org can you please clarify if need to validate the type of the servo children as c2d2 or servo_micro?",
+      "parentUuid": "a19a54b4_718dc6e5",
+      "revId": "a62b62eb83710c02ad0c05ea06c90f49bb8a47dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
