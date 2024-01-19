@@ -93,6 +93,53 @@
       },
       "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbdc5a2_757af50f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-19T07:35:01Z",
+      "side": 1,
+      "message": "Ah, maybe.",
+      "parentUuid": "44f8df26_720eab19",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf9aa0_c2636107",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-19T07:35:01Z",
+      "side": 1,
+      "message": "nit: Can this be simplified by using loop?\n```suggestion\n\tfor _, fname :\u003d range []string{\n\t\t\"foo.out\",\n\t\t\"foo.out2\",\n\t\t\"bar.out\",\n\t} {\n\t\tfname \u003d filepath.Join(dir, \"out/siso\", fname)\n\t\tfirst :\u003d stmap[fname]\n\t\tsecond :\u003d nstmap[fname]\n\t\tif x, y :\u003d first.GetId().GetModTime(), second.GetId().GetModTime(); x \u003d\u003d y {\n\t\t\tt.Errorf(\"%s mtime %d; want not %d\", fname, x, y)\n\t\t}\n\t\tif x, y :\u003d first.GetUpdatedTime(), second.GetUpdatedTime(); x \u003e\u003d y {\n\t\t\tt.Errorf(\"%s updated time %d; want \u003c %d\", fname, x, y)\n\t\t}\n\t}\n}\n\n```",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 0
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
