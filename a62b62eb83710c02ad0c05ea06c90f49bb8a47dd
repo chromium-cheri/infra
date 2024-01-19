@@ -16,6 +16,24 @@
       "message": "Thanks for the change, i am not sure i understand how we check that single servo which works is c2d2 or servo_micro?",
       "revId": "a62b62eb83710c02ad0c05ea06c90f49bb8a47dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fe8903_d12ab6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-01-19T19:06:47Z",
+      "side": 1,
+      "message": "Do we need to check that type of servo as well? Since the previous logic only checks the number of servo children and not the types I did not add any additional checks for that.",
+      "parentUuid": "3d9ca8a7_faa36e8b",
+      "revId": "a62b62eb83710c02ad0c05ea06c90f49bb8a47dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
