@@ -45,6 +45,54 @@
       },
       "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d30cc1_418ab554",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-19T07:26:27Z",
+      "side": 1,
+      "message": "not sure.\nhttps://crbug.com/1519636 happened in multiple input case",
+      "parentUuid": "aa9b9d33_bac416ba",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f8df26_720eab19",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-19T07:26:27Z",
+      "side": 1,
+      "message": "hmm.\nif single output, it would not fail confirm no-op?",
+      "parentUuid": "b86ad232_d6645819",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
