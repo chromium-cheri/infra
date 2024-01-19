@@ -3,3 +3,5 @@
 // found in the LICENSE file.
 
 export * from './base_component';
+
+export * from './virtual_tree';
