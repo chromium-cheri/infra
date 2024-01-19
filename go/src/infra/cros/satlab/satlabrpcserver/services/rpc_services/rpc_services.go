@@ -1389,6 +1389,8 @@ func (s *SatlabRpcServiceServer) ListJobs(ctx context.Context, in *pb.ListJobsRe
 		IncludePerformanceStats: false,
 	})
 
+	logging.Infof(ctx, "ListJobs: TAGS = %v", getListTasksRequestTags(in))
+
 	if err != nil {
 		logging.Errorf(ctx, "failed to list tasks for the request %v, error: %v", in, err)
 		return nil, err
@@ -1427,10 +1429,13 @@ func getListTasksRequestTags(in *pb.ListJobsRequest) []string {
 	// Fine tune filters to get only CTP builds when search is for suite or testplan
 	if in.JobType == pb.Job_SUITE || in.JobType == pb.Job_TESTPLAN {
 		tags = append(tags, fmt.Sprintf("%s:%s", site.BuilderTag, site.GetCTPBuilder()))
+		tags = append(tags, fmt.Sprintf("pool:%s", site.GetCTPSwarmingPool()))
 	} else if in.JobType == pb.Job_TEST {
 		tags = append(tags, fmt.Sprintf("%s:%s", site.BuilderTag, site.DefaultTestRunnerBuilderName))
+		tags = append(tags, fmt.Sprintf("pool:%s", site.GetTestRunnerSwarmingPool()))
 	} else { // Filter for both CTP and Testrunner builds
 		tags = append(tags, fmt.Sprintf("%s:%s|%s", site.BuilderTag, site.DefaultTestRunnerBuilderName, site.GetCTPBuilder()))
+		tags = append(tags, fmt.Sprintf("pool:%s|%s", site.GetTestRunnerSwarmingPool(), site.GetCTPSwarmingPool()))
 	}
 
 	return tags
@@ -1486,6 +1491,7 @@ func (s *SatlabRpcServiceServer) GetJobDetails(ctx context.Context, taskInfo *sw
 			fmt.Sprintf("buildbucket_bucket:%s/%s", site.GetLUCIProject(), site.GetCTPBucket()),
 			fmt.Sprintf("%s:%s", site.ParentBuildBucketIDTag, tagsInfo[site.BuildBucketIDTag]),
 			fmt.Sprintf("%s:%s", site.BuilderTag, site.DefaultTestRunnerBuilderName),
+			fmt.Sprintf("pool:%s", site.GetTestRunnerSwarmingPool()),
 		}
 
 		tc, err := s.GetChildTasksCountByStatus(
@@ -1646,6 +1652,8 @@ func (s *SatlabRpcServiceServer) GetChildTasksCountByStatus(
 	tags []string,
 	jobStates []swarmingapi.StateQuery,
 ) (*pb.TasksStatusCount, error) {
+
+	logging.Infof(ctx, "GetChildTasksCountByStatus: TAGS = %v", tags)
 	if startTime == nil || jobID == "" {
 		return nil, errors.New("start time and id cannot be empty, failed to process child task count")
 	}
