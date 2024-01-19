@@ -13,6 +13,7 @@ import (
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 
@@ -111,12 +112,12 @@ func fetchTimedEvents(currTime common.SuSchTime, ingestedConfigs *configparser.S
 // subsequent CTP requests via BuildBucket.
 // TODO(b/315340446 | b/319463660): This function cannot be completed till we have some sort
 // of long term storage to fetch build image information from.
-func TimedEvents() error {
+func TimedEvents(authOpts *auth.Options) error {
 	// Ingest lab configs into memory.
 	// TODO(b/319273179): Implement option to pass in a local config as to bypass
 	// network reliance.
 	common.Stdout.Println("Fetch lab configs")
-	labConfigs, err := configparser.FetchLabConfigs("")
+	labConfigs, err := configparser.FetchLabConfigs("", authOpts)
 	if err != nil {
 		return err
 	}
@@ -125,7 +126,7 @@ func TimedEvents() error {
 	// TODO(b/319273179): Implement option to pass in a local config as to bypass
 	// network reliance.
 	common.Stdout.Println("Fetch SuSch configs")
-	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
+	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs, authOpts)
 	if err != nil {
 		return err
 	}
@@ -207,12 +208,12 @@ func scheduleBatchViaBB(buildRequest *builds.BuildPackage, schedulerClient build
 // NewBuilds fetches all builds from the release Pub/Sub queue, finds all
 // triggered NEW_BUILD configs, then builds their respective CTP requests for
 // BB.
-func NewBuilds(authOpts *authcli.Flags) error {
+func NewBuilds(authFlags *authcli.Flags, authOpts *auth.Options) error {
 	// Ingest lab configs into memory.
 	// TODO(b/319273179): Implement option to pass in a local config as to bypass
 	// network reliance.
 	common.Stdout.Println("Fetch lab configs")
-	labConfigs, err := configparser.FetchLabConfigs("")
+	labConfigs, err := configparser.FetchLabConfigs("", authOpts)
 	if err != nil {
 		return err
 	}
@@ -221,7 +222,7 @@ func NewBuilds(authOpts *authcli.Flags) error {
 	// TODO(b/319273179): Implement option to pass in a local config as to bypass
 	// network reliance.
 	common.Stdout.Println("Fetch SuSch configs")
-	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
+	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs, authOpts)
 	if err != nil {
 		return err
 	}
@@ -327,7 +328,7 @@ func NewBuilds(authOpts *authcli.Flags) error {
 	}
 
 	// Initialize an authenticated BuildBucket client for scheduling.
-	SchedulerClient, err := buildbucket.InitScheduler(context.Background(), authOpts, false, false)
+	SchedulerClient, err := buildbucket.InitScheduler(context.Background(), authFlags, false, false)
 	if err != nil {
 		return err
 	}
