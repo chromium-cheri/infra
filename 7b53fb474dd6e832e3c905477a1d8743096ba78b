@@ -140,6 +140,30 @@
       },
       "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca754fc_7b067061",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-19T07:37:18Z",
+      "side": 1,
+      "message": "no condition differs by output...",
+      "parentUuid": "3acf9aa0_c2636107",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 0
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
