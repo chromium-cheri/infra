@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53c1d45_da50cc1e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-19T18:11:36Z",
+      "side": 1,
+      "message": "Done, made tags are input args so that this can be used as an RPC",
+      "parentUuid": "f37930e4_5e324716",
+      "revId": "dd54828c23864ae7dff09fe5d5c93ead28b78f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5518878d_e5b144ce",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-19T15:19:50Z",
       "side": 1,
       "message": "rm `/ng`?",
+      "revId": "dd54828c23864ae7dff09fe5d5c93ead28b78f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710a35c0_21ee0b4e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-01-19T18:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5518878d_e5b144ce",
       "revId": "dd54828c23864ae7dff09fe5d5c93ead28b78f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
