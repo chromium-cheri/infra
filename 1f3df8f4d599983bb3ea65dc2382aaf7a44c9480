@@ -46,6 +46,30 @@
       },
       "revId": "1f3df8f4d599983bb3ea65dc2382aaf7a44c9480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e50666b_5baed4ed",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-01-19T18:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1666a70c_0a71f332",
+      "range": {
+        "startLine": 111,
+        "startChar": 40,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "1f3df8f4d599983bb3ea65dc2382aaf7a44c9480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
