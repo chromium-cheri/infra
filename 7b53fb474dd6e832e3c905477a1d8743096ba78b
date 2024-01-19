@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664a557c_4793c8b7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-19T07:56:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1d76f27a_908de7cc",
+      "range": {
+        "startLine": 333,
+        "startChar": 50,
+        "endLine": 333,
+        "endChar": 97
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3acf9aa0_c2636107",
