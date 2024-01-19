@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b35410bc_720c60cd",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-19T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6545df0_5ea55bdf",
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a482ef54_2f6d6bb2",
         "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
         "patchSetId": 5
@@ -81,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ae2452_88e84e11",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-19T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4809017_25d581c4",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525bc248_b6ba0c54",
@@ -94,6 +136,30 @@
       "writtenOn": "2024-01-17T22:08:47Z",
       "side": 1,
       "message": "Needs updating.",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5beea1e_34dc7a22",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-19T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525bc248_b6ba0c54",
       "range": {
         "startLine": 32,
         "startChar": 31,
@@ -170,6 +236,30 @@
       "writtenOn": "2024-01-17T22:08:47Z",
       "side": 1,
       "message": "Could use CutPrefix to simplify slighly, if you want:\n\n```suggestion\n\tif branch, ok :\u003d strings.CutPrefix(baseline, \"refs/heads/\"); ok {\n\t\treturn sourceForBranch(ctx, auth, publicGoHost, src.project, branch)\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 93
+      },
+      "revId": "683e6cce9745ddc02a97a2954310f3430c134a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6569c61_e23ae1d0",
+        "filename": "go/src/infra/experimental/golangbuild/perfmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-19T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f84c80_1d271c11",
       "range": {
         "startLine": 91,
         "startChar": 0,
