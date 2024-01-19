@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86ad232_d6645819",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-19T07:20:38Z",
+      "side": 1,
+      "message": "Was the issue related to multi outputs? \nMy understanding is that the issue could happen only with a single output.",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9b9d33_bac416ba",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_restat_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-19T07:20:38Z",
+      "side": 1,
+      "message": "Was the issue related to multi outputs? \nF",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "7b53fb474dd6e832e3c905477a1d8743096ba78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
