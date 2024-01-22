@@ -16,6 +16,54 @@
       "message": "PTAL",
       "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e44802_dbd542ad",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-22T21:48:12Z",
+      "side": 1,
+      "message": "\u003e ST1023: should omit type string from declaration; it will be inferred from the right-hand side\n\nPlease fix.",
+      "parentUuid": "6e1c3db8_b98ff949",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffa8d4f_4fb044b1",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-22T21:48:12Z",
+      "side": 1,
+      "message": "\u003e Error return value of `os.RemoveAll` is not checked\n\nPlease fix.",
+      "parentUuid": "f3230892_e4e8ddfc",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
