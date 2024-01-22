@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50dce787_fc2dd91c",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-22T23:07:52Z",
+      "side": 1,
+      "message": "\u0027doh, thank you, yes.",
+      "parentUuid": "e45930f0_870266e8",
+      "revId": "ce36e92b253d95ee480cf454b7e204d67e774af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1fee1fc_48aac358",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-19T22:51:35Z",
       "side": 1,
       "message": "Similarly here, this check seems like practically unused code.\n\nIf your intention is to make it optional, then:\n\n```\nlogger, _ :\u003d\nif logger !\u003d nil { ...\n```\n\nBut maybe it\u0027s simpler to mirror what `topLevelLog` does, or make it mandatory without helpful panic text.",
+      "revId": "ce36e92b253d95ee480cf454b7e204d67e774af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e087dc_b0608c17",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-22T23:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fee1fc_48aac358",
       "revId": "ce36e92b253d95ee480cf454b7e204d67e774af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

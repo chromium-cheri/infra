@@ -58,6 +58,30 @@
       },
       "revId": "0c5341c73fdd40fbc8c73f1bdcd1f1ab0f537f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6955ed9b_c7c549d2",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-22T23:07:52Z",
+      "side": 1,
+      "message": "oops, yep, totally unnecessary. dropped it from this block.",
+      "parentUuid": "e17b7ae1_aafb2e09",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "0c5341c73fdd40fbc8c73f1bdcd1f1ab0f537f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
