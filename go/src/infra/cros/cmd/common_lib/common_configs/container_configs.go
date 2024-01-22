@@ -88,10 +88,10 @@ func (cfg *ContainerConfig) GetContainer(contType interfaces.ContainerType) (int
 		}
 		cont = containers.NewCrosTestFinderTemplatedContainer(containerImage, cfg.Ctr)
 
-	case containers.CrosGcsPublishTemplatedContainerType, containers.CrosTkoPublishTemplatedContainerType, containers.CrosRdbPublishTemplatedContainerType, containers.CrosCpconPublishTemplatedContainerType:
+	case containers.CrosGcsPublishTemplatedContainerType, containers.CrosTkoPublishTemplatedContainerType, containers.CrosRdbPublishTemplatedContainerType, containers.CrosPublishTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Annotate(err, "error during getting container xyz image from map for %s container type", contType).Err()
 		}
 		cont = containers.NewCrosPublishTemplatedContainer(contType, containerImage, cfg.Ctr)
 
@@ -113,7 +113,7 @@ func (cfg *ContainerConfig) GetContainer(contType interfaces.ContainerType) (int
 		cont = containers.NewGenericProvisionTemplatedContainer(key, containerImage, cfg.Ctr)
 
 	default:
-		return nil, fmt.Errorf("Container type %s not supported in container configs!", contType)
+		return nil, fmt.Errorf("Container type xyz %s not supported in container configs!", contType)
 	}
 
 	cfg.containersMap[contType] = cont
