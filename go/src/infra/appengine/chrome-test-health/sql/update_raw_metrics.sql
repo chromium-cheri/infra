@@ -62,7 +62,7 @@ USING (
         variant_hash,
         ANY_VALUE(IFNULL(test_name, test_id)) AS test_name,
         ANY_VALUE(file_name) AS file_name,
-        IFNULL(ANY_VALUE(component), "Unknown") AS component,
+        IFNULL(component, "Unknown") AS component,
         COUNT(*) AS num_runs,
         COUNTIF(NOT tr.expected AND NOT tr.exonerated) AS num_failures,
         AVG(tr.duration) AS avg_runtime,
@@ -72,7 +72,7 @@ USING (
         raw_results_tables AS tr
       GROUP BY
         `date`, test_id, repo, `project`, bucket, builder, test_suite,
-        target_platform, variant_hash
+        target_platform, variant_hash, component
     ), attempt_builds AS (
       SELECT
         EXTRACT(DATE FROM start_time AT TIME ZONE "PST8PDT") AS `date`,
@@ -141,6 +141,7 @@ USING (
 ON
   T.date = S.date
   AND T.date BETWEEN @from_date AND @to_date
+  AND S.date BETWEEN @from_date AND @to_date
   AND T.test_id = S.test_id
   AND (T.repo = S.repo OR (T.repo IS NULL AND S.repo IS NULL))
   AND (T.component = S.component OR (T.component IS NULL AND S.component IS NULL))
