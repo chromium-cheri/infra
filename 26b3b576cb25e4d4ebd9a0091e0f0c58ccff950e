@@ -121,6 +121,24 @@
       "message": "Also be aware of this edge case: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/cipd_spec.py;l\u003d81;drc\u003de311d200302ccb736308037f22d96de4c79cb30c\n\nIn general I\u0027d suggest matching up this implementation against the old recipe to make sure there aren\u0027t other edge cases we are missing.",
       "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761258ff_5cd40506",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T06:47:52Z",
+      "side": 1,
+      "message": "Added checking ambiguity error. I plan to do a closer behaviour matching after major tasks finished.",
+      "parentUuid": "bb4e908e_291d43e8",
+      "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
