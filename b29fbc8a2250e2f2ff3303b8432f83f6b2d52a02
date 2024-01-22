@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13950910_030191a6",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-01-22T21:32:52Z",
+      "side": 1,
+      "message": "should the key be `chameleon_types`?\n\nIs it preferred to store this joined or separately?",
+      "revId": "b29fbc8a2250e2f2ff3303b8432f83f6b2d52a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
