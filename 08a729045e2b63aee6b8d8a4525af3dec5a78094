@@ -16,6 +16,24 @@
       "message": "Any tests?",
       "revId": "08a729045e2b63aee6b8d8a4525af3dec5a78094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9026cbdf_aaa25281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-01-22T23:39:03Z",
+      "side": 1,
+      "message": "Will add an unit test once the dependent CL is submitted (https://crrev.com/c/5195099).",
+      "parentUuid": "12c51e22_7e9b383d",
+      "revId": "08a729045e2b63aee6b8d8a4525af3dec5a78094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
