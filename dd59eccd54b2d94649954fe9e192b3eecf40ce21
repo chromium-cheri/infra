@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a70042b_db033d45",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-01-22T22:47:19Z",
+      "side": 1,
+      "message": "Since certExpiry.Set gets called before every return in this function, maybe just set it once as a defer at the top of this function after the expiryTime declaration.",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f14b5f0_359b4278",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-01-22T22:47:19Z",
+      "side": 1,
+      "message": "`error` feels redundant for this one. Maybe just `cert not found...`\n```suggestion\n\t\treturn fmt.Errorf(\"cert not found for %s at %s\", hostName, path)\n```",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06e44802_dbd542ad",
         "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
         "patchSetId": 7
@@ -38,6 +72,23 @@
         "endLine": 156,
         "endChar": 0
       },
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd727623_6cdb010c",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-01-22T22:47:19Z",
+      "side": 1,
+      "message": "```suggestion\n\tblock, _ :\u003d pem.Decode(data)\n```\nos.ReadFile returns a []byte already.",
       "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
