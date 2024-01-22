@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e41c283_859e4846",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-22T22:49:28Z",
+      "side": 1,
+      "message": "From the source [1], what\u0027s returned by |code_coverage_util.GetEquivalentPatchsets| seems to include the current patchset in input. As we\u0027ll reach here for different builders of the same patchset, we may end up merging with an existing entity of the same patchset. Also, we don\u0027t need to merge if the entity of the current patchset exists, as it\u0027s already merged with previous patchsets at creation. (I think this creates duplicate computations and causes incorrectness at line count, but doesn\u0027t affect our goal as we just see if a line is covered, but not counts).\n\nAssuming a previous patchset is always fully processed before the current one, we can just merge with the first previous equivalence once, when processing the first builder of the current patchset.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:appengine/findit/services/code_coverage/code_coverage_util.py;drc\u003d46f4ae11fc398b3f4f1d195a2af9d5b94c020cbb;l\u003d136",
+      "range": {
+        "startLine": 653,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 17
+      },
+      "revId": "658f77151545c01218b9e928af8757dc546ea80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ab2dd6_3c4ade91",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-01-22T22:49:28Z",
+      "side": 1,
+      "message": "nit: May there be merges across 3+ equivalent patchsets? Would there be use case when we need numbers of all patchsets? If yes, would this need to be a list of patchsets?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 13
+      },
+      "revId": "658f77151545c01218b9e928af8757dc546ea80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
