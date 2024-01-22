@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da0592a_8faf1b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T05:15:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9227bb3e_6897c9a6",
+      "revId": "d70fae6152ff8eae374b4c260c1e4b0566a711ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02bab4e1_38a2b333",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-01-22T04:55:18Z",
       "side": 1,
       "message": "do we still need to export this?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "d70fae6152ff8eae374b4c260c1e4b0566a711ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63080388_362d8927",
+        "filename": "crdx/packages/log-viewer/src/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T05:15:34Z",
+      "side": 1,
+      "message": "no we don\u0027t.",
+      "parentUuid": "02bab4e1_38a2b333",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "778b1ae8_810503f2",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/indent_border.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7997797f_99dbfd21",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "d70fae6152ff8eae374b4c260c1e4b0566a711ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf42826_8f34a57a",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f53efe_996c762a",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/tree_node/tree_node.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf42826_8f34a57a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "d70fae6152ff8eae374b4c260c1e4b0566a711ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cfe786d_43ef5b03",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-01-22T04:55:18Z",
       "side": 1,
       "message": "why does this need to be a function instead of just a color value?",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "d70fae6152ff8eae374b4c260c1e4b0566a711ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c2fa8c_d2f17c39",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/tree_node/tree_node.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T05:15:34Z",
+      "side": 1,
+      "message": "This is just an as is port, so we will probably do another round of review and refactoring later.",
+      "parentUuid": "7cfe786d_43ef5b03",
       "range": {
         "startLine": 59,
         "startChar": 8,
