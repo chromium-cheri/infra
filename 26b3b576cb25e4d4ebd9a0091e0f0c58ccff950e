@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8116e48b_e0c18e53",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T04:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c8600e_80792d73",
+      "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f40760_8f0af8d1",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90d58352_199ffcf6",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T04:11:08Z",
+      "side": 1,
+      "message": "A depends on B, B depends on C. We want to build A and have a prebuilt B. B is downloaded from CIPD so when tryUploadOne recursively invoked, C is not available locally.",
+      "parentUuid": "23f40760_8f0af8d1",
+      "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0a63a55_b5dec220",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-21T23:47:41Z",
       "side": 1,
       "message": "I wonder if we should de-dup all of the packages and dependencies before we start uploading? I\u0027d imagine some packages will appear as dependencies of several packages and so this could lead to extra work as written.",
+      "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0177071_377f1176",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-22T04:11:08Z",
+      "side": 1,
+      "message": "cipdPkg.upload will de-dup by checking whether .cipd files available in the tmp directory. We still call tryUploadOne multiple times on the same package but this shouldn\u0027t be a huge issue I assume.\n\nAdded comment in cipdPkg.upload.",
+      "parentUuid": "e0a63a55_b5dec220",
       "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
