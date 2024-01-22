@@ -69,6 +69,24 @@
       "parentUuid": "498c9d98_db76148b",
       "revId": "c005aef819d12893075f07ea060577d55dc277f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42f5f06_cb1da307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-01-22T00:12:11Z",
+      "side": 1,
+      "message": "on Second thought, this change is straightforward and I might port it in this CL.",
+      "parentUuid": "38f2ed10_71ad4afd",
+      "revId": "c005aef819d12893075f07ea060577d55dc277f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
