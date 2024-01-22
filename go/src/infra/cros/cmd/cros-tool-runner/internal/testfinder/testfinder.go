@@ -46,9 +46,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestFinderRequest, crosTest
 	}
 	log.Printf("Run test: created the %s directory %s", CrosTestFinderName, crosTestFinderDir)
 
-	testReq := &api.CrosTestFinderRequest{
-		TestSuites: req.GetTestSuites(),
-	}
+	testReq := newTestFinderRequest(req)
 	if err := writeTestFinderInput(inputFileName, testReq); err != nil {
 		return nil, errors.Annotate(err, "prepare to run test finder: failed to create input file %s", inputFileName).Err()
 	}
@@ -68,6 +66,16 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestFinderRequest, crosTest
 	return &api.CrosToolRunnerTestFinderResponse{
 		TestSuites: out.TestSuites,
 	}, err
+}
+
+func newTestFinderRequest(req *api.CrosToolRunnerTestFinderRequest) *api.CrosTestFinderRequest {
+	if len(req.GetTestSuites()) > 0 {
+		return &api.CrosTestFinderRequest{
+			TestSuites: req.GetTestSuites(),
+		}
+	} else {
+		return req.GetRequest()
+	}
 }
 
 // writeTestFinderInput writes a CrosTestFinderRequest json.
