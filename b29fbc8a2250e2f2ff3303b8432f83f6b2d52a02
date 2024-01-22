@@ -16,6 +16,24 @@
       "message": "should the key be `chameleon_types`?\n\nIs it preferred to store this joined or separately?",
       "revId": "b29fbc8a2250e2f2ff3303b8432f83f6b2d52a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d97ce4c_9c491da9",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-01-22T23:51:34Z",
+      "side": 1,
+      "message": "This is aligned with the existing schema and tag name. Since the tag field and our column are both string type, we\u0027re currently joining the values together.\n\nIn addition, the upstream team is using `label-chameleon_type` in the swarming bot dimensions. If we change it to `chameleon_types`, we will need to update the existing column name as well.\n\nhttp://cs/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/appengine/testhaus/internal/bqutil/sql/cros_test_results.sql?l\u003d250-273\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/appengine/testhaus/internal/bqutil/sql/cros_test_results.sql;l\u003d579-581",
+      "parentUuid": "13950910_030191a6",
+      "revId": "b29fbc8a2250e2f2ff3303b8432f83f6b2d52a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
