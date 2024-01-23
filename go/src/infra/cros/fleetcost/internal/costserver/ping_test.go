@@ -1,4 +1,4 @@
-// Copyright 2023 The Chromium Authors
+// Copyright 2024 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -16,10 +16,9 @@ func TestPing(t *testing.T) {
 	t.Parallel()
 
 	ctx := context.Background()
+	tf := newFixture(ctx, t)
 
-	frontend := NewFleetCostFrontend()
-
-	_, err := frontend.Ping(ctx, &fleetcostpb.PingRequest{})
+	_, err := tf.frontend.Ping(tf.ctx, &fleetcostpb.PingRequest{})
 	if err != nil {
 		t.Error(err)
 	}
