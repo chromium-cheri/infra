@@ -548,6 +548,7 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 
 	var wg sync.WaitGroup
 	var errs []error
+	var errStuck = errors.New("cannot make progress due to previous errors")
 	errch := make(chan error, 1000)
 
 loop:
@@ -586,7 +587,7 @@ loop:
 			// no active steps and no ready steps?
 			stuck := numServs == 0 && !hasReady
 			if stuck && len(errs) > 0 {
-				errs = append([]error{errors.New("cannot make progress due to previous errors")}, errs...)
+				errs = append([]error{errStuck}, errs...)
 			}
 			if log.V(1) {
 				clog.Infof(ctx, "errs=%d numServs=%d hasReady=%t stuck=%t", len(errs), numServs, hasReady, stuck)
@@ -645,7 +646,20 @@ loop:
 				errs = append(errs, e)
 			}
 		}
-		errdone <- errors.Join(errs...)
+		// step error is already reported in run_step.
+		// report errStuck if it coulddn't progress.
+		// otherwise, report just number of errors.
+		if len(errs) == 0 {
+			errdone <- nil
+			return
+		}
+		for _, err := range errs {
+			if errors.Is(err, errStuck) {
+				errdone <- errStuck
+				return
+			}
+		}
+		errdone <- fmt.Errorf("%d steps failed", len(errs))
 	}()
 	wg.Wait()
 	close(errch)
