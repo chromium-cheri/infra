@@ -3,22 +3,22 @@ module infra
 go 1.21
 
 require (
-	cloud.google.com/go v0.110.7
-	cloud.google.com/go/appengine v1.8.1
-	cloud.google.com/go/bigquery v1.53.0
-	cloud.google.com/go/cloudtasks v1.12.1
-	cloud.google.com/go/compute v1.23.0
+	cloud.google.com/go v0.110.10
+	cloud.google.com/go/appengine v1.8.4
+	cloud.google.com/go/bigquery v1.57.1
+	cloud.google.com/go/cloudtasks v1.12.4
+	cloud.google.com/go/compute v1.23.3
 	cloud.google.com/go/compute/metadata v0.2.3
-	cloud.google.com/go/datastore v1.13.0
-	cloud.google.com/go/firestore v1.12.0
+	cloud.google.com/go/datastore v1.15.0
+	cloud.google.com/go/firestore v1.14.0
 	cloud.google.com/go/logging v1.8.1
-	cloud.google.com/go/longrunning v0.5.1
-	cloud.google.com/go/monitoring v1.15.1
+	cloud.google.com/go/longrunning v0.5.4
+	cloud.google.com/go/monitoring v1.16.3
 	cloud.google.com/go/profiler v0.3.1
 	cloud.google.com/go/pubsub v1.33.0
-	cloud.google.com/go/secretmanager v1.11.1
+	cloud.google.com/go/secretmanager v1.11.4
 	cloud.google.com/go/storage v1.31.0
-	cloud.google.com/go/trace v1.10.1
+	cloud.google.com/go/trace v1.10.4
 	github.com/Microsoft/go-winio v0.6.1
 	github.com/PaesslerAG/jsonpath v0.1.1
 	github.com/StackExchange/wmi v1.2.1
@@ -48,7 +48,7 @@ require (
 	github.com/google/safetext v0.0.0-20220905092116-b49f7bc46da2
 	github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
 	github.com/google/subcommands v1.2.0
-	github.com/google/uuid v1.3.1
+	github.com/google/uuid v1.5.0
 	github.com/googleapis/gax-go/v2 v2.12.0
 	github.com/googleapis/google-cloud-go-testing v0.0.0-20210719221736-1c9a4c676720
 	github.com/hashicorp/go-multierror v1.1.1
@@ -93,23 +93,23 @@ require (
 	golang.org/x/exp v0.0.0-20221031165847-c99f073a8326
 	golang.org/x/mobile v0.0.0-20191031020345-0945064e013a
 	golang.org/x/mod v0.12.0
-	golang.org/x/net v0.18.0
-	golang.org/x/oauth2 v0.11.0
-	golang.org/x/sync v0.3.0
+	golang.org/x/net v0.19.0
+	golang.org/x/oauth2 v0.15.0
+	golang.org/x/sync v0.5.0
 	golang.org/x/sys v0.15.0
 	golang.org/x/term v0.15.0
-	golang.org/x/time v0.3.0
+	golang.org/x/time v0.5.0
 	golang.org/x/tools v0.13.0
 	golang.org/x/xerrors v0.0.0-20220907171357-04be3eba64a2
 	gonum.org/v1/gonum v0.12.0
-	google.golang.org/api v0.136.0
-	google.golang.org/appengine v1.6.8-0.20221117013220-504804fb50de
+	google.golang.org/api v0.154.0
+	google.golang.org/appengine v1.6.8
 	google.golang.org/appengine/v2 v2.0.4
-	google.golang.org/genproto v0.0.0-20230822172742-b8732ec3820d
-	google.golang.org/genproto/googleapis/api v0.0.0-20230822172742-b8732ec3820d
-	google.golang.org/genproto/googleapis/bytestream v0.0.0-20230807174057-1744710a1577
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-b8732ec3820d
-	google.golang.org/grpc v1.59.0
+	google.golang.org/genproto v0.0.0-20231211222908-989df2bf70f3
+	google.golang.org/genproto/googleapis/api v0.0.0-20231120223509-83a465c0220f
+	google.golang.org/genproto/googleapis/bytestream v0.0.0-20231127180814-3a041ad873d4
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20231212172506-995d672761c0
+	google.golang.org/grpc v1.60.0
 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.3.0
 	google.golang.org/protobuf v1.31.0
 	gopkg.in/src-d/go-git.v4 v4.13.1
@@ -125,7 +125,7 @@ require (
 
 require (
 	cloud.google.com/go/errorreporting v0.3.0 // indirect
-	cloud.google.com/go/iam v1.1.2 // indirect
+	cloud.google.com/go/iam v1.1.5 // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.20.0 // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/trace v1.19.1 // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.43.1 // indirect
@@ -170,9 +170,9 @@ require (
 	github.com/google/go-querystring v1.1.0 // indirect
 	github.com/google/gofuzz v1.2.0 // indirect
 	github.com/google/pprof v0.0.0-20221103000818-d260c55eee4c // indirect
-	github.com/google/s2a-go v0.1.4 // indirect
+	github.com/google/s2a-go v0.1.7 // indirect
 	github.com/google/tink/go v1.7.0 // indirect
-	github.com/googleapis/enterprise-certificate-proxy v0.2.5 // indirect
+	github.com/googleapis/enterprise-certificate-proxy v0.3.2 // indirect
 	github.com/googleapis/gnostic v0.5.5 // indirect
 	github.com/gopherjs/gopherjs v1.17.2 // indirect
 	github.com/gorilla/mux v1.8.0 // indirect
