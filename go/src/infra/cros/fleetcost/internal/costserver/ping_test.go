@@ -16,10 +16,9 @@ func TestPing(t *testing.T) {
 	t.Parallel()
 
 	ctx := context.Background()
+	tf := newFixture(ctx, t)
 
-	frontend := NewFleetCostFrontend()
-
-	_, err := frontend.Ping(ctx, &fleetcostpb.PingRequest{})
+	_, err := tf.frontend.Ping(tf.ctx, &fleetcostpb.PingRequest{})
 	if err != nil {
 		t.Error(err)
 	}
