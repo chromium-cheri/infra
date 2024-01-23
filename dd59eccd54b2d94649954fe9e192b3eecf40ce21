@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5386471c_7dfa020b",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T17:54:54Z",
+      "side": 1,
+      "message": "Thanks, needed to use pointer reference as pass by value is done at definition, just the call was deferred.",
+      "parentUuid": "3a70042b_db033d45",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f14b5f0_359b4278",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-22T22:47:19Z",
       "side": 1,
       "message": "`error` feels redundant for this one. Maybe just `cert not found...`\n```suggestion\n\t\treturn fmt.Errorf(\"cert not found for %s at %s\", hostName, path)\n```",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f3c99d_e9203962",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T17:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f14b5f0_359b4278",
       "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3110ed5e_d1d3b53d",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T17:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e44802_dbd542ad",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd727623_6cdb010c",
@@ -89,6 +149,41 @@
       "writtenOn": "2024-01-22T22:47:19Z",
       "side": 1,
       "message": "```suggestion\n\tblock, _ :\u003d pem.Decode(data)\n```\nos.ReadFile returns a []byte already.",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749631ef_762f1eb1",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T17:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd727623_6cdb010c",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227b9023_91b592b5",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T17:54:54Z",
+      "side": 1,
+      "message": "io/ioutil was deprecated in v1.16, updated instances to os equivalents.",
       "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -107,6 +202,30 @@
       "side": 1,
       "message": "\u003e Error return value of `os.RemoveAll` is not checked\n\nPlease fix.",
       "parentUuid": "f3230892_e4e8ddfc",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fbd7db_31f1600d",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T17:54:54Z",
+      "side": 1,
+      "message": "GoConvey doesn\u0027t seem to have a good way to test an err from a deferred func. Unless someone has more insight, marking as not useful and moving on.",
+      "parentUuid": "6ffa8d4f_4fb044b1",
       "range": {
         "startLine": 226,
         "startChar": 0,
