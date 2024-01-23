@@ -16,6 +16,24 @@
       "message": "you don\u0027t need pingUFS rpc here?",
       "revId": "1399139d943d32ce271ef220b560359506866bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd98a1c0_d1649b46",
+        "filename": "go/src/infra/cros/fleetcost/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-01-23T02:06:44Z",
+      "side": 1,
+      "message": "nvm it is in another CL",
+      "parentUuid": "80d3d25f_cc8b27ea",
+      "revId": "1399139d943d32ce271ef220b560359506866bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
