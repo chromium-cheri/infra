@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3320b4e1_97393dd8",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-23T19:38:32Z",
+      "side": 1,
+      "message": "Changed the GetEquivalentPatchsets() logic to not return same patchset as part of the list. So we will not not end up merging with an existing entity of same patchset\n\nregarding mergin with previous patchset only once, I like the suggestion, but I don\u0027t think coverage builders get processed in the order of patchset number. I;ve seen cases where coverage builds of a new patchset gets triggered, when builds for old patchsets were still running. And with the optimiation logic of chromium recipe, it may happen that fewer tests run on the new patchset and its build may finish and get processed earlier than the old patchset.",
+      "parentUuid": "3e41c283_859e4846",
+      "range": {
+        "startLine": 653,
+        "startChar": 10,
+        "endLine": 655,
+        "endChar": 17
+      },
+      "revId": "658f77151545c01218b9e928af8757dc546ea80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ab2dd6_3c4ade91",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-22T22:49:28Z",
       "side": 1,
       "message": "nit: May there be merges across 3+ equivalent patchsets? Would there be use case when we need numbers of all patchsets? If yes, would this need to be a list of patchsets?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 13
+      },
+      "revId": "658f77151545c01218b9e928af8757dc546ea80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c413a7_541738da",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-01-23T19:38:32Z",
+      "side": 1,
+      "message": "Dont think we need this because in the new logic any patchset would always have the coverage data (in merged form) of any other previous equivalent patchset. So we just need to consider last equivalent patchset\u0027s data.",
+      "parentUuid": "e1ab2dd6_3c4ade91",
       "range": {
         "startLine": 224,
         "startChar": 2,
