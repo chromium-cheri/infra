@@ -3,8 +3,85 @@
 // found in the LICENSE file.
 package main
 
-import "fmt"
+import (
+	"log"
+	"os"
+
+	"cloud.google.com/go/bigquery"
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
+)
+
+var (
+	// StdoutLog contains the stdout logger for this package.
+	StdoutLog *log.Logger
+	// StderrLog contains the stderr logger for this package.
+	StderrLog *log.Logger
+)
+
+// LogOut logs to stdout.
+func LogOut(format string, a ...interface{}) {
+	if StdoutLog != nil {
+		StdoutLog.Printf(format, a...)
+	}
+}
+
+// LogErr logs to stderr.
+func LogErr(format string, a ...interface{}) {
+	if StderrLog != nil {
+		StderrLog.Printf(format, a...)
+	}
+}
+
+type manifestDoctorCommand interface {
+	validate() error
+}
+
+func SetUp(c manifestDoctorCommand, a subcommands.Application, args []string, env subcommands.Env) int {
+	StdoutLog = a.(*suitePublisherApplication).stdoutLog
+	StderrLog = a.(*suitePublisherApplication).stderrLog
+
+	// Validate flags/arguments.
+	if err := c.validate(); err != nil {
+		LogErr(err.Error())
+		return 1
+	}
+
+	return 0
+}
+
+// GetApplication returns an instance of the application.
+func GetApplication(authOpts auth.Options) *subcommands.DefaultApplication {
+	return &subcommands.DefaultApplication{
+		Name: "suite_publisher",
+		Commands: []*subcommands.Command{
+			authcli.SubcommandInfo(authOpts, "auth-info", false),
+			authcli.SubcommandLogin(authOpts, "auth-login", false),
+			authcli.SubcommandLogout(authOpts, "auth-logout", false),
+			cmdSuitePublisher(authOpts),
+		},
+	}
+}
+
+type suitePublisherApplication struct {
+	*subcommands.DefaultApplication
+	stdoutLog *log.Logger
+	stderrLog *log.Logger
+}
 
 func main() {
-	fmt.Println("Hello, World!")
+	opts := chromeinfra.DefaultAuthOptions()
+	scopes := []string{
+		auth.OAuthScopeEmail,
+		bigquery.Scope,
+	}
+	// scopes = append(scopes, gs.ReadOnlyScopes...)
+	opts.Scopes = scopes
+	s := &suitePublisherApplication{
+		GetApplication(opts),
+		log.New(os.Stdout, "", log.LstdFlags|log.Lmicroseconds),
+		log.New(os.Stderr, "", log.LstdFlags|log.Lmicroseconds)}
+	os.Exit(subcommands.Run(s, nil))
 }
