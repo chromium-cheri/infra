@@ -16,6 +16,24 @@
       "message": "```suggestion\n\tcertFilePath :\u003d matches[0]\n```",
       "revId": "1649f101f7c6734481dafda9b843bb626933d8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167a12d6_e82612e3",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T18:25:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaea4c57_6e87eca6",
+      "revId": "1649f101f7c6734481dafda9b843bb626933d8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
