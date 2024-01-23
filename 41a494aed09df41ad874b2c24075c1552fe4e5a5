@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8efd9c81_a5bbaec2",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-23T04:02:29Z",
+      "side": 1,
+      "message": "If we don\u0027t take care of content of error other than errStuck, it is better to count the number of errors only instead of using slice?",
+      "range": {
+        "startLine": 652,
+        "startChar": 9,
+        "endLine": 652,
+        "endChar": 13
+      },
+      "revId": "41a494aed09df41ad874b2c24075c1552fe4e5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
