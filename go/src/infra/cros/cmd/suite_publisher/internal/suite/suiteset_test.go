@@ -1,0 +1,35 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+package suite
+
+import (
+	"infra/cros/cmd/suite_publisher/internal/test"
+	"testing"
+)
+
+func TestNewSuiteSet(t *testing.T) {
+	s := NewSuiteSet(test.ExampleSuiteSet())
+	if s == nil {
+		t.Errorf("NewSuiteSet() returned nil")
+	}
+	if s.ID() != "example_suite_set" {
+		t.Errorf("NewSuiteSet() SuiteSet ID got: %q want %q", s.ID(), "example_suite")
+	}
+	if s.Type() != SuiteSetType {
+		t.Errorf("NewSuiteSet() SuiteSet Type got: %q want %q", s.Type(), SuiteSetType)
+	}
+	suiteSet, err := s.SuiteSet()
+	if err != nil {
+		t.Errorf("s.SuiteSet() returned unexpected error: %v", err)
+	}
+	if suiteSet == nil {
+		t.Errorf("s.SuiteSet() returned nil")
+	}
+	if suite, err := s.Suite(); err == nil || suite != nil {
+		t.Errorf("s.Suite() expect error and nil suite, got: %v, %v", err, suite)
+	}
+	if metadata := s.Metadata(); metadata == nil {
+		t.Errorf("s.Metadata() returned nil")
+	}
+}
