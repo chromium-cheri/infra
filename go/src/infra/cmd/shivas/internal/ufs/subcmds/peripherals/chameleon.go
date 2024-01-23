@@ -48,7 +48,7 @@ func chamCmd(mode action) *subcommands.Command {
 			c.Flags.StringVar(&c.rpmHostname, "rpm", "", "hostname for rpm connected to chameleon")
 			c.Flags.StringVar(&c.rpmOutlet, "rpm-outlet", "", "outlet number of rpm connected to chameleon")
 			c.Flags.BoolVar(&c.audioBoard, "audio-board", false, "audio board chameleon")
-			c.Flags.StringVar(&c.trrsTypeName, "trrs", "", "type of trrs, ie. CTIA or OMTP")
+			c.Flags.StringVar(&c.trrsTypeName, "trrs", "", "type of trrs, ie. CTIA or OMTP, default to CTIA when audio-cable is set on DUT")
 
 			return &c
 		},
@@ -123,6 +123,10 @@ func (c *manageChamCmd) run(a subcommands.Application, args []string, env subcom
 		peripherals = lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 		currentCham = peripherals.GetChameleon()
 	)
+
+	if peripherals.GetAudio().GetAudioCable() && c.trrsType == lab.Chameleon_TRRS_TYPE_UNSPECIFIED {
+		c.trrsType = lab.Chameleon_TRRS_TYPE_CTIA
+	}
 
 	nb, err := c.newCham(currentCham)
 	if err != nil {
