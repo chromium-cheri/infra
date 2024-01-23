@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6d22035_e6a6f7ae",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-23T19:11:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a307589_b65719da",
+      "range": {
+        "startLine": 532,
+        "startChar": 1,
+        "endLine": 532,
+        "endChar": 17
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02300db0_64a052db",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-23T01:56:48Z",
       "side": 1,
       "message": "I don\u0027t understand why this is a good idea\n\nIf a .debug file fails to generate a .sym file, why do we not want to upload that .debug file? There are  .debug files which don\u0027t generate .sym files. For example, /build/eve/usr/lib/debug/usr/lib64/misc/ssh-keysign.debug doesn\u0027t have a .sym file because there\u0027s no ssh-keysign ELF file. \n\nWhy do we not want to upload ssh-keysign.debug?",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 0
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9a85b6_ed2f37e0",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-23T19:11:18Z",
+      "side": 1,
+      "message": "Does ssh-keysign exist on the DUT? If we\u0027re not generating breakpad symbol files then crash/ will consider the module missing. Uploading the native symbols won\u0027t help crash find the module either. Why isn\u0027t there a breakpad symbol file?\n\nAnother reason is that the crash symbol uploading API only considers the breakpad symbols when querying to find out what has or hasn\u0027t been uploaded. This CL is using that information to only upload native symbols that match the breakpad symbols that haven\u0027t already been uploaded. If we always upload the debug file when there isn\u0027t a breakpad file we\u0027ll potentially upload the same file hundreds/thousands of times.",
+      "parentUuid": "02300db0_64a052db",
       "range": {
         "startLine": 709,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f9a076d_aeef2e48",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-23T19:11:18Z",
+      "side": 1,
+      "message": "I\u0027m planning to delete the \"only breakpad\" path and associated logic once I land this CL and confirm that release builders are uploading breakpad and native symbols properly. Let me make a subfunction though.",
+      "parentUuid": "586d06a8_8cf1c90b",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 982,
+        "endChar": 2
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ac6204c_762f508e",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 6
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "736f78c8_87f2871a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-23T19:11:18Z",
+      "side": 1,
+      "message": "The breakpad file may be `libassistant_v2.so.1.sym` while the debug file may be `libassistant_v2.so.1.0.5.debug`. Because how the debug file is extracted from the tarball, we use the name from the tarball. We could instead look in the directory during debug tarball extraction and rename the file at L702 to have the same prefix. I suppose making the name the same except for the file extension (.debug or .sym) is better in the long run so that this detail can be ignored.\n\nI think the difference here is that breakpad generation uses the symlink name while splitdebug takes the real name of the binary.",
+      "parentUuid": "9ac6204c_762f508e",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 41
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8783d924_bc8cedbc",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 6
@@ -106,6 +202,30 @@
       "writtenOn": "2024-01-23T01:56:48Z",
       "side": 1,
       "message": "nit: If we never use a return value from a function, we should not return it at all. Update the function signature instead",
+      "range": {
+        "startLine": 1349,
+        "startChar": 2,
+        "endLine": 1349,
+        "endChar": 3
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eeeaba3_07a206b4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-23T19:11:18Z",
+      "side": 1,
+      "message": "The test uses it.",
+      "parentUuid": "8783d924_bc8cedbc",
       "range": {
         "startLine": 1349,
         "startChar": 2,
