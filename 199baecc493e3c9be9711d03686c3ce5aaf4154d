@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a307589_b65719da",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-23T01:56:48Z",
+      "side": 1,
+      "message": "Can we change this to be named processedBreakpadSymbols since we\u0027re no longer using it for .debug debug IDs?",
+      "range": {
+        "startLine": 532,
+        "startChar": 1,
+        "endLine": 532,
+        "endChar": 17
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02300db0_64a052db",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-23T01:56:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this is a good idea\n\nIf a .debug file fails to generate a .sym file, why do we not want to upload that .debug file? There are  .debug files which don\u0027t generate .sym files. For example, /build/eve/usr/lib/debug/usr/lib64/misc/ssh-keysign.debug doesn\u0027t have a .sym file because there\u0027s no ssh-keysign ELF file. \n\nWhy do we not want to upload ssh-keysign.debug?",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 0
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586d06a8_8cf1c90b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-23T01:56:48Z",
+      "side": 1,
+      "message": "Other than some logging, this is all identical to `generateConfigs()`. Can we use a common subfunction with no logging to avoid repeated code?",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 982,
+        "endChar": 2
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac6204c_762f508e",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-23T01:56:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand the `*` here. \n\nIsn\u0027t `task.debugFile` something like \"libassistant_v2.so\"? The actual filename would \"libassistant_v2.so.debug\", so why does `debugFile` need to be \"libassistant_v2.so.*debug\"?",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 41
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8783d924_bc8cedbc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-23T01:56:48Z",
+      "side": 1,
+      "message": "nit: If we never use a return value from a function, we should not return it at all. Update the function signature instead",
+      "range": {
+        "startLine": 1349,
+        "startChar": 2,
+        "endLine": 1349,
+        "endChar": 3
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
