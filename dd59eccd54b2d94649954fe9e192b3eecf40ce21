@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "161e915f_e9168db1",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-23T18:10:07Z",
+      "side": 1,
+      "message": "Actually removing the var from the anon func was all that was needed.",
+      "parentUuid": "5386471c_7dfa020b",
+      "revId": "dd59eccd54b2d94649954fe9e192b3eecf40ce21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f14b5f0_359b4278",
