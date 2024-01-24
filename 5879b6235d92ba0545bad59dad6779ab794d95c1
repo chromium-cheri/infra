@@ -70,6 +70,30 @@
       },
       "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf91786_ce44785e",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-01-24T18:04:17Z",
+      "side": 1,
+      "message": "Ack.  Also what if these keys arent present in data.Resources?",
+      "parentUuid": "595cca1e_c0f68471",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
