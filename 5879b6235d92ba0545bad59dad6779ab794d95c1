@@ -94,6 +94,30 @@
       },
       "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26809b65_4308f944",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-24T18:29:59Z",
+      "side": 1,
+      "message": "\u0027failed\u0027 in Resources is currently deprecated, though our generationally challenged version probably uses it, didn\u0027t check the way back machine.\n\nI felt the check was for the report getting written or not, either all are present or none. But I can add it if you think a partial write is possible, for failed_to_restart.",
+      "parentUuid": "adf91786_ce44785e",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
