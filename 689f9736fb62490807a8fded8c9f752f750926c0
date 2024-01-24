@@ -39,6 +39,30 @@
       },
       "revId": "689f9736fb62490807a8fded8c9f752f750926c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5390d621_155f082c",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-01-24T19:54:35Z",
+      "side": 1,
+      "message": "No. Getting an FQDN from Windows is more work than it should be.\n\nBy default os.Hostname() results in a short hostname. If the Windows host is bound to AD, you can just break out a modified version of the windows implementation of the `hostname` call in https://cs.opensource.google/go/go/+/refs/tags/go1.21.6:src/os/sys_windows.go and get the FQDN by using `windows.ComputerNamePhysicalDnsFullyQualified` instead of `windows.ComputerNamePhysicalDnsHostname`.\n\nHowever, with windows hosts using puppet7, we are no longer doing AD with them. And that trick returns a short hostname. You have to resort to looking up the network interfaces, getting the active ones, finding the IPs, doing reverse lookups, etc.\n\nUnless you know of something we all missed (we may have)?",
+      "parentUuid": "b3a2e107_cfc40cd5",
+      "range": {
+        "startLine": 153,
+        "startChar": 15,
+        "endLine": 153,
+        "endChar": 67
+      },
+      "revId": "689f9736fb62490807a8fded8c9f752f750926c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
