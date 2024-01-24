@@ -16,6 +16,24 @@
       "message": "Can we add an integration test for this?",
       "revId": "8a0467d7e6cd1675aceda87e7f192db3d8633e32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490f9231_6d03c763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-01-24T18:35:35Z",
+      "side": 1,
+      "message": "I modified the existing \"no duplicate rows are created\" since this is a pretty niche corner case and I don\u0027t want to make the integration tests take too long",
+      "parentUuid": "565862d9_1da5ce1c",
+      "revId": "8a0467d7e6cd1675aceda87e7f192db3d8633e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
