@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08248578_461fae04",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/ping_ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-24T00:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d889c5f_2ea7eebf",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "8523c5dc6eab35e90f3c373987cb6e631f13fb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210c432a_4bdfc315",
@@ -56,6 +80,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/fleetcost/internal/costserver` to fix this.\n\nPlease fix.",
       "parentUuid": "394654e7_550e2d3f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "8523c5dc6eab35e90f3c373987cb6e631f13fb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456cbb27_b3525ee9",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/ping_ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-01-24T00:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210c432a_4bdfc315",
       "range": {
         "startLine": 12,
         "startChar": 0,
