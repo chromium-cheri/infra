@@ -129,6 +129,21 @@ func TestMetrics(t *testing.T) {
 			So(failure.Get(c), ShouldBeFalse)
 		})
 
+		Convey("metrics with resource failures only", func() {
+			_, err := file.Write([]byte(`---
+  resources:
+    failed: 1
+    failed_to_restart: 1
+  events:
+    failure: 0
+    success: 1
+    total: 1`))
+			So(err, ShouldBeNil)
+			So(file.Sync(), ShouldBeNil)
+			So(updateLastRunStats(c, file.Name()), ShouldBeNil)
+			So(failure.Get(c), ShouldBeTrue)
+		})
+
 		Convey("metrics with completely failed run", func() {
 			file.Write([]byte(`---`))
 			file.Sync()
