@@ -35,8 +35,7 @@ type MiddleOutRequestCmd struct {
 	InternalTestPlan *api.InternalTestplan
 
 	// Updates
-
-	MiddledOut []*data.TrRequest
+	MiddledOutResp *data.MiddleOutResponse
 }
 
 // ExtractDependencies (Boiler plate)
@@ -106,8 +105,8 @@ func (cmd *MiddleOutRequestCmd) updateFilterStateKeeper(
 	ctx context.Context,
 	sk *data.FilterStateKeeper) error {
 
-	if cmd.MiddledOut != nil {
-		sk.MiddleOut = cmd.MiddledOut
+	if cmd.MiddledOutResp != nil {
+		sk.MiddledOutResp = cmd.MiddledOutResp
 	}
 
 	return nil
@@ -119,30 +118,36 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Middle Out")
 	defer func() { step.End(err) }()
 
-	common.WriteProtoToStepLog(ctx, step, cmd.InternalTestPlan, "Middle out input")
+	logging.Infof(
+		ctx,
+		"entered into the step")
+
+	//common.WriteProtoToStepLog(ctx, step, cmd.InternalTestPlan, "Middle out input")
 
 	// TODO (dbeckett/Aziz) figure out how to properly make this
-	cfg := distroCfg{isUnitTest: true, unitTestDevices: 5, maxInShard: 2}
+	cfg := distroCfg{isUnitTest: true, unitTestDevices: 5, maxInShard: 1000}
 
-	data, err := middleOut(ctx, cmd.InternalTestPlan, cfg)
+	trReqs, err := middleOut(ctx, cmd.InternalTestPlan, cfg)
 	if err != nil {
 		return errors.Annotate(err, "Failed to execute MiddleOPut: ").Err()
 	}
 
-	cmd.MiddledOut = data
-
-	middleOutData, err := json.MarshalIndent(data, "", "\t")
-	if err != nil {
-		logging.Infof(
-			ctx,
-			"error during writing data to log: %s",
-			err.Error())
-	}
-	step.Log("Middle out output").Write(middleOutData)
 	logging.Infof(
 		ctx,
 		"len of data: %d",
-		len(data))
+		len(trReqs))
+
+	cmd.MiddledOutResp = &data.MiddleOutResponse{TrReqs: trReqs, SuiteInfo: cmd.InternalTestPlan.GetSuiteInfo()}
+
+	middleOutData, err := json.MarshalIndent(cmd.MiddledOutResp, "", "  ")
+	if err != nil {
+		logging.Infof(
+			ctx,
+			"error during writing MO response to log: %s",
+			err.Error())
+	}
+	step.Log("Middle out output").Write(middleOutData)
+
 	return nil
 }
 
@@ -218,8 +223,10 @@ func newMiddleOutData() *middleOutData {
 
 // middleOut creates TRRequest(S) from a ctpv2 internal test plan.
 func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) ([]*data.TrRequest, error) {
+	logging.Infof(ctx, "MO func started")
 	solverData := newMiddleOutData()
 	solverData.cfg = cfg
+	logging.Infof(ctx, "Before tc for loop")
 	for _, tc := range resp.GetTestCases() {
 		tcUUID := tc.GetName()
 		// Drop all of the HW fluff in the TC for memory sakes.
@@ -242,12 +249,14 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		}
 	}
 
+	logging.Infof(ctx, "Before solverData.hwUUIDMap loop")
 	// Goal here is to make the hwEquivalenceMap; such that when we go to distribute the hwToTCMap
 	// We can lookup what HW options are available.
 	for key, hwOptions := range solverData.hwUUIDMap {
+		logging.Infof(ctx, "Inside solverData.hwUUIDMap loop")
 		solverData.hwEquivalenceMap[key] = findMatches(hwOptions, solverData.flatHWUUIDMap)
 	}
-
+	logging.Infof(ctx, "Before calling createTrRequests")
 	return createTrRequests(greedyDistro(ctx, solverData), solverData)
 }
 
@@ -457,17 +466,20 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 			wg.Add(1)
 			go func(hwInfoInput *hwInfo) {
 				defer wg.Done()
-				// TODO (dbeckett/azrahman): pass real dims instead of mocked dims.
-				dims := []string{"label-board:zork", "label-model:morphius", "dut_state:ready"}
+				// ex: dims := []string{"label-board:zork", "label-model:morphius", "dut_state:ready"}
+				dims := CreateDims(hwInfoInput)
+				logging.Infof(ctx, fmt.Sprintf("before calling GetBotCount"))
 				botCount, err := common.GetBotCount(ctx, dims, swarmingServ)
+				logging.Infof(ctx, fmt.Sprintf("after calling GetBotCount"))
 				if err != nil {
 					logging.Infof(ctx, fmt.Sprintf("error found in GetBOTcount: %s", err))
 				}
-				logging.Infof(ctx, fmt.Sprintf("botcount found for dims %v: %d", dims, botCount))
 				hwInfoInput.labLoading = &loading{value: int(botCount)}
 			}(hwInfoObj)
 		}
+		logging.Infof(ctx, fmt.Sprintf("waiting to finish bot counting...."))
 		wg.Wait()
+		logging.Infof(ctx, fmt.Sprintf("bot counting over...."))
 	}
 }
 
