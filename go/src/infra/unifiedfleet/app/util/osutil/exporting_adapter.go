@@ -556,6 +556,11 @@ func setCbx(l *inventory.SchedulableLabels, machine *ufspb.Machine) {
 	} else {
 		cbxBranding = inventory.HardwareCapabilities_CBX_BRANDING_UNSPECIFIED
 	}
+
+	// To-be-deleted: See b/320710277#comment21 for details
+	if machine.GetChromeosMachine().GetModel() == "screebo4es" {
+		cbxBranding = inventory.HardwareCapabilities_CBX_BRANDING_UNSPECIFIED
+	}
 	c.CbxBranding = &cbxBranding
 }
 
