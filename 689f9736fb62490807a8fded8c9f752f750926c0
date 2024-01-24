@@ -87,6 +87,30 @@
       },
       "revId": "689f9736fb62490807a8fded8c9f752f750926c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab780b5_d84eaf88",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-24T20:01:07Z",
+      "side": 1,
+      "message": "Also the ssl dir contains 2 certs, ca.pem \u0026 the agent\u0027s \"fqdn\".pem. So we only need to find the agent\u0027s cert and read it.",
+      "parentUuid": "5390d621_155f082c",
+      "range": {
+        "startLine": 153,
+        "startChar": 15,
+        "endLine": 153,
+        "endChar": 67
+      },
+      "revId": "689f9736fb62490807a8fded8c9f752f750926c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
