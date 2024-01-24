@@ -74,6 +74,24 @@
       "parentUuid": "13950910_030191a6",
       "revId": "b29fbc8a2250e2f2ff3303b8432f83f6b2d52a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f909db2_b82bfb25",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-01-24T01:53:46Z",
+      "side": 1,
+      "message": "Ok, let\u0027s keep it as-is then.",
+      "parentUuid": "1d97ce4c_9c491da9",
+      "revId": "b29fbc8a2250e2f2ff3303b8432f83f6b2d52a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
