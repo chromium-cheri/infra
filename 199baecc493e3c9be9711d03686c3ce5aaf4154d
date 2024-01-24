@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5643b23_535d87fc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-24T23:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d22035_e6a6f7ae",
+      "range": {
+        "startLine": 532,
+        "startChar": 1,
+        "endLine": 532,
+        "endChar": 17
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02300db0_64a052db",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e6842b_550bb58b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-24T23:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5580a74_86f68b09",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 0
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "586d06a8_8cf1c90b",
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "I\u0027m planning to delete the \"only breakpad\" path and associated logic once I land this CL and confirm that release builders are uploading breakpad and native symbols properly. Let me make a subfunction though.",
       "parentUuid": "586d06a8_8cf1c90b",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 982,
+        "endChar": 2
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cd35d4_ae1b1c58",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-24T23:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f9a076d_aeef2e48",
       "range": {
         "startLine": 960,
         "startChar": 0,
@@ -285,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d23295a_b5c403eb",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-24T23:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e83d0150_7c9b031c",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 41
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69c5e721_00bf8f6e",
@@ -322,6 +418,30 @@
       "side": 1,
       "message": "That would be very bad. It would mean the tarball had more than one similarly named file with the same debug id but L695 never ran to remove the duplicate debug id file.",
       "parentUuid": "69c5e721_00bf8f6e",
+      "range": {
+        "startLine": 989,
+        "startChar": 5,
+        "endLine": 989,
+        "endChar": 24
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4766e3_d2539502",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-24T23:52:12Z",
+      "side": 1,
+      "message": "This logic is obsolete now that the file is renamed during unpacking.",
+      "parentUuid": "0ee0f69f_b1b1d8dd",
       "range": {
         "startLine": 989,
         "startChar": 5,
@@ -393,6 +513,30 @@
       "side": 1,
       "message": "Yes, but we can change the test. Why test something that doesn\u0027t matter for the actual code?",
       "parentUuid": "9eeeaba3_07a206b4",
+      "range": {
+        "startLine": 1349,
+        "startChar": 2,
+        "endLine": 1349,
+        "endChar": 3
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128cda58_9eb21ca2",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-24T23:52:12Z",
+      "side": 1,
+      "message": "It was useful to confirm that the unpacking of the splitdebug files is actually correct in isolation without having to list the directory in the test. I will update the test to confirm the directory has matching debug files.",
+      "parentUuid": "376052ac_ccc0eb7a",
       "range": {
         "startLine": 1349,
         "startChar": 2,
