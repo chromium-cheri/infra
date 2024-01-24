@@ -16,6 +16,24 @@
       "message": "Once my test-finder change merges, I will update CTPv1 CL with the proto changes and run a LED job with this CL\u0027s changes so that I can validate the tool runner and CTPv1 changes together before merging",
       "revId": "52c19e487fa861f55275d0cf3b155df6c6523cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ccfb7d_3f8055df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-24T18:01:17Z",
+      "side": 1,
+      "message": "Validate:\n* New CTR with old CTPv1 recipe https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/jackgelinas_google.com/d7fb789a9fbcc8206be181207af586ce30c2e1eef2ef065ebfe0ef6b1ea90139/+/build.proto?server\u003dchromeos-swarming.appspot.com\n* New CTR with new CTPv1 recipe https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/jackgelinas_google.com/6c0d40a1ee26553f33be291facdac8de73f19bd3b0b269195599dec76c80237a/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "parentUuid": "dcb913fb_112756f1",
+      "revId": "52c19e487fa861f55275d0cf3b155df6c6523cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
