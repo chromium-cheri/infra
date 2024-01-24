@@ -46,6 +46,30 @@
       },
       "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595cca1e_c0f68471",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-24T18:01:14Z",
+      "side": 1,
+      "message": "Yes its from puppet\u0027s report format https://www.puppet.com/docs/puppet/7/format_report.html\n\nSo if the report fails to generate, exist will be false and we set that as a failure. Map\u0027s default return is 0 if the key does not exist, and then count will be 0 but that side of the OR is not reached.",
+      "parentUuid": "f1e3a45c_7402272d",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
