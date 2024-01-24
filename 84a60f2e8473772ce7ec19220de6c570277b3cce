@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce530b1_a6827740",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-24T04:51:35Z",
+      "side": 1,
+      "message": "return after here?",
+      "range": {
+        "startLine": 656,
+        "startChar": 3,
+        "endLine": 656,
+        "endChar": 10
+      },
+      "revId": "84a60f2e8473772ce7ec19220de6c570277b3cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
