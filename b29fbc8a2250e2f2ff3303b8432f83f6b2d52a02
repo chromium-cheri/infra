@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa91df1c_f569bb8d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-01-24T03:40:02Z",
+      "side": 1,
+      "message": "Good Catch! I maintain an explicit list of the 3 requested fields added via this CL (https://chromium-review.googlesource.com/c/chromiumos/config/+/5199330).",
+      "parentUuid": "5b6e23b9_dbd62506",
+      "range": {
+        "startLine": 233,
+        "startChar": 28,
+        "endLine": 233,
+        "endChar": 29
+      },
+      "revId": "b29fbc8a2250e2f2ff3303b8432f83f6b2d52a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13950910_030191a6",
