@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ddfe41_4e2ee563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-24T22:34:10Z",
+      "side": 1,
+      "message": "Rationale: based on Codesearch I think only Chrome and ChromeOS are using this module at all, and based on MILO it looks like Chrome\u0027s builders aren\u0027t setting experimental.",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "5e5575a19fa196caf31afad597e8606b1f5aaa9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
