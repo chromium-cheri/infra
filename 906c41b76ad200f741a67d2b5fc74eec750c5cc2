@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec69d4d5_12ccd8c0",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-24T09:13:21Z",
+      "side": 1,
+      "message": "Can you elaborate why this CL changes this condition?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 9,
+        "endLine": 1277,
+        "endChar": 37
+      },
+      "revId": "906c41b76ad200f741a67d2b5fc74eec750c5cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c1cf81_321c27ac",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-24T09:13:21Z",
+      "side": 1,
+      "message": "Does this condition mean that `lsrc` is the original file and fname is the copy destination? \nCan you elaborate the intention as a comment?",
+      "range": {
+        "startLine": 1341,
+        "startChar": 6,
+        "endLine": 1341,
+        "endChar": 30
+      },
+      "revId": "906c41b76ad200f741a67d2b5fc74eec750c5cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
