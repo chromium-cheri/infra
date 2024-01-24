@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ebe36c5_6e3acf23",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-24T02:52:58Z",
+      "side": 1,
+      "message": "Perhaps we should clarify if there is ever a point to uploading native symbols without a corresponding .sym file. Maybe ask on crash-users? Explain that we seem to have some .debug files that we upload but they don\u0027t correspond to ELF files; they just have debug information.\n\nAnother good example is /build/eve/usr/lib/debug/opt/google/vms/android/vendor/lib/dri/virtio_gpu_dri.so.debu. \n\nIf we get a definite NO, then link that discussion here with a clear statement that we intend to drop those .debug files.",
+      "parentUuid": "5e9a85b6_ed2f37e0",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 0
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "586d06a8_8cf1c90b",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 6
@@ -191,6 +215,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b898b9b4_184287c5",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-24T02:52:58Z",
+      "side": 1,
+      "message": "OK, I guess we can leave the * in then.\n\nIf we\u0027re worried about files not matching, do we want to just use debugDir + \"*.debug\"?",
+      "parentUuid": "736f78c8_87f2871a",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 41
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c5e721_00bf8f6e",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-24T02:52:58Z",
+      "side": 1,
+      "message": "What if there\u0027s more than 1 match?",
+      "range": {
+        "startLine": 989,
+        "startChar": 5,
+        "endLine": 989,
+        "endChar": 24
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8783d924_bc8cedbc",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 6
@@ -226,6 +297,30 @@
       "side": 1,
       "message": "The test uses it.",
       "parentUuid": "8783d924_bc8cedbc",
+      "range": {
+        "startLine": 1349,
+        "startChar": 2,
+        "endLine": 1349,
+        "endChar": 3
+      },
+      "revId": "199baecc493e3c9be9711d03686c3ce5aaf4154d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376052ac_ccc0eb7a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-24T02:52:58Z",
+      "side": 1,
+      "message": "Yes, but we can change the test. Why test something that doesn\u0027t matter for the actual code?",
+      "parentUuid": "9eeeaba3_07a206b4",
       "range": {
         "startLine": 1349,
         "startChar": 2,
