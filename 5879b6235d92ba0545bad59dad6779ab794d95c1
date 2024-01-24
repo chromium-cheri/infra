@@ -22,6 +22,30 @@
       },
       "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e3a45c_7402272d",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-01-24T17:48:15Z",
+      "side": 1,
+      "message": "Oh this is from puppet code?  It looks like line 112 just increments the counter if there was a failure... is it possible to only increment count once for the whole host if it has \u003e0 failures?  Or is that how this works?",
+      "parentUuid": "bfbc74bd_b7e49a09",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
