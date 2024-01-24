@@ -118,6 +118,30 @@
       },
       "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734a335c_22e13d01",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-01-24T20:45:24Z",
+      "side": 1,
+      "message": "I\u0027m just trying to be sure this thing wont segfault or whatever if its looking for a missing key.  I assume we dont have a monitor to monitor the monitor (how would we know sysmon is failing?).  This is more my naivete about golang though and me just asking... like in python you\u0027d get KeyError.",
+      "parentUuid": "26809b65_4308f944",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
