@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48788ffc_4051cf75",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-24T03:27:33Z",
+      "side": 1,
+      "message": "Ok, I think that makes sense.",
+      "parentUuid": "90d58352_199ffcf6",
+      "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0a63a55_b5dec220",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "cipdPkg.upload will de-dup by checking whether .cipd files available in the tmp directory. We still call tryUploadOne multiple times on the same package but this shouldn\u0027t be a huge issue I assume.\n\nAdded comment in cipdPkg.upload.",
       "parentUuid": "e0a63a55_b5dec220",
+      "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83aa4a9b_28fa4a5d",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-24T03:27:33Z",
+      "side": 1,
+      "message": "And just to make sure, the tmp directory is not reused across invocations of pkgbuild?\n\nWe wouldn\u0027t want the upload to fail, and then never try again because the .cipd file exists.",
+      "parentUuid": "f0177071_377f1176",
       "revId": "26b3b576cb25e4d4ebd9a0091e0f0c58ccff950e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
