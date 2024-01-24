@@ -336,14 +336,16 @@ class CodesearchApi(recipe_api.RecipeApi):
         'GIT_HTTP_LOW_SPEED_LIMIT': '0',
         'GIT_HTTP_LOW_SPEED_TIME': '0',
     }
-    with self.m.context(env=env):
+    with self.m.context(env=env, cwd=generated_repo_dir): 
       self.m.git.checkout(
           self.c.generated_repo,
           ref=self.c.GEN_REPO_BRANCH,
           dir_path=generated_repo_dir,
           submodules=False,
           depth=1)
-    with self.m.context(cwd=generated_repo_dir):
+      # Other builds may have pushed their generated files already. Update our
+      # checkout so our changes aren't rejected.
+      self.m.git('pull', '--depth=1')
       self.m.git('config', 'user.email', self.c.generated_author_email)
       self.m.git('config', 'user.name', self.c.generated_author_name)
 
