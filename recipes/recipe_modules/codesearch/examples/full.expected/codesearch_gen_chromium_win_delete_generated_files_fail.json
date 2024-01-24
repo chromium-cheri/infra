@@ -451,6 +451,7 @@
       "--url",
       "https://chromium.googlesource.com/chromium/src/out"
     ],
+    "cwd": "[CACHE]/generated",
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",
       "GIT_HTTP_LOW_SPEED_TIME": "0"
@@ -587,11 +588,41 @@
   {
     "cmd": [
       "git",
+      "pull",
+      "--depth=1"
+    ],
+    "cwd": "[CACHE]/generated",
+    "env": {
+      "GIT_HTTP_LOW_SPEED_LIMIT": "0",
+      "GIT_HTTP_LOW_SPEED_TIME": "0"
+    },
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "project:cron"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "git pull"
+  },
+  {
+    "cmd": [
+      "git",
       "config",
       "user.email",
       "git-generated-files-sync@chromium.org"
     ],
     "cwd": "[CACHE]/generated",
+    "env": {
+      "GIT_HTTP_LOW_SPEED_LIMIT": "0",
+      "GIT_HTTP_LOW_SPEED_TIME": "0"
+    },
     "infra_step": true,
     "luci_context": {
       "realm": {
@@ -615,6 +646,10 @@
       "Automatic Generated Files Sync"
     ],
     "cwd": "[CACHE]/generated",
+    "env": {
+      "GIT_HTTP_LOW_SPEED_LIMIT": "0",
+      "GIT_HTTP_LOW_SPEED_TIME": "0"
+    },
     "infra_step": true,
     "luci_context": {
       "realm": {
