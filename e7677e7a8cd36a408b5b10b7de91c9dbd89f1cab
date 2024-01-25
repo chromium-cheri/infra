@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5969456a_d4434a5c",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/bqsuites/bqsuites.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T21:55:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a7674b_7fc74710",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c6f2c8_65793c51",
