@@ -94,7 +94,7 @@ func TestHandleMetadata(t *testing.T) {
 					Project:   "chromium",
 					Component: "test>component",
 				},
-				Buganizer: &dirmdpb.Buganizer{
+				BuganizerPublic: &dirmdpb.Buganizer{
 					ComponentId: 12345,
 				},
 			}
@@ -115,7 +115,7 @@ func TestHandleMetadata(t *testing.T) {
 					Project:   "chromium",
 					Component: "tEsT>CompOnent",
 				},
-				Buganizer: &dirmdpb.Buganizer{
+				BuganizerPublic: &dirmdpb.Buganizer{
 					ComponentId: 12345,
 				},
 			}

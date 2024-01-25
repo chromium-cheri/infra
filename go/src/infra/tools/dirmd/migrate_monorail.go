@@ -11,6 +11,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"google.golang.org/protobuf/proto"
+
 	dirmdpb "infra/tools/dirmd/proto"
 )
 
@@ -28,6 +30,8 @@ func MigrateMonorailMetadata(dir string, cm map[string]int64, root string) error
 		return nil
 	}
 
+	original := proto.Clone(md)
+
 	mixinsToProcess, err := HandleMixins(md, cm, root)
 	if err != nil {
 		return err
@@ -38,10 +42,44 @@ func MigrateMonorailMetadata(dir string, cm map[string]int64, root string) error
 		}
 	}
 
+	if len(md.GetOverrides()) >= 1 {
+		newOverrides := make([]*dirmdpb.MetadataOverride, 0)
+		for _, metaOverride := range md.GetOverrides() {
+
+			// Handle all mixins defined through Metadata Override
+			mtp, err := HandleMixins(metaOverride.GetMetadata(), cm, root)
+			if err != nil {
+				return err
+			}
+			for path, mixin := range mtp {
+				if err = writeMetadata(path, mixin); err != nil {
+					return err
+				}
+			}
+
+			// Set the metadata for the override to this metadata
+			omd, err := HandleMetadata(metaOverride.GetMetadata(), cm, dir)
+			if err != nil {
+				return err
+			}
+			metaOverride.Metadata = omd
+
+			newOverrides = append(newOverrides, metaOverride)
+		}
+
+		md.Overrides = newOverrides
+	}
+
 	md, err = HandleMetadata(md, cm, dir)
 	if err != nil {
 		return err
 	}
+
+	if proto.Equal(original, md) {
+		// Nothing changed
+		return nil
+	}
+
 	if err = writeMetadata(filepath.Join(dir, Filename), md); err != nil {
 		return err
 	}
@@ -62,18 +100,19 @@ func isMonorailProjectDefined(md *dirmdpb.Metadata) bool {
 }
 
 func isMonorailProjectChromium(md *dirmdpb.Metadata) bool {
-	return isMonorailProjectDefined(md) && strings.ToLower(md.Monorail.Project) == "chromium"
+	return strings.ToLower(md.GetMonorail().GetProject()) == "chromium"
 }
 
 func canSkipMixin(mixin *dirmdpb.Metadata) bool {
-	return isBuganizerDefined(mixin) || !isMonorailComponentDefined(mixin) || !isMonorailProjectChromium(mixin)
+	return isBuganizerDefined(mixin) || !isMonorailComponentDefined(mixin) || (isMonorailProjectDefined(mixin) && !isMonorailProjectChromium(mixin))
 }
 
 func HandleMixins(md *dirmdpb.Metadata, cm map[string]int64, root string) (map[string]*dirmdpb.Metadata, error) {
 	toProcess := make(map[string]*dirmdpb.Metadata, 0)
+
 	// Handle Mixins before dealing with the current metadata, since Monorail
 	// could be inherited from the mixin.
-	if md == nil || md.Mixins == nil || len(md.Mixins) <= 0 {
+	if md == nil || len(md.GetMixins()) <= 0 {
 		return toProcess, nil
 	}
 
@@ -93,7 +132,7 @@ func HandleMixins(md *dirmdpb.Metadata, cm map[string]int64, root string) (map[s
 			continue
 		}
 
-		err = applyBuganizerID(mixin, cm)
+		err = applyBuganizerPublicID(mixin, cm)
 		if err != nil {
 			return toProcess, errors.Annotate(err, fmt.Sprintf("Mixin failure at %s", mfp)).Err()
 		}
@@ -112,15 +151,19 @@ func HandleMetadata(md *dirmdpb.Metadata, cm map[string]int64, dir string) (*dir
 
 	// Skip, but log using error if Monorail/Component metadata undefined.
 	if !isMonorailComponentDefined(md) {
-		return nil, errors.Reason(fmt.Sprintf("Error at %s: %s", dir, MonorailMissingError)).Err()
+		if len(md.GetMixins()) <= 0 && len(md.GetOverrides()) <= 0 {
+			return nil, errors.Reason(fmt.Sprintf("Error at %s: %s", dir, MonorailMissingError)).Err()
+		} else {
+			return md, nil
+		}
 	}
 
 	// Skip if Monorail project is defined and not Chromium
-	if !isMonorailProjectChromium(md) {
+	if isMonorailProjectDefined(md) && !isMonorailProjectChromium(md) {
 		return md, nil
 	}
 
-	err := applyBuganizerID(md, cm)
+	err := applyBuganizerPublicID(md, cm)
 	if err != nil {
 		return nil, errors.Annotate(err, fmt.Sprintf("Failure at %s", dir)).Err()
 	}
@@ -128,19 +171,19 @@ func HandleMetadata(md *dirmdpb.Metadata, cm map[string]int64, dir string) (*dir
 	return md, nil
 }
 
-// applyBuganizerID applies a Buganizer ComponentID to the metadata if the
+// applyBuganizerPublicID applies a Buganizer ComponentID to the metadata if the
 // Monorail component is mapped to an ID in the provided mapping.
-func applyBuganizerID(md *dirmdpb.Metadata, cm map[string]int64) error {
+func applyBuganizerPublicID(md *dirmdpb.Metadata, cm map[string]int64) error {
 	// Lower case the component
-	lower := strings.ToLower(md.Monorail.Component)
+	lower := strings.ToLower(md.GetMonorail().GetComponent())
 
 	val, ok := cm[lower]
 	if !ok {
 		// There are a handful of Monorail components listed in DIR_METADATA
 		// that are non existent in both Monorail and the actual mapping.
-		return errors.Reason(fmt.Sprintf("%s is missing from the provided mapping", md.Monorail.Component)).Err()
+		return errors.Reason(fmt.Sprintf("%s is missing from the provided mapping", md.GetMonorail().GetComponent())).Err()
 	}
-	md.Buganizer = &dirmdpb.Buganizer{
+	md.BuganizerPublic = &dirmdpb.Buganizer{
 		ComponentId: val,
 	}
 
