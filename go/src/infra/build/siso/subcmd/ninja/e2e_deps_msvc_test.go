@@ -18,6 +18,7 @@ import (
 	"infra/build/siso/execute/reproxyexec/reproxytest"
 	"infra/build/siso/hashfs"
 	"infra/build/siso/reapi"
+	"infra/build/siso/toolsupport/ninjautil"
 )
 
 func TestBuild_DepsMSVC(t *testing.T) {
@@ -299,4 +300,84 @@ func TestBuild_DepsMSVC_fastlocal(t *testing.T) {
 			t.Errorf("deps for foo.o: diff -want +got:\n%s", diff)
 		}
 	}()
+}
+
+// regression test for b/322270122
+func TestBuild_DepsMSVC_InstallerRC(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+
+	ninja := func(t *testing.T, dryRun bool) (build.Stats, error) {
+		t.Helper()
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
+			StateFile: ".siso_fs_state",
+		})
+		defer cleanup()
+		opt.DryRun = dryRun
+		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
+	}
+
+	setupFiles(t, dir, t.Name(), nil)
+	t.Logf("first build")
+	stats, err := ninja(t, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stats.Done != 6 || stats.Local != 5 {
+		t.Errorf("done=%d local=%d; want done=5 local=4", stats.Done, stats.Local)
+	}
+	depsLog, err := ninjautil.NewDepsLog(ctx, filepath.Join(dir, "out/siso/.siso_deps"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	deps, _, err := depsLog.Get(ctx, "gen/installer/packed_files.res")
+	depsLog.Close()
+	if err != nil {
+		t.Errorf("deps gen/installer/packed_files.res: %v", err)
+	}
+	want := []string{
+		filepath.Join(dir, "out/siso/gen/installer/foo/base.dll"),
+		filepath.Join(dir, "out/siso/gen/installer/bar/base.dll"),
+	}
+	if diff := cmp.Diff(want, deps); diff != "" {
+		t.Errorf("deps gen/installer/packed_files.res -want +got:\n%s", diff)
+	}
+
+	t.Logf("change build to generate different temp files")
+	err = os.Rename(filepath.Join(dir, "out/siso/build.ninja"), filepath.Join(dir, "out/siso/build.ninja.old"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = os.Rename(filepath.Join(dir, "out/siso/build.ninja.new"), filepath.Join(dir, "out/siso/build.ninja"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// foo/base.dll disappers by create_installer_archive.py
+
+	t.Logf("second build")
+	stats, err = ninja(t, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stats.Done != 5 || stats.Local != 3 {
+		t.Errorf("done=%d local=%d; want done=5 local=3", stats.Done, stats.Local)
+	}
+
+	depsLog, err = ninjautil.NewDepsLog(ctx, filepath.Join(dir, "out/siso/.siso_deps"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	deps, _, err = depsLog.Get(ctx, "gen/installer/packed_files.res")
+	depsLog.Close()
+	if err != nil {
+		t.Errorf("deps gen/installer/packed_files.res: %v", err)
+	}
+	// deps for foo/base.dll should be disappered
+	want = []string{
+		filepath.Join(dir, "out/siso/gen/installer/bar/base.dll"),
+		"gen/installer/bar/base.dll",
+	}
+	if diff := cmp.Diff(want, deps); diff != "" {
+		t.Errorf("deps gen/installer/packed_files.res -want +got:\n%s", diff)
+	}
 }
