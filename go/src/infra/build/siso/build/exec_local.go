@@ -33,6 +33,7 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 	depsExpandInputs(ctx, b, step)
 	b.fixMissingInputs(ctx, step)
 	err := b.prepareLocalInputs(ctx, step)
+	clog.Infof(ctx, "inputs=%q", step.cmd.Inputs)
 	if err != nil && !experiments.Enabled("ignore-missing-local-inputs", "step %s missing inputs: %v", step, err) {
 		return err
 	}
