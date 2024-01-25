@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26a6d9c_235b5813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe58be79_04a35a31",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a7674b_7fc74710",
@@ -93,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9045a47_28dd046b",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/bqsuites/bqsuites.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "584bd944_a4d73c23",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a12d72d6_1bfd37ec",
@@ -106,6 +148,24 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "```suggestion\n// from a PublishInfo struct to the database.\n```",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29663f0_2d5dfa83",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/bqsuites/bqsuites.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a12d72d6_1bfd37ec",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe83286_523bccad",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/parse/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116c2cb6_d73fb10a",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f49d9a35_4140f7a0",
@@ -157,6 +235,24 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "Seems like unnecessary comment. Quote from go style guide:\n```\nHas comments that explain why, not what, the code is doing to avoid future deviation\n```",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209d7440_3c2f2d74",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/parse/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f49d9a35_4140f7a0",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ddd20b_7e3a28a6",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78efc763_88ffcc8a",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31afaee0_602d30b7",
@@ -197,6 +317,24 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "Can we name the table centralized_suites?",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea9c387_97241c0b",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31afaee0_602d30b7",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4e4795_c6b7862d",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ed431c2_0437b8d5",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1280511a_7f809d60",
@@ -237,6 +399,24 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "Why do you log this error using Printf here when you have specific logging tools and you log the error below",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9989e71_d704b3d0",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Yeah, good catch, hadn\u0027t setup logging so this was a workaround.  Fixed.",
+      "parentUuid": "1280511a_7f809d60",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "659c59f4_67564f2f",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Ack good call this was me not thinking and chasing from the original defer statement that the linter complained about not checking the return values of Close.",
+      "parentUuid": "a879422e_e62b1674",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "225acd99_3396635e",
@@ -271,6 +469,24 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "This comment seems to be copy paste leftovers",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271d958c_698cdb09",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225acd99_3396635e",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -292,6 +508,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50190af_47a6b895",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6f4c4d_c1113c83",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f609b734_f6b8cde3",
@@ -305,6 +539,24 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "I think we should consistently be using the log utilities if we are making them",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82efeb2_9cf4d19f",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-25T20:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f609b734_f6b8cde3",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
