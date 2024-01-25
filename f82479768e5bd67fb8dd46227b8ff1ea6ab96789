@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15234d16_d1c2b3cc",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_msvc_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-25T11:10:08Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 31
+      },
+      "revId": "f82479768e5bd67fb8dd46227b8ff1ea6ab96789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
