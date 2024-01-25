@@ -142,6 +142,30 @@
       },
       "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c716cd4_72c52a18",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-01-25T17:28:40Z",
+      "side": 1,
+      "message": "Gotcha, the map referencing doesn\u0027t return an err only the value (or its default, 0) and a bool for if the key existed. \n\nI added a test for resources present but no events. Tests exist for events without resources and no events or resources.",
+      "parentUuid": "734a335c_22e13d01",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "5879b6235d92ba0545bad59dad6779ab794d95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
