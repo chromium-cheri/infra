@@ -56,6 +56,30 @@
       },
       "revId": "31c4016144a1f92c4f9e1f7b44ffd4f556178be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4be464e_cab87920",
+        "filename": "recipes/recipe_modules/codesearch/resources/sync_generated_files.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-25T23:57:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "575bbc95_07b38f9a",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "31c4016144a1f92c4f9e1f7b44ffd4f556178be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
