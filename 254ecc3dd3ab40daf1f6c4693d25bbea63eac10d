@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebecbb78_5dd94b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-01-25T01:53:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this will help (http://screen/4uLkVVF7A6ZEUwr).\n\nsync generated files step takes 3.6 minutes to complete. I think this will lower chances for a merge conflict only by ~6%. I think we should do git fetch \u0026\u0026 git rebase (there should be no conflicts) in sync_generate_files script, or just use a dedicated repository.",
+      "revId": "254ecc3dd3ab40daf1f6c4693d25bbea63eac10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
