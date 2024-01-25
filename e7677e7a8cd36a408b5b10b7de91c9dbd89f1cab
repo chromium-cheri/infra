@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b534558e_194d5f7a",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/bqsuites/bqsuites.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-25T18:43:06Z",
+      "side": 1,
+      "message": "This was a misread on my part, I thought the Suite field was a string",
+      "parentUuid": "00c6f2c8_65793c51",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "584bd944_a4d73c23",
@@ -88,6 +106,23 @@
       "writtenOn": "2024-01-25T18:21:37Z",
       "side": 1,
       "message": "```suggestion\n// from a PublishInfo struct to the database.\n```",
+      "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc59ac6_b8cc87ea",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/bqsuites/bqsuites.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-25T18:43:06Z",
+      "side": 1,
+      "message": "Waiting to review this function and the Tests until the comments above are resolved 👍",
       "revId": "e7677e7a8cd36a408b5b10b7de91c9dbd89f1cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
