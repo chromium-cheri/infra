@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b974ea64_de6ba10b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-01-25T18:14:24Z",
+      "side": 1,
+      "message": "Put a note here we are [0] indexing because middle out redcues this to 1; and the trReq.Req is is just a copy of the internal request field; which is repeated",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "f225078302ab518d6f52a1cfa23c63e7368c7d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f87e3851_ff0d9379",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks_helper.go",
         "patchSetId": 11
