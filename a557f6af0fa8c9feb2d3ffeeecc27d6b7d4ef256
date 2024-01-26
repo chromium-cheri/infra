@@ -22,6 +22,30 @@
       },
       "revId": "a557f6af0fa8c9feb2d3ffeeecc27d6b7d4ef256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3460a0f_88333598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-01-26T23:30:52Z",
+      "side": 1,
+      "message": "Yes, I plan to keep an eye on cs builders and revert the change post successful run.",
+      "parentUuid": "3ed4e63e_14be6a44",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "a557f6af0fa8c9feb2d3ffeeecc27d6b7d4ef256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
