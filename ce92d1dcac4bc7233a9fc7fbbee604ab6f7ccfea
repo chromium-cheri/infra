@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d702fb7_d67fcd32",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-26T00:53:02Z",
+      "side": 1,
+      "message": "```suggestion\n// unpackSplitdebugTarballs will take the local path of the fetched tarballs and then unpack\n// both the .sym and .debug files. It will then return a list of file paths pointing\n// to the unpacked breakpad symbol files.\n```",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 45
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9f9fab_a8680864",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-26T00:53:02Z",
+      "side": 1,
+      "message": "Mention the key is the debug ID and the value is the complete path to the symbol file",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 76
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d59a88_30673a71",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-26T00:53:02Z",
+      "side": 1,
+      "message": "Can we avoid having symName refer to both the native symbol file and the breakpad symbol file? It\u0027s a little confusing\n```suggestion\n\t\t\tif breakpadSymName, exists :\u003d processedBreakpadSymbols[debugId]; exists {\n```\n(and then update line 700)",
+      "range": {
+        "startLine": 692,
+        "startChar": 6,
+        "endLine": 692,
+        "endChar": 13
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
