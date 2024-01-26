@@ -68,6 +68,29 @@
       },
       "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac33116_4d545ba4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-26T01:30:04Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\t// No matching breakpad file, ignore. This means we have a splitdebug file but breakpad\n\t\t\t\t// symbols weren\u0027t created for it. There\u0027s a bug somewhere in the breakpad symbol generation\n\t\t\t\t// process. There\u0027s little value in a native symbol without a breakpad symbol, so drop the\n\t\t\t\t// native symbol -- Googlers can read g/crash-users/c/dVZKAvrQvwo/m/mxy1BQMXBQAJ for more details.\n```",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 709,
+        "endChar": 78
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
