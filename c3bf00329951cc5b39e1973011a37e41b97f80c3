@@ -50,6 +50,24 @@
       "message": "IIUC people may run into a corner case:\n1. The DUT has an existing chameleon, and `trrsType` is assigned to `Chameleon_TRRS_TYPE_OMTP`.\n2. Someone from the lab want to update other fields(not trrs) of this chameleon so their CLI input won\u0027t include `trrsTypeName` hence `c.trrsType` will remain default which is `Chameleon_TRRS_TYPE_UNSPECIFIED`, and then the trrsType got reset to `Chameleon_TRRS_TYPE_CTIA` unexpectedly.\n\nShould we also check if the `currentCham` is non-nil and a trrs type already assigned?",
       "revId": "c3bf00329951cc5b39e1973011a37e41b97f80c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c36a89b_5b58dd3b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/chameleon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-01-26T10:06:49Z",
+      "side": 1,
+      "message": "Garry, I think your argument is sounding. \n\nAs a side note, currently we don\u0027t have an `update` command, we only have `add`, `replace` and `delete`, which means when we are managing chameleon with shivas, they always create a new one. \n\nIn the future this _**behaviour may need to change**_, ie: \n1. when replace: default \u003d `CTIA`; \n2. when update: default \u003d original `trrsType` value. \n\nBut since `update` is not available currently, they are using `replace` as \"update\". I also prefer preserving the original value. The reason is that this can reduce possibility of human error from lab side. \n\nAs a conclusion, I think I can set default as `Chameleon_TRRS_TYPE_CTIA` if:\n1. `currentCham` is nil; or\n2. `currentCham.trrsType` is `UNSPECIFIED`.",
+      "parentUuid": "38927d8a_d2910e15",
+      "revId": "c3bf00329951cc5b39e1973011a37e41b97f80c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
