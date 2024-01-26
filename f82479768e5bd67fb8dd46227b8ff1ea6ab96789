@@ -70,6 +70,30 @@
       },
       "revId": "f82479768e5bd67fb8dd46227b8ff1ea6ab96789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9ae6e3_eab7256d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_msvc_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T02:28:12Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "5a51704f_7a1231ef",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 31
+      },
+      "revId": "f82479768e5bd67fb8dd46227b8ff1ea6ab96789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
