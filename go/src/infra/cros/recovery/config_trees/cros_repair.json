@@ -12429,15 +12429,6 @@
           "run_control": "RUN_ONCE"
         },
         {
-          "name": "Verify access to cache",
-          "exec_name": "cache_download_check",
-          "docs": [
-            "Verifies connection to the cache service."
-          ],
-          "allow_fail_after_recovery": true,
-          "run_control": "ALWAYS_RUN"
-        },
-        {
           "name": "Collect logs and crashinfo",
           "exec_name": "sample_pass",
           "docs": [
@@ -20672,6 +20663,28 @@
             }
           ],
           "timeout": "15s",
+          "run_control": "ALWAYS_RUN"
+        },
+        {
+          "name": "Verify access to cache",
+          "exec_name": "cache_download_check",
+          "docs": [
+            "Verifies connection to the cache service.",
+            "Connection checked from the DUT."
+          ],
+          "conditions": [
+            {
+              "name": "Device is SSHable",
+              "exec_name": "cros_ssh",
+              "docs": [
+                "Verify that device is reachable by SSH.",
+                "Limited to 15 seconds."
+              ],
+              "timeout": "15s",
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "allow_fail_after_recovery": true,
           "run_control": "ALWAYS_RUN"
         },
         {
