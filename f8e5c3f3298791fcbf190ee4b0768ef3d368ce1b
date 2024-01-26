@@ -16,6 +16,23 @@
       "message": "Thank you :)",
       "revId": "f8e5c3f3298791fcbf190ee4b0768ef3d368ce1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3ccac7_986df50e",
+        "filename": "recipes/recipe_modules/codesearch/resources/sync_generated_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-26T18:22:19Z",
+      "side": 1,
+      "message": "Wait, this isn\u0027t quite right either -- looks like we\u0027re passing these in as positional args in the wrong order. See L162-165:\n\n```\ndef copy_generated_files(source_dir: str,\n                         dest_dir: str,\n                         kzip_input_suffixes: Optional[Set[str]] \u003d None,\n                         ignore: Optional[Set[str]] \u003d None) -\u003e None:\n```\n\n\n```suggestion\n                         kzip_input_suffixes\u003dkzip_input_suffixes,\n                         ignore\u003dignore_paths)\n```",
+      "revId": "f8e5c3f3298791fcbf190ee4b0768ef3d368ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
