@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400146aa_0ec3e4ff",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_phony_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-26T04:57:05Z",
+      "side": 1,
+      "message": "nit:\nAre these stats always the same numbers? \nI worry that we may be bothered by these assertions when changing Siso logics.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "31bfbc420417012160981a030b768e8e27123f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
