@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b48bfb3_a5f238fb",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/container_types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1523212
+      },
+      "writtenOn": "2024-01-26T16:36:17Z",
+      "side": 1,
+      "message": "Yea, I\u0027m including the \"CrosPublishTemplatedContainerType\" because this list is used to index into the map of containers. Even if we generalize the template on the cros-tool-runner side and say we\u0027re not using templates there, IMO we still need to put the container lookup somewhere where it\u0027s simple to see (1) I want to create an execution on X container from the cft map (2) I pick that container from the cft map from here.",
+      "parentUuid": "626174d5_204f3541",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e240822b_fbb6a3ec",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64150771_d845175b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1523212
+      },
+      "writtenOn": "2024-01-26T16:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e240822b_fbb6a3ec",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 47
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb053d76_921f2d54",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-17T15:54:30Z",
       "side": 1,
       "message": "any particular reason for this port?",
+      "range": {
+        "startLine": 314,
+        "startChar": 54,
+        "endLine": 314,
+        "endChar": 59
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8ed046_1ef519a6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1523212
+      },
+      "writtenOn": "2024-01-26T16:36:17Z",
+      "side": 1,
+      "message": "I don\u0027t have one - nope 😊\nDiscussed via gchat: using port zero instead.",
+      "parentUuid": "cb053d76_921f2d54",
       "range": {
         "startLine": 314,
         "startChar": 54,
