@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "244cbe9f_9e923bc7",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-26T02:39:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2d702fb7_d67fcd32",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 45
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9f9fab_a8680864",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-26T00:53:02Z",
       "side": 1,
       "message": "Mention the key is the debug ID and the value is the complete path to the symbol file",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 76
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6dcdc9_cc2422bc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-26T02:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9f9fab_a8680864",
       "range": {
         "startLine": 530,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e844e07_389b47c8",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-26T02:39:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e2d59a88_30673a71",
+      "range": {
+        "startLine": 692,
+        "startChar": 6,
+        "endLine": 692,
+        "endChar": 13
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ac33116_4d545ba4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-26T01:30:04Z",
       "side": 1,
       "message": "```suggestion\n\t\t\t\t// No matching breakpad file, ignore. This means we have a splitdebug file but breakpad\n\t\t\t\t// symbols weren\u0027t created for it. There\u0027s a bug somewhere in the breakpad symbol generation\n\t\t\t\t// process. There\u0027s little value in a native symbol without a breakpad symbol, so drop the\n\t\t\t\t// native symbol -- Googlers can read g/crash-users/c/dVZKAvrQvwo/m/mxy1BQMXBQAJ for more details.\n```",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 709,
+        "endChar": 78
+      },
+      "revId": "ce92d1dcac4bc7233a9fc7fbbee604ab6f7ccfea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45860ab5_02dc568a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-01-26T02:39:04Z",
+      "side": 1,
+      "message": "Fix applied plus I added a detail about firmware files not having breakpad files because they\u0027re explicitly skipped.",
+      "parentUuid": "7ac33116_4d545ba4",
       "range": {
         "startLine": 707,
         "startChar": 4,
