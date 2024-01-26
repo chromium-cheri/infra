@@ -779,6 +779,10 @@ type PerfMode struct {
 	//   - A valid git branch for the project, with "refs/heads" prefix.
 	//   - The string "parent" which indicates that the baseline is the
 	//     parent commit of whatever source code is being tested.
+	//   - The string "latest_previous_release" which indicates the last stable
+	//     release prior to the branch being tested. Only supported for the go
+	//     project. For example, if the tested branch is release-branch.go1.21
+	//     and the latest release of Go 1.20 is 1.20.6, it will fetch 1.20.6.
 	//
 	// Baseline is always defined relative to Inputs.Project and the
 	// Gitiles host https://go.googlesource.com.
