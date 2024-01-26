@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db76b90_f3a1e4e5",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T06:51:02Z",
+      "side": 1,
+      "message": "I think it\u0027s ok when we don\u0027t need to keep old err, and here we don\u0027t need to keep old err.\n\nanyway fixed.",
+      "parentUuid": "bd98de0f_7d55e2dc",
+      "range": {
+        "startLine": 1344,
+        "startChar": 4,
+        "endLine": 1344,
+        "endChar": 7
+      },
+      "revId": "906c41b76ad200f741a67d2b5fc74eec750c5cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cabece6_3c80f2ea",
@@ -141,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c758de4c_e4b0dc61",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T06:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cabece6_3c80f2ea",
+      "range": {
+        "startLine": 1357,
+        "startChar": 8,
+        "endLine": 1357,
+        "endChar": 11
+      },
+      "revId": "906c41b76ad200f741a67d2b5fc74eec750c5cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0da0389a_1467cc21",
@@ -154,6 +202,30 @@
       "writtenOn": "2024-01-26T06:46:36Z",
       "side": 1,
       "message": "It is better to avoid re-using existing error here?",
+      "range": {
+        "startLine": 1371,
+        "startChar": 3,
+        "endLine": 1371,
+        "endChar": 6
+      },
+      "revId": "906c41b76ad200f741a67d2b5fc74eec750c5cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7528f1_5c5c8b1f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T06:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da0389a_1467cc21",
       "range": {
         "startLine": 1371,
         "startChar": 3,
