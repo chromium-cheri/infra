@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09532654_7c23f47c",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-26T05:51:46Z",
+      "side": 1,
+      "message": "Just to confirm:\nIs `inputMtime` expected to return errDirty so this step runs for `run-reason\u003ddirty`?",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "586542752b3b773d56dddf1fabe7d1a245bc3e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
