@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac0311a_e14497df",
+        "filename": "recipes/recipe_modules/codesearch/resources/sync_generated_files.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-26T21:43:23Z",
+      "side": 1,
+      "message": "Gavin fixed that one: https://crrev.com/c/5239130",
+      "parentUuid": "290fa684_afa3b096",
+      "revId": "df19094e1f0185fac7bd9d3f025404ec9c3ee507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a391a219_9bedf22b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-26T20:58:36Z",
       "side": 1,
       "message": "opts.dest_branch.",
+      "revId": "df19094e1f0185fac7bd9d3f025404ec9c3ee507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b000c539_7b220d73",
+        "filename": "recipes/recipe_modules/codesearch/resources/sync_generated_files.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-26T21:43:23Z",
+      "side": 1,
+      "message": "uggggh. thank you. Obviously we need an end-to-end unit test to catch my stupid typos.",
+      "parentUuid": "a391a219_9bedf22b",
       "revId": "df19094e1f0185fac7bd9d3f025404ec9c3ee507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
