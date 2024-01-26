@@ -16,6 +16,23 @@
       "message": "ignore_paths?",
       "revId": "df19094e1f0185fac7bd9d3f025404ec9c3ee507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a391a219_9bedf22b",
+        "filename": "recipes/recipe_modules/codesearch/resources/sync_generated_files.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-01-26T20:58:36Z",
+      "side": 1,
+      "message": "opts.dest_branch.",
+      "revId": "df19094e1f0185fac7bd9d3f025404ec9c3ee507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
