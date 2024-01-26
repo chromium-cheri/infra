@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5555942_0ffb59ce",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T22:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc606ccf_041c1757",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "592e198e_2346a483",
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "It implements the a subcommands package interface so I believe it does.",
       "parentUuid": "d9ef8a2f_2e1d6afd",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a832d06_6db16054",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T22:32:01Z",
+      "side": 1,
+      "message": "Ahh good point! Can you document it saying this because it is an exported func",
+      "parentUuid": "f0656f05_cb43946c",
       "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
