@@ -22,6 +22,30 @@
       },
       "revId": "0a7c89270f290dbca55d67917c22a7fdeb19ef47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591549f5_7e6db8fb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyDir/tools/touch.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T05:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7ba55d_257b7ec2",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "0a7c89270f290dbca55d67917c22a7fdeb19ef47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
