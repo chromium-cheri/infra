@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de62a9f_8ca03926",
+        "filename": "go/src/infra/qscheduler/service/app/state/batchrunner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-01-26T22:02:04Z",
+      "side": 1,
+      "message": "\u003e SA9001: defers in this range loop won\u0027t run unless the channel gets closed\n\nSame comment as in patch set 1.",
+      "parentUuid": "74e0351d_7371b865",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "186ce6bef4e246ec4b191dded4a7b66bad1c0f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
