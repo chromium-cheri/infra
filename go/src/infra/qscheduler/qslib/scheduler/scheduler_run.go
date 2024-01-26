@@ -21,9 +21,9 @@ import (
 	"sort"
 
 	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/trace"
 
 	"infra/qscheduler/qslib/protos/metrics"
+	"infra/qscheduler/service/app/tracing"
 )
 
 const max_sort_amount = 100000
@@ -76,8 +76,8 @@ func (run *schedulerRun) Run(ctx context.Context, e EventSink) []*Assignment {
 	// Proceed through multiple passes of the scheduling algorithm, from highest
 	// to lowest priority requests (high priority = low p).
 	func() {
-		ctx, span := tracer.Start(ctx, "scheduler_run.Run.Priorities")
-		defer span.End()
+		ctx, span := tracing.Start(ctx, "scheduler_run.Run.Priorities")
+		defer func() { tracing.End(span, nil) }()
 		for p := Priority(0); p < NumPriorities; p++ {
 			workerMatches := run.computeIdleWorkerMatches(ctx, p)
 
@@ -100,8 +100,8 @@ func (run *schedulerRun) Run(ctx context.Context, e EventSink) []*Assignment {
 	// A final pass matches free jobs (in the FreeBucket) to any remaining
 	// idle workers. The reprioritize and preempt stages do not apply here.
 	func() {
-		ctx, span := tracer.Start(ctx, "scheduler_run.Run.Freebie")
-		defer span.End()
+		ctx, span := tracing.Start(ctx, "scheduler_run.Run.Freebie")
+		defer func() { tracing.End(span, nil) }()
 		workerMatches := run.computeIdleWorkerMatches(ctx, FreeBucket)
 		output = append(output, run.assignToIdleWorkers(FreeBucket, workerMatches, true, e)...)
 		output = append(output, run.assignToIdleWorkers(FreeBucket, workerMatches, false, e)...)
@@ -212,10 +212,8 @@ func computeMatch(w *Worker, r *TaskRequest) match {
 // computeIdleWorkerMatches computes the match lists for all idle workers, against
 // requests at the given priority.
 func (run *schedulerRun) computeIdleWorkerMatches(ctx context.Context, priority Priority) map[WorkerID]matchList {
-	_, span := tracer.Start(ctx, "scheduler_run.computeIdleWorkerMatches",
-		trace.WithAttributes(attribute.Int("priority", int(priority))),
-	)
-	defer span.End()
+	ctx, span := tracing.Start(ctx, "scheduler_run.computeIdleWorkerMatches", attribute.Int("priority", int(priority)))
+	defer func() { tracing.End(span, nil) }()
 
 	matchesPerWorker := make(map[WorkerID]matchList, len(run.idleWorkers))
 	type widAndItem struct {

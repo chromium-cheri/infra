@@ -53,7 +53,7 @@ func NewBatchedServer() *BatchedQSchedulerServer {
 //
 // Concurrency-safe.
 func (s *BatchedQSchedulerServer) getOrCreateBatcher(ctx context.Context, schedulerID string) *state.BatchRunner {
-	_, span := tracing.Start(ctx, "batched_qscheduler.getOrCreateBatcher")
+	ctx, span := tracing.Start(ctx, "batched_qscheduler.getOrCreateBatcher")
 	defer tracing.End(span, nil)
 
 	batcher, ok := s.getBatcher(schedulerID)
@@ -70,7 +70,7 @@ func (s *BatchedQSchedulerServer) getOrCreateBatcher(ctx context.Context, schedu
 	}
 	batcher = state.NewBatcher(schedulerID)
 	store := nodestore.For(schedulerID)
-	batcher.Start(store)
+	batcher.Start(ctx, store)
 	s.batchers[schedulerID] = batcher
 	return batcher
 }

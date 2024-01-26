@@ -45,7 +45,7 @@ func TestBatcherCancellations(t *testing.T) {
 		store.Create(ctx, time.Now())
 
 		batcher := state.NewBatchRunnerForTest()
-		batcher.Start(store)
+		batcher.Start(ctx, store)
 		defer batcher.Close()
 
 		Convey("with a bunch of requests in a batch", func() {
@@ -89,7 +89,7 @@ func TestBatcherBehavior(t *testing.T) {
 		store.Create(ctx, time.Now())
 
 		batcher := state.NewBatchRunnerForTest()
-		batcher.Start(store)
+		batcher.Start(ctx, store)
 		defer batcher.Close()
 
 		Convey("a batch of requests can run, with notifications coming before assignments.", func() {
