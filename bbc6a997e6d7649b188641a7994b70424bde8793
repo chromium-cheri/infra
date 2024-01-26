@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2291314_ff7366c6",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/inteface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057ea44b_3a37698d",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd03714a_310a1937",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-26T20:35:21Z",
       "side": 1,
       "message": "I don\u0027t think its a good design pattern to return an enum that represents the type in an interface to determine the type then essential type cast accordingly (via the Suite and SuiteSet funcs in the interface). Essentially it is removing the purpose of the interface. Instead I recommend removing those three methods and addings 3 new methods: Suites(), SuiteSets(), Tests(), and they can return an empty list if it is not relevant to the type. This both has encapsulation and aligns with the data representation of the table itself. This also greatly simplifies the logic for the Save method.",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf0e650_6116be84",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/inteface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Ack fixed.",
+      "parentUuid": "fd03714a_310a1937",
       "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc606ccf_041c1757",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Since this is internal, I vote to leave it.  Is see your point but I hate adding a bunch of boilerplate and more struts to deal with translation when the interface implementation can do it.",
+      "parentUuid": "29a8eae1_6c43a479",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "592e198e_2346a483",
         "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suite.go",
         "patchSetId": 7
@@ -65,6 +119,24 @@
       "writtenOn": "2024-01-26T20:35:21Z",
       "side": 1,
       "message": "Can you document this exported func",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb38392e_6709eca2",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592e198e_2346a483",
       "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee071db_7eb3686e",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suiteset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9503d13d_8693e567",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96bcf5f1_d13bf568",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-01-26T20:35:21Z",
       "side": 1,
       "message": "In pvs this dir lives outside internal, isn\u0027t that the go standard? Could be incorrect",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4480a1_dc050d18",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/test/test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Ack you are correct [reference](https://github.com/golang-standards/project-layout)",
+      "parentUuid": "96bcf5f1_d13bf568",
       "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0656f05_cb43946c",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "It implements the a subcommands package interface so I believe it does.",
+      "parentUuid": "d9ef8a2f_2e1d6afd",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "266e1ac6_61ad6555",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-01-26T20:35:21Z",
       "side": 1,
       "message": "From other go code I\u0027ve seen I think it is more idiomatic to do named return values (https://go.dev/tour/basics/7) to handle this type of thing",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c92c783_a475b07b",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266e1ac6_61ad6555",
       "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
