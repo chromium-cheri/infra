@@ -282,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430342e8_7365d68a",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-01-26T22:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a832d06_6db16054",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "266e1ac6_61ad6555",
