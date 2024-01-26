@@ -22,6 +22,30 @@
       },
       "revId": "31bfbc420417012160981a030b768e8e27123f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9440e55_6739ed6e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_phony_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T05:22:31Z",
+      "side": 1,
+      "message": "I think it\u0027s decided by test data (build.ninja, siso config)",
+      "parentUuid": "400146aa_0ec3e4ff",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "31bfbc420417012160981a030b768e8e27123f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
