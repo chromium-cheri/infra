@@ -16,6 +16,24 @@
       "message": "Maybe just add a comment here like \"platform-specific overrides for packages in SOURCES\"\n\nThanks for not bumping the version on all platforms, I remember this package being a bit fragile.",
       "revId": "6861b4927cbad1e2fd537d63b6af3a11b81148e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd96831a_5bdce2dc",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-01-26T17:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f4fb609_9673d081",
+      "revId": "6861b4927cbad1e2fd537d63b6af3a11b81148e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
