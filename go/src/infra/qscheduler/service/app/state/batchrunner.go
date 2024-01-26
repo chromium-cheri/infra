@@ -86,9 +86,9 @@ func NewBatcher(poolID string) *BatchRunner {
 // Start starts a BatchRunner (if it hasn't been started already).
 //
 // It returns immediately.
-func (b *BatchRunner) Start(store *nodestore.NodeStore) {
+func (b *BatchRunner) Start(ctx context.Context, store *nodestore.NodeStore) {
 	b.startOnce.Do(func() {
-		go b.runRequestsInBatches(store)
+		go b.runRequestsInBatches(ctx, store)
 	})
 }
 
@@ -163,10 +163,10 @@ func (b *BatchRunner) Close() {
 
 // runRequestsInBatches creates new batches and runs them, until the requests
 // channel closes.
-func (b *BatchRunner) runRequestsInBatches(store *nodestore.NodeStore) {
+func (b *BatchRunner) runRequestsInBatches(ctx context.Context, store *nodestore.NodeStore) {
 	for r := range b.requests {
 		// Create a new batch that will run in r's context.
-		ctx, span := tracing.Start(r.Ctx(), "batchrunner.runRequestsInBatches")
+		ctx, span := tracing.Start(ctx, "batchrunner.runRequestsInBatches")
 		defer func() { tracing.End(span, nil) }()
 
 		logging.Debugf(ctx, "request picked as batch leader")

@@ -34,6 +34,7 @@ import (
 
 	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/protos/metrics"
+	"infra/qscheduler/service/app/tracing"
 )
 
 // Scheduler encapsulates the state and configuration of a running
@@ -268,8 +269,8 @@ func (s *Scheduler) Unassign(ctx context.Context, requestID RequestID, workerID 
 // RunOnce performs a single round of the quota scheduler algorithm
 // on a given state and config, and returns a slice of state mutations.
 func (s *Scheduler) RunOnce(ctx context.Context, e EventSink) []*Assignment {
-	ctx, span := tracer.Start(ctx, "scheduler.RunOnce")
-	defer span.End()
+	ctx, span := tracing.Start(ctx, "scheduler.RunOnce")
+	defer func() { tracing.End(span, nil) }()
 
 	pass := s.newRun()
 	return pass.Run(ctx, e)
