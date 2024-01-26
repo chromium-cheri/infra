@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057ea44b_3a37698d",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/inteface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "There is a typo in this file name",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd03714a_310a1937",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/inteface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "I don\u0027t think its a good design pattern to return an enum that represents the type in an interface to determine the type then essential type cast accordingly (via the Suite and SuiteSet funcs in the interface). Essentially it is removing the purpose of the interface. Instead I recommend removing those three methods and addings 3 new methods: Suites(), SuiteSets(), Tests(), and they can return an empty list if it is not relevant to the type. This both has encapsulation and aligns with the data representation of the table itself. This also greatly simplifies the logic for the Save method.",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a8eae1_6c43a479",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "I am not a proponent of using proto messages as types in custom data structures. They are meant for communication between services and not internal data representations. I particularly feel this way about exposing proto messages as return types of the centralized suites interface because if I am a client of that package I now need to import some other package I shouldn\u0027t necessarily need to care about to correctly type the proto messages.",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592e198e_2346a483",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "Can you document this exported func",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9503d13d_8693e567",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/suiteset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "Can you document this exported func",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bcf5f1_d13bf568",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/test/test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "In pvs this dir lives outside internal, isn\u0027t that the go standard? Could be incorrect",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ef8a2f_2e1d6afd",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "This func does not need to be exported",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266e1ac6_61ad6555",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-26T20:35:21Z",
+      "side": 1,
+      "message": "From other go code I\u0027ve seen I think it is more idiomatic to do named return values (https://go.dev/tour/basics/7) to handle this type of thing",
+      "revId": "bbc6a997e6d7649b188641a7994b70424bde8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
