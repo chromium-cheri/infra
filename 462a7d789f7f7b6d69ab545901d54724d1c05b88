@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1da1dce_932e53cb",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1300299
+      },
+      "writtenOn": "2024-01-26T03:20:39Z",
+      "side": 1,
+      "message": "nit: Remove trailing spaces\n```suggestion\n\t\t\t\t// process or the file is explicitly skipped (e.g. firmware). There\u0027s little value in a native\n\t\t\t\t// symbol without a breakpad symbol, so drop the native symbol -- Googlers can read\n\t\t\t\t// g/crash-users/c/dVZKAvrQvwo/m/mxy1BQMXBQAJ for more details.\n\t\t\t\tif err :\u003d os.Remove(destFilePath); err !\u003d nil {\n```",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 0
+      },
+      "revId": "462a7d789f7f7b6d69ab545901d54724d1c05b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
