@@ -22,6 +22,30 @@
       },
       "revId": "586542752b3b773d56dddf1fabe7d1a245bc3e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af23917_20e862e3",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-26T05:58:54Z",
+      "side": 1,
+      "message": "yeah, `inputMtime` will return errDirty when it finds dirty input,\nand if errDirty, `run-reason` is \u0027dirty\u0027 and run the step.",
+      "parentUuid": "09532654_7c23f47c",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "586542752b3b773d56dddf1fabe7d1a245bc3e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
