@@ -46,6 +46,30 @@
       },
       "revId": "f82479768e5bd67fb8dd46227b8ff1ea6ab96789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a51704f_7a1231ef",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_msvc_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-26T02:26:12Z",
+      "side": 1,
+      "message": "Ah, that\u0027s why the relative path is included only in the 2nd deps?",
+      "parentUuid": "b094ecdd_2d894d72",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 31
+      },
+      "revId": "f82479768e5bd67fb8dd46227b8ff1ea6ab96789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
