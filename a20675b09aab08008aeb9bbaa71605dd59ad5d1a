@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40e0aed_1dd294de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-01-27T01:00:28Z",
+      "side": 1,
+      "message": "Oh sorry, it\u0027s actually asserting a file\u0027s contents:\n\n```py\n    try:\n      with open(os.path.join(self.dest_root, \u0027foo.cc\u0027), \u0027r\u0027) as f:\n        self.assertEqual(f.read(), \u0027new foo contents\u0027)\n    except IOError as e:\n      self.fail(e)\n```\n\nbecomes something like:\n\n```\n    dest_file \u003d self.dest_root / \u0027foo.cc\u0027\n    self.assertEqual(dest_file.read_text(), \u0027new foo contents\u0027)\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "a20675b09aab08008aeb9bbaa71605dd59ad5d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
