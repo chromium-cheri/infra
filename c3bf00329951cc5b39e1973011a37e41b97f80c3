@@ -68,6 +68,24 @@
       "parentUuid": "38927d8a_d2910e15",
       "revId": "c3bf00329951cc5b39e1973011a37e41b97f80c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b46da50_6163383f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/chameleon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-27T01:17:22Z",
+      "side": 1,
+      "message": "Ack, SGTM.",
+      "parentUuid": "6c36a89b_5b58dd3b",
+      "revId": "c3bf00329951cc5b39e1973011a37e41b97f80c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
