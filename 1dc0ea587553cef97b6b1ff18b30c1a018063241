@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416ffeec_4d3cd549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-27T01:13:26Z",
+      "side": 1,
+      "message": "SGTM % one question",
+      "revId": "1dc0ea587553cef97b6b1ff18b30c1a018063241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2546575_f79a428d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-27T01:13:26Z",
+      "side": 1,
+      "message": "Just to make sure I understand the fix, so the issue was `inventory.CommitSh)` does not exist in datastore and caused error in downstream?",
+      "revId": "1dc0ea587553cef97b6b1ff18b30c1a018063241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
