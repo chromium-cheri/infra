@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7a9d88_805cc827",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/container_types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-01-28T06:35:57Z",
+      "side": 1,
+      "message": "sgtm. Thanks for the explanation.",
+      "parentUuid": "6b48bfb3_a5f238fb",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "54c4853b6eba9997e85755905e0607ffe6cf0db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e240822b_fbb6a3ec",
