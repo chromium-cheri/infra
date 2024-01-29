@@ -262,6 +262,11 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 					Id:   &labapi.DutTopology_Id{Value: "0wgtfqin2033834d-ecghcra"},
 					Duts: []*labapi.Dut{dut},
 				},
+				SchedulingMetadata: &artifactpb.SchedulingMetadata{
+					SchedulingArgs: map[string]string{
+						"display_name": "hatch-cq/R102-14632.0.0-62834-8818718496810023809/wificell-cq/tast.wificell-cq",
+					},
+				},
 			},
 			TestRuns: []*artifactpb.TestRun{
 				{
