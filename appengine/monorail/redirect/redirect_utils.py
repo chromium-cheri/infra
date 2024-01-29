@@ -61,7 +61,13 @@ def GetNewIssueParams(params: MultiDict, project_name: str):
   if params.get('owner', type=str):
     new_issue_params['assignee'] = params.get('owner', type=str).split('@')[0]
 
-  # TODO(b/283983843): redirect when custom field settled. (components)
+  if params.get('labels', type=str):
+    lables_list = params.get('labels', type=str).split(',')
+    for label in lables_list:
+      buganizer_param = _GenerateNewIssueParamInBuganizer(project_name, label)
+      if buganizer_param:
+        new_issue_params[buganizer_param['type']] = buganizer_param['id']
+
   return urllib.parse.urlencode(new_issue_params)
 
 
@@ -137,3 +143,12 @@ def _GenerateTrackerSearchKeyValuePair(project_name, key, value):
 
   new_value = value.replace(',', '|')
   return new_key, '({})'.format(new_value)
+
+
+# ALERT: THIS IS A HACKY WAY TO GET LABELS WORK FOR CRASH TEMPLATE
+# SHOULD UPDATE AFTER MIGRATION
+def _GenerateNewIssueParamInBuganizer(project_name, label):
+  if project_name == 'chromium':
+    if label == 'User-Submitted':
+      return {'type': 'hotlistids', 'id': 5562135}
+  return None
