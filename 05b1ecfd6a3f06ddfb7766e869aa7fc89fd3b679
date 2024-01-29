@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4ec2ca_2157f6e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-29T08:37:45Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "e61159aa_e00a084b",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9074134_d6e7670f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-29T08:33:07Z",
       "side": 1,
       "message": "No explanation for these field?",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a194d5_82cb1e44",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-29T08:37:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9074134_d6e7670f",
       "range": {
         "startLine": 57,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba77da0_02d6de8e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-29T08:37:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51eadb08_abd1d6ba",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a18497e_3e010017",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-01-29T08:33:07Z",
       "side": 1,
       "message": "Why do we need to include gen step for alink/solink test?",
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafba91c_204c27b8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/out/siso/build.ninja",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-29T08:37:45Z",
+      "side": 1,
+      "message": "alink uses accumulate, which may be skipped,\nand solink requires accumulated file by alink even if alink is skipped.",
+      "parentUuid": "0a18497e_3e010017",
       "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bfc1ae_67f1a91b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/tools/clang.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-29T08:37:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2433aaa0_3e68176f",
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "295f6900_fec107cb",
@@ -117,6 +225,24 @@
       "writtenOn": "2024-01-29T08:33:07Z",
       "side": 1,
       "message": "This line can be removed?",
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0459b55a_bad51dd7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/tools/gen.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-29T08:37:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295f6900_fec107cb",
       "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
