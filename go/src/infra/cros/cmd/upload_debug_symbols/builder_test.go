@@ -970,3 +970,12 @@ func TestGenerateKernelDebugId(t *testing.T) {
 		t.Error("error: " + err.Error())
 	}
 }
+
+// TestGenerateKernelDebugId tests parsing kernel debugId.
+func TestGenerateKernelDebugIdWithVariant(t *testing.T) {
+	mockPath := "gs://chromeos-image-archive/jacuzzi64-release/R123-15762.0.0/vmlinuz.tar.xz"
+	_, err := generateKernelDebugId(mockPath)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+}
