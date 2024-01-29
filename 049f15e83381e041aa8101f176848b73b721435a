@@ -16,6 +16,74 @@
       "message": "Tested locally with luci-tree-status-dev",
       "revId": "049f15e83381e041aa8101f176848b73b721435a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99943217_e836a7c1",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-29T01:10:11Z",
+      "side": 1,
+      "message": "leftover debugging code?",
+      "revId": "049f15e83381e041aa8101f176848b73b721435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f9b152_f1325a1a",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-29T01:10:11Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right, you set status to None, then immediately check if it\u0027s None?",
+      "revId": "049f15e83381e041aa8101f176848b73b721435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d387c550_1a40ed16",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-29T01:10:11Z",
+      "side": 1,
+      "message": "nit: extra blank line",
+      "revId": "049f15e83381e041aa8101f176848b73b721435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1161e551_0d31d744",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-01-29T01:10:11Z",
+      "side": 1,
+      "message": "more concise: if out_format in [\u0027csv\u0027, \u0027json\u0027]:",
+      "revId": "049f15e83381e041aa8101f176848b73b721435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
