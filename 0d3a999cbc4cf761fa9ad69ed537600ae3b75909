@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07481162_89096637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-29T21:21:14Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "0d3a999cbc4cf761fa9ad69ed537600ae3b75909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5577f38d_2166702c",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-29T21:21:14Z",
+      "side": 1,
+      "message": "The reason the CC env var can\u0027t be set though this existing mechanism is because it needs to know the absolute toolsRoot directory (and can\u0027t be relative), is that right?\n\nIf it turns out we run into this more often with other env vars, a more scaleable way might be for us to have e.g. any instances of `$GOLANGBUILD_TOOLS_ROOT` be replaced with output of `toolsRoot(ctx)` in env var values.\n\nIf we only need this for CC and not much more, having a dedicated property is fine.",
+      "range": {
+        "startLine": 211,
+        "startChar": 10,
+        "endLine": 211,
+        "endChar": 22
+      },
+      "revId": "0d3a999cbc4cf761fa9ad69ed537600ae3b75909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1849c25_0c217afd",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-29T21:21:14Z",
+      "side": 1,
+      "message": "A C compiler (and \"CC\" env var) is among the few things that might need this? Else it\u0027ll be another similar property, or making this a map, or the env substitution I mentioned above. But it seems fine to take this simple step first.",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "0d3a999cbc4cf761fa9ad69ed537600ae3b75909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
