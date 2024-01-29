@@ -40,6 +40,7 @@ type HwTestStateKeeper struct {
 	TestQueue      *list.List
 	PostTestQueue  *list.List
 	PublishQueue   *list.List
+	GenericQueue   *list.List
 
 	// Dictionaries
 	Injectables        *common.InjectableStorage
