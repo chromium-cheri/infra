@@ -912,14 +912,14 @@ func debugIdFromBuildId(id string) (string, error) {
 	return s[6:8] + s[4:6] + s[2:4] + s[0:2] + s[10:12] + s[8:10] + s[14:16] + s[12:14] + s[16:], nil
 }
 
-// generateKernelDebugId will take a file path and generate debugId containing board and version info.
-func generateKernelDebugId(filepath string) (string, error) {
-	kernelApiFormat := regexp.MustCompile(`(?P<platform>[a-z\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
-	if !kernelApiFormat.MatchString(filepath) {
+// generateKernelDebugID will take a file path and generate debugId containing board and version info.
+func generateKernelDebugID(filepath string) (string, error) {
+	kernelAPIFormat := regexp.MustCompile(`(?P<platform>[a-z0-9\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
+	if !kernelAPIFormat.MatchString(filepath) {
 		return "", fmt.Errorf("Invalid filepath %s", filepath)
 	}
-	submatch := kernelApiFormat.FindStringSubmatch(filepath)
-	return submatch[kernelApiFormat.SubexpIndex("platform")] + "-" + submatch[kernelApiFormat.SubexpIndex("release")], nil
+	submatch := kernelAPIFormat.FindStringSubmatch(filepath)
+	return submatch[kernelAPIFormat.SubexpIndex("platform")] + "-" + submatch[kernelAPIFormat.SubexpIndex("release")], nil
 }
 
 // generateConfigs will take a list of strings with containing the paths to the
@@ -1383,7 +1383,7 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 			return 1
 		}
 
-		debugId, err := generateKernelDebugId(b.gsPath)
+		debugId, err := generateKernelDebugID(b.gsPath)
 		if err != nil {
 			LogErr(&crash, err.Error())
 			return 1

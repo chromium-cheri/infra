@@ -962,10 +962,20 @@ func TestCleanErrorMessage(t *testing.T) {
 	}
 }
 
-// TestGenerateKernelDebugId tests parsing kernel debugId.
-func TestGenerateKernelDebugId(t *testing.T) {
+// TestGenerateKernelDebugID tests parsing kernel debugId.
+func TestGenerateKernelDebugID(t *testing.T) {
 	mockPath := "gs://chromeos-image-archive/brya-release/R117-15544.0.0/vmlinuz.tar.xz"
-	_, err := generateKernelDebugId(mockPath)
+	_, err := generateKernelDebugID(mockPath)
+	if err != nil {
+		t.Error("error: " + err.Error())
+	}
+}
+
+// TestGenerateKernelDebugIDWithVariant tests parsing kernel debugId for a
+// variant which includes digits in the build target.
+func TestGenerateKernelDebugIDWithVariant(t *testing.T) {
+	mockPath := "gs://chromeos-image-archive/jacuzzi64-release/R123-15762.0.0/vmlinuz.tar.xz"
+	_, err := generateKernelDebugID(mockPath)
 	if err != nil {
 		t.Error("error: " + err.Error())
 	}
