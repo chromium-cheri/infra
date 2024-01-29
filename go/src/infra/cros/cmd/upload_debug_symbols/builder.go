@@ -914,7 +914,7 @@ func debugIdFromBuildId(id string) (string, error) {
 
 // generateKernelDebugId will take a file path and generate debugId containing board and version info.
 func generateKernelDebugId(filepath string) (string, error) {
-	kernelApiFormat := regexp.MustCompile(`(?P<platform>[a-z\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
+	kernelApiFormat := regexp.MustCompile(`(?P<platform>[a-z0-9\-]+)-release/(?P<release>R[0-9\-.]+)/vmlinuz.tar.xz`)
 	if !kernelApiFormat.MatchString(filepath) {
 		return "", fmt.Errorf("Invalid filepath %s", filepath)
 	}
