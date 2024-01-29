@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2d28ab_5baf6f05",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "Should call this `initialExpandRowIds` to imply that these rows are only expanded on the first render",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d268119_12a894c6",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "Does this still need to be there?",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d601cc81_e12cb956",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "Would consider writing it like this:\n```\nexport interface RenderedCell {\n  value: string | JSX.Element\n  colSpan?: number,\n  sxProps?: SxProps\u003cTheme\u003e,\n}\n```",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada0739b_d0bd1c5d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "This will pass down expandedRowIds once, and then clear it after the initial render.\n```\nconst [expandedRowIds, setExpandedRowIds] \u003d useState(initialExpandedRowIds);\nconst el \u003d (\n  \u003cPaper\u003e\n    ...\n  \u003c/Paper\u003e\n);\nsetExpandedRowIds([]);\nreturn el\n```\nMight need:\n```\nif (rows.length \u003e 0 \u0026\u0026 expandedRowIds.length \u003e 0) {\n  setExpandedRowIds([]);\n}\n```\nsince DataTable might re-render a bunch of times without data.",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ca58a1_ebe305b8",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.test.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "Need a test here or in DataTable for the expandRowIds stuff",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6ed90b_75538068",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "Small nit. If it\u0027s a string array, it should be called `expandRowIds`",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22925285_845d3351",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed. Should be able to just do:\n```\nconst [isOpen, setIsOpen] \u003d useState(props.expandRowId.includes(row.id));\n```",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab8c1cf_4d9b84ce",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "This goes away",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dec8997_9fd0529f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "All of this goes away",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617de0e0_c31792e1",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-01-29T19:29:33Z",
+      "side": 1,
+      "message": "Don\u0027t need the additionalContents line",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
