@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f02f341a_80b9a02f",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-29T21:22:36Z",
+      "side": 1,
+      "message": "that\u0027s correct, and I came to the same conclusion. I figure we can start with a dedicated property and see what happens.",
+      "parentUuid": "5577f38d_2166702c",
+      "range": {
+        "startLine": 211,
+        "startChar": 10,
+        "endLine": 211,
+        "endChar": 22
+      },
+      "revId": "0d3a999cbc4cf761fa9ad69ed537600ae3b75909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e1849c25_0c217afd",
         "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-29T21:21:14Z",
       "side": 1,
       "message": "A C compiler (and \"CC\" env var) is among the few things that might need this? Else it\u0027ll be another similar property, or making this a map, or the env substitution I mentioned above. But it seems fine to take this simple step first.",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "0d3a999cbc4cf761fa9ad69ed537600ae3b75909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a7010f_b0d7e793",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-29T21:22:36Z",
+      "side": 1,
+      "message": "I agree. I think the moment we need another thing we can replace this property with something more general.",
+      "parentUuid": "e1849c25_0c217afd",
       "range": {
         "startLine": 104,
         "startChar": 24,
