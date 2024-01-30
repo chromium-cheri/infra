@@ -22,7 +22,15 @@ LINUX_EXTRAS=
 if [ "$(uname -s)" == "Linux" ]; then
       LINUX_EXTRAS=cloud-spanner-emulator
 fi
-./google-cloud-sdk/bin/gcloud components install -q \
+
+# gcloud's shell script may not support Windows with mingw properly. Use the
+# cmd script instead.
+GCLOUD_BIN=./google-cloud-sdk/bin/gcloud
+if [[ $_3PP_PLATFORM =~ windows-.*  ]]; then
+      GCLOUD_BIN="$GCLOUD_BIN".cmd
+fi
+
+"$GCLOUD_BIN" components install -q \
     alpha \
     beta \
     app-engine-go \
