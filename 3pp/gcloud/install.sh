@@ -22,7 +22,13 @@ LINUX_EXTRAS=
 if [ "$(uname -s)" == "Linux" ]; then
       LINUX_EXTRAS=cloud-spanner-emulator
 fi
-./google-cloud-sdk/bin/gcloud components install -q \
+
+GCLOUD_BIN=./google-cloud-sdk/bin/gcloud
+if [[ $_3PP_PLATFORM =~ windows-.*  ]]; then
+      GCLOUD_BIN="$GCLOUD_BIN".cmd
+fi
+
+"$GCLOUD_BIN" components install -q \
     alpha \
     beta \
     app-engine-go \
