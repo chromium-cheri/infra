@@ -39,6 +39,30 @@
       },
       "revId": "51201dfdafed657be2d89555f5aa87ccf6784697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56afa5b_93f8c90a",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-01-30T16:34:16Z",
+      "side": 1,
+      "message": "ah yes! that is indeed intentional. I\u0027m gonna update the docs today as well. there\u0027s no reason for it to deviate from the rest of our tooling, which just uses \"version.\"",
+      "parentUuid": "f2d20b73_f50de108",
+      "range": {
+        "startLine": 76,
+        "startChar": 37,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "51201dfdafed657be2d89555f5aa87ccf6784697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
