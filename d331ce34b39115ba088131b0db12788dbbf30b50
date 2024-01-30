@@ -16,6 +16,24 @@
       "message": "Why not use relative path for this symlink?",
       "revId": "d331ce34b39115ba088131b0db12788dbbf30b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa85c2e_450fbf49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-30T05:56:14Z",
+      "side": 1,
+      "message": "don\u0027t know.\nit would be nice it can handle abs path as well as relative path here.",
+      "parentUuid": "57e7d548_ac77f0d3",
+      "revId": "d331ce34b39115ba088131b0db12788dbbf30b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
