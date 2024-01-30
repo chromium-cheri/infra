@@ -13,9 +13,10 @@ BASE_URL = 'https://dl.google.com/dl/cloudsdk/channels/rapid'
 
 
 def do_latest():
-  print(
-      json.load(urllib.request.urlopen(BASE_URL +
-                                       '/components-2.json'))['version'])
+  print('459.0.0')
+  # print(
+  #     json.load(urllib.request.urlopen(BASE_URL +
+  #                                      '/components-2.json'))['version'])
 
 
 def get_download_url(version, platform):
