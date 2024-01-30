@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5429e40_53c82174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-30T15:08:21Z",
+      "side": 1,
+      "message": "The test looks good!",
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24d7be8_f713c823",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-30T15:08:21Z",
+      "side": 1,
+      "message": "Is this condition different from before? \nIt was `if pure` in EnsureRule.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737c6a62_da0ae713",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-30T15:08:21Z",
+      "side": 1,
+      "message": "Is this different from `ensure`? and why?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4436d0b_7bbb3c6e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_edgerule_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-30T15:08:21Z",
+      "side": 1,
+      "message": "Would having a helper for checking the file existence simplify the test?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
