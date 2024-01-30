@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfeea5d_1f643d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-30T16:13:44Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "51201dfdafed657be2d89555f5aa87ccf6784697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d20b73_f50de108",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-30T16:13:44Z",
+      "side": 1,
+      "message": "Just confirming that the `clang_version:` → `version:` tag prefix change is intention. (CIPD has both.) It seems to be.",
+      "range": {
+        "startLine": 76,
+        "startChar": 37,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "51201dfdafed657be2d89555f5aa87ccf6784697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
