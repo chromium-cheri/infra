@@ -22,6 +22,30 @@
       },
       "revId": "7dcb179138b86f17bfe90ccb43ff0d49bcd7fbf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86af5f8_f84cd538",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-30T07:22:29Z",
+      "side": 1,
+      "message": "func would be better for control flow of return here, I think.\n\notherwise, it would be complicated nested if-statements, or\nwant to factor out function, rather than capturing local variables by closure.",
+      "parentUuid": "431290ab_39a9b508",
+      "range": {
+        "startLine": 1360,
+        "startChar": 2,
+        "endLine": 1360,
+        "endChar": 22
+      },
+      "revId": "7dcb179138b86f17bfe90ccb43ff0d49bcd7fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
