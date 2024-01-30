@@ -52,6 +52,24 @@
       "parentUuid": "9fa85c2e_450fbf49",
       "revId": "d331ce34b39115ba088131b0db12788dbbf30b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fcd528_b8b28772",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-30T06:43:39Z",
+      "side": 1,
+      "message": "why is it better to use relative path here?\nabs path would be easier to tell where is actual directory is the symlink pointing to.",
+      "parentUuid": "e955e180_e8f30ac3",
+      "revId": "d331ce34b39115ba088131b0db12788dbbf30b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
