@@ -70,6 +70,24 @@
       "parentUuid": "e955e180_e8f30ac3",
       "revId": "d331ce34b39115ba088131b0db12788dbbf30b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823b33e7_f356729a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-01-30T07:37:09Z",
+      "side": 1,
+      "message": "I think we should use absolute paths for symlinks if we target a file outside the workspace, and relative paths if it\u0027s inside the workspace.\n\nFor example, if we were to create a symlink `/home/philwo/chromium/src/out/Debug/bash` that should point to `/usr/bin/bash`, it doesn\u0027t make sense to write it as `../../../../../../usr/bin/bash`, right?",
+      "parentUuid": "66fcd528_b8b28772",
+      "revId": "d331ce34b39115ba088131b0db12788dbbf30b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
