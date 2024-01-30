@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc72fb6d_51e34ae3",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-30T03:13:54Z",
+      "side": 1,
+      "message": "Is this the same logic with `\u0027\"\u0027`? Would `case \u0027\"\"\u0027, \u0027\\\u0027\u0027:`work?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "f7d81385b8019eb83ec5124317a243d0b3a43781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
