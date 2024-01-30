@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12501fa3_0d0f6966",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-30T23:21:53Z",
+      "side": 1,
+      "message": "nit: probably easy to write as single request condition\n```suggestion\n\tif c.GetModemInfo().GetImei() !\u003d \"\" {\n```\n\nI think correct logic can fail if Modem info is nil as it will return nil, is it expected?",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 58
+      },
+      "revId": "2d42071db2798b9b74b9fff684b4489249e4cf66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
