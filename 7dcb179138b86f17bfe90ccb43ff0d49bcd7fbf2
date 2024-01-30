@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431290ab_39a9b508",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-01-30T07:08:31Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I still don\u0027t understand why we use a `func()` block here and call it immediately, instead of just having the same code without the `func()` block?\n\nIt\u0027s possible that I\u0027m missing something or that I don\u0027t know about some best practice or style guide recommendation...",
+      "range": {
+        "startLine": 1360,
+        "startChar": 2,
+        "endLine": 1360,
+        "endChar": 22
+      },
+      "revId": "7dcb179138b86f17bfe90ccb43ff0d49bcd7fbf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
