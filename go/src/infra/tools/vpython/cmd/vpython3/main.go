@@ -45,7 +45,7 @@ func Main(ctx context.Context) error {
 	rt := GetPythonRuntime(DefaultPythonVersion)
 	app := &application.Application{
 		PruneThreshold:    7 * 24 * time.Hour, // One week.
-		MaxPrunesPerSweep: 3,
+		MaxPrunesPerSweep: 10,
 
 		DefaultSpecPattern: ".vpython3",
 
