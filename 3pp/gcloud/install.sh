@@ -22,6 +22,12 @@ LINUX_EXTRAS=
 if [ "$(uname -s)" == "Linux" ]; then
       LINUX_EXTRAS=cloud-spanner-emulator
 fi
+
+cat ./google-cloud-sdk/lib/gcloud.py
+echo '======================================================================='
+sed -i -e '30,38d' ./google-cloud-sdk/lib/gcloud.py
+cat ./google-cloud-sdk/lib/gcloud.py
+
 ./google-cloud-sdk/bin/gcloud components install -q \
     alpha \
     beta \
