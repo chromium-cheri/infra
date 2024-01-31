@@ -16,6 +16,24 @@
       "message": "Actually it is not strictly necessary to update the call sites that already catch ValueError, as binascii.Error is a subclass of this (though the inheritance is not part of the binascii documentation)\n\nWould you guys prefer to add binascii.Error explicitly for these, or leave them as-is?",
       "revId": "f3a8cde7c1ea485066cd76667b6e6196ccf22441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908868f7_adee1fde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-01-31T05:00:59Z",
+      "side": 1,
+      "message": "No strong preference. Better to be explicit, I suppose.",
+      "parentUuid": "b1f3847d_3f8fedf2",
+      "revId": "f3a8cde7c1ea485066cd76667b6e6196ccf22441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
