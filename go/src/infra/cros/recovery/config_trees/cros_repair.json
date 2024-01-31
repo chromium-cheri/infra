@@ -15676,6 +15676,17 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
+                  "name": "Servo is not C2D2 in dual mode",
+                  "exec_name": "is_dual_setup_c2d2",
+                  "docs": [
+                    "Checks if the servo has both C2D2 and CCD. This configuration doesn't support gsc_reset. b/319465194"
+                  ],
+                  "exec_args": [
+                    "reverse:true"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
                   "name": "Has gsc_reset control",
                   "exec_name": "servod_has",
                   "docs": [

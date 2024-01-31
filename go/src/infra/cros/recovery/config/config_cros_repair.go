@@ -2783,6 +2783,15 @@ func crosRepairActions() map[string]*Action {
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
+		"Servo is not C2D2 in dual mode": {
+			Docs: []string{
+				"Checks if the servo has both C2D2 and CCD. This configuration doesn't support gsc_reset. b/319465194",
+			},
+			ExecName: "is_dual_setup_c2d2",
+			ExecExtraArgs: []string{
+				"reverse:true",
+			},
+		},
 		"Pulse GSC_RST_L with servo and wait for SSH": {
 			Docs: []string{
 				"This repair action call `gsc_reset:on sleep:1 gsc_reset:off` by servo.",
@@ -2791,6 +2800,7 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Is servod running",
 				"servo_has_debug_header",
+				"Servo is not C2D2 in dual mode",
 				"Has gsc_reset control",
 			},
 			Dependencies: []string{

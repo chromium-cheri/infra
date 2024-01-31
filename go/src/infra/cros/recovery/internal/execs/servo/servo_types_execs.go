@@ -159,6 +159,30 @@ func servoVerifyDualSetupExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// servoVerifyDualSetupC2D2Exec verifies whether the servo has both dual setup and C2D2.
+// There are some commands that don't work in this setup. b/319465194
+func servoVerifyDualSetupC2D2Exec(ctx context.Context, info *execs.ExecInfo) error {
+	args := info.GetActionArgs(ctx)
+	reverse := args.AsBool(ctx, "reverse", false)
+	sType, err := WrappedServoType(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "servo verify dual setup w/ C2D2").Err()
+	}
+	if sType.IsC2D2() && sType.IsDualSetup() {
+		if reverse {
+			return errors.Reason("servo verify dual setup w/ C2D2: servo type is dual setup w/ C2D2").Err()
+		} else {
+			log.Debugf(ctx, "Servo Verify: servo type is dual setup w/ C2D2!")
+			return nil
+		}
+	}
+	if reverse {
+		log.Debugf(ctx, "Servo Verify: servo type is not dual setup w/ C2D2!")
+		return nil
+	}
+	return errors.Reason("servo verify servo micro: servo type %q is not dual setup w/ C2D2", sType).Err()
+}
+
 // servoVerifyServoCCDExec verifies whether the servo attached to
 // the servo host is of type servo ccd.
 func servoVerifyServoCCDExec(ctx context.Context, info *execs.ExecInfo) error {
@@ -310,4 +334,5 @@ func init() {
 	execs.Register("servo_main_device_is_ccd", mainDeviceIsCCDExec)
 	execs.Register("servo_type_regex_match", servoTypeRegexMatchExec)
 	execs.Register("servo_has_debug_header", servoHasDebugHeaderExec)
+	execs.Register("is_dual_setup_c2d2", servoVerifyDualSetupC2D2Exec)
 }
