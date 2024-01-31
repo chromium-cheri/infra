@@ -70,6 +70,30 @@
       },
       "revId": "7d466d9b169a049db8c8e390aa1c310e8d08a33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7ab1b5_91d058f1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-01-31T21:42:56Z",
+      "side": 1,
+      "message": "If you want to use the AP uart or to flash AP Bios over servo, then you need CCD. If you want to do power delivery testing on port 1, then you don\u0027t need CCD, and I have a number of DUTs set up that way. But it\u0027s fine, we don\u0027t need to do the gsc_reset on those devices either.",
+      "parentUuid": "9d6336ed_bb04ebed",
+      "range": {
+        "startLine": 337,
+        "startChar": 17,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "7d466d9b169a049db8c8e390aa1c310e8d08a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
