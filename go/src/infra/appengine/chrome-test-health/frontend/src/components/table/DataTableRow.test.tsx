@@ -11,14 +11,14 @@ const columns: Column[] = [
     name: 'Test',
     align: 'left',
     renderer: (_: Column, _row: Row<any>) => {
-      return '';
+      return { value: '' };
     },
   },
   {
     name: 'Test2',
     align: 'left',
     renderer: (_: Column, _row: Row<any>) => {
-      return '';
+      return { value: '' };
     },
   },
 ];
@@ -129,5 +129,35 @@ describe('when rendering the DataTableRow', () => {
       fireEvent.click(screen.getByTestId('clickButton-testId'));
     });
     expect(screen.getByTestId('footerTestId')).toBeInTheDocument();
+  });
+  it('should render cellControls', async () => {
+    const columns: Column[] = [
+      {
+        name: 'Test',
+        align: 'left',
+        renderer: (_: Column, _row: Row<any>) => {
+          return { value: 'name', colSpan: 2, addValues: <div key ="1" data-testid="cellControlsTestId">Test</div> };
+        },
+      },
+    ];
+    const test: Row<any> = {
+      id: 'testId',
+      isExpandable: true,
+      rows: [
+        {
+          id: 'v1',
+          isExpandable: false,
+          rows: [],
+        },
+      ],
+    };
+    render(
+        <table>
+          <tbody>
+            <DataTableRow row={test} depth={0} columns={columns}/>
+          </tbody>
+        </table>,
+    );
+    expect(screen.getByTestId('cellControlsTestId')).toBeInTheDocument();
   });
 });
