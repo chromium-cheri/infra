@@ -256,6 +256,7 @@ def tpp_tryjob(builder):
 tpp_tryjob("infra-internal:try/3pp linux-amd64")
 tpp_tryjob("infra-internal:try/3pp linux-arm64")
 tpp_tryjob("infra-internal:try/3pp linux-armv6l")
+tpp_tryjob("infra-internal:try/3pp linux-riscv64")
 tpp_tryjob("infra-internal:try/3pp mac-amd64")
 tpp_tryjob("infra-internal:try/3pp mac-arm64")
 tpp_tryjob("infra-internal:try/3pp windows-386")
