@@ -22,6 +22,30 @@
       },
       "revId": "2d42071db2798b9b74b9fff684b4489249e4cf66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c44d5fc_f470bcdd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-01-31T00:18:33Z",
+      "side": 1,
+      "message": "Done.\n\nYes it\u0027s expected, if ModemInfo is nil then we should still pass since IMEI is empty.",
+      "parentUuid": "12501fa3_0d0f6966",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 58
+      },
+      "revId": "2d42071db2798b9b74b9fff684b4489249e4cf66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
