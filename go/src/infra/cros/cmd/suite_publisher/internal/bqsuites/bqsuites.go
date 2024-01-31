@@ -24,8 +24,15 @@ type BuildInfo struct {
 // PublishInfo is the information needed to publish a Suite or SuiteSet
 // to BigQuery.
 type PublishInfo struct {
-	Suite   suite.CentralizedSuite
-	Version BuildInfo
+	Suite suite.CentralizedSuite
+	Build BuildInfo
+}
+
+type SuiteClosure struct {
+	ID    string
+	Child string
+	Depth int
+	Build BuildInfo
 }
 
 // PublishSuite publishes a suite to BigQuery using the provided inserter.
@@ -39,7 +46,7 @@ func (p *PublishInfo) Save() (map[string]bigquery.Value, string, error) {
 	ret := map[string]bigquery.Value{
 		"id": p.Suite.ID(),
 	}
-	if err := saveVersion(&p.Version, ret); err != nil {
+	if err := saveBuildInfo(&p.Build, ret); err != nil {
 		return nil, "", err
 	}
 	if err := saveMetadata(p.Suite.Metadata(), ret); err != nil {
@@ -56,6 +63,27 @@ func (p *PublishInfo) Save() (map[string]bigquery.Value, string, error) {
 	return ret, dedupeID, nil
 }
 
+// PublishSuiteClosures publishes a list of SuiteClosures to BigQuery
+// using the provided inserter, these are used for quicker lookups of relation
+// info between suites and suite sets.
+func PublishSuiteClosures(ctx context.Context, inserter *bigquery.Inserter, closures []*SuiteClosure) error {
+	return inserter.Put(ctx, closures)
+}
+
+// Save implements the ValueSaver interface so that write operations can write
+// from a SuiteClosure struct to the database.
+func (p *SuiteClosure) Save() (map[string]bigquery.Value, string, error) {
+	ret := map[string]bigquery.Value{
+		"id":    p.ID,
+		"child": p.Child,
+		"depth": p.Depth,
+	}
+	if err := saveBuildInfo(&p.Build, ret); err != nil {
+		return nil, "", err
+	}
+	return ret, "", nil
+}
+
 func saveMetadata(metadata *suite.Metadata, v map[string]bigquery.Value) error {
 	if metadata == nil {
 		return fmt.Errorf("expected non-nil metadata")
@@ -66,12 +94,12 @@ func saveMetadata(metadata *suite.Metadata, v map[string]bigquery.Value) error {
 	return nil
 }
 
-func saveVersion(version *BuildInfo, v map[string]bigquery.Value) error {
-	if version == nil {
-		return fmt.Errorf("expected non-nil version")
+func saveBuildInfo(build *BuildInfo, v map[string]bigquery.Value) error {
+	if build == nil {
+		return fmt.Errorf("expected non-nil Build")
 	}
-	v["cros_milestone"] = version.CrosMilestone
-	v["cros_version"] = version.CrosVersion
-	v["build_target"] = version.BuildTarget
+	v["cros_milestone"] = build.CrosMilestone
+	v["cros_version"] = build.CrosVersion
+	v["build_target"] = build.BuildTarget
 	return nil
 }

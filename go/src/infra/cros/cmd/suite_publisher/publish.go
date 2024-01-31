@@ -17,12 +17,14 @@ import (
 
 	"infra/cros/cmd/suite_publisher/internal/bqsuites"
 	"infra/cros/cmd/suite_publisher/internal/parse"
+	"infra/cros/cmd/suite_publisher/internal/suite"
 )
 
 const (
-	defaultProject = "cros-test-analytics"
-	defaultDataset = "testmetadata"
-	defaultTable   = "centralized_suites"
+	defaultProject      = "cros-test-analytics"
+	defaultDataset      = "testmetadata"
+	defaultTable        = "centralized_suites"
+	defaultClosureTable = "centralized_suite_closures"
 )
 
 type suitePublisher struct {
@@ -143,12 +145,13 @@ func (s *suitePublisher) publishSuites(ctx context.Context, bqClient *bigquery.C
 	}
 
 	inserter := bqClient.Dataset(s.dataset).Table(defaultTable).Inserter()
+	closureInserter := bqClient.Dataset(s.dataset).Table(defaultClosureTable).Inserter()
 
 	for _, suite := range suites {
 		LogOut("Publishing %s:%s\n", suite.Type(), suite.ID())
 		p := &bqsuites.PublishInfo{
 			Suite: suite,
-			Version: bqsuites.BuildInfo{
+			Build: bqsuites.BuildInfo{
 				BuildTarget:   s.buildTarget,
 				CrosMilestone: s.milestone,
 				CrosVersion:   s.version,
@@ -157,7 +160,51 @@ func (s *suitePublisher) publishSuites(ctx context.Context, bqClient *bigquery.C
 		if err := bqsuites.PublishSuite(ctx, inserter, p); err != nil {
 			return err
 		}
+		closures := closures(suites, suite.ID(), p.Build)
+		if err := bqsuites.PublishSuiteClosures(ctx, closureInserter, closures); err != nil {
+			return err
+		}
 	}
 
 	return nil
+}
+
+func closures(suites map[string]suite.CentralizedSuite, id string, build bqsuites.BuildInfo) []*bqsuites.SuiteClosure {
+	var closures []*bqsuites.SuiteClosure
+	s := suites[id]
+	closures = append(closures, &bqsuites.SuiteClosure{
+		ID:    s.ID(),
+		Child: s.ID(),
+		Build: build,
+		Depth: 0,
+	})
+	depth := 1
+	if s.Type() == suite.SuiteSetType {
+		closures = appendSuiteSetClosures(closures, suites, s.ID(), s.ID(), build, depth)
+	}
+	return closures
+}
+
+func appendSuiteSetClosures(closures []*bqsuites.SuiteClosure, suites map[string]suite.CentralizedSuite, parent, suiteSetID string, build bqsuites.BuildInfo, depth int) []*bqsuites.SuiteClosure {
+	s := suites[suiteSetID]
+	for _, suiteID := range s.Suites() {
+		closures = append(closures, &bqsuites.SuiteClosure{
+			ID:    parent,
+			Child: suiteID,
+			Build: build,
+			Depth: depth,
+		})
+	}
+	for _, suiteSetID := range s.SuiteSets() {
+		closures = append(closures, &bqsuites.SuiteClosure{
+			ID:    parent,
+			Child: suiteSetID,
+			Build: build,
+			Depth: depth,
+		})
+	}
+	for _, suiteSetID := range s.SuiteSets() {
+		closures = appendSuiteSetClosures(closures, suites, parent, suiteSetID, build, depth+1)
+	}
+	return closures
 }
