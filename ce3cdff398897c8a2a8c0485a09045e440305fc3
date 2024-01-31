@@ -16,6 +16,24 @@
       "message": "It\u0027s a bit tangential to this change, but I\u0027m not sure I follow why we would return success in this case?",
       "revId": "ce3cdff398897c8a2a8c0485a09045e440305fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a160a00_ae292c98",
+        "filename": "build/tests/vpython.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-01-31T23:07:28Z",
+      "side": 1,
+      "message": "We don\u0027t allow `vpython3` with `python_version: \"2.7\"` (vpython cipd package include both `vpython3` and `vpython`) so `CalledProcessError` is expected: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1385589",
+      "parentUuid": "bedcf6c5_2ed7cd46",
+      "revId": "ce3cdff398897c8a2a8c0485a09045e440305fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
