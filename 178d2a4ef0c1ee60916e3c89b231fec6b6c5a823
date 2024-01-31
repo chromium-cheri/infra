@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e01a7d1_0b7efda7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-31T23:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a521709_748c30de",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 37
+      },
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd7d0ab_b17cd588",
@@ -66,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c80b3c9_a098f3af",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_external.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-31T23:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd7d0ab_b17cd588",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab58decc_a823c2a9",
@@ -80,6 +128,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/components/cros/storage` to fix this.\n\nPlease fix.",
       "parentUuid": "4061d569_4cbfeeb7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba69378_980e35ff",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_external.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-31T23:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab58decc_a823c2a9",
       "range": {
         "startLine": 13,
         "startChar": 0,
