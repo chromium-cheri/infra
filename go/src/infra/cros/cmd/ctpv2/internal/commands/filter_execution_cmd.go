@@ -17,6 +17,8 @@ import (
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
 	ctpv2_data "infra/cros/cmd/ctpv2/data"
+
+	"go.chromium.org/luci/common/logging"
 )
 
 // FilterExecutionCmd represents test execution cmd.
@@ -80,6 +82,7 @@ func (cmd *FilterExecutionCmd) extractDepsFromFilterStateKeeper(
 
 	cmd.ContainerInfo = sk.ContainerInfoQueue.Remove(sk.ContainerInfoQueue.Front()).(*ctpv2_data.ContainerInfo)
 	if cmd.ContainerInfo.ServiceEndpoint == nil {
+		logging.Infof(ctx, "container info found: %s", cmd.ContainerInfo)
 		return fmt.Errorf("cmd %q missing dependency: ServiceEndpoint", cmd.GetCommandType())
 	}
 
