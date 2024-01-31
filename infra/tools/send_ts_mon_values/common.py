@@ -14,6 +14,9 @@ import textwrap
 
 import six
 
+if six.PY3:  # pragma: no cover
+  import binascii
+
 from infra_libs import ts_mon
 import infra_libs.logs
 
@@ -125,9 +128,10 @@ def json_to_metric_data(json_str):
     MetricData or None: parsed metric if JSON is valid, otherwise None.
   """
   if not json_str.startswith('{'):
+    padding_exception = binascii.Error if six.PY3 else TypeError
     try:
       json_str = base64.b64decode(json_str)
-    except TypeError:  # Wrong padding in base64 string. Oh well.
+    except padding_exception:  # Wrong padding in base64 string. Oh well.
       pass
 
   try:
