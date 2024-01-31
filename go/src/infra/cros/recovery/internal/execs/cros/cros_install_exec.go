@@ -62,7 +62,8 @@ func devModeBootFromServoUSBDriveExec(ctx context.Context, info *execs.ExecInfo)
 func runChromeosInstallCommandWhenBootFromUSBDriveExec(ctx context.Context, info *execs.ExecInfo) error {
 	run := info.DefaultRunner()
 	actionArgs := info.GetActionArgs(ctx)
-	err := cros.RunInstallOSCommand(ctx, info.GetExecTimeout(), run)
+	destinationDevice := actionArgs.AsString(ctx, "destination_device", "")
+	err := cros.RunInstallOSCommand(ctx, info.GetExecTimeout(), run, destinationDevice)
 	if issueReason := cros.StorageIssuesExist(ctx, err); issueReason.NotEmpty() {
 		if actionArgs.AsBool(ctx, "run_storage_checks", true) {
 			info.GetDut().State = dutstate.NeedsReplacement
@@ -133,7 +134,11 @@ func installFromUSBDriveInRecoveryModeExec(ctx context.Context, info *execs.Exec
 		}
 		if am.AsBool(ctx, "run_os_install", false) {
 			installTimeout := am.AsDuration(ctx, "install_timeout", 600, time.Second)
-			if err := cros.RunInstallOSCommand(ctx, installTimeout, dutRun); err != nil {
+			destinationDevice := am.AsString(ctx, "destination_device", "")
+			if am.AsBool(ctx, "detect_destination_device", false) {
+				destinationDevice = storage.DetectInternalStorage(ctx, dutRun)
+			}
+			if err := cros.RunInstallOSCommand(ctx, installTimeout, dutRun, destinationDevice); err != nil {
 				finishedOSInstall = "failed"
 				log.Debugf(ctx, "Install from usb drive fail: %s", err)
 				checkStorage := am.AsBool(ctx, "run_storage_checks", true)

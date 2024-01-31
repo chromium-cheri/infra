@@ -106,9 +106,14 @@ func BootFromServoUSBDriveInDevMode(ctx context.Context, waitBootTimeout, waitBo
 }
 
 // RunInstallOSCommand run chromeos-install command on the host.
-func RunInstallOSCommand(ctx context.Context, timeout time.Duration, run components.Runner) error {
+func RunInstallOSCommand(ctx context.Context, timeout time.Duration, run components.Runner, destinationDevice string) error {
 	startTime := time.Now()
-	out, err := run(ctx, timeout, "chromeos-install", "--yes")
+	args := []string{"--yes"}
+	if destinationDevice != "" {
+		log.Infof(ctx, "Received %q as destination device!", destinationDevice)
+		args = append(args, "--dst", destinationDevice)
+	}
+	out, err := run(ctx, timeout, "chromeos-install", args...)
 	execTime := time.Since(startTime)
 	log.Debugf(ctx, "Execution time: %s", execTime.Seconds())
 	log.Debugf(ctx, "Install OS:\n%s", out)
