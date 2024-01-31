@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc1146b_b13b6d72",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T02:02:34Z",
+      "side": 1,
+      "message": "it will delete edgeRule if not pure.",
+      "parentUuid": "f24d7be8_f713c823",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "737c6a62_da0ae713",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cb07ad_9227ee90",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T02:02:34Z",
+      "side": 1,
+      "message": "it is called per stepdef, \nbut ensure will be called per output.",
+      "parentUuid": "737c6a62_da0ae713",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4436d0b_7bbb3c6e",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-30T15:08:21Z",
       "side": 1,
       "message": "Would having a helper for checking the file existence simplify the test?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c991391_00a9ca96",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_edgerule_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T02:02:34Z",
+      "side": 1,
+      "message": "LookupFileNode is the helper?\n\nand there are slight difference in each LookupFileNode check\n(some need preserve fn, some want to add log, etc)",
+      "parentUuid": "b4436d0b_7bbb3c6e",
       "range": {
         "startLine": 53,
         "startChar": 0,
