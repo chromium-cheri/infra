@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e139f4bf_d98b7ba6",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-31T05:24:53Z",
+      "side": 1,
+      "message": "Ah, I see!\n\nCan you leave a comment why it\u0027s deleted when it\u0027s not pure?",
+      "parentUuid": "4cc1146b_b13b6d72",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "737c6a62_da0ae713",
         "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
         "patchSetId": 6
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "it is called per stepdef, \nbut ensure will be called per output.",
       "parentUuid": "737c6a62_da0ae713",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deda4805_d78dff8a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-01-31T05:24:53Z",
+      "side": 1,
+      "message": "Something like this works in the same way?\n\n```suggestion\n        s.rule, s.pure \u003d er.ensure(ctx, s.globals)\n}\n```\n\n`ensure` may need to return `rule`, `pure`, though.",
+      "parentUuid": "b1cb07ad_9227ee90",
       "range": {
         "startLine": 131,
         "startChar": 0,
