@@ -28,11 +28,13 @@ export const REFRESH_TIME_MS = 5 * 60 * 1000;
  * @type {Array<Announcement>} A list of hardcodded announcements for Monorail.
  */
 export const HARDCODED_ANNOUNCEMENTS = [{
-  "messageContent": "The Chromium project will be migrating to Buganizer on " +
-    " February 5  (go/chrome-buganizer). Please test your workflows for this " +
-    "transition with these instructions: go/cob-buv-quick-start",
+  "messageContent": "The Chromium project will be migrating to Chromium's " +
+  "new issue tracker by February 5, 2024 " +
+  "(https://g.co/dev/chromium-issue-tracker-migration). Migration will " +
+  "begin at Feb 2 @ 5pm PST and conclude over the weekend (Feb 3 or 4). " +
+  "Please expect downtime until the migration is completed. Documentation " +
+  "will be made available on chromium.org at that time.",
   "projects": ["chromium"],
-  "groups": ["everyone@google.com", "googlers@chromium.org"],
 }];
 
 /**
