@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa757e4b_32ccc96f",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/bqsuites/bqsuites.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-31T19:01:38Z",
+      "side": 1,
+      "message": "Must have accidentally missed this in your earlier CL but Type() should not be part of the interface. Having Type in the interface removes the purpose of dynamic dispatch and combines two programming paradigms into one. Can you remove this either in this CL or a follow on one. This code can just be this:\n```suggestion\n\tret[\"test_ids\"] \u003d p.Suite.Tests()\n\tret[\"suites\"] \u003d p.Suite.Suites()\n\tret[\"suite_sets\"] \u003d p.Suite.SuiteSets()\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "561419c8ee47f3a478c1c4038db48ce02a26d6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6167fc60_a4aabed7",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-31T19:01:38Z",
+      "side": 1,
+      "message": "nit: it seems weird that this logic is in this file. To me this files job is the high level orchestration of the command not the business logic that this function is doing. I would be a propoent of making this a method on a centralized suite",
+      "revId": "561419c8ee47f3a478c1c4038db48ce02a26d6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74367999_7bbf1d2d",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-01-31T19:01:38Z",
+      "side": 1,
+      "message": "nit: I am a believer that more functional code is typically easier to read and test, which makes me prefer that this function does not append to an input parameter and instead returns a list of closures and its the caller\u0027s job to join the lists together (this would not increase the runtime complexity either)",
+      "revId": "561419c8ee47f3a478c1c4038db48ce02a26d6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
