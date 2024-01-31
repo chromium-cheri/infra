@@ -22,6 +22,30 @@
       },
       "revId": "7d466d9b169a049db8c8e390aa1c310e8d08a33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9422fc_014538ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-01-31T21:37:24Z",
+      "side": 1,
+      "message": "It\u0027s not always in dual, but I can use is_servo_c2d2 instead and ignore the small number of cases where we have c2d2 alone.",
+      "parentUuid": "51e92b3f_30a5876a",
+      "range": {
+        "startLine": 337,
+        "startChar": 17,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "7d466d9b169a049db8c8e390aa1c310e8d08a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
