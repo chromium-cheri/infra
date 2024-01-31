@@ -1,0 +1,93 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b345bd2f_8c9c21c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-31T22:18:13Z",
+      "side": 1,
+      "message": "SGTM % fix typo and formatting",
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a521709_748c30de",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-31T22:18:13Z",
+      "side": 1,
+      "message": "\u003e \"fuction\" is a possible misspelling of \"function\".\n\nPlease fix.",
+      "parentUuid": "4b051821_52608818",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 37
+      },
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd7d0ab_b17cd588",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_external.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-31T22:18:13Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/components/cros/storage` to fix this.\n\nPlease fix.",
+      "parentUuid": "b736ec3b_01373d8d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab58decc_a823c2a9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_external.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-31T22:18:13Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/components/cros/storage` to fix this.\n\nPlease fix.",
+      "parentUuid": "4061d569_4cbfeeb7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "178d2a4ef0c1ee60916e3c89b231fec6b6c5a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
