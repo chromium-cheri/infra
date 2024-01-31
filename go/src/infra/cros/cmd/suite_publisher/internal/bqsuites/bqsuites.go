@@ -26,7 +26,17 @@ type BuildInfo struct {
 // PublishInfo is the information needed to publish a Suite or SuiteSet
 // to BigQuery.
 type PublishInfo struct {
-	Suite   suite.CentralizedSuite
+	Suite suite.CentralizedSuite
+	Build BuildInfo
+}
+
+// SuiteClosure holds the information for a row in the closure table
+// this is used to publish SuiteSet relationships and allow quick
+// easy lookup.
+type SuiteClosure struct {
+	ID    string
+	Child string
+	Depth int
 	Build BuildInfo
 }
 
@@ -56,6 +66,27 @@ func (p *PublishInfo) Save() (map[string]bigquery.Value, string, error) {
 	}
 	dedupeID := fmt.Sprintf("%s.%s.%s", ret["id"], ret["build_target"], ret["cros_version"])
 	return ret, dedupeID, nil
+}
+
+// PublishSuiteClosures publishes a list of SuiteClosures to BigQuery
+// using the provided inserter, these are used for quicker lookups of relation
+// info between suites and suite sets.
+func PublishSuiteClosures(ctx context.Context, inserter *bigquery.Inserter, closures []*SuiteClosure) error {
+	return inserter.Put(ctx, closures)
+}
+
+// Save implements the ValueSaver interface so that write operations can write
+// from a SuiteClosure struct to the database.
+func (p *SuiteClosure) Save() (map[string]bigquery.Value, string, error) {
+	ret := map[string]bigquery.Value{
+		"id":    p.ID,
+		"child": p.Child,
+		"depth": p.Depth,
+	}
+	if err := saveBuildInfo(&p.Build, ret); err != nil {
+		return nil, "", err
+	}
+	return ret, "", nil
 }
 
 func saveMetadata(metadata *suite.Metadata, v map[string]bigquery.Value) error {
