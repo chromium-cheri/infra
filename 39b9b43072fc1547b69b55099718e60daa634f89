@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b25dfdc_1bce937f",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-31T19:39:08Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "cb18edce_485baa85",
+      "range": {
+        "startLine": 1499,
+        "startChar": 0,
+        "endLine": 1503,
+        "endChar": 59
+      },
+      "revId": "39b9b43072fc1547b69b55099718e60daa634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efe812e5_1768dac1",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-31T17:17:36Z",
       "side": 1,
       "message": "Same as above",
+      "range": {
+        "startLine": 1516,
+        "startChar": 0,
+        "endLine": 1517,
+        "endChar": 63
+      },
+      "revId": "39b9b43072fc1547b69b55099718e60daa634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad56e3cc_e1399dcb",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-01-31T19:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe812e5_1768dac1",
       "range": {
         "startLine": 1516,
         "startChar": 0,
