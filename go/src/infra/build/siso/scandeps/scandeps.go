@@ -53,7 +53,8 @@ type Request struct {
 	// Dirs are include directory (search paths).
 	Dirs []string
 
-	// TODO: Frameworks []string
+	// Frameworks are framework directory (search paths).
+	Frameworks []string
 
 	// Sysroots are sysroot directory.
 	// It also includes toolchain root directory.
@@ -67,7 +68,12 @@ func (s *ScanDeps) Scan(ctx context.Context, execRoot string, req Request) ([]st
 
 	started := time.Now()
 
-	scanner := s.fs.scanner(ctx, execRoot, s.inputDeps, req.Sysroots)
+	// assume precomputed tree for frameworks and sysroots.
+	var precomputedTrees []string
+	precomputedTrees = append(precomputedTrees, req.Frameworks...)
+	precomputedTrees = append(precomputedTrees, req.Sysroots...)
+
+	scanner := s.fs.scanner(ctx, execRoot, s.inputDeps, precomputedTrees)
 	scanner.setMacros(ctx, req.Defines)
 
 	for _, s := range req.Includes {
