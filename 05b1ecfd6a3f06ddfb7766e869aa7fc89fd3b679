@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb37fea_b1f8c523",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "alink step was not executed because it was built in previous build and up-to-date in incremental build.",
+      "parentUuid": "9ba5633f_cde61746",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9074134_d6e7670f",
@@ -215,6 +239,24 @@
       "side": 1,
       "message": "Could you add comment about that then?",
       "parentUuid": "bafba91c_204c27b8",
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342232be_c4e1ed54",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/out/siso/build.ninja",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746c9572_c62bc75d",
       "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

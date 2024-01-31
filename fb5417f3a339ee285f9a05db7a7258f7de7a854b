@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6998b8c8_f53c0184",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66fcc02_74d56125",
+      "range": {
+        "startLine": 61,
+        "startChar": 27,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24d7be8_f713c823",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Ah, I see!\n\nCan you leave a comment why it\u0027s deleted when it\u0027s not pure?",
       "parentUuid": "4cc1146b_b13b6d72",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df9d708_e0a8aa5a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e139f4bf_d98b7ba6",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -183,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "353d4b73_dd38ed3a",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "how to return `rule` when er.ruleCheked is true.\n\nif we need to keep rule in edgeRule, it would consume lots of memory.",
+      "parentUuid": "deda4805_d78dff8a",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4436d0b_7bbb3c6e",
@@ -247,6 +319,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "571b1f90_209a1105",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/tools/clang.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f7caca_b0c90cb8",
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e159a10_5a2e6d2a",
@@ -264,6 +354,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc5f4ea_cfdc4177",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/tools/gen.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e159a10_5a2e6d2a",
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eee461e_47b41822",
@@ -277,6 +385,24 @@
       "writtenOn": "2024-01-31T04:46:03Z",
       "side": 1,
       "message": "not used?",
+      "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5319c46_f1ee8464",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/tools/link.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-01-31T05:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eee461e_47b41822",
       "revId": "fb5417f3a339ee285f9a05db7a7258f7de7a854b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
