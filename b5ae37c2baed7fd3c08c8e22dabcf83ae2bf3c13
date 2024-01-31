@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc09eed_f69a766f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2024-01-31T20:06:27Z",
+      "side": 1,
+      "message": "1.20?\n\nEdit: nvm, I see this is correct. FWIW, this is not a port of the coordinator behavior. The coordinator would test release-branch.go1.21 vs go1.21.6 not against 1.20. The idea being to test the impact of the few cherry-picks since the last release (not that we\u0027ve every looked at that data).\n\nBut I think this is fine alternative behavior.",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "b5ae37c2baed7fd3c08c8e22dabcf83ae2bf3c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
