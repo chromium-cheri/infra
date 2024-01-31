@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418725eb_6db82ae7",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2d28ab_5baf6f05",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d268119_12a894c6",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-29T19:29:33Z",
       "side": 1,
       "message": "Does this still need to be there?",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4456cbc5_71ebb30a",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Nope, removed",
+      "parentUuid": "9d268119_12a894c6",
       "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2de130_f7f5f731",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d601cc81_e12cb956",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada0739b_d0bd1c5d",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-01-29T19:29:33Z",
       "side": 1,
       "message": "This will pass down expandedRowIds once, and then clear it after the initial render.\n```\nconst [expandedRowIds, setExpandedRowIds] \u003d useState(initialExpandedRowIds);\nconst el \u003d (\n  \u003cPaper\u003e\n    ...\n  \u003c/Paper\u003e\n);\nsetExpandedRowIds([]);\nreturn el\n```\nMight need:\n```\nif (rows.length \u003e 0 \u0026\u0026 expandedRowIds.length \u003e 0) {\n  setExpandedRowIds([]);\n}\n```\nsince DataTable might re-render a bunch of times without data.",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d8b2ad_cbe176d6",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTable.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Worked with Gary to implement this without causing re-render issues.",
+      "parentUuid": "ada0739b_d0bd1c5d",
       "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d326b72f_1a5dca0e",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.test.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ca58a1_ebe305b8",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f6ed90b_75538068",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-01-29T19:29:33Z",
       "side": 1,
       "message": "Small nit. If it\u0027s a string array, it should be called `expandRowIds`",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c099df8c_1df87df2",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f6ed90b_75538068",
       "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe464322_db7215e6",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22925285_845d3351",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab8c1cf_4d9b84ce",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-01-29T19:29:33Z",
       "side": 1,
       "message": "This goes away",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f5bc78_a44339a4",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab8c1cf_4d9b84ce",
       "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ca4323_8ffd7188",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dec8997_9fd0529f",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "617de0e0_c31792e1",
@@ -167,6 +329,24 @@
       "writtenOn": "2024-01-29T19:29:33Z",
       "side": 1,
       "message": "Don\u0027t need the additionalContents line",
+      "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e548a547_5d27248a",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-01-31T20:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "617de0e0_c31792e1",
       "revId": "5cffd5cb9987fe694c71c38d7ee61e30f362c39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
