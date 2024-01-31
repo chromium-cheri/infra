@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ba5633f_cde61746",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-31T04:46:03Z",
+      "side": 1,
+      "message": "Could you elaborate what does this skip mean then?",
+      "parentUuid": "0c4ec2ca_2157f6e5",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9074134_d6e7670f",
         "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
         "patchSetId": 4
@@ -173,6 +197,24 @@
       "side": 1,
       "message": "alink uses accumulate, which may be skipped,\nand solink requires accumulated file by alink even if alink is skipped.",
       "parentUuid": "0a18497e_3e010017",
+      "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746c9572_c62bc75d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule/out/siso/build.ninja",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-01-31T04:46:03Z",
+      "side": 1,
+      "message": "Could you add comment about that then?",
+      "parentUuid": "bafba91c_204c27b8",
       "revId": "05b1ecfd6a3f06ddfb7766e869aa7fc89fd3b679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
