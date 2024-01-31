@@ -1,11 +1,11 @@
-// Copyright 2023 The Chromium Authors
+// Copyright 2024 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package common_test
+package common_builders_test
 
 import (
-	"infra/cros/cmd/common_lib/common"
+	builders "infra/cros/cmd/common_lib/common_builders"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -16,10 +16,10 @@ import (
 )
 
 func TestCrosTestRunnerRequestBuilder(t *testing.T) {
-	builder := common.CrosTestRunnerRequestBuilder{}
+	builder := builders.CrosTestRunnerRequestBuilder{}
 
 	Convey("Empty CftTestRequest All Skipped", t, func() {
-		constructor := &common.CftCrosTestRunnerRequestConstructor{
+		constructor := &builders.CftCrosTestRunnerRequestConstructor{
 			Cft: &skylab_test_runner.CFTTestRequest{
 				StepsConfig: &tpcommon.CftStepsConfig{
 					ConfigType: &tpcommon.CftStepsConfig_HwTestConfig{
@@ -51,7 +51,7 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 	})
 
 	Convey("Build Params and StartRequest", t, func() {
-		constructor := &common.CftCrosTestRunnerRequestConstructor{
+		constructor := &builders.CftCrosTestRunnerRequestConstructor{
 			Cft: &skylab_test_runner.CFTTestRequest{
 				ParentRequestUid: "parent",
 				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
@@ -106,7 +106,7 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 	})
 
 	Convey("Builds Tasks", t, func() {
-		constructor := &common.CftCrosTestRunnerRequestConstructor{
+		constructor := &builders.CftCrosTestRunnerRequestConstructor{
 			Cft: &skylab_test_runner.CFTTestRequest{
 				ParentRequestUid: "parent",
 				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
@@ -151,7 +151,7 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 	})
 
 	Convey("Builds Tasks with Companions", t, func() {
-		constructor := &common.CftCrosTestRunnerRequestConstructor{
+		constructor := &builders.CftCrosTestRunnerRequestConstructor{
 			Cft: &skylab_test_runner.CFTTestRequest{
 				ParentRequestUid: "parent",
 				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
