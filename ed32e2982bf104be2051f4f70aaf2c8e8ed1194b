@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905cf994_070088a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-31T18:52:39Z",
+      "side": 1,
+      "message": "It might help later to include a link to https://g3doc.corp.google.com/third_party/java_src/gerritcodereview/plugins/buildbucket/README.md#tagging-builds here. Or maybe it\u0027ll be easy enough to find elsewhere.",
+      "revId": "ed32e2982bf104be2051f4f70aaf2c8e8ed1194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94dff6c_00c2f8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-01-31T18:52:39Z",
+      "side": 1,
+      "message": "Nice find that we can do this and improve our UX. Thanks.",
+      "revId": "ed32e2982bf104be2051f4f70aaf2c8e8ed1194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
