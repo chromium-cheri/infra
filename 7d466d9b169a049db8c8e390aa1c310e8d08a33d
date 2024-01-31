@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e92b3f_30a5876a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-01-31T21:17:01Z",
+      "side": 1,
+      "message": "nit: maybe call it `is_dual_setup_with_c2d2` to be clear that we have some other component in the setup.\n\nalso c2d2 is always in dual and usage of `is_servo_c2d2` can resolve question in this case to avoid creating extra execs. what do you think?",
+      "range": {
+        "startLine": 337,
+        "startChar": 17,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "7d466d9b169a049db8c8e390aa1c310e8d08a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
