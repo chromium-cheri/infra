@@ -1496,11 +1496,11 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 		servo := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 		if servo != nil {
 			fmt.Fprintf(tw, "Servo:\n")
-			fmt.Fprintf(tw, "\thostname\t%s\n", servo.GetServoHostname())
-			fmt.Fprintf(tw, "\tport\t%d\n", servo.GetServoPort())
-			fmt.Fprintf(tw, "\tserial number\t%s\n", servo.GetServoSerial())
-			fmt.Fprintf(tw, "\ttype\t%s\n", servo.GetServoType())
-			fmt.Fprintf(tw, "\tsetup\t%s\n", servo.GetServoSetup())
+			fmt.Fprintf(tw, "\thostname:\t%s\n", servo.GetServoHostname())
+			fmt.Fprintf(tw, "\tport:\t%d\n", servo.GetServoPort())
+			fmt.Fprintf(tw, "\tserial number:\t%s\n", servo.GetServoSerial())
+			fmt.Fprintf(tw, "\ttype:\t%s\n", servo.GetServoType())
+			fmt.Fprintf(tw, "\tsetup:\t%s\n", servo.GetServoSetup())
 		} else {
 			fmt.Fprintf(tw, "Servo: None\n")
 		}
@@ -1513,10 +1513,22 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 		}
 		if rpm != nil {
 			fmt.Fprintf(tw, "RPM:\n")
-			fmt.Fprintf(tw, "\thostname\t%s\n", rpm.GetPowerunitName())
-			fmt.Fprintf(tw, "\toutlet\t%s\n", rpm.GetPowerunitOutlet())
+			fmt.Fprintf(tw, "\thostname:\t%s\n", rpm.GetPowerunitName())
+			fmt.Fprintf(tw, "\toutlet:\t%s\n", rpm.GetPowerunitOutlet())
 		} else {
 			fmt.Fprintf(tw, "RPM: None\n")
+		}
+
+		dolos := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetDolos()
+		if dolos != nil {
+			fmt.Fprintf(tw, "Dolos:\n")
+			fmt.Fprintf(tw, "\thostname:\t%s\n", dolos.GetHostname())
+			fmt.Fprintf(tw, "\tserial cable:\t%s\n", dolos.GetSerialCable())
+			fmt.Fprintf(tw, "\tserial usb:\t%s\n", dolos.GetSerialUsb())
+			fmt.Fprintf(tw, "\thardware major revision:\t%s\n", dolos.GetHwMajorRevision())
+			fmt.Fprintf(tw, "\tfirmware version:\t%s\n", dolos.GetFwVersion())
+		} else {
+			fmt.Fprintf(tw, "Dolos: None\n")
 		}
 	}
 }
