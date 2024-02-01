@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbd8ca2_71e198f8",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-01T06:07:19Z",
+      "side": 1,
+      "message": "Maybe we can detect hybrid seperately at the begining of `runGoGAEBundleBuildStep`? (also in `prepareModDeps`)",
+      "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741031e2_4615da20",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-01T06:07:19Z",
+      "side": 1,
+      "message": "Can patthern here stil contains `all:`? https://github.com/golang/go/blob/master/src/cmd/go/internal/load/pkg.go#L2127",
+      "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa9f3cd_7e0c4be6",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-01T06:07:19Z",
+      "side": 1,
+      "message": "`cd \"$(dirname \"${BASH_SOURCE[0]}\")\"`?",
+      "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
