@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109f9c6a_09dbbb13",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T18:53:24Z",
+      "side": 1,
+      "message": "Is this the right place for a cost estimate to live?\n\nWould it be better to have the fleet cost project own the proto definition and have UFS reference it?",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc8d04b_e411d439",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T18:53:24Z",
+      "side": 1,
+      "message": "Currently this thing has no ACLing information whatsoever on it.\n\nShould we add stuff to the proto indicating which entities are allowed to see it at all?",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
