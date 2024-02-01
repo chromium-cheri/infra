@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec35fed5_0f611a92",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e00aab_4c4ec136",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "3e6942efeaed3510875dc6c4e11db271877949ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d304fb2_a66b9f72",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-01T07:16:25Z",
       "side": 1,
       "message": "Assume what of `precomputed tree for frameworks and sysroots`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "3e6942efeaed3510875dc6c4e11db271877949ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3d560a_06b95418",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d304fb2_a66b9f72",
       "range": {
         "startLine": 71,
         "startChar": 4,
