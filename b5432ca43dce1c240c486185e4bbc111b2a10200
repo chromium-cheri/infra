@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "532e476a_305105c5",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:16:56Z",
+      "side": 1,
+      "message": "any string for error message.\nusually field name?",
+      "parentUuid": "e9b3ea09_20e4c1a8",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2fd133c_82268d80",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e9dd3e_e2655866",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2fd133c_82268d80",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 37
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5660a306_4a0d0371",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-01T07:11:51Z",
       "side": 1,
       "message": "If this is only for error, better to attach such information in caller?",
+      "range": {
+        "startLine": 100,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c20ce7a_1dcae409",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5660a306_4a0d0371",
       "range": {
         "startLine": 100,
         "startChar": 41,
