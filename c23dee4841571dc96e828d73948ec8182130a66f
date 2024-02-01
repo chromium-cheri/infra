@@ -52,6 +52,24 @@
       "parentUuid": "0c72c26a_7cc2830c",
       "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e435df_878c16d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-01T22:46:02Z",
+      "side": 1,
+      "message": "I believe python2 doesn\u0027t care: https://stackoverflow.com/a/24532329 Unfortunately, I don\u0027t have python2 anymore to test (I was using the depot_tools one).",
+      "parentUuid": "421f2659_993c10bc",
+      "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
