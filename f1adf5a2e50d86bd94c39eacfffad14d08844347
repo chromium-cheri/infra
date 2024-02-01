@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7c6129_a277a030",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-01T21:02:55Z",
+      "side": 1,
+      "message": "Protoc does it for you",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "f1adf5a2e50d86bd94c39eacfffad14d08844347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
