@@ -264,6 +264,6 @@ _INDEX = {
 
 TokenMinterServiceDescription = {
   'file_descriptor_set': FILE_DESCRIPTOR_SET,
-  'file_descriptor': _INDEX[u'go.chromium.org/luci/tokenserver/api/minter/v1/token_minter.proto']['descriptor'],
-  'service_descriptor': _INDEX[u'go.chromium.org/luci/tokenserver/api/minter/v1/token_minter.proto']['services'][u'TokenMinter'],
+  'file_descriptor': _INDEX['go.chromium.org/luci/tokenserver/api/minter/v1/token_minter.proto']['descriptor'],
+  'service_descriptor': _INDEX['go.chromium.org/luci/tokenserver/api/minter/v1/token_minter.proto']['services']['TokenMinter'],
 }

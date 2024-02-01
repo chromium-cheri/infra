@@ -585,6 +585,6 @@ _INDEX = {
 
 BotAPIServiceDescription = {
   'file_descriptor_set': FILE_DESCRIPTOR_SET,
-  'file_descriptor': _INDEX[u'go.chromium.org/luci/swarming/proto/api/swarming.proto']['descriptor'],
-  'service_descriptor': _INDEX[u'go.chromium.org/luci/swarming/proto/api/swarming.proto']['services'][u'BotAPI'],
+  'file_descriptor': _INDEX['go.chromium.org/luci/swarming/proto/api/swarming.proto']['descriptor'],
+  'service_descriptor': _INDEX['go.chromium.org/luci/swarming/proto/api/swarming.proto']['services']['BotAPI'],
 }
