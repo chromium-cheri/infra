@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58c1cc4_d92bce34",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/server_json.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-01T06:43:03Z",
+      "side": 1,
+      "message": "Is the information here come from admin/portal?",
+      "revId": "8dc7b58a84daa0a959d52309ea4833c40b31f503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48defef_2a6f81d9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/server_json.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-02-01T06:43:03Z",
+      "side": 1,
+      "message": "Perhaps putting a comment to explain that this field is for buganizer?\n\nNot important, but I think hotlist is an int?",
+      "revId": "8dc7b58a84daa0a959d52309ea4833c40b31f503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
