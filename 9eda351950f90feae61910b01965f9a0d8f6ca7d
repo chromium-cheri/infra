@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2da34209_d2cdfefd",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/closures.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-02-01T20:32:54Z",
+      "side": 1,
+      "message": "Your choice, but I want to show you the technique I am thinking and it turns out to be less lines of code. I think this is a pretty slick way of doing it that is arguably concise and clean:\n\n```suggestion\n// Closures takes in map of all known Suites/SuiteSets and generates closure\n// relationships to be uploaded to database for efficient queries, only generates\n// for a single suite identified by id.\nfunc (*s Suite) Closures(suites map[string]CentralizedSuite) []*SuiteClosure {\n\treturn s.closuresWithParent(suites, s.ID(), 0)\n}\n\nfunc (*s Suite) closuresWithParent(suites map[string]CentralizedSuite, parent string, depth int) []*SuiteClosure {\n\treturn []*SuiteClosure{{\n\t\tID:    parent,\n\t\tChild: s.ID(),\n\t\tDepth: depth,\n\t}}\n}\n\n// Closures takes in map of all known Suites/SuiteSets and generates closure\n// relationships to be uploaded to database for efficient queries, only generates\n// for a single suite identified by id.\nfunc (*s SuiteSet) Closures(suites map[string]CentralizedSuite) []*SuiteClosure {\n\treturn s.closuresWithParent(suites, s.ID(), 0)\n}\n\nfunc (*s SuiteSet) closuresWithParent(suites map[string]CentralizedSuite, parent string, depth int) []*SuiteClosure {\n\tclosures :\u003d []*SuiteClosure{{\n\t\tID:    parent,\n\t\tChild: s.ID(),\n\t\tDepth: depth,\n\t}}\n\tids :\u003d s.Suites()\n\tids \u003d append(ids, s.SuiteSets()...)\n\tfor _, id :\u003d range ids {\n\t\tsubsuite :\u003d suites[id]\n\t\tclosures \u003d append(closures, subsuite.closuresWithParent(suites, parent, depth+1)\n\t}\n}\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "9eda351950f90feae61910b01965f9a0d8f6ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38669a81_23e19f40",
         "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
         "patchSetId": 5
