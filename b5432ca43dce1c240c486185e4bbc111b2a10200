@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "394fbc6d_6655ad29",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:32:44Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s good as Go, but ok.",
+      "parentUuid": "4c0d0097_18eb31b7",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2fd133c_82268d80",

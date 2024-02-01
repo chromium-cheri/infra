@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b25db85_f776dbe6",
+        "filename": "go/src/infra/build/siso/scandeps/hmap_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9276451c_45af78bf",
+      "revId": "6aa4a344f1e5d3d1ebd993108f2e84b67247750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98e8f73_77eefbb7",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-01T07:21:00Z",
       "side": 1,
       "message": "Is it better to use embed for this?",
+      "revId": "6aa4a344f1e5d3d1ebd993108f2e84b67247750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e243bee9_b32ec9fd",
+        "filename": "go/src/infra/build/siso/scandeps/hmap_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T07:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98e8f73_77eefbb7",
       "revId": "6aa4a344f1e5d3d1ebd993108f2e84b67247750c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
