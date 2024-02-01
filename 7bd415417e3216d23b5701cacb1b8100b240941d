@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6687527a_0473fb75",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2024-02-01T19:03:09Z",
+      "side": 1,
+      "message": "Is there a reason for using \"COST_ESTIMATE_RATE_TYPE_\" prefix for only the UNSPECIFIED?",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bc8d04b_e411d439",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
         "patchSetId": 1
