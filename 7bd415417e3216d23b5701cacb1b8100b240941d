@@ -96,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcf3946e_b52e9b95",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T19:12:03Z",
+      "side": 1,
+      "message": "No. I\u0027m copying what\u0027s already in the code.\n\nThis CL is actually not aligned with what\u0027s in the design doc, but I think that\u0027s okay, we can update either the CL or the doc to reflect the other. \n\nSome of the differences, like using the money proto type instead of a double for cost, are an improvement.",
+      "parentUuid": "419f5f21_63c66c7d",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bc8d04b_e411d439",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
         "patchSetId": 1
