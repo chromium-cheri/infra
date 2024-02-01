@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9566b68f_5a79e8c2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-02-01T19:54:35Z",
+      "side": 1,
+      "message": "I think we want to put these proto in the cost project, any particular reason you want to put it in UFS?",
+      "parentUuid": "109f9c6a_09dbbb13",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6687527a_0473fb75",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
         "patchSetId": 1
