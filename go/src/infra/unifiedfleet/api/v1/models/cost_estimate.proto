@@ -1,0 +1,40 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
+
+import "google/api/resource.proto";
+import "google/type/money.proto";
+
+// CostEstimateRateType indicates the frequency of the expense.
+//
+// An absolute rate is not a recurring expense.
+// Other values indicate recurring expenses with varying frequencies.
+enum CostEstimateRateType {
+   COST_ESTIMATE_RATE_TYPE_UNSPECIFIED = 0;
+   RATE_ABSOLUTE = 1;
+   RATE_HOURLY = 2;
+   RATE_YEARLY = 3;
+}
+
+message CostEstimate {
+    option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/CostEstimate"
+        pattern: "costEstimates/{costEstimate}"
+    };
+
+    // The name of the cost estimate.
+    // This field should have the form costEstimates/...
+    string name = 1;
+
+    // value is the value in USD of the cost estimate.
+    google.type.Money value = 2;
+
+    // rate_type is the type of expense.
+    CostEstimateRateType rate_type = 3;
+}
