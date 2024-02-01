@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbd32fd_b9f716c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-01T15:18:18Z",
+      "side": 1,
+      "message": "Indeed an improvement. It also matches the recommended and said to be supported value [here](https://cs.opensource.google/go/go/+/master:src/make.bash;l\u003d41;drc\u003d352c8835e7609ad72872b5a63bffeb6142b29d98).",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "83a8f17707a041f353ffbd2a9c4ad8afdee71a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d1335b_4b2d3aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-01T15:18:18Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "83a8f17707a041f353ffbd2a9c4ad8afdee71a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ac0edd_af7ca832",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-01T15:18:18Z",
+      "side": 1,
+      "message": "I understand the preference to add to the end (rather than front) is to avoid clang/bin possibly unintentionally taking precedence for some other non-clang binary? If so, that seems okay: it\u0027s fairly unlikely that there\u0027d be another clang in PATH already, and if there happens to be one we should be able to spot the wrong clang version in build output.",
+      "revId": "83a8f17707a041f353ffbd2a9c4ad8afdee71a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
