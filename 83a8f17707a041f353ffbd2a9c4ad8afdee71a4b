@@ -56,6 +56,24 @@
       "message": "I understand the preference to add to the end (rather than front) is to avoid clang/bin possibly unintentionally taking precedence for some other non-clang binary? If so, that seems okay: it\u0027s fairly unlikely that there\u0027d be another clang in PATH already, and if there happens to be one we should be able to spot the wrong clang version in build output.",
       "revId": "83a8f17707a041f353ffbd2a9c4ad8afdee71a4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26db4e44_d83c3cd0",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-02-01T16:47:08Z",
+      "side": 1,
+      "message": "honestly, I did this more for consistency with how we handle this on Windows already. if you think it would be better to put it at the beginning, that\u0027s fine with me too (but I\u0027d probably change both).",
+      "parentUuid": "04ac0edd_af7ca832",
+      "revId": "83a8f17707a041f353ffbd2a9c4ad8afdee71a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
