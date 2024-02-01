@@ -34,6 +34,24 @@
       "parentUuid": "6abeed04_556d6ba4",
       "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421f2659_993c10bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-01T22:36:26Z",
+      "side": 1,
+      "message": "\u003e \u003e I did notice that this makes the keys in the generated ServiceDescription file_descriptor and service_descriptor dicts be \u0027unicode\u0027 rather than \u0027str\u0027 ... but they are already that way for the ones checked in under luci/appengine/ so maybe this is ok?\n\u003e \u003e \n\u003e \n\u003e I have no idea. I assume python2 doesn\u0027t care.\n\nI think this may be a problem, actually. I was reading the diff wrong yesterday -- the old bindings had these dict keys as unicode literals (u\u0027foo\u0027). In the new bindings, they are just strings. There is no difference for python 3, but this changes the type for python 2 in what\u0027s probably an incompatible way. I will see if I can update this to generate the same code in both python versions.",
+      "parentUuid": "0c72c26a_7cc2830c",
+      "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
