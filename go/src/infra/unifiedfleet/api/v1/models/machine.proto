@@ -71,6 +71,9 @@ message Machine {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 14;
+
+    // cost_per_hour is the cost per hour in USD.
+    google.type.Money cost_per_hour = 16;
 }
 
 // ChromeBrowserMachine refers to bare metal servers in Chrome Browser lab
