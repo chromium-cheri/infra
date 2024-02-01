@@ -8,6 +8,7 @@ export interface TreeJson {
     bb_project_filter: string;
     default_monorail_project_name?: string;  // default to 'chromium' if undefined.
     bug_queue_label: string;
+    hotlist_id?: string
 }
 
 export const treeJsonFromName = (treeName: string): TreeJson | null => {
