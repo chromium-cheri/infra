@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459a5c57_616896f7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T21:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada9c005_faae5a29",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109f9c6a_09dbbb13",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I think we want to put these proto in the cost project, any particular reason you want to put it in UFS?",
       "parentUuid": "109f9c6a_09dbbb13",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79675be_9ad7783a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T21:34:57Z",
+      "side": 1,
+      "message": "Not really. I\u0027m just thinking we\u0027re going to store information in UFS eventually, so might as well design a proto now.",
+      "parentUuid": "9566b68f_5a79e8c2",
       "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b60a7f_1b3ed1ca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T21:34:57Z",
+      "side": 1,
+      "message": "I dropped this from the CL.",
+      "parentUuid": "f359abf5_37e05424",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bc8d04b_e411d439",
@@ -203,6 +263,24 @@
       "writtenOn": "2024-02-01T18:53:24Z",
       "side": 1,
       "message": "Currently this thing has no ACLing information whatsoever on it.\n\nShould we add stuff to the proto indicating which entities are allowed to see it at all?",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3d4de0_385550f1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-01T21:34:57Z",
+      "side": 1,
+      "message": "This comment is still relevant.",
+      "parentUuid": "1bc8d04b_e411d439",
       "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
