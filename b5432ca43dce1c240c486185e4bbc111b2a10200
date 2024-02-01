@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b3ea09_20e4c1a8",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-01T07:11:51Z",
+      "side": 1,
+      "message": "What does this s mean?",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fd133c_82268d80",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-01T07:11:51Z",
+      "side": 1,
+      "message": "file?",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 37
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5660a306_4a0d0371",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-01T07:11:51Z",
+      "side": 1,
+      "message": "If this is only for error, better to attach such information in caller?",
+      "range": {
+        "startLine": 100,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "b5432ca43dce1c240c486185e4bbc111b2a10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
