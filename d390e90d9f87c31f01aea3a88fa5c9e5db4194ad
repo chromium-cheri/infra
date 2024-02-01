@@ -22,6 +22,30 @@
       },
       "revId": "d390e90d9f87c31f01aea3a88fa5c9e5db4194ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0616edb0_cc146c73",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-01T05:40:15Z",
+      "side": 1,
+      "message": "I needed `impure` in gomax when trying to make more steps remotely.\nhttps://user.git.corp.google.com/ukai/gomax/+/refs/heads/main/build/samples/chromium/android.star#1120",
+      "parentUuid": "083d1e2b_0432e33e",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "d390e90d9f87c31f01aea3a88fa5c9e5db4194ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
