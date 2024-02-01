@@ -16,6 +16,24 @@
       "message": "I have literally no idea how to verify if these are correct. They were regenerated using python3.\n\nI did notice that this makes the keys in the generated ServiceDescription file_descriptor and service_descriptor dicts be \u0027unicode\u0027 rather than \u0027str\u0027 ... but they are already that way for the ones checked in under luci/appengine/ so maybe this is ok?\n\nThe missing bindings (cv/api/v1 and validate) are blocking my testing that the infra_internal git_admin tool runs correctly with py3 (it may have already been broken, but folks tell me it is still needed).",
       "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c72c26a_7cc2830c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-01T22:32:32Z",
+      "side": 1,
+      "message": "\u003e I have literally no idea how to verify if these are correct. They were regenerated using python3.\n\u003e \n\nI believe at least some of these things are imported by https://chromium.googlesource.com/infra/infra/+/refs/heads/main/appengine/cr-buildbucket/. Once this CL lands, cr-buildbucket-dev.appsot.com will be updated. It its python portion (\"default\" service) is blowing up, something is not right: https://pantheon.corp.google.com/logs/query;query\u003dresource.type%3D%22gae_app%22%0Aresource.labels.module_id%3D%22default%22;cursorTimestamp\u003d2024-02-01T21:33:38.706668Z;duration\u003dPT1H?e\u003d-13802955\u0026mods\u003dcomponent_inspector\u0026project\u003dcr-buildbucket-dev\n\n\n\u003e I did notice that this makes the keys in the generated ServiceDescription file_descriptor and service_descriptor dicts be \u0027unicode\u0027 rather than \u0027str\u0027 ... but they are already that way for the ones checked in under luci/appengine/ so maybe this is ok?\n\u003e \n\nI have no idea. I assume python2 doesn\u0027t care.\n\n\u003e The missing bindings (cv/api/v1 and validate) are blocking my testing that the infra_internal git_admin tool runs correctly with py3 (it may have already been broken, but folks tell me it is still needed).",
+      "parentUuid": "6abeed04_556d6ba4",
+      "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
