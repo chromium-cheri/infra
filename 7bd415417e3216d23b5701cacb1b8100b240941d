@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08869971_351581e7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2024-02-01T19:54:04Z",
+      "side": 1,
+      "message": "I see, what\u0027s the source for copy/paste? Is it something we could have linked instead of copy/paste?",
+      "parentUuid": "bcf3946e_b52e9b95",
+      "revId": "7bd415417e3216d23b5701cacb1b8100b240941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bc8d04b_e411d439",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/cost_estimate.proto",
         "patchSetId": 1
