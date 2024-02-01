@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52eb28a6_5826db8d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/server_json.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T20:23:30Z",
+      "side": 1,
+      "message": "originally, yes, but now that we don\u0027t hav admin/portal it comes directly from datastore.\n\nThis is already in place for ChromeOS for a few months, and will be added for the other projects next week.",
+      "parentUuid": "d58c1cc4_d92bce34",
+      "revId": "8dc7b58a84daa0a959d52309ea4833c40b31f503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d48defef_2a6f81d9",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-01T06:43:03Z",
       "side": 1,
       "message": "Perhaps putting a comment to explain that this field is for buganizer?\n\nNot important, but I think hotlist is an int?",
+      "revId": "8dc7b58a84daa0a959d52309ea4833c40b31f503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a109700_98831233",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/server_json.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-02-01T20:23:30Z",
+      "side": 1,
+      "message": "Added comment.\n\nThe hotlist is sent by the server as a string, so leaving this as is.",
+      "parentUuid": "d48defef_2a6f81d9",
       "revId": "8dc7b58a84daa0a959d52309ea4833c40b31f503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
