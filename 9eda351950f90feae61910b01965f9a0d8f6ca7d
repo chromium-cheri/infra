@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be413d75_a8adf4f1",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/closures.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-01T22:33:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2da34209_d2cdfefd",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "9eda351950f90feae61910b01965f9a0d8f6ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38669a81_23e19f40",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-01T18:57:16Z",
       "side": 1,
       "message": "I meant that this should be a function on a suite itself so in this case it would look like this\n```suggestion\n\t\tc :\u003d s.Closures(suites)\n```",
+      "revId": "9eda351950f90feae61910b01965f9a0d8f6ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba950340_80e97735",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-01T22:33:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38669a81_23e19f40",
       "revId": "9eda351950f90feae61910b01965f9a0d8f6ca7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
