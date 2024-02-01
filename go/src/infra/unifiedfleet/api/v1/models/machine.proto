@@ -8,20 +8,19 @@ package unifiedfleet.api.v1.models;
 
 option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
 
-import "google/protobuf/timestamp.proto";
-import "google/api/resource.proto";
 import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
 import "infra/unifiedfleet/api/v1/models/chassis_x.proto";
+import "infra/unifiedfleet/api/v1/models/cost_estimate.proto";
 import "infra/unifiedfleet/api/v1/models/location.proto";
-import "infra/unifiedfleet/api/v1/models/peripherals.proto";
 import "infra/unifiedfleet/api/v1/models/network.proto";
-import "infra/unifiedfleet/api/v1/models/state.proto";
 import "infra/unifiedfleet/api/v1/models/ownership.proto";
+import "infra/unifiedfleet/api/v1/models/peripherals.proto";
+import "infra/unifiedfleet/api/v1/models/state.proto";
 
 // Machine refers to the devices or bare metal servers
 // which serves the tests directly.
-//
-// Next Tag: 15
 message Machine {
     option (google.api.resource) = {
         type: "unified-fleet-system.appspot.com/Machine"
@@ -71,6 +70,9 @@ message Machine {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 14;
+
+    // CostEstimate is the cost of running this device for an hour.
+    CostEstimate cost_estimate = 15;
 }
 
 // ChromeBrowserMachine refers to bare metal servers in Chrome Browser lab
