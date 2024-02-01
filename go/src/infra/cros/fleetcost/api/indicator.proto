@@ -6,6 +6,8 @@ syntax = "proto3";
 
 option go_package = "infra/cros/fleetcost/api;fleetcostpb";
 
+import "google/type/money.proto";
+
 // Each Indicator refers to cost from a particular item, e.g. DUT, servo, servers, operation, space.
 enum IndicatorType {
     INDICATOR_TYPE_UNKNOWN = 0;
@@ -41,12 +43,14 @@ enum CostCadence {
 
 // Any combination of type/board/model/sku/location will be unique.
 message CostIndicator {
+    reserved 6;
+    reserved "cost";
     string name = 1;
     IndicatorType type = 2;
     string board = 3;
     string model = 4;
     string sku = 5;
-    double cost = 6;
+    google.type.Money value = 11;
     // How frequently will the cost occur.
     CostCadence cost_cadence = 7;
     // Annual burnout rate, e.g. 0.1 meaning 10% of devices need to be replaced per
