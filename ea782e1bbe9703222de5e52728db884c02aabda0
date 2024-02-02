@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242b1ca9_1d5e75f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T04:16:26Z",
+      "side": 1,
+      "message": "PTAL.\n\ngaedeploy is a binary that know how to fetch tarballs produced by `cloudbuildhelper` and deploy GAE apps from them. It is used by https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy.",
+      "revId": "ea782e1bbe9703222de5e52728db884c02aabda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
