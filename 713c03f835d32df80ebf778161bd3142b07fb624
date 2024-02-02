@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddd98122_e1fc08fa",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-02T18:19:20Z",
+      "side": 1,
+      "message": "Okay, makes sense. I would indicate in the comment that `quotasPerRegion[region].localSSDPerFamilyQuota[family]` won\u0027t actually be populated rather than referring to the actual deployment.",
+      "parentUuid": "f789c4c4_23e67ffa",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 24
+      },
+      "revId": "713c03f835d32df80ebf778161bd3142b07fb624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f89682f_2f07b472",
         "filename": "go/src/infra/chromium/gce_quota_checker/main_test.go",
         "patchSetId": 3
