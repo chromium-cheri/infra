@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca3587db_9483075e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-02-02T19:53:55Z",
+      "side": 1,
+      "message": "qs_account was added later.. will handle this in another upcoming cl after the proto change lands for adding schedulerInfo to internal proto.",
+      "parentUuid": "03b11df0_28e2e566",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "b3cd01cd129423081f0c45b74c75afa146266e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f478fb2_c9ba06b5",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_request_cmd.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-01T19:31:30Z",
       "side": 1,
       "message": "This works for now since we haven\u0027t implemented multi-dut, but once we do we will need to refactor this to work off of the ScheduleTargetRequirements.",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "b3cd01cd129423081f0c45b74c75afa146266e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd05011_9be544c9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_request_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-02-02T19:53:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f478fb2_c9ba06b5",
       "range": {
         "startLine": 126,
         "startChar": 2,
