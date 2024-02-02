@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67c43697_81745cd5",
+        "filename": "go/src/infra/build/siso/scandeps/hmap_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-02T04:39:17Z",
+      "side": 1,
+      "message": "Yes, that\u0027s why I asked to remove this go generate.",
+      "parentUuid": "daa767b1_1878fbda",
+      "revId": "6aa4a344f1e5d3d1ebd993108f2e84b67247750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e98e8f73_77eefbb7",
         "filename": "go/src/infra/build/siso/scandeps/hmap_test.go",
         "patchSetId": 2
