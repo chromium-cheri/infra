@@ -18,7 +18,6 @@ For the main Device Lease service:
   build: build the Device Lease service image
   dev: run the Device Lease service locally
   push-image: build and push the latest image to the ${GCP_PROJECT} project
-
 endef
 
 .PHONY: help
@@ -40,9 +39,14 @@ cover:
 build:
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o device-lease-service $(PROJECT_PATH)/cmd/device_lease_service
 
-# Run service locally
+# Run service locally as a binary
 .PHONY: dev
 dev: build
+	DB_HOST='localhost' \
+	DB_USER='postgres' \
+	DB_PASS='password' \
+	DB_PORT='5432' \
+	DB_NAME='device_manager_db' \
 	./device-lease-service \
 	--auth-service-host=${LUCI_AUTH_SERVICE} \
 	--grpc-addr=":50051" \
@@ -59,18 +63,16 @@ build-docker: build
 push-image: build-docker
 	docker push gcr.io/${GCP_PROJECT}/device-lease-service:latest
 
-# Run Docker service locally
-.PHONY: dev-docker
-dev-docker: build-docker
-	docker run --rm --interactive --tty --user $(id -u):$(id -g) \
-	-p 50051:50051 \
-	-p 8800:8800 \
-	-p 8900:8900 \
-	-v ~/.config/chrome_infra/auth:/tokens \
-	gcr.io/${GCP_PROJECT}/device-lease-service:latest \
-		-cloud-project ${GCP_PROJECT} \
-		-auth-service-host=${LUCI_AUTH_SERVICE} \
-		-grpc-addr :50051 \
-		-http-addr :8800 \
-		-admin-addr :8900 \
-		-token-cache-dir /tokens
+# Run Docker service locally using Docker Compose
+.PHONY: docker-service
+docker-service: build-docker
+	CURRENT_UID="$(id -u):$(id -g)" \
+	docker compose -f docker-compose.dev.yml up \
+	device_lease_service
+
+# Run Docker Postgres db locally using Docker Compose
+.PHONY: docker-db
+docker-db:
+	CURRENT_UID="$(id -u):$(id -g)" \
+	docker compose -f docker-compose.dev.yml up \
+	device_manager_db
