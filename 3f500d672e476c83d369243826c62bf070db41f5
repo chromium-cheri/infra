@@ -22,6 +22,30 @@
       },
       "revId": "3f500d672e476c83d369243826c62bf070db41f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dd776c_0238dea3",
+        "filename": "go/src/infra/build/siso/scandeps/hmap.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-02T05:17:08Z",
+      "side": 1,
+      "message": "to simplify error handling.\n\nhttps://go.dev/blog/errors-are-values",
+      "parentUuid": "bf7edf62_42470e1f",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "3f500d672e476c83d369243826c62bf070db41f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
