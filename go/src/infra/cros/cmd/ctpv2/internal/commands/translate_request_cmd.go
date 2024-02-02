@@ -7,6 +7,8 @@ package commands
 import (
 	"context"
 	"fmt"
+	"strings"
+
 	// "infra/libs/skylab/inventory"
 	// "infra/libs/skylab/request"
 	// "infra/libs/skylab/worker"
@@ -17,12 +19,14 @@ import (
 	// "go.chromium.org/chromiumos/config/go/build/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+
 	// "go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	// "go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/luci/auth"
 	// "go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
+
 	// "go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	// "go.chromium.org/luci/lucictx"
@@ -280,7 +284,13 @@ func httpClient(ctx context.Context) (*http.Client, error) {
 	return h, nil
 }
 
+func testArgs(args string) []string {
+	return strings.Split(args, ",")
+}
+
 func targetRequirements(req *testapi.CTPv2Request) (targs []*testapi.TargetRequirements) {
+	args := testArgs(req.GetSuiteRequest().GetTestArgs())
+
 	for _, targ := range req.Targets {
 		switch hw := targ.HwTarget.Target.(type) {
 		case *testapi.HWTarget_LegacyHw:
@@ -288,8 +298,7 @@ func targetRequirements(req *testapi.CTPv2Request) (targs []*testapi.TargetRequi
 			// There will only be one set by the translation; but other filters might
 			// expand this as they see fit.
 			var hwDefs []*testapi.SwarmingDefinition
-			hwDefs = append(hwDefs, buildcrosDut(hw.LegacyHw))
-
+			hwDefs = append(hwDefs, buildSwarmingDef(hw.LegacyHw, args))
 			legacysw := legacyswpoper(targ.SwTargets)
 
 			builtTarget := &testapi.TargetRequirements{
@@ -316,7 +325,7 @@ func legacyswpoper(sws []*testapi.SWTarget) []*testapi.LegacySW {
 	return legsws
 }
 
-func buildcrosDut(hw *testapi.LegacyHW) *testapi.SwarmingDefinition {
+func buildSwarmingDef(hw *testapi.LegacyHW, args []string) *testapi.SwarmingDefinition {
 	dut := &labapi.Dut{}
 
 	Cros := &labapi.Dut_ChromeOS{DutModel: &labapi.DutModel{
@@ -325,7 +334,7 @@ func buildcrosDut(hw *testapi.LegacyHW) *testapi.SwarmingDefinition {
 	}}
 	dut.DutType = &labapi.Dut_Chromeos{Chromeos: Cros}
 
-	return &testapi.SwarmingDefinition{DutInfo: dut}
+	return &testapi.SwarmingDefinition{DutInfo: dut, SwarmingLabels: args}
 }
 
 func NewTranslateRequestCmd() *TranslateRequestCmd {
