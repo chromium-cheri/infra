@@ -34,6 +34,24 @@
       "parentUuid": "21205a91_05cc7050",
       "revId": "93f06747faca1980267c1332d20819a1fb395f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65dcc525_50a38a27",
+        "filename": "go/src/infra/cros/fleetcost/api/indicator.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-02T00:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e86604_fad3a26c",
+      "revId": "93f06747faca1980267c1332d20819a1fb395f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
