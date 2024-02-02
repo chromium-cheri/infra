@@ -16,6 +16,24 @@
       "message": "I think we should pass through `experiment_percentage \u003d 100` to `luci.cq_tryjob_verifier()` so this new/experimental job doesn\u0027t block submits if it\u0027s broken.",
       "revId": "2f838fe5251e5532e51a2150cd511ec6f92f5478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95271b50_624a2c46",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-02T18:43:19Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t realize these were QC jobs. I guess that explains why they are not selectable from the tryjob list and only show up with \"CQ Dry Run\". Done.",
+      "parentUuid": "e93563f0_3848c353",
+      "revId": "2f838fe5251e5532e51a2150cd511ec6f92f5478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
