@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e62e84b_92179a61",
+        "filename": "go/src/infra/device_manager/requirements.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T22:39:16Z",
+      "side": 1,
+      "message": "You may end up with requirements.txt police on your tail e.g. https://b.corp.google.com/issues/314884117 Perhaps it would be better to do hash pinning from the start. Or switch to vpython.",
+      "revId": "b4042272474f2afec5b05a204362c331565ec90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
