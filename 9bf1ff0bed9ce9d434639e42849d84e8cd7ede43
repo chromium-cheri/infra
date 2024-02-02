@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c07caa2_dea46c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T22:10:08Z",
+      "side": 1,
+      "message": "I think it needs to be imported by something, otherwise Go kicks it out as unused.",
+      "revId": "9bf1ff0bed9ce9d434639e42849d84e8cd7ede43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
