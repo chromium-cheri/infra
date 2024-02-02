@@ -27,6 +27,7 @@ TAGGED_RELEASE = (
 _PLATFORMS = {
     'linux-amd64': 'linux-x86_64',
     'linux-arm64': 'linux-aarch64',
+    'linux-riscv64': 'linux-riscv64',
     'mac-amd64': 'macos-x86_64',
     'mac-arm64': 'macos-aarch64',
     'windows-amd64': 'windows-x86_64',
