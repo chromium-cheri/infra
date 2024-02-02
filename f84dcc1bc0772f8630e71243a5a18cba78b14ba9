@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c755cb_46f1a944",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T04:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbd8ca2_71e198f8",
+      "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741031e2_4615da20",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71956265_9a59f6a9",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T04:12:04Z",
+      "side": 1,
+      "message": "I didn\u0027t know about \"all\".\n\npkg.EmbedPatterns \"lists the absolute file patterns of the package\u0027s files embedded with go:embed\". \n\nNotice \"absolute\".\n\nSo I did an experiment to see what will happen with e.g.\n\n```\n//go:embed \"all:templates\"\nvar templatesFS embed.FS\n```\n\nAnd I got EmbedPatterns set to `/Users/.../src/go.chromium.org/luci/casviewer/all:templates` 🤦\n\nIn a separate experiment I also discovered that pkg.EmbedFiles actually has all necessary files already. So it seems golang.org/x/tools/go/packages does glob handling itself. I removed EmbedPatterns stuff.",
+      "parentUuid": "741031e2_4615da20",
+      "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa9f3cd_7e0c4be6",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-02-01T06:07:19Z",
       "side": 1,
       "message": "`cd \"$(dirname \"${BASH_SOURCE[0]}\")\"`?",
+      "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04c3888_4456513b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T04:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa9f3cd_7e0c4be6",
       "revId": "f84dcc1bc0772f8630e71243a5a18cba78b14ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

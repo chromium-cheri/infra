@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76c92d4_8a80f024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T04:12:04Z",
+      "side": 1,
+      "message": "PTAL. I still need to write some tests in theory...",
+      "revId": "72559d8413e1f820cfb686b6ffdcc63c1d00fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c40041_65c8c1c4",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-02T04:12:04Z",
+      "side": 1,
+      "message": "I had to rename it from \"env\" to \"goenv\", since apparently when deploying to GAE using gomod buildpack, \"env\" has some special meaning (supposed to contain build env vars or something) and the build blows up.",
+      "range": {
+        "startLine": 399,
+        "startChar": 41,
+        "endLine": 399,
+        "endChar": 46
+      },
+      "revId": "72559d8413e1f820cfb686b6ffdcc63c1d00fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
