@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93563f0_3848c353",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-02T03:25:49Z",
+      "side": 1,
+      "message": "I think we should pass through `experiment_percentage \u003d 100` to `luci.cq_tryjob_verifier()` so this new/experimental job doesn\u0027t block submits if it\u0027s broken.",
+      "revId": "2f838fe5251e5532e51a2150cd511ec6f92f5478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
