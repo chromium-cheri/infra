@@ -34,6 +34,24 @@
       "parentUuid": "785def2e_60ceb2c7",
       "revId": "4453a4890147c7704895dd7a85bdeabc881001ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870f07c8_14b4b357",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-02T03:54:22Z",
+      "side": 1,
+      "message": "I feel it is better to have unittest rather than integration test for the function.",
+      "parentUuid": "0d40f6e4_a4e8ab54",
+      "revId": "4453a4890147c7704895dd7a85bdeabc881001ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
