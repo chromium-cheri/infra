@@ -137,6 +137,15 @@ func New(ctx context.Context, t *testing.T, fake *Fake) *reapi.Client {
 	return client
 }
 
+// Put puts data in CAS (for output of exec).
+func (f *Fake) Put(ctx context.Context, data []byte) (*rpb.Digest, error) {
+	d, err := f.CAS.Put(data)
+	if err != nil {
+		return nil, err
+	}
+	return d.ToProto(), nil
+}
+
 type InputTree struct {
 	CAS  *blobstore.ContentAddressableStorage
 	Root *rpb.Digest
