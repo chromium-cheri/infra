@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b11df0_28e2e566",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-02T17:39:01Z",
+      "side": 1,
+      "message": "i think this is a bit of an anti-pattern for the rest of the CTPv2 design, where your carrying info via the SK rather than the internal proto schema\n\nAlso, you not carrying the `qs_account` here",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "b3cd01cd129423081f0c45b74c75afa146266e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f478fb2_c9ba06b5",
