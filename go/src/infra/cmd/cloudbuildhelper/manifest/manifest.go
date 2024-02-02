@@ -8,7 +8,6 @@ package manifest
 import (
 	"fmt"
 	"io"
-	"io/ioutil"
 	"net/url"
 	"os"
 	"path"
@@ -582,6 +581,8 @@ func (s *RunBuildStep) initStep(bs *BuildStep, dirs map[string]string) (err erro
 type GoGAEBundleBuildStep struct {
 	// GoGAEBundle is path to GAE module YAML.
 	GoGAEBundle string `yaml:"go_gae_bundle,omitempty"`
+	// ModulesMode is an opt-in into bundling as a Go module.
+	ModulesMode bool `yaml:"go_gae_bundle_as_module,omitempty"`
 }
 
 func (s *GoGAEBundleBuildStep) Kind() string { return "go_gae_bundle" }
@@ -613,7 +614,7 @@ func Load(path string) (*Manifest, error) {
 //
 // Does not traverse "extends" links.
 func parse(r io.Reader, cwd string) (*Manifest, error) {
-	body, err := ioutil.ReadAll(r)
+	body, err := io.ReadAll(r)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to read the manifest body").Err()
 	}
