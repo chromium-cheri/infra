@@ -7,7 +7,7 @@ package builder
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
@@ -47,7 +47,7 @@ func TestBuilder(t *testing.T) {
 		srcDir, err := filepath.Abs("testdata")
 		So(err, ShouldBeNil)
 
-		tmpDir, err := ioutil.TempDir("", "builder_test")
+		tmpDir, err := os.MkdirTemp("", "builder_test")
 		So(err, ShouldBeNil)
 		Reset(func() { os.RemoveAll(tmpDir) })
 
@@ -58,12 +58,12 @@ func TestBuilder(t *testing.T) {
 		put := func(path, body string) {
 			fp := filepath.Join(tmpDir, filepath.FromSlash(path))
 			So(os.MkdirAll(filepath.Dir(fp), 0777), ShouldBeNil)
-			So(ioutil.WriteFile(fp, []byte(body), 0666), ShouldBeNil)
+			So(os.WriteFile(fp, []byte(body), 0666), ShouldBeNil)
 		}
 
 		build := func(manifestBody string) (*fileset.Set, error) {
 			manifestPath := filepath.Join(tmpDir, "manifest.yaml")
-			So(ioutil.WriteFile(manifestPath, []byte(manifestBody), 0600), ShouldBeNil)
+			So(os.WriteFile(manifestPath, []byte(manifestBody), 0600), ShouldBeNil)
 			loaded, err := manifest.Load(manifestPath)
 			So(err, ShouldBeNil)
 			So(loaded.Finalize(), ShouldBeNil)
@@ -130,7 +130,7 @@ func TestBuilder(t *testing.T) {
 
 			r, err := byName["f1"].Body()
 			So(err, ShouldBeNil)
-			blob, err := ioutil.ReadAll(r)
+			blob, err := io.ReadAll(r)
 			So(err, ShouldBeNil)
 			So(string(blob), ShouldEqual, "overridden")
 		})
@@ -138,7 +138,7 @@ func TestBuilder(t *testing.T) {
 		Convey("Go GAE bundling", func() {
 			// To test .gitignore handling, create a gitignored file manually, since
 			// we can't check it in.
-			err := ioutil.WriteFile(filepath.FromSlash("testdata/src/testpkg/helloworld/static/ignored"), nil, 0600)
+			err := os.WriteFile(filepath.FromSlash("testdata/src/testpkg/helloworld/static/ignored"), nil, 0600)
 			So(err, ShouldBeNil)
 
 			m, err := manifest.Load(filepath.FromSlash("testdata/src/testpkg/gaebundle.yaml"))
@@ -159,7 +159,8 @@ func TestBuilder(t *testing.T) {
 			}
 
 			expected := []string{
-				"_gopath/env",
+				"_gopath/goenv",
+				"_gopath/src/testpkg/helloworld/.gcloudignore",
 				"_gopath/src/testpkg/helloworld/anotherpkg.go",
 				"_gopath/src/testpkg/helloworld/buildflags_amd64.go",
 				"_gopath/src/testpkg/helloworld/buildflags_linux.go",
