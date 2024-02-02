@@ -52,6 +52,24 @@
       "parentUuid": "0d40f6e4_a4e8ab54",
       "revId": "4453a4890147c7704895dd7a85bdeabc881001ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db15713_a7b101b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-02T04:32:51Z",
+      "side": 1,
+      "message": "I feel it\u0027s better to have end-to-end test than unit test when end-to-end is cheap enough.\n\nunit test might not prove the end-to-end functionality",
+      "parentUuid": "870f07c8_14b4b357",
+      "revId": "4453a4890147c7704895dd7a85bdeabc881001ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
