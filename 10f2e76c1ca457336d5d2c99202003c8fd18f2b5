@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9f1751_e97a9f24",
+        "filename": "go/src/infra/cros/fleetcost/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-02T00:58:40Z",
+      "side": 1,
+      "message": "@denizkara @xianuowang\n\nIt kind of surprised me that this copy-paste error did not cause problems earlier. \n\nEven without this change, I\u0027m still able to use the command line tool to hit both `ping` and `PingUFS`.",
+      "revId": "10f2e76c1ca457336d5d2c99202003c8fd18f2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
