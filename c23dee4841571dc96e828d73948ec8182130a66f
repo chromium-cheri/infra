@@ -70,6 +70,24 @@
       "parentUuid": "421f2659_993c10bc",
       "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c4869e_f0868f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-02T01:39:42Z",
+      "side": 1,
+      "message": "Fixed this anyway in https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/5259419 to be sure, PTAL.",
+      "parentUuid": "a2e435df_878c16d8",
+      "revId": "c23dee4841571dc96e828d73948ec8182130a66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
