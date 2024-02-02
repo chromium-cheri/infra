@@ -34,6 +34,24 @@
       "parentUuid": "bedcf6c5_2ed7cd46",
       "revId": "ce3cdff398897c8a2a8c0485a09045e440305fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a8dc12_375d19fe",
+        "filename": "build/tests/vpython.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-02T03:22:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a160a00_ae292c98",
+      "revId": "ce3cdff398897c8a2a8c0485a09045e440305fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
