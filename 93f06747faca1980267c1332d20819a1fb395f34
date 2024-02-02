@@ -16,6 +16,24 @@
       "message": "Do we really need to reserve this since there are no users of it yet?",
       "revId": "93f06747faca1980267c1332d20819a1fb395f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e86604_fad3a26c",
+        "filename": "go/src/infra/cros/fleetcost/api/indicator.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-02-02T00:18:54Z",
+      "side": 1,
+      "message": "+1, I think it should be safe to just update the type?",
+      "parentUuid": "21205a91_05cc7050",
+      "revId": "93f06747faca1980267c1332d20819a1fb395f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
