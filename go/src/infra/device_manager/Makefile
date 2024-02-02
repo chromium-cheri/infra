@@ -42,30 +42,26 @@ build:
 # Run service locally as a binary
 .PHONY: dev
 dev: build
-	DB_HOST='localhost' \
-	DB_USER='postgres' \
-	DB_PASS='password' \
-	DB_PORT='5432' \
-	DB_NAME='device_manager_db' \
 	./device-lease-service \
 	--auth-service-host=${LUCI_AUTH_SERVICE} \
 	--grpc-addr=":50051" \
 	--http-addr=":8800" \
-	--admin-addr=":8900"
+	--admin-addr=":8900" \
+	--db-host='localhost' \
+	--db-port='5432' \
+	--db-name='device_manager_db' \
+	--db-user='postgres' \
+	--db-password-secret="devsecret://cGFzc3dvcmQ"
 
-# Build Docker service
-.PHONY: build-docker
-build-docker: build
-	docker build --tag=gcr.io/${GCP_PROJECT}/device-lease-service:latest --file=./cmd/device_lease_service/docker/Dockerfile .
+# Build Docker compose service
+.PHONY: build-docker-compose
+build-docker-compose: build
+	docker compose -f docker-compose.dev.yml build --no-cache
 
-# Push Docker image to GCP
-.PHONY: push-image
-push-image: build-docker
-	docker push gcr.io/${GCP_PROJECT}/device-lease-service:latest
 
 # Run Docker service locally using Docker Compose
 .PHONY: docker-service
-docker-service: build-docker
+docker-service: build-docker-compose
 	CURRENT_UID="$(id -u):$(id -g)" \
 	docker compose -f docker-compose.dev.yml up \
 	device_lease_service
