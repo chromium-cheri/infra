@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52833ff3_44d741b6",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-02T18:26:20Z",
+      "side": 1,
+      "message": "I considered making that comment, but the regex matching against the number at the end means that if that a machine type doesn\u0027t end in a number you\u0027ll get an `Unknown machine type` error instead of `Unknown core count in machine type`, so I felt that was slightly better failure case.",
+      "parentUuid": "0b6b0c9f_c83e5a25",
+      "range": {
+        "startLine": 144,
+        "startChar": 40,
+        "endLine": 144,
+        "endChar": 57
+      },
+      "revId": "713c03f835d32df80ebf778161bd3142b07fb624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "015c0a8a_770e6456",

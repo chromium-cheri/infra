@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f28304_d1b970bb",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-02-02T18:26:20Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tlog.Fatalln(\"Unknown core count in machine type: \", machineType)\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 15,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "58aa895efa2c41ef29c61dc945a9a90e6a942328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
