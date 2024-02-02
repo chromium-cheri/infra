@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa767b1_1878fbda",
+        "filename": "go/src/infra/build/siso/scandeps/hmap_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-02T04:34:24Z",
+      "side": 1,
+      "message": "well, if this is the requirements, it would not be done by go generate, I think.",
+      "parentUuid": "188f3663_c1b44b47",
+      "revId": "6aa4a344f1e5d3d1ebd993108f2e84b67247750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98e8f73_77eefbb7",
