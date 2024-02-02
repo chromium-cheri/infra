@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac5bc91_7418875e",
+        "filename": "go/src/infra/build/siso/scandeps/hmap_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-02T04:44:14Z",
+      "side": 1,
+      "message": "https://go.dev/blog/generate\n\n\u003e Just keep in mind that it is for package authors, not clients, if only for the reason that the program it invokes might not be available on the target machine.",
+      "parentUuid": "b1f5113f_4e3a0fb7",
+      "revId": "6aa4a344f1e5d3d1ebd993108f2e84b67247750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98e8f73_77eefbb7",
