@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293192c7_94b73319",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.test.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "nit: Make this test a little more generic. Just something like:\n```\nlet triggered \u003d false;\n...\nonTrigger\u003d{() \u003d\u003e {\n  triggered \u003d true;\n}}\n```",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61894df_7c7908e8",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "in code it\u0027s better to avoid abbreviations. Also, this can be a directory or a directory + filename, so rename this to `expandPath`",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b8b9ab_e0f1c45f",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsContext.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "`expandTest`",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a1552f_7c3b2390",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsSearchParams.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "`EXPAND_PATH \u003d \u0027expp\u0027`\n\nAlso, an alternative way to do this is to construct the URL this way:\n`\u0026exp\u003dp:src/\u0026exp\u003dt:MyTest`\nThis uses a bit more processing, but it also allows for future flexibility in case you need to add more expand types in there. For example, component or builder or other things.\n\n\nI don\u0027t think you need to make this change now, but just wanted to note it as an option. It makes perfect sense to make this change later when/if we need to add more types to expand (like Component or Builder)",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a29ab88_eb5387cd",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.test.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "A test in here to check if clicking the copy button copies a URL to the clipboard would be nice.",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58dbbac0_8a3cf1b9",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "You only need a single `Snackbar` component for the entire page. You can probably put `\u003cSnackbar\u003e` after the `\u003cDataTable\u003e` element. Doing it here creates a Snackbar for each row you\u0027re rendering.",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f85324d_07ee2dc0",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/pages/resources/TestsPage.test.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "Break this up into more lines. Also, expd and expt should have different values.",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e751c1_f5a1e848",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/pages/resources/TestsPage.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-02T19:53:14Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "ffa378b67c3bd9ffc04b617066b583b376573da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
