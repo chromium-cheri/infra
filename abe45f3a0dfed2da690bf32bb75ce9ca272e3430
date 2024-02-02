@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0513c400_7a126e91",
+        "filename": "3pp/rr/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1549252
+      },
+      "writtenOn": "2024-02-02T19:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c85637_fc1d230f",
+      "revId": "abe45f3a0dfed2da690bf32bb75ce9ca272e3430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b79664c3_84b44acf",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-02-02T02:21:48Z",
       "side": 1,
       "message": "Rather than this, you should raise a ValueError if the platform is not in the supported list.",
+      "revId": "abe45f3a0dfed2da690bf32bb75ce9ca272e3430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eea59f5_2881967c",
+        "filename": "3pp/rr/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549252
+      },
+      "writtenOn": "2024-02-02T19:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79664c3_84b44acf",
       "revId": "abe45f3a0dfed2da690bf32bb75ce9ca272e3430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
