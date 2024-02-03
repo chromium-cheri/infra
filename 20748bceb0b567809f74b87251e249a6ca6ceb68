@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f799a6d_89c015e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-02-03T19:03:07Z",
+      "side": 1,
+      "message": "Thanks Yuxuan! \n\nSome nits but generally LGTM - is there a demo we can test this at just be extra safe?  \n\nNot blocking this CL, but when we have more time, I think we should: \n\n1. Update this code to be less duplicated \n2. Make this change for other migrated trackers as well, not just Chromium",
+      "revId": "20748bceb0b567809f74b87251e249a6ca6ceb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1e907b_1ba0fcef",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-02-03T19:03:07Z",
+      "side": 1,
+      "message": "Nit: rm trailing whitespace",
+      "revId": "20748bceb0b567809f74b87251e249a6ca6ceb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f256327_194bb598",
+        "filename": "appengine/monorail/static_src/reducers/issueV0.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-02-03T19:03:07Z",
+      "side": 1,
+      "message": "Nit: missing semicolon",
+      "revId": "20748bceb0b567809f74b87251e249a6ca6ceb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
