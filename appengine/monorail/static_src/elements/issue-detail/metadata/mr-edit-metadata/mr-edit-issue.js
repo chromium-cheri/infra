@@ -354,7 +354,7 @@ export class MrEditIssue extends connectStore(LitElement) {
    get _migratedLink() {
     if (this.migratedType === migratedTypes.BUGANIZER_TYPE) {
       const link =
-        html`<a href="https://issuetracker.google.com/issues/${this.migratedId}">b/${this.migratedId}</a>`;
+        html`<a href="https://issues.chromium.org/issues/${this.migratedId}">b/${this.migratedId}</a>`;
       return html`<p>This issue has moved to ${link}. Updates should be posted in ${link}.</p>`;
     } else {
       return html`<p>This issue has been migrated to Launch, see link in final comment below.</p>`;
