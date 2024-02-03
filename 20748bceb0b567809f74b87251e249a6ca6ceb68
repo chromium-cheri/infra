@@ -50,6 +50,29 @@
       "message": "Nit: missing semicolon",
       "revId": "20748bceb0b567809f74b87251e249a6ca6ceb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc9ab78_cfa093ca",
+        "filename": "appengine/monorail/static_src/reducers/issueV0.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-02-03T19:06:03Z",
+      "side": 1,
+      "message": "Think you could just write the one-liner function form\n```suggestion\n  (issue, labelRefs) \u003d\u003e issue.projectName,\n```",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 4
+      },
+      "revId": "20748bceb0b567809f74b87251e249a6ca6ceb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
