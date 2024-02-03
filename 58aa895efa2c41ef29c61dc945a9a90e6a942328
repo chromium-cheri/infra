@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "216988a9_6669faeb",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-02-03T02:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91f28304_d1b970bb",
+      "range": {
+        "startLine": 151,
+        "startChar": 15,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "58aa895efa2c41ef29c61dc945a9a90e6a942328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02d0088_94744f30",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-02T18:33:06Z",
       "side": 1,
       "message": "Sorry, I forgot to make this comment yesterday, you can use FindStringSubmatch and then you don\u0027t have to convert the input to []byte and convert the matches to string.\n```suggestion\n\tmachineTypeRe :\u003d regexp.MustCompile(`^([^-]+)-[^-]+-(\\d+)$`)\n\tmatches :\u003d machineTypeRe.FindStringSubmatch(machineType)\n\tif len(matches) !\u003d 3 {\n\t\tlog.Fatalln(\"Unknown machine type: \", machineType)\n\t}\n\tcores, err :\u003d strconv.Atoi(matches[2])\n\tif err !\u003d nil {\n\t\tlog.Fatalln(\"Uknown core count in machine type: \", machineType)\n\t}\n\treturn matches[1], int64(cores)\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "58aa895efa2c41ef29c61dc945a9a90e6a942328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee0b513_957b164a",
+        "filename": "go/src/infra/chromium/gce_quota_checker/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-02-03T02:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02d0088_94744f30",
       "range": {
         "startLine": 144,
         "startChar": 0,
