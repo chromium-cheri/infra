@@ -95,7 +95,7 @@ describe('mr-issue-link', () => {
     await element.updateComplete;
 
     const link = element.shadowRoot.querySelector('#bugLink');
-    assert.include(link.href.trim(), 'https://issuetracker.google.com/issues/5678');
+    assert.include(link.href.trim(), 'https://issues.chromium.org/issues/5678');
     assert.equal(link.title, '');
   });
 
