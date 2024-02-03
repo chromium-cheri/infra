@@ -54,6 +54,14 @@ type quotaVals struct {
 	used int64
 }
 
+func (q quotaVals) GetUsagePercent() float64 {
+	return 100 * float64(q.used) / float64(q.max)
+}
+
+func (q quotaVals) String() string {
+	return fmt.Sprintf("%.2f%% (%d of %d)", q.GetUsagePercent(), q.used, q.max)
+}
+
 type regionQuotas struct {
 	// One-per instance quotas
 	instancesQuota quotaVals
@@ -70,19 +78,20 @@ type regionQuotas struct {
 	localSSDPerFamilyQuota map[string]*quotaVals
 }
 
-func parseFlags() (string, bool, []string) {
+func parseFlags() (string, float64, bool, []string) {
 	gcpProject := flag.String("project", "google.com:chromecompute", "ID of the project to get quota for.")
 	isVerbose := flag.Bool("verbose", false, "Prints full quota usage.")
+	cutoffPercent := flag.Float64("cutoff-percent", 100.0, "Percentage of a quota's consumption to fail on.")
 	flag.Usage = func() {
 		fmt.Printf("%v\n", USAGE)
 		os.Exit(1)
 	}
 	flag.Parse()
 	paths := flag.Args()
-	if len(paths) == 0 {
+	if len(paths) == 0 || *cutoffPercent < 0.0 || *cutoffPercent > 100.0 {
 		flag.Usage()
 	}
-	return *gcpProject, *isVerbose, paths
+	return *gcpProject, *cutoffPercent, *isVerbose, paths
 }
 
 func queryTimeSeriesQuota(ctx context.Context, client *monitoring.MetricClient, quotaName string, project string) *monitoring.TimeSeriesIterator {
@@ -386,9 +395,94 @@ func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quot
 	}
 }
 
+func findQuotaErrors(quotasPerRegion map[string]*regionQuotas, quotasPerNetwork map[string]*quotaVals, cutoffPercent float64, isVerbose bool) []string {
+	var quotaErrors []string
+	// Check network quotas.
+	for network, quota := range quotasPerNetwork {
+		percent := quota.GetUsagePercent()
+		desc := fmt.Sprintf("Instances in network %s at %s", network, quota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+	}
+
+	// Check per-region quotas.
+	for region, quotas := range quotasPerRegion {
+		percent := quotas.instancesQuota.GetUsagePercent()
+		desc := fmt.Sprintf("Instances in region %s at %s", region, quotas.instancesQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.ipsQuota.GetUsagePercent()
+		desc = fmt.Sprintf("IPs in %s at %s", region, quotas.ipsQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.cpusQuota.GetUsagePercent()
+		desc = fmt.Sprintf("CPUs in %s at %s", region, quotas.cpusQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.n2CpusQuota.GetUsagePercent()
+		desc = fmt.Sprintf("N2 CPUs in %s at %s", region, quotas.n2CpusQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.hddQuota.GetUsagePercent()
+		desc = fmt.Sprintf("HDD in %s at %s", region, quotas.hddQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		percent = quotas.remoteSSDQuota.GetUsagePercent()
+		desc = fmt.Sprintf("Remote SSDs in %s at %s", region, quotas.remoteSSDQuota)
+		if percent >= cutoffPercent {
+			quotaErrors = append(quotaErrors, desc)
+		}
+		if isVerbose && percent > 0 {
+			fmt.Println(desc)
+		}
+
+		// Check local SSD quota in this region.
+		for vmFamily, quota := range quotas.localSSDPerFamilyQuota {
+			percent = quota.GetUsagePercent()
+			desc = fmt.Sprintf("Local SSDs for %s in %s at %s", vmFamily, region, quota)
+			if percent >= cutoffPercent {
+				quotaErrors = append(quotaErrors, desc)
+			}
+			if isVerbose && percent > 0 {
+				fmt.Println(desc)
+			}
+		}
+	}
+	return quotaErrors
+}
+
 func main() {
 	ctx := context.Background()
-	project, _, cfgPaths := parseFlags()
+	project, cutoffPercent, isVerbose, cfgPaths := parseFlags()
 
 	// Query GCE for all relevant quotas for the project.
 	quotasPerRegion, regionNames := getRegionQuotas(ctx, project)
@@ -399,5 +493,16 @@ func main() {
 	// the oroject.
 	parseCfgFiles(project, cfgPaths, regionNames, quotasPerRegion, quotasPerNetwork)
 
-	// TODO: Finish the rest.
+	// Find where used > max for all quotas.
+	quotaErrors := findQuotaErrors(quotasPerRegion, quotasPerNetwork, cutoffPercent, isVerbose)
+	if len(quotaErrors) > 0 {
+		if isVerbose {
+			fmt.Println()
+		}
+		fmt.Fprintln(os.Stderr, "UH OH! One more quotas at or near the max")
+		for _, quotaError := range quotaErrors {
+			fmt.Fprintln(os.Stderr, quotaError)
+		}
+		os.Exit(1)
+	}
 }
