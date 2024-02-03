@@ -765,6 +765,15 @@ export const migratedType = createSelector(
   },
 );
 
+// Gets the Issue project name of a moved issue.
+export const projectName = createSelector(
+  viewedIssue,
+  labelRefs,
+  (issue, labelRefs) => {
+    return issue.projectName
+  },
+);
+
 export const isOpen = createSelector(
     viewedIssue,
     (issue) => issue && issue.statusRef && issue.statusRef.meansOpen || false);
