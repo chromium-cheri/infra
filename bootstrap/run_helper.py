@@ -88,7 +88,8 @@ def boot_venv(script, env_path):
 
 
 def run_py_main(args, runpy_path, env_path, package):
-  boot_venv(runpy_path, env_path)
+  if env_path:
+    boot_venv(runpy_path, env_path)
 
   import argparse
   import runpy
