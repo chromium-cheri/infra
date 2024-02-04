@@ -16,6 +16,74 @@
       "message": "The tryjob failures don\u0027t look related to this change. arm64 is failing the same way at top-of-tree. The \"bzip2 already exists\" failure occurs even with disjoint subsets of this change such as [5262857](https://chromium-review.googlesource.com/c/infra/infra/+/5262857?tab\u003dchecks) or [5260717](https://chromium-review.googlesource.com/c/infra/infra/+/5260717?tab\u003dchecks), as if something that is already broken is no longer using a cached success.",
       "revId": "bc26e96cd4586340210006e579553696da112baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dab1d24_fe05e53b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-04T23:04:11Z",
+      "side": 1,
+      "message": "Sorry, something looks broken with the verify scripts, but I don\u0027t think it\u0027s due to your CL. I\u0027ll look into that.",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe32e3d0_ad96ce92",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-04T23:04:11Z",
+      "side": 1,
+      "message": "This definition is for python 2.7, which is no longer used in depot tools. You may just want to mark this unsupported for riscv64 unless it absolutely just works out of the box. (We will remove the package definition eventually but there are a couple of use cases still outstanding)",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ca8afd_336a654b",
+        "filename": "3pp/protobuf-cpp/3pp.pb",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-04T23:04:11Z",
+      "side": 1,
+      "message": "I seem to remember you saying you only needed cpython3 and ninja -- I don\u0027t think this is in the transitive dependencies for either of those packages, so feel free to also mark it unsupported if you run into any problems.",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71324b5_29988dea",
+        "filename": "3pp/zephyr_sdk/fetch.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-04T23:04:11Z",
+      "side": 1,
+      "message": "You probably don\u0027t actually need this package? Again maybe better to mark it unsupported in 3pp.pb.",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
