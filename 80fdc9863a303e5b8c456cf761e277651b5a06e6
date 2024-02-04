@@ -39,6 +39,48 @@
       },
       "revId": "80fdc9863a303e5b8c456cf761e277651b5a06e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ca4fe0_61318631",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-02-04T22:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa57124d_b6c0a1a7",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 76
+      },
+      "revId": "80fdc9863a303e5b8c456cf761e277651b5a06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26b5081_d8be615b",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-02-04T22:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bacc7110_76bac07b",
+      "revId": "80fdc9863a303e5b8c456cf761e277651b5a06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
