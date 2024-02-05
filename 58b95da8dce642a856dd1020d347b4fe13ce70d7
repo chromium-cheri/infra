@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ebbfde_4725419c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:04:34Z",
+      "side": 1,
+      "message": "Which linter is it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db60702_895741a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:04:34Z",
+      "side": 1,
+      "message": "Can you clarify what the new pattern is?\n\nIn a module like golang.org/x/build (and most Go code elsewhere) I\u0027m used to two blocks, one for standard library, another for non-standard library. It seems in this module we also have \"infra/\" paths that don\u0027t have a dot in the first path element, so they might deserve a third section for themselves. I _think_ that might be what this CL is aiming to do.\n\nCan we get by with no more than those 3? Right now some of the files seem to separate \"golang.org/x/\" imports from \"go.chromium.org/\" ones and I\u0027m unsure if the linter is requiring that, or it\u0027s just a matter of needing some blanks lines to be removed manually.",
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a67bed_7d1b2f7f",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:04:34Z",
+      "side": 1,
+      "message": "Is this blank line needed or accidental?",
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
