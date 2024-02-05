@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79ff2735_42df7c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-05T01:03:23Z",
+      "side": 1,
+      "message": "I believe this is a bug in a recent vpython release. Fix is https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5266438 and we will roll this out ASAP.",
+      "parentUuid": "2dab1d24_fe05e53b",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe32e3d0_ad96ce92",
         "filename": "3pp/cpython/3pp.pb",
         "patchSetId": 11
