@@ -22,6 +22,30 @@
       },
       "revId": "b5ae37c2baed7fd3c08c8e22dabcf83ae2bf3c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ccb31b_75d3b4c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-02-05T19:24:02Z",
+      "side": 1,
+      "message": "I changed it to the cmd/coordinator behavior.",
+      "parentUuid": "abc09eed_f69a766f",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "b5ae37c2baed7fd3c08c8e22dabcf83ae2bf3c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
