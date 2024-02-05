@@ -129,6 +129,8 @@ STANDARD_ADMIN_PERMISSIONS = [
 STANDARD_ISSUE_PERMISSIONS = [
     VIEW, EDIT_ISSUE, ADD_ISSUE_COMMENT, DELETE_ISSUE, FLAG_SPAM]
 
+ARCHIVED_PROJECT_UNAlLOWED_EXTRA_PERMISSIONS = [EDIT_ISSUE, COMMIT]
+
 # Monorail has no source control, but keep COMMIT for backward compatability.
 STANDARD_SOURCE_PERMISSIONS = [COMMIT]
 
@@ -589,7 +591,11 @@ def GetExtraPerms(project, member_id):
   _, extra_perms = FindExtraPerms(project, member_id)
 
   if extra_perms:
-    return list(extra_perms.perms)
+    # Filter out the EDIT_ISSUE extra perm for an archived project.
+    filtered_extra_perms = filter(
+        lambda perm: perm not in ARCHIVED_PROJECT_UNAlLOWED_EXTRA_PERMISSIONS or
+        project.state != project_pb2.ProjectState.ARCHIVED, extra_perms.perms)
+    return list(filtered_extra_perms)
   else:
     return []
 
