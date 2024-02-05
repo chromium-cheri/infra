@@ -88,6 +88,24 @@
       "parentUuid": "4db15713_a7b101b5",
       "revId": "4453a4890147c7704895dd7a85bdeabc881001ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4c67f6_d69478b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-05T00:44:22Z",
+      "side": 1,
+      "message": "https://journal.optivem.com/p/unit-testing-harmful\nhttps://engdoc.corp.google.com/eng/doc/tott/episodes/504.md?cl\u003dhead\n\nunit test here could be written but would be change detector test and considered harmful, I think.",
+      "parentUuid": "909135c4_b7f750c0",
+      "revId": "4453a4890147c7704895dd7a85bdeabc881001ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
