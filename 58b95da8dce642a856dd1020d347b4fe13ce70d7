@@ -127,6 +127,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7581aed_74177bb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-05T22:18:51Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/.golangci.yml#14",
+      "parentUuid": "c48b434a_10584e7c",
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51bc033b_a77efc77",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
