@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac9db0f_60d47473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-02-05T23:02:24Z",
+      "side": 1,
+      "message": "This all seems like the program outline, in which case LGTM.\n\nI\u0027m curious as to how the rest of the command fleshes out, especially with respect to command option parsing and response handling.",
+      "revId": "3e079e0f7947e2a4d04230f9ed584562edfcb43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d17f44b_61ad8975",
