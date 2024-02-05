@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c8cddd5_544bfe48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:13:37Z",
+      "side": 1,
+      "message": "Got it, thanks.",
+      "parentUuid": "408a7c4d_acff99be",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2db60702_895741a4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -79,6 +103,41 @@
       "side": 1,
       "message": "I... frankly have no idea what the policy is. this is just what golang-ci-lint seems to want (I ran what Tricium told me to: `golang-ci-lint run --fix`).",
       "parentUuid": "2db60702_895741a4",
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48b434a_10584e7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:13:37Z",
+      "side": 1,
+      "message": "I see, thanks.",
+      "parentUuid": "2fba632e_b7d1a863",
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51bc033b_a77efc77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:13:37Z",
+      "side": 1,
+      "message": "Thanks.",
       "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -114,6 +173,24 @@
       "side": 1,
       "message": "it\u0027s just what golang-ci-lint wanted. *shrug*",
       "parentUuid": "41a67bed_7d1b2f7f",
+      "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12ee1e3_6afe9087",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-05T22:13:37Z",
+      "side": 1,
+      "message": "Ok. Maybe some of the blank lines can be removed and they won\u0027t come back, or maybe they will. It seems fine not to worry about it in this context.",
+      "parentUuid": "1f1c95ef_e38a8eaa",
       "revId": "58b95da8dce642a856dd1020d347b4fe13ce70d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
