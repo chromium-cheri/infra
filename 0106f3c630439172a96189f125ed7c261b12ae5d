@@ -34,6 +34,24 @@
       "parentUuid": "45d8e239_6ea649b3",
       "revId": "0106f3c630439172a96189f125ed7c261b12ae5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac90fa2_498679af",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report_not_useful.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-02-06T19:33:30Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "8f1d2fbb_2fceeea3",
+      "revId": "0106f3c630439172a96189f125ed7c261b12ae5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
