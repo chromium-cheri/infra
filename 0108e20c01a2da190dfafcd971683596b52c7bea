@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e29e25d_3f476998",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/navbar/NavBar.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "Small nit, but this line shouldn\u0027t be this long. Should be easy to break this up across multiple lines.\n\nAlso, since this is a repeated component, might make sense to create a function that returns the full \u003cButton\u003e element so that changes are easier to make in the future.",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1121febc_7aaab6c1",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.test.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "This should be split into two tests. One test should take in a expandedRowIds and, post-render, verify that the nested row is visible.\n\nThe other test should take a onTrigger function and verify that, post click, the triggered boolean has changed.",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72ff93b_c4226819",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/components/table/DataTableRow.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "This should take a boolean on whether it\u0027s open or not. While that may not be used now, it\u0027s kinda expected for an onTrigger callback.\n```\nprops.onTrigger(!isOpen);\n```",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3db69f_c03e316c",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsSearchParams.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "```\nexport const EXPAND_DIR\nexport const EXPAND_TEST\n```",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522f9a43_27144e3b",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.test.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d73dc5_d80a8d94",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/TestMetricsTable.test.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "Safer is probably to do `toContain(\u0027\u0026expp\u003dpathName/\u0027)`\n\nWhy is `\u0026expt\u003dundefined`? Shouldn\u0027t it just not be there if there\u0027s no test to expand?",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940d29c5_52eca69d",
+        "filename": "go/src/infra/appengine/chrome-test-health/frontend/src/features/resources/tests/testUtils.tsx",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2024-02-06T04:02:37Z",
+      "side": 1,
+      "message": "`expandDir` and `expandTest`",
+      "revId": "0108e20c01a2da190dfafcd971683596b52c7bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
