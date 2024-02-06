@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f8953f_a5452641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-06T02:09:51Z",
+      "side": 1,
+      "message": "There\u0027s no shadow bucket configured for infra-internal, so I wasn\u0027t able to test with led, however I did verify that test.py passes locally with no ENV directory present.",
+      "revId": "01e570c3bc3d876e4ebcc1c276869481d354ed87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
