@@ -87,6 +87,24 @@
       "parentUuid": "1d49cbf7_9d8ed654",
       "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0dc0377_7402d14e",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-06T22:15:26Z",
+      "side": 1,
+      "message": "Updated as discussed 😊",
+      "parentUuid": "a1ef03fb_2db30392",
+      "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
