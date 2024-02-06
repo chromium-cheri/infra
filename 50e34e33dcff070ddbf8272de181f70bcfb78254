@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263724d1_e84b97e9",
+        "filename": "go/src/infra/device_manager/requirements.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-02-06T23:14:01Z",
+      "side": 1,
+      "message": "I pinned `pip-tools` too but not sure if that is necessary? This works when I run `pip install -r requirements.txt`.",
+      "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
