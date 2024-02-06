@@ -340,10 +340,13 @@ func toConfigPath(p *build.Path, path string) string {
 }
 
 // Lookup returns a step rule for the edge.
-func (sc StepConfig) Lookup(ctx context.Context, bpath *build.Path, edge *ninjautil.Edge) (StepRule, bool) {
+func (sc StepConfig) Lookup(ctx context.Context, bpath *build.Path, state *ninjautil.State, eid ninjautil.EdgeID) (StepRule, bool) {
+	edge := state.Edge(eid)
 	var out, outConfig string
 	if len(edge.Outputs()) > 0 {
-		out = bpath.MaybeFromWD(edge.Outputs()[0].Path())
+		nid := edge.Outputs()[0]
+		node := state.Node(nid)
+		out = bpath.MaybeFromWD(node.Path())
 		outConfig = toConfigPath(bpath, out)
 	}
 	actionName := edge.RuleName()

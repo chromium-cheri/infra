@@ -31,9 +31,9 @@ import (
 
 // StepDef is a ninja build step definition.
 type StepDef struct {
-	id   string
-	edge *ninjautil.Edge
-	next build.StepDef
+	id     string
+	edgeID ninjautil.EdgeID
+	next   build.StepDef
 
 	ruleReady bool
 	rule      StepRule
@@ -49,7 +49,7 @@ type StepDef struct {
 }
 
 type edgeRule struct {
-	edge *ninjautil.Edge
+	edgeID ninjautil.EdgeID
 
 	mu          sync.Mutex
 	ruleChecked bool
@@ -67,11 +67,12 @@ func (er *edgeRule) ensure(ctx context.Context, globals *globals) (gotRule bool,
 		return false, StepRule{}, false
 	}
 	er.ruleChecked = true
-	rule, pure = globals.stepConfig.Lookup(ctx, globals.path, er.edge)
-	if !pure && er.edge.Binding("solibs") == "" {
+	edge := globals.nstate.Edge(er.edgeID)
+	rule, pure = globals.stepConfig.Lookup(ctx, globals.path, globals.nstate, er.edgeID)
+	if !pure && edge.Binding("solibs") == "" {
 		// remove edgeRule for all outputs of the edge from edgeRules
 		// for non-pure and no solibs step.
-		for _, output := range er.edge.Outputs() {
+		for _, output := range edge.Outputs() {
 			outPath := globals.targetPath(output)
 			globals.edgeRules.Delete(outPath)
 		}
@@ -82,21 +83,22 @@ func (er *edgeRule) ensure(ctx context.Context, globals *globals) (gotRule bool,
 	return true, rule, true
 }
 
-func (g *Graph) newStepDef(ctx context.Context, edge *ninjautil.Edge, next build.StepDef) *StepDef {
+func (g *Graph) newStepDef(ctx context.Context, edgeID ninjautil.EdgeID, next build.StepDef) *StepDef {
 	id := uuid.New().String()
 	stepDef := &StepDef{
 		id:      id,
-		edge:    edge,
+		edgeID:  edgeID,
 		next:    next,
 		globals: g.globals,
 	}
+	globals := g.globals
+	edge := globals.nstate.Edge(edgeID)
 	if !edge.IsPhony() {
 		// always sets edgeRule.
 		// it will check siso_rule later.
 		er := &edgeRule{
-			edge: edge,
+			edgeID: edgeID,
 		}
-		globals := g.globals
 		for _, out := range edge.Outputs() {
 			outPath := globals.targetPath(out)
 			globals.edgeRules.Store(outPath, er)
@@ -116,10 +118,11 @@ func (s *StepDef) EnsureRule(ctx context.Context) {
 		return
 	}
 	s.ruleReady = true
-	if s.edge.IsPhony() {
+	edge := s.globals.nstate.Edge(s.edgeID)
+	if edge.IsPhony() {
 		return
 	}
-	outputs := s.edge.Outputs()
+	outputs := edge.Outputs()
 	if len(outputs) == 0 {
 		return
 	}
@@ -135,7 +138,7 @@ func (s *StepDef) EnsureRule(ctx context.Context) {
 	var gotRule bool
 	gotRule, s.rule, s.pure = er.ensure(ctx, s.globals)
 	if !gotRule {
-		s.rule, s.pure = s.globals.stepConfig.Lookup(ctx, s.globals.path, s.edge)
+		s.rule, s.pure = s.globals.stepConfig.Lookup(ctx, s.globals.path, s.globals.nstate, s.edgeID)
 		if log.V(1) {
 			clog.Infof(ctx, "rule:%t", s.pure)
 		}
@@ -168,12 +171,14 @@ func (s *StepDef) RuleName() string {
 
 // ActionName returns action name of the step.
 func (s *StepDef) ActionName() string {
-	return s.edge.RuleName()
+	edge := s.globals.nstate.Edge(s.edgeID)
+	return edge.RuleName()
 }
 
 // Args returns command line arguments of the step.
 func (s *StepDef) Args(ctx context.Context) []string {
-	args := stepArgs(s.edge)
+	edge := s.globals.nstate.Edge(s.edgeID)
+	args := stepArgs(edge)
 	if len(args) > 3 && args[0] == "ninja" && args[1] == "-t" && args[2] == "msvc" {
 		flagSet := flag.NewFlagSet("ninja-msvc", flag.ContinueOnError)
 		tool := "msvc"
@@ -212,7 +217,8 @@ func stepArgs(edge *ninjautil.Edge) []string {
 
 // IsPhony returns whether the step if phony or not.
 func (s *StepDef) IsPhony() bool {
-	return s.edge.IsPhony()
+	edge := s.globals.nstate.Edge(s.edgeID)
+	return edge.IsPhony()
 }
 
 // Binding returns a binding of the step.
@@ -221,18 +227,19 @@ func (s *StepDef) IsPhony() bool {
 // StepDef may overwrites Ninja bindings. e.g. deps, restat.
 // StepDef also has custom bindings. e.g. remote_wrapper, remote_command.
 func (s *StepDef) Binding(name string) string {
+	edge := s.globals.nstate.Edge(s.edgeID)
 	switch name {
 	case "deps":
 		if s.rule.Deps == "none" {
 			return ""
 		}
-		if s.rule.Deps == "depfile" && s.edge.Binding("depfile") == "" {
+		if s.rule.Deps == "depfile" && edge.Binding("depfile") == "" {
 			return ""
 		}
 		if s.rule.Deps != "" {
 			return s.rule.Deps
 		}
-		return s.edge.Binding(name)
+		return edge.Binding(name)
 	case "remote_wrapper":
 		return s.rule.RemoteWrapper
 	case "remote_command":
@@ -245,7 +252,7 @@ func (s *StepDef) Binding(name string) string {
 	case "envfile":
 		return s.envfile
 	case "gn_target":
-		return s.globals.gnTargets[s.edge].String()
+		return s.globals.gnTargets[s.edgeID].String()
 
 	case "use_remote_exec_wrapper":
 		if s.rule.UseRemoteExecWrapper {
@@ -265,7 +272,7 @@ func (s *StepDef) Binding(name string) string {
 		if s.rule.Restat {
 			return "true"
 		}
-		return s.edge.Binding(name)
+		return edge.Binding(name)
 	case "impure":
 		if s.rule.Impure {
 			return "true"
@@ -274,15 +281,15 @@ func (s *StepDef) Binding(name string) string {
 	case "timeout":
 		return s.rule.Timeout
 	case "pool":
-		pool := s.edge.Pool()
-		return pool.Name()
+		return edge.PoolName()
 	}
-	return s.edge.Binding(name)
+	return edge.Binding(name)
 }
 
 // Depfile returns exec-root relative depfile path or empty if not set.
 func (s *StepDef) Depfile() string {
-	depfile := s.edge.UnescapedBinding("depfile")
+	edge := s.globals.nstate.Edge(s.edgeID)
+	depfile := edge.UnescapedBinding("depfile")
 	if depfile == "" {
 		return ""
 	}
@@ -291,7 +298,8 @@ func (s *StepDef) Depfile() string {
 
 // Rspfile returns exec-root relative rspfile path or empty if not set.
 func (s *StepDef) Rspfile() string {
-	rspfile := s.edge.UnescapedBinding("rspfile")
+	edge := s.globals.nstate.Edge(s.edgeID)
+	rspfile := edge.UnescapedBinding("rspfile")
 	if rspfile == "" {
 		return ""
 	}
@@ -322,7 +330,8 @@ func (s *StepDef) Inputs(ctx context.Context) []string {
 	seen := make(map[string]bool)
 	var targets []string
 	globals := s.globals
-	for _, in := range s.edge.Inputs() {
+	edge := globals.nstate.Edge(s.edgeID)
+	for _, in := range edge.Inputs() {
 		p := globals.targetPath(in)
 		if seen[p] {
 			continue
@@ -330,7 +339,7 @@ func (s *StepDef) Inputs(ctx context.Context) []string {
 		seen[p] = true
 		targets = append(targets, p)
 	}
-	for _, p := range edgeSolibs(s.edge) {
+	for _, p := range edgeSolibs(edge) {
 		clog.Infof(ctx, "solib %s", p)
 		p := globals.path.MaybeFromWD(p)
 		if seen[p] {
@@ -352,7 +361,8 @@ func (s *StepDef) TriggerInputs(ctx context.Context) ([]string, error) {
 	seen := make(map[string]bool)
 	var targets []string
 	globals := s.globals
-	for _, in := range s.edge.TriggerInputs() {
+	edge := s.globals.nstate.Edge(s.edgeID)
+	for _, in := range edge.TriggerInputs() {
 		p := globals.targetPath(in)
 		if seen[p] {
 			continue
@@ -388,14 +398,16 @@ func (s *StepDef) DepInputs(ctx context.Context) ([]string, error) {
 func depInputs(ctx context.Context, s *StepDef) ([]string, error) {
 	var deps []string
 	var err error
-	switch s.edge.Binding("deps") {
+	edge := s.globals.nstate.Edge(s.edgeID)
+	switch edge.Binding("deps") {
 	case "gcc", "msvc":
 		// deps info is stored in deps log.
-		outputs := s.edge.Outputs()
+		outputs := edge.Outputs()
 		if len(outputs) == 0 {
 			return nil, fmt.Errorf("%w: no outputs", build.ErrMissingDeps)
 		}
-		out := outputs[0].Path()
+		outNode := s.globals.nstate.Node(outputs[0])
+		out := outNode.Path()
 		deps, _, err = s.globals.depsLog.Get(ctx, out)
 		if err != nil {
 			return nil, fmt.Errorf("%w: failed to lookup deps log %s: %v", build.ErrMissingDeps, out, err)
@@ -406,12 +418,12 @@ func depInputs(ctx context.Context, s *StepDef) ([]string, error) {
 
 	case "":
 		// deps info is in depfile
-		depfile := s.edge.UnescapedBinding("depfile")
+		depfile := edge.UnescapedBinding("depfile")
 		if depfile == "" {
 			return nil, nil
 		}
 		df := s.globals.path.MaybeFromWD(depfile)
-		if s.edge.Binding("generator") != "" {
+		if edge.Binding("generator") != "" {
 			// e.g. rule gn.
 			// generator runs locally, so believe a local file
 			// rather than a file in hashfs.
@@ -624,7 +636,8 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 	seen := make(map[string]bool)
 	var inputs []string
 	globals := s.globals
-	for _, in := range s.edge.Inputs() {
+	edge := globals.nstate.Edge(s.edgeID)
+	for _, in := range edge.Inputs() {
 		p := globals.targetPath(in)
 		if seen[p] {
 			continue
@@ -635,7 +648,7 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 		}
 		inputs = append(inputs, p)
 	}
-	for _, p := range edgeSolibs(s.edge) {
+	for _, p := range edgeSolibs(edge) {
 		p = globals.path.MaybeFromWD(p)
 		if seen[p] {
 			continue
@@ -666,12 +679,13 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 			iseen[k] = v
 		}
 		filter := s.rule.IndirectInputs.filter(ctx)
-		for _, in := range s.edge.Inputs() {
-			edge, ok := in.InEdge()
+		for _, in := range edge.Inputs() {
+			inNode := globals.nstate.Node(in)
+			edgeID, ok := inNode.InEdge()
 			if !ok {
 				continue
 			}
-			inputs = s.appendIndirectInputs(ctx, filter, edge, inputs, iseen)
+			inputs = s.appendIndirectInputs(ctx, filter, edgeID, inputs, iseen)
 		}
 		// and need to expand inputs for toolchain input etc.
 	}
@@ -688,11 +702,12 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 		er := v.(*edgeRule)
 		// check siso rule if it was not checked when input's step was skipped
 		er.ensure(ctx, globals)
+		erEdge := globals.nstate.Edge(er.edgeID)
 		if s.rule.Debug {
-			clog.Infof(ctx, "check edgeRule for %s inputs=%d solibs=%d replace=%t accumulate=%t", inputs[i], len(er.edge.Inputs()), len(edgeSolibs(er.edge)), er.replace, er.accumulate)
+			clog.Infof(ctx, "check edgeRule for %s inputs=%d solibs=%d replace=%t accumulate=%t", inputs[i], len(erEdge.Inputs()), len(edgeSolibs(erEdge)), er.replace, er.accumulate)
 		}
 		var ins []string
-		for _, in := range er.edge.Inputs() {
+		for _, in := range erEdge.Inputs() {
 			p := globals.targetPath(in)
 			if seen[p] {
 				continue
@@ -700,7 +715,7 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 			seen[p] = true
 			ins = append(ins, p)
 		}
-		if er.edge.IsPhony() || er.replace {
+		if erEdge.IsPhony() || er.replace {
 			if s.rule.Debug {
 				clog.Infof(ctx, "replace %q -> %q", inputs[i], ins)
 			}
@@ -711,7 +726,7 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 		}
 		newInputs = append(newInputs, inputs[i])
 		var solibsIns []string
-		for _, in := range edgeSolibs(er.edge) {
+		for _, in := range edgeSolibs(erEdge) {
 			in = globals.path.MaybeFromWD(in)
 			if seen[in] {
 				continue
@@ -730,7 +745,7 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 			continue
 		}
 		// when accumulate expands inputs/outputs.
-		edgeOuts := er.edge.Outputs()
+		edgeOuts := erEdge.Outputs()
 		if inputs[i] == globals.targetPath(edgeOuts[0]) {
 			// associates additional outputs to main output.
 			// so step depends on the main output of this step can access
@@ -764,10 +779,11 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 }
 
 // appendIndirectInputs appends indirect inputs edge into inputs that matches with filter function, and updates seen.
-func (s *StepDef) appendIndirectInputs(ctx context.Context, filter func(context.Context, string, bool) bool, edge *ninjautil.Edge, inputs []string, seen map[string]bool) []string {
+func (s *StepDef) appendIndirectInputs(ctx context.Context, filter func(context.Context, string, bool) bool, edgeID ninjautil.EdgeID, inputs []string, seen map[string]bool) []string {
 
-	edgeName := edge.RuleName()
 	globals := s.globals
+	edge := globals.nstate.Edge(edgeID)
+	edgeName := edge.RuleName()
 	// allow to use outputs of the edge.
 	for _, out := range edge.Outputs() {
 		p := globals.targetPath(out)
@@ -786,16 +802,17 @@ func (s *StepDef) appendIndirectInputs(ctx context.Context, filter func(context.
 		}
 		inputs = append(inputs, p)
 	}
-	var nextEdges []*ninjautil.Edge
+	var nextEdgeIDs []ninjautil.EdgeID
 	for _, in := range edge.Inputs() {
 		p := globals.targetPath(in)
 		if seen[p] {
 			continue
 		}
 		seen[p] = true
-		edge, ok := in.InEdge()
+		inNode := globals.nstate.Node(in)
+		edgeID, ok := inNode.InEdge()
 		if ok {
-			nextEdges = append(nextEdges, edge)
+			nextEdgeIDs = append(nextEdgeIDs, edgeID)
 		}
 		if !filter(ctx, filepath.ToSlash(p), s.rule.Debug) {
 			if s.rule.Debug {
@@ -808,8 +825,8 @@ func (s *StepDef) appendIndirectInputs(ctx context.Context, filter func(context.
 		}
 		inputs = append(inputs, p)
 	}
-	for _, edge := range nextEdges {
-		inputs = s.appendIndirectInputs(ctx, filter, edge, inputs, seen)
+	for _, edgeID := range nextEdgeIDs {
+		inputs = s.appendIndirectInputs(ctx, filter, edgeID, inputs, seen)
 	}
 	return inputs
 }
@@ -857,7 +874,8 @@ func (s *StepDef) Outputs() []string {
 	seen := make(map[string]bool)
 	var targets []string
 	globals := s.globals
-	for _, out := range s.edge.Outputs() {
+	edge := globals.nstate.Edge(s.edgeID)
+	for _, out := range edge.Outputs() {
 		p := globals.targetPath(out)
 		if seen[p] {
 			continue

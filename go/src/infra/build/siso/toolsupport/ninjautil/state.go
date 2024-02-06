@@ -4,197 +4,150 @@
 
 package ninjautil
 
-import (
-	"fmt"
+// NodeID identifies a node (target file) in build graph.
+type NodeID int
+
+// EdgeID identifies an edge (action) in build graph.
+type EdgeID int
+
+type ruleID int
+type bindingID int
+type poolID int
+
+const (
+	rootBindingID bindingID = 0
+
+	// nullEdgeID EdgeID = 0
+
+	phonyRuleID ruleID = 0
+
+	defaultPoolID poolID = 0
+	consolePoolID poolID = 1
 )
 
-var (
-	// The default pool is used when no other pool is specified. It has no limit on the number of concurrent actions.
-	defaultPool = newPool("", 0)
-	// The console pool allows tasks access to stdin/stdout/stderr, thus is limited to one concurrent action.
-	consolePool = newPool("console", 1)
-	// The phony rule is used to "alias" targets to another name. We implement this as a "rule" that just takes
-	// the specified targets as inputs, produces no outputs, runs no command.
-	phonyRule = newRule("phony")
-)
-
-// A Pool limits the number of concurrently running actions.
-type Pool struct {
+// A pool limits the number of concurrently running actions.
+type pool struct {
 	// Name identifies how this pool is referred to from rules or build statements.
 	name string
 	// Depth is the maximum number of actions allowed to run concurrently.
 	depth int
 }
 
-// Name returns the pool name.
-func (p *Pool) Name() string {
-	return p.name
-}
-
-// Depth returns the depth of the pool.
-func (p *Pool) Depth() int {
-	return p.depth
-}
-
-func newPool(name string, depth int) *Pool {
-	return &Pool{name: name, depth: depth}
-}
-
 // State contains all information in a scope about Ninja primitives relevant during execution time,
 // such as pools, edges (= actions) and variable bindings.
 type State struct {
-	// Pools map from pool name to *Pool.
-	pools map[string]*Pool
-	// Paths map from target name (or pathname used in build's inputs/outputs) to *Node.
-	paths map[string]*Node
-	// Edges is a list of all actions defined in the Ninja file.
-	edges []*Edge
-	// Bindings contains all rules and variables defined in this scope.
-	bindings *BindingEnv
-	// Defaults is a list of default targets, i.e. those built if the user does not specify targets to build.
-	defaults []*Node
+	bindings []bindingEnv
+
+	paths map[string]NodeID
+	nodes []Node
+
+	defaults []NodeID
+	// phonies []NodeID
+
+	edges []edge
+	rules []rule
+
+	pools []pool
+
 	// Filenames parsed by the parser (e.g. build.ninja and its subninja etc.)
 	filenames []string
 }
 
 // NewState creates new state.
 func NewState() *State {
-	bindings := newBindingEnv(nil)
 	return &State{
-		pools: map[string]*Pool{
-			"":        defaultPool,
-			"console": consolePool,
+		bindings: []bindingEnv{
+			{bindings: make(map[string]string)}, // root bindings
 		},
-		// Pre-allocate for performance.
-		// TODO(ukai): Benchmark this.
-		paths:    make(map[string]*Node, 65536),
-		bindings: bindings,
+		paths: make(map[string]NodeID),
+		edges: []edge{
+			{}, // 0 for no edge
+		},
+		rules: []rule{
+			// The phony rule is used to "alias" targets to another name. We implement this as a "rule" that just takes
+			// the specified targets as inputs, produces no outputs, runs no command.
+			{name: "phony"},
+		},
+		pools: []pool{
+			// The default pool is used when no other pool is specified. It has no limit on the number of concurrent actions.
+			{name: "", depth: 0},
+			// The console pool allows tasks access to stdin/stdout/stderr, thus is limited to one concurrent action.
+			{name: "console", depth: 1},
+		},
 	}
 }
 
-func (s *State) addPool(pool *Pool) {
-	s.pools[pool.name] = pool
-}
-
-// LookupPool looks up pool.
-func (s *State) LookupPool(poolName string) (*Pool, bool) {
-	p, ok := s.pools[poolName]
-	return p, ok
-}
-
-// Pools returns a map of pools
-func (s *State) Pools() map[string]*Pool {
-	m := make(map[string]*Pool)
-	for k, v := range s.pools {
-		m[k] = v
+func (s *State) getBindingEnv(env bindingID) *BindingEnv {
+	return &BindingEnv{
+		id:    env,
+		state: s,
 	}
-	return m
 }
 
-func (s *State) addEdge(rule *rule) *Edge {
-	edge := &Edge{
-		rule: rule,
-		pool: defaultPool,
-		env:  s.bindings,
-	}
-	s.edges = append(s.edges, edge)
-	return edge
-}
-
-// node returns a node.
-func (s *State) node(path []byte) *Node {
-	n, ok := s.paths[string(path)]
-	if ok {
-		return n
-	}
-	pathStr := string(path)
-	n = &Node{path: pathStr}
-	s.paths[pathStr] = n
-	return n
-}
-
-// NumNodes returns a number of nodes.
-func (s *State) NumNodes() int {
-	return len(s.paths)
+func (s *State) lookupBindingEnv(env bindingID) bindingEnv {
+	// TODO: load bindings from db, if not yet loaded.
+	return s.bindings[env]
 }
 
 // LookupNode returns a node.
-func (s *State) LookupNode(path string) (*Node, bool) {
+func (s *State) LookupNode(path string) (NodeID, bool) {
 	n, ok := s.paths[path]
 	return n, ok
 }
 
-func (s *State) addIn(edge *Edge, path []byte) {
-	n := s.node(path)
-	edge.inputs = append(edge.inputs, n)
-	n.addOutEdge(edge)
-}
-
-func (s *State) addOut(edge *Edge, path []byte) bool {
-	// Nodes can only have one incoming edge
-	n := s.node(path)
-	if n.hasInEdge() {
-		return false
-	}
-	edge.outputs = append(edge.outputs, n)
-	n.inEdge = edge
-	return true
-}
-
-func (s *State) addDefault(path string) error {
-	n, ok := s.LookupNode(path)
-	if !ok {
-		return fmt.Errorf("unknown target %q", path)
-	}
-	s.defaults = append(s.defaults, n)
-	return nil
-}
-
-// RootNodes returns root nodes, that are nodes without output actions.
-// (Hence can be considered final artifacts, i.e. other nodes will not use root nodes as inputs.)
-func (s *State) RootNodes() ([]*Node, error) {
-	var roots []*Node
-	for _, e := range s.edges {
-		for _, out := range e.outputs {
-			if len(out.outs) == 0 {
-				roots = append(roots, out)
-			}
-		}
-	}
-	if len(s.edges) != 0 && len(roots) == 0 {
-		return nil, fmt.Errorf("could not determine root nodes of build graph")
-	}
-	return roots, nil
+func (s *State) Node(node NodeID) *Node {
+	// TODO: load node from db if not yet loaded.
+	return &s.nodes[node]
 }
 
 // DefaultNodes returns default nodes.
-func (s *State) DefaultNodes() ([]*Node, error) {
-	ns := s.defaults
-	if len(ns) > 0 {
-		return ns, nil
-	}
-	return s.RootNodes()
+func (s *State) DefaultNodes() ([]NodeID, error) {
+	// TODO: load from db if not yet loaded.
+	return s.defaults, nil
 }
 
 // PhonyNodes returns phony's output nodes.
-func (s *State) PhonyNodes() []*Node {
-	var phony []*Node
+func (s *State) PhonyNodes() []NodeID {
+	// TODO: compute phony nodes after parse and store in db.
+	// TODO: move infer gn targets from ninjabuild to ninjautil?
+	var phony []NodeID
 	for _, e := range s.edges {
-		if e.IsPhony() {
-			phony = append(phony, e.Outputs()...)
+		if e.rule == phonyRuleID {
+			phony = append(phony, e.outputs...)
 		}
 	}
 	return phony
 }
 
-// AddBinding adds bindings.
-func (s *State) AddBinding(name, value string) {
-	s.bindings.addBinding(name, value)
+func (s *State) Edge(edge EdgeID) *Edge {
+	// TODO: load edge from db if it is not yet loaded.
+	e := &s.edges[edge]
+	return &Edge{edge: e, state: s}
 }
 
-// LookupBinding looks up binding.
-func (s *State) LookupBinding(name string) string {
-	return s.bindings.Lookup(name)
+func (s *State) getRule(rule ruleID) *rule {
+	// TODO: load edge from db if it is not yet loaded.
+	return &s.rules[rule]
+}
+
+func (s *State) getPool(pool poolID) pool {
+	// TODO: load pool from db if it is not yet loaded.
+	return s.pools[pool]
+}
+
+// PoolDepths returns a map of pools
+func (s *State) PoolDepths() map[string]int {
+	// TODO: load pool from db if it is not yet loaded.
+	m := make(map[string]int)
+	for _, p := range s.pools {
+		m[p.name] = p.depth
+	}
+	return m
+}
+
+// AddBinding adds bindings.
+func (s *State) AddBinding(name, value string) {
+	s.bindings[rootBindingID].bindings[name] = value
 }
 
 // Filenames returns files parsed by the parser (e.g. build.ninja and its subninja etc.)
