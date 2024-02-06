@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e65f07_a9bea491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-06T15:39:50Z",
+      "side": 1,
+      "message": "Done, tested with multiple successful builds of Chromium\u0027s `base` with RBE_remote_accept_cache\u003dfalse.\n\nFun little unscientific benchmark:\n\n**`autoninja -j 32` on my notebook, talking over LAN to a single Kajiya running on my Linux gaming PC:**\n\n45.8 s weighted time (1246.7 s elapsed time sum, 27.2x parallelism)\n2543 build steps completed, average of 55.49/s\n\n**`autoninja -j 32` on my notebook, over 1Gbit/s FttH to RBE (rbe-chromium-untrusted):**\n\n172.0 s weighted time (5343.8 s elapsed time sum, 31.1x parallelism)\n2543 build steps completed, average of 14.79/s\n\n**`autoninja` on my notebook, over 1Gbit/s FttH to RBE (rbe-chromium-untrusted):**\n\n57.6 s weighted time (19199.6 s elapsed time sum, 333.5x parallelism)\n2543 build steps completed, average of 44.17/s\n\nlol.",
+      "revId": "4e685263fa63f1c4b0534331f188ae0ee241cafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
