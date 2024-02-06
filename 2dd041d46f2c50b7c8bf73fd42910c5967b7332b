@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b83f44_d022684d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-06T13:03:19Z",
+      "side": 0,
+      "message": "This information is sometimes useful because capacities are calculated dynamically based on machine spec etc.  \nIs there a way to keep this?",
+      "range": {
+        "startLine": 1235,
+        "startChar": 22,
+        "endLine": 1235,
+        "endChar": 25
+      },
+      "revId": "2dd041d46f2c50b7c8bf73fd42910c5967b7332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
