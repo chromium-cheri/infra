@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7108681c_6908cb5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-06T20:54:36Z",
+      "side": 1,
+      "message": "It\u0027s green now.",
+      "parentUuid": "35781aaf_c81e691a",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe32e3d0_ad96ce92",
@@ -84,6 +102,24 @@
       "writtenOn": "2024-02-04T23:04:11Z",
       "side": 1,
       "message": "This definition is for python 2.7, which is no longer used in depot tools. You may just want to mark this unsupported for riscv64 unless it absolutely just works out of the box. (We will remove the package definition eventually but there are a couple of use cases still outstanding)",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a9e321_5cc3512e",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-06T20:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe32e3d0_ad96ce92",
       "revId": "bc26e96cd4586340210006e579553696da112baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68604a6_e8f4ccac",
+        "filename": "3pp/protobuf-cpp/3pp.pb",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-06T20:54:36Z",
+      "side": 1,
+      "message": "Right, I just want `gclient sync` to work.\n\nI expect most packages will just work, so I\u0027ll give them a try first and then disable ones that have non-trivial failures.",
+      "parentUuid": "65ca8afd_336a654b",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d71324b5_29988dea",
@@ -118,6 +172,24 @@
       "writtenOn": "2024-02-04T23:04:11Z",
       "side": 1,
       "message": "You probably don\u0027t actually need this package? Again maybe better to mark it unsupported in 3pp.pb.",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d8f3c8_2f873091",
+        "filename": "3pp/zephyr_sdk/fetch.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-06T20:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d71324b5_29988dea",
       "revId": "bc26e96cd4586340210006e579553696da112baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
