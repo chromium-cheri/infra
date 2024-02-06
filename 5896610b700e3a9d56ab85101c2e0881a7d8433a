@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca5b4d0_1992aa3c",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-06T12:50:45Z",
+      "side": 0,
+      "message": "Why does this CL drop this condition?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "5896610b700e3a9d56ab85101c2e0881a7d8433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
