@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63809d08_60dde733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-06T00:26:53Z",
+      "side": 1,
+      "message": "Yes but I don\u0027t have +EditIssue for the Git project on the demo site (https://62874-10f2c0c-mahimajm-update-permissions-dot-monorail-dev.appspot.com/p/git/issues/detail?id\u003d4\u0026no_tracker_redirect\u003d1) and I am not sure how to add that.",
+      "parentUuid": "ec995812_4bef13fa",
+      "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "481de9bf_13bba412",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-05T22:18:14Z",
       "side": 1,
       "message": "andrewjc@ may advise more on the overall approach, but if we go with this direction, I think COMMIT is another permission we\u0027d want to filter out.",
+      "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d49cbf7_9d8ed654",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-06T00:26:53Z",
+      "side": 1,
+      "message": "SG, I will wait for andrewjc@. Added filtering for COMMIT as well.",
+      "parentUuid": "481de9bf_13bba412",
       "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
