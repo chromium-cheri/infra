@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8993e6b6_902806f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2024-02-06T16:56:02Z",
+      "side": 1,
+      "message": "`go run ./cmd/try/ retry --bbid 8757241847838877985`\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/release/ambassador-release-main/b8756824653356976817/overview",
+      "revId": "3eff466aa3fd303b37fa30884b9803eacb50c6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
