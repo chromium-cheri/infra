@@ -1,0 +1,218 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598f5d45_ca53ba8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "I am sorry for many comments. rest is good.",
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291b9519_43f90fc8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "q: do we want to check the dolos before check DUT? (I assume when we start the service it can trigger DUT power which can cause reboot of the DUT?",
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8650c125_d93fce80",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix if that is ok.",
+      "parentUuid": "c184d120_c407cf01",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d96d566_b31760c8",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "nit: do you mean 30 seconds like other places?\n```suggestion\n\t\t\t\tExecTimeout: \u0026durationpb.Duration{Seconds: 30},\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8509ed93_b9e3e28c",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "please remove timeout as state works fast and add `MetricsConfig:          \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},`",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf809211_acd1192a",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "please remove timeout as state works fast and add `MetricsConfig:          \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},`",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d896029_7f3bd478",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "47b99ebf_5c0d56f6",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a323a36e_ed62c332",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "please add unittest in case we change the values of the state we need to detect breakage.",
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957a5bd5_ac9718dd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "q: what does mean `ToTLW`?",
+      "range": {
+        "startLine": 509,
+        "startChar": 5,
+        "endLine": 509,
+        "endChar": 37
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b4e52e_160983b5",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T17:41:03Z",
+      "side": 1,
+      "message": "same question like in another cl. regarding making it a string or number (primitive type)",
+      "range": {
+        "startLine": 660,
+        "startChar": 1,
+        "endLine": 664,
+        "endChar": 3
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
