@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be15c955_02187cde",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-06T11:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f461ce52_39d6f244",
+      "revId": "4a2f55d180021f0d2fcaa855102d94eb149995ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0d6d1c_6593c49e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-18T02:50:42Z",
       "side": 1,
       "message": "prefer pb suffix",
+      "revId": "4a2f55d180021f0d2fcaa855102d94eb149995ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c26986_0e803b6f",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-06T11:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d0d6d1c_6593c49e",
       "revId": "4a2f55d180021f0d2fcaa855102d94eb149995ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
