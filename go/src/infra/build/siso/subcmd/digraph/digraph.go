@@ -97,7 +97,8 @@ func (c *run) run(ctx context.Context, args []string) error {
 			return err
 		}
 		for _, n := range nodes {
-			targets = append(targets, n.Path())
+			target := state.Node(n)
+			targets = append(targets, target.Path())
 		}
 	}
 	d := &digraph{
@@ -121,18 +122,21 @@ func (d *digraph) Traverse(ctx context.Context, state *ninjautil.State, target s
 		return nil
 	}
 	d.seen[target] = true
-	n, ok := state.LookupNode(target)
+	nid, ok := state.LookupNode(target)
 	if !ok {
 		return fmt.Errorf("target not found: %q", target)
 	}
-	edge, ok := n.InEdge()
+	node := state.Node(nid)
+	eid, ok := node.InEdge()
 	if !ok {
 		fmt.Printf("%s\n", target)
 		return nil
 	}
+	edge := state.Edge(eid)
 	var inputs []string
 	for _, in := range edge.Inputs() {
-		p := in.Path()
+		inNode := state.Node(in)
+		p := inNode.Path()
 		err := d.Traverse(ctx, state, p)
 		if err != nil {
 			return err

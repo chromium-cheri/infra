@@ -23,8 +23,10 @@ import (
 type ManifestParser struct {
 	// Stores all information found while parsing the .ninja file.
 	state *State
-	// Shortcut for state.bindings.
+	// current state.bindings.
 	env *BindingEnv
+
+	poolIDs map[string]poolID
 
 	// current rule bindings
 	rules *ruleBinding
@@ -35,21 +37,48 @@ type ManifestParser struct {
 // NewManifestParser creates a new manifest parser.
 func NewManifestParser(state *State) *ManifestParser {
 	rules := newRuleBinding(nil)
-	rules.addRule(phonyRule)
+	rules.addRule("phony", phonyRuleID)
 	return &ManifestParser{
 		state: state,
-		env:   state.bindings,
+		env:   &BindingEnv{id: rootBindingID, state: state},
+		poolIDs: map[string]poolID{
+			"":        defaultPoolID,
+			"console": consolePoolID,
+		},
 		rules: rules,
 	}
 }
 
 // Load loads the Ninja manifest given an fname.
 func (p *ManifestParser) Load(ctx context.Context, fname string) error {
+	// TODO: use db if it is available.
 	buf, err := os.ReadFile(fname)
 	if err != nil {
 		return err
 	}
-	return p.parse(ctx, &lexer{fname: fname, buf: buf})
+	err = p.parse(ctx, &lexer{fname: fname, buf: buf})
+	if err != nil {
+		return err
+	}
+	if len(p.state.defaults) == 0 {
+		// compute defaults by root nodes.
+		// RootNodes returns root nodes, that are nodes without output actions.
+		// (Hence can be considered final artifacts, i.e. other nodes will not use root nodes as inputs.)
+		var roots []NodeID
+		for _, e := range p.state.edges {
+			for _, out := range e.outputs {
+				if len(p.state.nodes[out].outs) == 0 {
+					roots = append(roots, out)
+				}
+			}
+		}
+		if len(p.state.edges) != 0 && len(roots) == 0 {
+			return fmt.Errorf("could not determine root nodes of build graph. no edge?")
+		}
+		p.state.defaults = roots
+	}
+	// TODO: store result in db.
+	return nil
 }
 
 func (p *ManifestParser) parse(ctx context.Context, l *lexer) error {
@@ -130,10 +159,6 @@ func (p *ManifestParser) parsePool() error {
 	if err != nil {
 		return err
 	}
-	_, ok := p.state.LookupPool(name.String())
-	if ok {
-		return p.lexer.errorf("duplicate pool %q", name)
-	}
 	depth := -1
 	for p.lexer.Peek(tokenIndent{}) {
 		key, value, err := p.parseLet()
@@ -154,7 +179,9 @@ func (p *ManifestParser) parsePool() error {
 	if depth < 0 {
 		return p.lexer.errorf("expected 'depth =' line")
 	}
-	p.state.addPool(newPool(name.String(), depth))
+	if !p.addPool(name.String(), depth) {
+		return p.lexer.errorf("duplicate pool %q", name)
+	}
 	return nil
 }
 
@@ -278,9 +305,9 @@ func (p *ManifestParser) parseEdge() error {
 
 	// If there is an indented block directly after the `build` line, start reading variables.
 	hasIndent := p.lexer.Peek(tokenIndent{})
-	var env *BindingEnv = p.env
+	env := p.env
 	if hasIndent {
-		env = newBindingEnv(env)
+		env = p.newBindingEnv(env)
 	}
 	for hasIndent {
 		key, val, err := p.parseLet()
@@ -293,33 +320,37 @@ func (p *ManifestParser) parseEdge() error {
 
 	// Finished parsing.
 	// Add a new Edge to current state and begin populating it.
-	edge := p.state.addEdge(rule)
-	edge.env = env
-
+	edgeID, edge := p.newEdge(rule, env.id)
 	// Populate this Edge with the properties we collected above.
 	poolName := edge.Binding("pool")
 	if poolName != "" {
-		pool, ok := p.state.LookupPool(poolName)
+		pool, ok := p.lookupPool(poolName)
 		if !ok {
 			return p.lexer.errorf("unknown pool name %q", poolName)
 		}
-		edge.pool = pool
+		edge.edge.pool = pool
 	}
-	edge.outputs = make([]*Node, 0, len(outs))
+	edge.edge.outputs = make([]NodeID, 0, len(outs))
 	for _, out := range outs {
 		path := bytes.TrimPrefix(out.Evaluate(env), []byte("./"))
-		if !p.state.addOut(edge, path) {
+		nodeID, node := p.node(path)
+		// Nodes can only have one incoming edge
+		if node.inEdge != 0 {
 			return p.lexer.errorf("multiple rules generate %s", path)
 		}
+		edge.edge.outputs = append(edge.edge.outputs, nodeID)
+		node.inEdge = edgeID
 	}
-	edge.implicitOuts = implicitOuts
-	edge.inputs = make([]*Node, 0, len(ins))
+	edge.edge.implicitOuts = implicitOuts
+	edge.edge.inputs = make([]NodeID, 0, len(ins))
 	for _, in := range ins {
 		path := bytes.TrimPrefix(in.Evaluate(env), []byte("./"))
-		p.state.addIn(edge, path)
+		nodeID, node := p.node(path)
+		edge.edge.inputs = append(edge.edge.inputs, nodeID)
+		node.outs = append(node.outs, edgeID)
 	}
-	edge.implicitDeps = implicit
-	edge.orderOnlyDeps = orderOnly
+	edge.edge.implicitDeps = implicit
+	edge.edge.orderOnlyDeps = orderOnly
 	return nil
 }
 
@@ -345,7 +376,7 @@ func (p *ManifestParser) parseRule() error {
 	if found {
 		return p.lexer.errorf("duplicate rule %q", name)
 	}
-	rule := newRule(name.String())
+	ruleID, rule := p.newRule(name.String())
 	for p.lexer.Peek(tokenIndent{}) {
 		key, value, err := p.parseLet()
 		if err != nil {
@@ -360,7 +391,7 @@ func (p *ManifestParser) parseRule() error {
 	if !rule.hasBinding("command") {
 		return p.lexer.errorf("expected 'command =' line")
 	}
-	p.rules.addRule(rule)
+	p.rules.addRule(rule.name, ruleID)
 	return nil
 }
 
@@ -377,7 +408,7 @@ func (p *ManifestParser) parseDefault() error {
 	for {
 		path := string(v.Evaluate(p.env))
 		path = filepath.Clean(path)
-		err := p.state.addDefault(path)
+		err := p.addDefault(path)
 		if err != nil {
 			return p.lexer.errorf("%v", err)
 		}
@@ -423,11 +454,13 @@ func (p *ManifestParser) parseFileInclude(ctx context.Context, newScope bool) er
 	op := "include"
 	subparser := NewManifestParser(p.state)
 	if newScope {
-		subparser.env = newBindingEnv(p.env)
+		subparser.env = p.newBindingEnv(p.env)
+		subparser.poolIDs = p.poolIDs
 		subparser.rules = newRuleBinding(p.rules)
 		op = "subninja"
 	} else {
 		subparser.env = p.env
+		subparser.poolIDs = p.poolIDs
 		subparser.rules = p.rules
 	}
 
@@ -464,4 +497,79 @@ func (p *ManifestParser) expectToken(want token) error {
 		return p.lexer.errorf("expected %T, got %T (%s)", want, got, got)
 	}
 	return nil
+}
+
+func (p *ManifestParser) newBindingEnv(parent *BindingEnv) *BindingEnv {
+	i := len(p.state.bindings)
+	p.state.bindings = append(p.state.bindings, bindingEnv{
+		bindings: make(map[string]string),
+		parent:   parent.id,
+	})
+	return &BindingEnv{
+		id:    bindingID(i),
+		state: p.state,
+	}
+}
+
+// returned node pointer would be valid until next node call.
+func (p *ManifestParser) node(path []byte) (NodeID, *Node) {
+	s := p.state
+	n, ok := s.paths[string(path)]
+	if ok {
+		return n, &s.nodes[n]
+	}
+	pathStr := string(path)
+	n = NodeID(len(s.nodes))
+	s.nodes = append(s.nodes, Node{path: pathStr})
+	s.paths[pathStr] = n
+	return n, &s.nodes[n]
+}
+
+func (p *ManifestParser) addDefault(path string) error {
+	s := p.state
+	n, ok := s.paths[path]
+	if !ok {
+		return fmt.Errorf("unknown target %q", path)
+	}
+	s.defaults = append(s.defaults, n)
+	return nil
+}
+
+// returned edge pointer would be valid until next newEdge.
+func (p *ManifestParser) newEdge(rule ruleID, binding bindingID) (EdgeID, *Edge) {
+	s := p.state
+	e := EdgeID(len(s.edges))
+	s.edges = append(s.edges, edge{
+		rule: rule,
+		env:  binding,
+	})
+	return e, &Edge{edge: &s.edges[e], state: s}
+}
+
+// returned rule pointer would be valid until next newRule.
+func (p *ManifestParser) newRule(name string) (ruleID, *rule) {
+	s := p.state
+	n := ruleID(len(s.rules))
+	s.rules = append(s.rules, rule{
+		name:     name,
+		bindings: make(map[string]EvalString),
+	})
+	return n, &s.rules[n]
+}
+
+func (p *ManifestParser) addPool(name string, depth int) bool {
+	pid, ok := p.poolIDs[name]
+	if ok {
+		return false
+	}
+	s := p.state
+	pid = poolID(len(s.pools))
+	s.pools = append(s.pools, pool{name: name, depth: depth})
+	p.poolIDs[name] = pid
+	return true
+}
+
+func (p *ManifestParser) lookupPool(name string) (poolID, bool) {
+	pid, ok := p.poolIDs[name]
+	return pid, ok
 }

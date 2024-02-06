@@ -26,10 +26,9 @@ import (
 
 // Graph holds build graph, i.e. all step defs described in build.ninja.
 type Graph struct {
-	fname  string
-	nstate *ninjautil.State
+	fname string
 
-	visited map[*ninjautil.Edge]bool
+	visited map[ninjautil.EdgeID]bool
 
 	globals *globals
 }
@@ -37,12 +36,13 @@ type Graph struct {
 type globals struct {
 	path    *build.Path
 	hashFS  *hashfs.HashFS
+	nstate  *ninjautil.State
 	depsLog *ninjautil.DepsLog
 
 	buildConfig *buildconfig.Config
 	stepConfig  *StepConfig
 
-	// *ninjautil.Node -> string
+	// ninjautil.NodeID -> string
 	targetPaths sync.Map
 
 	// output -> *edgeRule that produces the output
@@ -54,7 +54,7 @@ type globals struct {
 	caseSensitives map[string][]string
 
 	// edge will be associated with the gn target.
-	gnTargets map[*ninjautil.Edge]gnTarget
+	gnTargets map[ninjautil.EdgeID]gnTarget
 
 	// executables are files that need to set executable bit on Linux worker.
 	// This field is used to upload Linux executables from Windows host.
@@ -188,20 +188,20 @@ func Load(ctx context.Context, fname string, buildPath *build.Path) (*ninjautil.
 // NewGraph creates new Graph from fname (usually "build.ninja") with stepConfig.
 func NewGraph(ctx context.Context, fname string, nstate *ninjautil.State, config *buildconfig.Config, p *build.Path, hashFS *hashfs.HashFS, stepConfig *StepConfig, depsLog *ninjautil.DepsLog) *Graph {
 	graph := &Graph{
-		fname:  fname,
-		nstate: nstate,
+		fname: fname,
 
-		visited: make(map[*ninjautil.Edge]bool),
+		visited: make(map[ninjautil.EdgeID]bool),
 
 		globals: &globals{
 			path:           p,
 			hashFS:         hashFS,
+			nstate:         nstate,
 			depsLog:        depsLog,
 			buildConfig:    config,
 			stepConfig:     stepConfig,
 			phony:          make(map[string]bool),
 			caseSensitives: make(map[string][]string),
-			gnTargets:      make(map[*ninjautil.Edge]gnTarget),
+			gnTargets:      make(map[ninjautil.EdgeID]gnTarget),
 			executables:    make(map[string]bool),
 		},
 	}
@@ -224,7 +224,7 @@ func (g *Graph) Reload(ctx context.Context) error {
 	})
 	eg.Go(func() error {
 		var err error
-		g.nstate, err = Load(ctx, g.fname, g.globals.path)
+		g.globals.nstate, err = Load(ctx, g.fname, g.globals.path)
 		return err
 	})
 	err := eg.Wait()
@@ -237,10 +237,10 @@ func (g *Graph) Reload(ctx context.Context) error {
 
 // Reset resets graph status.
 func (g *Graph) Reset(ctx context.Context) {
-	g.visited = make(map[*ninjautil.Edge]bool)
+	g.visited = make(map[ninjautil.EdgeID]bool)
 	g.globals.phony = make(map[string]bool)
 	g.globals.caseSensitives = make(map[string][]string)
-	g.globals.gnTargets = make(map[*ninjautil.Edge]gnTarget)
+	g.globals.gnTargets = make(map[ninjautil.EdgeID]gnTarget)
 	g.globals.executables = make(map[string]bool)
 	g.initGlobals(ctx)
 }
@@ -302,23 +302,27 @@ func (g *Graph) initGlobals(ctx context.Context) {
 	//                         (prefer stamp over link)
 	started := time.Now()
 	nGNTargets := 0
-	for _, p := range g.nstate.PhonyNodes() {
+	for _, nid := range g.globals.nstate.PhonyNodes() {
+		p := g.globals.nstate.Node(nid)
 		target := p.Path()
 		if !strings.Contains(target, ":") {
 			continue
 		}
-		e, ok := p.InEdge()
+		eid, ok := p.InEdge()
 		if !ok {
 			continue
 		}
 		nGNTargets++
+		e := g.globals.nstate.Edge(eid)
 		// gnTarget's phony inputs will use the gn target.
-		for _, n := range e.Ins() {
-			ne, ok := n.InEdge()
+		for _, nid := range e.Ins() {
+			n := g.globals.nstate.Node(nid)
+			neid, ok := n.InEdge()
 			if !ok {
 				continue
 			}
-			g.globals.gnTargets[ne] = gnTarget{
+			ne := g.globals.nstate.Edge(neid)
+			g.globals.gnTargets[neid] = gnTarget{
 				target: target,
 				rule:   "phony",
 				pref:   0,
@@ -326,16 +330,17 @@ func (g *Graph) initGlobals(ctx context.Context) {
 
 			rule := ne.RuleName()
 			pref := rulePref(rule)
-			for _, cn := range ne.Ins() {
-				ce, ok := cn.InEdge()
+			for _, cnid := range ne.Ins() {
+				cn := g.globals.nstate.Node(cnid)
+				ceid, ok := cn.InEdge()
 				if !ok {
 					continue
 				}
-				gt, ok := g.globals.gnTargets[ce]
+				gt, ok := g.globals.gnTargets[ceid]
 				if ok && gt.pref <= pref {
 					continue
 				}
-				g.globals.gnTargets[ce] = gnTarget{
+				g.globals.gnTargets[ceid] = gnTarget{
 					target: target,
 					rule:   rule,
 					pref:   pref,
@@ -353,14 +358,14 @@ func (g *Graph) Filename() string {
 
 // Filenames returns filenames of build manifest (all files loaded by build.ninja).
 func (g *Graph) Filenames() []string {
-	return g.nstate.Filenames()
+	return g.globals.nstate.Filenames()
 }
 
 // Targets returns targets for ninja args.
 // If args is not given, returns default build targets.
 func (g *Graph) Targets(ctx context.Context, args ...string) ([]build.Target, error) {
 	if len(args) == 0 {
-		nodes, err := g.nstate.DefaultNodes()
+		nodes, err := g.globals.nstate.DefaultNodes()
 		if err != nil {
 			return nil, err
 		}
@@ -373,31 +378,33 @@ func (g *Graph) Targets(ctx context.Context, args ...string) ([]build.Target, er
 	targets := make([]build.Target, 0, len(args))
 	for _, t := range args {
 		t := filepath.ToSlash(t)
-		var node *ninjautil.Node
+		var node ninjautil.NodeID
 		if strings.HasSuffix(t, "^") {
 			// Special syntax: "foo.cc^" means "the first output of foo.cc".
 			t = strings.TrimSuffix(t, "^")
-			n, ok := g.nstate.LookupNode(t)
+			nid, ok := g.globals.nstate.LookupNode(t)
 			if !ok {
 				return nil, fmt.Errorf("unknown target %q", t)
 			}
+			n := g.globals.nstate.Node(nid)
 			outs := n.OutEdges()
 			if len(outs) == 0 {
 				// TODO(b/289309062): deps log first reverse deps node?
 				return nil, fmt.Errorf("no outs for %q", t)
 			}
-			edge := outs[0]
+			eid := outs[0]
+			edge := g.globals.nstate.Edge(eid)
 			outputs := edge.Outputs()
 			if len(outputs) == 0 {
 				return nil, fmt.Errorf("out edge of %q has no output", t)
 			}
 			node = outputs[0]
 		} else {
-			n, ok := g.nstate.LookupNode(t)
+			nid, ok := g.globals.nstate.LookupNode(t)
 			if !ok {
 				return nil, fmt.Errorf("unknown target %q", t)
 			}
-			node = n
+			node = nid
 		}
 		targets = append(targets, build.Target(node))
 	}
@@ -406,18 +413,19 @@ func (g *Graph) Targets(ctx context.Context, args ...string) ([]build.Target, er
 
 // TargetPath returns exec-root relative path of the target.
 func (g *Graph) TargetPath(target build.Target) (string, error) {
-	node, ok := target.(*ninjautil.Node)
+	node, ok := target.(ninjautil.NodeID)
 	if !ok {
 		return "", fmt.Errorf("unexpected target type %T", target)
 	}
 	return g.globals.targetPath(node), nil
 }
 
-func (g *globals) targetPath(node *ninjautil.Node) string {
-	p, ok := g.targetPaths.Load(node)
+func (g *globals) targetPath(nid ninjautil.NodeID) string {
+	p, ok := g.targetPaths.Load(nid)
 	if ok {
 		return p.(string)
 	}
+	node := g.nstate.Node(nid)
 	s := g.path.MaybeFromWD(node.Path())
 	p, _ = g.targetPaths.LoadOrStore(node, s)
 	return p.(string)
@@ -427,22 +435,24 @@ func (g *globals) targetPath(node *ninjautil.Node) string {
 // top-level target will use nil for next.
 // It returns a StepDef for the target and inputs/outputs targets.
 func (g *Graph) StepDef(ctx context.Context, target build.Target, next build.StepDef) (build.StepDef, []build.Target, []build.Target, error) {
-	n, ok := target.(*ninjautil.Node)
+	nid, ok := target.(ninjautil.NodeID)
 	if !ok {
 		return nil, nil, nil, build.ErrNoTarget
 	}
-	edge, ok := n.InEdge()
+	n := g.globals.nstate.Node(nid)
+	eid, ok := n.InEdge()
 	if !ok {
 		return nil, nil, nil, build.ErrTargetIsSource
 	}
-	if g.visited[edge] {
+	if g.visited[eid] {
 		return nil, nil, nil, build.ErrDuplicateStep
 	}
-	g.visited[edge] = true
+	g.visited[eid] = true
+	edge := g.globals.nstate.Edge(eid)
 	if edge.IsPhony() {
-		g.globals.phony[g.globals.targetPath(n)] = true
+		g.globals.phony[g.globals.targetPath(nid)] = true
 	}
-	stepDef := g.newStepDef(ctx, edge, next)
+	stepDef := g.newStepDef(ctx, eid, next)
 	edgeInputs := edge.Inputs()
 	inputs := make([]build.Target, 0, len(edgeInputs))
 	for _, in := range edgeInputs {
@@ -464,11 +474,11 @@ func (g *Graph) InputDeps(ctx context.Context) map[string][]string {
 // StepLimits returns a map of maximum number of concurrent steps by pool name.
 func (g *Graph) StepLimits(ctx context.Context) map[string]int {
 	m := make(map[string]int)
-	for k, v := range g.nstate.Pools() {
-		if v == nil || v.Depth() == 0 {
+	for k, v := range g.globals.nstate.PoolDepths() {
+		if k == "" || v == 0 {
 			continue
 		}
-		m[k] = v.Depth()
+		m[k] = v
 	}
 	return m
 }
@@ -515,10 +525,11 @@ func (g *Graph) CleanDead(ctx context.Context) (int, int, error) {
 //
 // https://github.com/ninja-build/ninja/blob/a524bf3f6bacd1b4ad85d719eed2737d8562f27a/src/clean.cc#L141
 func (g *Graph) isDead(fname string) bool {
-	n, ok := g.nstate.LookupNode(fname)
+	nid, ok := g.globals.nstate.LookupNode(fname)
 	if !ok {
 		return true
 	}
+	n := g.globals.nstate.Node(nid)
 	_, ok = n.InEdge()
 	outs := n.OutEdges()
 	return !ok && len(outs) == 0

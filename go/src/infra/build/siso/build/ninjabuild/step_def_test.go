@@ -97,10 +97,10 @@ build target1: __rule target2 | ../../source1 || target3
 	setupFile("source0")
 
 	graph := &Graph{
-		nstate:  state,
-		visited: make(map[*ninjautil.Edge]bool),
+		visited: make(map[ninjautil.EdgeID]bool),
 		globals: &globals{
 			path:   build.NewPath(dir, "out/Default"),
+			nstate: state,
 			hashFS: hashFS,
 			stepConfig: &StepConfig{
 				Rules: []*StepRule{
@@ -119,15 +119,16 @@ build target1: __rule target2 | ../../source1 || target3
 		t.Fatal(err)
 	}
 	newStepDef := func(target string) *StepDef {
-		node, ok := state.LookupNode(target)
+		nid, ok := state.LookupNode(target)
 		if !ok {
 			t.Fatalf("target %q not found in build.ninja", target)
 		}
-		edge, ok := node.InEdge()
+		node := state.Node(nid)
+		eid, ok := node.InEdge()
 		if !ok {
 			t.Fatalf("target %q has no edge", target)
 		}
-		s := graph.newStepDef(ctx, edge, nil)
+		s := graph.newStepDef(ctx, eid, nil)
 		s.EnsureRule(ctx)
 		return s
 	}
@@ -204,10 +205,10 @@ build target1: __rule ../../source1 foo.stamp foo.a
 	setupFile("source0")
 
 	graph := &Graph{
-		nstate:  state,
-		visited: make(map[*ninjautil.Edge]bool),
+		visited: make(map[ninjautil.EdgeID]bool),
 		globals: &globals{
 			path:   build.NewPath(dir, "out/Default"),
+			nstate: state,
 			hashFS: hashFS,
 			stepConfig: &StepConfig{
 				Rules: []*StepRule{
@@ -236,15 +237,16 @@ build target1: __rule ../../source1 foo.stamp foo.a
 		t.Fatal(err)
 	}
 	newStepDef := func(target string) *StepDef {
-		node, ok := state.LookupNode(target)
+		nid, ok := state.LookupNode(target)
 		if !ok {
 			t.Fatalf("target %q not found in build.ninja", target)
 		}
-		edge, ok := node.InEdge()
+		node := state.Node(nid)
+		eid, ok := node.InEdge()
 		if !ok {
 			t.Fatalf("target %q has no edge", target)
 		}
-		s := graph.newStepDef(ctx, edge, nil)
+		s := graph.newStepDef(ctx, eid, nil)
 		s.EnsureRule(ctx)
 		return s
 	}
@@ -310,24 +312,25 @@ build foo.h: __rule | ./protoc
 	}
 
 	graph := &Graph{
-		nstate:  state,
-		visited: make(map[*ninjautil.Edge]bool),
+		visited: make(map[ninjautil.EdgeID]bool),
 		globals: &globals{
 			path:       build.NewPath(dir, "out/Default"),
+			nstate:     state,
 			hashFS:     hashFS,
 			stepConfig: &StepConfig{},
 		},
 	}
 	newStepDef := func(target string) *StepDef {
-		node, ok := state.LookupNode(target)
+		nid, ok := state.LookupNode(target)
 		if !ok {
 			t.Fatalf("target %q not found in build.ninja", target)
 		}
-		edge, ok := node.InEdge()
+		node := state.Node(nid)
+		eid, ok := node.InEdge()
 		if !ok {
 			t.Fatalf("target %q has no edge", target)
 		}
-		return graph.newStepDef(ctx, edge, nil)
+		return graph.newStepDef(ctx, eid, nil)
 	}
 
 	for _, target := range []string{
@@ -409,10 +412,10 @@ build target1: __rule ../../source1.cc target2.h target3.h
 	setupFile("source1.cc")
 
 	graph := &Graph{
-		nstate:  state,
-		visited: make(map[*ninjautil.Edge]bool),
+		visited: make(map[ninjautil.EdgeID]bool),
 		globals: &globals{
 			path:   build.NewPath(dir, "out/Default"),
+			nstate: state,
 			hashFS: hashFS,
 			stepConfig: &StepConfig{
 				Rules: []*StepRule{
@@ -432,15 +435,16 @@ build target1: __rule ../../source1.cc target2.h target3.h
 		t.Fatal(err)
 	}
 	newStepDef := func(target string) *StepDef {
-		node, ok := state.LookupNode(target)
+		nid, ok := state.LookupNode(target)
 		if !ok {
 			t.Fatalf("target %q not found in build.ninja", target)
 		}
-		edge, ok := node.InEdge()
+		node := state.Node(nid)
+		eid, ok := node.InEdge()
 		if !ok {
 			t.Fatalf("target %q has no edge", target)
 		}
-		s := graph.newStepDef(ctx, edge, nil)
+		s := graph.newStepDef(ctx, eid, nil)
 		s.EnsureRule(ctx)
 		return s
 	}
