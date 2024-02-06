@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac200e2_035f5203",
+        "filename": "go/src/infra/build/kajiya/blobstore/reapi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-06T11:42:44Z",
+      "side": 1,
+      "message": "Nice idea, I think that works well. Done.",
+      "parentUuid": "1eaa0d8e_4f63f56d",
+      "revId": "a666b3d7f0f6f8ca98e5476d3eb6bb527e51217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "737ad2cf_d7c3a957",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-12-18T02:41:14Z",
       "side": 1,
       "message": "drop get prefix",
+      "revId": "a666b3d7f0f6f8ca98e5476d3eb6bb527e51217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002117ed_a68705e4",
+        "filename": "go/src/infra/build/kajiya/blobstore/reapi.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-06T11:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "737ad2cf_d7c3a957",
       "revId": "a666b3d7f0f6f8ca98e5476d3eb6bb527e51217b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
