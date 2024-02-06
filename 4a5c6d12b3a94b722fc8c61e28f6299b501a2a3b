@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2ac4b3_33a95353",
+        "filename": "go/src/infra/device_manager/requirements.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:04:23Z",
+      "side": 1,
+      "message": "this needs to be checked in as well otherwise it is hard to update or add any new dependencies",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "4a5c6d12b3a94b722fc8c61e28f6299b501a2a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
