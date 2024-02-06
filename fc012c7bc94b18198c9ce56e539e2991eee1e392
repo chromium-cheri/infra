@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939e53a8_01a6aac8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T22:31:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5074dc7_8b6a01ed",
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8650c125_d93fce80",
@@ -374,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e672b6ef_0185b9ec",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T22:31:48Z",
+      "side": 1,
+      "message": "please remove TLW to keep it like other converters.",
+      "parentUuid": "170a46c6_d507f71a",
+      "range": {
+        "startLine": 509,
+        "startChar": 5,
+        "endLine": 509,
+        "endChar": 37
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4e52e_160983b5",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 2
@@ -409,6 +451,30 @@
       "side": 1,
       "message": "Removed it from recoveryData for now, we can decided that later(e.g. whether convert it a string when we convert the data to UFS.",
       "parentUuid": "09b4e52e_160983b5",
+      "range": {
+        "startLine": 660,
+        "startChar": 1,
+        "endLine": 664,
+        "endChar": 3
+      },
+      "revId": "fc012c7bc94b18198c9ce56e539e2991eee1e392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a003ef22_97054ad3",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-06T22:31:48Z",
+      "side": 1,
+      "message": "i think i still see it.",
+      "parentUuid": "00960e8b_ac28959e",
       "range": {
         "startLine": 660,
         "startChar": 1,
