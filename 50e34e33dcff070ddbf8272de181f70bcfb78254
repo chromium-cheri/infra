@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9358d0d3_842e28bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:38:15Z",
+      "side": 1,
+      "message": "Some README.md with instructions what to run would be useful. Like, looking at this CL, I have no idea what am I supposed to actually execute to setup a new DB or update an existing DB, and how to write and test migrations.\n\nAlso env.py looks copy-pasted. Where from? What if we need to update it?",
+      "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "263724d1_e84b97e9",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-02-06T23:14:01Z",
       "side": 1,
       "message": "I pinned `pip-tools` too but not sure if that is necessary? This works when I run `pip install -r requirements.txt`.",
+      "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740826ad_f4c2f37e",
+        "filename": "go/src/infra/device_manager/requirements.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-06T23:38:15Z",
+      "side": 1,
+      "message": "I don\u0027t know, I don\u0027t have much experience with pip pinning myself.",
+      "parentUuid": "263724d1_e84b97e9",
       "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
