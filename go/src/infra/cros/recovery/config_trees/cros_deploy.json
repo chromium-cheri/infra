@@ -192888,6 +192888,42 @@
       "allow_fail": true
     },
     {
+      "name": "dolos",
+      "critical_actions": [
+        {
+          "name": "Set state:BROKEN",
+          "exec_name": "set_dolos_state",
+          "exec_args": [
+            "state:BROKEN"
+          ],
+          "timeout": "15s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Device is pingable",
+          "exec_name": "cros_ping",
+          "timeout": "15s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Device is sshable",
+          "exec_name": "cros_ssh",
+          "timeout": "1m0s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
+          "name": "Set state:WORKING",
+          "exec_name": "set_dolos_state",
+          "exec_args": [
+            "state:WORKING"
+          ],
+          "timeout": "15s",
+          "run_control": "RERUN_AFTER_RECOVERY"
+        }
+      ],
+      "allow_fail": true
+    },
+    {
       "name": "close",
       "critical_actions": [
         {
