@@ -69,6 +69,24 @@
       "parentUuid": "481de9bf_13bba412",
       "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ef03fb_2db30392",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-06T21:43:35Z",
+      "side": 1,
+      "message": "Chatted with mahima and I\u0027m fine with this general approach. Asked to\n- expand tests to verify behavior if a user with OWNER_INACTIVE_PERMISSIONSET behaves as expected\n- expand the blocklist to include `COMMIT, CREATE_ISSUE, ADD_ISSUE_COMMENT, EDIT_ISSUE, EDIT_ISSUE_OWNER, EDIT_ISSUE_SUMMARY, EDIT_ISSUE_STATUS, EDIT_ISSUE_CC, DELETE_ISSUE, and DELETE_ANY` because these are all permissions that can be added to an account via the Monorail UI",
+      "parentUuid": "1d49cbf7_9d8ed654",
+      "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
