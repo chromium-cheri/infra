@@ -199,10 +199,12 @@ def RunSteps(api):
       go_version_variant = 'legacy'
       break
 
+  is_internal = project_name == 'infra_internal'
   co = api.infra_checkout.checkout(
       gclient_config_name=gclient_config,
-      internal=(project_name == 'infra_internal'),
-      generate_env_with_system_python=True,
+      internal=is_internal,
+      # infra_internal is fully migrated to py3.
+      generate_env_with_system_python=not is_internal,
       go_version_variant=go_version_variant)
   co.gclient_runhooks()
 
