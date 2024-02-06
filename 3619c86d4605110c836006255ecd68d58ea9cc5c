@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2278c9cd_c011f7da",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-06T12:30:51Z",
+      "side": 1,
+      "message": "Sorry, I forgot to address this comment and didn\u0027t know how to cancel a running \"CQ+2\". :/ I\u0027ll send a follow-up for this!",
+      "parentUuid": "bbe3dd69_dd28e5c7",
+      "revId": "3619c86d4605110c836006255ecd68d58ea9cc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ef8c787_81bd79cb",
         "filename": "go/src/infra/build/kajiya/execution/trees.go",
         "patchSetId": 5
