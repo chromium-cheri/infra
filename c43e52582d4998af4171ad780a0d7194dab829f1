@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fd01d1_24767e25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-07T19:33:56Z",
+      "side": 1,
+      "message": "Tiff found a new test case that might cause confusion",
+      "revId": "c43e52582d4998af4171ad780a0d7194dab829f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305e1cba_f61adbb7",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-07T19:33:56Z",
+      "side": 1,
+      "message": "It might be worth it to add a new test case that tiff pointed out on whether a user with EditIssue granted perm may view an issue with Restrict-View-EditIssue?",
+      "range": {
+        "startLine": 1378,
+        "startChar": 0,
+        "endLine": 1378,
+        "endChar": 80
+      },
+      "revId": "c43e52582d4998af4171ad780a0d7194dab829f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
