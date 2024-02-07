@@ -142,6 +142,12 @@ STANDARD_PERMISSIONS = (STANDARD_ADMIN_PERMISSIONS +
                         STANDARD_COMMENT_PERMISSIONS +
                         STANDARD_OTHER_PERMISSIONS)
 
+ARCHIVED_PROJECT_UNALLOWED_EXTRA_PERMISSIONS = [
+    ADD_ISSUE_COMMENT, COMMIT, CREATE_ISSUE, DELETE_ANY, DELETE_ISSUE,
+    EDIT_ISSUE, EDIT_ISSUE_CC, EDIT_ISSUE_OWNER, EDIT_ISSUE_STATUS,
+    EDIT_ISSUE_SUMMARY
+]
+
 # roles
 SITE_ADMIN_ROLE = 'admin'
 OWNER_ROLE = 'owner'
@@ -484,7 +490,16 @@ def UpdateIssuePermissions(
   # in the given project.
   all_perms = set(perms.perm_names)
   for effective_id in effective_ids:
-    all_perms.update(p.lower() for p in GetExtraPerms(project, effective_id))
+    extra_perms = GetExtraPerms(project, effective_id)
+    # Filter out unallowed extra perm for an archived project.
+    if project and project.state == project_pb2.ProjectState.ARCHIVED:
+      filtered_extra_perms = list(
+          filter(
+              lambda perm: perm not in
+              ARCHIVED_PROJECT_UNALLOWED_EXTRA_PERMISSIONS, extra_perms))
+      all_perms.update(p.lower() for p in filtered_extra_perms)
+    else:
+      all_perms.update(p.lower() for p in extra_perms)
 
   # And filter them applying the restriction labels.
   filtered_perms = set()
