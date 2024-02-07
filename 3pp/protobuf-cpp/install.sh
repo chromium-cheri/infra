@@ -10,6 +10,9 @@ set -o pipefail
 PREFIX="$1"
 
 export CXXFLAGS+=" -fPIC"
+if [[ $_3PP_TOOL_PLATFORM == "linux-riscv64" ]]; then
+  export LDFLAGS+=" -latomic"
+fi
 
 PROTOC_OPT=
 if [[ $_3PP_PLATFORM != $_3PP_TOOL_PLATFORM ]]; then  # cross compiling
