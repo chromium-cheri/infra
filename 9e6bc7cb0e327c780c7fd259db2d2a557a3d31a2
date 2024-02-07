@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595a7050_3acbf43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-07T23:56:36Z",
+      "side": 1,
+      "message": "PTAL\n\nThis time I actually tests all our luci-go.git and infra.git bundles can be built without conflicts.",
+      "revId": "9e6bc7cb0e327c780c7fd259db2d2a557a3d31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bac70d_c0b993c7",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-07T23:56:36Z",
+      "side": 1,
+      "message": "I hate this.\n\nA more correct solution (other than GAE fixing their crap) would be to let each individual GAE app to declare what it considers a \"runtime resource\" somewhere. Then we can copy precisely only files that are actually needed: static files can be recognized by examining app.yaml (the same way GAE itself discovers them) and \"runtime resource\" files (like HTML templates) will be discovered via this new configuration.\n\nBut everyone is already confused by a plethora of random-ass YAMLs with a weird mix of options (e.g. most of app.yaml is GAE-specific, except luci_gae_vars part). So I decided to do a half-assed \"heuristic\" for now and see how it goes.",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 1
+      },
+      "revId": "9e6bc7cb0e327c780c7fd259db2d2a557a3d31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
