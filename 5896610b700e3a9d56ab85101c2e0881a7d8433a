@@ -22,6 +22,30 @@
       },
       "revId": "5896610b700e3a9d56ab85101c2e0881a7d8433a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9597ab99_9f848999",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-02-07T03:13:53Z",
+      "side": 0,
+      "message": "expandDepsIfCaseSensitive is the only function that calls step.def.ExpandedCaseSensitives, so instead of dropping this condition it\u0027s moved into step.def.ExpandedCaseSensitives.",
+      "parentUuid": "8ca5b4d0_1992aa3c",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "5896610b700e3a9d56ab85101c2e0881a7d8433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
