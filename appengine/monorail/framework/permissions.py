@@ -142,6 +142,12 @@ STANDARD_PERMISSIONS = (STANDARD_ADMIN_PERMISSIONS +
                         STANDARD_COMMENT_PERMISSIONS +
                         STANDARD_OTHER_PERMISSIONS)
 
+ARCHIVED_PROJECT_UNALLOWED_EXTRA_PERMISSIONS = [
+    ADD_ISSUE_COMMENT, COMMIT, CREATE_ISSUE, DELETE_ANY, DELETE_ISSUE,
+    EDIT_ISSUE, EDIT_ISSUE_CC, EDIT_ISSUE_OWNER, EDIT_ISSUE_STATUS,
+    EDIT_ISSUE_SUMMARY
+]
+
 # roles
 SITE_ADMIN_ROLE = 'admin'
 OWNER_ROLE = 'owner'
@@ -589,7 +595,21 @@ def GetExtraPerms(project, member_id):
   _, extra_perms = FindExtraPerms(project, member_id)
 
   if extra_perms:
-    return list(extra_perms.perms)
+    # Filter out the EDIT_ISSUE extra perm for an archived project.
+    filtered_extra_perms = list(
+        filter(
+            lambda perm: perm not in
+            ARCHIVED_PROJECT_UNALLOWED_EXTRA_PERMISSIONS or project.state !=
+            project_pb2.ProjectState.ARCHIVED, extra_perms.perms))
+
+    removed_extra_perms = set(
+        extra_perms.perms).difference(filtered_extra_perms)
+    if removed_extra_perms:
+      logging.info(
+          "Removed extra perms %s for member %d from project %s",
+          removed_extra_perms, member_id, project.project_name)
+
+    return filtered_extra_perms
   else:
     return []
 
