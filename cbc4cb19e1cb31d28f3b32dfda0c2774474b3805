@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c327010_e9b17459",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "Can you also list the following go-links?\n- Buildbucket: go/buildbucket-bug\n- Swaring: go/swarming-bug\n- CV: go/luci-cv-bug",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fff142e_81995f67",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "I\u0027d simply remove this section. I\u0027m not sure how this would be helpful to those who are looking for issue report/escalation methods.\n\nOr, if it\u0027d be still useful to explain how go/luci-bug will be handled, I think it\u0027d ok to explain that without mentioning about Blunderbuss.\n\ne.g.,\n```\nIf a bug is filed at [go/luci-bug], a LUCI trooper will move it to the best LUCI\nsub-component for the reported issue, and then the owner group of\nthe corresponding component will triage the issue.\"\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 78
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9964b3_73a8f858",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "Can you also remove this section? this is duplicate info to L9-L10",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 176
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725bfc1a_f468c98e",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "Personally, I\u0027d remove this whole section.\n\n1. The goal of this doc is to provide ways of contacting troopers to the readers.\n2. This page isn\u0027t for the troopers to find where they should look at. (also, each team already has such g3doc pages for themselves)\n3. Buganizer UI provides the recent issues on the right-top panel. I believe that it should be enough if the intent of these links are to encourage bug-reporters to visit the links and find ongoing issues first by themselves.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ea1ee8_03969136",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "this is a wrong component. Would you put http://go/git-admin-bug instead? Only googlers should be able to file git admin bugs, anyways, and it\u0027s ok to use go-links for this.",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 94
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b5026d_9cc5020f",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "CrOS has migrated to Buganizer a longer than year ago, and this is very outdated.\nCould you put go/cros-infra-bug instead? AFAIK, they don\u0027t use the cpomponents in the public tracker, but only the internal components. I think it\u0027s fine to use a go-link here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 31,
+        "endLine": 100,
+        "endChar": 227
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11a6e06_ce2baf09",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-07T23:06:51Z",
+      "side": 1,
+      "message": "Same. Security teams don\u0027t use public trackers. Please use http://go/chopssec-crbug",
+      "range": {
+        "startLine": 109,
+        "startChar": 31,
+        "endLine": 109,
+        "endChar": 493
+      },
+      "revId": "cbc4cb19e1cb31d28f3b32dfda0c2774474b3805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
