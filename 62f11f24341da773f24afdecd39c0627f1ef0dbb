@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec184e57_5c8537a9",
+        "filename": "test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-07T19:32:12Z",
+      "side": 1,
+      "message": "Does this work on Windows? IIRC, python.exe is in \".../bin\", but installed scripts are in \".../Scripts\".",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "62f11f24341da773f24afdecd39c0627f1ef0dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
