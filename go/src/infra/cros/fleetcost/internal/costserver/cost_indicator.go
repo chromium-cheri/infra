@@ -10,12 +10,19 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	fleetcostpb "infra/cros/fleetcost/api"
+	"infra/cros/fleetcost/internal/costserver/controller"
 )
 
 func (f *FleetCostFrontend) CreateCostIndicator(_ context.Context, _ *fleetcostpb.CreateCostIndicatorRequest) (*fleetcostpb.CreateCostIndicatorResponse, error) {
 	return nil, errors.Reason("not yet implemented").Err()
 }
 
-func (f *FleetCostFrontend) ListCostIndicators(_ context.Context, _ *fleetcostpb.ListCostIndicatorsRequest) (*fleetcostpb.ListCostIndicatorsResponse, error) {
-	return nil, errors.Reason("not yet implemented").Err()
+func (f *FleetCostFrontend) ListCostIndicators(ctx context.Context, request *fleetcostpb.ListCostIndicatorsRequest) (*fleetcostpb.ListCostIndicatorsResponse, error) {
+	out, err := controller.ListCostIndicators(ctx, 0)
+	if err != nil {
+		return nil, err
+	}
+	return &fleetcostpb.ListCostIndicatorsResponse{
+		CostIndicator: out,
+	}, nil
 }
