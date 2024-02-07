@@ -13,8 +13,12 @@ import (
 	"github.com/golang/mock/gomock"
 
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
 
+	fleetcostpb "infra/cros/fleetcost/api"
 	"infra/cros/fleetcost/internal/costserver"
+	"infra/cros/fleetcost/internal/costserver/controller"
+	"infra/cros/fleetcost/internal/costserver/models"
 	mockufs "infra/unifiedfleet/api/v1/rpc/mock"
 )
 
@@ -28,8 +32,24 @@ func NewFixture(ctx context.Context, t *testing.T) *Fixture {
 	mc := gomock.NewController(t)
 	var out Fixture
 	out.Ctx = memory.Use(ctx)
+	datastore.GetTestable(out.Ctx).Consistent(true)
 	out.Frontend = costserver.NewFleetCostFrontend().(*costserver.FleetCostFrontend)
 	out.MockUFS = mockufs.NewMockFleetClient(mc)
 	costserver.SetUFSClient(out.Frontend, out.MockUFS)
 	return &out
+}
+
+func NewFixtureWithData(ctx context.Context, t *testing.T) *Fixture {
+	tf := NewFixture(ctx, t)
+	err := controller.PutCostIndicator(tf.Ctx, &models.CostIndicator{
+		ID: "fake-cost-indicator",
+		CostIndicator: &fleetcostpb.CostIndicator{
+			Name:  "a",
+			Board: "e",
+		},
+	})
+	if err != nil {
+		panic(err)
+	}
+	return tf
 }
