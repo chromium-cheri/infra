@@ -16,6 +16,24 @@
       "message": "Next time a new CL here would be nice, since if we had to revert this, we\u0027d almost certainly want to keep this (helpful!) refactor.",
       "revId": "fac13428c25fc5896a395eb452df593fe00c1978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868a322e_d89a2505",
+        "filename": "recipes/recipe_modules/codesearch/examples/full.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-02-07T15:56:01Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "f9a6c502_ab9a4d97",
+      "revId": "fac13428c25fc5896a395eb452df593fe00c1978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
