@@ -46,6 +46,30 @@
       },
       "revId": "e29c6b83d11d1f00ec44edf6a220bffe77ddc283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f5eaf1_182c3a5b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3811,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-02-07T17:37:28Z",
+      "side": 1,
+      "message": "I think that\u0027s a \"yes\", not a \"no\".\n\nSeems like the concern raised is valid.",
+      "parentUuid": "61fdbc68_a934f565",
+      "range": {
+        "startLine": 3811,
+        "startChar": 28,
+        "endLine": 3811,
+        "endChar": 31
+      },
+      "revId": "e29c6b83d11d1f00ec44edf6a220bffe77ddc283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

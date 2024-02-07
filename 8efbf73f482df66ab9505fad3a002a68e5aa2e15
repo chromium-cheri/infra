@@ -46,6 +46,30 @@
       },
       "revId": "8efbf73f482df66ab9505fad3a002a68e5aa2e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f6f72e_fc972da1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-02-07T17:37:28Z",
+      "side": 0,
+      "message": "\u003e i am sorry i cannot get it. Is the request to split cl or something else?\n\u003e \n\nCorrect\n\n\u003e isRepair blocks to make sure that action will be used only for repair, and not for deployment of CROS devices.\n\nCorrect x2, it seems like completely separate actions tackled.",
+      "parentUuid": "532bab91_8aa7f462",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "8efbf73f482df66ab9505fad3a002a68e5aa2e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
