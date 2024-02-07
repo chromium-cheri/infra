@@ -537,6 +537,25 @@ func isGoSourceFile(rel string) bool {
 	}
 }
 
+// isSourceFile returns true if rel looks like a source code file.
+//
+// Such files are assumed to never be served as static files or read at runtime.
+// This is a hack.
+func isSourceFile(rel string) bool {
+	if isGoSourceFile(rel) {
+		return true
+	}
+	switch filepath.Ext(rel) {
+	case ".proto", ".sh", ".sql":
+		return true
+	}
+	switch filepath.Base(rel) {
+	case "README.md", "Makefile", "OWNERS", ".gitignore", ".gcloudignore":
+		return true
+	}
+	return false
+}
+
 // isStdlib returns true if the package has its *.go files under GOROOT.
 func isStdlib(bc *build.Context, pkg *packages.Package) bool {
 	switch {
@@ -604,44 +623,89 @@ func currentMode(out *fileset.Set) bundleMode {
 // `src` is an absolute path to a source directory on disk. `dst` is a
 // destination path relative to the fileset root.
 func hackStaticFiles(ctx context.Context, out *fileset.Set, src, dst string, exclude fileset.Excluder) error {
-	conflict := false
-	err := out.AddFromDisk(src, dst, func(absPath string, isDir bool) bool {
-		// Respect .gcloudignore.
-		if exclude(absPath, isDir) {
-			return true
+	var visit func(absPath string) error
+	var collect func(absPath string) error
+
+	// Visit files we are considering static. We do it this way (instead of using
+	// out.AddFromDisk on the directory) in order to completely skip directories
+	// with only non-static files. AddFromDisk adds directories to the bundle
+	// eagerly when traversing. When visiting a tree with only non-static files,
+	// AddFromDisk ends up creating empty directories, potentially resulting in
+	// conflicts.
+	//
+	// Note that we need to follow symlinks (some existing GAE bundles use
+	// symlinks to build up their static directories). For that reason we can't
+	// easily reuse filepath.WalkDir and call a custom traversal function instead.
+	// AddFromDisk does a similar traversal.
+	visit = func(absPath string) error {
+		switch stat, err := os.Stat(absPath); {
+		case os.IsNotExist(err):
+			if _, lerr := os.Lstat(absPath); lerr == nil {
+				return nil // fsPath is a broken symlink, skip it
+			}
+			return err
+		case err != nil:
+			return err
+		case stat.Mode().IsRegular():
+			if exclude(absPath, false) {
+				return nil
+			}
+			return collect(absPath)
+		case stat.Mode().IsDir():
+			if exclude(absPath, true) {
+				return nil
+			}
+			f, err := os.Open(absPath)
+			if err != nil {
+				return err
+			}
+			files, err := f.Readdirnames(-1)
+			if err != nil {
+				_ = f.Close()
+				return err
+			}
+			_ = f.Close()
+			for _, f := range files {
+				if err := visit(filepath.Join(absPath, f)); err != nil {
+					return err
+				}
+			}
+			return nil
+		default:
+			return errors.Reason("file %q has unsupported type, its mode is %s", absPath, stat.Mode()).Err()
 		}
+	}
+
+	conflict := false
+
+	collect = func(absPath string) error {
 		// A path relative to the `src` e.g. "templates/index.html".
 		rel, err := relPath(src, absPath)
 		if err != nil {
 			panic(fmt.Sprintf("impossible: %s", err))
 		}
-		// Keep descending at least one level deeper.
-		if rel == "." {
-			return false
-		}
 		// Skip YAMLs directly in the app directory. Most likely they are appengine
 		// YAMLs and not really static files. Exposing them may cause issues.
 		if filepath.Dir(rel) == "." && filepath.Ext(rel) == ".yaml" {
-			return true
+			return nil
 		}
 		// Skip source code files: they aren't "static files" and we don't want to
 		// confuse the go compiler with unexpected code files in weird places.
-		if isGoSourceFile(rel) {
-			return true
+		if isSourceFile(rel) {
+			return nil
 		}
 		// The matching path in the output should not exist yet.
 		setPath := filepath.Join(dst, rel)
 		if _, ok := out.File(setPath); ok {
 			logging.Errorf(ctx, "Conflict when copying static file into the module root (see b/323980048): %s", rel)
 			conflict = true
-			return true // skip descending this tree
+			return nil // keep traversing to log all conflicts
 		}
-		if !isDir {
-			logging.Infof(ctx, "Copying static file into the module root (see b/323980048): %s", rel)
-		}
-		return false
-	})
-	switch {
+		logging.Infof(ctx, "Copying static file into the module root (see b/323980048): %s", rel)
+		return out.AddFromDisk(absPath, setPath, nil)
+	}
+
+	switch err := visit(src); {
 	case err != nil:
 		return err
 	case conflict:
