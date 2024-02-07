@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e315d9f1_91095b76",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-07T10:04:07Z",
+      "side": 1,
+      "message": "OK! I will send a follow-up CL to rename all proto packages to use the `pb` suffix, otherwise I\u0027ll lose the +1 votes on this one again :D",
+      "parentUuid": "ce7e0d7b_94212e00",
+      "revId": "289479241e8edbbe828e47168e19ab053fa595e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac15fc05_f5fa33f9",
         "filename": "go/src/infra/build/kajiya/execution/local.go",
         "patchSetId": 12
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-07T09:11:16Z",
       "side": 1,
       "message": "Just curious what kind of lint errors does this get?",
+      "range": {
+        "startLine": 232,
+        "startChar": 85,
+        "endLine": 232,
+        "endChar": 103
+      },
+      "revId": "289479241e8edbbe828e47168e19ab053fa595e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d378a547_17571280",
+        "filename": "go/src/infra/build/kajiya/execution/local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-07T10:04:07Z",
+      "side": 1,
+      "message": "Ah, the problem is that these fields are marked as deprecated in the protobuf, so the linter and IDE always show a \"You are using a deprecated field / method!\" warning. Well, yes, because we need to support a deprecated API version, too! 😄",
+      "parentUuid": "ac15fc05_f5fa33f9",
       "range": {
         "startLine": 232,
         "startChar": 85,
