@@ -46,6 +46,30 @@
       },
       "revId": "5896610b700e3a9d56ab85101c2e0881a7d8433a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75f51ce_1c777409",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-07T04:10:04Z",
+      "side": 0,
+      "message": "Ah, I missed step_def.go.",
+      "parentUuid": "9597ab99_9f848999",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "5896610b700e3a9d56ab85101c2e0881a7d8433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
