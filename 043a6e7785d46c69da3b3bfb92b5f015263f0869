@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "920906e3_4a2156fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-07T02:08:07Z",
+      "side": 1,
+      "message": "As discussed, added logging when code removes permissions.",
+      "parentUuid": "8c011304_8a2ff542",
+      "revId": "043a6e7785d46c69da3b3bfb92b5f015263f0869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "481de9bf_13bba412",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 3
