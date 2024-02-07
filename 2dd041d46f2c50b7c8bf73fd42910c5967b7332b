@@ -22,6 +22,30 @@
       },
       "revId": "2dd041d46f2c50b7c8bf73fd42910c5967b7332b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cb5308_19ec6bb4",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-02-07T03:15:12Z",
+      "side": 0,
+      "message": "It\u0027s kept because the capacity is moved into the name.",
+      "parentUuid": "f4b83f44_d022684d",
+      "range": {
+        "startLine": 1235,
+        "startChar": 22,
+        "endLine": 1235,
+        "endChar": 25
+      },
+      "revId": "2dd041d46f2c50b7c8bf73fd42910c5967b7332b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
