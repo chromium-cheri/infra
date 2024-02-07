@@ -21,6 +21,7 @@ func crosRepairCriticalActions(isDeployment bool) []string {
 	if isRepair {
 		actions = append(actions,
 			"Set state: repair_failed",
+			"Enable verbose network logging for cellular DUTs",
 			"Collect logs and crashinfo",
 		)
 	}
@@ -34,8 +35,6 @@ func crosRepairCriticalActions(isDeployment bool) []string {
 		actions = append(actions, "Verify access to cache")
 	}
 	actions = append(actions,
-		"Enable verbose network logging for cellular DUTs",
-		"Collect logs and crashinfo",
 		"Read bootId",
 		"Verify internal storage",
 		"Set dev_boot_usb is enabled",
@@ -77,7 +76,11 @@ func crosRepairCriticalActions(isDeployment bool) []string {
 		"Is crosid readbable",
 		"Update special device labels",
 		"Collect dmesg logs from DUT",
-		"Disable verbose network logging for cellular DUTs",
+	)
+	if isRepair {
+		actions = append(actions, "Disable verbose network logging for cellular DUTs")
+	}
+	actions = append(actions,
 		"Verify bootId and compare",
 		"Validate chromebook X label",
 		"All repair-requests resolved",
@@ -3759,6 +3762,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Create log collection info",
 				"Collect logs from DUT on /var/log/*",
+				"Collect logs from DUT on /sys/fs/pstore/*",
 				"Collect dmesg",
 				"Collect crash dumps",
 			},
@@ -3786,6 +3790,29 @@ func crosRepairActions() map[string]*Action {
 			},
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Collect logs from DUT on /sys/fs/pstore/*": {
+			Docs: []string{
+				"We collect any pre-existing logs before executing repairs on ",
+				"the DUT. Any failures with this initial log collection are ",
+				"not critical, and we will proceed with the actual DUT repair ",
+				"immediately after this.",
+			},
+			Conditions: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_copy_to_logs",
+			ExecExtraArgs: []string{
+				"src_host_type:dut",
+				"src_path:/sys/fs/pstore",
+				"src_type:dir",
+				"use_host_dir:true",
+				"dest_suffix:prior_logs/sys/fs",
+			},
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Collect var/log/messages from DUT": {
 			Docs: []string{
@@ -3977,6 +4004,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Collect crash dumps": {
 			Docs: []string{
@@ -3994,6 +4022,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Create log collection info": {
 			Docs: []string{
@@ -4007,7 +4036,8 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"info_file:log_collection_info",
 			},
-			RunControl: RunControl_RUN_ONCE,
+			RunControl:    RunControl_RUN_ONCE,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Confirm log collection info does not exist": {
 			Docs: []string{
