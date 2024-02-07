@@ -22998,8 +22998,7 @@
               "docs": [
                 "We collect any pre-existing logs before executing repairs on ",
                 "the DUT. Any failures with this initial log collection are ",
-                "not critical, and we will proceed with the actual DUT repair ",
-                "immediately after this."
+                "not critical."
               ],
               "conditions": [
                 {
@@ -23019,6 +23018,36 @@
                 "src_type:dir",
                 "use_host_dir:true",
                 "dest_suffix:prior_logs"
+              ],
+              "allow_fail_after_recovery": true,
+              "run_control": "RUN_ONCE"
+            },
+            {
+              "name": "Collect logs from DUT on /sys/fs/pstore/*",
+              "exec_name": "cros_copy_to_logs",
+              "docs": [
+                "We collect kernel persistent storage file system before ",
+                "executing repairs on the DUT. Any failures with this initial ",
+                "log collection are not critical."
+              ],
+              "conditions": [
+                {
+                  "name": "Device is SSHable",
+                  "exec_name": "cros_ssh",
+                  "docs": [
+                    "Verify that device is reachable by SSH.",
+                    "Limited to 15 seconds."
+                  ],
+                  "timeout": "15s",
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "exec_args": [
+                "src_host_type:dut",
+                "src_path:/sys/fs/pstore",
+                "src_type:dir",
+                "use_host_dir:true",
+                "dest_suffix:prior_pstore"
               ],
               "allow_fail_after_recovery": true,
               "run_control": "RUN_ONCE"
