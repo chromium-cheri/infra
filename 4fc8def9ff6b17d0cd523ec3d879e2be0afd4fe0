@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2624b992_bf5a6ffb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T22:57:28Z",
+      "side": 1,
+      "message": "thanks.",
+      "parentUuid": "af542aa3_ac12e610",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "4fc8def9ff6b17d0cd523ec3d879e2be0afd4fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "237151e7_a3e3f75f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-07T18:41:51Z",
       "side": 1,
       "message": "`pstore`, to collect ramoops prior to reboots",
+      "range": {
+        "startLine": 3797,
+        "startChar": 33,
+        "endLine": 3797,
+        "endChar": 37
+      },
+      "revId": "4fc8def9ff6b17d0cd523ec3d879e2be0afd4fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b11edbb_8d0133b4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3797,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T22:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237151e7_a3e3f75f",
       "range": {
         "startLine": 3797,
         "startChar": 33,
