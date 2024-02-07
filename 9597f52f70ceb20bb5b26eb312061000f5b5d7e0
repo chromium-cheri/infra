@@ -16,6 +16,24 @@
       "message": "LGTm for developing phase. please review the changes before finalize them as extra retry will take time and probably we want to be sure that connection works with out retries.\n\nPlease log retry attempt of the connection and retry with different connections over the testing the changes.",
       "revId": "9597f52f70ceb20bb5b26eb312061000f5b5d7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd92cb7c_5f2cb143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-02-07T18:27:47Z",
+      "side": 1,
+      "message": "Thanks Otabek! The connection attempts are already logged\n`log.Debugf(ctx, \"Connecting to host %s\", proxy.GetAddr())`\nWe will update this code once we finish debugging.",
+      "parentUuid": "4130ecc5_6c70b1be",
+      "revId": "9597f52f70ceb20bb5b26eb312061000f5b5d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
