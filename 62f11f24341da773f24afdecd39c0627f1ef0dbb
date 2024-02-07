@@ -22,6 +22,30 @@
       },
       "revId": "62f11f24341da773f24afdecd39c0627f1ef0dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80623ce_fd89e0ec",
+        "filename": "test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-07T23:00:55Z",
+      "side": 1,
+      "message": "python3.exe is also in Scripts, so they are still next to each other and this works.\n\nHowever, I did discover while verifying this that the last test that calls \u0027vpython3\u0027 does not work on developer workstations because it\u0027s missing \".bat\", so fixed that, and also fixed the usage message to show --py3 in the correct position.",
+      "parentUuid": "ec184e57_5c8537a9",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "62f11f24341da773f24afdecd39c0627f1ef0dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
