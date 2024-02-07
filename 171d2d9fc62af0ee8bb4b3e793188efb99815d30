@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f0551bb_a17d8a3c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-07T21:15:25Z",
+      "side": 1,
+      "message": "+1, all of these will panic with cryptic error msgs if we have a malformed CTPv1 req.",
+      "parentUuid": "ca429b99_7f397abd",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 98
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0969ff9_ba1ca632",
         "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
         "patchSetId": 10
@@ -118,6 +142,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de3e89d4_111c7262",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-07T21:15:25Z",
+      "side": 1,
+      "message": "do we want other cases here? a switch seems to imply more than one harness case.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e1e8f36_bca3c512",
         "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
         "patchSetId": 10
@@ -157,6 +204,98 @@
         "startChar": 0,
         "endLine": 267,
         "endChar": 17
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5a02c3_1d555475",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-07T21:15:25Z",
+      "side": 1,
+      "message": "unit test? This function seems brittle",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 91
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7151083a_3ff6f89d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-07T21:15:25Z",
+      "side": 1,
+      "message": "why underscore before `dep`? Not really a go convention",
+      "range": {
+        "startLine": 283,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 12
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b6fc48_928a9dc1",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-07T21:15:25Z",
+      "side": 1,
+      "message": "switch with only one case doesn\u0027t seem intuitive to me. Can we just return early with:\n\n```\nif dep.GetDep().(type) !\u003d *test_platform.Request_Params_SoftwareDependency_ChromeosBuild {\n \treturn \"\"\n }\n // all the other stuff",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 70
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79836886_6139c5c2",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-07T21:15:25Z",
+      "side": 1,
+      "message": "a bit hard to follow because the first if-statement doesn\u0027t matter if the second if-statement returns false. Can we switch this to an early return?\n\n```\n\tif chromeosBuild \u003d\u003d \"\" {\n\t\treturn \"\"\n\t}\n\tif chromeosBuildGcsBucket \u003d\u003d \"\" {\n\t\tchromeosBuildGcsBucket \u003d DefaultChromeosBuildGcsBucket\n\t}\n\treturn fmt.Sprintf(\"gs://%s/%s\", chromeosBuildGcsBucket, chromeosBuild)\n\n```",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 10
       },
       "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
