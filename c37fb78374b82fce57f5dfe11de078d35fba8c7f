@@ -93,6 +93,30 @@
       },
       "revId": "c37fb78374b82fce57f5dfe11de078d35fba8c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1578fa24_d1b58eef",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-07T17:54:19Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "2d051f60_765cf2be",
+      "range": {
+        "startLine": 605,
+        "startChar": 4,
+        "endLine": 610,
+        "endChar": 63
+      },
+      "revId": "c37fb78374b82fce57f5dfe11de078d35fba8c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
