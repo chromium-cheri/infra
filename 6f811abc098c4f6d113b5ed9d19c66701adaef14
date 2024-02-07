@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3052e9_b81e1d37",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-07T19:00:23Z",
+      "side": 1,
+      "message": "I will add other functionality later. The main thing I need to decide is how to pass in money on the command line. Also, this CL is already kind of large.",
+      "parentUuid": "af187499_7911343a",
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cfdc21e_cfe8fd68",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-07T03:12:45Z",
       "side": 1,
       "message": "please update.\n```suggestion\n// Run is the main entrypoint to the create-ci.\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01eaa906_ce96c89e",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-07T19:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cfdc21e_cfe8fd68",
       "range": {
         "startLine": 47,
         "startChar": 37,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4403b5_227a937c",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-07T19:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b4d3b4_2887006a",
+      "range": {
+        "startLine": 60,
+        "startChar": 36,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbd85b6d_24138d73",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-02-07T03:12:45Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c3e135_f0d815aa",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-07T19:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd85b6d_24138d73",
       "range": {
         "startLine": 68,
         "startChar": 36,
