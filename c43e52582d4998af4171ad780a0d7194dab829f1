@@ -39,6 +39,30 @@
       },
       "revId": "c43e52582d4998af4171ad780a0d7194dab829f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea38b7a9_66eb12dd",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-07T22:30:44Z",
+      "side": 1,
+      "message": "Added a Restrict-View-Commit, which is similar to Restrict-View-EditIssue.",
+      "parentUuid": "305e1cba_f61adbb7",
+      "range": {
+        "startLine": 1378,
+        "startChar": 0,
+        "endLine": 1378,
+        "endChar": 80
+      },
+      "revId": "c43e52582d4998af4171ad780a0d7194dab829f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
