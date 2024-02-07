@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1cbb1d_f5d2b3cc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "would it be possible to write a quick unittest on this?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aea0ade_87431bb0",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "comment on what the point of this check is and all the magic `[0]` indexing is for",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 164
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca429b99_7f397abd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "comment/explain why `[0]`",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 98
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0969ff9_ba1ca632",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "I am handling default filters internally to CTPv2 to help ensure the magic string names/sha\u0027s don\u0027t get spread over the place. I think we might be able to remove this.\n\n\nthe only time it should be generated upstream is if its given by a request",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aebe5fd_24bed791",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "make a note that we need to change this to scheduke request\n\nor potentially put it behind some other variable we can control on the input req",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1e8f36_bca3c512",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "can you give an example of how you expect this map to look, and be populated into a CTPv2 request?",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 24
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0970a846_79c2d550",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-07T02:11:47Z",
+      "side": 1,
+      "message": "is this what you expect to work from in the TRv2 request generation portion?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 17
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
