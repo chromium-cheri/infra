@@ -22,6 +22,30 @@
       },
       "revId": "e29c6b83d11d1f00ec44edf6a220bffe77ddc283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fdbc68_a934f565",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3811,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T17:33:30Z",
+      "side": 1,
+      "message": "no, only if `/var/log/sys/fs/pstore` is exist.",
+      "parentUuid": "bcd4b65f_8f5ad3da",
+      "range": {
+        "startLine": 3811,
+        "startChar": 28,
+        "endLine": 3811,
+        "endChar": 31
+      },
+      "revId": "e29c6b83d11d1f00ec44edf6a220bffe77ddc283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
