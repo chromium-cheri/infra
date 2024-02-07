@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb6c143_a6288be3",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-07T17:04:28Z",
+      "side": 1,
+      "message": "I wonder if this would be easier to read if we checked ProjectState before we called filter?",
+      "range": {
+        "startLine": 602,
+        "startChar": 57,
+        "endLine": 603,
+        "endChar": 45
+      },
+      "revId": "c37fb78374b82fce57f5dfe11de078d35fba8c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97da1d6_f1eec9f6",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-07T17:04:28Z",
+      "side": 1,
+      "message": "Sorry I was unclear, I only meant to add logging to verify that this behaved as expected while testing in monorail-dev. I don\u0027t think we\u0027ll need to add logging for prod?",
+      "range": {
+        "startLine": 605,
+        "startChar": 4,
+        "endLine": 610,
+        "endChar": 63
+      },
+      "revId": "c37fb78374b82fce57f5dfe11de078d35fba8c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
