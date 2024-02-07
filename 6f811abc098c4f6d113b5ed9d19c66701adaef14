@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89c77c5_11942e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T03:12:45Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfdc21e_cfe8fd68",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T03:12:45Z",
+      "side": 1,
+      "message": "please update.\n```suggestion\n// Run is the main entrypoint to the create-ci.\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b4d3b4_2887006a",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T03:12:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 60,
+        "startChar": 36,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd85b6d_24138d73",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-07T03:12:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "6f811abc098c4f6d113b5ed9d19c66701adaef14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
