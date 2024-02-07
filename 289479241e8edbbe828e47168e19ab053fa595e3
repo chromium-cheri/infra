@@ -16,6 +16,23 @@
       "message": "Oh.. now the CL lost the votes after the last update. Could you please check it again when you have time?",
       "revId": "289479241e8edbbe828e47168e19ab053fa595e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7e0d7b_94212e00",
+        "filename": "go/src/infra/build/kajiya/blobstore/service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-07T08:58:22Z",
+      "side": 1,
+      "message": "might be better to use pb suffix for proto package?",
+      "revId": "289479241e8edbbe828e47168e19ab053fa595e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
