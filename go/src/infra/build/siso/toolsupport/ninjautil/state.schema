@@ -1,0 +1,49 @@
+CREATE TABLE bindingEnvs (
+   id INTEGER PRIMARY KEY
+,  parent INTEGER -- FOREIGN KEY(parent) REFERENCES bindingEnvs(id) ?
+);
+CREATE TABLE bindings (
+   id INTEGER -- FOREIGN KEY(id) REFERENCES bindinEnvs(id) ?
+,  key TEXT
+,  value TEXT
+);
+
+CREATE TABLE paths (
+   path TEXT PRIMARY KEY
+,  node INTEGER UNIQUE
+,  inEdge INTEGER -- FOREIGN KEY(inEdge) REFERENCES edges(id) ?
+,  outs TEXT -- json array of edge ids.
+);
+
+CREATE TABLE defaults (
+   node INTEGER -- FOREIGN KEY(node) REFERENCES paths(node) ?
+,  idx INTEGER
+);
+
+CREATE TABLE rules (
+   id INTEGER PRIMARY KEY
+,  name TEXT
+);
+CREATE TABLE ruleBindings (
+   rule INTEGER -- FOREIGN KEY(rule) REFERENCES rules(id) ?
+,  key TEXT
+,  value TEXT -- eval string
+);
+
+CREATE TABLE pools (
+   id INTEGER PRIMARY KEY
+,  name TEXT UNIQUE
+,  depth INTEGER
+);
+
+CREATE TABLE edges (
+   id INTEGER PRIMARY KEY
+,  rule INTEGER -- FOREIGN KEY(rule) REFERENCES rules(id) ?
+,  pool INTEGER -- FOREIGN KEY(pool) REFERENCES pools(id) ?
+,  env  INTEGER -- FOREIGN KEY(env) REFERENCES bindingEnvs(id) ?
+,  inputs TEXT -- json array of node ids
+,  outputs TEXT -- json array of node ids
+,  implicitDeps INTEGER
+,  orderOnlyDeps INTEGER
+,  implicitOuts INTEGER
+);

@@ -4,6 +4,22 @@
 
 package ninjautil
 
+import (
+	"context"
+	"database/sql"
+	_ "embed"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"time"
+
+	_ "modernc.org/sqlite"
+
+	"infra/build/siso/o11y/clog"
+)
+
 // NodeID identifies a node (target file) in build graph.
 type NodeID int
 
@@ -36,6 +52,8 @@ type pool struct {
 // State contains all information in a scope about Ninja primitives relevant during execution time,
 // such as pools, edges (= actions) and variable bindings.
 type State struct {
+	dbName string
+
 	bindings []bindingEnv
 
 	paths map[string]NodeID
@@ -54,10 +72,14 @@ type State struct {
 }
 
 // NewState creates new state.
-func NewState() *State {
+func NewState(dbName string, bindings map[string]string) *State {
+	if bindings == nil {
+		bindings = make(map[string]string)
+	}
 	return &State{
+		dbName: dbName,
 		bindings: []bindingEnv{
-			{bindings: make(map[string]string)}, // root bindings
+			{bindings: bindings}, // root bindings
 		},
 		paths: make(map[string]NodeID),
 		edges: []edge{
@@ -75,6 +97,231 @@ func NewState() *State {
 			{name: "console", depth: 1},
 		},
 	}
+}
+
+//go:embed state.schema
+var schema string
+
+func (s *State) save(ctx context.Context) (finalErr error) {
+	if s.dbName == "" {
+		return nil
+	}
+	err := os.Remove(s.dbName)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	db, err := sql.Open("sqlite", s.dbName)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		err := db.Close()
+		if finalErr == nil && err != nil {
+			finalErr = err
+		}
+	}()
+	_, err = db.ExecContext(ctx, `
+PRAGMA synchronous = OFF;
+PRAGMA journal_mode = MEMORY;
+`)
+	if err != nil {
+		return err
+	}
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	_, err = tx.ExecContext(ctx, schema)
+	if err != nil {
+		return err
+	}
+	for _, f := range []func(context.Context, *sql.Tx) error{
+		s.saveBindingEnvs,
+		s.savePaths,
+		s.saveDefaults,
+		s.saveRules,
+		s.savePools,
+		s.saveEdges,
+	} {
+		err = f(ctx, tx)
+		if err != nil {
+			return err
+		}
+	}
+	clog.Infof(ctx, "commit")
+	started := time.Now()
+	err = tx.Commit()
+	clog.Infof(ctx, "commit in %s: %v", time.Since(started), err)
+	return err
+}
+
+func stmtClose(stmt *sql.Stmt, errp *error) {
+	err := stmt.Close()
+	if *errp == nil {
+		*errp = err
+	}
+}
+
+func (s *State) saveBindingEnvs(ctx context.Context, tx *sql.Tx) (finalErr error) {
+	clog.Infof(ctx, "save bindingEnvs")
+	started := time.Now()
+	rows := 0
+	defer func() {
+		clog.Infof(ctx, "save bindings %d %d in %s: %v", len(s.bindings), rows, time.Since(started), finalErr)
+	}()
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO bindingEnvs (id, parent) VALUES (?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(stmt, &finalErr)
+	bstmt, err := tx.PrepareContext(ctx, `INSERT INTO bindings (id, key, value) VALUES (?, ?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(bstmt, &finalErr)
+	for i, benv := range s.bindings {
+		rows++
+		_, err = stmt.ExecContext(ctx, i, benv.parent)
+		if err != nil {
+			return err
+		}
+		for k, v := range benv.bindings {
+			rows++
+			_, err = bstmt.ExecContext(ctx, i, k, v)
+			if err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func (s *State) savePaths(ctx context.Context, tx *sql.Tx) (finalErr error) {
+	clog.Infof(ctx, "save paths")
+	started := time.Now()
+	defer func() { clog.Infof(ctx, "save paths %d in %s: %v", len(s.paths), time.Since(started), finalErr) }()
+
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO paths (path, node, inEdge, outs) VALUES (?, ?, ?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(stmt, &finalErr)
+	for path, nid := range s.paths {
+		node := s.nodes[nid]
+		outs, err := json.Marshal(node.outs)
+		if err != nil {
+			return fmt.Errorf("json marshal outs of %s: %w", path, err)
+		}
+		_, err = stmt.ExecContext(ctx, path, nid, node.inEdge, outs)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *State) saveDefaults(ctx context.Context, tx *sql.Tx) (finalErr error) {
+	clog.Infof(ctx, "save defaults")
+	started := time.Now()
+	defer func() { clog.Infof(ctx, "save defaults %d in %s: %v", len(s.defaults), time.Since(started), finalErr) }()
+
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO defaults (node, idx) VALUES (?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(stmt, &finalErr)
+	for i, nid := range s.defaults {
+		_, err = stmt.ExecContext(ctx, nid, i)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *State) saveRules(ctx context.Context, tx *sql.Tx) (finalErr error) {
+	clog.Infof(ctx, "save rules")
+	started := time.Now()
+	rows := 0
+	defer func() {
+		clog.Infof(ctx, "save rules %d %d in %s: %v", len(s.rules), rows, time.Since(started), finalErr)
+	}()
+
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO rules (id, name) VALUES (?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(stmt, &finalErr)
+
+	bstmt, err := tx.PrepareContext(ctx, `INSERT INTO ruleBindings (rule, key, value) VALUES (?, ?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(bstmt, &finalErr)
+	for i, rule := range s.rules {
+		rows++
+		_, err = stmt.ExecContext(ctx, i, rule.name)
+		if err != nil {
+			return err
+		}
+		for k, v := range rule.bindings {
+			rows++
+			_, err = bstmt.ExecContext(ctx, i, k, v.RawString())
+			if err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func (s *State) savePools(ctx context.Context, tx *sql.Tx) (finalErr error) {
+	clog.Infof(ctx, "save pools")
+	started := time.Now()
+	defer func() { clog.Infof(ctx, "save pools %d in %s: %v", len(s.pools), time.Since(started), finalErr) }()
+
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO pools (id, name, depth) VALUES (?, ?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(stmt, &finalErr)
+	for i, pool := range s.pools {
+		_, err = stmt.ExecContext(ctx, i, pool.name, pool.depth)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *State) saveEdges(ctx context.Context, tx *sql.Tx) (finalErr error) {
+	clog.Infof(ctx, "save edges")
+	started := time.Now()
+	defer func() {
+		clog.Infof(ctx, "save edges %d in %s: %v", len(s.edges), time.Since(started), finalErr)
+	}()
+
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO edges (id, rule, pool, env, inputs, outputs, implicitDeps, orderOnlyDeps, implicitOuts) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);`)
+	if err != nil {
+		return err
+	}
+	defer stmtClose(stmt, &finalErr)
+
+	for eid, edge := range s.edges {
+		inputs, err := json.Marshal(edge.inputs)
+		if err != nil {
+			return fmt.Errorf("json marshal inputs for edge#%d: %w", eid, err)
+		}
+		outputs, err := json.Marshal(edge.outputs)
+		if err != nil {
+			return fmt.Errorf("json marshal outputs for edge#%d: %w", eid, err)
+		}
+		_, err = stmt.ExecContext(ctx, eid, edge.rule, edge.pool, edge.env, inputs, outputs, edge.implicitDeps, edge.orderOnlyDeps, edge.implicitOuts)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (s *State) getBindingEnv(env bindingID) *BindingEnv {
@@ -143,11 +390,6 @@ func (s *State) PoolDepths() map[string]int {
 		m[p.name] = p.depth
 	}
 	return m
-}
-
-// AddBinding adds bindings.
-func (s *State) AddBinding(name, value string) {
-	s.bindings[rootBindingID].bindings[name] = value
 }
 
 // Filenames returns files parsed by the parser (e.g. build.ninja and its subninja etc.)

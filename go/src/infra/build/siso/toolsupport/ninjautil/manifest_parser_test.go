@@ -10,7 +10,7 @@ import (
 )
 
 func TestParser_Empty(t *testing.T) {
-	state := NewState()
+	state := NewState("", nil)
 	p := NewManifestParser(state)
 	err := p.parse(context.Background(), &lexer{fname: "input"})
 	if err != nil {
@@ -19,7 +19,7 @@ func TestParser_Empty(t *testing.T) {
 }
 
 func TestParser_Rules(t *testing.T) {
-	state := NewState()
+	state := NewState("", nil)
 	p := NewManifestParser(state)
 	err := p.parse(context.Background(),
 		&lexer{
@@ -62,7 +62,7 @@ build result: cat in_1.cc in-2.O
 }
 
 func TestParser_Dupbuild_Error(t *testing.T) {
-	state := NewState()
+	state := NewState("", nil)
 	p := NewManifestParser(state)
 	err := p.parse(context.Background(),
 		&lexer{

@@ -32,6 +32,8 @@ type ManifestParser struct {
 	rules *ruleBinding
 	// Lexer instance used to parse the .ninja file.
 	lexer *lexer
+
+	depth int
 }
 
 // NewManifestParser creates a new manifest parser.
@@ -60,6 +62,9 @@ func (p *ManifestParser) Load(ctx context.Context, fname string) error {
 	if err != nil {
 		return err
 	}
+	if p.depth > 0 {
+		return nil
+	}
 	if len(p.state.defaults) == 0 {
 		// compute defaults by root nodes.
 		// RootNodes returns root nodes, that are nodes without output actions.
@@ -77,8 +82,9 @@ func (p *ManifestParser) Load(ctx context.Context, fname string) error {
 		}
 		p.state.defaults = roots
 	}
-	// TODO: store result in db.
-	return nil
+	err = p.state.save(ctx)
+	clog.Infof(ctx, "Load done: %v", err)
+	return err
 }
 
 func (p *ManifestParser) parse(ctx context.Context, l *lexer) error {
@@ -463,6 +469,7 @@ func (p *ManifestParser) parseFileInclude(ctx context.Context, newScope bool) er
 		subparser.poolIDs = p.poolIDs
 		subparser.rules = p.rules
 	}
+	subparser.depth = p.depth + 1
 
 	select {
 	case <-ctx.Done():
