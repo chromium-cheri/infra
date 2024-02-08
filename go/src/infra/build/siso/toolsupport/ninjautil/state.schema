@@ -1,0 +1,57 @@
+CREATE TABLE bindingEnvs (
+   id INTEGER PRIMARY KEY
+,  parent INTEGER -- FOREIGN KEY(parent) REFERENCES bindingEnvs(id) ?
+);
+CREATE TABLE bindings (
+   id INTEGER -- FOREIGN KEY(id) REFERENCES bindinEnvs(id) ?
+,  key TEXT
+,  value TEXT
+);
+
+CREATE TABLE paths (
+   path TEXT PRIMARY KEY
+,  node INTEGER UNIQUE
+);
+
+CREATE TABLE defaults (
+   node INTEGER -- FOREIGN KEY(node) REFERENCES paths(node) ?
+,  idx INTEGER
+);
+
+CREATE TABLE rules (
+   id INTEGER PRIMARY KEY
+,  name TEXT
+);
+CREATE TABLE ruleBindings (
+   rule INTEGER -- FOREIGN KEY(rule) REFERENCES rules(id) ?
+,  key TEXT
+,  value TEXT -- eval string
+);
+
+CREATE TABLE pools (
+   id INTEGER PRIMARY KEY
+,  name TEXT UNIQUE
+,  depth INTEGER
+);
+
+CREATE TABLE edges (
+   id INTEGER PRIMARY KEY
+,  rule INTEGER -- FOREIGN KEY(rule) REFERENCES rules(id) ?
+,  pool INTEGER -- FOREIGN KEY(pool) REFERENCES pools(id) ?
+,  env  INTEGER -- FOREIGN KEY(env) REFERENCES bindingEnvs(id) ?
+,  implicitDeps INTEGER
+,  orderOnlyDeps INTEGER
+,  implicitOuts INTEGER
+);
+
+CREATE TABLE edgeIns (
+   edge INTEGER -- FOREIGN KEY(edge) REFERENCES edges(id) ?
+,  node INTEGER -- FOREIGN KEY(node) REFERENCES paths(node) ?
+,  idx INTEGER
+);
+
+CREATE TABLE edgeOuts (
+   edge INTEGER -- FOREIGN KEY(edge) REFERENCES edges(id) ?
+,  node INTEGER -- FOREIGN KEY(node) REFERENCES paths(node) ?
+,  idx INGEGER
+);
