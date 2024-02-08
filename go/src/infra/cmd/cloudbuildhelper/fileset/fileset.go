@@ -413,6 +413,7 @@ func (s *Set) addDir(fsPath, setPath string, exclude Excluder) error {
 	}
 	files, err := f.Readdirnames(-1)
 	if err != nil {
+		_ = f.Close()
 		return err
 	}
 	_ = f.Close()

@@ -9,7 +9,9 @@ import (
 	"fmt"
 	"go/build"
 	"os"
+	"path"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -64,15 +66,16 @@ func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 	if err != nil {
 		return errors.Annotate(err, "failed to convert the path %q to absolute", inv.BuildStep.GoGAEBundle).Err()
 	}
+	appYaml, err := readAppYaml(yamlPath)
+	if err != nil {
+		return err
+	}
 
 	// Read go runtime version from the YAML to know what Go build flags to use.
 	//
 	// It is either e.g. "go113" for GAE Standard or "go1.13" or just "go" for
 	// GAE Flex.
-	runtime, err := readRuntime(yamlPath)
-	if err != nil {
-		return err
-	}
+	runtime := appYaml.Runtime
 	logging.Infof(ctx, "Runtime is %q", runtime)
 	if runtime != "go" && !strings.HasPrefix(runtime, "go1") {
 		return errors.Reason("%q is not a supported go runtime", runtime).Err()
@@ -389,7 +392,9 @@ func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 	// the module root to workaround b/323980048. Conflicts are possible (though
 	// unlikely), fail on any.
 	if mode == bundleModules && mainPkg.PkgPath != mainPkg.Module.Path {
-		err := hackStaticFiles(ctx,
+		err := hackStaticFiles(
+			ctx,
+			appYaml,
 			inv.Output,
 			mainDir,
 			goModRoot,
@@ -424,21 +429,72 @@ func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 	})
 }
 
-// readRuntime reads `runtime` field in the YAML file.
-func readRuntime(path string) (string, error) {
+// appYaml is a subset of app.yaml struct we need.
+//
+// See https://cloud.google.com/appengine/docs/standard/reference/app-yaml
+type appYaml struct {
+	Runtime  string `yaml:"runtime"`
+	Handlers []struct {
+		StaticDir string `yaml:"static_dir"`
+		Upload    string `yaml:"upload"`
+	} `yaml:"handlers"`
+}
+
+// readAppYaml reads the GAE module manifest aka app.yaml.
+func readAppYaml(path string) (*appYaml, error) {
 	blob, err := os.ReadFile(path)
 	if err != nil {
-		return "", errors.Annotate(err, "failed to read %q", path).Err()
+		return nil, errors.Annotate(err, "failed to read %q", path).Err()
+	}
+	var app appYaml
+	if err := yaml.Unmarshal(blob, &app); err != nil {
+		return nil, errors.Annotate(err, "file %q is not a valid YAML", path).Err()
+	}
+	return &app, nil
+}
+
+// staticFiles returns a callback that can detect static files.
+//
+// The callback takes a path relative to the directory with app.yaml and returns
+// true if this file matches any of the static upload paths.
+func (a *appYaml) staticFiles() (func(rel string) bool, error) {
+	var pfxs []string
+	var regs []*regexp.Regexp
+
+	for _, h := range a.Handlers {
+		switch {
+		case h.StaticDir != "":
+			pfxs = append(pfxs, strings.TrimSuffix(h.StaticDir, "/")+"/")
+		case h.Upload != "":
+			clamped := h.Upload
+			if !strings.HasPrefix(clamped, "^") {
+				clamped = "^" + clamped
+			}
+			if !strings.HasSuffix(clamped, "$") {
+				clamped = clamped + "$"
+			}
+			reg, err := regexp.Compile(clamped)
+			if err != nil {
+				return nil, errors.Annotate(err, "bad upload regexp %q", clamped).Err()
+			}
+			regs = append(regs, reg)
+		}
 	}
 
-	var appYaml struct {
-		Runtime string `yaml:"runtime"`
-	}
-	if err := yaml.Unmarshal(blob, &appYaml); err != nil {
-		return "", errors.Annotate(err, "file %q is not a valid YAML", path).Err()
-	}
-
-	return appYaml.Runtime, nil
+	return func(rel string) bool {
+		clean := path.Clean(filepath.ToSlash(rel))
+		for _, pfx := range pfxs {
+			if strings.HasPrefix(clean, pfx) {
+				return true
+			}
+		}
+		for _, reg := range regs {
+			if reg.MatchString(clean) {
+				return true
+			}
+		}
+		return false
+	}, nil
 }
 
 // buildContext returns a build.Context targeting linux-amd64.
@@ -599,55 +655,119 @@ func currentMode(out *fileset.Set) bundleMode {
 	return bundleUnknown
 }
 
-// hackStaticFiles copies static non-go files from `src` to `dst`.
+// hackStaticFiles copies static files from `src` to `dst`.
 //
 // `src` is an absolute path to a source directory on disk. `dst` is a
 // destination path relative to the fileset root.
-func hackStaticFiles(ctx context.Context, out *fileset.Set, src, dst string, exclude fileset.Excluder) error {
-	conflict := false
-	err := out.AddFromDisk(src, dst, func(absPath string, isDir bool) bool {
-		// Respect .gcloudignore.
-		if exclude(absPath, isDir) {
-			return true
-		}
-		// A path relative to the `src` e.g. "templates/index.html".
+func hackStaticFiles(ctx context.Context, app *appYaml, out *fileset.Set, src, dst string, exclude fileset.Excluder) error {
+	isStatic, err := app.staticFiles()
+	if err != nil {
+		return err
+	}
+
+	// Collect a list of files we are considering static per app.yaml. Do it as
+	// a separate step (instead of just copying them right away) to be able to
+	// check that the static file tree doesn't intersect with existing files (see
+	// the check below).
+	var static []string
+	err = walkFS(src, exclude, func(absPath string) {
 		rel, err := relPath(src, absPath)
 		if err != nil {
 			panic(fmt.Sprintf("impossible: %s", err))
 		}
-		// Keep descending at least one level deeper.
-		if rel == "." {
-			return false
+		if isStatic(rel) {
+			static = append(static, rel)
 		}
-		// Skip YAMLs directly in the app directory. Most likely they are appengine
-		// YAMLs and not really static files. Exposing them may cause issues.
-		if filepath.Dir(rel) == "." && filepath.Ext(rel) == ".yaml" {
-			return true
-		}
-		// Skip source code files: they aren't "static files" and we don't want to
-		// confuse the go compiler with unexpected code files in weird places.
-		if isGoSourceFile(rel) {
-			return true
-		}
-		// The matching path in the output should not exist yet.
-		setPath := filepath.Join(dst, rel)
-		if _, ok := out.File(setPath); ok {
-			logging.Errorf(ctx, "Conflict when copying static file into the module root (see b/323980048): %s", rel)
-			conflict = true
-			return true // skip descending this tree
-		}
-		if !isDir {
-			logging.Infof(ctx, "Copying static file into the module root (see b/323980048): %s", rel)
-		}
-		return false
 	})
-	switch {
+	if err != nil {
+		return err
+	}
+
+	// Make sure all static files and directories do not intersect any existing
+	// directories. It is important to check the top level specifically. Consider
+	// an "app/app.yaml" like:
+	//
+	//	handlers:
+	//	- upload: stuff/.*
+	//
+	// With static files in the app directory "app/stuff/images/image.jpg", and
+	// with an existing "stuff/secret.txt" file at the module root. If we check
+	// only individual file overwrites or only leaf directory overwrites, we will
+	// end up with "stuff/secret.txt" accessible as a static file.
+	//
+	// To prevent this, we forbid any intersections between tree whatsoever. To
+	// verify this it is sufficient to check only top-level directories (e.g.
+	// "stuff/" in this example).
+	conflict := false
+	for _, rel := range static {
+		parts := strings.Split(rel, string(filepath.Separator))
+		if _, ok := out.File(filepath.Join(dst, parts[0])); ok {
+			logging.Errorf(ctx, "Conflict when copying static file into the module root (b/323980048): %s", rel)
+			conflict = true
+		}
+	}
+	if conflict {
+		return errors.Reason("path conflicts, see the log").Err()
+	}
+
+	// No conflicts. Add files to real.
+	for _, rel := range static {
+		logging.Infof(ctx, "Copying static file into the module root (b/323980048): %s", rel)
+		err := out.AddFromDisk(
+			filepath.Join(src, rel),
+			filepath.Join(dst, rel),
+			nil,
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// walkFS traverses the file system following symlinks (skipping broken ones).
+//
+// It calls `visitor` for each discovered leaf file.
+//
+// This function is similar to AddFromDisk, except it doesn't eagerly add
+// directories to the file set.
+func walkFS(absPath string, exclude fileset.Excluder, visitor func(abs string)) error {
+	switch stat, err := os.Stat(absPath); {
+	case os.IsNotExist(err):
+		if _, lerr := os.Lstat(absPath); lerr == nil {
+			return nil // fsPath is a broken symlink, skip it
+		}
+		return err
 	case err != nil:
 		return err
-	case conflict:
-		return errors.Reason("path conflicts, see the log").Err()
-	default:
+	case stat.Mode().IsRegular():
+		if !exclude(absPath, false) {
+			visitor(absPath)
+		}
 		return nil
+	case stat.Mode().IsDir():
+		if exclude(absPath, true) {
+			return nil
+		}
+		f, err := os.Open(absPath)
+		if err != nil {
+			return err
+		}
+		files, err := f.Readdirnames(-1)
+		if err != nil {
+			_ = f.Close()
+			return err
+		}
+		_ = f.Close()
+		for _, f := range files {
+			if err := walkFS(filepath.Join(absPath, f), exclude, visitor); err != nil {
+				return err
+			}
+		}
+		return nil
+	default:
+		return errors.Reason("file %q has unsupported type, its mode is %s", absPath, stat.Mode()).Err()
 	}
 }
 
