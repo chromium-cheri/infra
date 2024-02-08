@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa23ac6_f04ddf2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-08T21:33:01Z",
+      "side": 1,
+      "message": "lgtm % log",
+      "revId": "e74f1ca6cb3b941175e188cdfd50011c322dbbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d65694f_d324c29f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-08T21:33:01Z",
+      "side": 1,
+      "message": "please log about finishit it\n```suggestion\n\t\tcase \u003c-done:\n\t\t\tlog.Debugf(ctx, \"Finished TLS connection\")\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "e74f1ca6cb3b941175e188cdfd50011c322dbbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
