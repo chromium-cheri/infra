@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ff643a_4369c5a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-08T03:28:23Z",
+      "side": 1,
+      "message": "PTAL. I redid it, but I still hate it.",
+      "revId": "5ad409c5853e86d5fa18a0c0a77821f0058fc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7bb43b_3ccabd18",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-08T03:28:23Z",
+      "side": 1,
+      "message": "I also realized this has potential to leak *.go files if they are added to the tarball later, after static files are added. \n\nE.g. consider a tarball with two modules:\n\n```\nbuild:\n  - go_gae_bundle: ${inputsdir}/service-1/service1.yaml\n  - go_gae_bundle: ${inputsdir}/service-2/service2.yaml\n```\n\nIf `service1.yaml` has a `static_dir: ui` handler, and its code itself doesn\u0027t depend on \"\u003cmodule-root\u003e/ui\" *Go package*, then the first step would add \"_gomod/ui\" directory to the tarball (and `services1.yaml` will be serving everything from it as static files).\n\nBut then if `service2.yaml` depends on \"\u003cmodule-root\u003e/ui\" *Go package*, the code that traverses Go dependencies will put `*.go` files into the existing \"_gomod/ui\" directory, thus making them available as static files (because GAE builder keeps all sources in the image).\n\nIt is a mess.\n\nI think I\u0027ll ignore this. It is unlikely in practice. This is too much work for \"a hack\".",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 30
+      },
+      "revId": "5ad409c5853e86d5fa18a0c0a77821f0058fc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

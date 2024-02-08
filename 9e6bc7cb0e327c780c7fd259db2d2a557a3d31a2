@@ -63,6 +63,30 @@
       },
       "revId": "9e6bc7cb0e327c780c7fd259db2d2a557a3d31a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449a0fc7_ae5f9d57",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-08T03:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc21d1e_3d23614b",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 1
+      },
+      "revId": "9e6bc7cb0e327c780c7fd259db2d2a557a3d31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
