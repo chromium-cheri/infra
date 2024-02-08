@@ -39,6 +39,30 @@
       },
       "revId": "9e6bc7cb0e327c780c7fd259db2d2a557a3d31a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc21d1e_3d23614b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-08T00:15:04Z",
+      "side": 1,
+      "message": "Eh... I can\u0027t stand that it still copies a lot of unnecessary crap.\n\nI\u0027ll update this CL to copy only static files (per app.yaml) and for other \"runtime resources\" we\u0027ll use go:embed like here https://chromium.googlesource.com/infra/luci/luci-go/+/33b872b6db9f2a02df2de34f270b41353147ede3%5E%21/#F1\n\nI\u0027ll update this CL.",
+      "parentUuid": "87bac70d_c0b993c7",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 1
+      },
+      "revId": "9e6bc7cb0e327c780c7fd259db2d2a557a3d31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
