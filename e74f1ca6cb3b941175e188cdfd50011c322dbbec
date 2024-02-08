@@ -39,6 +39,30 @@
       },
       "revId": "e74f1ca6cb3b941175e188cdfd50011c322dbbec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a1d71c_d51e31fa",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2024-02-08T22:11:35Z",
+      "side": 1,
+      "message": "Thanks, Otabek! TLS connection is established here and we are logging it below:\n\n`log.Debugf(ctx, \"Connected to proxy %s\", proxy.GetAddr())`",
+      "parentUuid": "7d65694f_d324c29f",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "e74f1ca6cb3b941175e188cdfd50011c322dbbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
