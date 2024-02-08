@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5aeaae_c0068cfb",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-08T00:59:44Z",
+      "side": 1,
+      "message": "Exported methods need a comment\n```suggestion\n// ListCostIndicators lists all cost indicators in the database.\nfunc ListCostIndicators(ctx context.Context, limit int) ([]*fleetcostpb.CostIndicator, error) {\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "47824e7062e2684801dcdeea242df2a05f728ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b018f8_2fd116cb",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-08T00:59:44Z",
+      "side": 1,
+      "message": "Add comment to exported functions",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "47824e7062e2684801dcdeea242df2a05f728ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ca7dfc_9ecb6515",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/testsupport/testsupport.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-08T00:59:44Z",
+      "side": 1,
+      "message": "Add comment to exported functions",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "47824e7062e2684801dcdeea242df2a05f728ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
