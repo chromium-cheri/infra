@@ -7,10 +7,13 @@ package ninjautil
 import (
 	"fmt"
 	"strings"
+	"sync"
 )
 
 // Node represents a node (target file) in build graph.
 type Node struct {
+	mu sync.Mutex
+
 	path   string
 	inEdge EdgeID // the edge that generates the file for this node.
 	outs   []EdgeID
@@ -40,6 +43,8 @@ type Edge struct {
 }
 
 type edge struct {
+	mu sync.Mutex
+
 	rule ruleID
 
 	pool    poolID

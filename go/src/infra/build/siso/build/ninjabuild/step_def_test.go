@@ -56,7 +56,7 @@ func TestStepExpandLabels(t *testing.T) {
 
 func TestExpandedInputs_no_expansion(t *testing.T) {
 	ctx := context.Background()
-	state := ninjautil.NewState()
+	state := ninjautil.NewState("", nil)
 	p := ninjautil.NewManifestParser(state)
 	dir := t.TempDir()
 	fname := filepath.Join(dir, "build.ninja")
@@ -157,7 +157,7 @@ build target1: __rule target2 | ../../source1 || target3
 
 func TestExpandedInputs_replace_accumulate(t *testing.T) {
 	ctx := context.Background()
-	state := ninjautil.NewState()
+	state := ninjautil.NewState("", nil)
 	p := ninjautil.NewManifestParser(state)
 	dir := t.TempDir()
 	fname := filepath.Join(dir, "build.ninja")
@@ -277,7 +277,7 @@ build target1: __rule ../../source1 foo.stamp foo.a
 
 func TestExpandedInputs_solibs(t *testing.T) {
 	ctx := context.Background()
-	state := ninjautil.NewState()
+	state := ninjautil.NewState("", nil)
 	p := ninjautil.NewManifestParser(state)
 	dir := t.TempDir()
 	fname := filepath.Join(dir, "build.ninja")
@@ -369,7 +369,7 @@ build foo.h: __rule | ./protoc
 
 func TestExpandedInputs_indirect_inputs(t *testing.T) {
 	ctx := context.Background()
-	state := ninjautil.NewState()
+	state := ninjautil.NewState("", nil)
 	p := ninjautil.NewManifestParser(state)
 	dir := t.TempDir()
 	fname := filepath.Join(dir, "build.ninja")

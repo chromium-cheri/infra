@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"fmt"
 	"strings"
+	"sync"
 )
 
 // Env implementations provide a scope for looking up bindings.
@@ -70,6 +71,12 @@ func (e EvalString) RawString() string {
 	return sb.String()
 }
 
+func parseEvalString(in string) (EvalString, error) {
+	l := lexer{buf: []byte(in + "\n")}
+	estr, err := l.VarValue()
+	return estr, err
+}
+
 func (e EvalString) empty() bool {
 	return len(e.s) == 0
 }
@@ -112,6 +119,7 @@ func (e EvalString) String() string {
 // Further reading: https://ninja-build.org/manual.html#_rules
 // TODO(b/267409605): Add tests for Rule methods.
 type rule struct {
+	mu       sync.Mutex
 	name     string
 	bindings map[string]EvalString
 }
@@ -128,16 +136,22 @@ func (r *rule) Name() string { return r.name }
 
 // addBinding adds bindings to the rule.
 func (r *rule) addBinding(key string, val EvalString) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	r.bindings[key] = val
 }
 
 // Binding returns binding in the rule.
 func (r *rule) Binding(key string) (EvalString, bool) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	v, ok := r.bindings[key]
 	return v, ok
 }
 
 func (r *rule) hasBinding(key string) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	_, ok := r.bindings[key]
 	return ok
 }
