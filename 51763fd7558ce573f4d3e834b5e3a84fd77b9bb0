@@ -39,6 +39,30 @@
       },
       "revId": "51763fd7558ce573f4d3e834b5e3a84fd77b9bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0861b8_4b8f9449",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-08T04:49:11Z",
+      "side": 1,
+      "message": "Yeah ... it is slightly less easy because predator has an \u0027app\u0027 subdirectory, so I just special-cased that one, but it still ends up to be a fair bit less code this way.",
+      "parentUuid": "12cb2702_282a1287",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "51763fd7558ce573f4d3e834b5e3a84fd77b9bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
