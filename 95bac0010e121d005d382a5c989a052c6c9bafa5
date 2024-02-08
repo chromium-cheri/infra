@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae45b8c_379315ec",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "isn\u0027t this just an else?\n\nAlso a lot of this stuff could be cleaner inside its own method",
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46409359_2b30ebb3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "you can just put this part inside the above is statement and remove the continues which make it harder to read.",
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c9213c_542c06c3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "do backwards with the if:\n\n```suggestion\n\t\tif !slices.Contains(defaultFilterNames, filter.GetContainerInfo().GetContainer().GetName()) {\n\t\t\tdefaultFilterNames \u003d append(defaultFilterNames, filter.GetContainerInfo().GetContainer().GetName())\n\t\t}\n```\n\nThat way we don\u0027t need the continue",
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d794eb_65dc3c80",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "can this cause an issue? like could there be a way it\u0027s not either? Is there a way to check this here?",
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4edbfb1d_805cddd2",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "\u003e S1008: should use \u0027return build \u003c 15769\u0027 instead of \u0027if build \u003c 15769 { return true }; return false\u0027\n\nPlease fix.",
+      "parentUuid": "efaa993c_6c1bc291",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca191e0_99cf4e2d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "we should probably check it\u0027s valid before splitting. Would help debug better in case of issues. Also, if we just remove `gs://` we can probably use path and then concat later. This is just a nit tho and I know we\u0027ve been burned by path before, so feel free to ignore.",
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004061e8_572c3d40",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(io.Writer).Write` is not checked\n\nPlease fix.",
+      "parentUuid": "87e7ba99_b3d6b82d",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a673714_97151d1b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2024-02-08T21:13:18Z",
+      "side": 1,
+      "message": "magic number here and below",
+      "revId": "95bac0010e121d005d382a5c989a052c6c9bafa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
