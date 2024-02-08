@@ -33,6 +33,24 @@
       "message": "nit: update references to firmware throughout",
       "revId": "4606d1d822ee995d532369a15feefc30bdc5f2fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bec7ee3_dc4882aa",
+        "filename": "go/src/infra/cros/cmd/try/try/create_premp_keys.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2024-02-08T16:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e0bb929_aed6e672",
+      "revId": "4606d1d822ee995d532369a15feefc30bdc5f2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
