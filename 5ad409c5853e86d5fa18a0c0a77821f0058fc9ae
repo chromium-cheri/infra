@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1c9bd4_1a2f94a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-08T07:12:00Z",
+      "side": 1,
+      "message": "Apppengine people proposed much more reliable workaround https://buganizer.corp.google.com/issues/323980048#comment8\n\nSorry for waster your time. I\u0027ll redo this again tomorrow to rewrite YAMLs by prepending \"correct\" path prefixes to `static_dir` and `upload`.",
+      "revId": "5ad409c5853e86d5fa18a0c0a77821f0058fc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beed1818_39f2a7e2",
