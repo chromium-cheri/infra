@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1a129a_e07948eb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-09T19:41:02Z",
+      "side": 1,
+      "message": "\u003e SA1019: targs[0].GetTargets()[0].SwTargets is deprecated: Do not use. \n\nPlease fix.\n\ndun.\n\n\nthx mr tricium.",
+      "parentUuid": "658f5847_c5ddd51a",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 0
+      },
+      "revId": "ab3a632a170b6aee4ac68568465ec3944b7f2cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
