@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382b9126_80b7be57",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-09T22:29:41Z",
+      "side": 1,
+      "message": "I think that these edits can all be changed to: `if response:`?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "29fb8b7c1d755339e39baae0b59c866aa84008a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
