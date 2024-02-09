@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4070a93_a0ed1753",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-02-09T22:45:11Z",
+      "side": 1,
+      "message": "\u003e Error return value of `io.WriteString` is not checked\n\nI think this was a pattern I started, but we should check the error value here. if we can\u0027t successfully log something, something is very wrong. (I\u0027ve been trying to do so in newer CLs.)\n\nlet me know what you think. feel free to Ack.",
+      "parentUuid": "bee7c4a2_d1ad2349",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 0
+      },
+      "revId": "070380fb720ce91e49dca31df61000b82ad58e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
