@@ -60,6 +60,28 @@ func (e EvalString) RawString() string {
 	for _, t := range e.s {
 		switch t.t {
 		case tokenStrLiteral:
+			if bytes.ContainsAny(t.s, "$ :\r\n") {
+				var cr bool
+				for _, ch := range t.s {
+					switch ch {
+					case '$', ':', '\n':
+						if ch == '\n' && cr {
+							cr = false
+							sb.Write([]byte{'$', '\r', '\n'})
+							continue
+						}
+						cr = false
+						sb.Write([]byte{'$', ch})
+						continue
+					case '\r':
+						cr = true
+						continue
+					}
+					cr = false
+					sb.WriteByte(ch)
+				}
+				continue
+			}
 			sb.Write(t.s)
 		case tokenStrVariable:
 			sb.Write([]byte("${"))
@@ -68,6 +90,12 @@ func (e EvalString) RawString() string {
 		}
 	}
 	return sb.String()
+}
+
+func parseEvalString(in string) (EvalString, error) {
+	l := lexer{buf: []byte(in + "\n")}
+	estr, err := l.VarValue()
+	return estr, err
 }
 
 func (e EvalString) empty() bool {
