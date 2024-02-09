@@ -22,6 +22,30 @@
       },
       "revId": "fa9e3531db4db86668c906055a5680895b76baf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb87b43_8dc6de37",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-09T20:12:28Z",
+      "side": 1,
+      "message": "I could add a helper function in notify_helpers, however I didn\u0027t because handling for archived project in `NotifyBlockingChangeTask` is quite different from other tasks. I could one for the ones with similar handing but I am worried we will miss out updating `NotifyBlockingChangeTask` separately.",
+      "parentUuid": "e85fd844_b059e73f",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 7
+      },
+      "revId": "fa9e3531db4db86668c906055a5680895b76baf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
