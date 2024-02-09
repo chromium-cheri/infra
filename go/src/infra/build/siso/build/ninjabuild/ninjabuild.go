@@ -173,9 +173,11 @@ func updateFilegroups(ctx context.Context, config *buildconfig.Config, buildPath
 // Load loads build.ninja file specified by fname and returns parsed states.
 func Load(ctx context.Context, fname string, buildPath *build.Path) (*ninjautil.State, error) {
 	started := time.Now()
-	state := ninjautil.NewState()
-	state.AddBinding("exec_root", buildPath.ExecRoot)
-	state.AddBinding("working_directory", buildPath.Dir)
+	// TODO: flag for db filename?
+	state := ninjautil.NewState(".siso_build.db", map[string]string{
+		"exec_root":         buildPath.ExecRoot,
+		"working_directory": buildPath.Dir,
+	})
 	p := ninjautil.NewManifestParser(state)
 	err := p.Load(ctx, fname)
 	if err != nil {
