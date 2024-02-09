@@ -33,6 +33,24 @@
       "message": "Should the format version be bumped to the current version, if the description already exists?",
       "revId": "d4a640bff51da44ee1541af672e997a1b73fa5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f328fd3e_d163eafe",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/bundledesc/bundledesc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-09T01:46:19Z",
+      "side": 1,
+      "message": "Added, it won\u0027t hurt. In practice Modify is called from consecutive build steps from with the same invocation of \"cloudbuildhelper\" process (starting from an empty state), so the format will be the same already anyhow.",
+      "parentUuid": "431cde87_953a719e",
+      "revId": "d4a640bff51da44ee1541af672e997a1b73fa5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
