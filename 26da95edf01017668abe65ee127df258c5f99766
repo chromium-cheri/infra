@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506f5a09_630b202c",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/gaeapp/gaeapp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-09T05:13:57Z",
+      "side": 1,
+      "message": "I don\u0027t really need to write that field (only read), but omitting it here would have been weird. I do need to write \"entrypoint\" and files in \"handlers\" though.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "26da95edf01017668abe65ee127df258c5f99766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
