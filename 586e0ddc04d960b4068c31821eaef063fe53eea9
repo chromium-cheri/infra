@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fd1b2a_6853882b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-09T08:52:38Z",
+      "side": 1,
+      "message": "I don\u0027t see any performance difference.\nit may need lots of lookup, but it\u0027s just index lookup, not map lookup.\nand it reduces lots of pointer, so would reduce GC work.\ngo/go/performance#memory-optimizations",
+      "parentUuid": "979acfc3_11309d49",
+      "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af91843c_03bc9778",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-08T02:42:23Z",
       "side": 1,
       "message": "I thought this CL just uses IDs. But Why does this CL need to add this logic?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961a338c_8048d93f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-09T08:52:38Z",
+      "side": 1,
+      "message": "I want to store defaults in db even when default target statement is not used,\n(because it needs to lookup all edges to find root nodes)\n\nI\u0027m also considering it might be better to compute gn targets and store in db.",
+      "parentUuid": "af91843c_03bc9778",
       "range": {
         "startLine": 63,
         "startChar": 0,
