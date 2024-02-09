@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87620ae2_74e5e3ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-09T18:01:21Z",
+      "side": 1,
+      "message": "lgtm; thanks for updating this doc!",
+      "revId": "6d13c476015413840116ba5e8e490f1370687d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99e19fb_96056637",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-09T18:01:21Z",
+      "side": 1,
+      "message": "```suggestion\n    *   [Buildbucket BQ access]: Task Orchestration trooper will handle this.\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 60,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "6d13c476015413840116ba5e8e490f1370687d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "81d9a8e0_858cbe0e",
         "filename": "doc/users/contacting_troopers.md",
         "patchSetId": 8
