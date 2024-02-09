@@ -283,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c461962_baf96bd3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-09T21:33:35Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "5bf75544_ca2d985f",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e1e8f36_bca3c512",
@@ -484,6 +508,30 @@
       "side": 1,
       "message": "Unfortunately cant, go only allows .(type) for type switch statements. It would be possible to check using the reflect package, but that would be fairly verbose. Type switching, even check just one case, is preferred method is go.",
       "parentUuid": "c7b6fc48_928a9dc1",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 70
+      },
+      "revId": "171d2d9fc62af0ee8bb4b3e793188efb99815d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d178b7_2bca3e31",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-09T21:33:35Z",
+      "side": 1,
+      "message": "ack, didn\u0027t realize this!",
+      "parentUuid": "2dc78524_d3d31f03",
       "range": {
         "startLine": 284,
         "startChar": 2,
