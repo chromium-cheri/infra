@@ -80,7 +80,7 @@ func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env)
 }
 
 func (c *run) run(ctx context.Context, args []string) error {
-	state := ninjautil.NewState()
+	state := ninjautil.NewState("", nil)
 	p := ninjautil.NewManifestParser(state)
 	err := os.Chdir(c.dir)
 	if err != nil {
