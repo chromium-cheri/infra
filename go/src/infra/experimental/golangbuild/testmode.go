@@ -183,6 +183,9 @@ func goDistTestList(ctx context.Context, spec *buildSpec, shard testShard) (test
 	return tests, nil
 }
 
+// fetchSubrepoAndRunTests fetches a target golang.org/x repository,
+// discovers modules to test inside of it,
+// fetches its dependencies and tests all modules.
 func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec, ports []*golangbuildpb.Port) (err error) {
 	step, ctx := build.StartStep(ctx, "run tests")
 	defer endStep(step, &err)
@@ -205,6 +208,11 @@ func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec, ports []*gola
 	modules, err := repoToModules(ctx, spec, repoDir)
 	if err != nil {
 		return err
+	} else if len(modules) == 0 {
+		// No modules to test were discovered. Return early to avoid needing to handle this
+		// case of having nothing to test below and to avoid having meaningless empty steps
+		// in the "Steps & Log" section.
+		return nil
 	}
 	// Fetch module dependencies ahead of time, to mark temporary network errors as an infra
 	// failures and because 'go test' may not have network access (see spec.inputs.NoNetwork).
@@ -287,6 +295,11 @@ func repoToModules(ctx context.Context, spec *buildSpec, repoDir string) (module
 	}); err != nil {
 		return nil, err
 	}
+	moduleList := fmt.Sprint(modules)
+	if len(modules) == 0 {
+		moduleList = "(no modules to test discovered)"
+	}
+	io.WriteString(step.Log("modules"), moduleList)
 
 	keepNestedModsInsideRepo := map[string]bool{
 		"tools":     true, // A local replace directive in x/tools/gopls as of 2023-06-08.
