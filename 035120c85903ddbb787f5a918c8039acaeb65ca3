@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5a6ad7_7449cbe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-09T17:10:26Z",
+      "side": 1,
+      "message": "LGTM as research solution before clean up.",
+      "revId": "035120c85903ddbb787f5a918c8039acaeb65ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d669e8_4945d62a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-09T17:10:26Z",
+      "side": 1,
+      "message": "do we need to use original context here? just wonder that context used for tls will be closed after tls created.",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "035120c85903ddbb787f5a918c8039acaeb65ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039a6156_d61cd395",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-09T17:10:26Z",
+      "side": 1,
+      "message": "nit: maybe add logs till solution under debugging?",
+      "revId": "035120c85903ddbb787f5a918c8039acaeb65ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5760ca6e_7c4b6dda",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-09T17:10:26Z",
+      "side": 1,
+      "message": "nit: just for simplicity of reading\n```\nfor i :\u003d 0; i \u003c numberOfConnectionAttempts; i++ {\n\tconn, err \u003d connectToProxyWithContext(ctx, network, proxy)\n\tif err \u003d\u003d nil {\n\t\tlog.Debugf(ctx, \"TLS connection established\")\n\t\treturn conn, err\n\t}\n\tif i \u003c numberOfConnectionAttempts-1 {\n\t\ttime.Sleep(timeToSleep)\n\t}\n\tlog.Debugf(ctx, \"Retrying TLS connection\")\n}\nreturn nil, err\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "035120c85903ddbb787f5a918c8039acaeb65ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
