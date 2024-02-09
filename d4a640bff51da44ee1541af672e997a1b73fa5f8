@@ -16,6 +16,23 @@
       "message": "PTAL, a bit of future-proofing.",
       "revId": "d4a640bff51da44ee1541af672e997a1b73fa5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431cde87_953a719e",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/bundledesc/bundledesc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-09T01:40:25Z",
+      "side": 1,
+      "message": "Should the format version be bumped to the current version, if the description already exists?",
+      "revId": "d4a640bff51da44ee1541af672e997a1b73fa5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
