@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a4ec90_053a6b03",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-09T19:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad983c84_b49a9b5e",
+      "range": {
+        "startLine": 345,
+        "startChar": 95,
+        "endLine": 345,
+        "endChar": 109
+      },
+      "revId": "df9727e148621d9a92dc5fceb87cfac728559692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097aa375_f600d1d8",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c720806_12f138b0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-09T19:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097aa375_f600d1d8",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 0
+      },
+      "revId": "df9727e148621d9a92dc5fceb87cfac728559692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "540cf836_0b748f3e",
@@ -62,6 +110,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/ctpv2/internal/commands` to fix this.\n\nPlease fix.",
       "parentUuid": "9203f15a_154949be",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "df9727e148621d9a92dc5fceb87cfac728559692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63551a9_a8f4c18c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks_helper_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-02-09T19:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540cf836_0b748f3e",
       "range": {
         "startLine": 8,
         "startChar": 0,
