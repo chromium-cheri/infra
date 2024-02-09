@@ -46,6 +46,30 @@
       },
       "revId": "fa9e3531db4db86668c906055a5680895b76baf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700ed6f2_9af5fa2c",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-09T20:43:54Z",
+      "side": 1,
+      "message": "Using a helper function for this means we would have two? places to update this logic (`NotifyBlockingChangeTask` and the helper). If we didn\u0027t use a helper, then we have 5? total code blocks to update. It might be a little easier to maintain two blocks instead.\n\nIt\u0027s not immediately clear to me how to combine `NotifyBlockingChangeTask` with the other checks, so I\u0027m fine leaving that block as you have updated it",
+      "parentUuid": "4fb87b43_8dc6de37",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 7
+      },
+      "revId": "fa9e3531db4db86668c906055a5680895b76baf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
