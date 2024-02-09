@@ -81,6 +81,98 @@
       },
       "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29878494_2db37785",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-09T11:57:55Z",
+      "side": 1,
+      "message": "nit: `len(p.state.edges) !\u003d 0` indicates that there are edges?",
+      "range": {
+        "startLine": 76,
+        "startChar": 69,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17e3480_5b4ff65c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-09T11:57:55Z",
+      "side": 1,
+      "message": "Add bug url?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 8
+      },
+      "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b84295f_1a539338",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-09T11:57:55Z",
+      "side": 1,
+      "message": "Is it better to start with 1?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a005f6f_816dfd5e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-09T11:57:55Z",
+      "side": 1,
+      "message": "nit: pools to their depth.\n```suggestion\n// PoolDepths returns a map of pools to their depth.\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 36
+      },
+      "revId": "586e0ddc04d960b4068c31821eaef063fe53eea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
