@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85fd844_b059e73f",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-02-09T18:41:25Z",
+      "side": 1,
+      "message": "This block occurs 3 different times, would it be possible for us to use a helper function instead so that if we have to update this again we only have one place?",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 7
+      },
+      "revId": "fa9e3531db4db86668c906055a5680895b76baf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
