@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f01e747_c8ba9d49",
+        "filename": "3pp/renode/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-11T23:04:22Z",
+      "side": 1,
+      "message": "```suggestion\n    script { name: \"fetch.py\" }\n```",
+      "revId": "d4711bdd24ee259c2d603d0284a0419ef0797c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb67b4f_b993eddc",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-11T23:04:22Z",
+      "side": 1,
+      "message": "This will be problematic; we need an actual version number or the recipe won\u0027t know when there is a new version available (and how to tag it).\n\nI see a couple of choices:\n1) you could parse the version numbers of all files in the index listing at https://builds.renode.io/ , sort them (see examples in other fetch scripts using packaging.version.parse), and return the latest.\n\n2) alternatively, you could switch to using the releases on github and do this through the github JSON API. You can find several examples of this in other fetch scripts.",
+      "revId": "d4711bdd24ee259c2d603d0284a0419ef0797c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
