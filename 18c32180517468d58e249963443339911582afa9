@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac704620_9fcf9fd1",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-12T18:50:34Z",
+      "side": 1,
+      "message": "Can you use a shortn or go link instead?\nnot sure what\u0027d be the official policy, but http://shortn/_zOJw5oEfA9\n\nI think it\u0027s safer to use a shorn or go link",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 119
+      },
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484bf407_069a5fb8",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-12T18:50:34Z",
+      "side": 1,
+      "message": "This link seems quite broken.\n- the component is not translated correctly\n- the RVG and other labels are not translated correctly\n\nYou can fix this URL in a separate CL, though.",
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391122e2_355f5fe9",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-12T18:50:34Z",
+      "side": 1,
+      "message": "this link is not correct. Please use go/git-admin-bug",
+      "range": {
+        "startLine": 107,
+        "startChar": 42,
+        "endLine": 107,
+        "endChar": 110
+      },
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e09f20_72fb4be7",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-02-12T18:50:34Z",
+      "side": 1,
+      "message": "How did you get this URL? This should just be `go/cros-infra-bug`",
+      "range": {
+        "startLine": 108,
+        "startChar": 48,
+        "endLine": 108,
+        "endChar": 244
+      },
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
