@@ -16,6 +16,24 @@
       "message": "I think I am confused about what happens if app.Entrypoint was set to a non-empty value. In that situation, do we need to check if it is a relative path and if so either make it absolute, or make it relative to `p` ?",
       "revId": "0841fc3cecf9a06ed6ff46f25c76cb738c3eb36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9184724e_fb176f3b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-12T23:14:41Z",
+      "side": 1,
+      "message": "In 100% of existing cases the entry point is \"main \u003csome flags\u003e\", e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/buildbucket/appengine/frontend/service-default-go.yaml#34\n\nBut yes, in general \"cd ... \u0026\u0026 ...\" is not safe to do. I\u0027ve added a check and a warning.",
+      "parentUuid": "d2abaaab_d3a61880",
+      "revId": "0841fc3cecf9a06ed6ff46f25c76cb738c3eb36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
