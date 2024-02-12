@@ -16,6 +16,24 @@
       "message": "This is all windows, so \"windows-.*\" would also work -- whichever you prefer.",
       "revId": "8e4e26af5b51cae322aa23e4bcde8ef2b264353f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a715ff_fef7198f",
+        "filename": "3pp/vmwaretools/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-02-12T13:10:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5f5a987_4b6f8ddd",
+      "revId": "8e4e26af5b51cae322aa23e4bcde8ef2b264353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
