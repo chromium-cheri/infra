@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2abaaab_d3a61880",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-12T05:37:07Z",
+      "side": 1,
+      "message": "I think I am confused about what happens if app.Entrypoint was set to a non-empty value. In that situation, do we need to check if it is a relative path and if so either make it absolute, or make it relative to `p` ?",
+      "revId": "0841fc3cecf9a06ed6ff46f25c76cb738c3eb36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
