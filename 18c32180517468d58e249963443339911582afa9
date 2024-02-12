@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2730c617_be40d1db",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-02-12T21:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac704620_9fcf9fd1",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 119
+      },
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484bf407_069a5fb8",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-12T18:50:34Z",
       "side": 1,
       "message": "This link seems quite broken.\n- the component is not translated correctly\n- the RVG and other labels are not translated correctly\n\nYou can fix this URL in a separate CL, though.",
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca5f646_be75f14f",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-02-12T21:03:14Z",
+      "side": 1,
+      "message": "Will fix in a separate cl. I made some progress on getting component Admin access and create bug templates.",
+      "parentUuid": "484bf407_069a5fb8",
       "revId": "18c32180517468d58e249963443339911582afa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ec8f14_f213cd12",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-02-12T21:03:14Z",
+      "side": 1,
+      "message": "I apologize for that, seems like I did not correctly upload my last local patchset...",
+      "parentUuid": "391122e2_355f5fe9",
+      "range": {
+        "startLine": 107,
+        "startChar": 42,
+        "endLine": 107,
+        "endChar": 110
+      },
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6e09f20_72fb4be7",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-02-12T18:50:34Z",
       "side": 1,
       "message": "How did you get this URL? This should just be `go/cros-infra-bug`",
+      "range": {
+        "startLine": 108,
+        "startChar": 48,
+        "endLine": 108,
+        "endChar": 244
+      },
+      "revId": "18c32180517468d58e249963443339911582afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3738f0_1a71d9a2",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-02-12T21:03:14Z",
+      "side": 1,
+      "message": "same as above...",
+      "parentUuid": "a6e09f20_72fb4be7",
       "range": {
         "startLine": 108,
         "startChar": 48,
