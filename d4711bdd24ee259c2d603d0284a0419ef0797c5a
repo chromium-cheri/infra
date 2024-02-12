@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb283e2_576e0f56",
+        "filename": "3pp/renode/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-12T17:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f01e747_c8ba9d49",
+      "revId": "d4711bdd24ee259c2d603d0284a0419ef0797c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cb67b4f_b993eddc",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Whoops, I missed that these daily releases are not present on github.\n\nSo with #1 though I think this could work, it looks like there are filenames of the format renode-1.14.0+[DATE]git[commit].*",
       "parentUuid": "1cb67b4f_b993eddc",
+      "revId": "d4711bdd24ee259c2d603d0284a0419ef0797c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5c9c62_d80f4de2",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-12T17:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc60572_cc17b08c",
       "revId": "d4711bdd24ee259c2d603d0284a0419ef0797c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
