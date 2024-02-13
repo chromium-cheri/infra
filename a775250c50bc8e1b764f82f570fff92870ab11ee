@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9361e97_ce8faaab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-13T00:19:43Z",
+      "side": 1,
+      "message": "This disables libffi and so does not build cpython3. I\u0027d like to submit this intermediate state to get a green baseline.",
+      "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

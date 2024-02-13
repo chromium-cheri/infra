@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6fd514_73b74ed4",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-13T00:19:43Z",
+      "side": 1,
+      "message": "This doesn\u0027t work because it is using some copy of libffi that is not the version from 3pp/libffi/3pp.pb. Disabled.",
+      "parentUuid": "b0a9e321_5cc3512e",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65ca8afd_336a654b",
@@ -159,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf5fb82_6ef576dc",
+        "filename": "3pp/protobuf-cpp/3pp.pb",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-13T00:19:43Z",
+      "side": 1,
+      "message": "Works with small link tweak.",
+      "parentUuid": "b68604a6_e8f4ccac",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d71324b5_29988dea",
@@ -190,6 +226,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "d71324b5_29988dea",
+      "revId": "bc26e96cd4586340210006e579553696da112baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9e9e99_75361fec",
+        "filename": "3pp/zephyr_sdk/fetch.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-13T00:19:43Z",
+      "side": 1,
+      "message": "Disabled. (It supports RISC-V as a target but not as a host.)",
+      "parentUuid": "f2d8f3c8_2f873091",
       "revId": "bc26e96cd4586340210006e579553696da112baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
