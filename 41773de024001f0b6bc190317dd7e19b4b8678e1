@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683cb385_a81a0acd",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-02-13T06:10:50Z",
+      "side": 1,
+      "message": "Sounds good. Done.",
+      "parentUuid": "a7134fe2_1734c128",
+      "revId": "41773de024001f0b6bc190317dd7e19b4b8678e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d19d3ef_589b7baf",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-13T04:47:55Z",
       "side": 1,
       "message": "Rather than silently do a conversion here, can we push this conversion to the place it is needed, e.g.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/result_adapter/cros_test_result.go;l\u003d239?q\u003dAppendTags\u0026type\u003dcs\n\n(every other AppendTags call I can see passes a hardcoded value to key that does not have a \u0027-\u0027 in it).",
+      "revId": "41773de024001f0b6bc190317dd7e19b4b8678e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0e4be9_f4683bdd",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-02-13T06:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d19d3ef_589b7baf",
       "revId": "41773de024001f0b6bc190317dd7e19b4b8678e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
