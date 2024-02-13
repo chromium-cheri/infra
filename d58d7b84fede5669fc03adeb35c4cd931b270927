@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e317430b_55b2b25c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-13T05:17:16Z",
+      "side": 1,
+      "message": "hmm, I don\u0027t want to have many subcommands under top level. prefer grouping by similar area..",
+      "parentUuid": "193287b6_3f335d79",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46e5e099_cebd805b",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4d8a0b_343f4aca",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-13T05:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b2ea6d_8b5cbdcc",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31385a56_eba4f0aa",
@@ -101,6 +149,30 @@
       "writtenOn": "2024-02-13T02:52:09Z",
       "side": 1,
       "message": "What is shown by this?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fd1fb1_b47b3da8",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-13T05:17:16Z",
+      "side": 1,
+      "message": "(planning, not yet perfect) json style of go/reqs-for-peep.",
+      "parentUuid": "31385a56_eba4f0aa",
       "range": {
         "startLine": 74,
         "startChar": 23,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "040605df_78e9ef30",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-13T05:17:16Z",
+      "side": 1,
+      "message": "file state map",
+      "parentUuid": "37ec5305_5e3e0ce3",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 8
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c164212d_5f20922e",
@@ -147,6 +243,30 @@
       "writtenOn": "2024-02-13T03:59:50Z",
       "side": 1,
       "message": "What if `len(outEdges) \u003e 1`? Don\u0027t we ignore some outputs then? Same question for the case `len(outEdge.Outputs()) \u003e 1` in the line below.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f3b26f_47165c14",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-13T05:17:16Z",
+      "side": 1,
+      "message": "yeah, use only first outputs.\nhttps://ninja-build.org/manual.html#:~:text\u003da%20special%20syntax%20target^%20for%20specifying%20a%20target%20as%20the%20first%20output",
+      "parentUuid": "c164212d_5f20922e",
       "range": {
         "startLine": 219,
         "startChar": 2,
@@ -193,6 +313,30 @@
       "writtenOn": "2024-02-13T03:59:50Z",
       "side": 1,
       "message": "In that case I would really like the command name to not be `ninja_query`, because that doesn\u0027t look good, and it\u0027s hard to type.\n\nIf it\u0027s ninja specific, we could use ninja\u0027s way, like this: `siso ninja -t idequery [...]` and `siso ninja -t digraph [...]`.\n\nAlternatively we could have a `siso tools idequery`, `siso tools digraph`, ... collection of subcommands?",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13cc572_6c773325",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ninja_query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-13T05:17:16Z",
+      "side": 1,
+      "message": "it would not be used in build time, so I don\u0027t want to put in in `siso ninja`.\n\n`siso tools` sounds too broad?",
+      "parentUuid": "4cceee13_1dd318c1",
       "range": {
         "startLine": 27,
         "startChar": 15,
