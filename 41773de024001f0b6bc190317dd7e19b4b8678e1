@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7134fe2_1734c128",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T04:47:55Z",
+      "side": 1,
+      "message": "see below, can we move this to cros_test_result.go or wherever the conversion needs to occur? 😊",
+      "revId": "41773de024001f0b6bc190317dd7e19b4b8678e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d19d3ef_589b7baf",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-02-13T04:47:55Z",
+      "side": 1,
+      "message": "Rather than silently do a conversion here, can we push this conversion to the place it is needed, e.g.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/result_adapter/cros_test_result.go;l\u003d239?q\u003dAppendTags\u0026type\u003dcs\n\n(every other AppendTags call I can see passes a hardcoded value to key that does not have a \u0027-\u0027 in it).",
+      "revId": "41773de024001f0b6bc190317dd7e19b4b8678e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
