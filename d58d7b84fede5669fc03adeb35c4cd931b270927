@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31385a56_eba4f0aa",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-13T02:52:09Z",
+      "side": 1,
+      "message": "What is shown by this?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
