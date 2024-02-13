@@ -121,6 +121,10 @@ func CreateCTPDefaultWithContainerName(name string, digest string, build int) (*
 
 // CreateCTPFilterWithContainerName creates ctp filter for provided container name through provided container metadata.
 func CreateCTPFilterWithContainerName(name string, contMetadataMap map[string]*buildapi.ContainerImageInfo, build int) (*api.CTPFilter, error) {
+	// provision-filter
+	if name == "provision-filter" {
+		return nil, fmt.Errorf("todo set a backwards compatibility check on the containers.")
+	}
 	if _, ok := contMetadataMap[name]; !ok {
 		return nil, errors.Reason("could not find container image info for %s in provided map", name).Err()
 	}
@@ -193,7 +197,7 @@ func CreateContainerRequest(requestedFilter *api.CTPFilter, build int) *skylab_t
 }
 
 func needBackwardsCompatibility(build int) bool {
-	return build < 15769
+	return build < 15789
 }
 
 // CreateTTCPContainerRequest creates container request from provided ctp filter.
