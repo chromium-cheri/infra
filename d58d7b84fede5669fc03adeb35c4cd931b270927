@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2b2ea6d_8b5cbdcc",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T03:31:51Z",
+      "side": 1,
+      "message": "Because go/reqs-for-peep says the output should be in protobuf format :)",
+      "parentUuid": "abd61d58_9bbb3a1b",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31385a56_eba4f0aa",
         "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
         "patchSetId": 1
