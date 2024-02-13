@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "193287b6_3f335d79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T03:42:17Z",
+      "side": 1,
+      "message": "Could we just call it `siso idequery` and not have two levels of subcommands? I think it\u0027s better to keep it as simple and focused as possible.\n\nThe reason why I would prefer not use `_` is that we already have both other ways of separating words in our command names with `siso scandeps` and `siso auth-check`.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46e5e099_cebd805b",
         "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
         "patchSetId": 1
