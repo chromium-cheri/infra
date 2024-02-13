@@ -113,6 +113,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37ec5305_5e3e0ce3",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T03:59:50Z",
+      "side": 1,
+      "message": "What is an `fsm`?",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 8
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c164212d_5f20922e",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T03:59:50Z",
+      "side": 1,
+      "message": "What if `len(outEdges) \u003e 1`? Don\u0027t we ignore some outputs then? Same question for the case `len(outEdge.Outputs()) \u003e 1` in the line below.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad03d10c_51aaaa56",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T03:59:50Z",
+      "side": 1,
+      "message": "I think what they want here is just the contents of the \"command\" split into parts. If we wrap it with `/bin/sh -c \"...\"`, they won\u0027t be able to parse it. I asked in go/reqs-for-peep for clarification.",
+      "range": {
+        "startLine": 284,
+        "startChar": 29,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cceee13_1dd318c1",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ninja_query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T03:59:50Z",
+      "side": 1,
+      "message": "In that case I would really like the command name to not be `ninja_query`, because that doesn\u0027t look good, and it\u0027s hard to type.\n\nIf it\u0027s ninja specific, we could use ninja\u0027s way, like this: `siso ninja -t idequery [...]` and `siso ninja -t digraph [...]`.\n\nAlternatively we could have a `siso tools idequery`, `siso tools digraph`, ... collection of subcommands?",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c8da35a_d1e5e061",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 1
