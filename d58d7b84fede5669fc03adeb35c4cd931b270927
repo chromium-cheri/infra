@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c31689_67934cff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-13T05:24:25Z",
+      "side": 1,
+      "message": "I think both of these things are a problem, or rather \"might indicate a problem\":\n\n1. Having too many subcommands under the top level.\n2. Having to use multiple nested levels of subcommands to prevent 1. ;)\n\nWhat I mean is that if either of these happens, we should ask \"are we adding too much functionality to this tool\"?\n\nIt\u0027s OK for me to go ahead for now, but independently we should discuss about the intended scope of Siso and maybe which functionality we could / should extract into separate tools.\n\nI just fear that Siso turns from a tool with a precise definition (\"A drop-in Ninja replacement with native support for remote execution\") into an unsorted toolbox of helpers that are all linked into one binary.",
+      "parentUuid": "e317430b_55b2b25c",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46e5e099_cebd805b",
