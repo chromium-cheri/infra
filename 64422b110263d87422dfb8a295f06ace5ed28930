@@ -16,6 +16,24 @@
       "message": "Does the key already contain \u0027_\u0027 or it\u0027s not in the value?\n\nThis is good for now as this is blocking but we\u0027d want to see if we\u0027re able to convert this back to \u0027-\u0027 on Testhaus (potentially by mapping this to a char/combo that\u0027s not used) since user usually would usually be searching for the exact value.",
       "revId": "64422b110263d87422dfb8a295f06ace5ed28930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f90576_fb77b246",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-02-13T22:28:13Z",
+      "side": 1,
+      "message": "I will verify with users on the preferred format in the tracking bug. Will follow up in the other Testhaus CLs.",
+      "parentUuid": "42edde46_314e49a4",
+      "revId": "64422b110263d87422dfb8a295f06ace5ed28930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
