@@ -16,6 +16,24 @@
       "message": "What instance is this integration test pinging?",
       "revId": "a04029e48197032311eb9ed7d8ddd21e42dacef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4d8693_0b7362d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-13T17:56:22Z",
+      "side": 1,
+      "message": "The ping command doesn\u0027t ping anything really. It just checks that the command line tool sends a correct request and gets back a correct response.\n\nThe pingufs command pings the dev UFS instance (which is the default), so that test uses the network.",
+      "parentUuid": "db73cc77_967f707b",
+      "revId": "a04029e48197032311eb9ed7d8ddd21e42dacef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
