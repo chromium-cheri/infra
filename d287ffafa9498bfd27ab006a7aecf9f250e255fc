@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48477415_310d0c6a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-14T19:27:38Z",
+      "side": 1,
+      "message": "1. Auto-redirection to Buganizer? No, I didn\u0027t find any logic for that. \n2. Yes, I can adding this logic on the backend, it will require scraping ~19k issues to get the mappings and adding it to the datastore which I will be doing soon, then this redirection logic will be a backup for the few issues if they are missed somehow. So, ~3s latency would be a rare scenario.",
+      "parentUuid": "38b190fd_676c5c63",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e5649cf_ce7ef0be",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "094749b5_bce57d89",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-14T19:27:38Z",
+      "side": 1,
+      "message": "That is a shortcut for no_tracker_redirect Dave added.",
+      "parentUuid": "7e5649cf_ce7ef0be",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03e057ae_a1e17815",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-02-14T19:06:25Z",
       "side": 1,
       "message": "just want to double check we only want this for `chromium` or all the already migrated project?",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4941d53e_c71318d7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-02-14T19:27:38Z",
+      "side": 1,
+      "message": "I don\u0027t think projects other than `chromium` have these labels. But I will double check.",
+      "parentUuid": "03e057ae_a1e17815",
       "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
