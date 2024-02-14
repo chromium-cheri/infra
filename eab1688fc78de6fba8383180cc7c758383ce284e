@@ -22,6 +22,30 @@
       },
       "revId": "eab1688fc78de6fba8383180cc7c758383ce284e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc1dd57_9aed22d4",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/lro.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-02-14T16:55:16Z",
+      "side": 1,
+      "message": "Turns out duration is deprecated, and replaced by durationpb, which does have New().",
+      "parentUuid": "f33d6399_be278ca2",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "eab1688fc78de6fba8383180cc7c758383ce284e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
