@@ -233,6 +233,8 @@ export class MrIssuePage extends connectStore(LitElement) {
     }
 
     if (!issueIsEmpty) {
+      this._redirectIssue();
+
       return html`
         <div
           class="container-outside"
@@ -391,6 +393,35 @@ export class MrIssuePage extends connectStore(LitElement) {
     }).then(() => {
       store.dispatch(issueV0.fetchIssuePageData(this.issueRef));
     });
+  }
+
+  /**
+   * Redirects an issue with migration label.
+   */
+  _redirectIssue() {
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const noRedirect = urlParams.has('no_tracker_redirect') || urlParams.has('ntr');
+    const baseUrl =
+      this.issue.projectName === 'chromium' ?
+        'issues.chromium.org' : 'issuetracker.google.com';
+    if (!noRedirect && this.issue.labelRefs) {
+      const migratedIdFromLabel =
+        issueV0.extractIdFromLabels(
+          this.issue.labelRefs, issueV0.MIGRATED_BUGANIZER_ISSUE_PREFIXES);
+      if(migratedIdFromLabel) {
+        const redirectUrl = `https://${baseUrl}/issues/${migratedIdFromLabel}`;
+        this._setLocationHref(redirectUrl);
+      }
+    }
+  }
+
+  /**
+   * Updates the window location href.
+   * @param {string} newHref
+   */
+  _setLocationHref(newHref) {
+    window.location.href = newHref;
   }
 }
 
