@@ -16,6 +16,24 @@
       "message": "optional nit, just combine these\n```suggestion\n        if self.current_version is None or version_obj \u003e self.current_version:\n          self.current_version \u003d version_obj\n          self.full_version_string \u003d full_string\n```",
       "revId": "bbe861e2ff37aebe883c10f9704ccabfca5694ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df67db0b_7054420b",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-14T01:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa551435_4d820434",
+      "revId": "bbe861e2ff37aebe883c10f9704ccabfca5694ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
