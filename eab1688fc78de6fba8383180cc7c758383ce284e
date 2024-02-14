@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33d6399_be278ca2",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/lro.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-02-14T14:56:48Z",
+      "side": 1,
+      "message": "My editor said duration has no `New` function. This worked for me though:\n```suggestion\n\t\t\tName: lro.GetName(),\n\t\t\tTimeout: \u0026duration.Duration{\n\t\t\t\tSeconds: int64(LroTimeout.Seconds()),\n\t\t\t},\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "eab1688fc78de6fba8383180cc7c758383ce284e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
