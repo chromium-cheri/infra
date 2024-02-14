@@ -269,4 +269,21 @@ describe('mr-issue-page', () => {
     assert.isNull(movedElement);
     assert.isNull(issueElement);
   });
+
+  it('issue has migration label', async () => {
+    sinon.stub(element, "_setLocationHref").callsFake(() => {});
+
+    element.fetchingIssue = false;
+    element.issue = {
+      localId: 123,
+      labelRefs: [{label: 'migrated-to-b-123'}],
+      projectName: 'chromium',
+    };
+
+    await element.updateComplete;
+    populateElementReferences();
+
+    sinon.assert.calledWith(
+      element._setLocationHref, "https://issues.chromium.org/issues/123")
+  });
 });
