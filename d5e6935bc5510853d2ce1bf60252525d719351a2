@@ -22,6 +22,30 @@
       },
       "revId": "d5e6935bc5510853d2ce1bf60252525d719351a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9faa00fe_1aecf13f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-02-14T19:39:48Z",
+      "side": 1,
+      "message": "CL made to fix the flaky test\nhttps://crrev.com/c/5296734",
+      "parentUuid": "51d019ee_6da59987",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "d5e6935bc5510853d2ce1bf60252525d719351a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
