@@ -154667,7 +154667,7 @@
           "run_control": "ALWAYS_RUN"
         },
         {
-          "name": "Is crosid readbable",
+          "name": "Is crosid readable",
           "exec_name": "cros_run_command",
           "docs": [
             "Verify crosid cli is responsive."
