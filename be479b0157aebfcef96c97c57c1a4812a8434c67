@@ -22,6 +22,30 @@
       },
       "revId": "be479b0157aebfcef96c97c57c1a4812a8434c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6498203d_ff560d65",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-02-14T04:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4062eedf_5fab0421",
+      "range": {
+        "startLine": 199,
+        "startChar": 18,
+        "endLine": 199,
+        "endChar": 20
+      },
+      "revId": "be479b0157aebfcef96c97c57c1a4812a8434c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
