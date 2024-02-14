@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f60bd00_709d9d3c",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-14T03:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e5e099_cebd805b",
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd61d58_9bbb3a1b",
@@ -324,6 +342,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1276ca6a_6b1dd554",
+        "filename": "go/src/infra/build/siso/subcmd/ninjaquery/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-14T03:03:09Z",
+      "side": 1,
+      "message": "I think it would be `arguments` (preferred over `command`) in compilation database.\nhttps://clang.llvm.org/docs/JSONCompilationDatabase.html#format",
+      "parentUuid": "ad03d10c_51aaaa56",
+      "range": {
+        "startLine": 284,
+        "startChar": 29,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cceee13_1dd318c1",
@@ -384,6 +426,24 @@
       "writtenOn": "2024-02-13T02:53:23Z",
       "side": 1,
       "message": "Add test for this?",
+      "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c804f3c_e4b0d6bf",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-14T03:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8da35a_d1e5e061",
       "revId": "d58d7b84fede5669fc03adeb35c4cd931b270927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
