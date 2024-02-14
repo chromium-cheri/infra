@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3fc9cc_c6572d3d",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-14T01:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb431928_b08dce02",
+      "revId": "899349037b54985c91548ed5f9948ff649dd36f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78632466_145d6f66",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-14T01:24:23Z",
       "side": 1,
       "message": "This isn\u0027t correct as written, you need self.current_version to be a packaging.Version (the result of pkg_version.parse()).\n\nBut if you update _create_version_tuple to return the parsed packaging.Version instead of version_string, then this should be easy.",
+      "revId": "899349037b54985c91548ed5f9948ff649dd36f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0212036a_65f758f9",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-14T01:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78632466_145d6f66",
       "revId": "899349037b54985c91548ed5f9948ff649dd36f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
