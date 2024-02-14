@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f20ebb8_a72ba2cb",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-14T01:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cce1c23_095583f9",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3af21e8_90c58211",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712e92d1_7e461024",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-14T01:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3af21e8_90c58211",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a543fb_cff6fb9b",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-02-14T00:36:28Z",
       "side": 1,
       "message": "I think it is worth a comment here that you are stripping off the \"git[commit]\" suffix.\n\nIt\u0027s also probably best to separate the date component from the version number with a dot -- in general the string should conform to https://packaging.python.org/en/latest/specifications/version-specifiers/",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edab6a94_4f2e9606",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-02-14T01:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a543fb_cff6fb9b",
       "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
