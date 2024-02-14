@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7256051_78dfe760",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-14T21:29:09Z",
+      "side": 1,
+      "message": "I think this is a typo.",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "32e508183d11bed6305f16d8826600b11dcce3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
