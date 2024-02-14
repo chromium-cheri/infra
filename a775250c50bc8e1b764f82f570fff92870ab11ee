@@ -16,6 +16,29 @@
       "message": "This disables libffi and so does not build cpython3. I\u0027d like to submit this intermediate state to get a green baseline.",
       "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065e523f_cced598c",
+        "filename": "3pp/nsl/install.sh",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-14T05:15:21Z",
+      "side": 1,
+      "message": "See the comment at line 12, it seems like you are doing what we\u0027re trying to avoid?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
