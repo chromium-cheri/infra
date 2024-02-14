@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e5649cf_ce7ef0be",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-02-14T19:06:25Z",
+      "side": 1,
+      "message": "what is `ntr` param used for?",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e057ae_a1e17815",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-02-14T19:06:25Z",
+      "side": 1,
+      "message": "just want to double check we only want this for `chromium` or all the already migrated project?",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4022c6_843405de",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-02-14T19:06:25Z",
+      "side": 1,
+      "message": "Maybe move this func to out of the if else block?\nthe if this.issues.labelRefs can be add to the extractIdFromLabels function like \nif not labels: return null.",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ed3624c_aa2bf2fc",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
         "patchSetId": 9
