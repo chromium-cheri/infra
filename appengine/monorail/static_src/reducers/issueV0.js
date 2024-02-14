@@ -34,7 +34,7 @@ import 'shared/typedef.js';
 const RESTRICT_VIEW_PREFIX = 'restrict-view-';
 const RESTRICT_EDIT_PREFIX = 'restrict-editissue-';
 const RESTRICT_COMMENT_PREFIX = 'restrict-addissuecomment-';
-const MIGRATED_BUGANIZER_ISSUE_PREFIXES = ['migrated-to-b-', 'copybara-migration-complete-', 'cob-migrated-to-b-'];
+export const MIGRATED_BUGANIZER_ISSUE_PREFIXES = ['migrated-to-b-', 'copybara-migration-complete-', 'cob-migrated-to-b-'];
 const MIGRATED_LAUNCH_ISSUE_PREFIXES = ['migrated-to-launch-'];
 
 // Actions
@@ -714,7 +714,7 @@ export const restrictions = createSelector(
  * @param {Array<string>} validPrefixes
  * @return {string?} issue referenced in label or undefined if none found.
  */
-function extractIdFromLabels(labelRefs, validPrefixes) {
+export function extractIdFromLabels(labelRefs, validPrefixes) {
   // Assume that there's only one migrated-to-* label. Or at least drop any
   // labels besides the first one.
   const migrationLabel = labelRefs.find((labelRef) => validPrefixes.find(
