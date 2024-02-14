@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b190fd_676c5c63",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-02-14T18:56:25Z",
+      "side": 1,
+      "message": "Some questions about this approach: \n\n1. Have we checked to see if there\u0027s already client side redirection logic somewhere? \n2. Did we look into whether it might make sense to implement this logic on the backend in addition to the client? As is, we have to load the entire Monorail client just to redirect, which adds another ~3s of latency to the redirection flow",
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed3624c_aa2bf2fc",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-02-14T18:56:25Z",
+      "side": 1,
+      "message": "This seems to have a lot of hardcoded logic for the Chromium project and the tracker URL it redirects to. \n\nI\u0027m a bit concerned that it seems like we\u0027re duplicating concepts like \"Chromium project maps to issues.chromium.org\" in many places in our code which violates the principle of making sure code is easy to change: https://source.chromium.org/search?q\u003dissues.chromium.org\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F \n\nEspecially since we\u0027re still planning to migrate more Monorail projects in the future, I think it would be worth spending some time (~1-2 days) to do a refactoring of the existing code to make this easier to maintain in the future.",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 413,
+        "endChar": 5
+      },
+      "revId": "d287ffafa9498bfd27ab006a7aecf9f250e255fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
