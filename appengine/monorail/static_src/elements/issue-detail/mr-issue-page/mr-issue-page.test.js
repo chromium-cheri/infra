@@ -269,4 +269,16 @@ describe('mr-issue-page', () => {
     assert.isNull(movedElement);
     assert.isNull(issueElement);
   });
+
+  it('issue has migration label', async () => {
+    sinon.stub(element, "_setLocationHref").callsFake(() => {});
+
+    element.fetchingIssue = false;
+    element.issue = {localId: 123, labelRefs: [{label: 'migrated-to-b-123'}], projectName: 'test'};
+
+    await element.updateComplete;
+    populateElementReferences();
+
+    sinon.assert.calledWith(element._setLocationHref, "https://issuetracker.google.com/issues/123")
+  });
 });
