@@ -21,7 +21,7 @@ import (
 
 const (
 	defaultProject      = "cros-test-analytics"
-	defaultDataset      = "testmetadata"
+	defaultDataset      = "testinfo"
 	defaultTable        = "centralized_suites"
 	defaultClosureTable = "centralized_suite_closures"
 )

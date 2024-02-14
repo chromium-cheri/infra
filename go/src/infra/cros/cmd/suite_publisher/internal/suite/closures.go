@@ -37,6 +37,9 @@ func closuresWithParent(suites map[string]CentralizedSuite, parent string, s Cen
 	ids = append(ids, s.SuiteSets()...)
 	for _, id := range ids {
 		subsuite := suites[id]
+		if subsuite == nil {
+			panic("Unknown suite or suite set: " + id)
+		}
 		closures = append(closures, closuresWithParent(suites, parent, subsuite, depth+1)...)
 	}
 	return closures
