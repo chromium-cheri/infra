@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace97809_6b79d11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-02-14T16:13:04Z",
+      "side": 1,
+      "message": "Why a panic here rather than bubbling up an error?",
+      "revId": "2e0eb73fed384243d3c90b34138b7ee1b8cd8a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
