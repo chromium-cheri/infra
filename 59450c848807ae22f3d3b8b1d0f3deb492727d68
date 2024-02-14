@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0e87e1_807bd8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-14T00:36:28Z",
+      "side": 1,
+      "message": "Getting close, just a couple of remaining suggestions",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cce1c23_095583f9",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-14T00:36:28Z",
+      "side": 1,
+      "message": "If this isn\u0027t totally necessary (it seems like it\u0027s not), I\u0027d skip it.",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3af21e8_90c58211",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-14T00:36:28Z",
+      "side": 1,
+      "message": "Consider setting `version` as a property so that you don\u0027t need to repeatedly parse it out of `current_url`",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a543fb_cff6fb9b",
+        "filename": "3pp/renode/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-14T00:36:28Z",
+      "side": 1,
+      "message": "I think it is worth a comment here that you are stripping off the \"git[commit]\" suffix.\n\nIt\u0027s also probably best to separate the date component from the version number with a dot -- in general the string should conform to https://packaging.python.org/en/latest/specifications/version-specifiers/",
+      "revId": "59450c848807ae22f3d3b8b1d0f3deb492727d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
