@@ -30,6 +30,7 @@ WIN_ENABLED_PACKAGES = [
 # of the py2 modules listed below, and must contain their own
 # __main__ implementation.
 VPYTHON3_TESTS = [
+    'appengine_module/gae_ts_mon/test/test.py',
     'infra/tools/dockerbuild/test/smoke_test.py',
 ]
 
@@ -127,7 +128,8 @@ if not modules:
   # matches GAE environment. Skip this if running tests when testing
   # infra_python CIPD package integrity: the package doesn't have appengine
   # code in it.
-  # TODO: appengine tests don't yet work with py3
+  #
+  # For py3, these tests run via their own test.py rather than expect_tests.
   if not py3 and os.path.isdir(os.path.join(INFRA_ROOT, 'appengine')):
     test_gae = sys.platform != 'win32' and sys.maxsize == (2 ** 63) - 1
     if test_gae:
