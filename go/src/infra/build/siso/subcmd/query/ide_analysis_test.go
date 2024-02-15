@@ -88,7 +88,7 @@ func TestIDEAnalysis(t *testing.T) {
 		BuildArtifactRoot: "out/siso",
 		Sources: []SourceFile{
 			{
-				Path:       "../../foo/foo.cc",
+				Path:       "foo/foo.cc",
 				WorkingDir: "out/siso",
 				CompilerArguments: []string{
 					"clang++",
