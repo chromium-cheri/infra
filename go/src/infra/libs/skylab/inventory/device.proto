@@ -143,7 +143,7 @@ message Shard {
 //
 // Keep sorted by field name.
 //
-// NEXT TAG: 40
+// NEXT TAG: 41
 message SchedulableLabels {
   // Whether this device supports ARC execution environment.
   optional bool arc = 20;
@@ -183,6 +183,9 @@ message SchedulableLabels {
 
   // Example:cr50-rw-version:0.3.20
   optional string cr50_rw_version = 31;
+
+  // Example: 2931
+  optional string dlm_sku_id = 40;
 
   // critical_pools are pool labels that the builders are dependent on, and that
   // the cros-infra team is responsible for managing explicitly. All other pool
