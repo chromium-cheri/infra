@@ -33,6 +33,24 @@
       "message": "Load .. Store may be potentially race?\n\nbetter to use LoadOrStore, and do necessary work under lock when stored,\nor wait lock when loaded\n?",
       "revId": "4e685263fa63f1c4b0534331f188ae0ee241cafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef922876_ce64cdce",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-15T11:21:05Z",
+      "side": 1,
+      "message": "I\u0027ve simplified this code to no longer require the `materializedTrees` sync.Map at all. If the protobuf parsing for directories turns out to be a bottleneck, we can reintroduce a better caching mechanism then.",
+      "parentUuid": "a07fa14c_eb6d112c",
+      "revId": "4e685263fa63f1c4b0534331f188ae0ee241cafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
