@@ -45,7 +45,7 @@ import (
 )
 
 const (
-	userAgent = "bqupload v1.6"
+	userAgent = "bqupload v1.7"
 	// The bigquery API imposes a hard limit of 50,000 rows. We use a much lower
 	// default limit to also make it less likely that the total payload size
 	// exceeds the maximum, and to limit the blast radius when a batch fails to
@@ -92,6 +92,7 @@ type uploadOpts struct {
 	ignoreUnknownValues bool
 	skipInvalidRows     bool
 	jsonList            bool
+	detectSchema        bool
 	batchSize           int
 }
 
@@ -106,6 +107,8 @@ func run(ctx context.Context) error {
 		"Number of rows per insert batch.")
 	flag.BoolVar(&bqOpts.jsonList, "json-list", false,
 		"Instead of looking for newline delimited rows, looks for a JSON list of rows.")
+	flag.BoolVar(&bqOpts.detectSchema, "detect-schema", false,
+		"Detect table schema before parsing rows and upload with correct BQ field types.")
 	flag.Var(&bqOpts.columns, "column",
 		`Parse all the rows as usual, but add or replace these columns in each row. The
 		value is parsed as JSON. Can be specified multiple times to set/replace multiple columns.`)
@@ -187,6 +190,28 @@ func parseTableRef(ref string) (project, dataset, table string, err error) {
 	return chunks[0], chunks[1], chunks[2], nil
 }
 
+// bqSchema wraps bigquery.Schema to include variables required across all rows.
+type bqSchema struct {
+	s bigquery.Schema
+	// jsonFields holds a map of fields that are of type JSON
+	// in the above bigquery.Schema.
+	jsonFields map[string]bool
+}
+
+func toBqSchema(s bigquery.Schema) *bqSchema {
+	new := &bqSchema{
+		s:          s,
+		jsonFields: make(map[string]bool),
+	}
+
+	for _, f := range s {
+		if f.Type == bigquery.JSONFieldType {
+			new.jsonFields[f.Name] = true
+		}
+	}
+	return new
+}
+
 func upload(ctx context.Context, opts *uploadOpts) error {
 	client, err := bigquery.NewClient(ctx, opts.project,
 		option.WithTokenSource(opts.auth),
@@ -210,11 +235,20 @@ func upload(ctx context.Context, opts *uploadOpts) error {
 		overrides[key] = val
 	}
 
+	var withSchema *bqSchema
+	if opts.detectSchema {
+		m, err := client.Dataset(opts.dataset).Table(opts.table).Metadata(ctx)
+		if err != nil {
+			return fmt.Errorf("could not load schema for %s.%s.%s: %w", opts.project, opts.dataset, opts.table, err)
+		}
+		withSchema = toBqSchema(m.Schema)
+	}
+
 	// Note: we may potentially read rows from 'input' and upload them at the same
 	// time for true streaming uploads in case 'input' is stdin and it's produced
 	// on the fly. This is not trivial though and isn't needed yet, so we read
 	// everything at once.
-	rows, err := readInput(opts.input, opts.insertIDBase, opts.jsonList, overrides)
+	rows, err := readInput(opts.input, opts.insertIDBase, opts.jsonList, withSchema, overrides)
 	if err != nil {
 		return err
 	}
@@ -285,7 +319,7 @@ func overrideColumns(row map[string]bigquery.Value, columns map[string]bigquery.
 	return row
 }
 
-func readInput(r io.Reader, insertIDBase string, jsonList bool, overrides map[string]bigquery.Value) (rows []*tableRow, err error) {
+func readInput(r io.Reader, insertIDBase string, jsonList bool, withSchema *bqSchema, overrides map[string]bigquery.Value) (rows []*tableRow, err error) {
 	if jsonList {
 		var target []map[string]bigquery.Value
 		if err := json.NewDecoder(r).Decode(&target); err != nil {
@@ -313,9 +347,18 @@ func readInput(r io.Reader, insertIDBase string, jsonList bool, overrides map[st
 		}
 
 		if line = bytes.TrimSpace(line); len(line) != 0 {
-			row, err := parseRow(line, fmt.Sprintf("%s:%d", insertIDBase, len(rows)))
-			if err != nil {
-				return nil, fmt.Errorf("bad input line %d: %s", lineNo, err)
+			var err error
+			var row *tableRow
+			if withSchema != nil {
+				row, err = parseRowWithSchema(line, fmt.Sprintf("%s:%d", insertIDBase, len(rows)), withSchema)
+				if err != nil {
+					return nil, fmt.Errorf("bad input line %d: %w", lineNo, err)
+				}
+			} else {
+				row, err = parseRow(line, fmt.Sprintf("%s:%d", insertIDBase, len(rows)))
+				if err != nil {
+					return nil, fmt.Errorf("bad input line %d: %w", lineNo, err)
+				}
 			}
 			row.data = overrideColumns(row.data, overrides)
 			rows = append(rows, row)
@@ -329,12 +372,50 @@ type tableRow struct {
 	insertID string
 }
 
+// bqRow wraps map[string]bigquery.Value for custom unmarshalling.
+type bqRow struct {
+	row    map[string]bigquery.Value
+	schema *bqSchema
+}
+
+func (r *bqRow) UnmarshalJSON(b []byte) error {
+	r.row = make(map[string]bigquery.Value)
+	if err := json.Unmarshal(b, &r.row); err != nil {
+		return err
+	}
+
+	// If the schema contains fields of type JSON
+	// then marshal them back to a string.
+	for k := range r.schema.jsonFields {
+		if v, ok := r.row[k]; ok {
+			m, err := json.Marshal(v)
+			if err != nil {
+				return err
+			}
+			r.row[k] = string(m)
+		}
+	}
+
+	return nil
+}
+
 func parseRow(data []byte, insertID string) (*tableRow, error) {
 	row := make(map[string]bigquery.Value)
 	if err := json.Unmarshal(data, &row); err != nil {
-		return nil, fmt.Errorf("bad JSON - %s", err)
+		return nil, fmt.Errorf("bad JSON - %w", err)
 	}
 	return &tableRow{row, insertID}, nil
+}
+
+func parseRowWithSchema(data []byte, insertID string, schema *bqSchema) (*tableRow, error) {
+	row := &bqRow{
+		row:    make(map[string]bigquery.Value),
+		schema: schema,
+	}
+	if err := json.Unmarshal(data, &row); err != nil {
+		return nil, fmt.Errorf("bad JSON - %w", err)
+	}
+	return &tableRow{row.row, insertID}, nil
 }
 
 func (r *tableRow) Save() (map[string]bigquery.Value, string, error) {
