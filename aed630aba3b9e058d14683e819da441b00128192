@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a097585_86135243",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-15T02:55:31Z",
+      "side": 1,
+      "message": "Does it make sense to still set this executor even if the environment variable to enable luciexe is not set?",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777044a5_f1890cc3",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-15T02:55:31Z",
+      "side": 1,
+      "message": "Go language question: does this actually assign to the upload return values `name` and `iid`, or is it shadowing them in the inner function? I guess the former, since it works without \":\u003d\"?",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1c8b81_92c847f7",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-15T02:55:31Z",
+      "side": 1,
+      "message": "What does this do?",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
