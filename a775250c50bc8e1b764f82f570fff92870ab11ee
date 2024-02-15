@@ -39,6 +39,30 @@
       },
       "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da45294c_54a78edb",
+        "filename": "3pp/nsl/install.sh",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-02-15T19:14:53Z",
+      "side": 1,
+      "message": "It says it\u0027s trying to avoid _linking_ with tirpc. The configure step still reports \"checking for TIRPC... no\", but yp_xdr.c has unconditional includes of \u003crpc/types.h\u003e etc. The link step still does not include -ltirpc.",
+      "parentUuid": "065e523f_cced598c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
