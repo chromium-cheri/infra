@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3ff5f2b_a84ed13d",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-15T07:30:06Z",
+      "side": 1,
+      "message": "The reason I think this may be helpful is we can seperate logs from different steps with their step name even this is executed locally.",
+      "parentUuid": "8a097585_86135243",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "777044a5_f1890cc3",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc56dbc6_b194c84b",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-15T07:30:06Z",
+      "side": 1,
+      "message": "It\u0027s the former. They won\u0027t be shadowed without `:\u003d`",
+      "parentUuid": "777044a5_f1890cc3",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b1c8b81_92c847f7",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/gen.go",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2024-02-15T02:55:31Z",
       "side": 1,
       "message": "What does this do?",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a500dc4d_5cc33321",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-15T07:30:06Z",
+      "side": 1,
+      "message": "I think this is carried over when I copy pastes the gen.go from vpython. Removed.",
+      "parentUuid": "1b1c8b81_92c847f7",
       "revId": "aed630aba3b9e058d14683e819da441b00128192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
