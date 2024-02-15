@@ -624,6 +624,7 @@ func CreateMachineFromAsset(asset *ufspb.Asset) *ufspb.Machine {
 		IsCbx:                asset.GetInfo().GetIsCbx(),
 		CbxFeatureType:       asset.GetInfo().GetCbxFeatureType(),
 		IsMixedX:             asset.GetInfo().GetIsMixedX(),
+		HasWifiBt:            asset.GetInfo().GetHasWifiBt(),
 	}
 	switch asset.GetType() {
 	case ufspb.AssetType_DUT:
