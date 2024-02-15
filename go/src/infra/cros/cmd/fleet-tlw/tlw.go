@@ -28,6 +28,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/internal/env"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
@@ -261,6 +262,9 @@ func (s *tlwServer) cache(ctx context.Context, parsedURL *url.URL, dutName, opNa
 // lookupHost is a helper function that looks up the IP address of the provided
 // host by using the local resolver.
 func lookupHost(hostname string) (string, error) {
+	if env.IsCloudBot() {
+		return hostname, nil
+	}
 	addrs, err := net.LookupHost(hostname)
 	if err != nil {
 		return "", err
