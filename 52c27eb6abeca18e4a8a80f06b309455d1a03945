@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708b50c3_74fa7dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-15T21:42:14Z",
+      "side": 1,
+      "message": "Fixed this old issue. But I think this might break things downstream. The patch [works](https://chrome-swarming.appspot.com/task?id\u003d67c76ae8f884ec10) and creates a cipd [package](https://chrome-infra-packages.appspot.com/p/experimental/anushruth_at_google.com/22h2/windows-amd64) without the staging dir. Please let me know when this is safe to push",
+      "revId": "52c27eb6abeca18e4a8a80f06b309455d1a03945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
