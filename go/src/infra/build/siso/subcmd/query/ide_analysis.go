@@ -204,9 +204,6 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 	}
 	for _, node := range nodes {
 		var source SourceFile
-		// source.Path is working dir relative
-		// as compilation database.
-		// TODO: go/reqs-for-peep says it is repository root relative
 		inEdge, ok := node.InEdge()
 		if !ok {
 			source.Status = Status{
@@ -227,7 +224,9 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 		}
 		// better to choose source that match args without ^?
 		sourceNode := inEdge.Inputs()[0]
-		source.Path = sourceNode.Path()
+		// sourceNode.Path is working dir relative,
+		// but source.Path should be repo root relative.
+		source.Path = filepath.ToSlash(filepath.Join(c.dir, sourceNode.Path()))
 		source.WorkingDir = c.dir
 		outEdges := sourceNode.OutEdges()
 		if len(outEdges) == 0 {
