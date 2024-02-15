@@ -73,7 +73,8 @@ default all
 		t.Run(tc.name, func(t *testing.T) {
 			state := NewState()
 			p := NewManifestParser(state)
-			err := p.parse(context.Background(),
+			ctx := context.Background()
+			err := p.parse(ctx,
 				&lexer{
 					fname: "input",
 					buf:   []byte(tc.input),
@@ -82,12 +83,17 @@ default all
 			if err != nil {
 				t.Fatalf("parse %v", err)
 			}
+			err = p.computeDefaults(ctx)
+			if err != nil {
+				t.Fatalf("computeDefaults %v", err)
+			}
 			nodes, err := state.Targets(tc.args)
 			if gotErr := err != nil; gotErr != tc.wantErr {
 				t.Errorf("state.Targets(%q)=%q, %v; want %q; err=%t", tc.args, nodes, err, tc.want, tc.wantErr)
 			}
 			var got []string
-			for _, n := range nodes {
+			for _, nid := range nodes {
+				n := state.Node(nid)
 				got = append(got, n.Path())
 			}
 			if diff := cmp.Diff(tc.want, got); diff != "" {

@@ -146,68 +146,71 @@ func (r *rule) hasBinding(key string) bool {
 // binding names to values, and a pointer to a parent BindingEnv.
 // TODO(b/267409605): Add tests for BindingEnv methods.
 type BindingEnv struct {
-	bindings map[string]string
-	parent   *BindingEnv
+	id    bindingID
+	state *State
 }
 
-func newBindingEnv(parent *BindingEnv) *BindingEnv {
-	return &BindingEnv{
-		bindings: make(map[string]string),
-		parent:   parent,
-	}
+type bindingEnv struct {
+	bindings map[string]string
+	parent   bindingID
 }
 
 // Lookup looks up key in the binding env.
 func (b *BindingEnv) Lookup(key string) string {
-	v, ok := b.bindings[key]
+	benv := b.state.lookupBindingEnv(b.id)
+	v, ok := benv.bindings[key]
 	if ok {
 		return v
 	}
-	if b.parent != nil {
-		return b.parent.Lookup(key)
+	if benv.parent != 0 {
+		b = &BindingEnv{id: benv.parent, state: b.state}
+		return b.Lookup(key)
 	}
 	return ""
 }
 
 // addBinding adds binding to the binding env.
 func (b *BindingEnv) addBinding(key, val string) {
-	b.bindings[key] = val
+	benv := b.state.lookupBindingEnv(b.id)
+	benv.bindings[key] = val
 }
 
 // lookupWithFallback looks up binding env and fallback to v in env if not found.
 func (b *BindingEnv) lookupWithFallback(key string, v EvalString, env Env) string {
-	val, ok := b.bindings[key]
+	benv := b.state.lookupBindingEnv(b.id)
+	val, ok := benv.bindings[key]
 	if ok {
 		return val
 	}
 	if !v.empty() {
 		return string(v.Evaluate(env))
 	}
-	if b.parent != nil {
-		return b.parent.Lookup(key)
+	if benv.parent != 0 {
+		b = &BindingEnv{id: benv.parent, state: b.state}
+		return b.Lookup(key)
 	}
 	return ""
 }
 
 // ruleBinding is a mappings of rule names to rules.
 type ruleBinding struct {
-	rules  map[string]*rule
+	rules  map[string]ruleID
 	parent *ruleBinding
 }
 
 func newRuleBinding(parent *ruleBinding) *ruleBinding {
 	return &ruleBinding{
-		rules:  make(map[string]*rule),
+		rules:  make(map[string]ruleID),
 		parent: parent,
 	}
 }
 
-func (b *ruleBinding) addRule(rule *rule) {
-	b.rules[rule.Name()] = rule
+func (b *ruleBinding) addRule(name string, rule ruleID) {
+	b.rules[name] = rule
 }
 
 // lookupRule looks up rules in the binding env.
-func (b *ruleBinding) lookupRule(ruleName string) (*rule, bool) {
+func (b *ruleBinding) lookupRule(ruleName string) (ruleID, bool) {
 	r, ok := b.rules[ruleName]
 	if ok {
 		return r, true
@@ -215,11 +218,11 @@ func (b *ruleBinding) lookupRule(ruleName string) (*rule, bool) {
 	if b.parent != nil {
 		return b.parent.lookupRule(ruleName)
 	}
-	return nil, false
+	return 0, false
 }
 
 // lookupRuleCurrentScope looks up rules in the current scope in the binding env.
-func (b *ruleBinding) lookupRuleCurrentScope(ruleName string) (*rule, bool) {
+func (b *ruleBinding) lookupRuleCurrentScope(ruleName string) (ruleID, bool) {
 	r, ok := b.rules[ruleName]
 	return r, ok
 }

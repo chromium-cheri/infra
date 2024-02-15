@@ -202,12 +202,13 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 	if err != nil {
 		return analysis, err
 	}
-	for _, node := range nodes {
+	for _, nid := range nodes {
 		var source SourceFile
 		// source.Path is working dir relative
 		// as compilation database.
 		// TODO: go/reqs-for-peep says it is repository root relative
-		inEdge, ok := node.InEdge()
+		node := state.Node(nid)
+		inEdgeID, ok := node.InEdge()
 		if !ok {
 			source.Status = Status{
 				Code:    Failure,
@@ -217,6 +218,7 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 			continue
 
 		}
+		inEdge := state.Edge(inEdgeID)
 		if len(inEdge.Inputs()) == 0 {
 			source.Status = Status{
 				Code:    Failure,
@@ -226,7 +228,8 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 			continue
 		}
 		// better to choose source that match args without ^?
-		sourceNode := inEdge.Inputs()[0]
+		sourceNodeID := inEdge.Inputs()[0]
+		sourceNode := state.Node(sourceNodeID)
 		source.Path = sourceNode.Path()
 		source.WorkingDir = c.dir
 		outEdges := sourceNode.OutEdges()
@@ -234,10 +237,10 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 			analysis.Sources = append(analysis.Sources, source)
 			continue
 		}
-		outEdge := outEdges[0]
+		outEdge := state.Edge(outEdges[0])
 		var out string
 		if len(outEdge.Outputs()) > 0 {
-			node := outEdge.Outputs()[0]
+			node := state.Node(outEdge.Outputs()[0])
 			out = node.Path()
 		}
 		seen := make(map[string]bool)
@@ -298,7 +301,8 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 				needGenerated = false
 			}
 		}
-		for _, node := range outEdge.Inputs() {
+		for _, nid := range outEdge.Inputs() {
+			node := state.Node(nid)
 			addInputs(node.Path(), needGenerated)
 		}
 

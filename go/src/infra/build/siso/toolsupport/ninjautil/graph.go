@@ -12,8 +12,8 @@ import (
 // Node represents a node (target file) in build graph.
 type Node struct {
 	path   string
-	inEdge *Edge // the edge that generates the file for this node.
-	outs   []*Edge
+	inEdge EdgeID // the edge that generates the file for this node.
+	outs   []EdgeID
 }
 
 func (n *Node) String() string { return n.path }
@@ -21,34 +21,31 @@ func (n *Node) String() string { return n.path }
 // Path is the path of the node.
 func (n *Node) Path() string { return n.path }
 
-func (n *Node) addOutEdge(e *Edge) {
-	n.outs = append(n.outs, e)
-}
-
 // OutEdges returns out-edges of the node.
-func (n *Node) OutEdges() []*Edge {
+func (n *Node) OutEdges() []EdgeID {
 	return n.outs
 }
 
-func (n *Node) hasInEdge() bool {
-	return n.inEdge != nil
-}
-
 // InEdge returns in-edge of the node.
-func (n *Node) InEdge() (*Edge, bool) {
+func (n *Node) InEdge() (EdgeID, bool) {
 	e := n.inEdge
-	return e, e != nil
+	return e, e != 0
 }
 
 // Edge represents an edge (action) in build graph.
 // TODO(b/267409605): Add tests for Edge methods.
 type Edge struct {
-	rule *rule
+	edge  *edge
+	state *State
+}
 
-	pool    *Pool
-	env     *BindingEnv
-	inputs  []*Node
-	outputs []*Node
+type edge struct {
+	rule ruleID
+
+	pool    poolID
+	env     bindingID
+	inputs  []NodeID
+	outputs []NodeID
 
 	// https://ninja-build.org/manual.html#ref_dependencies
 	implicitDeps  int
@@ -64,7 +61,8 @@ type edgeEnv struct {
 	recursive   bool
 }
 
-func (e *edgeEnv) Lookup(key string) string {
+func (ee *edgeEnv) Lookup(key string) string {
+	e := ee.edge.edge
 	sep := " "
 	// Handle special in/out keys.
 	// https://ninja-build.org/manual.html#ref_rule
@@ -73,35 +71,38 @@ func (e *edgeEnv) Lookup(key string) string {
 		sep = "\n"
 		fallthrough
 	case "in":
-		n := len(e.edge.inputs) - e.edge.implicitDeps - e.edge.orderOnlyDeps
-		return e.pathList(e.edge.inputs[:n], sep)
+		n := len(e.inputs) - e.implicitDeps - e.orderOnlyDeps
+		return ee.pathList(e.inputs[:n], sep)
 	case "out":
-		n := len(e.edge.outputs) - e.edge.implicitOuts
-		return e.pathList(e.edge.outputs[:n], sep)
+		n := len(e.outputs) - e.implicitOuts
+		return ee.pathList(e.outputs[:n], sep)
 	}
-	if e.recursive {
-		for _, s := range e.lookups {
+	if ee.recursive {
+		for _, s := range ee.lookups {
 			if s == key {
 				// TODO(b/271218091): better to return error property rather than panic,
 				// as it doesn't recover on package boundary. It won't happen in chromium source,
 				// so no need to fix it now, but better to fix it sometime.
-				panic(fmt.Errorf("cycle in rule variables %q", e.lookups))
+				panic(fmt.Errorf("cycle in rule variables %q", ee.lookups))
 			}
 		}
 	}
-	val, ok := e.edge.rule.Binding(key)
+	rule := ee.edge.state.getRule(e.rule)
+	val, ok := rule.Binding(key)
 	if ok {
-		e.lookups = append(e.lookups, key)
+		ee.lookups = append(ee.lookups, key)
 	}
-	e.recursive = true
-	return e.edge.env.lookupWithFallback(key, val, e)
+	ee.recursive = true
+	env := ee.edge.state.getBindingEnv(e.env)
+	return env.lookupWithFallback(key, val, ee)
 }
 
-func (e *edgeEnv) pathList(paths []*Node, sep string) string {
+func (ee *edgeEnv) pathList(paths []NodeID, sep string) string {
 	var s []string
 	for _, n := range paths {
-		p := n.path
-		if e.shellEscape {
+		node := ee.edge.state.Node(n)
+		p := node.path
+		if ee.shellEscape {
 			p = shellEscape(p)
 		}
 		s = append(s, p)
@@ -137,13 +138,14 @@ func (e *Edge) RawBinding(name string) string {
 		sep = "\n"
 		fallthrough
 	case "in":
-		n := len(env.edge.inputs) - env.edge.implicitDeps - env.edge.orderOnlyDeps
-		return env.pathList(env.edge.inputs[:n], sep)
+		n := len(e.edge.inputs) - e.edge.implicitDeps - e.edge.orderOnlyDeps
+		return env.pathList(e.edge.inputs[:n], sep)
 	case "out":
-		n := len(env.edge.outputs) - env.edge.implicitOuts
-		return env.pathList(env.edge.outputs[:n], sep)
+		n := len(e.edge.outputs) - e.edge.implicitOuts
+		return env.pathList(e.edge.outputs[:n], sep)
 	}
-	val, ok := env.edge.rule.Binding(name)
+	rule := e.state.getRule(e.edge.rule)
+	val, ok := rule.Binding(name)
 	if !ok {
 		return ""
 	}
@@ -152,37 +154,39 @@ func (e *Edge) RawBinding(name string) string {
 
 // RuleName returns a rule name used by the edge.
 func (e *Edge) RuleName() string {
-	return e.rule.Name()
+	rule := e.state.getRule(e.edge.rule)
+	return rule.Name()
 }
 
-// Pool returns a pool associated to the edge.
-func (e *Edge) Pool() *Pool {
-	return e.pool
+// PoolName returns a pool name associated to the edge.
+func (e *Edge) PoolName() string {
+	pool := e.state.getPool(e.edge.pool)
+	return pool.name
 }
 
 // Inputs returns input nodes of the edge.
-func (e *Edge) Inputs() []*Node {
-	return e.inputs
+func (e *Edge) Inputs() []NodeID {
+	return e.edge.inputs
 }
 
 // Ins returns explicit input nodes (for $in) of the edge.
-func (e *Edge) Ins() []*Node {
-	n := len(e.inputs) - e.implicitDeps - e.orderOnlyDeps
-	return e.inputs[:n]
+func (e *Edge) Ins() []NodeID {
+	n := len(e.edge.inputs) - e.edge.implicitDeps - e.edge.orderOnlyDeps
+	return e.edge.inputs[:n]
 }
 
 // TriggerInputs returns inputs nodes of the edge that would trigger
 // the edge command. i.e. not including order_only inputs.
-func (e *Edge) TriggerInputs() []*Node {
-	return e.inputs[:len(e.inputs)-e.orderOnlyDeps]
+func (e *Edge) TriggerInputs() []NodeID {
+	return e.edge.inputs[:len(e.edge.inputs)-e.edge.orderOnlyDeps]
 }
 
 // Outputs returns output nodes of the edge.
-func (e *Edge) Outputs() []*Node {
-	return e.outputs
+func (e *Edge) Outputs() []NodeID {
+	return e.edge.outputs
 }
 
 // IsPhony returns true iff phony edge.
 func (e *Edge) IsPhony() bool {
-	return e.rule == phonyRule
+	return e.edge.rule == 0
 }
