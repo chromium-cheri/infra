@@ -822,6 +822,9 @@ message ChromeOS {
 
   // Dolos device info.
   Dolos dolos = 30;
+
+  // DLM SKU ID of the DUT
+  string dlm_sku_id = 31;
 }
 
 // TestbedCapability specifies whether the testbed can execute certain tests.
