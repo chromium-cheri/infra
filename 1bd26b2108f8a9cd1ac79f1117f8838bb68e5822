@@ -33,6 +33,24 @@
       "message": "please move it closer to the other sku field on line 755",
       "revId": "1bd26b2108f8a9cd1ac79f1117f8838bb68e5822",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d647d3_aea9637a",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-15T20:11:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a7cf0a1_7e74504c",
+      "revId": "1bd26b2108f8a9cd1ac79f1117f8838bb68e5822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
