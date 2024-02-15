@@ -63,6 +63,30 @@
       },
       "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afeeb89f_b2e58ad4",
+        "filename": "3pp/nsl/install.sh",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-15T23:22:06Z",
+      "side": 1,
+      "message": "Hm, that\u0027s annoying but fair enough.",
+      "parentUuid": "da45294c_54a78edb",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "a775250c50bc8e1b764f82f570fff92870ab11ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
