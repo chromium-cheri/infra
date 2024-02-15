@@ -16,6 +16,24 @@
       "message": "please move close to line 231 (another sku label)",
       "revId": "68435d80b2c263c11e2ea99a37d41cf00f023df5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729dcd98_babf6ebe",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-15T19:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f747cc_d923c625",
+      "revId": "68435d80b2c263c11e2ea99a37d41cf00f023df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
