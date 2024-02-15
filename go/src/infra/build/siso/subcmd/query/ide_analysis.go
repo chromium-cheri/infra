@@ -66,6 +66,7 @@ type ideAnalysisRun struct {
 
 	dir         string
 	fname       string
+	dbname      string
 	fsopt       *hashfs.Option
 	depsLogFile string
 }
@@ -92,6 +93,7 @@ func cmdIDEAnalysis() *subcommands.Command {
 func (c *ideAnalysisRun) init() {
 	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory to find build.ninja")
 	c.Flags.StringVar(&c.fname, "f", "build.ninja", "input build filename (relative to -C)")
+	c.Flags.StringVar(&c.dbname, "build_db", ".siso_build.db", "build database")
 	c.fsopt = new(hashfs.Option)
 	c.fsopt.StateFile = ".siso_fs_state"
 	c.fsopt.RegisterFlags(&c.Flags)
@@ -187,7 +189,7 @@ func (c *ideAnalysisRun) analysis(ctx context.Context, args []string) (IDEAnalys
 
 	eg.Go(func() error {
 		started := time.Now()
-		state = ninjautil.NewState()
+		state = ninjautil.NewState(c.dbname, nil)
 		p := ninjautil.NewManifestParser(state)
 		err := p.Load(gctx, c.fname)
 		clog.Infof(gctx, "ninja build in %s: %v", time.Since(started), err)

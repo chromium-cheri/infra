@@ -71,7 +71,7 @@ default all
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			state := NewState()
+			state := NewState("", nil)
 			p := NewManifestParser(state)
 			ctx := context.Background()
 			err := p.parse(ctx,

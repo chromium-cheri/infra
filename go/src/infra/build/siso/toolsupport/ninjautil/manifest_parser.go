@@ -32,6 +32,8 @@ type ManifestParser struct {
 	rules *ruleBinding
 	// Lexer instance used to parse the .ninja file.
 	lexer *lexer
+
+	depth int
 }
 
 // NewManifestParser creates a new manifest parser.
@@ -51,7 +53,8 @@ func NewManifestParser(state *State) *ManifestParser {
 
 // Load loads the Ninja manifest given an fname.
 func (p *ManifestParser) Load(ctx context.Context, fname string) error {
-	// TODO: use db if it is available.
+	// loading full graph from db is not so fast. ~5s
+	started := time.Now()
 	buf, err := os.ReadFile(fname)
 	if err != nil {
 		return err
@@ -60,9 +63,19 @@ func (p *ManifestParser) Load(ctx context.Context, fname string) error {
 	if err != nil {
 		return err
 	}
+	if p.depth > 0 {
+		return nil
+	}
 	err = p.computeDefaults(ctx)
-	// TODO: store result in db.
-	return nil
+	if err != nil {
+		return err
+	}
+	clog.Infof(ctx, "parse done in %s: %v", time.Since(started), err)
+	go func() {
+		err = p.state.save(ctx, fname)
+		clog.Warningf(ctx, "save build graph: %v", err)
+	}()
+	return err
 }
 
 func (p *ManifestParser) parse(ctx context.Context, l *lexer) error {
@@ -469,6 +482,7 @@ func (p *ManifestParser) parseFileInclude(ctx context.Context, newScope bool) er
 		subparser.poolIDs = p.poolIDs
 		subparser.rules = p.rules
 	}
+	subparser.depth = p.depth + 1
 
 	select {
 	case <-ctx.Done():
