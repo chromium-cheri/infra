@@ -148,6 +148,8 @@ message ChromeOSMachine {
     bool has_wifi_bt = 16;
     // The wifichip string of the DUT
     string wifi_bluetooth = 17;
+    // the DLM SKU ID read from VPD on the device if set
+    string dlm_sku_id = 18;
 }
 
 // ChromeOSDeviceType refers to the different types of
