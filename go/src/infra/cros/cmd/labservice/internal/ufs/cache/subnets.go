@@ -14,8 +14,11 @@ import (
 	"sync"
 	"time"
 
+	"infra/cros/internal/env"
 	ufsmodels "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
+	"command-line-arguments/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/internal/env/env.go"
 
 	"google.golang.org/grpc/metadata"
 )
@@ -140,6 +143,9 @@ func cachingServiceAddr(s *ufsmodels.CachingService) (addr *address, err error) 
 // lookupHost looks up the IP address of the provided host by using the local
 // resolver.
 func lookupHost(hostname string) (string, error) {
+	if env.IsCloudBot() {
+		return hostname, nil
+	}
 	addrs, err := net.LookupHost(hostname)
 	if err != nil {
 		return "", fmt.Errorf("look up host: IP of %q: %s", hostname, err)
