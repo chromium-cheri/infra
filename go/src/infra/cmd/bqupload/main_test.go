@@ -31,7 +31,7 @@ func value(insertID, jsonVal string) savedValue {
 	return v
 }
 
-func doReadInput(data string, jsonList bool, extraColumns string) ([]savedValue, error) {
+func doReadInput(data string, jsonList bool, withSchema []byte, extraColumns string) ([]savedValue, error) {
 	var cols map[string]bigquery.Value
 	if extraColumns != "" {
 		err := json.Unmarshal([]byte(extraColumns), &cols)
@@ -40,7 +40,16 @@ func doReadInput(data string, jsonList bool, extraColumns string) ([]savedValue,
 		}
 	}
 
-	savers, err := readInput(strings.NewReader(data), "seed", jsonList, cols)
+	var bqSchema *bqSchema
+	if len(withSchema) > 0 {
+		s, err := bigquery.SchemaFromJSON(withSchema)
+		if err != nil {
+			return nil, fmt.Errorf("err parsing BQ schema from JSON: %s", err)
+		}
+		bqSchema = toBqSchema(s)
+	}
+
+	savers, err := readInput(strings.NewReader(data), "seed", jsonList, bqSchema, cols)
 	if err != nil {
 		return nil, err
 	}
@@ -57,19 +66,19 @@ func TestReadInput(t *testing.T) {
 	t.Parallel()
 
 	Convey("Empty", t, func() {
-		vals, err := doReadInput("", false, "")
+		vals, err := doReadInput("", false, nil, "")
 		So(err, ShouldBeNil)
 		So(vals, ShouldHaveLength, 0)
 	})
 
 	Convey("Whitespace only", t, func() {
-		vals, err := doReadInput("\n  \n\n  \n  ", false, "")
+		vals, err := doReadInput("\n  \n\n  \n  ", false, nil, "")
 		So(err, ShouldBeNil)
 		So(vals, ShouldHaveLength, 0)
 	})
 
 	Convey("One line", t, func() {
-		vals, err := doReadInput(`{"k": "v"}`, false, "")
+		vals, err := doReadInput(`{"k": "v"}`, false, nil, "")
 		So(err, ShouldBeNil)
 		So(vals, ShouldResemble, []savedValue{
 			value("seed:0", `{"k": "v"}`),
@@ -83,7 +92,7 @@ func TestReadInput(t *testing.T) {
 			{"k": "v2"}
 			{"k": "v3"}
 
-		`, false, "")
+		`, false, nil, "")
 		So(err, ShouldBeNil)
 		So(vals, ShouldResemble, []savedValue{
 			value("seed:0", `{"k": "v1"}`),
@@ -98,7 +107,7 @@ func TestReadInput(t *testing.T) {
 
 			{"k": "v2
 			{"k": "v2"}
-		`, false, "")
+		`, false, nil, "")
 		So(err, ShouldErrLike, `bad input line 4: bad JSON - unexpected end of JSON input`)
 	})
 
@@ -107,7 +116,7 @@ func TestReadInput(t *testing.T) {
 			{"k": "v1"},
 			{"k": "v2"},
 			{"k": "v2"}
-		]`, true, "")
+		]`, true, nil, "")
 		So(err, ShouldBeNil)
 		So(out, ShouldResemble, []savedValue{
 			value("seed:0", `{"k": "v1"}`),
@@ -121,7 +130,7 @@ func TestReadInput(t *testing.T) {
 			{"k1": "v1", "k3": "v1"},
 			{"k1": "v2"},
 			{"k1": "v2", "k4":"v5"}
-		]`, true, `{"k1": "v3", "k3": "v4"}`)
+		]`, true, nil, `{"k1": "v3", "k3": "v4"}`)
 		So(err, ShouldBeNil)
 		So(out, ShouldResemble, []savedValue{
 			value("seed:0", `{"k1": "v3", "k3": "v4"}`),
@@ -135,7 +144,7 @@ func TestReadInput(t *testing.T) {
 			{"k1": "v1", "k3": "v1"}
 			{"k1": "v2"}
 			{"k1": "v2", "k4":"v5"}
-		`, false, `{"k1": "v3", "k3": "v4"}`)
+		`, false, nil, `{"k1": "v3", "k3": "v4"}`)
 		So(err, ShouldBeNil)
 		So(out, ShouldResemble, []savedValue{
 			value("seed:0", `{"k1": "v3", "k3": "v4"}`),
@@ -147,10 +156,34 @@ func TestReadInput(t *testing.T) {
 	Convey("Huge line", t, func() {
 		// Note: this breaks bufio.Scanner with "token too long" error.
 		huge := fmt.Sprintf(`{"k": %q}`, strings.Repeat("x", 100000))
-		vals, err := doReadInput(huge, false, "")
+		vals, err := doReadInput(huge, false, nil, "")
 		So(err, ShouldBeNil)
 		So(vals, ShouldResemble, []savedValue{
 			value("seed:0", huge),
+		})
+	})
+
+	Convey("Field Type JSON", t, func() {
+		out, err := doReadInput(`
+			{"k": "v1"}
+			{"k": "v2", "k2": {"k1":"v3","k2":"v4"}}
+			{"k": "v2"}
+		`, false, []byte(`
+		[{
+			"name": "k",
+			"type": "STRING",
+			"mode": "REQUIRED"
+		},
+		{
+			"name": "k2",
+			"type": "JSON",
+			"mode": "NULLABLE"
+		}]`), "")
+		So(err, ShouldBeNil)
+		So(out, ShouldResemble, []savedValue{
+			value("seed:0", `{"k": "v1"}`),
+			value("seed:1", `{"k": "v2", "k2": "{\"k1\":\"v3\",\"k2\":\"v4\"}"}`),
+			value("seed:2", `{"k": "v2"}`),
 		})
 	})
 }
