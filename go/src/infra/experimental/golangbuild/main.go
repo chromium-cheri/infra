@@ -135,6 +135,13 @@
 //     behavior.
 //   - luci.best_effort_platform: set by LUCI on less-supported platforms.
 //     Affects which tools are downloaded from CIPD.
+//
+// ## Setup local environment
+//
+// If golangbuild is invoked with GOMOTE_SETUP=<project>/<bucket>/<builder>, then the luciexe
+// protocol will be bypassed, and it will set up that builder's tools and environment in the
+// current working directory. It will also emit any environment variables that need to be
+// updated to stdout.
 package main
 
 import (
@@ -151,6 +158,15 @@ import (
 )
 
 func main() {
+	// If we're just performing setup for a gomote, skip the luciexe protocol stuff.
+	if builderName := os.Getenv("GOMOTE_SETUP"); builderName != "" {
+		if err := gomoteSetup(context.Background(), builderName); err != nil {
+			fmt.Fprintf(os.Stderr, "error: gomote setup: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	inputs := new(golangbuildpb.Inputs)
 	var writeOutputProps func(*golangbuildpb.Outputs)
 	build.Main(inputs, &writeOutputProps, nil, func(ctx context.Context, args []string, st *build.State) error {
