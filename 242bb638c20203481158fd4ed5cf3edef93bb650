@@ -45,6 +45,29 @@
       },
       "revId": "242bb638c20203481158fd4ed5cf3edef93bb650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3b0ce7_b448dc66",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-16T03:20:09Z",
+      "side": 1,
+      "message": "What does this comment mean?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "242bb638c20203481158fd4ed5cf3edef93bb650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
