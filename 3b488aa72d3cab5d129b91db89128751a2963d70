@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04353909_a2ac842b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_phony_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-16T05:50:11Z",
+      "side": 1,
+      "message": "😭",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "3b488aa72d3cab5d129b91db89128751a2963d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e771537_2999ebe9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyDirStampCopyHandler/build/config/siso/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-16T05:50:11Z",
+      "side": 1,
+      "message": "Note that the revision I reproduced the issue didn\u0027t have copy_bundle_data handler, yet. \nCan this test case still reproduce the error?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "3b488aa72d3cab5d129b91db89128751a2963d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
