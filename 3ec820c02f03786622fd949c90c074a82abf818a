@@ -22,6 +22,30 @@
       },
       "revId": "3ec820c02f03786622fd949c90c074a82abf818a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0c9dc5_50bd10f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/chromeos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-16T22:13:00Z",
+      "side": 1,
+      "message": "No, removed.",
+      "parentUuid": "03a227af_12fb7dc0",
+      "range": {
+        "startLine": 231,
+        "startChar": 16,
+        "endLine": 231,
+        "endChar": 63
+      },
+      "revId": "3ec820c02f03786622fd949c90c074a82abf818a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
