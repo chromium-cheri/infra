@@ -155001,6 +155001,29 @@
               ],
               "allow_fail_after_recovery": true,
               "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "Read dlm_sku_id",
+              "exec_name": "cros_update_dlm_sku_id",
+              "docs": [
+                "Update the dlm_sku_id label from the device if not present in inventory data."
+              ],
+              "conditions": [
+                {
+                  "name": "Is a Chromebook",
+                  "exec_name": "dut_check_board",
+                  "docs": [
+                    "Check that DUT is a Chromebook by checking for non-Chromebook boards"
+                  ],
+                  "exec_args": [
+                    "string_values:aurora,reven",
+                    "invert_result:true"
+                  ],
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                }
+              ],
+              "allow_fail_after_recovery": true,
+              "run_control": "RERUN_AFTER_RECOVERY"
             }
           ],
           "run_control": "RERUN_AFTER_RECOVERY"
