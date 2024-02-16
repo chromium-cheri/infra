@@ -88,6 +88,24 @@
       "parentUuid": "47e29d88_41803198",
       "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381ab7ea_b1008c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T04:59:52Z",
+      "side": 1,
+      "message": "\u003e Do we shoehorn the managed writer API and baggage(protos) into bqupload OR do we SSCI team just write a binary thats more fit for our purposes ?\n\nIf you actually really need Write API, implementing a custom binary will be simpler than trying to generalize bqupload. And you can put whatever adhoc conversions and calls you want there, without me even knowing ;)\n\n\u003e Does anyone besides us actually need the write API ? \n\nI don\u0027t think so, but I don\u0027t know for sure. I haven\u0027t heard anyone else complaining about performance or quotas.\n\n\u003e We \"need\" it due to the JSON field support\n\nJSON maps to protobuf\u0027s \"string\" in Write API, just as it is in insertAll API: https://cloud.google.com/bigquery/docs/write-api#data_type_conversions\n\ni.e. something will need to take your dicts and serialize them into strings even when using Write API.\n\nI still don\u0027t understand why `\u003cstructured data\u003e \u003d\u003e \u003cJSON string\u003e` needs to happen in the BQ upload layer instead of where the data is initially generated?\n\n\u003e 500k to 1m rows\n\nhm, maybe load jobs API is not such a bad fit? If you don\u0027t care about latency, you can drop files with raw data into GCS and then periodically slurp them all via a GCS\u003d\u003eBQ load job (looks like it supports many files at once, I assume it all counts a single load job https://pkg.go.dev/cloud.google.com/go/bigquery#GCSReference).\n\nThe quotas for load jobs is 1500 jobs per day per table, https://cloud.google.com/bigquery/quotas#load_jobs. Maybe you can even fit into it with a load job per build.\n\nBut if the Write API works fine, it is probably simpler overall to implement. No GCS, no asynchronous jobs to manage.",
+      "parentUuid": "19fd0673_797e72d3",
+      "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
