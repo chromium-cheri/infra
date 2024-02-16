@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1984496_a56e13e6",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-16T18:11:16Z",
+      "side": 1,
+      "message": "Ack decided to leave the check in `cros_label_execs.go` removed here.",
+      "parentUuid": "9bc9da0a_fb0ab6f8",
+      "range": {
+        "startLine": 2016,
+        "startChar": 4,
+        "endLine": 2016,
+        "endChar": 35
+      },
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0460a76_9e6a996a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdced9e_417ed03e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-16T18:11:16Z",
+      "side": 1,
+      "message": "Obsolete, removed this step.",
+      "parentUuid": "b0460a76_9e6a996a",
+      "range": {
+        "startLine": 2021,
+        "startChar": 3,
+        "endLine": 2021,
+        "endChar": 31
+      },
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dfbe9a6_f115298f",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-16T17:32:42Z",
       "side": 1,
       "message": "i think we need one of 2 checks \n1) here in the exec\n2) condition of the action\n\nI think one if good and having both can misslead. please keep only one.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1697ee54_73899f20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-16T18:11:16Z",
+      "side": 1,
+      "message": "Understand leaving here and removed extra step from recovery plan.",
+      "parentUuid": "7dfbe9a6_f115298f",
       "range": {
         "startLine": 31,
         "startChar": 1,
