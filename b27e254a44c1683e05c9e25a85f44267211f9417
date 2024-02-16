@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure it is a correct solution for this tool. It is a wrapper over insertAll API call, which is part of the \"data plane\". It means this tool can potentially be called often, across many machines, etc. (Not sure it is used this way, but it is possible).\n\nBut listing table metadata is a \"control plane\" operation, kind of. It has different quota (100 QPS vs ~\u003dunlimited for streaming inserts), different availability guarantees (probably, don\u0027t know), different permissions (though looks like it is still part of roles/bigquery.dataEditor role).\n\nAlso for small upload session this will essentially double the latency due to an extra roundtrip (but probably no one cares?).\n\nHiding this behind a flag is good, but I\u0027m afraid it is only a matter of time until it is abused and used on a some high throughput builder.\n\nI can propose some alternatives to consider:\n1. Introduce a magical annotation field in the input stream:\n\n```\n{\n  \"struct_col\": {\"a\": 1}, // STRUCT type\n  \"json_col\": {\n     \"@bqupload\": {\"type\": \"JSON\"},\n     \"a\": 1\n  }\n}\n```\n\n2. Teach the tool to accept a serialized protobuf descriptor with the row format (the same format as consumed by bqschemaupdater tool, I believe it has an annotation for JSON-valued fields already). Use this description to figure out how to upload rows.\n\nAdvantages of (2) is that it brings us closer to moving to https://cloud.google.com/bigquery/docs/write-api (instead of using \"legacy\" JSON uploads). Not sure we care though...\n\n3. As a variant of (2): accept the schema in some JSON form. Or even just per-column annotations `-column-type json_col:JSON` (there\u0027s an edge case of how to handle nested records).\n\n4. Write a binary that knows exact format of data it uploads and use it from the recipe in place of generic bqupload.",
       "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf953fcf_054714cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-02-16T02:01:42Z",
+      "side": 1,
+      "message": "Thanks for the advice and I certainly don\u0027t disagree, however I\u0027d like to understand the history of this tool and the purpose as of now. \n\nbq cli at the moment supports what I\u0027m trying to do out of the box, new line deliminated JSON upload. I assume they do exactly what I\u0027m doing here such as looking up the schema to some extent, or there not using a public documented API. We\u0027re not using bq cli because of luci-auth ? and or size ?\n\nI\u0027m quite against any sort of supplying the schema vs looking it up. This tool should: \n\nA) support all BQ field types regardless of legacy vs write API. \nB) Not need to supply a schema that even with IaC the only authoritive source is behind the BQ API and as you know doing schema things via Terraform just never works well.\n\nAs for the write API, if this tool doesn\u0027t/wont support it then I will create my own custom binary that pretty much does exactly the same thing as this binary. We\u0027re hitting limits in the legacy API and have been told we need to move to the write API. https://pkg.go.dev/cloud.google.com/go/bigquery/storage/managedwriter\n\nThe QPS argument is valid which is why I put it behind a flag, though I can\u0027t see how anyone can abuse it. The tables.get call will only ever be called once per execution of this binary and this is likely just a step in a recipe. So even across every single recipe execution in chrome/chromeos are we ever going to reach any sort of double digit QPS for a single project/table [1] ? Also I\u0027m unfamiliar with bigquery in general, is there a documented table.get quota limit ?\n\n[1] we kind of need to support quota project headers aswell since its impossible to debug quota issues due to all the quota being consumed at the release builder service account instead of the project that owns the table.",
+      "parentUuid": "96f5b6fb_5da8b190",
+      "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
