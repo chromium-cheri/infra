@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf7b398_1a6166ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-02-16T21:12:54Z",
+      "side": 1,
+      "message": "pulled the retry logic from event_puller with a few modifications.",
+      "revId": "70a434c717ca10279419c8f2d58b50be6127d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
