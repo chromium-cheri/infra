@@ -34,6 +34,24 @@
       "parentUuid": "96f5b6fb_5da8b190",
       "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8967acb5_44a620cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-02-16T02:03:38Z",
+      "side": 1,
+      "message": "And again latency is only really an issue if you\u0027re only ever uploading a single row per execution, in that case it would indeed double the latency.",
+      "parentUuid": "cf953fcf_054714cd",
+      "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
