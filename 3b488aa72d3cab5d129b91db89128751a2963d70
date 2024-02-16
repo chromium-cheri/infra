@@ -45,6 +45,30 @@
       },
       "revId": "3b488aa72d3cab5d129b91db89128751a2963d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe535c2_15e3c781",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyDirStampCopyHandler/build/config/siso/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-16T05:51:44Z",
+      "side": 1,
+      "message": "I think the issue is more like `phony obj/foo_framework.stamp`?",
+      "parentUuid": "9e771537_2999ebe9",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "3b488aa72d3cab5d129b91db89128751a2963d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
