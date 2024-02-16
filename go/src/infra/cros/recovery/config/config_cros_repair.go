@@ -2007,6 +2007,26 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_fail",
 		},
+		"Read dlm_sku_id": {
+			Docs: []string{
+				"Update the dlm_sku_id label from the device if not present in inventory data.",
+			},
+			Conditions: []string{
+				"Is a Chromebook",
+				"dut_does_not_have_dlm_sku_id",
+			},
+			ExecName:               "cros_update_dlm_sku_id",
+			AllowFailAfterRecovery: true,
+		},
+		"dut_does_not_have_dlm_sku_id": {
+			Docs: []string{
+				"Confirm that the DUT itself does not have dlm_sku_id label.",
+			},
+			Conditions: []string{
+				"dut_has_dlm_sku_id",
+			},
+			ExecName: "sample_fail",
+		},
 		"Validate chromebook X label": {
 			Docs: []string{
 				"Verify if DUT chromebook X state matches UFS data.",

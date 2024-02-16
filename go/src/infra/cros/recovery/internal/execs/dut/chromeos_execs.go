@@ -55,6 +55,16 @@ func hasDutDeviceSkuActionExec(ctx context.Context, info *execs.ExecInfo) error 
 	return nil
 }
 
+// hasDutDlmSkuIdActionExec verifies that DUT has the dlm_sku_id label.
+func hasDutDlmSkuIdActionExec(ctx context.Context, info *execs.ExecInfo) error {
+	DlmSkuId := info.GetChromeos().GetDlmSkuId()
+	log.Debugf(ctx, "DlmSkuId sku: %q.", DlmSkuId)
+	if DlmSkuId == "" {
+		return errors.Reason("dut dlm_sku_id label is empty").Err()
+	}
+	return nil
+}
+
 // dutCheckModelExec checks whether the model name for the current DUT
 // matches any of the values specified in config. It returns an error
 // based on the directive in config to invert the results.
@@ -218,6 +228,7 @@ func init() {
 	execs.Register("dut_has_board_name", hasDutBoardActionExec)
 	execs.Register("dut_has_model_name", hasDutModelActionExec)
 	execs.Register("dut_has_device_sku", hasDutDeviceSkuActionExec)
+	execs.Register("dut_has_dlm_sku_id", hasDutDlmSkuIdActionExec)
 	execs.Register("dut_check_model", dutCheckModelExec)
 	execs.Register("dut_check_board", dutCheckBoardExec)
 	execs.Register("dut_servoless", dutServolessExec)
