@@ -93,6 +93,30 @@
       },
       "revId": "d229af8c05a2a9a10ba650dab26ffaf6008e06d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c0e3a7_65415df7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-16T06:41:54Z",
+      "side": 1,
+      "message": "because non phony target will compare mtime between inputs/outputs, and mtime is correctly set.",
+      "parentUuid": "39f715a3_44b2b910",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "d229af8c05a2a9a10ba650dab26ffaf6008e06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
