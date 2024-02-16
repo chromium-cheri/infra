@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a227af_12fb7dc0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/chromeos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T19:07:00Z",
+      "side": 1,
+      "message": "do we still need it?",
+      "range": {
+        "startLine": 231,
+        "startChar": 16,
+        "endLine": 231,
+        "endChar": 63
+      },
+      "revId": "3ec820c02f03786622fd949c90c074a82abf818a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
