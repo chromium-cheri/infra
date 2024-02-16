@@ -20,7 +20,31 @@ const (
 	moSysSkuCmd                 = "mosys platform sku"
 	crosIDSkuCmd                = "crosid -f SKU"
 	cmdAudioLatencyToolkitCheck = "lsusb -vv -d 16c0: | grep \"Teensyduino\""
+	crosDlmSkuIdCmd             = "vpd_get_value dlm_sku_id"
 )
+
+// updateDlmSkuIdExec updates device's SKU label if not present in inventory
+// or keep it the same if the info.GetDut() already has the value for
+// dlm_sku_id label.
+func updateDlmSkuIdExec(ctx context.Context, info *execs.ExecInfo) error {
+	// If sku is present, skip
+	if info.GetChromeos().GetDlmSkuId() != "" {
+		log.Debugf(ctx, "DlmSkuId already present. Skipping update.")
+		return nil
+	}
+
+	r := info.DefaultRunner()
+	// Try crosid
+	dlmSkuIdLabelOutput, err := r(ctx, time.Minute, crosDlmSkuIdCmd)
+	if err == nil {
+		log.Debugf(ctx, "DlmSkuId found with %q.", crosDlmSkuIdCmd)
+		info.GetChromeos().DlmSkuId = dlmSkuIdLabelOutput
+		return nil
+	}
+	log.Debugf(ctx, "Error when reading DlmSkuId with %q: %s", crosDlmSkuIdCmd, err)
+
+	return errors.Annotate(err, "update dlm_sku_id label").Err()
+}
 
 // updateDeviceSKUExec updates device's SKU label if not present in inventory
 // or keep it the same if the info.GetDut() already has the value for SKU label.
@@ -113,6 +137,7 @@ func updateAudioLatencyToolkitStateExec(ctx context.Context, info *execs.ExecInf
 
 func init() {
 	execs.Register("cros_update_device_sku", updateDeviceSKUExec)
+	execs.Register("cros_update_dlm_sku_id", updateDlmSkuIdExec)
 	execs.Register("cros_is_audio_loopback_state_working", isAudioLoopBackStateWorkingExec)
 	execs.Register("cros_update_audio_loopback_state_label", updateAudioLoopbackLabelExec)
 	execs.Register("cros_update_audio_latency_toolkit_state", updateAudioLatencyToolkitStateExec)
