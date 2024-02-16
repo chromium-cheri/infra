@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38482cd5_bf6d9c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T17:32:42Z",
+      "side": 1,
+      "message": "please split config changes from the code as config requires to run `make trees` to update json files.",
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc9da0a_fb0ab6f8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T17:32:42Z",
+      "side": 1,
+      "message": "q: i assume that is to prevent update value after it collected first time? if so, then we are good.",
+      "range": {
+        "startLine": 2016,
+        "startChar": 4,
+        "endLine": 2016,
+        "endChar": 35
+      },
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0460a76_9e6a996a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T17:32:42Z",
+      "side": 1,
+      "message": "can we rename it to `Inventory missing dlm_sku_id` for readability",
+      "range": {
+        "startLine": 2021,
+        "startChar": 3,
+        "endLine": 2021,
+        "endChar": 31
+      },
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfbe9a6_f115298f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T17:32:42Z",
+      "side": 1,
+      "message": "i think we need one of 2 checks \n1) here in the exec\n2) condition of the action\n\nI think one if good and having both can misslead. please keep only one.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "c2ec5151d487aa4ab9452fc391d1e47046c7b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
