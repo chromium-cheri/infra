@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba842d9_b5fbfd1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T20:47:53Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b4a6e730ab1d83ce263125e3ed8f48f7fa91420c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c466e2af_34c1352a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T20:47:53Z",
+      "side": 1,
+      "message": "please move close to like 129",
+      "revId": "b4a6e730ab1d83ce263125e3ed8f48f7fa91420c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
