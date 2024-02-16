@@ -70,6 +70,24 @@
       "parentUuid": "8967acb5_44a620cf",
       "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fd0673_797e72d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-02-16T04:29:05Z",
+      "side": 1,
+      "message": "Yeah I was misunderstanding the serialized proto part. So given we have a requirement to use the write API. How do we go about this ? Do we shoehorn the managed writer API and baggage(protos) into bqupload OR do we SSCI team just write a binary thats more fit for our purposes ? Does anyone besides us actually need the write API ? We \"need\" it due to the JSON field support which as you mentioned is only available in load jobs for BQ CLI and since we\u0027re writing between 500k to 1m rows at a time in some cases and the legacy write API is becoming a bottleneck.. due to timeouts or failures.",
+      "parentUuid": "47e29d88_41803198",
+      "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
