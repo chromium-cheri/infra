@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3a04d7_43d5385d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T22:58:54Z",
+      "side": 1,
+      "message": "LGT % nit",
+      "revId": "fd5a9013ae7710b6dce3d6bc2f93fe9b606292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c67f029_e397b0ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-16T22:58:54Z",
+      "side": 1,
+      "message": "nit: please move close to usage.",
+      "revId": "fd5a9013ae7710b6dce3d6bc2f93fe9b606292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
