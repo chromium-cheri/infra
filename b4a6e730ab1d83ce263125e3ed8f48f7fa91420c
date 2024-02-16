@@ -33,6 +33,24 @@
       "message": "please move close to like 129",
       "revId": "b4a6e730ab1d83ce263125e3ed8f48f7fa91420c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c43934_ab23a56d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-02-16T21:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c466e2af_34c1352a",
+      "revId": "b4a6e730ab1d83ce263125e3ed8f48f7fa91420c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
