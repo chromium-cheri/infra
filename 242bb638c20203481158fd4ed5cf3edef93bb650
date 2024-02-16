@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfeba1c5_0052b7be",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-16T06:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425a33a3_9e6cb765",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 0
+      },
+      "revId": "242bb638c20203481158fd4ed5cf3edef93bb650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fad88e4_dc430a9c",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-16T06:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8811d474_547fac55",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 0
+      },
+      "revId": "242bb638c20203481158fd4ed5cf3edef93bb650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc3b0ce7_b448dc66",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-16T03:20:09Z",
       "side": 1,
       "message": "What does this comment mean?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "242bb638c20203481158fd4ed5cf3edef93bb650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c85684_0d25aa24",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-16T06:55:13Z",
+      "side": 1,
+      "message": "this ideAnalysisRun is equivalent with `siso query ideanalaysis` called by this command line in chromium.",
+      "parentUuid": "cc3b0ce7_b448dc66",
       "range": {
         "startLine": 78,
         "startChar": 6,
