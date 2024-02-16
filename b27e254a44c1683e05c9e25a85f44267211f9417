@@ -52,6 +52,24 @@
       "parentUuid": "cf953fcf_054714cd",
       "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e29d88_41803198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-16T02:47:40Z",
+      "side": 1,
+      "message": "I\u0027m confused by some parts of your reply.\n\n\u003e This tool should ... not need to supply a schema.\n\nBut \n\n\u003e As for the write API, if this tool doesn\u0027t/wont support it then I will create my own custom binary that pretty much does exactly the same thing as this binary. \n\nWrite API **requires** protobuf descriptors supplied when writing. See \"WithSchemaDescriptors\" https://pkg.go.dev/cloud.google.com/go/bigquery/storage/managedwriter#hdr-Constructing_a_ManagedStream\n\nThat\u0027s the reason I suggested for the tool to accept the descriptors. AFAIK, it is impossible to get them from BQ dynamically without some ugly hacks.\n\nWhat limits on the legacy API are you hitting? If you need to move to Write API, then either bqupload needs to learn to support custom descriptors, or you need to write your own upload binary that embeds them inside.\n\n----\n\n\u003e bq cli at the moment supports what I\u0027m trying to do out of the box, new line deliminated JSON upload.\n\nHm, I could not find in its source code where it uses table schema. \"_DoInsert\" just reads the JSON file line-by-line, parses it as JSON into a dict, and then shoves this dict as is into `self.GetInsertApiClient().tabledata().insertAll(...)`, the same way `bqupload` does.\n\n\u003e We\u0027re not using bq cli because of luci-auth ? and or size ?\n\nMostly size (it comes with a giant gcloud SDK). Authentication was a problem at some point, but I believe it should work now.\n\nBut I\u0027ll be very surprised if bq tool uses Storage Write API, considering its \"bq insert\" is \"intended for testing purposes only\" (https://cloud.google.com/bigquery/docs/reference/bq-cli-reference#bq_insert)\n\nThere\u0027s \"bq load\", but it uses load jobs API which seems to be designed for uploading a lot of data all at once and doesn\u0027t work well for small appends (you\u0027ll hit quotas ~\u003d instantly).\n\n\u003e though I can\u0027t see how anyone can abuse it\n\nThey\u0027ll pass the flag since it is easy workaround and it will seem like it\u0027s working. And then a year or two later, after some organic growth, there\u0027ll be mysterious out-of-quota or HTTP 500 or whatever errors.\n\n\u003e So even across every single recipe execution in chrome/chromeos are we ever going to reach any sort of double digit QPS for a single project/table\n\nProbably not any time soon. But IMO calling this before every upload is still wrong from reliability perspective. It is an additional thing that can break.\n\n\u003e Also I\u0027m unfamiliar with bigquery in general, is there a documented table.get quota limit ?\n\nI used this entry https://screenshot.googleplex.com/C9SVXdBqFxm7qdd I assume it applies to tables.get.\n\n-----\n\nIf insertAll(...) wants JSON-valued fields are JSON strings, have you considered changing whatever is generating inputs for `bqupload` to just generate strings as well? Why all this auto-detection magic: if insertAll wants strings, give it strings.",
+      "parentUuid": "8967acb5_44a620cf",
+      "revId": "b27e254a44c1683e05c9e25a85f44267211f9417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
