@@ -16,6 +16,24 @@
       "message": "This change LGTM as a short-term fix, but I don\u0027t think it\u0027s good for system performance that Siso creates \u003e20k OS threads during a build...\n\nIs there no way in gRPC Go to do blocking calls more efficiently?",
       "revId": "901cae5089db9c0aa49afa1ecdb0866b9d028a2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e29592e_2fa36ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-19T03:16:09Z",
+      "side": 1,
+      "message": "no idea...\nbtw, does gRPC use lots of threads?\nI guess such many threads are created for slow syscalls, and gRPC uses at most ~100 connections, so it might not create such many threads...",
+      "parentUuid": "fec8ec54_78939dc8",
+      "revId": "901cae5089db9c0aa49afa1ecdb0866b9d028a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
