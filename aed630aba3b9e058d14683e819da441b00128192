@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd539c5_36653827",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-19T23:19:50Z",
+      "side": 1,
+      "message": "Ah, ok. I think we talked about the separate logs having both pros and cons. We can separately discuss a good way to find the appropriate logs locally.",
+      "parentUuid": "e3ff5f2b_a84ed13d",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777044a5_f1890cc3",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed92df7_da27d3ee",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-19T23:19:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dc56dbc6_b194c84b",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b1c8b81_92c847f7",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "I think this is carried over when I copy pastes the gen.go from vpython. Removed.",
       "parentUuid": "1b1c8b81_92c847f7",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89feb73_b7034a04",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-19T23:19:50Z",
+      "side": 1,
+      "message": "It\u0027s in a lot of other go:generate files though -- does it do something useful? I\u0027m having a hard time finding any explanation / documentation.",
+      "parentUuid": "a500dc4d_5cc33321",
       "revId": "aed630aba3b9e058d14683e819da441b00128192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
