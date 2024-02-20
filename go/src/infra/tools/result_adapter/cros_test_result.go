@@ -215,6 +215,7 @@ func genTestResultTags(testRun *artifactpb.TestRun, testInvocation *artifactpb.T
 				if chromeOSInfo != nil {
 					tags = AppendTags(tags, "model", chromeOSInfo.GetDutModel().GetModelName())
 					tags = AppendTags(tags, "hostname", dut.GetId().GetValue())
+					tags = AppendTags(tags, "dlm_sku_id", chromeOSInfo.GetDlmSkuId())
 				}
 
 				tags = AppendTags(tags, "cbx", strconv.FormatBool(dutInfo.GetCbx()))
@@ -303,6 +304,7 @@ func configBuildMetaDataTags(tags []*pb.StringPair, buildMetadata *artifactpb.Bu
 	sku := buildMetadata.GetSku()
 	if sku != nil {
 		newTags = AppendTags(newTags, "hwid_sku", sku.GetHwidSku())
+		newTags = AppendTags(newTags, "dlm_sku_id", sku.GetDlmSkuId())
 	}
 
 	cellular := buildMetadata.GetCellular()

@@ -408,6 +408,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 						pbutil.StringPair("wifi_chip", "marvell"),
 						pbutil.StringPair("kernel_version", "5.4.151-16902-g93699f4e73de"),
 						pbutil.StringPair("hwid_sku", "katsu_MT8183_0B"),
+						pbutil.StringPair("dlm_sku_id", "12345"),
 						pbutil.StringPair("carrier", "CARRIER_ESIM"),
 						pbutil.StringPair("ash_version", "109.0.5391.0"),
 						pbutil.StringPair("lacros_version", "109.0.5391.0"),
