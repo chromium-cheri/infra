@@ -16,6 +16,57 @@
       "message": "This looks like a great first step.",
       "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eef59ce_b029cf8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-20T15:22:09Z",
+      "side": 1,
+      "message": "Thanks very much for doing this. Asking one question inline to improve my understanding.",
+      "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916bd4ff_053051df",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-20T15:22:09Z",
+      "side": 1,
+      "message": "Maintaining this setup in golangbuild itself, rather than outside, is a great improvement, since that makes it viable for common setup to be reused. Thanks.",
+      "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70145339_81a21d90",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-20T15:22:09Z",
+      "side": 1,
+      "message": "If I understand correctly, we control both sides and so it is possible both to:\n\n- have the caller use the luciexe protocol and add a new custom \"mode\", say mode 5, which would do the environment setup just like all mode but stop short of doing the build/test\n- have the caller use something other than the luciexe protocol and add support for this in golandbuild (implemented below)\n\nWas the latter approach chosen over the former because using the luciexe protocol in the caller is appears to be more overhead than adding a maintaining this non-luciexe protocol in golangbuid?\n\nI think either way is fine, just wanted to ask to improve my understanding of what motivated this approach.",
+      "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
