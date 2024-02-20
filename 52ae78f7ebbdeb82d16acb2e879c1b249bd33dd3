@@ -85,6 +85,24 @@
       "parentUuid": "70145339_81a21d90",
       "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8219b14c_7007328b",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-02-20T19:38:16Z",
+      "side": 1,
+      "message": "I documented this in fewer words in the commit message.",
+      "parentUuid": "9bc8d0a6_5beefd00",
+      "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
