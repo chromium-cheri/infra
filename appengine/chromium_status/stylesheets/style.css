@@ -4,7 +4,7 @@
   --status-fg-color-rgb: 0, 0, 0;
 
   --status-bg-color: rgb(var(--status-bg-color-rgb));
-  --status-fg-color: rgb(var(--status-fg-color-rgb));
+  --status-fg-color: rgb(var(--status-fg-color-rgb)); 
 }
 
 @media (prefers-color-scheme: dark) {
