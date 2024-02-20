@@ -1,0 +1,24 @@
+From 8009f739417f5a10d04c802ca247aa6e673726af Mon Sep 17 00:00:00 2001
+From: Ryan Macnak <rmacnak@google.com>
+Date: Tue, 20 Feb 2024 10:29:22 -0800
+Subject: [PATCH] Reduce autoconf requirement 2.69.
+
+---
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/configure.ac b/configure.ac
+index 7e8cd98..59b7ce5 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1,6 +1,6 @@
+ dnl Process this with autoconf to create configure
+ 
+-AC_PREREQ([2.71])
++AC_PREREQ([2.69])
+ 
+ AC_INIT([libffi],[3.4.4],[http://github.com/libffi/libffi/issues])
+ AC_CONFIG_HEADERS([fficonfig.h])
+-- 
+2.44.0.rc0.258.g7320e95886-goog
+
