@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f8d266_6d1999f0",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-20T01:26:43Z",
+      "side": 1,
+      "message": "If we use fake_bbagent to run it locally as go recipe, logs are sperated into different files. They are merged only when we execute pkgbuild directly.",
+      "parentUuid": "5dd539c5_36653827",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777044a5_f1890cc3",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "It\u0027s in a lot of other go:generate files though -- does it do something useful? I\u0027m having a hard time finding any explanation / documentation.",
       "parentUuid": "a500dc4d_5cc33321",
+      "revId": "aed630aba3b9e058d14683e819da441b00128192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76d2f08_a08d2adf",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-20T01:26:43Z",
+      "side": 1,
+      "message": "My guess at some point you need the proto libary to generate proto files, but you can\u0027t pull proto library without generated protos because go require all imports being referenced. But as far as I tested now it doesn\u0027t serve any usefulness (also plenty of go:generate files are without this line).",
+      "parentUuid": "c89feb73_b7034a04",
       "revId": "aed630aba3b9e058d14683e819da441b00128192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
