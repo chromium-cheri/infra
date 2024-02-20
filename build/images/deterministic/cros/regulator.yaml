@@ -1,0 +1,11 @@
+name: cros/regulator
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/cros/regulator/cmd/regulator/Dockerfile
+deterministic: true
+
+sources:
+  - ../../../../go/src/infra/cros/regulator
+
+build:
+  - go_binary: infra/cros/regulator/cmd/regulator
