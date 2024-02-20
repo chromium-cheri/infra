@@ -36,6 +36,7 @@ import (
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree/exporter"
 	"infra/build/siso/reapi/merkletree/importer"
+	rbepb "infra/build/siso/reapi/proto"
 )
 
 const usage = `recall action by digest, or remote exec call to run.
@@ -354,6 +355,12 @@ func (c *run) call(ctx context.Context, reopt reapi.Option, credential cred.Cred
 	fmt.Printf("    input: %s\n", inputTime)
 	fmt.Printf("    exec: %s\n", execTime)
 	fmt.Printf("    output: %s\n", outputTime)
+	for _, aux := range md.GetAuxiliaryMetadata() {
+		rbeAux := &rbepb.AuxiliaryMetadata{}
+		if err := aux.UnmarshalTo(rbeAux); err == nil {
+			fmt.Printf(" aux: %s\n", rbeAux)
+		}
+	}
 	return err
 }
 
