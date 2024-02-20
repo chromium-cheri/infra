@@ -962,10 +962,12 @@ func TestUpdateRecoveryDutData(t *testing.T) {
 	const serialNumber = "serialNumber"
 	const hwID = "hwID"
 	const deviceSku = "deviceSku"
+	const dlmSkuId = "12345"
 	dutData := &ufsAPI.ChromeOsRecoveryData_DutData{
 		SerialNumber: serialNumber,
 		HwID:         hwID,
 		DeviceSku:    deviceSku,
+		DlmSkuId:     dlmSkuId,
 	}
 	Convey("UpdateRecoveryDutData for an OS machine", t, func() {
 		Convey("Update a non-OS machine", func() {

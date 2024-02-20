@@ -3686,6 +3686,7 @@ func TestUpdateRecoveryData(t *testing.T) {
 						SerialNumber: "serialNumber",
 						HwID:         "hwID",
 						DeviceSku:    "deviceSku",
+						DlmSkuId:     "12345",
 					},
 					LabData: &ufsAPI.ChromeOsRecoveryData_LabData{},
 				},
