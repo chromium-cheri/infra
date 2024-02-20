@@ -103,6 +103,24 @@
       "parentUuid": "9bc8d0a6_5beefd00",
       "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4151147_494cbb0c",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-02-20T19:51:08Z",
+      "side": 1,
+      "message": "Good to know you already considered it. Makes sense, and thanks for adding more context on what makes using the luciexe protocol not a good fit for the gomote server.",
+      "parentUuid": "8219b14c_7007328b",
+      "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
