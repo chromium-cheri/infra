@@ -92,6 +92,11 @@ func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2R
 		return nil, fmt.Errorf("bot params rejected")
 	}
 
+	if len(trHelper.testCases) == 0 {
+		logging.Infof(ctx, "No tests found, rejecting task.")
+		return nil, fmt.Errorf("No tests found to run")
+	}
+
 	// Create bb request
 	reqArgs, err := GenerateArgs(ctx, trHelper)
 	if err != nil {
