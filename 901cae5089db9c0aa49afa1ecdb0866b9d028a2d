@@ -88,6 +88,24 @@
       "parentUuid": "4983c0d7_ebb9859b",
       "revId": "901cae5089db9c0aa49afa1ecdb0866b9d028a2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71794a43_442ef9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-20T02:17:17Z",
+      "side": 1,
+      "message": "User would have to remember the option and set it manually, which sounds inconvenient.",
+      "parentUuid": "8ef23506_93492425",
+      "revId": "901cae5089db9c0aa49afa1ecdb0866b9d028a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
