@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7e7a96_f02b5423",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-02-20T17:24:43Z",
+      "side": 1,
+      "message": "Why did this change? This page is for plain troopers (ie: the old Infra-Troopers label on monorail), which is the rotation for chrome\u0027s infra. This link was used by chrome devs to file general bugs about chrome\u0027s infra (eg: failing builders).\n\nBy replacing it with \"go/luci-bug\", it now suggests to file such bugs against the luci team, which isn\u0027t correct.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "a3c3c02bce77f7a49633222fcb79a40b0fa3b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
