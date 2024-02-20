@@ -67,6 +67,24 @@
       "message": "If I understand correctly, we control both sides and so it is possible both to:\n\n- have the caller use the luciexe protocol and add a new custom \"mode\", say mode 5, which would do the environment setup just like all mode but stop short of doing the build/test\n- have the caller use something other than the luciexe protocol and add support for this in golandbuild (implemented below)\n\nWas the latter approach chosen over the former because using the luciexe protocol in the caller is appears to be more overhead than adding a maintaining this non-luciexe protocol in golangbuid?\n\nI think either way is fine, just wanted to ask to improve my understanding of what motivated this approach.",
       "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc8d0a6_5beefd00",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-02-20T19:15:43Z",
+      "side": 1,
+      "message": "that\u0027s a good question.\n\nthere\u0027s basically two ways we could make use of the luciexe protocol here.\n\nthe first is to implement the \"host\" side of the protocol in the gomote server. this is complicated, for one. it requires setting up bbagent, butler, and LUCI_CONTEXT. I\u0027m also worried about the requirements of the protocol changing out from under us (last I was in the protocol \"host\" implementation, there was a lot Robbie was apologizing to me for... :P seems like there\u0027s work to be done there to clean it up). the protocol is well-documented, but it does not have a compatibility guarantee. right now the LUCI team just fix everyone they might break.\n\nthe second is to use LUCIEXE_FAKEBUILD, which mocks the \"host\" side of the protocol from within the binary. I considered this, but I felt that the ergonomics of GOMOTE_SETUP were much nicer. I\u0027m specifically interested in supporting the use-case of a Go team member trying to reproduce the tools and environment variables of a particular builder (for example, wanting to try out exactly the same version of clang or node or wasm runtime that\u0027s used on the builder).",
+      "parentUuid": "70145339_81a21d90",
+      "revId": "52ae78f7ebbdeb82d16acb2e879c1b249bd33dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
