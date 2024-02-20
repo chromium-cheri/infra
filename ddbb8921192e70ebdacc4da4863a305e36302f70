@@ -46,6 +46,52 @@
       },
       "revId": "ddbb8921192e70ebdacc4da4863a305e36302f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b127a1d7_d8a79c56",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-20T19:27:18Z",
+      "side": 1,
+      "message": "i think it need to be in the loop as rand is to have diff sleep time between retries.",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 76
+      },
+      "revId": "ddbb8921192e70ebdacc4da4863a305e36302f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9029a0_cfe309f9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-20T19:27:18Z",
+      "side": 1,
+      "message": "i think it need to be based on time left vs count of retries.",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "ddbb8921192e70ebdacc4da4863a305e36302f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
