@@ -22,6 +22,30 @@
       },
       "revId": "a3c3c02bce77f7a49633222fcb79a40b0fa3b562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a3d90e_c763c937",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-02-20T18:20:22Z",
+      "side": 1,
+      "message": "Seems like a misunderstanding. From what I could tell there was no trooper rotation triaging bugs in the `Infra` component. However, we had one in place for `Infra\u003eLUCI` hence the change. @ddoman@chromium.org can probably give more context if needed. \n\nI any case, this doc is being updated currently crrev.com/c/5301101 with a revert to `Infra` component.",
+      "parentUuid": "7b7e7a96_f02b5423",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "a3c3c02bce77f7a49633222fcb79a40b0fa3b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
