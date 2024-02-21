@@ -16,6 +16,29 @@
       "message": "Is it fine to copy internal source and change copyright?",
       "revId": "863a4ce6ed2eed2964fb421a56d566e7e4275bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1581b82_a47450d4",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-21T05:47:25Z",
+      "side": 1,
+      "message": "Let\u0027s make it verbose.\n\n```suggestion\n\t\t\tfmt.Printf(\" auxiliary metadata: %s\\n\", rbeAux)\n```",
+      "range": {
+        "startLine": 361,
+        "startChar": 16,
+        "endLine": 361,
+        "endChar": 19
+      },
+      "revId": "863a4ce6ed2eed2964fb421a56d566e7e4275bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
