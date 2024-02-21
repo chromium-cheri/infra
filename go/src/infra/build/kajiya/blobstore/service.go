@@ -307,7 +307,7 @@ func (s *Service) write(server bytestream.ByteStream_WriteServer) (resource stri
 		if tempFile == nil && !finishedWriting {
 			tempFile, err = os.OpenFile(tempPath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 			if err != nil {
-				if os.IsExist(err) {
+				if errors.Is(err, os.ErrExist) {
 					return resource, status.Errorf(codes.InvalidArgument, "upload with same uuid already in progress")
 				}
 				return resource, status.Errorf(codes.Internal, "could not create temporary file for upload: %v", err)
