@@ -168505,7 +168505,6 @@
                 "host:",
                 "command:crosid"
               ],
-              "allow_fail_after_recovery": true,
               "run_control": "RERUN_AFTER_RECOVERY"
             },
             {
