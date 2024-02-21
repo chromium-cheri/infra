@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b78868_1c8d5a2b",
+        "filename": "go/src/infra/build/kajiya/blobstore/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T06:42:18Z",
+      "side": 1,
+      "message": "errors.Is(err, fs.ErrNotExist)\n?",
+      "revId": "906d1841ca8999871ea62818b90c02e8f47da46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
