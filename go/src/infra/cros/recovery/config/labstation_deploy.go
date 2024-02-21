@@ -20,6 +20,7 @@ func LabstationDeployConfig() *Configuration {
 					"check_host_info",
 					"Device is SSHable",
 					"Update inventory info",
+					"Ensure no whitelabel_tag field in VPD cache",
 					"Installed OS is stable",
 					"Remove reboot requests from host",
 					"Update provisioned info",
@@ -122,6 +123,38 @@ func LabstationDeployConfig() *Configuration {
 						},
 						ExecName:   "rpm_power_cycle",
 						RunControl: RunControl_ALWAYS_RUN,
+					},
+					"Ensure no whitelabel_tag field in VPD cache": {
+						// See b/325495298 for context of why we need this.
+						Docs: []string{
+							"Verify that no unwanted whitelabel_tag field in VPD cache.",
+						},
+						Conditions: []string{
+							"Device is SSHable",
+						},
+						ExecName: "cros_run_command",
+						ExecExtraArgs: []string{
+							"host:",
+							"command:vpd -l | grep whitelabel_tag",
+							"reverse:true",
+						},
+						RecoveryActions: []string{
+							"Remove whitelabel_tag VPD field",
+						},
+					},
+					"Remove whitelabel_tag VPD field": {
+						// See b/325495298 for context of why we need this.
+						Docs: []string{
+							"Remove whitelabel_tag field from VPD cache.",
+						},
+						Conditions: []string{
+							"Device is SSHable",
+						},
+						ExecName: "cros_run_command",
+						ExecExtraArgs: []string{
+							"host:",
+							"command:vpd -d whitelabel_tag",
+						},
 					},
 				},
 			},
