@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d325ee_525f3af0",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-21T08:16:27Z",
+      "side": 1,
+      "message": "s/inlcude/include/\n\n```suggestion\n\t\t\treturn \"\", fmt.Errorf(\"unacceptable abs include path %q: %w\", name, err)\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 43,
+        "endLine": 245,
+        "endChar": 50
+      },
+      "revId": "142997942fe14881d5f7d2ab49148313a44db5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
