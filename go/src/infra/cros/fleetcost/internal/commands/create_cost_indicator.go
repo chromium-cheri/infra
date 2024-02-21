@@ -35,8 +35,9 @@ var CreateCostIndicatorCommand *subcommands.Command = &subcommands.Command{
 		c.authFlags.RegisterIDTokenFlags(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.name, "name", "", "name of cost indicator")
-		c.Flags.Func("typ", "name of cost indicator", func(string) error {
-			return errors.New("not yet implemented")
+		c.Flags.Func("typ", "name of cost indicator", func(name string) error {
+			c.typ = utils.ToIndicatorType(name)
+			return nil
 		})
 		c.Flags.StringVar(&c.board, "board", "", "board")
 		c.Flags.StringVar(&c.model, "model", "", "model")
