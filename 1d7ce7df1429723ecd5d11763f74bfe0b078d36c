@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eaa9eea_29d2f7cd",
+        "filename": "go/src/infra/cros/recovery/config/labstation_deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-21T23:55:32Z",
+      "side": 1,
+      "message": "i think that is extra and can be removed as the action is caches. also condition in condition is complicated.",
+      "revId": "1d7ce7df1429723ecd5d11763f74bfe0b078d36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b06478e_2b4557cb",
+        "filename": "go/src/infra/cros/recovery/config/labstation_deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-21T23:55:32Z",
+      "side": 1,
+      "message": "i think that is extra and can be removed as the action is caches.",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 27
+      },
+      "revId": "1d7ce7df1429723ecd5d11763f74bfe0b078d36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
