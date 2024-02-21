@@ -96,7 +96,7 @@ func (e *Executor) Execute(action *repb.Action) (*repb.ActionResult, error) {
 	// Get the command from the CAS.
 	cmd := &repb.Command{}
 	if err := e.cas.Proto(action.CommandDigest, cmd); err != nil {
-		if os.IsNotExist(err) {
+		if errors.Is(err, fs.ErrNotExist) {
 			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(action.CommandDigest))
 		} else {
 			return nil, err
@@ -106,7 +106,7 @@ func (e *Executor) Execute(action *repb.Action) (*repb.ActionResult, error) {
 	// Get the input root from the CAS.
 	inputRoot := &repb.Directory{}
 	if err := e.cas.Proto(action.InputRootDigest, inputRoot); err != nil {
-		if os.IsNotExist(err) {
+		if errors.Is(err, fs.ErrNotExist) {
 			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(action.InputRootDigest))
 			return nil, e.formatMissingBlobsError(missingBlobs)
 		} else {
@@ -167,7 +167,7 @@ func (e *Executor) Execute(action *repb.Action) (*repb.ActionResult, error) {
 		joinedPath := filepath.Join(workDir, outputPath)
 		fi, err := os.Stat(joinedPath)
 		if err != nil {
-			if os.IsNotExist(err) {
+			if errors.Is(err, fs.ErrNotExist) {
 				// Ignore non-existing output files.
 				continue
 			}

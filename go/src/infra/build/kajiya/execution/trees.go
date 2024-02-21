@@ -5,7 +5,9 @@
 package execution
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 
@@ -49,7 +51,7 @@ func (t *TreeRepository) MaterializeDirectory(path string, d *repb.Directory) (m
 		filePath := filepath.Join(path, fileNode.Name)
 		err = t.materializeFile(filePath, fileNode)
 		if err != nil {
-			if os.IsNotExist(err) {
+			if errors.Is(err, fs.ErrNotExist) {
 				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(fileNode.Digest))
 				continue
 			}
@@ -67,7 +69,7 @@ func (t *TreeRepository) MaterializeDirectory(path string, d *repb.Directory) (m
 
 		sd := &repb.Directory{}
 		if err = t.cas.Proto(sdNode.Digest, sd); err != nil {
-			if os.IsNotExist(err) {
+			if errors.Is(err, fs.ErrNotExist) {
 				missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(sdNode.Digest))
 				continue
 			}
