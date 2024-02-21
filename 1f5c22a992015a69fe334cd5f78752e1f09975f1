@@ -34,6 +34,24 @@
       "parentUuid": "6e5f4379_993d0046",
       "revId": "1f5c22a992015a69fe334cd5f78752e1f09975f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb57703d_5335db3b",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-21T02:56:04Z",
+      "side": 1,
+      "message": "Ahh, and the variable is already defined because it is a return value. Got it.",
+      "parentUuid": "beec8c6d_c4eee597",
+      "revId": "1f5c22a992015a69fe334cd5f78752e1f09975f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
