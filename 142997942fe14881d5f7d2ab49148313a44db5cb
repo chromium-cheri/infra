@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "945272a1_dd4d2f32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T08:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "533103fa_1e1ac8ff",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "142997942fe14881d5f7d2ab49148313a44db5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4d325ee_525f3af0",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-21T08:16:27Z",
       "side": 1,
       "message": "s/inlcude/include/\n\n```suggestion\n\t\t\treturn \"\", fmt.Errorf(\"unacceptable abs include path %q: %w\", name, err)\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 43,
+        "endLine": 245,
+        "endChar": 50
+      },
+      "revId": "142997942fe14881d5f7d2ab49148313a44db5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76af5ca4_81739b80",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T08:23:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d4d325ee_525f3af0",
       "range": {
         "startLine": 245,
         "startChar": 43,
