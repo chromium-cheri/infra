@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8409078_31a85bcc",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-21T04:46:59Z",
+      "side": 1,
+      "message": "Isn\u0027t the meaning of true / false inverted here?\n\n\"depsLogUsed \u003d\u003d true\" should mean that we used the deps log to get the inputs\n\"depsLogUsed \u003d\u003d false\" should mean that could not use the deps log (e.g. entry is missing)\n\nBut currently the code sets depsLogUsed to `false` if `depsLog.Get` was successful?\n```suggestion\n\t\tdepsLogUsed :\u003d false\n```",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 21
+      },
+      "revId": "883a4a5c557e0bbb4190a8bf43a8eef2ae077158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32c2ce9_e554f0ae",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-21T04:46:59Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tdepsLogUsed \u003d true\n```",
+      "range": {
+        "startLine": 329,
+        "startChar": 18,
+        "endLine": 329,
+        "endChar": 23
+      },
+      "revId": "883a4a5c557e0bbb4190a8bf43a8eef2ae077158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
