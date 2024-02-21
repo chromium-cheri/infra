@@ -14,7 +14,31 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
-func TestMetrics(t *testing.T) {
+// RunMetricsTest runs metrics unit tests.
+//
+// This is called from different code paths depending on build configuration.
+// In particular, we want to test all build configurations the main sysmon
+// binary can be built with, which are (see cmd/sysmon/cgo_check.go):
+//  1. `darwin && cgo`.
+//  2. `!darwin && cgo`.
+//  3. `!darwin && !cgo`.
+//
+// Configuration `darwin && !cgo` is **not supported** by sysmon. The binary
+// will fail to compile. But for convenience of running "go test ./..." we
+// just skip all tests in this case.
+//
+// We assume tests are called twice like this:
+//
+//	CGO_ENABLED=0 go test ./...
+//	CGO_ENABLED=1 go test  -run=TestCGo.* ./...
+//
+// This allowed to put tests that vitally depend on cgo into TestCGoXXX
+// functions. These functions should do `t.Skip` if they detect they are
+// called without cgo.
+//
+// It is up to the caller to decide if they want to support cgo on a particular
+// platform. If they don't want cgo, they can skip CGO_ENABLED=1 test pass.
+func RunMetricsTest(t *testing.T) {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
 
@@ -126,4 +150,29 @@ func TestMetrics(t *testing.T) {
 		So(osVersion.Get(c, ""), ShouldNotEqual, "")
 		So(osArch.Get(c), ShouldNotEqual, "")
 	})
+}
+
+// TestMetrics tests all metrics supported by the platform.
+//
+// Tests that require CGo are skipped. On CI builders they will be ran through
+// TestCGoMetrics in a separate pass.
+func TestMetrics(t *testing.T) {
+	if runtime.GOOS == "darwin" && !cgoEnabled {
+		t.Skip("CGO_ENABLED=1 is required on Darwin")
+	} else {
+		RunMetricsTest(t)
+	}
+}
+
+// TestCGoMetrics tests metrics that depend on CGo.
+//
+// Due to how CI builders run tests, this test is actually called twice:
+// 1. Once with CGO_ENABLED=0. The test should do nothing.
+// 2. The second time with CGO_ENABLED=1. The test should actually run now.
+func TestCGoMetrics(t *testing.T) {
+	if !cgoEnabled {
+		t.Skip("CGO_ENABLED is 0")
+	} else {
+		RunMetricsTest(t)
+	}
 }
