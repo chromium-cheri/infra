@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73381e72_ad023147",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-02-21T18:45:35Z",
+      "side": 1,
+      "message": "qq, why is this are set only for first suite, \n\nNot sure if this make sense, just to be on safe.\nif (len(tp.Cft.Suite) \u003e 0 \u0026\u0026 c.TestArgs !\u003d \"\") {\n...",
+      "parentUuid": "02c8f94e_f501c616",
+      "range": {
+        "startLine": 133,
+        "startChar": 19,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "5a318464c97d8faba9cde4dd5131670ca1a669ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d47ca56_d3d5086d",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "my understanding was that cpcon publish was desired for all satlab users - if that\u0027s incorrect I\u0027m happy to plumb it through elsewhere.",
       "parentUuid": "7d47ca56_d3d5086d",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "5a318464c97d8faba9cde4dd5131670ca1a669ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fb4c2a_5baf622e",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-02-21T18:45:35Z",
+      "side": 1,
+      "message": "IMO, since this is a common code executed for other workflows, I believe any functionality dependent flags should be set outside of this.",
+      "parentUuid": "8ce320f6_46e040cd",
       "range": {
         "startLine": 150,
         "startChar": 3,
