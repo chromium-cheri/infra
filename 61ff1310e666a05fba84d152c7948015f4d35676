@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a12624_77cd8b2e",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T06:38:47Z",
+      "side": 1,
+      "message": "fs.ErrExist ?",
+      "revId": "61ff1310e666a05fba84d152c7948015f4d35676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
