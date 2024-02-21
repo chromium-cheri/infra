@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7f7e20_54c3f3b8",
+        "filename": "go/src/infra/build/siso/reapi/proto/rbe_auxiliary_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-21T05:51:09Z",
+      "side": 1,
+      "message": "I see other proto is also copied.\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:infra/proto_branched/src/chromiumos/ge_config.proto;l\u003d14;drc\u003d83f924b71f4c9576f23a8a886cf7cca7b0eb53d6\n\nShould the original proto location be commented?",
+      "parentUuid": "402182f5_87a9b72a",
+      "revId": "863a4ce6ed2eed2964fb421a56d566e7e4275bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1581b82_a47450d4",
         "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
         "patchSetId": 2
