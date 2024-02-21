@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f4379_993d0046",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-21T00:37:10Z",
+      "side": 1,
+      "message": "I\u0027m confused about how this changes anything. Does the value of cipd.Name change after this point?",
+      "revId": "1f5c22a992015a69fe334cd5f78752e1f09975f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
