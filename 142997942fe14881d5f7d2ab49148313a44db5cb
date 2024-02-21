@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "533103fa_1e1ac8ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-21T08:17:25Z",
+      "side": 1,
+      "message": "absolute?",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "142997942fe14881d5f7d2ab49148313a44db5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4d325ee_525f3af0",
         "filename": "go/src/infra/build/siso/scandeps/scan.go",
         "patchSetId": 2
