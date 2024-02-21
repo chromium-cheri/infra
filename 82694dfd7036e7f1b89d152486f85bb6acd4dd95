@@ -51,6 +51,24 @@
       "message": "Also if gopsutil is the only culprit, maybe it is easier to just use something else on OSX to get system metrics (e.g. calling some subprocess or whatever). If necessary stuff exists in a dynamic library, there\u0027s an assortment of hacks to load them without cgo (e.g. https://github.com/ebitengine/purego, nothing official though).",
       "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f5c8f8_ed74c322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-21T02:31:05Z",
+      "side": 1,
+      "message": "The relevant code is https://github.com/shirou/gopsutil/blob/master/cpu/cpu_darwin_cgo.go\n\ntl;dr: call host_processor_info() and host_statistics()",
+      "parentUuid": "b8337fbf_9890d01d",
+      "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
