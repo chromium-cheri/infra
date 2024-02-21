@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "226b218b_f15ba8d2",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T04:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8409078_31a85bcc",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 21
+      },
+      "revId": "883a4a5c557e0bbb4190a8bf43a8eef2ae077158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b32c2ce9_e554f0ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-21T04:46:59Z",
       "side": 1,
       "message": "```suggestion\n\t\t\t\tdepsLogUsed \u003d true\n```",
+      "range": {
+        "startLine": 329,
+        "startChar": 18,
+        "endLine": 329,
+        "endChar": 23
+      },
+      "revId": "883a4a5c557e0bbb4190a8bf43a8eef2ae077158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "333e7c35_b4a61708",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T04:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32c2ce9_e554f0ae",
       "range": {
         "startLine": 329,
         "startChar": 18,
