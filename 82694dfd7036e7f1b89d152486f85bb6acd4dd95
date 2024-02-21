@@ -16,6 +16,24 @@
       "message": "I\u0027m not totally convinced this is the best approach, but wanted to put it out for discussion.\n\nBasically, if we go the route of running a second test step that has cgo disabled, we\u0027ll want something like this in order to exclude these sources from that step. I don\u0027t believe \"go test\" has a mechanism to filter out specific directories.\n\nThe only other alternative I see (to get CGO_ENABLED\u003d0 test coverage) is a much bigger change where we\u0027d locate all go packages up-front, decide which ones should use cgo, and list them explicitly on the command line.\n\nWDYT?",
       "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b989d3bc_b8dccbf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T02:08:26Z",
+      "side": 1,
+      "message": "TL;DR\n\n1. Make tester recipe run \n```\nCGO_ENABLED\u003d0 go test ./...\nCGO_ENABLED\u003d1 go test ./... -run\u003dCGo.*\n```\n\n2. Add `main_darwin_test.go` with \n\n```\npackage main\n\n// Sysmon needs cgo on OSX to function properly.\n//\n// This appears to add \"cgo\" build requirement. Can also add\n// it directly as an alternative.\nimport \"C\"\n\nimport (\n  ...\n)\n\nfunc TestCgoDarwin(t *testing.T) {\n  // Either copy-paste the non-cgo test or just call it directly.\n}\n```\n\n(I haven\u0027t verified this is all possible, but looks plausible).\n\n----------\n\nHm, this is weird. What happens when trying to directly \"go build ...\" or \"go install ...\" such binary without cgo?\n\nHow about `main_darwin.go` (or `main_test_darwin.go` or `main_darwin_test.go`, forgot the order of magic suffixes) file with just \n\n```\npackage main\n\n// sysmon needs cgo on OSX to function properly.\nimport \"C\"\n```\n\nThen when building without cgo on OSX it should fail ~\u003d cleanly.\n\nThough based on my experiments, it probably works the same way internally (I see \"build constraints exclude all Go files\" when trying to build such binary under CGO_ENABLED\u003d0)...\n\nEither way, it seems \"CGO_ENABLED\u003d0 go test ./...\" already silently skips files that `import \"C\"`. So marking all sysmon darwin files (or at least tests) with `import \"C\"` will skip these tests with CGO_ENABLED\u003d0. \n\nFor CGO_ENABLED\u003d1 case maybe we can adopt a convention to name individual test cases as `TestCGoXXX` and then run this as `go test ./... -run\u003dTestCGo.*` (or something like that, I\u0027m 90% sure it is possible)?\n\nThis is super hacky, but at least all \"annotations\" will be in the sysmon code in a single place and not in some random config file or the recipe.",
+      "parentUuid": "a24c66a3_c214169d",
+      "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
