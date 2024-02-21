@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ac4cfb1_1a8a09b8",
+        "filename": "go/src/infra/build/siso/reapi/proto/rbe_auxiliary_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-02-21T08:35:57Z",
+      "side": 1,
+      "message": "I think this is fine. A protobuf is just an interface description, and I don\u0027t see anything that shouldn\u0027t be published in this file.\n\n+1 to adding a link to the original location of this file though, otherwise we will definitely forget where it came from and not be able to update it.\n\nThe original code is first-party, 100% Google owned code, so we can decide to open-source it like this. It would be more difficult if the original file had third-party contributions.\n\nRegarding the copyright header, our OSS patching guidelines say: \"Googlers should add Google\u0027s copyright notice (or a \"The Project Authors\" style copyright notice) to new files being added to the library if permitted by the project maintainers.\"",
+      "parentUuid": "9edec8b2_f21f0b42",
+      "revId": "863a4ce6ed2eed2964fb421a56d566e7e4275bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1581b82_a47450d4",
         "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
         "patchSetId": 2
