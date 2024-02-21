@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "919456c3_0d1c83c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-21T04:44:44Z",
+      "side": 1,
+      "message": "does it fix http://b/323454226 kajiya: failed store blob in CAS: Access is denied on Windows ?",
+      "revId": "a3ea9ada95493e84762ce80c38e6fce9edc3a037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef67d2c_9a796179",
