@@ -34,6 +34,23 @@
       "parentUuid": "a24c66a3_c214169d",
       "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8337fbf_9890d01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-21T02:15:54Z",
+      "side": 1,
+      "message": "Also if gopsutil is the only culprit, maybe it is easier to just use something else on OSX to get system metrics (e.g. calling some subprocess or whatever). If necessary stuff exists in a dynamic library, there\u0027s an assortment of hacks to load them without cgo (e.g. https://github.com/ebitengine/purego, nothing official though).",
+      "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
