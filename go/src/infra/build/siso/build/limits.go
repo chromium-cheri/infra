@@ -59,15 +59,23 @@ var (
 func DefaultLimits(ctx context.Context) Limits {
 	limitOnce.Do(func() {
 		numCPU := runtime.NumCPU()
+		numPhysCPU := numCPU
+		if runtime.GOARCH == "amd64" {
+			// Derive the # of physical cores.
+			numPhysCPU /= 2
+			if numPhysCPU == 0 {
+				numPhysCPU = 1
+			}
+		}
 		defaultLimits = Limits{
-			Step:      stepLimitFactor * numCPU,
-			Preproc:   stepLimitFactor * numCPU,
-			ScanDeps:  scanDepsLimitFactor * numCPU,
+			Step:      stepLimitFactor * numPhysCPU,
+			Preproc:   stepLimitFactor * numPhysCPU,
+			ScanDeps:  scanDepsLimitFactor * numPhysCPU,
 			Local:     numCPU,
 			FastLocal: limitForFastLocal(ctx, numCPU),
-			Remote:    remoteLimitFactor * numCPU,
-			REWrap:    limitForREWrapper(ctx, numCPU),
-			Cache:     stepLimitFactor * numCPU,
+			Remote:    remoteLimitFactor * numPhysCPU,
+			REWrap:    limitForREWrapper(ctx, numPhysCPU),
+			Cache:     stepLimitFactor * numPhysCPU,
 		}
 		// On many cores machine, it would hit default max thread limit = 10000.
 		// Usually, it would require 1/3 of stepLimit threads (cache miss case?).
@@ -173,13 +181,6 @@ func limitForREWrapper(ctx context.Context, numCPU int) int {
 			clog.Warningf(ctx, "wrong $NINJA_CORE_MULTIPLIER=%q; %v", v, err)
 		} else {
 			coreMultiplier = p
-		}
-	}
-	if runtime.GOARCH == "amd64" {
-		// autoninja half num_cores for platform.machine is 'x86_64' or 'AMD64'.
-		numCPU /= 2
-		if numCPU == 0 {
-			numCPU = 1
 		}
 	}
 	limit := numCPU * coreMultiplier
