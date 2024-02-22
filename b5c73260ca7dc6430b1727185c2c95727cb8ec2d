@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70608aca_e82607b5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-22T22:22:30Z",
+      "side": 1,
+      "message": "i think that is repair_failed?",
+      "range": {
+        "startLine": 356,
+        "startChar": 37,
+        "endLine": 356,
+        "endChar": 49
+      },
+      "revId": "b5c73260ca7dc6430b1727185c2c95727cb8ec2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02412d44_8c9b314d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-22T22:22:30Z",
+      "side": 1,
+      "message": "can we revert the condition to pul logic from lines 360-366 with specifying special states. to make logic more readable?",
+      "revId": "b5c73260ca7dc6430b1727185c2c95727cb8ec2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
