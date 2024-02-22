@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5459465_da81d27e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-02-22T00:41:27Z",
+      "side": 1,
+      "message": "I added the setup instructions to the CL after this one. That gives instructions to how to set up a new local DB and run migrations. I will write guidelines for how to develop with this later once the service is ready for contributions.\n\n`env.py` is a file from Alembic. We can update it as needed. I updated it to take care of different env configurations.",
+      "parentUuid": "9358d0d3_842e28bf",
+      "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "263724d1_e84b97e9",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I don\u0027t know, I don\u0027t have much experience with pip pinning myself.",
       "parentUuid": "263724d1_e84b97e9",
+      "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37b092a_04898cd8",
+        "filename": "go/src/infra/device_manager/requirements.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-02-22T00:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "740826ad_f4c2f37e",
       "revId": "50e34e33dcff070ddbf8272de181f70bcfb78254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
