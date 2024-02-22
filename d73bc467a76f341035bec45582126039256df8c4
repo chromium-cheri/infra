@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403be6fd_7b518ef5",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-22T20:36:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666bf9fc_f97119a6",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "d73bc467a76f341035bec45582126039256df8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1effe695_d681c0da",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-22T05:25:43Z",
       "side": 1,
       "message": "I think we want to return error in here if the type is unknown, since all valid indicators should has a type. Also a nit that should we just use StringVar in here and do the conversion/validation in innerRun for the purpose of better readability?",
+      "revId": "d73bc467a76f341035bec45582126039256df8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ea6731_e94978ba",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-22T20:36:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1effe695_d681c0da",
       "revId": "d73bc467a76f341035bec45582126039256df8c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
