@@ -69,6 +69,42 @@
       "parentUuid": "b8337fbf_9890d01d",
       "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b652543_e90a406f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-22T05:26:02Z",
+      "side": 1,
+      "message": "I think this ends up being pretty complicated (unless there is some built-in command-line tool that outputs these stats that I\u0027m unaware of)",
+      "parentUuid": "74f5c8f8_ed74c322",
+      "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ea8385_3c3d5ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-22T05:26:02Z",
+      "side": 1,
+      "message": "Ok, so this is still a little hacky but it implements what we were discussing. Tests that require CGO skip themselves when CGO is disabled, and go/test.py handles re-running them with CGO enabled.\n\nA sub-optimal part of this is that all of stdout is buffered in memory and not proxied to the real stdout until the subprocess terminates. However, there\u0027s not much output currently, so maybe that\u0027s ok.\n\nI also ended up not using json output... while json does give a structured \"skip\" result, the supplied message is unfortunately _not_ in this same event. So, it amounts to more parsing but about the same structure. I\u0027m open to changing this though.",
+      "parentUuid": "b989d3bc_b8dccbf7",
+      "revId": "82694dfd7036e7f1b89d152486f85bb6acd4dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
