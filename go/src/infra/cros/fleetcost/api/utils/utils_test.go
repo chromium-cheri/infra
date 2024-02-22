@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/common/testing/typed"
+	"google.golang.org/genproto/googleapis/type/money"
 
 	fleetcostpb "infra/cros/fleetcost/api"
 )
@@ -60,6 +61,71 @@ func TestToIndicatorType(t *testing.T) {
 
 			got := tt.output
 			want := ToIndicatorType(tt.input)
+			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
+
+// TestToUSD checks converting a command line value to USD.
+func TestToUSD(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name   string
+		input  string
+		output *money.Money
+	}{
+		{
+			name:   "empty",
+			input:  "",
+			output: nil,
+		},
+		{
+			name:  "one dollar",
+			input: "1",
+			output: &money.Money{
+				CurrencyCode: "USD",
+				Units:        1,
+			},
+		},
+		{
+			name:  "$1.2 as decimal",
+			input: "1.2",
+			output: &money.Money{
+				CurrencyCode: "USD",
+				Units:        1,
+				Nanos:        20 * (10 * 1000 * 1000),
+			},
+		},
+		{
+			name:  "$1.20 as decimal",
+			input: "1.20",
+			output: &money.Money{
+				CurrencyCode: "USD",
+				Units:        1,
+				Nanos:        20 * (10 * 1000 * 1000),
+			},
+		},
+		{
+			name:  "$1.02 as decimal",
+			input: "1.02",
+			output: &money.Money{
+				CurrencyCode: "USD",
+				Units:        1,
+				Nanos:        2 * (10 * 1000 * 1000),
+			},
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			got := tt.output
+			want := ToUSD(tt.input)
 			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
