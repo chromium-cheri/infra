@@ -16,6 +16,24 @@
       "message": "what is expectation for input? that is not clear from test and description of the method",
       "revId": "a8a3e23f252f0277e296eec16ef8a1cb27079b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaf29b0_5f098723",
+        "filename": "go/src/infra/cros/fleetcost/api/utils/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-22T20:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd571ada_b90dd4ec",
+      "revId": "a8a3e23f252f0277e296eec16ef8a1cb27079b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
