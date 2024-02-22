@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e12bae_98211bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-02-22T19:15:10Z",
+      "side": 1,
+      "message": "leds:\nhttps://chromeos-swarming.appspot.com/task?id\u003d67ea273f6554da10 (without smart grouping)\nvs\nhttps://chromeos-swarming.appspot.com/task?id\u003d67eb0c08cee30510\n(with smart grouping)\n\nResults:\n- 21 requests\nvs\n9 requests\nSo should save a ton of run time in ctpv2\n\n- checked that the end test_runner builds are the same (checked for cq_minimal)\n- bvt_tast_cq is repeated coz one has shard defined where other doesn\u0027t",
+      "revId": "ff5306b1391765abda44999b847ebccc24e718b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
