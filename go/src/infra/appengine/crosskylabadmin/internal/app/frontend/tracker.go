@@ -341,11 +341,19 @@ func identifyLabstationsForRepair(ctx context.Context, bots []*swarmingv2.BotInf
 	botIDs := make([]string, 0, len(bots))
 	for _, b := range bots {
 		dims := util.DimensionsMapV2(b.GetDimensions())
-		os, err := util.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
-		if err != nil {
+		os, osErr := util.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
+		state, stateErr := util.ExtractSingleValuedDimension(dims, clients.DutStateDimensionKey)
+		switch {
+		case osErr != nil:
 			logging.Warningf(ctx, "failed to obtain os type for bot %q", b.BotId)
 			continue
-		} else if os != "OS_TYPE_LABSTATION" {
+		case stateErr != nil:
+			logging.Warningf(ctx, "failed to obtain os type for bot %q", b.BotId)
+			continue
+		case os != "OS_TYPE_LABSTATION":
+			continue
+		// See b:304808268 for more details.
+		case state != "ready" && state != "needs_repair":
 			continue
 		}
 
