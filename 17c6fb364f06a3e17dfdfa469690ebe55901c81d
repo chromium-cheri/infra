@@ -16,6 +16,24 @@
       "message": "Actually can there be multiple tags (and consequentially values) for this and is the first one the only significant value needed?",
       "revId": "17c6fb364f06a3e17dfdfa469690ebe55901c81d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf2ee4b_a874c79d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-02-22T03:11:59Z",
+      "side": 1,
+      "message": "I\u0027ve never seen multiple tags for `label-wifi_router_models` within a single swarming task. Additionally, we\u0027ve never seen any complaints from users for the existing test results uploaded from test_runner which is only fetching 1 tag per label. Thus, I think it\u0027s safe to use `getSingleTagValue` here.",
+      "parentUuid": "1d012770_65366dbf",
+      "revId": "17c6fb364f06a3e17dfdfa469690ebe55901c81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
