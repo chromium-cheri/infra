@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd571ada_b90dd4ec",
+        "filename": "go/src/infra/cros/fleetcost/api/utils/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-22T20:51:22Z",
+      "side": 1,
+      "message": "what is expectation for input? that is not clear from test and description of the method",
+      "revId": "a8a3e23f252f0277e296eec16ef8a1cb27079b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
