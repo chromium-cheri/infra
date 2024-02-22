@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1910e4b6_0ea3076c",
+        "filename": "go/src/infra/build/siso/reapi/proto/rbe_auxiliary_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-22T01:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac4cfb1_1a8a09b8",
+      "revId": "863a4ce6ed2eed2964fb421a56d566e7e4275bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1581b82_a47450d4",
@@ -85,6 +103,30 @@
       "writtenOn": "2024-02-21T05:47:25Z",
       "side": 1,
       "message": "Let\u0027s make it verbose.\n\n```suggestion\n\t\t\tfmt.Printf(\" auxiliary metadata: %s\\n\", rbeAux)\n```",
+      "range": {
+        "startLine": 361,
+        "startChar": 16,
+        "endLine": 361,
+        "endChar": 19
+      },
+      "revId": "863a4ce6ed2eed2964fb421a56d566e7e4275bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac42c401_f4f6e153",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-22T01:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1581b82_a47450d4",
       "range": {
         "startLine": 361,
         "startChar": 16,
