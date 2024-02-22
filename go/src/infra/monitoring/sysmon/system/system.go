@@ -184,7 +184,7 @@ func init() {
 	netDropDown.SetFixedResetTime(bootTime)
 
 	cpuTimes, err := cpu.Times(false)
-	if err != nil {
+	if err != nil && runCgoTests {
 		panic(fmt.Sprintf("Failed to get initial CPU times: %s", err))
 	}
 	lastCPUTimes = cpuTimes[0]
@@ -226,6 +226,10 @@ func Register() {
 }
 
 func updateCPUMetrics(c context.Context) error {
+	if !runCgoTests {
+		panic("CGO_ENABLED=1 is required for sysmon on Mac")
+	}
+
 	cpuCounts, err := cpu.Counts(true)
 	if err != nil {
 		return err
