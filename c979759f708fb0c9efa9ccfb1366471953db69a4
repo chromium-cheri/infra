@@ -38,6 +38,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40fd32b0_75676c44",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-02-23T01:57:29Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/localtlw` to fix this.\n\nPlease fix.",
+      "parentUuid": "bd04a160_dee62dad",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03f4e699_b46b50d1",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
         "patchSetId": 1
@@ -49,6 +73,23 @@
       "writtenOn": "2024-02-23T00:13:06Z",
       "side": 1,
       "message": "Don\u0027t need the parenthesis if it\u0027s only one.",
+      "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee2e221_5e475ed8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-02-23T01:57:29Z",
+      "side": 1,
+      "message": "Should we do some kind of logging here if we\u0027re triggered rate limiting for the benefit of make debugging easier? E.g.\n```\nif c.limiter !\u003d nil \u0026\u0026 !c.limiter.Allow() {\n    logging here....\n    if err :\u003d c.limiter.Wait(ctx); err !\u003d nil {\n        return nil, err\n    }\n}\n```",
       "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
