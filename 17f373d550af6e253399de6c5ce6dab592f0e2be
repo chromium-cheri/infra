@@ -16,6 +16,23 @@
       "message": "Manually tested using fake_bbagent.sh",
       "revId": "17f373d550af6e253399de6c5ce6dab592f0e2be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feaacd5c_6cf244e6",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-23T05:37:44Z",
+      "side": 1,
+      "message": "So if I understand correctly:\n\n* app.Input contains the default values, initialized at line 35\n* build.Main will now parse the input properties into the empty Input message you are passing as its first argument\n* Now we will merge that into the default values, so that any provided values will overwrite the defaults.\n\nIf that\u0027s all right, LGTM",
+      "revId": "17f373d550af6e253399de6c5ce6dab592f0e2be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
