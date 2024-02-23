@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31dfaf83_b02e5782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-02-23T00:13:06Z",
+      "side": 1,
+      "message": "LGTM as long as we do not affect production PARIS. Low cost to test out.",
+      "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f4e699_b46b50d1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-02-23T00:13:06Z",
+      "side": 1,
+      "message": "Don\u0027t need the parenthesis if it\u0027s only one.",
+      "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
