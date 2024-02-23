@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "61d59b26a0b89e3685c2765921f35429644fb273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872da075_510d04b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-02-23T22:37:55Z",
+      "side": 1,
+      "message": "Hm, it\u0027s complaining about not being able to find 1.5.0a0, probably because it was a pre-release version. Will probably just have to use 1.5.0.",
+      "revId": "61d59b26a0b89e3685c2765921f35429644fb273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
