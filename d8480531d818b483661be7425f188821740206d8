@@ -16,6 +16,63 @@
       "message": "ping of same-day ping",
       "revId": "d8480531d818b483661be7425f188821740206d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe6ada7_184a6a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-23T03:27:13Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "d8480531d818b483661be7425f188821740206d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb108615_2dcb4962",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-23T03:27:13Z",
+      "side": 1,
+      "message": "nit: can we make it a little bit different\n```\nif state \u003d\u003d \"ready\" || state \u003d\u003d \"repair_failed\" {\n\tbotIDs \u003d append(botIDs, id)\n} else {\n       logging.Warningf(ctx, \"state %q for bot %q is not elegible for manual repair\", state, b.BotId)\n}\n```",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 29
+      },
+      "revId": "d8480531d818b483661be7425f188821740206d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616872e1_83abbfbc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-02-23T03:27:13Z",
+      "side": 1,
+      "message": "please add cases to match new state",
+      "revId": "d8480531d818b483661be7425f188821740206d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
