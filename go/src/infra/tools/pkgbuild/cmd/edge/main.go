@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/luciexe/build"
+	"google.golang.org/protobuf/proto"
 
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
@@ -39,7 +40,9 @@ func main() {
 	}
 
 	if os.Getenv(envEnableLuciexe) != "" {
-		build.Main(app.Input, nil, nil, func(ctx context.Context, userArgs []string, state *build.State) error {
+		var input Input
+		build.Main(&input, nil, nil, func(ctx context.Context, userArgs []string, state *build.State) error {
+			proto.Merge(app.Input, &input) // Merge with default values
 			return Main(ctx, app, userArgs)
 		})
 	} else {
