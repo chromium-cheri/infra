@@ -57,7 +57,7 @@ const fileBugLink = (tree: TreeJson, alerts: AlertJson[]): string => {
     const description = bugComment(tree, alerts);
     const summary = bugSummary(tree, alerts);
     if (tree.hotlist_id) {
-        return `https://b.corp.google.com/issues/new?title=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&hotlistIds=${encodeURIComponent(tree.hotlist_id)}`;
+        return `https://issuetracker.google.com/issues/new?title=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&hotlistIds=${encodeURIComponent(tree.hotlist_id)}`;
     }
     const projectId = monorailProjectId(tree);
     const labels = bugLabels(tree, alerts);
