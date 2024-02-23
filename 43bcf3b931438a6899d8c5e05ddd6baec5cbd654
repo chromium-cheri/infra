@@ -22,6 +22,30 @@
       },
       "revId": "43bcf3b931438a6899d8c5e05ddd6baec5cbd654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0b5e6e_07fe39b0",
+        "filename": "go/test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-23T01:42:23Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "e77670d6_a787a25a",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "43bcf3b931438a6899d8c5e05ddd6baec5cbd654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
