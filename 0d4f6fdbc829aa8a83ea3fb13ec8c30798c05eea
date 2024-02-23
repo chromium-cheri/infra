@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a20acaa_57fe21ac",
+        "filename": "go/src/infra/monitoring/sysmon/system/system_cgo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-23T00:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35634c88_d6562308",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "0d4f6fdbc829aa8a83ea3fb13ec8c30798c05eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3521feee_62d2db68",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-22T23:17:01Z",
       "side": 1,
       "message": "Does it still work when this code path is enabled? Because it is on bots.\n\nI also wonder how ResultDB export deals with two identical test results (one of them will be Skip, another - whatever happend when cgo enabled). Strictly speaking, there\u0027s some ResultDB magic to tell it this is \"a test variant\", but I\u0027m not sure how exactly.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 20
+      },
+      "revId": "0d4f6fdbc829aa8a83ea3fb13ec8c30798c05eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da91caa_79a25968",
+        "filename": "go/test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-02-23T00:47:42Z",
+      "side": 1,
+      "message": "It works in the sense that it still finds the skipped test output. You can see this on the tryjobs for this CL.\n\nThe relevant test is reported with two runs (two variants, I think?): the first skipped, the second passed.",
+      "parentUuid": "3521feee_62d2db68",
       "range": {
         "startLine": 128,
         "startChar": 2,
