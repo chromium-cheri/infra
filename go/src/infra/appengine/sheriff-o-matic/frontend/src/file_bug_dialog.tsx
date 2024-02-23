@@ -57,11 +57,11 @@ const fileBugLink = (tree: TreeJson, alerts: AlertJson[]): string => {
     const description = bugComment(tree, alerts);
     const summary = bugSummary(tree, alerts);
     if (tree.hotlist_id) {
-        return `https://b.corp.google.com/issues/new?title=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&hotlistIds=${encodeURIComponent(tree.hotlist_id)}`;
+        return `https://issues.chromium.org/issues/new?title=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&hotlistIds=${encodeURIComponent(tree.hotlist_id)}`;
     }
     const projectId = monorailProjectId(tree);
     const labels = bugLabels(tree, alerts);
-    return `https://bugs.chromium.org/p/${encodeURIComponent(projectId)}/issues/entry?summary=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&labels=${encodeURIComponent(labels.join(','))}`;
+    return `https://issues.chromium.org/p/${encodeURIComponent(projectId)}/issues/entry?summary=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&labels=${encodeURIComponent(labels.join(','))}`;
 }
 
 const bugSummary = (tree: TreeJson, alerts: AlertJson[]): string => {
