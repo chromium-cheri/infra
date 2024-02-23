@@ -170,6 +170,24 @@
       "parentUuid": "d14ba6b1_446e8c7c",
       "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82472de_c2df6328",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-02-23T18:16:14Z",
+      "side": 1,
+      "message": "More context on why we need this: debugging auto-repair is very timestamp sensitive.",
+      "parentUuid": "e59dc62b_eb72c432",
+      "revId": "c979759f708fb0c9efa9ccfb1366471953db69a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
