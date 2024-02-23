@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77670d6_a787a25a",
+        "filename": "go/test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-23T00:54:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this guarantees Cgo. IIRC it still will be 0 if there\u0027s no working C compiler. I think we should explicitly set CGO_ENABLED\u003d1 and let it fail to compile if C is missing.",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "43bcf3b931438a6899d8c5e05ddd6baec5cbd654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
