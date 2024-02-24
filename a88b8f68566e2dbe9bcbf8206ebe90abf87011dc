@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac04f5f_8c9b5b9a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000137
+      },
+      "writtenOn": "2024-02-24T01:21:54Z",
+      "side": 1,
+      "message": "@sky@chromium.org, I assume you\u0027re right, but I just want to check if this should instead be: `https://issues.chromium.org/issues/new?`\n\nissues.chromium.org is the non-googler URL, which when I load it redirects to g-issues and shows the standard Chromium new bug template, vs issuetracker which shows to me at least the b.corp issue creation after it redirects.\n\nWDYT?",
+      "revId": "a88b8f68566e2dbe9bcbf8206ebe90abf87011dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf07e20_5e62f466",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000137
+      },
+      "writtenOn": "2024-02-24T01:21:54Z",
+      "side": 1,
+      "message": "I assume this will need to change, too? The earlier link is when there\u0027s a hotlist_id while this is used when no hotlist_id is present.",
+      "revId": "a88b8f68566e2dbe9bcbf8206ebe90abf87011dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
