@@ -104,9 +104,21 @@ echo Using upload prefix: experimental/$CIPD_EMAIL
 rm -rf $WORKDIR/3pp
 
 set -x
-RECIPES_USE_PY3=true $REPO/recipes/recipes.py run --workdir $WORKDIR \
-  3pp \
-  'package_locations=[{"repo": "file://'"$REPO"'", "ref": "HEAD", "subdir": "3pp"}]' \
-  '$recipe_engine/runtime={"is_experimental": true}' \
-  package_prefix=$CIPD_EMAIL \
-  "$@"
+RECIPES_PY="${REPO}/recipes-py" \
+RECIPES_PY_SCRIPT="${REPO}/recipes/recipes.py" \
+RECIPES_USE_PY3=true \
+"${REPO}/../recipes-py/misc/fake_bbagent.sh" <<EOF & tail -F "${REPO}/recipes-py/workdir/logs/stderr"
+{
+  "input": {
+    "properties": {
+      "package_locations": [
+        {"repo": "file://${REPO}", "ref": "HEAD", "subdir": "3pp"}
+      ],
+      "package_prefix": "infra/3pp",
+      "recipe": "3pp",
+      "force_build": true,
+      "use_pkgbuild": false
+    }
+  }
+}
+EOF
