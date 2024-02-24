@@ -132,7 +132,9 @@ func (a *Application) NewBuilder(ctx context.Context) (*PackageBuilder, error) {
 
 	builder := workflow.NewBuilder(plats, a.PackageManager, ap)
 	builder.SetPreExecuteHook(func(ctx context.Context, pkg actions.Package) error {
-		return cipdPackage(pkg).download(ctx, a.CipdService)
+		// Ignore download error as cache miss.
+		_ = cipdPackage(pkg).download(ctx, a.CipdService)
+		return nil
 	})
 	builder.SetExecutor(func(ctx context.Context, cfg *workflow.ExecutionConfig, drv *core.Derivation) error {
 		step, ctx := startStep(ctx, fmt.Sprintf("build %s", drv.Name))
@@ -304,15 +306,21 @@ func (b *PackageBuilder) BuildAll(ctx context.Context, skipUploaded bool) ([]act
 
 	var newPkgs []actions.Package
 	if skipUploaded {
-		// Check if package has been built and available in cipd.
-		for _, pkg := range pkgs {
-			if err := cipdPackage(pkg).check(ctx, b.CipdService); err != nil {
-				if errors.Is(err, errPackgeNotExist) {
-					newPkgs = append(newPkgs, pkg)
-				} else {
-					return nil, err
+		step, ctx := startStep(ctx, "skip uploaded packages")
+		if err := step.With(func() error {
+			// Check if package has been built and available in cipd.
+			for _, pkg := range pkgs {
+				if err := cipdPackage(pkg).check(ctx, b.CipdService); err != nil {
+					if errors.Is(err, errPackgeNotExist) {
+						newPkgs = append(newPkgs, pkg)
+					} else {
+						return err
+					}
 				}
 			}
+			return nil
+		}); err != nil {
+			return nil, err
 		}
 	} else {
 		newPkgs = slices.Clone(pkgs)
@@ -359,7 +367,8 @@ func (s *step) Stdout() io.Writer {
 
 func (s *step) Stderr() io.Writer {
 	if s.b != nil {
-		return s.b.Log("stderr")
+		// Merge stderr to stdout.
+		return s.b.Log("stdout")
 	}
 	return io.Discard
 }

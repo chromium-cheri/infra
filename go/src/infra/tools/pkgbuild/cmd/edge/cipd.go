@@ -115,6 +115,7 @@ func (pkg cipdPackage) download(ctx context.Context, cipdService string) error {
 			return cmd.Run()
 		}); err != nil {
 			logging.Infof(ctx, "failed to download package from cipd (possible cache miss): %s", err)
+			return err
 		}
 
 		return nil
