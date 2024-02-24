@@ -33,6 +33,24 @@
       "message": "So if I understand correctly:\n\n* app.Input contains the default values, initialized at line 35\n* build.Main will now parse the input properties into the empty Input message you are passing as its first argument\n* Now we will merge that into the default values, so that any provided values will overwrite the defaults.\n\nIf that\u0027s all right, LGTM",
       "revId": "17f373d550af6e253399de6c5ce6dab592f0e2be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c05300b_82926e91",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-02-24T14:29:53Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what we are trying to achieve.",
+      "parentUuid": "feaacd5c_6cf244e6",
+      "revId": "17f373d550af6e253399de6c5ce6dab592f0e2be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
