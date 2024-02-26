@@ -16,6 +16,23 @@
       "message": "As mentioned in the meeting earlier, with the submittal of this CL we will have a properly functioning config -\u003e ctp request translation layer.",
       "revId": "7d71c59212effaeaab5528ecccf8ae0431df44ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12021380_8a7a01b6",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/configparser/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-02-26T18:32:23Z",
+      "side": 1,
+      "message": "Nit: Add how modelsListOnly modifies the rule.",
+      "revId": "7d71c59212effaeaab5528ecccf8ae0431df44ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
