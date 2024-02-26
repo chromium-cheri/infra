@@ -22,6 +22,30 @@
       },
       "revId": "a46e018fd08ba55aa98e4c566d82f8aaeb22ae7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd7e775_b149e21f",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-26T08:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eec0e33_428c0b72",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "a46e018fd08ba55aa98e4c566d82f8aaeb22ae7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
