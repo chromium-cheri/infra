@@ -45,24 +45,23 @@ To recall action identified by <digest> in <dir>.
 
  $ siso recall -project <project> -reapi_instance <instance> \
 	    <dir> <digest>
+ $ cd <dir>
 
 In <dir>, you'll get "action.txt", "command.txt" and "root/".
 
 You may modify *.txt or files in root/.
-From in the <dir>,
+
  - To issue remote exec call to run the command.
 
- $ siso recall -project <project> -reapi_instance <instance> \
-	    <dir>
+ $ siso recall -project <project> -reapi_instance <instance>
 
  - To re-run the command on a remote worker without fetching cache.
 
- $ siso recall -project <project> -reapi_instance <instance> -re_cache_enable_read=false \
-	    <dir>
+ $ siso recall -project <project> -reapi_instance <instance> -re_cache_enable_read=false
 
  - To use local docker to run the command.
 
- $ siso recall [-local] <dir>
+ $ siso recall [-local]
 `
 
 // Cmd returns the Command for the `recall` subcommand provided by this package.
