@@ -7,6 +7,7 @@ package controller
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"net"
 	"strconv"
 
@@ -39,6 +40,25 @@ func GetDevice(ctx context.Context, db *sql.DB, deviceName string) (*api.Device,
 	return deviceProto, nil
 }
 
+// UpdateDeviceState updates a Device's state from the database in a transaction.
+func UpdateDeviceState(ctx context.Context, tx *sql.Tx, deviceName, deviceState string) error {
+	err := model.UpdateDeviceState(ctx, tx, deviceName, deviceState)
+	if err != nil {
+		logging.Errorf(ctx, "UpdateDeviceState: failed to update state of Device %s: %s", deviceName, err)
+		return err
+	}
+	logging.Debugf(ctx, "UpdateDeviceState: updated Device %s state successfully", deviceName)
+
+	// Send PubSub event
+
+	return nil
+}
+
+// IsDeviceAvailable checks if a device state is available.
+func IsDeviceAvailable(ctx context.Context, state api.DeviceState) bool {
+	return state == api.DeviceState_DEVICE_STATE_AVAILABLE
+}
+
 // convertDeviceAddressToApiFormat takes a net address string and converts it.
 //
 // The format is defined by the DeviceAddress proto. It does a basic split of
@@ -58,6 +78,14 @@ func convertDeviceAddressToApiFormat(ctx context.Context, addr string) (*api.Dev
 		Host: host,
 		Port: int32(port),
 	}, nil
+}
+
+// convertAPIDeviceAddressToDBFormat takes a DeviceAddress and converts it to string.
+//
+// The format is defined by the DeviceAddress proto. It does a basic join of
+// Host and Port using the net package. This package supports IPv4 and IPv6.
+func convertAPIDeviceAddressToDBFormat(ctx context.Context, addr *api.DeviceAddress) string {
+	return net.JoinHostPort(addr.GetHost(), fmt.Sprint(addr.GetPort()))
 }
 
 // convertDeviceTypeToApiFormat takes a string and converts it to DeviceType.
