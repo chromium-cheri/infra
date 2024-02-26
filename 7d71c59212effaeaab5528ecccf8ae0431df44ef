@@ -33,6 +33,24 @@
       "message": "Nit: Add how modelsListOnly modifies the rule.",
       "revId": "7d71c59212effaeaab5528ecccf8ae0431df44ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771547c2_91ee7cf0",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/configparser/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-02-26T18:49:37Z",
+      "side": 1,
+      "message": "updated the text and name to represent the logic taking place here.",
+      "parentUuid": "12021380_8a7a01b6",
+      "revId": "7d71c59212effaeaab5528ecccf8ae0431df44ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
