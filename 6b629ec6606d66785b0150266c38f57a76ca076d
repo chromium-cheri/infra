@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8104fe86_58e5ff7b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-02-26T22:37:31Z",
+      "side": 1,
+      "message": "nit: Getify",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 31
+      },
+      "revId": "6b629ec6606d66785b0150266c38f57a76ca076d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
