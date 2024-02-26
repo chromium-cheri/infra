@@ -95,50 +95,8 @@ type Client struct {
 	m *iometrics.IOMetrics
 }
 
-// New creates new remote exec API client.
-func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
-	if opt.Address == "" {
-		return nil, errors.New("no reapi address")
-	}
-	if opt.Instance == "" {
-		return nil, errors.New("no reapi instance")
-	}
-	clog.Infof(ctx, "address: %q instance: %q", opt.Address, opt.Instance)
-
-	// TODO(b/273639326): handle auth failures gracefully.
-
-	// github.com/bazelbuild/remote-apis-sdks/go/pkg/balancer
-	// We use this primarily to create new sub-connections when we reach
-	// maximum number of streams (100 for GFE) on a given connection.
-	// Refer to https://github.com/grpc/grpc/issues/21386 for status on the long-term fix
-	// for this issue.
-	apiConfig := &configpb.ApiConfig{
-		ChannelPool: &configpb.ChannelPoolConfig{
-			MaxSize:                          25,
-			MaxConcurrentStreamsLowWatermark: 75,
-		},
-		Method: []*configpb.MethodConfig{
-			{
-				Name: []string{".*"},
-				Affinity: &configpb.AffinityConfig{
-					Command:     configpb.AffinityConfig_BIND,
-					AffinityKey: "bind-affinity",
-				},
-			},
-		},
-	}
-	grpcInt := balancer.NewGCPInterceptor(apiConfig)
-
-	// https://github.com/grpc/grpc/blob/c16338581dba2b054bf52484266b79e6934bbc1c/doc/service_config.md
-	// https://github.com/grpc/proposal/blob/9f993b522267ed297fe54c9ee32cfc13699166c7/A6-client-retries.md
-	// timeout=300s may cause deadline exceeded to fetch large *.so file?
-	dopts := append(cred.GRPCDialOptions(),
-		grpc.WithUnaryInterceptor(grpcInt.GCPUnaryClientInterceptor),
-		grpc.WithStreamInterceptor(grpcInt.GCPStreamClientInterceptor),
-		grpc.WithKeepaliveParams(opt.KeepAliveParams),
-		grpc.WithDisableServiceConfig(),
-		// no retry for ActionCache
-		grpc.WithDefaultServiceConfig(fmt.Sprintf(`
+// serviceConfig is gRPC service config for RE API.
+var serviceConfig = fmt.Sprintf(`
 {
 	"loadBalancingConfig": [{%q:{}}],
 	"methodConfig": [
@@ -177,8 +135,58 @@ func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
 		}
 	  }
 	]
-}`, balancer.Name)))
+}`, balancer.Name)
 
+func dialOptions(keepAliveParams keepalive.ClientParameters) []grpc.DialOption {
+	// TODO(b/273639326): handle auth failures gracefully.
+
+	// github.com/bazelbuild/remote-apis-sdks/go/pkg/balancer
+	// We use this primarily to create new sub-connections when we reach
+	// maximum number of streams (100 for GFE) on a given connection.
+	// Refer to https://github.com/grpc/grpc/issues/21386 for status on the long-term fix
+	// for this issue.
+	apiConfig := &configpb.ApiConfig{
+		ChannelPool: &configpb.ChannelPoolConfig{
+			MaxSize:                          25,
+			MaxConcurrentStreamsLowWatermark: 75,
+		},
+		Method: []*configpb.MethodConfig{
+			{
+				Name: []string{".*"},
+				Affinity: &configpb.AffinityConfig{
+					Command:     configpb.AffinityConfig_BIND,
+					AffinityKey: "bind-affinity",
+				},
+			},
+		},
+	}
+	grpcInt := balancer.NewGCPInterceptor(apiConfig)
+
+	// https://github.com/grpc/grpc/blob/c16338581dba2b054bf52484266b79e6934bbc1c/doc/service_config.md
+	// https://github.com/grpc/proposal/blob/9f993b522267ed297fe54c9ee32cfc13699166c7/A6-client-retries.md
+	// timeout=300s may cause deadline exceeded to fetch large *.so file?
+	dopts := append([]grpc.DialOption(nil),
+		grpc.WithUnaryInterceptor(grpcInt.GCPUnaryClientInterceptor),
+		grpc.WithStreamInterceptor(grpcInt.GCPStreamClientInterceptor),
+		grpc.WithKeepaliveParams(keepAliveParams),
+		grpc.WithDisableServiceConfig(),
+		// no retry for ActionCache
+		// grpc.WithDefaultServiceConfig(serviceConfig),
+	)
+	return dopts
+}
+
+// New creates new remote exec API client.
+func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
+	if opt.Address == "" {
+		return nil, errors.New("no reapi address")
+	}
+	if opt.Instance == "" {
+		return nil, errors.New("no reapi instance")
+	}
+	clog.Infof(ctx, "address: %q instance: %q", opt.Address, opt.Instance)
+
+	dopts := append(cred.GRPCDialOptions(), dialOptions(opt.KeepAliveParams)...)
 	conn, err := grpc.DialContext(ctx, opt.Address, dopts...)
 	if err != nil {
 		return nil, fmt.Errorf("failed to dial %s: %w", opt.Address, err)
