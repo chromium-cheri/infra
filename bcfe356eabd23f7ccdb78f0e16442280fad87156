@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c010c24_41e0ea2f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-02-26T19:05:04Z",
+      "side": 1,
+      "message": "Escaping characters is hard. This is not how you do apparently.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "bcfe356eabd23f7ccdb78f0e16442280fad87156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
