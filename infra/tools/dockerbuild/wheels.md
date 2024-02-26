@@ -9422,14 +9422,14 @@ wheel: <
 
 * *universal*
 
-## **tempora**
+## **tenacity-py3**
 
-### 1.11
+### 8.2.3
 
 ```protobuf
 wheel: <
-  name: "infra/python/wheels/tempora-py2_py3"
-  version: "version:1.11"
+  name: "infra/python/wheels/tenacity-py3"
+  version: "version:8.2.3"
 >
 ```
 
