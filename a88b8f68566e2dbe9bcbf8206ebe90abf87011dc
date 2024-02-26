@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cbf10b8_4550a615",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1185239
+      },
+      "writtenOn": "2024-02-26T16:04:51Z",
+      "side": 1,
+      "message": "issuetracker.google.com will redirect correctly to b/ for Googler accounts, while issues.chromium.org would redirect to g-issue.chromium.org which will restrict issue creation to just that tracker.",
+      "parentUuid": "1b6249df_1647e4f4",
+      "revId": "a88b8f68566e2dbe9bcbf8206ebe90abf87011dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf07e20_5e62f466",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
         "patchSetId": 2
