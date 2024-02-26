@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eec0e33_428c0b72",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-02-26T08:50:23Z",
+      "side": 1,
+      "message": "Seems not great to make \u003cdir\u003e undocumented here, add a note that \u003cdir\u003e can be passed?\n\nMaybe better is instead write above that if \u003cdigest\u003e is not included then it will exec from \u003cdir\u003e or the current dir if \u003cdir\u003e not provided?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "a46e018fd08ba55aa98e4c566d82f8aaeb22ae7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
