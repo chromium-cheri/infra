@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e823e94f_e98fc6b1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2024-02-26T16:49:06Z",
+      "side": 1,
+      "message": "As this link is intended for chromium issue creations, I believe we want issues.chromium.org.",
+      "parentUuid": "4cbf10b8_4550a615",
+      "revId": "a88b8f68566e2dbe9bcbf8206ebe90abf87011dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf07e20_5e62f466",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
         "patchSetId": 2
@@ -84,6 +102,24 @@
       "writtenOn": "2024-02-24T01:21:54Z",
       "side": 1,
       "message": "I assume this will need to change, too? The earlier link is when there\u0027s a hotlist_id while this is used when no hotlist_id is present.",
+      "revId": "a88b8f68566e2dbe9bcbf8206ebe90abf87011dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440b1e47_0931b265",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2024-02-26T16:49:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf07e20_5e62f466",
       "revId": "a88b8f68566e2dbe9bcbf8206ebe90abf87011dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
