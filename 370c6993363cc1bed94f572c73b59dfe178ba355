@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30a78892_3752f3bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-26T02:50:32Z",
+      "side": 1,
+      "message": "https://github.com/grpc/grpc/blob/master/doc/service_config.md\nmight be more proper reference?",
+      "revId": "370c6993363cc1bed94f572c73b59dfe178ba355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4946f782_fe8600fb",
         "filename": "go/src/infra/build/siso/reapi/reapi_test.go",
         "patchSetId": 5
