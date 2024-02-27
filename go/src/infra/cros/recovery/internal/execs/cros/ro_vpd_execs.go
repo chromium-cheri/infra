@@ -220,20 +220,30 @@ func updateROVPDToInvExec(ctx context.Context, info *execs.ExecInfo) error {
 	if info.GetChromeos().GetRoVpdMap() == nil {
 		info.GetChromeos().RoVpdMap = make(map[string]string)
 	}
+	argsMap := info.GetActionArgs(ctx)
+	allowOveride := argsMap.AsBool(ctx, "allowOveride", true)
 	for _, key := range roVPDKeys {
 		value, err := vpd.ReadRO(ctx, ha, time.Minute, key)
 		if err != nil {
 			// Not all devices have all RO vpd keys.
-			log.Infof(ctx, "failed to read RO vpd key %q: %v", key, err)
+			log.Debugf(ctx, "failed to read RO vpd key %q: %v", key, err)
 			continue
 		}
 		if value == "" {
-			log.Infof(ctx, "RO vpd key %q value is empty!", key)
+			log.Debugf(ctx, "RO vpd key %q value is empty!", key)
 			continue
 		}
+		if oldValue, ok := info.GetChromeos().RoVpdMap[key]; ok {
+			log.Debugf(ctx, "RO vpd key %q values old:%q, new: %q!", key, oldValue, value)
+			if !allowOveride {
+				log.Infof(ctx, "Skip update value for %q due to action settings!", key)
+				continue
+			}
+		}
 		info.GetChromeos().RoVpdMap[key] = value
+		log.Infof(ctx, "RO vpd key %q updated with value:%q!", key, value)
 	}
-	log.Infof(ctx, "recorded RO_VPD values successfully")
+	log.Debugf(ctx, "recorded RO_VPD values successfully")
 	return nil
 }
 
