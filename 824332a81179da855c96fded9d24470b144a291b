@@ -34,6 +34,24 @@
       "parentUuid": "13d5a9bf_975b8ca2",
       "revId": "824332a81179da855c96fded9d24470b144a291b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45e8673_7681d8d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-02-27T21:50:04Z",
+      "side": 1,
+      "message": "CTPv2:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/e5c81f10dfd3ab10ab93f80c62c9a6125b641096d9487ed2fcff70b02b0d704c/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nTRv2 vm flow:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/f86556dc9c5b0cdee39357e89471b5c910d576a033f31fa1fe4fbea7de15e5f9/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nTRv2 translated:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/ac2b69ea57fd12344476fb49e533473ef3db3f45a03b6575ce080b28e984d2e7/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "parentUuid": "b6b166b4_286d0b12",
+      "revId": "824332a81179da855c96fded9d24470b144a291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
