@@ -16,6 +16,24 @@
       "message": "It never error out for negative or undefined values?",
       "revId": "2047b6c7d12802a179d491ca70134ae304f1c7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87969cba_bce5de83",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/create_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-27T00:41:13Z",
+      "side": 1,
+      "message": "I need to modify the functions which use `lookupValue` not to swallow the error. I\u0027m going to do it for all of them at the same time.",
+      "parentUuid": "da3cd4fd_74867996",
+      "revId": "2047b6c7d12802a179d491ca70134ae304f1c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
