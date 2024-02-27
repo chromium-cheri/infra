@@ -68,6 +68,7 @@ func crosRepairCriticalActions(isDeployment bool) []string {
 		"Verify RO_VPD sku_number",
 		"Verify RO_VPD dsm_calib",
 		"Verify RO_VPD data on DUT",
+		"Verify RO_VPD bluetooth_mac0",
 		"Verify system info",
 		"Update Servo NIC mac address",
 		"Backup CBI",
@@ -3613,6 +3614,33 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"sku_number:FAKE-SKU",
 			},
+			AllowFailAfterRecovery: true,
+		},
+		"Verify RO_VPD bluetooth_mac0": {
+			Docs: []string{
+				"Verify that bluetooth_mac0 is present in RO_VPD, if required.",
+			},
+			Conditions: []string{
+				"Is a Chromebook",
+				"RO_VPD bluetooth_mac0 is required",
+			},
+			ExecName: "cros_verify_ro_vpd_bluetooth_mac0",
+			RecoveryActions: []string{
+				"Set fake RO_VPD bluetooth_mac0",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"RO_VPD bluetooth_mac0 is required": {
+			Docs: []string{
+				"Verifies if RO_VPD bluetooth_mac0 is required on this device.",
+			},
+			ExecName: "cros_is_ro_vpd_bluetooth_mac0_required",
+		},
+		"Set fake RO_VPD bluetooth_mac0": {
+			Docs: []string{
+				"Set a fake bluetooth_mac0 in RO_VPD",
+			},
+			ExecName: "cros_set_fake_ro_vpd_bluetooth_mac0",
 			AllowFailAfterRecovery: true,
 		},
 		"Read RO_VPD from DUT": {
