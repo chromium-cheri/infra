@@ -22,6 +22,30 @@
       },
       "revId": "116ed6d226ac62d7a3e7e20aebeb175fce11102a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2d5995_dd45be5c",
+        "filename": "go/src/infra/cros/cmd/suite_scheduler/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-02-27T18:14:39Z",
+      "side": 1,
+      "message": "i\u0027m pretty 50/50 on if we should or not. I can add it in for now to see how busy it is but i\u0027m worried about over logging like SuSch did for miss matches. Let\u0027s try it out for now though.",
+      "parentUuid": "725606fd_9b327195",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 4
+      },
+      "revId": "116ed6d226ac62d7a3e7e20aebeb175fce11102a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
