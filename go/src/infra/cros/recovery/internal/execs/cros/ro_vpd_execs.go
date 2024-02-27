@@ -28,6 +28,7 @@ var roVPDKeys = []string{
 	"customization_id",
 	"custom_label_tag",
 	"whitelabel_tag",
+	"bluetooth_mac0",
 }
 
 const (
@@ -211,6 +212,44 @@ func setFakeROVPDSkuNumberExec(ctx context.Context, info *execs.ExecInfo) error 
 		return errors.Annotate(err, "cannot set fake sku_number").Err()
 	}
 	log.Infof(ctx, "set fake sku_number successfully")
+	return nil
+}
+
+// isROVPDBluetoothMac0RequiredExec confirms that this device is required to have bluetooth_mac0 in RO_VPD.
+func isROVPDBluetoothMac0RequiredExec(ctx context.Context, info *execs.ExecInfo) error {
+	// trogdor requires bluetooth_mac0 set for kernel 6.6
+	b := info.GetChromeos().GetBoard()
+	if b == "" {
+		return errors.Reason("Failed to get board type.").Err()
+	}
+	if b != "trogdor" {
+		return errors.Reason("Board does not require bluetooth_mac0.").Err()
+	}
+	return nil
+}
+
+// verifyROVPDBluetoothMac0Exec confirms that the key 'bluetooth_mac0' is present in RO_VPD.
+func verifyROVPDBluetoothMac0Exec(ctx context.Context, info *execs.ExecInfo) error {
+	r := info.DefaultRunner()
+	if _, err := r(ctx, time.Minute, "vpd -i RO_VPD -g bluetooth_mac0"); err != nil {
+		return errors.Annotate(err, "verify bluetooth_mac0 in RO_VPD").Err()
+	}
+	log.Infof(ctx, "bluetooth_mac0 is present in RO_VPD")
+	return nil
+}
+
+// setFakeROVPDBluetoothMac0Exec sets a fake bluetooth_mac0 in RO_VPD.
+func setFakeROVPDBluetoothMac0Exec(ctx context.Context, info *execs.ExecInfo) error {
+
+	// Generate a random not all zero address
+	btMac0 := ""
+
+	r := info.DefaultRunner()
+	cmd := fmt.Sprintf(writeVPDValuesCmd, "bluetooth_mac0", btMac0)
+	if _, err := r(ctx, time.Minute, cmd); err != nil {
+		return errors.Annotate(err, "cannot set fake bluetooth_mac0").Err()
+	}
+	log.Infof(ctx, "set fake bluetooth_mac0 successfully")
 	return nil
 }
 
