@@ -146380,6 +146380,48 @@
           "run_control": "RERUN_AFTER_RECOVERY"
         },
         {
+          "name": "Verify RO_VPD bluetooth_mac0",
+          "exec_name": "cros_verify_ro_vpd_bluetooth_mac0",
+          "docs": [
+            "Verify that bluetooth_mac0 is present in RO_VPD, if required."
+          ],
+          "conditions": [
+            {
+              "name": "Is a Chromebook",
+              "exec_name": "dut_check_board",
+              "docs": [
+                "Check that DUT is a Chromebook by checking for non-Chromebook boards"
+              ],
+              "exec_args": [
+                "string_values:aurora,reven",
+                "invert_result:true"
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            },
+            {
+              "name": "RO_VPD bluetooth_mac0 is required",
+              "exec_name": "cros_is_ro_vpd_bluetooth_mac0_required",
+              "docs": [
+                "Verifies if RO_VPD bluetooth_mac0 is required on this device."
+              ],
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "recoveries": [
+            {
+              "name": "Set fake RO_VPD bluetooth_mac0",
+              "exec_name": "cros_set_fake_ro_vpd_bluetooth_mac0",
+              "docs": [
+                "Set a fake bluetooth_mac0 in RO_VPD"
+              ],
+              "allow_fail_after_recovery": true,
+              "run_control": "RERUN_AFTER_RECOVERY"
+            }
+          ],
+          "allow_fail_after_recovery": true,
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
           "name": "Verify system info",
           "exec_name": "sample_pass",
           "conditions": [
