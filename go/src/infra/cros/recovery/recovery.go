@@ -569,6 +569,7 @@ func collectResourcesForPlan(planName string, dut *tlw.Dut) []string {
 		var resources []string
 		for _, bp := range dut.GetChromeos().GetBluetoothPeers() {
 			resources = append(resources, bp.GetName())
+			return []string{bp.GetName()}
 		}
 		return resources
 	case matchPlanName(planName, config.PlanChameleon):
