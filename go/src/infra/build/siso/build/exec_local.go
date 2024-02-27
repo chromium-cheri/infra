@@ -137,8 +137,24 @@ func (b *Builder) prepareLocalInputs(ctx context.Context, step *Step) error {
 	// for reproxy and local, no need to scan deps.
 	// but need to remove missing inputs from cmd.Inputs
 	// because we'll record header inputs for deps=msvc in deps log.
-	// we need to check this against local disk, not hashfs.
-	inputs = b.hashFS.ForgetMissings(ctx, step.cmd.ExecRoot, step.cmd.Inputs)
+	// TODO: b/322712783 - minimize local disk check.
+	if step.cmd.Deps == "msvc" {
+		// we need to check this against local disk, not hashfs.
+		// because command may add/remove files that are not
+		// known in ninja build graph.
+		inputs = b.hashFS.ForgetMissings(ctx, step.cmd.ExecRoot, step.cmd.Inputs)
+	} else {
+		// if deps is not "msvc", just check against hashfs.
+		inputs = inputs[:0]
+		for _, input := range step.cmd.Inputs {
+			_, err := b.hashFS.Stat(ctx, step.cmd.ExecRoot, input)
+			if err != nil {
+				clog.Warningf(ctx, "remove from inputs %s: %v", input, err)
+				continue
+			}
+			inputs = append(inputs, input)
+		}
+	}
 	if len(inputs) != len(step.cmd.Inputs) {
 		clog.Infof(ctx, "deps remove missing inputs %d -> %d", len(step.cmd.Inputs), len(inputs))
 		step.cmd.Inputs = inputs
