@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf08879_28cdf0bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-02-27T19:17:38Z",
+      "side": 1,
+      "message": "When I use `Bug:` to commit android changes, I usually don\u0027t add the `b:` and it can link correctly to the bug. For chromeos changes, I use `BUG\u003d`, I will keep the `b:`.",
+      "parentUuid": "7dec31d6_04ce5d00",
+      "revId": "a64b55803f08d23f36489b3ce9677947ba115c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb561090_ff089a1a",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-27T18:56:46Z",
       "side": 1,
       "message": "Does it need to clear multicast bit?\n\n```\n/**\n * eth_random_addr - Generate software assigned random Ethernet address\n * @addr: Pointer to a six-byte array containing the Ethernet address\n *\n * Generate a random Ethernet address (MAC) that is not multicast\n * and has the local assigned bit set.\n */\nstatic inline void eth_random_addr(u8 *addr)\n{\n        get_random_bytes(addr, ETH_ALEN);\n        addr[0] \u0026\u003d 0xfe;        /* clear multicast bit */\n        addr[0] |\u003d 0x02;        /* set local assignment bit (IEEE802) */\n}\n```",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 103
+      },
+      "revId": "a64b55803f08d23f36489b3ce9677947ba115c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c19f37_6acf19c6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-02-27T19:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb561090_ff089a1a",
       "range": {
         "startLine": 295,
         "startChar": 0,
