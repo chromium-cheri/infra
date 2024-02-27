@@ -28,6 +28,8 @@ var roVPDKeys = []string{
 	"customization_id",
 	"custom_label_tag",
 	"whitelabel_tag",
+	"bluetooth_mac0",
+	"wifi_mac0",
 }
 
 const (
@@ -214,6 +216,102 @@ func setFakeROVPDSkuNumberExec(ctx context.Context, info *execs.ExecInfo) error 
 	return nil
 }
 
+// isROVPDBluetoothMac0RequiredExec confirms that this device is required to have bluetooth_mac0 in RO_VPD.
+func isROVPDBluetoothMac0RequiredExec(ctx context.Context, info *execs.ExecInfo) error {
+	// trogdor and strongbad requires bluetooth_mac0 set for kernel 6.6
+	b := info.GetChromeos().GetBoard()
+	if b == "" {
+		return errors.Reason("Failed to get board type.").Err()
+	}
+	if b != "trogdor" && b != "strongbad" {
+		return errors.Reason("Board does not require bluetooth_mac0.").Err()
+	}
+	return nil
+}
+
+// verifyROVPDBluetoothMac0Exec confirms that the key 'bluetooth_mac0' is present in RO_VPD.
+func verifyROVPDBluetoothMac0Exec(ctx context.Context, info *execs.ExecInfo) error {
+	r := info.DefaultRunner()
+	if _, err := r(ctx, time.Minute, "vpd -i RO_VPD -g bluetooth_mac0"); err != nil {
+		return errors.Annotate(err, "verify bluetooth_mac0 in RO_VPD").Err()
+	}
+	log.Infof(ctx, "bluetooth_mac0 is present in RO_VPD")
+	return nil
+}
+
+// setFakeROVPDBluetoothMac0Exec sets a fake bluetooth_mac0 in RO_VPD.
+func setFakeROVPDBluetoothMac0Exec(ctx context.Context, info *execs.ExecInfo) error {
+
+	// Generate a random not all zero address
+	mac := make([]byte, 6)
+
+	_, err := rand.Read(mac)
+	if err != nil {
+		return errors.Reason("failed to generate a random bluetooth_mac0").Err()
+	}
+
+	// make sure non-zero
+	mac[0] = mac[0] | 1
+	macStr := fmt.Sprintf("%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5])
+
+	r := info.DefaultRunner()
+	cmd := fmt.Sprintf(writeVPDValuesCmd, "bluetooth_mac0", macStr)
+	if _, err := r(ctx, time.Minute, cmd); err != nil {
+		return errors.Annotate(err, "cannot set fake bluetooth_mac0").Err()
+	}
+	log.Infof(ctx, "set fake bluetooth_mac0 successfully")
+	return nil
+}
+
+// isROVPDWifiMac0RequiredExec confirms that this device is required to have wifi_mac0 in RO_VPD.
+func isROVPDWifiMac0RequiredExec(ctx context.Context, info *execs.ExecInfo) error {
+	// trogdor and strongbad requires wifi_mac0 set for kernel 6.6
+	b := info.GetChromeos().GetBoard()
+	if b == "" {
+		return errors.Reason("Failed to get board type.").Err()
+	}
+	if b != "trogdor" && b != "strongbad" {
+		return errors.Reason("Board does not require wifi_mac0.").Err()
+	}
+	return nil
+}
+
+// verifyROVPDWifiMac0Exec confirms that the key 'wifi_mac0' is present in RO_VPD.
+func verifyROVPDWifiMac0Exec(ctx context.Context, info *execs.ExecInfo) error {
+	r := info.DefaultRunner()
+	if _, err := r(ctx, time.Minute, "vpd -i RO_VPD -g wifi_mac0"); err != nil {
+		return errors.Annotate(err, "verify wifi_mac0 in RO_VPD").Err()
+	}
+	log.Infof(ctx, "wifi_mac0 is present in RO_VPD")
+	return nil
+}
+
+// setFakeROVPDWifiMac0Exec sets a fake wifi_mac0 in RO_VPD.
+func setFakeROVPDWifiMac0Exec(ctx context.Context, info *execs.ExecInfo) error {
+
+	// Generate a random address
+	mac := make([]byte, 6)
+
+	_, err := rand.Read(mac)
+	if err != nil {
+		return errors.Reason("failed to generate a random wifi_mac0").Err()
+	}
+
+	// set locally administrated bit
+	mac[0] = mac[0] | 0x02
+	// clear multicast bit
+	mac[0] = mac[0] & 0xfe
+	macStr := fmt.Sprintf("%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5])
+
+	r := info.DefaultRunner()
+	cmd := fmt.Sprintf(writeVPDValuesCmd, "wifi_mac0", macStr)
+	if _, err := r(ctx, time.Minute, cmd); err != nil {
+		return errors.Annotate(err, "cannot set fake wifi_mac0").Err()
+	}
+	log.Infof(ctx, "set fake wifi_mac0 successfully")
+	return nil
+}
+
 // updateROVPDToInvExec reads RO_VPD values from the resource listed in roVPDKeys into the inventory.
 func updateROVPDToInvExec(ctx context.Context, info *execs.ExecInfo) error {
 	ha := info.DefaultHostAccess()
@@ -321,6 +419,12 @@ func init() {
 	execs.Register("cros_is_ro_vpd_dsm_calib_required", isROVPDDSMCalibRequiredExec)
 	execs.Register("cros_verify_ro_vpd_dsm_calib", verifyROVPDDSMCalibExec)
 	execs.Register("cros_set_fake_ro_vpd_dsm_calib", setFakeROVPDDSMCalibExec)
+	execs.Register("cros_is_ro_vpd_bluetooth_mac0_required", isROVPDBluetoothMac0RequiredExec)
+	execs.Register("cros_verify_ro_vpd_bluetooth_mac0", verifyROVPDBluetoothMac0Exec)
+	execs.Register("cros_set_fake_ro_vpd_bluetooth_mac0", setFakeROVPDBluetoothMac0Exec)
+	execs.Register("cros_is_ro_vpd_wifi_mac0_required", isROVPDWifiMac0RequiredExec)
+	execs.Register("cros_verify_ro_vpd_wifi_mac0", verifyROVPDWifiMac0Exec)
+	execs.Register("cros_set_fake_ro_vpd_wifi_mac0", setFakeROVPDWifiMac0Exec)
 	execs.Register("cros_update_ro_vpd_inventory", updateROVPDToInvExec)
 	execs.Register("cros_match_ro_vpd_inventory", matchROVPDToInvExec)
 	execs.Register("cros_set_ro_vpd", setROVPDExec)
