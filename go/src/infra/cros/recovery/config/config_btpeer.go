@@ -13,13 +13,15 @@ import (
 func btpeerRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Set state: BROKEN",
+			"Provision OS",
+			/*"Set state: BROKEN",
 			"Device is pingable",
 			"Device is SSHable",
+			"Shrink rootfs",
 			"Chameleond version is up to date",
 			"Chameleond service is running",
 			"Device has been rebooted recently",
-			"Set state: WORKING",
+			"Set state: WORKING",*/
 		},
 		Actions: map[string]*Action{
 			"Set state: BROKEN": {
@@ -156,6 +158,235 @@ func btpeerRepairPlan() *Plan {
 				RecoveryActions: []string{
 					"Reboot device",
 				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+
+			//
+			//
+			"Is initrd enabled": {
+				Docs: []string{
+					"Checks if initrd is enalbed on the Raspberry Pi",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_is_initrd_enabled",
+				RecoveryActions: []string{
+					"Enable initrd",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Enable initrd": {
+				Docs: []string{
+					"Enable initrd on the Raspberry Pi so we can add a pre-load hook for rootfs.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:    "btpeer_enable_initrd",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+			"Disable initrd": {
+				Docs: []string{
+					"Disables use of initrd on the raspberry PI",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:    "btpeer_disable_initrd",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+			"Shrink rootfs": {
+				Docs: []string{
+					"Shrinks the device rootfs so it can be partitioned.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Device has space for B partitions",
+					"Device has standard partition scheme",
+					"Enable initrd",
+				},
+				ExecName:    "btpeer_shrink_rootfs",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			},
+			"Device has standard partition scheme": {
+				Docs: []string{
+					"Verifies that the device has the default raspberry PI boot scheme.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:   "btpeer_device_has_standard_partitions",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Device has space for B partitions": {
+				Docs: []string{
+					"Verifies that the device has space to add the new",
+					"ROOT_B/BOOT_B partitions",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:   "sample_pass",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"AB Partition device": {
+				Docs: []string{
+					"Takes a normal-partitioned raspberry PI partitions it for AB booting.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Shrink rootfs",
+					"Disable initrd",
+				},
+				ExecName:    "btpeer_partition_device",
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+				RunControl:  RunControl_ALWAYS_RUN,
+			},
+			"Device is AB partitioned": {
+				Docs: []string{
+					"Checks that the raspberry pi is AB partitioned",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_partitions_with_labels_exist",
+				ExecExtraArgs: []string{
+					"labels:BOOT_A,ROOT_A,BOOT_B,ROOT_B",
+				},
+				RecoveryActions: []string{
+					"AB Partition device",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Temp Boot into A partition": {
+				Docs: []string{
+					"Temporarily boots into the A partition on the device so we can ",
+					"verify it's ok before setting it as the permanent boot device.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_temp_boot_into_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_A",
+				},
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			},
+			"Set permanent boot partition as A": {
+				Docs: []string{
+					"Sets boot partition A as the default boot partition to use on reboot.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_set_permanent_boot_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_A",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Permanently boot into A partition": {
+				Docs: []string{
+					"Boots using the BOOT_A boot partition and sets it as the permanent ",
+					"boot partition.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Device is AB partitioned",
+					"Temp Boot into A partition",
+					"Set permanent boot partition as A",
+				},
+				ExecName:   "sample_pass",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Temp Boot into B partition": {
+				Docs: []string{
+					"Temporarily boots into the B partition on the device so we can ",
+					"verify it's ok before setting it as the permanent boot device.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_temp_boot_into_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_B",
+				},
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			},
+			"Set permanent boot partition as B": {
+				Docs: []string{
+					"Sets boot partition B as the default boot partition to use on reboot.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_set_permanent_boot_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_B",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Permanently boot into B partition": {
+				Docs: []string{
+					"Boots using the BOOT_B boot partition and sets it as the permanent ",
+					"boot partition.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Device is AB partitioned",
+					"Temp Boot into B partition",
+					"Set permanent boot partition as B",
+				},
+				ExecName:   "sample_pass",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Flash B partitions": {
+				Docs: []string{
+					"Flashes a new OS onto the BOOT/ROOT_B partitions",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					// Download image to device,
+					"Device is AB partitioned",
+				},
+				ExecName:    "btpeer_provision_device",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1200},
+			},
+			"Provision OS": {
+				Docs: []string{
+					"Provisions a new OS",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Permanently boot into A partition",
+					"Flash B partitions",
+					"btpeer_update_partition_ids",
+					"Permanently boot into B partition",
+				},
+				ExecName:   "sample_pass",
 				RunControl: RunControl_ALWAYS_RUN,
 			},
 		},

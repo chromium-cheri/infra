@@ -1,0 +1,327 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package btpeer
+
+import (
+	"context"
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/execs/wifirouter/ssh"
+	"infra/cros/recovery/internal/log"
+)
+
+type PartitionHelper struct {
+	runner ssh.Runner
+	device string
+}
+
+type partitionInfo struct {
+	Number int
+	Start  float64
+	End    float64
+	Size   float64
+	Type   string
+}
+
+type deviceInfo struct {
+	Name string
+	Size int64
+}
+
+// NewPatitionHelperForPath creates a new helper for the device that owns the requested path.
+func NewPatitionHelperForPath(ctx context.Context, runner ssh.Runner, path string) (*PartitionHelper, error) {
+	rootDev, err := GetRootDeviceForPath(ctx, runner, path)
+	if err != nil {
+		return nil, errors.Annotate(err, "new partition helper: failed to get root device for path %q", path).Err()
+	}
+
+	return &PartitionHelper{
+		runner: runner,
+		device: rootDev,
+	}, nil
+}
+
+// FlashImage writes an image to a device using dd.
+func FlashImage(ctx context.Context, runner ssh.Runner, input string, output string) error {
+	cmd := fmt.Sprintf("dd if=%q of=%q", input, output)
+	_, err := runner.Run(ctx, 10*time.Minute, "sudo", cmd)
+	if err != nil {
+		return errors.Annotate(err, "flash image: failed to flash image with dd").Err()
+	}
+	return nil
+}
+
+func LoopImage(ctx context.Context, runner ssh.Runner, image string) (string, error) {
+	cmd := fmt.Sprintf("sudo losetup -f --show -P %s", image)
+	dev, err := runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "loop image: failed to mount image to loopback device").Err()
+	}
+	return strings.TrimSpace(dev), nil
+}
+
+func ReplaceText(ctx context.Context, runner ssh.Runner, find string, replace string, file string) error {
+	cmd := fmt.Sprintf(`sed -i "s/%s/%s/g" %q`, find, replace, file)
+	if _, err := runner.Run(ctx, time.Minute, "sudo", cmd); err != nil {
+		return errors.Annotate(err, "failed to replace text in file").Err()
+	}
+	return nil
+}
+
+// MountDevice returns a devices mount point if it's already mounted or otherwise mounts it and returns the new mount path.
+func MountDevice(ctx context.Context, runner ssh.Runner, device string) (string, error) {
+	cmd := fmt.Sprintf("lsblk -no mountpoint %q", device)
+	if out, err := runner.Run(ctx, 15*time.Second, "sudo", cmd); err == nil && strings.TrimSpace(out) != "" {
+		return strings.TrimSpace(out), nil
+	}
+
+	mount, err := runner.Run(ctx, time.Minute, "sudo", "mktemp -d")
+	if err != nil {
+		return "", errors.Annotate(err, "flash image: failed to flash image with dd").Err()
+	}
+
+	mount = strings.TrimSpace(mount)
+	if _, err := runner.Run(ctx, time.Minute, "sudo", "mount", device, mount); err != nil {
+		return "", errors.Annotate(err, "flash image: failed to flash image with dd").Err()
+	}
+	return mount, nil
+}
+
+// GetFSWithLabel returns a device whose FS has the matching label.
+func GetFSWithLabel(ctx context.Context, runner ssh.Runner, label string) (string, error) {
+	// Use lsblk to list devices rather than findfs since we can filter out loopback devices.
+	cmd := fmt.Sprintf("lsblk -l -o path,label -e 7 | grep %q | cut -d ' ' -f1", label)
+	dev, err := runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get fs with label: failed to find device with label %q", label).Err()
+	} else if strings.TrimSpace(dev) == "" {
+		return "", errors.Reason("get fs with label: failed to find device with label %q", label).Err()
+	}
+
+	return strings.TrimSpace(dev), nil
+}
+
+// SetFAT32Label sets a label on a FAT32 FS.
+func SetFAT32Label(ctx context.Context, runner ssh.Runner, device string, label string) error {
+	cmd := fmt.Sprintf("fatlabel %q %q", device, label)
+	if _, err := runner.Run(ctx, 3*time.Minute, "sudo", cmd); err != nil {
+		return errors.Annotate(err, "set fat32 label: failed to set label via fatlabel").Err()
+	}
+	return nil
+}
+
+// SetEXTLabel sets a label on an EXT FS.
+func SetEXTLabel(ctx context.Context, runner ssh.Runner, device string, label string) error {
+	cmd := fmt.Sprintf("e2label %q %q", device, label)
+	if _, err := runner.Run(ctx, 5*time.Minute, "sudo", cmd); err != nil {
+		return errors.Annotate(err, "set ext label: failed to set label via e2label").Err()
+	}
+	return nil
+}
+
+// InitEXT4FS initializes an EXT4 FS on a new partition.
+func InitEXT4FS(ctx context.Context, runner ssh.Runner, device string) error {
+	cmd := fmt.Sprintf("mkfs.ext4 %s", device)
+	if _, err := runner.Run(ctx, 6*time.Minute, "sudo", cmd); err != nil {
+		return errors.Annotate(err, "make ext4 fs: failed to initialize fs").Err()
+	}
+	return nil
+}
+
+// GetPartitionID gets a devices UUID.
+func GetPartitionID(ctx context.Context, runner ssh.Runner, device string) (string, error) {
+	cmd := fmt.Sprintf("blkid %q -s PARTUUID -o value", device)
+	dev, err := runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get device for path: failed to get mount with findmnt").Err()
+	}
+	return strings.TrimSpace(dev), nil
+}
+
+// GetPartitionNumber get's the partition number of a device.
+func GetPartitionNumber(ctx context.Context, runner ssh.Runner, device string) (string, error) {
+	cmd := fmt.Sprintf("partx -g -o NR %q", device)
+	dev, err := runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get partition number: failed to get partition number with partx").Err()
+	}
+	return strings.TrimSpace(dev), nil
+}
+
+func GetMountDeviceForPath(ctx context.Context, runner ssh.Runner, path string) (string, error) {
+	cmd := fmt.Sprintf("findmnt %q -o source -n", path)
+	dev, err := runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get device for path: failed to get mount with findmnt").Err()
+	}
+	return strings.TrimSpace(dev), nil
+}
+
+func GetRootDeviceForPath(ctx context.Context, runner ssh.Runner, path string) (string, error) {
+	mountDev, err := GetMountDeviceForPath(ctx, runner, path)
+	if err != nil {
+		return "", errors.Annotate(err, "get device for path: failed to get mounted device").Err()
+	}
+
+	cmd := fmt.Sprintf("lsblk -pno pkname %q", mountDev)
+	rootDev, err := runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get device for path: failed to get root device").Err()
+	}
+	return strings.TrimSpace(rootDev), nil
+}
+
+func (p *PartitionHelper) CreateNewPrimaryPartition(ctx context.Context, fsType string, size int64) (string, error) {
+	pSize, err := p.getSizeAsPercent(ctx, size)
+	if err != nil {
+		return "", errors.Annotate(err, "create partition: failed to calculate disk size").Err()
+	}
+
+	start, err := p.getLastPartitionEndPercent(ctx)
+	if err != nil {
+		return "", errors.Annotate(err, "create partition: failed to get last partition end location").Err()
+	}
+
+	log.Infof(ctx, "partition: ", start, pSize)
+	if (start + pSize) > 100.0 {
+		return "", errors.Reason("create partition: not enough free space on device").Err()
+	}
+
+	cmd := fmt.Sprintf(`parted %s unit %s --align optimal mkpart primary %s %f %f`, p.device, "%", fsType, start, start+pSize)
+	if _, err := p.runner.Run(ctx, time.Minute, "sudo", cmd); err != nil {
+		return "", errors.Annotate(err, "create partition: failed to create new partition with parted").Err()
+	}
+
+	// Get the newly created partition name and return it.
+	cmd = fmt.Sprintf("lsblk -l -o path %q | tail -1", p.device)
+	if newPart, err := p.runner.Run(ctx, time.Minute, "sudo", cmd); err != nil {
+		return "", errors.Annotate(err, "create partition: failed to find new partition name").Err()
+	} else {
+		return strings.TrimSpace(newPart), nil
+	}
+}
+
+// getSizeAsPercent converts a size in bytes to a percent of the total disk space.
+func (p *PartitionHelper) getSizeAsPercent(ctx context.Context, size int64) (float64, error) {
+	deviceInfo, err := p.getDeviceInfo(ctx)
+	if err != nil {
+		return 0, errors.Annotate(err, "create primary partition: failed to get device information").Err()
+	}
+
+	return 100.0 * (float64(size) / float64(deviceInfo.Size)), nil
+}
+
+// getLastPartitionEnd returns the end location of the final disk partition (in %).
+func (p *PartitionHelper) getLastPartitionEndPercent(ctx context.Context) (float64, error) {
+	partitions, err := p.getPartitionInfo(ctx)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "create primary partition: failed to get current partition information").Err()
+	}
+
+	if len(partitions) == 0 {
+		return 0, nil
+	}
+	return partitions[len(partitions)-1].End, nil
+}
+
+func (p *PartitionHelper) getDeviceInfo(ctx context.Context) (*deviceInfo, error) {
+	const unit = "B"
+	/*
+		BYT;
+		/dev/sda:100%:scsi:512:512:msdos: Patriot Memory:;
+		1:0.01%:0.88%:0.87%:fat32::lba;
+		2:0.88%:29.0%:28.1%:ext4::;
+		3:29.0%:31.0%:1.97%:fat32::lba;
+		4:31.0%:100%:69.0%:ext4::;
+	*/
+	cmd := fmt.Sprintf("parted -m %q unit %s print", p.device, unit)
+	out, err := p.runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return nil, errors.Annotate(err, "get device info: failed to get partition info from parted").Err()
+	}
+
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Split(line, ":")
+		if len(fields) < 5 {
+			continue
+		}
+
+		if !strings.EqualFold(fields[0], p.device) {
+			continue
+		}
+
+		val := fields[1][:len(fields[1])-len(unit)]
+		size, err := strconv.ParseInt(val, 10, 64)
+		if err != nil {
+			continue
+		}
+
+		return &deviceInfo{
+			Name: p.device,
+			Size: size,
+		}, nil
+	}
+
+	return nil, errors.Reason("get device info: Failed to parse device info").Err()
+}
+
+func (p *PartitionHelper) getPartitionInfo(ctx context.Context) ([]*partitionInfo, error) {
+	const unit = "%"
+	/*
+		BYT;
+		/dev/sda:100%:scsi:512:512:msdos: Patriot Memory:;
+		1:0.01%:0.88%:0.87%:fat32::lba;
+		2:0.88%:29.0%:28.1%:ext4::;
+		3:29.0%:31.0%:1.97%:fat32::lba;
+		4:31.0%:100%:69.0%:ext4::;
+	*/
+	cmd := fmt.Sprintf("parted -m %q unit %s print", p.device, unit)
+	out, err := p.runner.Run(ctx, time.Minute, "sudo", cmd)
+	if err != nil {
+		return nil, errors.Annotate(err, "get partition size info: failed to get partition info from parted").Err()
+	}
+
+	res := make([]*partitionInfo, 0)
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Split(line, ":")
+		if len(fields) < 5 {
+			continue
+		}
+
+		if strings.EqualFold(fields[0], p.device) {
+			continue
+		}
+
+		partNumber, err := strconv.Atoi(fields[0])
+		if err != nil {
+			continue
+		}
+
+		val := fields[1][:len(fields[1])-len(unit)-1]
+		start, err := strconv.ParseFloat(val, 10)
+		if err != nil {
+			continue
+		}
+
+		val = fields[2][:len(fields[2])-len(unit)-1]
+		end, err := strconv.ParseFloat(val, 10)
+		if err != nil {
+			continue
+		}
+		res = append(res, &partitionInfo{
+			Number: partNumber,
+			Start:  start,
+			End:    end,
+			Size:   end - start,
+			Type:   fields[4],
+		})
+	}
+	return res, nil
+}

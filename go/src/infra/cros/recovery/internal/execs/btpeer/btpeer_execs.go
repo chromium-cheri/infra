@@ -198,7 +198,7 @@ func installExpectedChameleondReleaseBundleExec(ctx context.Context, info *execs
 // ssh-able again.
 func rebootExec(ctx context.Context, info *execs.ExecInfo) error {
 	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
-	if err := ssh.Reboot(ctx, sshRunner, 10*time.Second, 10*time.Second, 3*time.Minute); err != nil {
+	if err := ssh.Reboot(ctx, sshRunner, 120*time.Second, 120*time.Second, 3*time.Minute); err != nil {
 		return errors.Annotate(err, "failed to reboot btpeer").Err()
 	}
 	return nil
@@ -250,4 +250,17 @@ func init() {
 	execs.Register("btpeer_reboot", rebootExec)
 	execs.Register("btpeer_assert_chameleond_service_is_running", assertChameleondServiceIsRunningExec)
 	execs.Register("btpeer_assert_uptime_is_less_than_duration", assertUptimeIsLessThanDurationExec)
+
+	execs.Register("btpeer_is_initrd_enabled", initrdIsEnabledExec)
+	execs.Register("btpeer_enable_initrd", enableInitrdExec)
+	execs.Register("btpeer_disable_initrd", disableInitrdExec)
+	execs.Register("btpeer_shrink_rootfs", shrinkRootFSExec)
+	execs.Register("btpeer_partition_device", createPartitionsExec)
+
+	execs.Register("btpeer_set_permanent_boot_partition", setPermBootPartitionExec)
+	execs.Register("btpeer_temp_boot_into_partition", setTempBootPartitionExec)
+	execs.Register("btpeer_provision_device", provisionExec)
+	execs.Register("btpeer_update_partition_ids", updatePartitionIDExec)
+	execs.Register("btpeer_partitions_with_labels_exist", partitionWithLabelsExistExec)
+	execs.Register("btpeer_device_has_standard_partitions", hasStandardPartitioningExec)
 }
