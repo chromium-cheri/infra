@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d7047d4_4e12a220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-27T09:02:28Z",
+      "side": 1,
+      "message": "This optimization looks good. Looking at cloud profiler, it spends about 7% of CPU time on ForgetMissings.\nhttp://screen/833E6N3gKxDPEKM\n\nCan you add this reference to the CL description?",
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c97a006a_7a35075b",
         "filename": "go/src/infra/build/siso/build/exec_local.go",
         "patchSetId": 1
@@ -19,6 +36,52 @@
         "startChar": 25,
         "endLine": 143,
         "endChar": 28
+      },
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df88a395_5e239750",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-27T09:02:28Z",
+      "side": 1,
+      "message": "Can you update the doc for ForgetMissings that this is only for msvc?",
+      "range": {
+        "startLine": 145,
+        "startChar": 20,
+        "endLine": 145,
+        "endChar": 34
+      },
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cf854a_374334ea",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-27T09:02:28Z",
+      "side": 1,
+      "message": "Does it make sense to have `Availables` method in hashfs?\n\nIt looks slightly different from the first part of ForgetMissings, though.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/hashfs/fs.go;l\u003d634-648?q\u003df:siso%20ForgetMissings%20-file:%5Eout%20-file:%5Egen",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
       },
       "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
