@@ -54,3 +54,41 @@ func GetDeviceByName(ctx context.Context, db *sql.DB, deviceName string) (Device
 
 	return device, nil
 }
+
+// UpdateDeviceState updates the state of a Device in a transaction.
+func UpdateDeviceState(ctx context.Context, tx *sql.Tx, deviceName, deviceState string) error {
+	stmt, err := tx.PrepareContext(ctx, `
+		UPDATE
+			"Devices"
+		SET
+			device_state=$1
+		WHERE
+			id=$2;`)
+	if err != nil {
+		logging.Errorf(ctx, "UpdateDeviceState: failed to prepare update statement: %s", err)
+		return err
+	}
+	defer func() {
+		err = stmt.Close()
+		if err != nil {
+			logging.Debugf(ctx, "UpdateDeviceState: failed to close statement: %s", err)
+		}
+	}()
+
+	result, err := stmt.ExecContext(ctx, deviceState, deviceName)
+	if err != nil {
+		logging.Errorf(ctx, "UpdateDeviceState: failed to update Device %s with state %s: %s", deviceName, deviceState, err)
+		if rollbackErr := tx.Rollback(); rollbackErr != nil {
+			logging.Errorf(ctx, "UpdateDeviceState: unable to rollback: %v", rollbackErr)
+		}
+		return err
+	}
+
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		logging.Errorf(ctx, "UpdateDeviceState: error getting rows affected: %s", err)
+	}
+
+	logging.Debugf(ctx, "UpdateDeviceState: Device %s updated successfully (%d row affected)", deviceName, rowsAffected)
+	return nil
+}
