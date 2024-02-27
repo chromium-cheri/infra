@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dec31d6_04ce5d00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-02-27T18:58:32Z",
+      "side": 1,
+      "message": "b:314828329",
+      "revId": "a64b55803f08d23f36489b3ce9677947ba115c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb561090_ff089a1a",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
         "patchSetId": 10
