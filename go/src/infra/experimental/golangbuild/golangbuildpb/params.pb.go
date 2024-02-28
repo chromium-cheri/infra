@@ -92,6 +92,9 @@ func (Mode) EnumDescriptor() ([]byte, []int) {
 }
 
 // Input properties.
+//
+// Note: If you add a new field that is intended to be mutable in the
+// configuration, make sure you also update validateInputsUpdate.
 type Inputs struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -100,8 +103,15 @@ type Inputs struct {
 	// Name of the Gerrit project to be tested.
 	Project string `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
 	// GoBranch specifies what Go toolchain branch to use.
+	//
 	// Its value is a branch name like "master" or "release-branch.go1.20"
 	// (the "refs/heads/" prefix is omitted).
+	//
+	// This value is required on subrepo builds. If this value is
+	// omitted for main Go repository builds, it will be inferred
+	// from the Gerrit change or Gitiles commit that triggered this
+	// build. It will then be used to update the rest of the properties
+	// to match.
 	GoBranch string `protobuf:"bytes,2,opt,name=go_branch,json=goBranch,proto3" json:"go_branch,omitempty"`
 	// Host is the port we're building on. In most cases this is the default
 	// GOOS/GOARCH of the machine, but not in cases like linux-386.
@@ -806,8 +816,6 @@ type PerfMode struct {
 	//
 	// Baseline is always defined relative to Inputs.Project and the
 	// Gitiles host https://go.googlesource.com.
-	//
-	// Note: this property is mutable in the builder configuration.
 	Baseline string `protobuf:"bytes,1,opt,name=baseline,proto3" json:"baseline,omitempty"`
 }
 

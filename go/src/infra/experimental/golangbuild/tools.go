@@ -131,9 +131,6 @@ golang/benchstat/${platform} latest
 	}
 
 	cache := inputs.ToolsCache
-	if cache == "" {
-		return "", fmt.Errorf("inputs missing ToolsCache: %+v", inputs)
-	}
 	if !filepath.IsLocal(cache) {
 		return "", fmt.Errorf("ToolsCache %q must be relative", cache)
 	}

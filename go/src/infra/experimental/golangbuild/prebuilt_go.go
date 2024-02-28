@@ -127,8 +127,8 @@ func prebuiltID(ctx context.Context, goSrc *sourceSpec, inputs *golangbuildpb.In
 		}
 		fmt.Fprintf(details, "%v=%+q\n", k, inputs.Env[k])
 	}
-	fmt.Fprintf(details, "xcode=%+q\n", inputs.XcodeVersion)
 	fmt.Fprintf(details, "version=%+q\n", inputs.VersionFile)
+	fmt.Fprintf(details, "xcode=%+q\n", inputs.XcodeVersion)
 	if inputs.ClangVersion != "" {
 		fmt.Fprintf(details, "clang=%+q\n", inputs.ClangVersion)
 	}
