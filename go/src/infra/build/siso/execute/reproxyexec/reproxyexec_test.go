@@ -279,12 +279,10 @@ func TestRun_LocalFallback(t *testing.T) {
 		t.Errorf("Run(ctx, cmd)=%v; want nil", err)
 	}
 
-	// HashFS reads out/siso/obj/base/base.o to calculate the digest.
+	// HashFS won't reads out/siso/obj/base/base.o to calculate the digest.
 	got := hashFS.IOMetrics.Stats()
 	want := iometrics.Stats{
-		Ops:    2,
-		ROps:   1,
-		RBytes: int64(len(testOut)),
+		Ops: 4,
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("hashFS.IOMetrics.Stats(): diff -want +got:\n%s", diff)
