@@ -683,3 +683,61 @@ func fetchCommitTime(ctx context.Context, auth *auth.Authenticator, commit *bbpb
 	}
 	return log.Log[0].Committer.Time.AsTime(), nil
 }
+
+// sourceFromBuild derives a sourceSpec from build.Input, returning an error on failure.
+func sourceFromBuild(ctx context.Context, auth *auth.Authenticator, b *bbpb.Build, inputs *golangbuildpb.Inputs) (invokedSrc *sourceSpec, err error) {
+	gitilesCommit := b.GetInput().GetGitilesCommit()
+	var gerritChange *bbpb.GerritChange
+	if changes := b.GetInput().GetGerritChanges(); len(changes) > 1 {
+		return nil, fmt.Errorf("no support for multiple GerritChanges")
+	} else if len(changes) != 0 {
+		gerritChange = changes[0]
+	}
+	var changedProject, changedBranch string
+	switch {
+	case gerritChange != nil && gitilesCommit != nil:
+		return nil, fmt.Errorf("only a Gerrit change or a Gitiles commit is supported, not both")
+	case gerritChange == nil && gitilesCommit != nil:
+		changedProject = gitilesCommit.Project
+		changedBranch = refToBranch(gitilesCommit.Ref)
+	case gerritChange != nil && gitilesCommit == nil:
+		changedProject = gerritChange.Project
+		hc, err := auth.Client()
+		if err != nil {
+			return nil, infraErrorf("authenticator.Client: %w", err)
+		}
+		gc, err := gerrit.NewRESTClient(hc, gerritChange.Host, true)
+		if err != nil {
+			return nil, infraErrorf("gerrit.NewRESTClient: %w", err)
+		}
+		changeInfo, err := gc.GetChange(ctx, &gerritpb.GetChangeRequest{
+			Number:  gerritChange.Change,
+			Project: gerritChange.Project,
+		})
+		if err != nil {
+			return nil, infraErrorf("gc.GetChange: %w", err)
+		}
+		changedBranch = changeInfo.Branch
+	default:
+		return nil, infraErrorf("no commit or change specified for build and test")
+	}
+	if !isGoProject(inputs.Project) && changedProject != inputs.Project && !isGoProject(changedProject) {
+		// This case is something like a "build" commit for an "image" build, which
+		// doesn't make any sense.
+		return nil, infraErrorf("unexpected change and project pairing: %s vs. %s", changedProject, inputs.Project)
+	}
+	return &sourceSpec{
+		project: changedProject,
+		branch:  changedBranch,
+		commit:  gitilesCommit,
+		change:  gerritChange,
+		// TODO(mknyszek): Cherry-pick and/or rebase change(s) onto branch if it's
+		// not a dry-run. Currently all we have are dry-runs, and we need to be
+		// careful that child builds (build mode and test mode) also understand that
+		// it's a dry run. Passing that information would be complicated and hacky
+		// at present, but in the future go.chromium.org/luci/luciexe/build/cv could
+		// be extended to expose the full CV proto, which we should then pass onto
+		// child builds before changing this.
+		cherryPick: false,
+	}, nil
+}
