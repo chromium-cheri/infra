@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7f1ae2_4b6e174a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-02-28T23:36:50Z",
+      "side": 1,
+      "message": "Remove myself from the reviewer list as I am not the owner. You have to find an owner to review it.",
+      "revId": "1308fb04d8ae0fcf9b71c30388e0ffe3a780d7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53f6537_d6052f2d",
+        "filename": "go/src/infra/device_manager/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-02-28T23:36:50Z",
+      "side": 1,
+      "message": "Is this a file really created in 2024?",
+      "revId": "1308fb04d8ae0fcf9b71c30388e0ffe3a780d7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
