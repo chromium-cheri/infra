@@ -24,6 +24,6 @@ make install -j $(nproc)
 
 # Some programs (like python) expect to be able to `#include <ffi.h>`, so
 # create those symlinks.
-mkdir $PREFIX/include
+mkdir -p $PREFIX/include
 (cd $PREFIX/include && ln -s ../lib/libffi*/include/*.h ./)
 (cd $PREFIX/lib && ln -s ../lib64/* ./)
