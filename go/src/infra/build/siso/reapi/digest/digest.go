@@ -9,6 +9,7 @@
 package digest
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"crypto/sha256"
@@ -196,7 +197,8 @@ func FromLocalFile(ctx context.Context, src Source) (Data, error) {
 		return Data{}, err
 	}
 	defer f.Close()
-	d, err := fromReader(f)
+	const bufSize = 4 * 1024 * 1024
+	d, err := fromReader(bufio.NewReaderSize(f, bufSize))
 	if err != nil {
 		return Data{}, err
 	}
