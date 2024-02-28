@@ -68,7 +68,6 @@ class InfraCIPDApi(recipe_api.RecipeApi):
     args = [
         'vpython3',
         self._ctx_path_to_repo.join('build', 'build.py'),
-        '--no-freshen-python-env',
         '--builder',
         self.m.buildbucket.builder_name,
     ]
