@@ -16,6 +16,23 @@
       "message": "WIP cause i have some BQ tasks to figure out",
       "revId": "e96b83221736fbcee6018d6bcf5900253588a50b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9472463b_7a6d0e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-02-28T23:26:24Z",
+      "side": 1,
+      "message": "BQ pipelines established. ready for review.",
+      "revId": "e96b83221736fbcee6018d6bcf5900253588a50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
