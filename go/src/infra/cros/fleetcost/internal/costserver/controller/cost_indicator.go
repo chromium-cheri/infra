@@ -41,3 +41,11 @@ func ListCostIndicators(ctx context.Context, limit int) ([]*fleetcostpb.CostIndi
 	}
 	return out, nil
 }
+
+// UpdateCostIndicator extracts a cost indicator from the database.
+func UpdateCostIndicator(ctx context.Context, costIndicator *models.CostIndicator, fields []string) (*models.CostIndicator, error) {
+	if err := datastore.Get(ctx, costIndicator); err != nil {
+		return nil, err
+	}
+	return costIndicator, nil
+}
