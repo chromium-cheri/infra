@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ae6b82e_5c830280",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 3620,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-02-28T02:10:00Z",
+      "side": 1,
+      "message": "Hi Otabek, I saw that action, but I am a bit confused with how the action works. If I have added the key to roVPDKeys, is it enough? But I still need to create the actions, because I need to generate the random mac addresses, in case there is no records in the inventory? For example, in this case, the vpd values are lost for some reasons and we need to recover them from zero.",
+      "parentUuid": "614cff44_24ae72ac",
+      "revId": "42ac2872cd49c3ea46cc076d98c78e636002b4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af4d0e72_9cd90ee2",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 12
@@ -111,6 +129,24 @@
         "endLine": 235,
         "endChar": 66
       },
+      "revId": "42ac2872cd49c3ea46cc076d98c78e636002b4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee161c2_6e206d25",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-02-28T02:10:00Z",
+      "side": 1,
+      "message": "Hi, what does this comment mean?",
+      "parentUuid": "3e46d71d_2fcaec14",
       "revId": "42ac2872cd49c3ea46cc076d98c78e636002b4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
