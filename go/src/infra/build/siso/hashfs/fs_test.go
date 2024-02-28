@@ -1866,7 +1866,8 @@ func update(ctx context.Context, hfs *hashfs.HashFS, execRoot string, entries []
 		}
 
 		ents = append(ents, hashfs.UpdateEntry{
-			Entry:       ent,
+			Name:        ent.Name,
+			Entry:       &ent,
 			Mode:        mode,
 			ModTime:     mtime,
 			CmdHash:     cmdhash,
