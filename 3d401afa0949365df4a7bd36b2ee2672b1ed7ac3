@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3ca255_a0fb5000",
+        "filename": "build/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-28T19:04:52Z",
+      "side": 1,
+      "message": "Not really, e.g. https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/swarm_docker_tools.yaml (basically vpython scripts packaged into a cipd package for easier distribution, they still require vpython to fetch dependencies at runtime)",
+      "range": {
+        "startLine": 5,
+        "startChar": 42,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "3d401afa0949365df4a7bd36b2ee2672b1ed7ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
