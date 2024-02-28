@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6bb15f0_d66ec55a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 3620,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-02-28T02:13:17Z",
+      "side": 1,
+      "message": "Do you mean I should edit functions e.g. `updateROVPDToInvExec` to add the logic to generate a random value for the mac addresses, in case the value is no in the inventory?",
+      "parentUuid": "1ae6b82e_5c830280",
+      "revId": "42ac2872cd49c3ea46cc076d98c78e636002b4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af4d0e72_9cd90ee2",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 12
