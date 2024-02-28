@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472244a9_2ee1a435",
+        "filename": "go/src/infra/cros/cmd/kron/pubsub/recieve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-02-28T23:35:23Z",
+      "side": 0,
+      "message": "are we storing these anywhere now?",
+      "range": {
+        "startLine": 193,
+        "startChar": 23,
+        "endLine": 194,
+        "endChar": 34
+      },
+      "revId": "cf0fa70c78de5554748943e263d09d1295bd95bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
