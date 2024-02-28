@@ -16,6 +16,24 @@
       "message": "I wonder if we should also populate swarming hostname for them as well... @weiweilin@google.com \n\n(But it could be addressed in a separate CL)",
       "revId": "82ad543db60621f17b4be5bb39a503d290d6f59c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773326b9_fcd7be78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-02-28T05:37:42Z",
+      "side": 1,
+      "message": "Do you mean infra.backend.hostname? That\u0027s needed to display the bot link in the UI.\nThe worst thing can happen is that users will get a broken link.\nMight be ok if those builds are not important and are expected to be migrated to v2 soon.",
+      "parentUuid": "e7112372_e632eebd",
+      "revId": "82ad543db60621f17b4be5bb39a503d290d6f59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
