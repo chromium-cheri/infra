@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d9a0b1_539ae320",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "Can you add a comment about what it does?\n\n```suggestion\n// checkLocalOutputs checks if all outputs are on local disk.\n// if not, it returns error.\n// It ignores missing outputs added by Siso config.\nfunc (b *Builder) checkLocalOutputs(ctx context.Context, step *Step) error {\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7e07b1_be3696d9",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "`required` is easier to understand at least for me.\n\n```suggestion\n\t\t\trequired :\u003d false\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 9
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb1fd58_abe2dff7",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "ignoring missing outputs? Are they output added by Siso config?  \nI\u0027m also wondering if this should fail.\n```suggestion\n\t\t\t\tclog.Warningf(ctx, \"ignoring missing outputs %s: %v\", out, err)\n```",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6587a1_2d7aa65e",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "Is there any other error than missing error?",
+      "range": {
+        "startLine": 171,
+        "startChar": 52,
+        "endLine": 171,
+        "endChar": 55
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caf6f5e_276da863",
+        "filename": "go/src/infra/build/siso/hashfs/digester.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "What is the difference between `d.q` and `d.queue`? \nCan the log be more explicit rather than the `(%d+%d)`?",
+      "range": {
+        "startLine": 128,
+        "startChar": 37,
+        "endLine": 128,
+        "endChar": 66
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5999c70_d25f91ff",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "Why is this field added?",
+      "range": {
+        "startLine": 800,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 12
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0517d8c_cb525954",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "Should this check `ent.IsLocal` to be more readable? Or Entry\u003dnil and IsLocal\u003dtrue have different meaning? \n\nAt very least, please leave a comment on this condition.",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 14
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd518b82_27187571",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "```suggestion\n// RetrieveUpdateEntriesFromLocal gets UpdateEntry for fnames at root from local disk. This is intended to be used for local execution outputs. The local outputs should have already been added to hfs via cmd.RecordOutputsFromLocal().\n// It won\u0027t wait for digest calculation for entries, so UpdateEntry\u0027s Entry\n// will be nil.\n// It will forget recorded enties when err (doesn\u0027t exist or so).\nfunc (hfs *HashFS) RetrieveUpdateEntriesFromLocal(ctx context.Context, root string, fnames []string) []UpdateEntry {\n```",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 0
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207323ab_d50d7d68",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "Why is `this os.Lstat` necessary in addition to `hfs.Stat` below?",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 32
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b39d0cf_e239a49f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "What is this 2nd Stat for?",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1036,
+        "endChar": 38
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13542448_fa7734e0",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-02-28T09:05:29Z",
+      "side": 1,
+      "message": "I have no idea what this condition means... can you have an explanation here?\n\n```suggestion\n\t\t\t\t} else if len(e.cmdhash) \u003e 0 \u0026\u0026 e.directory \u003d\u003d nil {\n\t\t\t\t\t// if cmdhash is set, it is a generated file.\n\t\t\t\t\t// if digest is not set, it is a source file.\n\t\t\t\t\t// if directory is set, it is a directory.\n\t\t\t\t\t// if none of them, it is a generated file without digest.\n\t\t\t\t\t// it should not happen.\n```",
+      "range": {
+        "startLine": 430,
+        "startChar": 14,
+        "endLine": 430,
+        "endChar": 55
+      },
+      "revId": "c7c70b2eba84f0d0354b7ce5ff8afb71d682780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
