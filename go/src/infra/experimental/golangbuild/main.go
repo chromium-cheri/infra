@@ -152,7 +152,9 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"strings"
@@ -257,8 +259,27 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		experiments[ex] = struct{}{}
 	}
 
+	// Define working directory.
+	cwd, err := os.Getwd()
+	if err != nil {
+		return nil, infraErrorf("get CWD")
+	}
+
+	// Set up buildSpec.
+	spec, err = deriveBuildSpec(ctx, st.Build(), inputs, cwd, experiments)
+	if err != nil {
+		return nil, infraWrap(err)
+	}
+
+	// Emit a step and a log describing our new input properties.
+	if spec.impersonatedBuilder != "" {
+		if err := emitBuilderImpersonationStep(ctx, spec); err != nil {
+			return nil, err
+		}
+	}
+
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, spec.inputs, spec.experiments)
 	if err != nil {
 		return nil, err
 	}
@@ -271,17 +292,6 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	ctx, err = casInstanceFromEnv(ctx)
 	if err != nil {
 		return nil, infraErrorf("casInstanceFromEnv: %w", err)
-	}
-
-	// Define working directory.
-	cwd, err := os.Getwd()
-	if err != nil {
-		return nil, infraErrorf("get CWD")
-	}
-
-	spec, err = deriveBuildSpec(ctx, cwd, experiments, st, inputs)
-	if err != nil {
-		return nil, infraWrap(err)
 	}
 
 	// Set up environment.
@@ -317,4 +327,27 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 // determines what to do once we have all that.
 type runner interface {
 	Run(ctx context.Context, spec *buildSpec) error
+}
+
+func emitBuilderImpersonationStep(ctx context.Context, spec *buildSpec) (err error) {
+	step, _ := build.StartStep(ctx, fmt.Sprintf("impersonate %s", spec.impersonatedBuilder))
+	defer endInfraStep(step, &err)
+
+	// Write out the properties as JSON.
+	log := step.Log("properties")
+	enc := json.NewEncoder(log)
+	enc.SetIndent("", "    ")
+	if err := enc.Encode(spec.inputs); err != nil {
+		return err
+	}
+
+	// Write out the experiments we adopted.
+	log = step.Log("experiments")
+	for ex := range spec.experiments {
+		_, err := io.WriteString(log, ex+"\n")
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
