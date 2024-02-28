@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "172e56f3_8d693898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-28T01:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d7047d4_4e12a220",
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97a006a_7a35075b",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-27T07:44:26Z",
       "side": 1,
       "message": "ForgetMissings handles add case here?",
+      "range": {
+        "startLine": 143,
+        "startChar": 25,
+        "endLine": 143,
+        "endChar": 28
+      },
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394ecd7c_dcc01de7",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-28T01:58:04Z",
+      "side": 1,
+      "message": "no, but problematic command of this case would add/remove files that are not known in ninja build graph.",
+      "parentUuid": "c97a006a_7a35075b",
       "range": {
         "startLine": 143,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d05489_e9491d68",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-28T01:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df88a395_5e239750",
+      "range": {
+        "startLine": 145,
+        "startChar": 20,
+        "endLine": 145,
+        "endChar": 34
+      },
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84cf854a_374334ea",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-02-27T09:02:28Z",
       "side": 1,
       "message": "Does it make sense to have `Availables` method in hashfs?\n\nIt looks slightly different from the first part of ForgetMissings, though.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/hashfs/fs.go;l\u003d634-648?q\u003df:siso%20ForgetMissings%20-file:%5Eout%20-file:%5Egen",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "4a5e4650266ce00cfbe67502a0ad275d3eb476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f35703b_d27d395f",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-02-28T01:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cf854a_374334ea",
       "range": {
         "startLine": 147,
         "startChar": 0,
