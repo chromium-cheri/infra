@@ -11,6 +11,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	fleetcostpb "infra/cros/fleetcost/api"
+	"infra/cros/fleetcost/internal/costserver/maskutils"
 	"infra/cros/fleetcost/internal/costserver/models"
 )
 
@@ -40,4 +41,18 @@ func ListCostIndicators(ctx context.Context, limit int) ([]*fleetcostpb.CostIndi
 		return nil, err
 	}
 	return out, nil
+}
+
+// UpdateCostIndicator extracts a cost indicator from the database.
+func UpdateCostIndicator(ctx context.Context, costIndicator *models.CostIndicatorEntity, fields []string) (*models.CostIndicatorEntity, error) {
+	oldCostIndicator := costIndicator.Clone()
+	newCostIndicator := costIndicator
+	if err := datastore.Get(ctx, oldCostIndicator); err != nil {
+		return nil, err
+	}
+	maskutils.UpdateCostIndicatorProto(oldCostIndicator.CostIndicator, newCostIndicator.CostIndicator, fields)
+	if err := datastore.Put(ctx, oldCostIndicator); err != nil {
+		return nil, err
+	}
+	return oldCostIndicator, nil
 }
