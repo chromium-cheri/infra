@@ -11,13 +11,23 @@ option go_package = "infra/experimental/golangbuild/golangbuildpb";
 import "go.chromium.org/luci/buildbucket/proto/common.proto";
 
 // Input properties.
+//
+// Note: If you add a new field that is intended to be mutable in the
+// configuration, make sure you also update validateInputsUpdate.
 message Inputs {
   // Name of the Gerrit project to be tested.
   string project = 1;
 
   // GoBranch specifies what Go toolchain branch to use.
+  //
   // Its value is a branch name like "master" or "release-branch.go1.20"
   // (the "refs/heads/" prefix is omitted).
+  //
+  // This value is required on subrepo builds. If this value is
+  // omitted for main Go repository builds, it will be inferred
+  // from the Gerrit change or Gitiles commit that triggered this
+  // build. It will then be used to update the rest of the properties
+  // to match.
   string go_branch = 2;
 
   // Host is the port we're building on. In most cases this is the default
@@ -160,6 +170,9 @@ message Inputs {
 
   // Properties specific to MODE_PERF.
   PerfMode perf_mode = 29;
+
+  // ImpersonationBucket is the buildbucket bucket to use when impersonating other builders.
+  string impersonation_bucket = 32;
 }
 
 message Port {
@@ -252,8 +265,6 @@ message PerfMode {
   //
   // Baseline is always defined relative to Inputs.Project and the
   // Gitiles host https://go.googlesource.com.
-  //
-  // Note: this property is mutable in the builder configuration.
   string baseline = 1;
 }
 

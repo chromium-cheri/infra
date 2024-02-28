@@ -16,16 +16,14 @@ import (
 
 	clouddatastore "cloud.google.com/go/datastore"
 	"google.golang.org/api/option"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/auth"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/api/gerrit"
 	lucierrors "go.chromium.org/luci/common/errors"
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/gae/impl/cloud"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-	"go.chromium.org/luci/luciexe/build"
 	sauth "go.chromium.org/luci/server/auth"
 
 	"infra/experimental/golangbuild/golangbuildpb"
@@ -35,17 +33,20 @@ import (
 type buildSpec struct {
 	auth *auth.Authenticator
 
-	builderName        string
-	bucket             string
-	workdir            string
-	goroot             string
-	gopath             string
-	gocacheDir         string
-	goplscacheDir      string
-	priority           int32
-	golangbuildVersion string
+	builderName         string
+	impersonatedBuilder string
+	bucket              string
+	workdir             string
+	goBranch            string
+	goroot              string
+	gopath              string
+	gocacheDir          string
+	goplscacheDir       string
+	priority            int32
+	golangbuildVersion  string
 
-	inputs *golangbuildpb.Inputs
+	invokedInputs *golangbuildpb.Inputs // the properties we were invoked with
+	inputs        *golangbuildpb.Inputs // the properties we're running with
 
 	goSrc      *sourceSpec // the Go repo spec
 	subrepoSrc *sourceSpec // the x/ repo spec, or nil if inputs.Project == "go"
@@ -53,69 +54,18 @@ type buildSpec struct {
 
 	invocation string // current ResultDB invocation
 
-	experiments map[string]struct{}
+	invokedExperiments map[string]struct{}
+	experiments        map[string]struct{}
 }
 
-func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]struct{}, st *build.State, inputs *golangbuildpb.Inputs) (*buildSpec, error) {
-	authenticator := createAuthenticator(ctx)
+func deriveBuildSpec(ctx context.Context, build *bbpb.Build, inputs *golangbuildpb.Inputs, cwd string, experiments map[string]struct{}) (*buildSpec, error) {
+	// Create an authenticator.
+	auth := createAuthenticator(ctx)
 
-	// Build the sourceSpec we were invoked with.
-	gitilesCommit := st.Build().GetInput().GetGitilesCommit()
-	var gerritChange *bbpb.GerritChange
-	if changes := st.Build().GetInput().GetGerritChanges(); len(changes) > 1 {
-		return nil, fmt.Errorf("no support for multiple GerritChanges")
-	} else if len(changes) != 0 {
-		gerritChange = changes[0]
-	}
-	var changedProject, changedBranch string
-	switch {
-	case gerritChange != nil && gitilesCommit != nil:
-		return nil, fmt.Errorf("only a Gerrit change or a Gitiles commit is supported, not both")
-	case gerritChange == nil && gitilesCommit != nil:
-		changedProject = gitilesCommit.Project
-		changedBranch = refToBranch(gitilesCommit.Ref)
-	case gerritChange != nil && gitilesCommit == nil:
-		changedProject = gerritChange.Project
-		hc, err := authenticator.Client()
-		if err != nil {
-			return nil, fmt.Errorf("authenticator.Client: %w", err)
-		}
-		gc, err := gerrit.NewRESTClient(hc, gerritChange.Host, true)
-		if err != nil {
-			return nil, fmt.Errorf("gerrit.NewRESTClient: %w", err)
-		}
-		changeInfo, err := gc.GetChange(ctx, &gerritpb.GetChangeRequest{
-			Number:  gerritChange.Change,
-			Project: gerritChange.Project,
-		})
-		if err != nil {
-			return nil, fmt.Errorf("gc.GetChange: %w", err)
-		}
-		changedBranch = changeInfo.Branch
-	default:
-		return nil, fmt.Errorf("no commit or change specified for build and test")
-	}
-	if !isGoProject(inputs.Project) && changedProject != inputs.Project && !isGoProject(changedProject) {
-		// This case is something like a "build" commit for an "image" build, which
-		// doesn't make any sense.
-		return nil, fmt.Errorf("unexpected change and project pairing: %s vs. %s", changedProject, inputs.Project)
-	}
-
-	// Figure out what our Go and subrepo commits are, but retain
-	// which one we were invoked with.
-	invokedSrc := &sourceSpec{
-		project: changedProject,
-		branch:  changedBranch,
-		commit:  gitilesCommit,
-		change:  gerritChange,
-		// TODO(mknyszek): Cherry-pick and/or rebase change(s) onto branch if it's
-		// not a dry-run. Currently all we have are dry-runs, and we need to be
-		// careful that child builds (build mode and test mode) also understand that
-		// it's a dry run. Passing that information would be complicated and hacky
-		// at present, but in the future go.chromium.org/luci/luciexe/build/cv could
-		// be extended to expose the full CV proto, which we should then pass onto
-		// child builds before changing this.
-		cherryPick: false,
+	// Compute the source spec we were invoked with.
+	invokedSrc, err := sourceFromBuild(ctx, auth, build, inputs)
+	if err != nil {
+		return nil, err
 	}
 
 	// For now, the internal repository is only supported for invokedSrc, so hard-code
@@ -124,35 +74,77 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 	// TODO: In the future, we will probably have subrepos in the security repository.
 	// Which version of Go will we want to test against in that case?
 
+	builderProject := build.GetBuilder().GetProject()
+	builderBucket := build.GetBuilder().GetBucket()
+	builderName := build.GetBuilder().GetBuilder()
+
 	var goSrc, subrepoSrc *sourceSpec
-	var err error
+	var goBranch, impersonatedBuilder string
+	invokedInputs := inputs
+	invokedExperiments := experiments
 	if isGoProject(invokedSrc.project) {
 		goSrc = invokedSrc
 		if !isGoProject(inputs.Project) {
 			// We're testing the tip of inputs.Project's main branch against a Go commit.
-			subrepoSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, inputs.Project, mainBranch)
+			subrepoSrc, err = sourceForBranch(ctx, auth, publicGoHost, inputs.Project, mainBranch)
 			if err != nil {
-				return nil, fmt.Errorf("sourceForBranch: %w", err)
+				return nil, infraErrorf("sourceForBranch: %w", err)
 			}
 		}
 		if inputs.GoCommit != "" {
-			return nil, fmt.Errorf("GoCommit can be set only when invoked in a project other than 'go'")
+			return nil, infraErrorf("GoCommit can be set only when invoked in a project other than 'go'")
+		}
+		goBranch = inputs.GoBranch
+		if goBranch == "" {
+			goBranch = invokedSrc.branch
+
+			// Grab the bucket we need to target.
+			goBranchBucket := inputs.ImpersonationBucket
+			if goBranchBucket == "" {
+				return nil, infraErrorf("impersonation_bucket property is empty, but required when go_branch is empty")
+			}
+
+			// Get the builder name prefix for the branch.
+			prefix, err := goBranchToBuilderPrefix(goBranch)
+			if err != nil {
+				return nil, infraErrorf("obtaining builder info for impersonation: %w", err)
+			}
+
+			// Get builder info. In this context, we have to contact buildbucket since our inputs
+			// are probably wrong and/or incomplete.
+			goBranchBuilderName := fmt.Sprintf("%s/%s/%s-%s", builderProject, goBranchBucket, prefix, builderName)
+			goBranchInputs, goBranchExperiments, err := getBuilderInfo(ctx, goBranchBuilderName)
+			if err != nil {
+				return nil, infraErrorf("obtaining builder info for impersonation: %w", err)
+			}
+			// Update our properties. validateInputsUpdate will try to catch any invalid updates,
+			// for instance, updates of mutable fields.
+			if err := validateInputsUpdate(inputs, goBranchInputs); err != nil {
+				return nil, infraErrorf("validating updated builder properties: %w", err)
+			}
+			impersonatedBuilder = goBranchBuilderName
+			inputs = goBranchInputs
+			experiments = goBranchExperiments
 		}
 	} else {
 		subrepoSrc = invokedSrc
 		if inputs.GoCommit == "" {
 			// We're testing the tip of inputs.GoBranch against a commit to inputs.Project.
-			goSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, "go", inputs.GoBranch)
+			goSrc, err = sourceForBranch(ctx, auth, publicGoHost, "go", inputs.GoBranch)
 			if err != nil {
-				return nil, fmt.Errorf("sourceForBranch: %w", err)
+				return nil, infraErrorf("sourceForBranch: %w", err)
 			}
 		} else {
 			// We're testing a commit on inputs.GoBranch that was already selected for us.
 			goSrc, err = sourceForGoBranchAndCommit(publicGoHost, inputs.GoBranch, inputs.GoCommit)
 			if err != nil {
-				return nil, fmt.Errorf("sourceForGoBranchAndCommit: %w", err)
+				return nil, infraErrorf("sourceForGoBranchAndCommit: %w", err)
 			}
 		}
+		if inputs.GoBranch == "" {
+			return nil, infraErrorf("missing go_branch property, which is required to proceed")
+		}
+		goBranch = inputs.GoBranch
 	}
 
 	// Validate BuildersToTriggerAfterToolchainBuild invariant.
@@ -174,23 +166,47 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 	}
 
 	return &buildSpec{
-		auth:               authenticator,
-		builderName:        st.Build().GetBuilder().GetBuilder(),
-		bucket:             st.Build().GetBuilder().GetBucket(),
-		workdir:            cwd,
-		goroot:             filepath.Join(cwd, "goroot"),
-		gopath:             filepath.Join(cwd, "gopath"),
-		gocacheDir:         filepath.Join(cwd, "gocache"),
-		goplscacheDir:      filepath.Join(cwd, "goplscache"),
-		priority:           st.Build().GetInfra().GetSwarming().GetPriority(),
-		golangbuildVersion: st.Build().GetExe().GetCipdVersion(),
-		inputs:             inputs,
-		invocation:         st.Build().GetInfra().GetResultdb().GetInvocation(),
-		goSrc:              goSrc,
-		subrepoSrc:         subrepoSrc,
-		invokedSrc:         invokedSrc,
-		experiments:        experiments,
+		auth:                auth,
+		builderName:         builderName,
+		impersonatedBuilder: impersonatedBuilder,
+		bucket:              builderBucket,
+		workdir:             cwd,
+		goBranch:            goBranch,
+		goroot:              filepath.Join(cwd, "goroot"),
+		gopath:              filepath.Join(cwd, "gopath"),
+		gocacheDir:          filepath.Join(cwd, "gocache"),
+		goplscacheDir:       filepath.Join(cwd, "goplscache"),
+		priority:            build.GetInfra().GetSwarming().GetPriority(),
+		golangbuildVersion:  build.GetExe().GetCipdVersion(),
+		invokedInputs:       invokedInputs,
+		inputs:              inputs,
+		invocation:          build.GetInfra().GetResultdb().GetInvocation(),
+		goSrc:               goSrc,
+		subrepoSrc:          subrepoSrc,
+		invokedSrc:          invokedSrc,
+		invokedExperiments:  invokedExperiments,
+		experiments:         experiments,
 	}, nil
+}
+
+func goBranchToBuilderPrefix(branch string) (string, error) {
+	if branch == mainBranch {
+		return "gotip", nil
+	}
+	if vers, ok := strings.CutPrefix(branch, "release-branch."); ok {
+		return vers, nil
+	}
+	return "", fmt.Errorf("branch %q is not a supported Go branch", branch)
+}
+
+func validateInputsUpdate(old, new *golangbuildpb.Inputs) error {
+	if old.GoCommit != new.GoCommit {
+		return fmt.Errorf("updated mutable property when updating input properties: go_commit")
+	}
+	if !proto.Equal(old.TestShard, new.TestShard) {
+		return fmt.Errorf("updated mutable property when updating input properties: test_shard")
+	}
+	return nil
 }
 
 func (b *buildSpec) setEnv(ctx context.Context) context.Context {
@@ -386,7 +402,7 @@ func (b *buildSpec) wrapTestCmd(ctx context.Context, cmd *exec.Cmd) *exec.Cmd {
 		"-var", fmt.Sprintf("host_goos:%s", b.inputs.Host.Goos),
 		"-var", fmt.Sprintf("host_goarch:%s", b.inputs.Host.Goarch),
 		"-var", fmt.Sprintf("builder:%s", b.builderName),
-		"-var", fmt.Sprintf("go_branch:%s", b.inputs.GoBranch),
+		"-var", fmt.Sprintf("go_branch:%s", b.goBranch),
 		"-tag", fmt.Sprintf("bootstrap_version:%s", b.inputs.BootstrapVersion),
 	}
 	if b.inputs.RaceMode {

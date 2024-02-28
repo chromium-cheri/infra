@@ -66,6 +66,11 @@ func gomoteSetup(ctx context.Context, builderName string, args []string) error {
 		return infraErrorf("obtaining builder info: %w", err)
 	}
 
+	// We cannot proceed with an empty GoBranch.
+	if inputs.GoBranch == "" {
+		return infraErrorf("only builders with a populated go_branch property are supported")
+	}
+
 	log.Printf("installing tools...")
 
 	// Install some tools we'll need, including a bootstrap toolchain.
