@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1132e90_84363af7",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1532146
+      },
+      "writtenOn": "2024-02-29T22:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add5becd_1988d9d6",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 96
+      },
+      "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beefaffc_73a1ff97",
@@ -72,6 +96,24 @@
       "writtenOn": "2024-02-29T19:50:47Z",
       "side": 1,
       "message": "Note https://source.chromium.org/chromium/infra/infra/+/main:docker/docker_devices/Dockerfile;drc\u003dbeef78d6298a5b1b896dd801ce1c9fce775e8451;l\u003d11-14\n\nNot sure if it\u0027s still needed. Welcome to try without it",
+      "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4e9ac6_d6f9d3f6",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1532146
+      },
+      "writtenOn": "2024-02-29T22:24:17Z",
+      "side": 1,
+      "message": "It builds without it, but perhaps it\u0027s used in tests (I\u0027ve seen errors related to timezone). I\u0027ll add it anyway.",
+      "parentUuid": "beefaffc_73a1ff97",
       "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
