@@ -16,6 +16,69 @@
       "message": "@vadimsh@chromium.org Can you take a look at the go.mod changes? This enables sql mocking in tests.",
       "revId": "d457009d1e5022f53bf5f6e0ea3e715194666c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e707f07_17326d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T01:07:55Z",
+      "side": 1,
+      "message": "go.mod lgtm but I\u0027m not sure I should be reviewing the rest of the code. It should be someone who co-own this service with you. Me learning this code is pointless.",
+      "revId": "d457009d1e5022f53bf5f6e0ea3e715194666c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3f112a_5baccf44",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T01:07:55Z",
+      "side": 1,
+      "message": "This should be stored inside `s`. Opening a new connection to the DB for every request (and then not closing it) is expensive and will lead to memory leaks.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "d457009d1e5022f53bf5f6e0ea3e715194666c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827ba20f_34f0faf0",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T01:07:55Z",
+      "side": 1,
+      "message": "I believe these are supposed to be initialized once and then reused many times. If you are going to use it only once, might just as well use https://pkg.go.dev/database/sql#DB.QueryRowContext (it will likely be faster than preparing and then discarding statements all the time).",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "d457009d1e5022f53bf5f6e0ea3e715194666c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
