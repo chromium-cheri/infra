@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26f4d58_6108af49",
+        "filename": "go/src/infra/device_manager/internal/config/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-02-29T21:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12c8c6d_446f5ec2",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "1fc32208f4264f55e8e1cfd9182bbf6134741881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711e19dd_bfda1fd3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-29T00:59:11Z",
       "side": 1,
       "message": "ignoring this seems pretty bad",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "1fc32208f4264f55e8e1cfd9182bbf6134741881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b13ee12_4441b99f",
+        "filename": "go/src/infra/device_manager/internal/database/alloydb.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-02-29T21:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711e19dd_bfda1fd3",
       "range": {
         "startLine": 32,
         "startChar": 5,
