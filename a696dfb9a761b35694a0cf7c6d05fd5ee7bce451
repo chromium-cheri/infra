@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68109d7f_bbbd5769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-02-29T17:19:51Z",
+      "side": 1,
+      "message": "LED:\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/a6abae8484cb3f11909d78bda3d95836e299270b6fd9d629e94a8b058a6369ea/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nNearbyShare LED (Pending at time of writing):\nhttps://chromeos-swarming.appspot.com/task?id\u003d680e8e05e6c19910",
+      "revId": "a696dfb9a761b35694a0cf7c6d05fd5ee7bce451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
