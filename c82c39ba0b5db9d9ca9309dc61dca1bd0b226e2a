@@ -16,6 +16,23 @@
       "message": "Hi Gavin,\n\nPTAL at a wee cleanup. Thanks!",
       "revId": "c82c39ba0b5db9d9ca9309dc61dca1bd0b226e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697e500d_be97171d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-02-29T15:53:12Z",
+      "side": 1,
+      "message": "There\u0027s been some work on this script by OS infra teams, and I think the SoT lives in chromite now: eg https://crrev.com/c/5259960",
+      "revId": "c82c39ba0b5db9d9ca9309dc61dca1bd0b226e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
