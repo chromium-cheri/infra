@@ -16,6 +16,52 @@
       "message": "@vadimsh Can you take a look at the go.mod changes? This is to enable using Postgres and AlloyDB.",
       "revId": "1fc32208f4264f55e8e1cfd9182bbf6134741881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12c8c6d_446f5ec2",
+        "filename": "go/src/infra/device_manager/internal/config/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T00:59:11Z",
+      "side": 1,
+      "message": "string(secret.Active)",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "1fc32208f4264f55e8e1cfd9182bbf6134741881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711e19dd_bfda1fd3",
+        "filename": "go/src/infra/device_manager/internal/database/alloydb.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-02-29T00:59:11Z",
+      "side": 1,
+      "message": "ignoring this seems pretty bad",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "1fc32208f4264f55e8e1cfd9182bbf6134741881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
