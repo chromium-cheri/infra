@@ -33,6 +33,46 @@
       "message": "remove myself as I don\u0027t have context \u0026 time to review it today...",
       "revId": "09c983383e8b20951a2fa6891cc581f87131503f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d44329_98810129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-29T19:34:46Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "09c983383e8b20951a2fa6891cc581f87131503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d624d28_cec82d96",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-02-29T19:34:46Z",
+      "side": 1,
+      "message": "Is this intentional? The update is same as the existing entity\n```suggestion\n\t\t\tName:  \"new-name\",\n\t\t\tBoard: \"new-board\",\n```",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 22
+      },
+      "revId": "09c983383e8b20951a2fa6891cc581f87131503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
