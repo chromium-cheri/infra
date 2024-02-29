@@ -396,6 +396,9 @@ func stepTimeout(ctx context.Context, d string) time.Duration {
 		clog.Warningf(ctx, "failed to parse duration %q: %v", d, err)
 		return 0
 	}
+	if experiments.Enabled("no-fallback", "no-fallback ignore timeout to avoid deadline exceeded error") {
+		return 0
+	}
 	return dur
 }
 
