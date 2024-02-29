@@ -73,6 +73,30 @@
       },
       "revId": "09c983383e8b20951a2fa6891cc581f87131503f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84eed1dd_57c483fe",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-02-29T19:55:13Z",
+      "side": 1,
+      "message": "+1, I think you want to use different content to actually test the update is went through?",
+      "parentUuid": "7d624d28_cec82d96",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 22
+      },
+      "revId": "09c983383e8b20951a2fa6891cc581f87131503f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
