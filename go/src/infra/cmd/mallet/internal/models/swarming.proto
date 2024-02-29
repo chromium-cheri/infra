@@ -1,0 +1,125 @@
+// Copyright 2022 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package infra.cmd.mallet.internal.models;
+
+option go_package = "infra/cmd/mallet/internal/models;modelspb";
+
+message  BotToken {
+    repeated string project = 1;
+}
+message BotAuth {
+    BotToken require_gce_vm_token = 1;
+    string require_service_account = 2;
+    bool require_luci_machine_token = 3;
+    string ip_whitelist = 4;
+}
+message ExternalSchedulers {
+    string address = 1;
+    string id = 2;
+    repeated string dimensions = 3;
+    bool enabled = 4;
+}
+message Pool {
+    string swarming = 5;
+    repeated string name = 1;
+    repeated string owners = 2;
+    string realm = 3;
+    string default_task_realm =4;
+
+    repeated ExternalSchedulers external_schedulers = 6;
+    string task_template = 7;
+    string task_template_deployment = 8;
+    rbe_migration rbe_migration =9;
+    scheduling_algorithm scheduling_algorithm = 10;
+}
+
+message Cache {
+    string name = 1;
+    string path = 2;
+}
+message cipd_package {
+    string path = 1;
+    string pkg = 2;
+    string version = 3;
+}
+message client_package {
+    string version = 1;
+    string package_name = 2;
+}
+message cipd{
+ string             server = 1;
+ repeated client_package client_package = 2;
+}
+message env {
+    string var = 1;
+          repeated string prefix = 2;
+}
+message task_template_deployment {
+    string name = 1;
+        prod prod = 2;
+}
+
+enum scheduling_algorithm {
+    SCHEDULING_ALGORITHM_NONE = 0;
+    SCHEDULING_ALGORITHM_FIFO=1;
+    SCHEDULING_ALGORITHM_LIFO = 2;
+}
+enum allocation {
+    NO_ALLOCATION = 0;
+    RBE = 1;
+    SWARMING = 2;
+    HYBRID = 3;
+}
+
+message bot_mode_allocation {
+    allocation mode = 1;
+    int32 percent = 2;
+}
+message rbe_migration {
+    string rbe_instance =1;
+    int32 rbe_mode_percent = 2;
+    repeated bot_mode_allocation bot_mode_allocation = 3;
+  }
+
+message prod {
+    repeated string include  =1;
+}
+message TaskTemplate {
+        string name = 1;
+        repeated Cache cache = 2;
+        repeated cipd_package cipd_package  =3;
+        repeated env env = 4;
+}
+
+message PoolGroups {
+    repeated Pool pool = 1;
+    repeated TaskTemplate task_template = 2;
+    repeated task_template_deployment task_template_deployment = 3;
+    repeated default_external_services default_external_services =4;
+}
+
+message BotGroup {
+    string name = 1;
+    string realm = 10;
+    repeated string owners = 2;
+    repeated string bot_id = 3;
+    repeated string bot_id_prefix = 4;
+    repeated string dimensions = 5;
+    repeated BotAuth auth = 6;
+    string system_service_account = 7;
+    string bot_config_script = 8;
+    string logs_cloud_project = 9;
+}
+
+message BotGroups {
+    repeated string trusted_dimensions = 1;
+    repeated BotGroup bot_group =2;
+}
+
+message default_external_services {
+    repeated cipd cipd=1;
+  }
