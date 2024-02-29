@@ -16,6 +16,64 @@
       "message": "Needs https://chromium-review.googlesource.com/c/chromium/src/+/5331858",
       "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "854d71fd_491b4312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-02-29T19:50:47Z",
+      "side": 1,
+      "message": "I hadn\u0027t realized install-build-deps throws an error today on non-x86. This lgtm, but install-build-deps owners might want to keep it x86-only. In which case, just apt-get\u0027ing the needed packages here would be fine too. Let\u0027s see what thakis/thomasanderson say though.",
+      "parentUuid": "05bb5b47_6fcf7f5a",
+      "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add5becd_1988d9d6",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-02-29T19:50:47Z",
+      "side": 1,
+      "message": "nit: keep sorted",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 96
+      },
+      "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beefaffc_73a1ff97",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-02-29T19:50:47Z",
+      "side": 1,
+      "message": "Note https://source.chromium.org/chromium/infra/infra/+/main:docker/docker_devices/Dockerfile;drc\u003dbeef78d6298a5b1b896dd801ce1c9fce775e8451;l\u003d11-14\n\nNot sure if it\u0027s still needed. Welcome to try without it",
+      "revId": "b8f91f9a40d6d29476321c5c40d533895d5dfcc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
