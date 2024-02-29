@@ -129,6 +129,10 @@ func fromDigest(d digest.Digest) *pb.Digest {
 // SetState sets states to the HashFS.
 func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 	start := time.Now()
+	cwd, err := os.Getwd()
+	if err != nil {
+		return err
+	}
 	outputLocal := hfs.opt.OutputLocal
 	var neq, nnew, nnotexist, nfail, ninvalidate atomic.Int64
 	var dirty atomic.Bool
@@ -153,6 +157,19 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 			if runtime.GOOS == "windows" {
 				ent.Name = strings.TrimPrefix(ent.Name, `\`)
 			}
+
+			if dir, base := filepath.Split(ent.Name); strings.HasPrefix(base, ".siso_") || strings.HasPrefix(base, "siso.") || strings.HasPrefix(base, "siso_") || strings.HasPrefix(base, ".ninja_log") {
+				dir = filepath.Clean(dir)
+				if dir == cwd {
+					clog.Infof(ctx, "ignore siso file %s", ent.Name)
+					return nil
+				}
+				if log.V(1) {
+					// e.g. build/toolchain/siso.gni
+					clog.Infof(ctx, "not cwd=%s: %s", cwd, ent.Name)
+				}
+			}
+
 			fi, err := os.Lstat(ent.Name)
 			if errors.Is(err, os.ErrNotExist) {
 				if log.V(1) {
@@ -257,7 +274,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 			return err
 		})
 	}
-	err := eg.Wait()
+	err = eg.Wait()
 	if err != nil {
 		return err
 	}
