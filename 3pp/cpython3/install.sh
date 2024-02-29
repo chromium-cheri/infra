@@ -117,6 +117,10 @@ else
       "$DEPS_PREFIX/lib/libnsl.a"
   )
 
+  if [[ $_3PP_PLATFORM == "linux-riscv64" ]]; then
+      WITH_LIBS+=" -ltirpc"
+  fi
+
   # On Linux, we need to ensure that most symbols from our static-embedded
   # libraries (notably OpenSSL) don't get exported. If they do, they can
   # conflict with the same libraries from wheels or other dynamically
