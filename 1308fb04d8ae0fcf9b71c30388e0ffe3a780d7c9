@@ -56,6 +56,30 @@
       },
       "revId": "1308fb04d8ae0fcf9b71c30388e0ffe3a780d7c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f1a1bf_2fe89817",
+        "filename": "go/src/infra/device_manager/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-29T00:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a180ea_702ce118",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1308fb04d8ae0fcf9b71c30388e0ffe3a780d7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
