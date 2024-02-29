@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c5098e_963d8d29",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-02-29T17:54:09Z",
+      "side": 1,
+      "message": "I think this URL change might not work as you expect because issues.chromium.org does not support the same set of URLs as bugs.chromium.org does - I would recommend testing examples of URLs produced by this code to see if they give the behavior you want.",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 222
+      },
+      "revId": "d649dc5f06f5c054eac0204973aa81400e38bcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
