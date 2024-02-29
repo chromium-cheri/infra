@@ -51,7 +51,51 @@ func SetDBConfig(server *Server, dbconf database.DatabaseConfig) {
 }
 
 func (s *Server) LeaseDevice(ctx context.Context, r *api.LeaseDeviceRequest) (*api.LeaseDeviceResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "LeaseDevice is not implemented")
+	// API Logic:
+	//
+	// 1. Validate request
+	// √2. Check idempotency key
+	// √  a. If match and not expired, return current record.
+	// √  b. If match and expired, error.
+	// √  c. If no match, continue.
+	// √3. Check if device is available to lease.
+	// √  a. If yes, proceed.
+	// √  b. If no, error out.
+	// √4. Execute create.
+	// √  a. Inserting a DeviceLeaseRecord into DB.
+	// √  b. Update the Device state.
+	// 5. On success, fire a PubSub Device state change event.
+	//   a. Success and continue.
+	//   b. Fail then log error and continue.
+	// 6. Return no error.
+
+	logging.Debugf(ctx, "LeaseDevice: received LeaseDeviceRequest %v", r)
+
+	db := database.ConnectDB(ctx, s.dbConfig)
+
+	// Check idempotency of lease. Return if there is an existing unexpired lease.
+	rsp, err := controller.CheckLeaseIdempotency(ctx, db, r.GetIdempotencyKey())
+	if err != nil {
+		return nil, err
+	}
+	if rsp.GetDeviceLease() != nil {
+		return rsp, nil
+	}
+
+	// Parse hardware requirements. Initial iteration will take a deviceID and
+	// search for the device to lease.
+	deviceLabels := r.GetHardwareDeviceReqs().GetSchedulableLabels()
+	deviceID := deviceLabels["device_id"].GetValues()[0] // assumes only leasing one device
+	device, err := controller.GetDevice(ctx, db, deviceID)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "LeaseDevice: failed to find Device %s: %s", deviceID, err)
+	}
+	logging.Debugf(ctx, "LeaseDevice: found Device %s: %v", deviceID, device)
+
+	if !controller.IsDeviceAvailable(ctx, device.GetState()) {
+		return nil, status.Errorf(codes.Unavailable, "LeaseDevice: device %s is unavailable for lease", deviceID)
+	}
+	return controller.LeaseDevice(ctx, db, r, device)
 }
 
 func (s *Server) ReleaseDevice(ctx context.Context, r *api.ReleaseDeviceRequest) (*api.ReleaseDeviceResponse, error) {
