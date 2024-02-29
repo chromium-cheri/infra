@@ -58,7 +58,6 @@ class PackageSleuth:
     dependencies = self._GetPackagesDependencies([
         e.package
         for e in ebuilds
-        if pkg.GetPackageSupport(e, self.setup).is_supported()
     ])
 
     listed_packages = set([e.package for e in ebuilds])
@@ -84,7 +83,6 @@ class PackageSleuth:
       new_dependencies = self._GetPackagesDependencies([
           e.package
           for e in ebuilds
-          if pkg.GetPackageSupport(e, self.setup).is_supported()
       ])
 
       ebuilds += new_ebuilds
