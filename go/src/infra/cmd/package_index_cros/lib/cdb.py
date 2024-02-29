@@ -106,11 +106,6 @@ class Cdb:
       g_logger.debug('%s: Is highly volatile package. Not all checks performed',
                      self.package.full_name)
 
-    if self.package.additional_include_paths:
-      for include_path in self.package.additional_include_paths:
-        g_logger.debug('%s: Additional include path will be used: %s',
-                       self.package.full_name, include_path)
-
     for entry in self.data:
       entry['directory'] = self._GetFixedDirectory(entry)
 
@@ -181,13 +176,6 @@ class Cdb:
           raise NotImplementedError(f"Unexpected include path: {actual_path}")
       else:
         actual_arguments.append(actual_arg)
-
-
-    # Args are fixed.
-
-    if self.package.additional_include_paths:
-      for include_path in self.package.additional_include_paths:
-        actual_include_args.local.add('-I' + include_path)
 
     # Do not pass our dependencies up.
     self.package_to_include_args[self.package.full_name].local.update(

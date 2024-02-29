@@ -178,8 +178,6 @@ class Package:
     * src_dir_matches: list of tuples (temp, actual). Represents a possible
       match between temporary and actual source dirs/files. The list is sorted
       by depth: match is better when closer to desired path.
-    * additional_include_paths: list of actual paths to be added to include
-      path arguments.
     * dependencies: list of package names on which this package depends on.
 
   Raises:
@@ -288,25 +286,6 @@ class Package:
     g_logger.debug('%s: Build dir: %s', self.full_name, self.build_dir)
 
     self.src_dir_matches = self._GetSourceDirsToTempSourceDirsMap()
-
-    self.additional_include_paths = self.GetAdditionalIncludePaths()
-    if self.additional_include_paths:
-      for path in self.additional_include_paths:
-        if not os.path.isdir(path):
-          raise Package.DirsException(self,
-                                      'Additional include path does not exist',
-                                      path)
-
-  def GetAdditionalIncludePaths(self) -> List[str]:
-    """Returns a list of actual paths to be added as include path arguments."""
-
-    # Special case for chromeos-base/update_engine which pretends to be in
-    # platform2 and uses platform2 as include path. While the actual include
-    # path is {src_dir}/aosp/system with update_engine inside.
-    if self.full_name == 'chromeos-base/update_engine':
-      return [os.path.join(self.setup.src_dir, 'aosp', 'system')]
-
-    return None
 
   def _GetOrderedVersionSuffixes(self) -> List[str]:
     """
