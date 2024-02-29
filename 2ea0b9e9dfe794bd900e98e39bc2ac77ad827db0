@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cff942_3900b8b2",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/models/cost_indicator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-02-29T01:50:27Z",
+      "side": 1,
+      "message": "Fixed in other CL: https://chromium-review.googlesource.com/c/infra/infra/+/5334340",
+      "parentUuid": "588b6085_ce4dd456",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "2ea0b9e9dfe794bd900e98e39bc2ac77ad827db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c836d1c_4977c26e",
