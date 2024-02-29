@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c3498f_46ae1e11",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-02-29T08:51:37Z",
+      "side": 1,
+      "message": "Just compare base with \".ninja_log\"?",
+      "range": {
+        "startLine": 161,
+        "startChar": 172,
+        "endLine": 161,
+        "endChar": 176
+      },
+      "revId": "3bfca3e5e994e076ef1b6c4910ab5d05cc0e712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
