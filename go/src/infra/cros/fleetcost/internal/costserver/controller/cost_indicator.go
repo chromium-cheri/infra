@@ -15,7 +15,7 @@ import (
 )
 
 // PutCostIndicator puts a cost indicator into the database.
-func PutCostIndicator(ctx context.Context, costIndicator *models.CostIndicator) error {
+func PutCostIndicator(ctx context.Context, costIndicator *models.CostIndicatorEntity) error {
 	if costIndicator == nil {
 		return errors.New("costIndicator cannot be nil")
 	}
@@ -23,7 +23,7 @@ func PutCostIndicator(ctx context.Context, costIndicator *models.CostIndicator) 
 }
 
 // GetCostIndicator extracts a cost indicator from the database.
-func GetCostIndicator(ctx context.Context, costIndicator *models.CostIndicator) (*models.CostIndicator, error) {
+func GetCostIndicator(ctx context.Context, costIndicator *models.CostIndicatorEntity) (*models.CostIndicatorEntity, error) {
 	if err := datastore.Get(ctx, costIndicator); err != nil {
 		return nil, err
 	}
@@ -34,7 +34,7 @@ func GetCostIndicator(ctx context.Context, costIndicator *models.CostIndicator) 
 func ListCostIndicators(ctx context.Context, limit int) ([]*fleetcostpb.CostIndicator, error) {
 	var out []*fleetcostpb.CostIndicator
 	query := datastore.NewQuery(models.CostIndicatorKind)
-	if err := datastore.Run(ctx, query, func(entity *models.CostIndicator) {
+	if err := datastore.Run(ctx, query, func(entity *models.CostIndicatorEntity) {
 		out = append(out, entity.CostIndicator)
 	}); err != nil {
 		return nil, err
