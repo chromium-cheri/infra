@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039a25ca_60e6a766",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-02-29T01:52:34Z",
+      "side": 1,
+      "message": "these names need to indicate that it\u0027s indicator entity not indicator itself.\n```suggestion\n// PutCostIndicatorEntity puts a cost indicator entity into the database.\nfunc PutCostIndicatorEntity(ctx context.Context, costIndicatorEntity *models.CostIndicatorEntity) error {\n\tif costIndicatorEntity \u003d\u003d nil {\n\t\treturn errors.New(\"costIndicatorEntity cannot be nil\")\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 43,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "750a81b5315f3a563b94eba5d9ad4810fea820ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71d6fff_035bad93",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/models/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-02-29T01:52:34Z",
+      "side": 1,
+      "message": "NewCostIndicatorEntity?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "750a81b5315f3a563b94eba5d9ad4810fea820ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
