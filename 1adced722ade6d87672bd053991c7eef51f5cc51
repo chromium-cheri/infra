@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149bf6d4_2da0e54e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-02-29T22:21:27Z",
+      "side": 1,
+      "message": "Please make sure we Push UFS and Shivas (to prod) and build new Satlab (remote access and rpc server containers) to pull Shivas (prod)",
+      "revId": "1adced722ade6d87672bd053991c7eef51f5cc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
