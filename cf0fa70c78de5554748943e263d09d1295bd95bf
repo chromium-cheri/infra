@@ -22,6 +22,30 @@
       },
       "revId": "cf0fa70c78de5554748943e263d09d1295bd95bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b3f309_a5ab3253",
+        "filename": "go/src/infra/cros/cmd/kron/pubsub/recieve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-02-29T20:25:44Z",
+      "side": 0,
+      "message": "Yup, with some of the changes i made we\u0027ll be sending these to BQ for long term analytical storage. PSQL storage is still yet to come but this is enough to allow us to remove these blanket Nack()\u0027s.",
+      "parentUuid": "472244a9_2ee1a435",
+      "range": {
+        "startLine": 193,
+        "startChar": 23,
+        "endLine": 194,
+        "endChar": 34
+      },
+      "revId": "cf0fa70c78de5554748943e263d09d1295bd95bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
