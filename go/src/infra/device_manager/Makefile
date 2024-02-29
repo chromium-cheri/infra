@@ -41,6 +41,7 @@ cover:
 # Build service image
 .PHONY: build
 build:
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o devicelease $(PROJECT_PATH)/cmd/devicelease
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o device-lease-service $(PROJECT_PATH)/cmd/device_lease_service
 
 # Run service locally as a binary
