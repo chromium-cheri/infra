@@ -9,9 +9,18 @@ ENV KVM_PACKAGES ${KVM_PACKAGES:-}
 
 RUN /usr/bin/apt-get update
 RUN /usr/bin/apt-get -y dist-upgrade
-RUN /usr/bin/apt-get -y install curl jq lsof openssh-client psmisc python3 sudo
+RUN /usr/bin/apt-get -y install curl jq lsof openssh-client psmisc python3 sudo lsb-release file
 RUN /usr/bin/apt-get -y install $ARCH_PACKAGES
 RUN /usr/bin/apt-get -y install $KVM_PACKAGES
+
+# Dependencies required for testing and development.
+RUN /bin/mkdir /tmp/setup-deps
+RUN curl -L \
+      "https://chromium.googlesource.com/chromium/src/+/HEAD/build/install-build-deps.py?format=TEXT" \
+      | base64 -d \
+      > /tmp/setup-deps/install-build-deps.py
+RUN /bin/chmod a+x /tmp/setup-deps/install-build-deps.py
+RUN /tmp/setup-deps/install-build-deps.py
 
 # Cleanup to shrink image sizes.
 RUN /usr/bin/find /var/lib/apt/lists /tmp /var/tmp /usr/share/info \
