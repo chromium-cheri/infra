@@ -13,12 +13,14 @@ import (
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"golang.org/x/sync/singleflight"
 	"google.golang.org/protobuf/proto"
 )
 
 // ActionCache is a simple action cache implementation that stores ActionResults on the local disk.
 type ActionCache struct {
 	dataDir string
+	syncer  singleflight.Group
 }
 
 // New creates a new local ActionCache. The data directory is created if it does not exist.
@@ -73,32 +75,33 @@ func (c *ActionCache) Get(actionDigest digest.Digest) (*repb.ActionResult, error
 
 // Put stores the given ActionResult for the given digest.
 func (c *ActionCache) Put(actionDigest digest.Digest, ar *repb.ActionResult) error {
-	// Marshal the action result.
-	actionResultRaw, err := proto.Marshal(ar)
-	if err != nil {
-		return err
-	}
+	_, err, _ := c.syncer.Do(actionDigest.Hash, func() (interface{}, error) {
+		// Marshal the action result.
+		actionResultRaw, err := proto.Marshal(ar)
+		if err != nil {
+			return nil, err
+		}
 
-	// Store the action result in our action cache.
-	f, err := os.CreateTemp(c.dataDir, "tmp_")
-	if err != nil {
-		return err
-	}
-	if _, err := f.Write(actionResultRaw); err != nil {
-		// Safe to ignore, because we're returning an error anyway.
-		_ = f.Close()
-		return err
-	}
-	if err := f.Close(); err != nil {
-		return err
-	}
-	if err := os.Rename(f.Name(), c.path(actionDigest)); err != nil {
-		// TODO: It's possible that on Windows we cannot rename the file to the destination because it already exists.
-		// In that case, we should check if the file is identical to the one we're trying to write, and if so, ignore the error.
-		return err
-	}
-
-	return nil
+		// Store the action result in our action cache.
+		f, err := os.CreateTemp(c.dataDir, "tmp_")
+		if err != nil {
+			return nil, err
+		}
+		if _, err := f.Write(actionResultRaw); err != nil {
+			// Safe to ignore, because we're returning an error anyway.
+			_ = f.Close()
+			return nil, err
+		}
+		if err := f.Close(); err != nil {
+			return nil, err
+		}
+		if err := os.Rename(f.Name(), c.path(actionDigest)); err != nil {
+			// TODO: This might fail on Windows if there is a race condition with a concurrent read.
+			return nil, err
+		}
+		return nil, nil
+	})
+	return err
 }
 
 // Remove deletes the cached ActionResult for the given digest.
