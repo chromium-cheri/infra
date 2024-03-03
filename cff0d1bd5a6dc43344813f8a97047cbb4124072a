@@ -22,6 +22,30 @@
       },
       "revId": "cff0d1bd5a6dc43344813f8a97047cbb4124072a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df5fdae_3725a5e4",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-03T00:43:36Z",
+      "side": 1,
+      "message": "I think this is a slightly different case: If there are multiple requests for the same action, and `SkipCacheLookup\u003dtrue` is set, then the first one runs and the others wait for the first one to finish. Then they all return the same result, which was computed by the first run, to their clients. The action cache is not involved for this.\n\nHere is the relevant part from the comment about SkipCacheLookup in remote_execution.pb:\n\n```\n// If true, the action will be executed even if its result is already\n// present in the [ActionCache][build.bazel.remote.execution.v2.ActionCache].\n// The execution is still allowed to be merged with other in-flight executions\n// of the same action, however - semantically, the service MUST only guarantee\n// that the results of an execution with this field set were not visible\n// before the corresponding execution request was sent.\n```",
+      "parentUuid": "12c0fe80_67162f73",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "cff0d1bd5a6dc43344813f8a97047cbb4124072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
