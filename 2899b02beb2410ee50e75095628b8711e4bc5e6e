@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dea4619_e218828a",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-03T00:34:19Z",
+      "side": 1,
+      "message": "Fixed in crrev.com/c/5335509.",
+      "parentUuid": "89659eec_28c913df",
+      "revId": "2899b02beb2410ee50e75095628b8711e4bc5e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fe742d_961fae69",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-18T02:14:17Z",
       "side": 1,
       "message": "might want to use https://pkg.go.dev/golang.org/x/sync/singleflight\nper action?",
+      "revId": "2899b02beb2410ee50e75095628b8711e4bc5e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70b2917_03431501",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-03T00:34:19Z",
+      "side": 1,
+      "message": "Fixed in crrev.com/c/5335429.",
+      "parentUuid": "89fe742d_961fae69",
       "revId": "2899b02beb2410ee50e75095628b8711e4bc5e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
