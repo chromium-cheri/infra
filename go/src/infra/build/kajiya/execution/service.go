@@ -10,12 +10,12 @@ import (
 	"fmt"
 	"io/fs"
 	"log"
-	"sync"
 	"time"
 
 	"cloud.google.com/go/longrunning/autogen/longrunningpb"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"golang.org/x/sync/singleflight"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -34,10 +34,8 @@ type Service struct {
 	actionCache *actioncache.ActionCache
 	cas         *blobstore.ContentAddressableStorage
 
-	// actionDigestMutexes is a map of action digests to mutexes.
-	// It's used to prevent multiple clients from executing the same action at the same time.
-	// TODO: Implement garbage collection of old entries?
-	actionDigestMutexes sync.Map
+	// actionDigestDeduper merges multiple parallel requests for the same action.
+	actionDigestDeduper singleflight.Group
 }
 
 // ExecutorInterface is an interface of Executor.
@@ -118,25 +116,26 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 		return err
 	}
 
-	// According to the REAPI specification, in-flight requests for the same `Action` may not be
-	// merged if the `DoNotCache` bit is set.
-	if !action.DoNotCache {
-		// By locking on the action digest, we ensure that only one client can execute the action at
-		// a time. Other clients will block until the action is done executing, and then they will
-		// get the result from the cache. This improves efficiency and performance by avoiding
-		// duplicate work.
-		actionDigestMutex, _ := s.actionDigestMutexes.LoadOrStore(actionDigest, &sync.Mutex{})
-		actionDigestMutex.(*sync.Mutex).Lock()
-		defer actionDigestMutex.(*sync.Mutex).Unlock()
+	// According to the REAPI specification, in-flight requests for the same `Action` may be
+	// merged unless the `DoNotCache` bit is set. This improves efficiency and performance by
+	// avoiding duplicate work.
+	var actionResult *repb.ActionResult
+	if action.DoNotCache {
+		actionResult, err = s.executor.Execute(action)
+	} else {
+		var ar any
+		ar, err, _ = s.actionDigestDeduper.Do(actionDigest.String(), func() (interface{}, error) {
+			return s.executor.Execute(action)
+		})
+		if ar != nil {
+			actionResult = ar.(*repb.ActionResult)
+		}
 	}
-
-	// Execute the action.
-	actionResult, err := s.executor.Execute(action)
 	if err != nil {
 		return status.Errorf(codes.Internal, "failed to execute action: %v", err)
 	}
 
-	// Store the result in the action cache.
+	// Store the result in the action cache if possible.
 	if s.actionCache != nil && !action.DoNotCache && actionResult.ExitCode == 0 {
 		if err = s.actionCache.Put(actionDigest, actionResult); err != nil {
 			return status.Errorf(codes.Internal, "failed to put action into cache: %v", err)
