@@ -22,12 +22,18 @@ func GenerateEventMessage(config *suschpb.SchedulerConfig, schedulingDecision *k
 		return nil, fmt.Errorf("runID cannot be empty")
 	}
 
+	eventTime := timestamppb.Now()
+
+	// Nanos need to be set to 0 because PLX cannot support sub second precision
+	// when time format RFC 3339 is used.
+	eventTime.Nanos = 0
+
 	return &kronpb.Event{
 		RunUuid:    runID,
 		EventUuid:  uuid.NewString(),
 		ConfigName: config.Name,
 		SuiteName:  config.Suite,
-		EventTime:  timestamppb.Now(),
+		EventTime:  eventTime,
 		Decision:   schedulingDecision,
 		Bbid:       bbid,
 	}, nil

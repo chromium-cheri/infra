@@ -110,10 +110,16 @@ func transformReportToKronBuild(report *buildPB.BuildReport) (*kronpb.Build, err
 		return nil, fmt.Errorf("%d: %w", report.GetBuildbucketId(), err)
 	}
 
+	createTime := timestamppb.Now()
+
+	// Nanos need to be set to 0 because PLX cannot support sub second precision
+	// when time format RFC 3339 is used.
+	createTime.Nanos = 0
+
 	return &kronpb.Build{
 		BuildUuid:   uuid.NewString(),
 		RunUuid:     metrics.GetRunID(),
-		CreateTime:  timestamppb.Now(),
+		CreateTime:  createTime,
 		Bbid:        report.GetBuildbucketId(),
 		BuildTarget: report.Config.Target.Name,
 		Milestone:   milestone,

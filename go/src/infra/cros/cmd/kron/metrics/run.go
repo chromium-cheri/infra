@@ -54,6 +54,10 @@ func SetStartTime() error {
 
 	startTime = timestamppb.Now()
 
+	// Nanos need to be set to 0 because PLX cannot support sub second precision
+	// when time format RFC 3339 is used.
+	startTime.Nanos = 0
+
 	return nil
 }
 
@@ -71,6 +75,10 @@ func SetEndTime() error {
 
 	endTime = timestamppb.Now()
 
+	// Nanos need to be set to 0 because PLX cannot support sub second precision
+	// when time format RFC 3339 is used.
+	endTime.Nanos = 0
+
 	return nil
 }
 
@@ -82,8 +90,6 @@ func GetEndTime() *timestamppb.Timestamp {
 // GenerateRunMessage returns a SchedulingMetric for the current SuiteScheduler
 // run.
 func GenerateRunMessage() *kronpb.Run {
-
-	// TODO(b/309683890): remove suite array fields from proto.
 	return &kronpb.Run{
 		RunUuid:   runID,
 		StartTime: startTime,
