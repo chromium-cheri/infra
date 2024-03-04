@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89e76e7_6d255084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-04T02:42:32Z",
+      "side": 1,
+      "message": "Note: with a small cleanup to build_internal, this will also allow us to delete the infra_system recipe module.",
+      "revId": "472bc4653931fd50d50c2438a5ff466ad331b199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
