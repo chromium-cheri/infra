@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b72ff1_f061ad65",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-04T12:12:53Z",
+      "side": 1,
+      "message": "Please leave a comment.\n\n\n```suggestion\n\t\t\tif ent.IsLocal \u0026\u0026 e.isChanged \u0026\u0026 e.target \u003d\u003d \"\" {\n\t\t\t\t// Update mtime for the local entry if it has changed.\n\t\t\t\t// don\u0027t update mtime for symlink, since os.Chtimes updates the mtime of target and it markes the target dirty unnecessarily.\n```",
+      "range": {
+        "startLine": 884,
+        "startChar": 33,
+        "endLine": 884,
+        "endChar": 52
+      },
+      "revId": "25acd0021c86774bc57da6f605fe2492a378b5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41384a7c_c717acc9",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-04T12:12:53Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tif e.mtimeUpdated \u0026\u0026 e.target \u003d\u003d \"\" {\n\t\t\t\t\t// mtime was updated after entry sets mtime from the local disk.\n\t\t\t\t\t// don\u0027t update mtime for symlink, since os.Chtimes updates the mtime of target and it markes the target dirty unnecessarily.\t\t\t\t\terr :\u003d os.Chtimes(fname, time.Now(), e.mtime)\n```",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 0
+      },
+      "revId": "25acd0021c86774bc57da6f605fe2492a378b5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be68fc26_ba9af2a6",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Symlink/tools/symlink.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-04T12:12:53Z",
+      "side": 1,
+      "message": "What is this time.sleep for?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "25acd0021c86774bc57da6f605fe2492a378b5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
