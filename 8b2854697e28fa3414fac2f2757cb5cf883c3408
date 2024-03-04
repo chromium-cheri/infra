@@ -22,6 +22,30 @@
       },
       "revId": "8b2854697e28fa3414fac2f2757cb5cf883c3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a173a12f_9c215aa0",
+        "filename": "go/src/infra/cros/cmd/kron/builds/ingest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-04T21:50:06Z",
+      "side": 1,
+      "message": "Done, good call out. This is much cleaner now.",
+      "parentUuid": "75ac7f3b_47b230cc",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "8b2854697e28fa3414fac2f2757cb5cf883c3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
