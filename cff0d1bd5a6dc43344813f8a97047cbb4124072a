@@ -46,6 +46,30 @@
       },
       "revId": "cff0d1bd5a6dc43344813f8a97047cbb4124072a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50059597_fecd26f8",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-04T01:53:11Z",
+      "side": 1,
+      "message": "\u003e The execution is still allowed to be merged with other in-flight executions\n// of the same action\n\nAh, thank you for the reference.",
+      "parentUuid": "1df5fdae_3725a5e4",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "cff0d1bd5a6dc43344813f8a97047cbb4124072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
