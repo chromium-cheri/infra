@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9005fa6c_362c7156",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118539
+      },
+      "writtenOn": "2024-03-04T10:20:56Z",
+      "side": 1,
+      "message": "nit: downgrade\n```suggestion\n\t\t// In cases FW is newer, downgrade it.\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 35,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "f1765b4a07d38d9955f86ac77f3437b3c613f7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
