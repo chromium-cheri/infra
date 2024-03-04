@@ -74,7 +74,9 @@ function createTreeDataHelper<T extends TreeNodeData>(
       data: node as T,
       children: new Array<TreeData<T>>(),
       level,
-      isLeafNode: node.children.length === 0,
+      // Mark as a leaf node if the node doesn't have any children and it is not
+      // the root node.
+      isLeafNode: node.children.length === 0 && level !== 0,
       isOpen: true,
       parent: undefined,
     });
@@ -137,7 +139,9 @@ function getTreeData<T extends TreeNodeData>(
         idToTreeData.get(nodeData.id! as string),
       ) || new Array<TreeData<T>>(),
     level,
-    isLeafNode: node.children.length === 0,
+    // Mark as a leaf node if the node doesn't have any children and it is not
+    // the root node.
+    isLeafNode: node.children.length === 0 && level !== 0,
     isOpen: true,
     parent,
   };
