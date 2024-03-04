@@ -420,6 +420,8 @@ func TestSuiteDedupeModels_NoRun(t *testing.T) {
 			board:       "drallion",
 			models:      []string{"drallion", "drallion360"},
 			pool:        "DUT_POOL_QUOTA",
+			cft:         true,
+			tagIncludes: []string{"tag1"},
 		},
 	}
 	ctx := context.Background()
