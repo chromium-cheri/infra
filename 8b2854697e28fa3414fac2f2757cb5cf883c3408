@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ac7f3b_47b230cc",
+        "filename": "go/src/infra/cros/cmd/kron/builds/ingest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-04T21:38:20Z",
+      "side": 1,
+      "message": "nit: make this a func(getNowTime()) and call it from everywhere\n```suggestion\n\n// getNowTime returns the current time in a format that is compatible with\n// PLX.\nfunc getNowTime() *timestamppb.Timestamp {\n\tcreateTime :\u003d timestamppb.Now()\n\n\t// Nanos need to be set to 0 because PLX cannot support sub second precision\n\t// when time format RFC 3339 is used.\n\tcreateTime.Nanos \u003d 0\n\n\treturn createTime\n}\n```",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "8b2854697e28fa3414fac2f2757cb5cf883c3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
