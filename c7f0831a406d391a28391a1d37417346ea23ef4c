@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6734b635_a7459f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-04T18:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcace796_acea3fff",
+      "revId": "c7f0831a406d391a28391a1d37417346ea23ef4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18737d8f_15238274",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-04T18:54:33Z",
       "side": 1,
       "message": "nit: \"The DUT does not have a battery\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "c7f0831a406d391a28391a1d37417346ea23ef4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c468e2_0d53c68b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-04T18:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18737d8f_15238274",
       "range": {
         "startLine": 43,
         "startChar": 19,
