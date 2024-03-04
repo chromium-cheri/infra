@@ -12,7 +12,6 @@ DEPS = [
     'depot_tools/depot_tools',
     'depot_tools/osx_sdk',
     'infra_checkout',
-    'infra_system',
     'recipe_engine/buildbucket',
     'recipe_engine/context',
     'recipe_engine/defer',
@@ -56,7 +55,7 @@ def RunSteps(api, go_version_variant, run_lint, skip_python_tests):
       patch_root=patch_root,
       internal=internal,
       # infra_internal is fully migrated to py3.
-      generate_env_with_system_python=not internal,
+      generate_py2_env=not internal,
       go_version_variant=go_version_variant)
   co.commit_change()
   co.gclient_runhooks()
