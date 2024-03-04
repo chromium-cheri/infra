@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b57c1f34_97868f92",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-04T04:41:46Z",
+      "side": 1,
+      "message": "Can you leave a comment?  \n\nBtw, it looks like this change is independent from this CL. In that case, can you add a test case for this?",
+      "range": {
+        "startLine": 1724,
+        "startChar": 0,
+        "endLine": 1727,
+        "endChar": 0
+      },
+      "revId": "4062edaa24fb0b2a894df4ad678f44fee58a4dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8574e630_912607f5",
         "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
         "patchSetId": 4
