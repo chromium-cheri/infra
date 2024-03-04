@@ -307,7 +307,8 @@ func (ex *CrosPublishExecutor) cpconPublishStartCommandExecution(
 	defer func() { step.End(err) }()
 
 	var addnEnvironment []string
-	if hostname := os.Getenv("HOSTNAME"); hostname != "" {
+	logging.Infof(ctx, "hostname: %s found in drone environment, setting for publish container: %s", os.Getenv("HOSTNAME"), err)
+	if hostname := os.Getenv("DRONE_AGENT_HIVE"); hostname != "" {
 		addnEnvironment = append(addnEnvironment, fmt.Sprintf("PUBLISH_HOSTNAME=%s", hostname))
 	}
 	publishClient, err := ex.Start(
