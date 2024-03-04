@@ -881,7 +881,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			if err != nil {
 				return err
 			}
-			if ent.IsLocal && e.isChanged {
+			if ent.IsLocal && e.isChanged && e.target == "" {
 				err := os.Chtimes(fname, time.Now(), e.getMtime())
 				hfs.IOMetrics.OpsDone(err)
 				if errors.Is(err, fs.ErrNotExist) {
@@ -1117,7 +1117,7 @@ func (hfs *HashFS) Flush(ctx context.Context, execRoot string, files []string) e
 					clog.Infof(ctx, "flush %s local ready", fname)
 				}
 				e.mu.Lock()
-				if e.mtimeUpdated {
+				if e.mtimeUpdated && e.target == "" {
 					// mtime was updated after entry sets mtime from the local disk.
 					err := os.Chtimes(fname, time.Now(), e.mtime)
 					clog.Infof(ctx, "flush %s local ready mtime update: %v", fname, err)
