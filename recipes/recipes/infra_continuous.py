@@ -206,7 +206,7 @@ def RunSteps(api):
       internal=internal,
       # infra_internal is fully migrated to py3.
       # infra/ENV is needed for running python tests, but not for packagers.
-      generate_env_with_system_python=not internal and not is_packager,
+      generate_py2_env=not internal and not is_packager,
       go_version_variant=go_version_variant)
   co.gclient_runhooks()
 
