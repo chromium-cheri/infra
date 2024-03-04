@@ -22,6 +22,30 @@
       },
       "revId": "e3a25d9f373c89f156f189dc51eea45f0130f7f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb7eda2_7b9253fc",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-04T23:33:42Z",
+      "side": 0,
+      "message": "They do.\n\nHowever, it didn\u0027t make sense to me to start running these old tests on ARM now, so you\u0027ll notice that the relevant recipes all pass generate_py2_env\u003dFalse on arm.",
+      "parentUuid": "54eb8efb_0d0e2ead",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "e3a25d9f373c89f156f189dc51eea45f0130f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
