@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de0a9e4_b8fbb031",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-05T02:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b72ff1_f061ad65",
+      "range": {
+        "startLine": 884,
+        "startChar": 33,
+        "endLine": 884,
+        "endChar": 52
+      },
+      "revId": "25acd0021c86774bc57da6f605fe2492a378b5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41384a7c_c717acc9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d361cf87_9b0ffb7c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-05T02:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41384a7c_c717acc9",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 0
+      },
+      "revId": "25acd0021c86774bc57da6f605fe2492a378b5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be68fc26_ba9af2a6",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-04T12:12:53Z",
       "side": 1,
       "message": "What is this time.sleep for?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "25acd0021c86774bc57da6f605fe2492a378b5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e5f447_eb9ca636",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Symlink/tools/symlink.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-05T02:11:45Z",
+      "side": 1,
+      "message": "to make sure mtime differs on filesystem\n(filesystem mtime granularity might not be so finer?)",
+      "parentUuid": "be68fc26_ba9af2a6",
       "range": {
         "startLine": 16,
         "startChar": 0,
