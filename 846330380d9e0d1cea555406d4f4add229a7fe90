@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ef9ac4_256fff6f",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/utils.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:51:14Z",
+      "side": 1,
+      "message": "nit: you can make this parameter optional with `?` instead of making the type `| undefined`",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d330b5b_bce5989e",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/utils.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:51:14Z",
+      "side": 1,
+      "message": "nit: move this to a function to make it more stable for both functions.",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a7b887_85091089",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:51:14Z",
+      "side": 1,
+      "message": "nit: make the root `T`",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef67d121_02e46c44",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:51:14Z",
+      "side": 1,
+      "message": "tiny nit: can we organize the props to have attributes first and then event handlers second for readability?",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5720f43_ae400180",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:51:14Z",
+      "side": 1,
+      "message": "```suggestion\n    const idToTreeDataMap: Map\u003cstring, TreeData\u003cT\u003e\u003e \u003d allTreeDataList.map((treeData) \u003d\u003e return [treeData.id.toString(), treeData];\n```",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7ff3a1_ac39ce27",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-05T03:51:14Z",
+      "side": 1,
+      "message": "```suggestion\n      // Reset the index to 0 since none matched are in the current window.\n```",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
