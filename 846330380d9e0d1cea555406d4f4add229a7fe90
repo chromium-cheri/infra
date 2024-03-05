@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9cbbb3_f6de6532",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/utils.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-05T17:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ef9ac4_256fff6f",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d330b5b_bce5989e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-05T03:51:14Z",
       "side": 1,
       "message": "nit: move this to a function to make it more stable for both functions.",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac87ab3_2e60a95c",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/utils.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-05T17:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d330b5b_bce5989e",
       "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1759a4f7_f631cda7",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-05T17:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a7b887_85091089",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef67d121_02e46c44",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-03-05T03:51:14Z",
       "side": 1,
       "message": "tiny nit: can we organize the props to have attributes first and then event handlers second for readability?",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25931108_146dc131",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-05T17:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef67d121_02e46c44",
       "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9cb4ae_d297457e",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-05T17:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5720f43_ae400180",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7ff3a1_ac39ce27",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-03-05T03:51:14Z",
       "side": 1,
       "message": "```suggestion\n      // Reset the index to 0 since none matched are in the current window.\n```",
+      "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66906c5c_0c22f4a5",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-03-05T17:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7ff3a1_ac39ce27",
       "revId": "846330380d9e0d1cea555406d4f4add229a7fe90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
