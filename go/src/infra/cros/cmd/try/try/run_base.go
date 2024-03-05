@@ -23,6 +23,7 @@ import (
 )
 
 const PatchRegexpPattern = `^crrev\.com\/([ci])\/(\d+)$`
+const CommitRegexpPattern = `([\w\-]+\.googlesource\.com)/([^\+]+)/\+/(([a-f0-9]{40})|([\w\-/\.]+))`
 
 type list []string
 
@@ -55,6 +56,8 @@ type tryRunBase struct {
 	publish    bool
 	// Patches of the form of "crrev.com/c/1234567", "crrev.com/i/1234567".
 	patches      list
+	// Commit of the form of "https://chrome-internal.googlesource.com/chromeos/manifest-internal/+/c9f6c4f54d7ab2113cbf13dc091b541b788a7922".
+	commit       string
 	buildTargets list
 }
 
@@ -72,6 +75,11 @@ func (t *tryRunBase) addProductionFlag() {
 func (t *tryRunBase) addPatchesFlag() {
 	t.Flags.Var(&t.patches, "gerrit-patches", "(comma-separated) patches to apply to the build, e.g. crrev.com/c/1234567,crrev.com/i/1234567.")
 	t.Flags.Var(&t.patches, "g", "alias for --gerrit-patches")
+}
+
+// addCommitFlag creates a `-commit` command-line flag for a try subcommand.
+func (t *tryRunBase) addCommitFlag() {
+	t.Flags.StringVar(&t.commit, "commit", "", "The manifest commit, e.g. https://chrome-internal.googlesource.com/chromeos/manifest-internal/+/c9f6c4f54d7ab2113cbf13dc091b541b788a7922.")
 }
 
 // addBuildTargetsFlag creates a `-build_targets` command-line flag for a try subcommand.
@@ -102,6 +110,12 @@ func (t *tryRunBase) validate() error {
 			if !patchSpec.MatchString(patch) {
 				return fmt.Errorf(`invalid patch "%s". patches must be of the format crrev.com/[ci]/<number>.`, patch)
 			}
+		}
+
+		commitSpec := regexp.MustCompile(CommitRegexpPattern)
+		
+		if t.commit != "" && !commitSpec.MatchString(t.commit) {
+			return fmt.Errorf(`invalid commit "%s".`, t.commit)
 		}
 
 		if t.production {

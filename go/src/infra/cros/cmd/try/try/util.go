@@ -52,6 +52,12 @@ func patchListToBBAddArgs(patches []string) []string {
 	return bbAddArgs
 }
 
+// commitToBBAddArgs converts a string of commit to []string formatting expected by bb add.
+func commitListToBBAddArgs(commit string) []string {
+	bbAddArgs := []string{"-commit", commit}
+	return bbAddArgs
+}
+
 // formatPatchURL formats a changeNumber and gerritInstance into a patch string like "crrev.com/c/1234567".
 func formatPatchURL(gerritInstance string, changeNumber int) string {
 	return fmt.Sprintf("crrev.com/%s/%d", gerritInstance, changeNumber)
