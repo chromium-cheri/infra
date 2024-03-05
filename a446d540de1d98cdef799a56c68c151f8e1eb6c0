@@ -16,6 +16,24 @@
       "message": "FWIW I got it to work on an ubuntu jammy build without modifying anything.  What issue are you running into?\n\n```\nFROM ubuntu:jammy\n\nENV DEBIAN_FRONTEND noninteractive\n\nRUN /usr/bin/apt-get update\nRUN /usr/bin/apt-get -y dist-upgrade\nRUN /usr/bin/apt-get -y install curl file iputils-ping jq locales lsb-release \\\n      lsof net-tools netcat-openbsd parted psmisc python3 rsync sshpass sudo \\\n      udev usbutils wget\n\n# Install these packages here rather than as part of install-build-deps.sh since\n# the DEBIAN_FRONTEND\u003dnoninteractive env var doesn\u0027t appear to apply to\n# install-build-deps.sh and the package ends up waiting on user input.\nRUN /usr/bin/apt-get -y install keyboard-configuration tzdata\n\n# Every Chrome test today should be using the hermetic JDK fetched as part of\n# a Chrome checkout. However, prior to crrev.com/c/2660219, some tests were\n# depending on a JDK insalled in the system. And since pinpoint is still testing\n# revisions prior to that change, we have to oblige it and continue installing\n# JDKs in the system.\n# FIXME: Remove this once pinpoint no longer tests revisions prior to\n# crrev.com/c/2660219. Likely sometime in 2022.\nRUN /usr/bin/apt-get -y install default-jdk\n\nRUN echo \u0027ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true\u0027 \\\n      | /usr/bin/debconf-set-selections\nRUN echo \u0027msttcorefonts msttcorefonts/defoma select note\u0027 \\\n      | /usr/bin/debconf-set-selections\n\nRUN /bin/mkdir /tmp/setup-deps\nRUN /usr/bin/wget -O- \\\n      \"https://chromium.googlesource.com/chromium/src/+/HEAD/build/install-build-deps.py?format\u003dTEXT\" \\\n        | /usr/bin/base64 -d \\\n        \u003e /tmp/setup-deps/install-build-deps.py\nRUN /bin/chmod a+x /tmp/setup-deps/install-build-deps.py\n# This will also install the Android dependencies.\nRUN /tmp/setup-deps/install-build-deps.py --android --no-chromeos-fonts --no-prompt\n```",
       "revId": "a446d540de1d98cdef799a56c68c151f8e1eb6c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f5d5db_8bd8ba0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-03-05T21:21:35Z",
+      "side": 1,
+      "message": "Sorry that\u0027s not the correct Dockerfile... this is:\n\n```\nFROM ubuntu:jammy\n\nENV DEBIAN_FRONTEND noninteractive\n\nRUN /usr/bin/apt-get update\nRUN /usr/bin/apt-get -y dist-upgrade\nRUN /usr/bin/apt-get -y install curl file iputils-ping jq locales lsb-release \\\n      lsof net-tools netcat-openbsd parted psmisc python3 rsync sshpass sudo \\\n      udev usbutils wget\n\n# Every Chrome test today should be using the hermetic JDK fetched as part of\n# a Chrome checkout. However, prior to crrev.com/c/2660219, some tests were\n# depending on a JDK insalled in the system. And since pinpoint is still testing\n# revisions prior to that change, we have to oblige it and continue installing\n# JDKs in the system.\n# FIXME: Remove this once pinpoint no longer tests revisions prior to\n# crrev.com/c/2660219. Likely sometime in 2022.\nRUN /usr/bin/apt-get -y install default-jdk\n\nRUN echo \u0027ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true\u0027 \\\n      | /usr/bin/debconf-set-selections\nRUN echo \u0027msttcorefonts msttcorefonts/defoma select note\u0027 \\\n      | /usr/bin/debconf-set-selections\n\nRUN /bin/mkdir /tmp/setup-deps\nRUN /usr/bin/wget -O- \\\n      \"https://chromium.googlesource.com/chromium/src/+/HEAD/build/install-build-deps.py?format\u003dTEXT\" \\\n        | /usr/bin/base64 -d \\\n        \u003e /tmp/setup-deps/install-build-deps.py\nRUN /bin/chmod a+x /tmp/setup-deps/install-build-deps.py\n# This will also install the Android dependencies.\nRUN /tmp/setup-deps/install-build-deps.py --android --no-chromeos-fonts --no-prompt\n```",
+      "parentUuid": "9dfcc14f_de73e6a5",
+      "revId": "a446d540de1d98cdef799a56c68c151f8e1eb6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
