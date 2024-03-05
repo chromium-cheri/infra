@@ -16,6 +16,24 @@
       "message": "Pls apply the same to docker/docker_devices/Dockerfile",
       "revId": "2cd635578773fd88d12664ea5e6b613a16b730ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c63c9a_434b1832",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1532146
+      },
+      "writtenOn": "2024-03-05T19:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d858ffa4_09f67ea6",
+      "revId": "2cd635578773fd88d12664ea5e6b613a16b730ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
