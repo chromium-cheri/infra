@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9d78d1_eb965002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-03-05T22:19:57Z",
+      "side": 1,
+      "message": "This might be an arm64 bug...\n\nfrom the builder:\n```\nSetting up keyboard-configuration (1.205ubuntu3) ...\ndebconf: unable to initialize frontend: Dialog\ndebconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)\ndebconf: falling back to frontend: Readline\nConfiguring keyboard-configuration\n----------------------------------\n\nThe layout of keyboards varies per country, with some countries having multiple\ncommon layouts. Please select the country of origin for the keyboard of this\ncomputer.\n...\n```\n\nbut on mine (amd64):\n```\nSetting up keyboard-configuration (1.205ubuntu3) ...\ndebconf: unable to initialize frontend: Dialog\ndebconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)\ndebconf: falling back to frontend: Readline\nYour console font configuration will be updated the next time your system\nboots. If you want to update it now, run \u0027setupcon\u0027 from a virtual console.\n```",
+      "revId": "7b9d50c07259d62bdb8f77d1dfc0f7c61b177282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
