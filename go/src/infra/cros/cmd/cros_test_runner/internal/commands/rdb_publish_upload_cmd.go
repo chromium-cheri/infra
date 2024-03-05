@@ -176,6 +176,15 @@ func populateTestInvocationInfo(
 	}
 }
 
+// getPrimaryDut get the primary Dut if exists. Otherwise, return nil.
+func getPrimaryDut(sk *data.HwTestStateKeeper) *labapi.Dut {
+	duts := sk.Devices
+	if len(duts) > 0 {
+		return duts[common.PrimaryDevice].GetDut()
+	}
+	return nil
+}
+
 // populatePrimaryBuildInfo populates primary build info.
 func populatePrimaryBuildInfo(
 	ctx context.Context,
@@ -271,6 +280,14 @@ func populatePrimaryBuildMetadata(
 	if lacrosVersion := common.GetValueFromRequestKeyvals(ctx, sk.CftTestRequest, sk.CrosTestRunnerRequest, "lacros_version"); lacrosVersion != "" {
 		lacrosInfo.LacrosVersion = lacrosVersion
 	}
+
+	primaryDUT := getPrimaryDut(sk)
+	if primaryDUT != nil {
+		chromeOSInfo := primaryDUT.GetChromeos()
+
+		// - Chameleon info
+		buildMetadata.Chameleon = chromeOSInfo.GetChameleon()
+	}
 }
 
 // populatePrimaryDutInfo populates primary dut info.
@@ -284,17 +301,17 @@ func populatePrimaryDutInfo(
 	primaryExecInfo.DutInfo = primaryDutInfo
 
 	isSkylab := true
-	testDuts := sk.Devices
-	if len(testDuts) > 0 {
-		primaryDutInfo.Dut = testDuts[common.PrimaryDevice].GetDut()
-		isSkylab = !strings.HasPrefix(testDuts[common.PrimaryDevice].GetDut().GetId().GetValue(), "satlab-")
+	primaryDUT := getPrimaryDut(sk)
+	if primaryDUT != nil {
+		primaryDutInfo.Dut = primaryDUT
+		isSkylab = !strings.HasPrefix(primaryDUT.GetId().GetValue(), "satlab-")
 	}
 
-	primaryDut := sk.CftTestRequest.GetPrimaryDut()
+	requestedPrimaryDUT := sk.CftTestRequest.GetPrimaryDut()
 	if sk.PrimaryDeviceMetadata != nil {
-		primaryDut = sk.PrimaryDeviceMetadata
+		requestedPrimaryDUT = sk.PrimaryDeviceMetadata
 	}
-	provisionState := primaryDut.GetProvisionState()
+	provisionState := requestedPrimaryDUT.GetProvisionState()
 	if provisionState != nil {
 		primaryDutInfo.ProvisionState = provisionState
 	}
