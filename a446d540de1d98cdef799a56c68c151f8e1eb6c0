@@ -34,6 +34,23 @@
       "parentUuid": "9dfcc14f_de73e6a5",
       "revId": "a446d540de1d98cdef799a56c68c151f8e1eb6c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064e450e_00eea201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-03-05T21:23:59Z",
+      "side": 1,
+      "message": "Here\u0027s the build log (Dockerfile used is at the end):  https://paste.googleplex.com/4795812955029504",
+      "revId": "a446d540de1d98cdef799a56c68c151f8e1eb6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
