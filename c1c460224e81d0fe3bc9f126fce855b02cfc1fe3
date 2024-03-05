@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f975b22_ecc22317",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-05T17:55:39Z",
+      "side": 1,
+      "message": "\u003e \"envrionment\" is a possible misspelling of \"environment\".\n\nPlease fix.",
+      "parentUuid": "13370567_b85dae81",
+      "range": {
+        "startLine": 299,
+        "startChar": 14,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "c1c460224e81d0fe3bc9f126fce855b02cfc1fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
