@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d858ffa4_09f67ea6",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-03-05T19:19:57Z",
+      "side": 1,
+      "message": "Pls apply the same to docker/docker_devices/Dockerfile",
+      "revId": "2cd635578773fd88d12664ea5e6b613a16b730ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
