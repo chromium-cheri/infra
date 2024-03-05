@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c91dac5_1ce953e5",
+        "filename": "go/src/infra/cros/cmd/kron/metrics/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-05T19:14:25Z",
+      "side": 1,
+      "message": "\u003e ST1003: func parameter buildUuid should be buildUUID\n\nDone",
+      "parentUuid": "1325ab5e_b2b8952a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "f5ccafd6dcd8198000a5948ea361bb46e4611f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
