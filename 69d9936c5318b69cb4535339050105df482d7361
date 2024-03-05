@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af8d0d3_73221b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532146
+      },
+      "writtenOn": "2024-03-05T20:39:55Z",
+      "side": 1,
+      "message": "Turns out the `--no-prompt` is not enough for `keyboard-configuration`. See https://ci.chromium.org/ui/p/infra-internal/builders/prod/swarm-docker-image-builder/b8754275236398728561/overview. It still stalls.",
+      "revId": "69d9936c5318b69cb4535339050105df482d7361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
