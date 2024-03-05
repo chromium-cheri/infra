@@ -33,6 +33,24 @@
       "message": "We\u0027ve migrated package_index_cros into the `chromiumos/chromite` repository: see http://cs/h/chromium/chromiumos/codesearch/+/main:chromite/contrib/package_index_cros/. The package you\u0027ve linked here in `infra/infra` is, as far as I\u0027m aware, unused and ready to be deleted.\n\nCould you please rewrite this CL in the new location?",
       "revId": "fb754de96b3b63578051a606860adaa520051c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e54e190_50609593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-03-05T17:24:25Z",
+      "side": 1,
+      "message": "yup yup. followed up with artem over chat. We should rm this from Infra/cmd. and replace with a pointer to chromite.",
+      "parentUuid": "1ea668bd_e5650aec",
+      "revId": "fb754de96b3b63578051a606860adaa520051c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
