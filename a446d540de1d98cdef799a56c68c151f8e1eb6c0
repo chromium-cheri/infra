@@ -51,6 +51,24 @@
       "message": "Here\u0027s the build log (Dockerfile used is at the end):  https://paste.googleplex.com/4795812955029504",
       "revId": "a446d540de1d98cdef799a56c68c151f8e1eb6c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4297c6_d122e1d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532146
+      },
+      "writtenOn": "2024-03-05T22:04:48Z",
+      "side": 1,
+      "message": "The docker/docker_devices/Dockerfile was always working. We just have an issue with the ARM64 file. It should install without any additional flags on the install script except potentially --no-prompt although this should be covered by the ENV var",
+      "parentUuid": "07f5d5db_8bd8ba0f",
+      "revId": "a446d540de1d98cdef799a56c68c151f8e1eb6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
