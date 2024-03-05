@@ -31,6 +31,7 @@ func GetCmdRelease(authOpts auth.Options) *subcommands.Command {
 			c.addBranchFlag("main")
 			c.addProductionFlag()
 			c.addPatchesFlag()
+			c.addCommitFlag()
 			c.addBuildTargetsFlag()
 			c.addVerboseFlag()
 			c.Flags.BoolVar(&c.dev, "dev", false,
@@ -169,6 +170,23 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 			return CmdError
 		}
 		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(r.patches)...)
+	}
+
+	if r.commit != "" {
+		r.bbAddArgs = append(r.bbAddArgs, commitListToBBAddArgs(r.commit)...)
+		if err := bb.SetProperty(propsStruct, "$chromeos/cros_source.syncToManifest.manifestRepoUrl", "https://chrome-internal.googlesource.com/chromeos/manifest-internal"); err != nil {
+			r.LogErr(err.Error())
+			return CmdError
+		}
+		if err := bb.SetProperty(propsStruct, "$chromeos/cros_source.syncToManifest.branch", r.commit); err != nil {
+			r.LogErr(err.Error())
+			return CmdError
+		}
+		if err := bb.SetProperty(propsStruct, "$chromeos/cros_source.syncToManifest.manifestFile", "snapshot.xml"); err != nil {
+			r.LogErr(err.Error())
+			return CmdError
+		}
+
 	}
 
 	if r.useProdTests {
