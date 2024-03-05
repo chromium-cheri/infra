@@ -28,6 +28,7 @@ func GetCmdChromiumOSSDK(authOpts auth.Options) *subcommands.Command {
 			c.addDryrunFlag()
 			c.addBranchFlag("")
 			c.addPatchesFlag()
+			c.addCommitFlag()
 			c.addProductionFlag()
 			c.addLaunchPUprFlag()
 			c.addCQPolicyFlag()
@@ -145,6 +146,9 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 
 	if len(r.patches) > 0 {
 		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(r.patches)...)
+	}
+	if r.commit != "" {
+		r.bbAddArgs = append(r.bbAddArgs, commitListToBBAddArgs(r.commit)...)
 	}
 	if err := r.runBuilder(ctx); err != nil {
 		r.LogErr(err.Error())

@@ -30,6 +30,7 @@ func GetCmdFirmware(authOpts auth.Options) *subcommands.Command {
 			c.addBranchFlag("")
 			c.addProductionFlag()
 			c.addPatchesFlag()
+			c.addCommitFlag()
 			c.addPublishFlag()
 			return c
 		},
@@ -81,6 +82,10 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 
 	if len(f.patches) > 0 {
 		f.bbAddArgs = append(f.bbAddArgs, patchListToBBAddArgs(f.patches)...)
+	}
+
+	if r.commit != "" {
+		r.bbAddArgs = append(r.bbAddArgs, commitListToBBAddArgs(r.commit)...)
 	}
 
 	var propsFile *os.File
