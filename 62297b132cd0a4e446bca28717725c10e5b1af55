@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf4809a_8438f191",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/maskutils/maskutils_ci.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-05T19:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0324fec_15e92399",
+      "revId": "62297b132cd0a4e446bca28717725c10e5b1af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39974e2e_fadfa11f",
@@ -66,6 +84,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/fleetcost/internal/costserver/maskutils` to fix this.\n\nPlease fix.",
       "parentUuid": "9bcf2a7c_237a56ff",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "62297b132cd0a4e446bca28717725c10e5b1af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ccd458_6320f75d",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/maskutils/maskutils_ci_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-05T19:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39974e2e_fadfa11f",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -100,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8969787d_ad6642f4",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/maskutils/maskutils_ci_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-05T19:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370b8ce8_844998a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "62297b132cd0a4e446bca28717725c10e5b1af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762b2983_3450a812",
@@ -113,6 +179,24 @@
       "writtenOn": "2024-03-05T19:31:17Z",
       "side": 1,
       "message": "Same: godocs.",
+      "revId": "62297b132cd0a4e446bca28717725c10e5b1af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6aa4a35_a8632362",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/maskutils/maskutils_ci_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-05T19:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762b2983_3450a812",
       "revId": "62297b132cd0a4e446bca28717725c10e5b1af55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
