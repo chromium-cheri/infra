@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1775f90_1a68e985",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-06T01:52:42Z",
+      "side": 1,
+      "message": "It shouldn\u0027t because `sk` has been used many places, though we can still add a check here for safety.",
+      "parentUuid": "72782d86_f81a0eec",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55400029_7b53871f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53ce37f_cfdafde4",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-06T01:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55400029_7b53871f",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996cd885_91477dfc",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-03-06T01:38:55Z",
       "side": 1,
       "message": "ditto DUT -\u003e Dut?",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078f8407_2a47c17e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-06T01:52:42Z",
+      "side": 1,
+      "message": "According to Golang coding styles, it seems using the same case for initialisms is preferred (go/go-style/decisions#initialisms)?\n\n`sk.CftTestRequest.GetPrimaryDut()` is automatically converted from proto and golang couldn\u0027t detect the initialisms, so that\u0027s why it\u0027s using `Dut`.\n\nDo you prefer me to follow the golang styles or change it to `Dut`?",
+      "parentUuid": "996cd885_91477dfc",
       "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
