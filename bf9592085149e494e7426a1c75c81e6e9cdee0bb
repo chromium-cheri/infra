@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe01e36_0d1c0db8",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/virtual_tree.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1561572
+      },
+      "writtenOn": "2024-03-06T21:47:50Z",
+      "side": 1,
+      "message": "Can this be simplified to `[]`?",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 30
+      },
+      "revId": "bf9592085149e494e7426a1c75c81e6e9cdee0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
