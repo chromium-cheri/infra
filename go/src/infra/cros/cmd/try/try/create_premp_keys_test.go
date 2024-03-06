@@ -110,10 +110,10 @@ func doCreatePreMPKeysTest(t *testing.T, tc *createPreMPKeysTestConfig) {
 		tc.buildTarget,
 	)
 
-	bugId := properties.GetFields()["bug"].GetNumberValue()
+	bug := properties.GetFields()["bug"].GetNumberValue()
 	assert.IntsEqual(
 		t,
-		int(bugId),
+		int(bug),
 		4201337,
 	)
 }
