@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d33f35_fdbe50ab",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-06T01:13:09Z",
+      "side": 1,
+      "message": "is it expected to be error or nil? i see that is always a nil, probably better set it clear. if that is expected as error then we need to create one.\n```suggestion\n\t\treturn true, assetType, nil\n```",
+      "range": {
+        "startLine": 387,
+        "startChar": 26,
+        "endLine": 387,
+        "endChar": 29
+      },
+      "revId": "1ee14912d07d4b69dd89a85baf8283a34feb7934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4694021_e183de46",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-06T01:13:09Z",
+      "side": 1,
+      "message": "probably good to have simple test for the function.",
+      "revId": "1ee14912d07d4b69dd89a85baf8283a34feb7934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e77c71_7fecb4d1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-06T01:13:09Z",
+      "side": 1,
+      "message": "why by default we set it as no-ownership? please explanation to the code as comment.\n\nnit: probably keep it in switch for readability\n```\ndefault:\n      return false, nil\n}\n```",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 461,
+        "endChar": 13
+      },
+      "revId": "1ee14912d07d4b69dd89a85baf8283a34feb7934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
