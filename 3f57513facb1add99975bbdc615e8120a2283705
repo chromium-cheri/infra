@@ -52,6 +52,24 @@
       "parentUuid": "5230b0b5_edc16d07",
       "revId": "3f57513facb1add99975bbdc615e8120a2283705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c25815a_5d07cf2f",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-03-06T18:21:33Z",
+      "side": 1,
+      "message": "oh good point, let me remove this.",
+      "parentUuid": "534c9e5a_c3b50c68",
+      "revId": "3f57513facb1add99975bbdc615e8120a2283705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
