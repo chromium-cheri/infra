@@ -125,7 +125,8 @@ func executeRequests(
 	}
 
 	// Execute Ctpv2 Reqs
-	executeCtpv2Reqs(ctx, sk.CtpV2Request, buildState, ctr)
+	resultsMap := executeCtpv2Reqs(ctx, sk.CtpV2Request, buildState, ctr)
+	sk.AllTestResults = resultsMap
 
 	// Execute post configs
 	err = ctpv2PostConfig.Execute(ctx)
@@ -137,26 +138,51 @@ func executeRequests(
 }
 
 func executeCtpv2Reqs(ctx context.Context,
-	ctpv2Req *api.CTPv2Request, buildState *build.State, ctr *crostoolrunner.CrosToolRunner) {
+	ctpv2Req *api.CTPv2Request, buildState *build.State, ctr *crostoolrunner.CrosToolRunner) map[string][]*data.TestResults {
+	resultsMap := map[string][]*data.TestResults{}
 	var err error
 	step, ctx := build.StartStep(ctx, "Suite Executions (async)")
 	defer func() { step.End(err) }()
 
+	resultsListChan := make(chan []*data.TestResults)
 	wg := &sync.WaitGroup{}
 	contInfoMap := data.NewContainerInfoMap()
 	for _, ctpReq := range ctpv2Req.GetRequests() {
 		wg.Add(1)
-		// TODO (azrahman): handle errors through channels
-		go executeFiltersInLuciBuild(ctx, ctpReq, buildState, wg, ctr, contInfoMap)
+		go executeFiltersInLuciBuild(ctx, ctpReq, buildState, wg, ctr, contInfoMap, resultsListChan)
 	}
-	wg.Wait()
+	go func() {
+		wg.Wait()
+		close(resultsListChan) // Close the channel when all workers are done
+	}()
+
+	suiteCounter := map[string]int{}
+
+	// Read results
+	for resultsList := range resultsListChan {
+		if len(resultsList) == 0 {
+			continue
+		}
+		suite := resultsList[0].Suite
+		if _, ok := resultsMap[suite]; !ok {
+			suiteCounter[suite] = 0
+			resultsMap[suite] = resultsList
+		} else {
+			// we have seen this suite before
+			suiteCounter[suite]++
+			suiteNum := suiteCounter[suite]
+			resultsMap[fmt.Sprintf("%s_%d", suite, suiteNum)] = resultsList
+		}
+	}
+	common.WriteAnyObjectToStepLog(ctx, step, resultsMap, "consolidated suite results")
+	return resultsMap
 }
 
 func executeFiltersInLuciBuild(
 	ctx context.Context,
 	req *api.CTPRequest,
 	buildState *build.State,
-	wg *sync.WaitGroup, ctr *crostoolrunner.CrosToolRunner, contInfoMap *data.ContainerInfoMap) error {
+	wg *sync.WaitGroup, ctr *crostoolrunner.CrosToolRunner, contInfoMap *data.ContainerInfoMap, results chan<- []*data.TestResults) error {
 	defer wg.Done()
 	var err error
 	step, ctx := build.StartStep(ctx, req.GetSuiteRequest().GetTestSuite().GetName())
@@ -188,6 +214,14 @@ func executeFiltersInLuciBuild(
 	if err != nil {
 		return errors.Annotate(err, "error during executing hw test configs: ").Err()
 	}
+
+	resultsList := []*data.TestResults{}
+	for _, v := range sk.SuiteTestResults {
+		resultsList = append(resultsList, v)
+	}
+
+	// Send the result via channel
+	results <- resultsList
 
 	return nil
 }
