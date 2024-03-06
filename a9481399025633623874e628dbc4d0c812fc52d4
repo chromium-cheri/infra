@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72782d86_f81a0eec",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-06T01:38:55Z",
+      "side": 1,
+      "message": "Can `sk` be nil?",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55400029_7b53871f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-06T01:38:55Z",
+      "side": 1,
+      "message": "nit: `getPrimaryDUT` or change to `primaryDut` for consistency. The latter seems more consistent with the rest.",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996cd885_91477dfc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-06T01:38:55Z",
+      "side": 1,
+      "message": "ditto DUT -\u003e Dut?",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
