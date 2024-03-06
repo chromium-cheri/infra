@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b532eb34_e2b62355",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-06T22:31:19Z",
+      "side": 1,
+      "message": "ensure you are also putting all of this in CTRv2",
+      "range": {
+        "startLine": 318,
+        "startChar": 19,
+        "endLine": 318,
+        "endChar": 28
+      },
+      "revId": "20837b8fe2d140d7f4b08581a607501eae302d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
