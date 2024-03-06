@@ -110,10 +110,17 @@ func doCreatePreMPKeysTest(t *testing.T, tc *createPreMPKeysTestConfig) {
 		tc.buildTarget,
 	)
 
+<<<<<<< HEAD
 	bugId := properties.GetFields()["bug"].GetNumberValue()
 	assert.IntsEqual(
 		t,
 		int(bugId),
+=======
+	bug := properties.GetFields()["bug"].GetNumberValue()
+	assert.IntsEqual(
+		t,
+		int(bug),
+>>>>>>> 60d31108f0 (cros try: create_premp_keys: misc tweaks)
 		4201337,
 	)
 }
