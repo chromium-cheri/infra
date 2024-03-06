@@ -34,6 +34,24 @@
       "parentUuid": "cd50989a_2ebcc2d1",
       "revId": "3f57513facb1add99975bbdc615e8120a2283705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534c9e5a_c3b50c68",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-06T02:08:08Z",
+      "side": 1,
+      "message": "Gotcha, just be aware that since it set by two source, device config(meaning per sku) and DLM(meaning per DUT), so you may see false positive if a device recorded with no bluetooth in the DLM while its SKU set with bluetooth in device config.",
+      "parentUuid": "5230b0b5_edc16d07",
+      "revId": "3f57513facb1add99975bbdc615e8120a2283705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
