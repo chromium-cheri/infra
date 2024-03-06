@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b836fdcf_d5d404da",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-03-06T18:54:13Z",
+      "side": 1,
+      "message": "Good catch..done",
+      "parentUuid": "03d33f35_fdbe50ab",
+      "range": {
+        "startLine": 387,
+        "startChar": 26,
+        "endLine": 387,
+        "endChar": 29
+      },
+      "revId": "1ee14912d07d4b69dd89a85baf8283a34feb7934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4694021_e183de46",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcfb65a_b9bdb52d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-03-06T18:54:13Z",
+      "side": 1,
+      "message": "The test I added as part of this CL tests this code path. Since this is a private function I did not add any specific tests for this.",
+      "parentUuid": "d4694021_e183de46",
+      "revId": "1ee14912d07d4b69dd89a85baf8283a34feb7934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e77c71_7fecb4d1",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-06T01:13:09Z",
       "side": 1,
       "message": "why by default we set it as no-ownership? please explanation to the code as comment.\n\nnit: probably keep it in switch for readability\n```\ndefault:\n      return false, nil\n}\n```",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 461,
+        "endChar": 13
+      },
+      "revId": "1ee14912d07d4b69dd89a85baf8283a34feb7934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb3c996_58fecbf6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-03-06T18:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e77c71_7fecb4d1",
       "range": {
         "startLine": 461,
         "startChar": 8,
