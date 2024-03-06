@@ -33,6 +33,24 @@
       "message": "seems like this could be a parameter to fetch instead of copying the whole thing?",
       "revId": "f277678cd58cde28d5abacbdc5de6fc5030b6f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2e3345_92789554",
+        "filename": "3pp/go121/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-06T00:47:50Z",
+      "side": 1,
+      "message": "We could do that if we stopped building the 1.22 releases.\n\nOtherwise, we don\u0027t have a good way to share scripts between packages at the moment, so copies are the only option.",
+      "parentUuid": "f9f14cbf_3c019aef",
+      "revId": "f277678cd58cde28d5abacbdc5de6fc5030b6f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
