@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fe42da_99ed9898",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-07T22:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3f112a_5baccf44",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "d457009d1e5022f53bf5f6e0ea3e715194666c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "827ba20f_34f0faf0",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-29T01:07:55Z",
       "side": 1,
       "message": "I believe these are supposed to be initialized once and then reused many times. If you are going to use it only once, might just as well use https://pkg.go.dev/database/sql#DB.QueryRowContext (it will likely be faster than preparing and then discarding statements all the time).",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "d457009d1e5022f53bf5f6e0ea3e715194666c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9fcbfc_5cbb1064",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-07T22:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827ba20f_34f0faf0",
       "range": {
         "startLine": 24,
         "startChar": 1,
