@@ -1042,15 +1042,17 @@ func (hfs *HashFS) RetrieveUpdateEntriesFromLocal(ctx context.Context, root stri
 	for _, fname := range fnames {
 		fullname := filepath.Join(root, fname)
 		fullname = filepath.ToSlash(fullname)
+
+		// forget hashfs entries and check local disk.
+		hfs.directory.delete(ctx, fullname)
+
 		lfi, err := os.Lstat(fullname)
 		hfs.IOMetrics.OpsDone(err)
 		if errors.Is(err, fs.ErrNotExist) {
 			clog.Warningf(ctx, "missing local %s: %v", fname, err)
-			hfs.directory.delete(ctx, fullname)
 			continue
 		} else if err != nil {
 			clog.Warningf(ctx, "failed to access local %s: %v", fname, err)
-			hfs.directory.delete(ctx, fullname)
 			continue
 		}
 		ent := UpdateEntry{
@@ -1061,12 +1063,7 @@ func (hfs *HashFS) RetrieveUpdateEntriesFromLocal(ctx context.Context, root stri
 		}
 		fi, err := hfs.Stat(ctx, root, fname)
 		if err != nil {
-			clog.Warningf(ctx, "invalidate %s: %v", fname, err)
-			hfs.directory.delete(ctx, fullname)
-			_, err = hfs.Stat(ctx, root, fname)
-			if err != nil {
-				clog.Warningf(ctx, "failed to stat after invalidate %s: %v", fname, err)
-			}
+			clog.Warningf(ctx, "failed to stat after invalidate %s: %v", fname, err)
 		} else {
 			ent.CmdHash = fi.CmdHash()
 			ent.Action = fi.Action()
