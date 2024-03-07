@@ -8,7 +8,7 @@ from redirect import redirect_project_template
 
 from tracker import tracker_constants
 from tracker import tracker_bizobj
-from redirect import redirect_custom_value
+from redirect import redirect_custom_labels
 
 PROJECT_REDIRECT_MAP = {
     'pigweed': 'https://issues.pigweed.dev',
@@ -31,13 +31,32 @@ TRACKER_SEARCH_KEY_MAP = {
 
 VALID_IS_SEARCH_VALUE = ['open', 'starred']
 
+MERGE_FIELD_PREFIXES = [
+    'review', 'approved', 'rejected', 'tbd', 'na', 'merged', 'reject'
+]
+
+CUSTOM_FIELD_MAP = {
+    'vrp-reward': '1223135',
+    'reward_to': '5432589',
+    'QA-Channel-': '1252803',
+    'Security_Release': '1223088',
+    'CVE': '1223136',
+    'Milestone': '1223085',
+    'ReleaseBlock': '1223086',
+    'Merge-Request': '1223134',
+    'Merge': '1223087',
+    'Respin': '1223034',
+    'QA-Version': '1252704',
+    'QA-Status': '1252804',
+    'TE-Verified': '1225412',
+}
 
 def GetRedirectURL(project_name):
   return PROJECT_REDIRECT_MAP.get(project_name, None)
 
 
 def GetNewIssueParams(params: MultiDict, project_name: str):
-  new_issue_params = {}
+  new_issue_params = []
 
   # Get component and template id.
   template_name = params.get('template', type=str, default='default')
@@ -45,26 +64,37 @@ def GetNewIssueParams(params: MultiDict, project_name: str):
     redirect_project_template.RedirectProjectTemplate.Get(
     project_name, template_name))
   if redirect_component_id:
-    new_issue_params['component'] = redirect_component_id
+    new_issue_params.append(('component', redirect_component_id))
   if redirect_template_id:
-    new_issue_params['template'] = redirect_template_id
+    new_issue_params.append(('template', redirect_template_id))
 
   if params.get('summary', type=str):
-    new_issue_params['title'] = params.get('summary', type=str)
+    new_issue_params.append(('title', params.get('summary', type=str)))
 
   if (params.get('description', type=str) or params.get('comment', type=str)):
-    new_issue_params['description'] = (
-        params.get('description', type=str) or params.get('comment', type=str))
+    new_issue_params.append(
+        (
+            'description', (
+                params.get('description', type=str) or
+                params.get('comment', type=str))))
 
   if params.get('cc', type=str):
-    new_issue_params['cc'] = params.get('cc', type=str)
+    new_issue_params.append(('cc', params.get('cc', type=str)))
 
   if params.get('owner', type=str):
-    new_issue_params['assignee'] = params.get('owner', type=str).split('@')[0]
+    new_issue_params.append(
+        ('assignee', params.get('owner', type=str).split('@')[0]))
+
+  if params.get('labels', type=str):
+    labels = params.get('labels', type=str).split(',')
+    for label in labels:
+      field_label, field_value = _GetCustomLabelsRedirectInfo(
+          'create', project_name, label)
+      if field_label and field_value:
+        new_issue_params.append((field_label, field_value))
 
   # TODO(b/283983843): redirect when custom field settled. (components)
-  return urllib.parse.urlencode(new_issue_params)
-
+  return urllib.parse.urlencode(new_issue_params, safe=':')
 
 def GetSearchQuery(project_name, params):
   if not params:
@@ -125,11 +155,12 @@ def _ConvertSearchCondition(project_name, cond):
 def _GenerateTrackerSearchKeyValuePair(project_name, key, value):
   if len(value) == 0:
     return None, None
-  # Find the related search filter from datastore.
-  new_key, new_value = redirect_custom_value.RedirectCustomValue.Get(
-      project_name, key, value)
-  if new_key and new_value:
-    return new_key, new_value
+
+  if key == 'label':
+    field_label, field_value = _GetCustomLabelsRedirectInfo(
+        'search', project_name, value)
+    if field_label and field_value:
+      return field_label, field_value
 
   # If the value is not store in datastore check the general filter set.
   new_key = TRACKER_SEARCH_KEY_MAP.get(key, None)
@@ -141,3 +172,93 @@ def _GenerateTrackerSearchKeyValuePair(project_name, key, value):
 
   new_value = value.replace(',', '|')
   return new_key, '({})'.format(new_value)
+
+
+def _GetCustomLabelsRedirectInfo(request_type, project_name, label):
+  hotlist_id = redirect_custom_labels.RedirectCustomLabelsToHotlists.Get(
+      project_name, label)
+
+  if not hotlist_id:
+    # Check if the label is mapped to a custom field.
+    return _GetCustomLabelsToCustomFieldRedirectInfo(
+        request_type, project_name, label)
+  else:
+    if request_type == 'search':
+      return 'hotlistid', hotlist_id
+    elif request_type == 'create':
+      return 'hotlistIds', hotlist_id
+    return None, None
+
+
+def _GetCustomLabelsToCustomFieldRedirectInfo(
+    request_type, project_name, label):
+  lower_label = label.lower()
+  field_value = ''
+  field_id = ''
+  if project_name == 'chromium':
+    # The order of the conditions is important here, do not alter if not 
+    # necessary. This is in sync with the Chromium Project Metadata Interpreter
+    # used during the migration.
+    if lower_label.startswith('reward-'):
+      field_value = label[len('reward-'):]
+      if field_value.isnumeric():
+        field_id = CUSTOM_FIELD_MAP.get('vrp-reward')
+    elif lower_label.startswith('reward_to-'):
+      field_value = label[len('reward_to-'):]
+      if field_value != 'external':
+        field_id = CUSTOM_FIELD_MAP.get('reward_to')
+    elif lower_label.startswith('release-qa-'):
+      field_value = label[len('release-qa-'):]
+      field_value = field_value.capitalize()
+      field_id = CUSTOM_FIELD_MAP.get('QA-Channel')
+    elif lower_label.startswith('release-'):
+      field_value = label[len('release-'):]
+      field_id = CUSTOM_FIELD_MAP.get('Security_Release')
+    elif lower_label.startswith('cve-'):
+      field_value = label[len('cve-'):]
+      field_id = CUSTOM_FIELD_MAP.get('CVE')
+    elif lower_label.startswith('m-'):
+      field_value = label[len('m-'):]
+      if field_value.isnumeric():
+        field_id = CUSTOM_FIELD_MAP.get('Milestone')
+    elif lower_label.startswith('releaseblock-'):
+      field_value = label[len('releaseblock-'):]
+      field_value = field_value.capitalize()
+      field_id = CUSTOM_FIELD_MAP.get('ReleaseBlock')
+    elif lower_label.startswith('merge-request-'):
+      field_value = label[len('merge-request-'):]
+      if field_value.isnumeric():
+        field_id = CUSTOM_FIELD_MAP.get('Merge-Request')
+    elif lower_label.startswith('merge-'):
+      field_value = label[len('merge-'):]
+      lower_value = field_value.lower()
+      if lower_value.startswith('tbd') or lower_value.startswith('na'):
+        field_value = field_value.upper()
+      else:
+        field_value = field_value.capitalize()
+      if any(lower_value.startswith(prefix) for prefix in MERGE_FIELD_PREFIXES):
+        field_id = CUSTOM_FIELD_MAP.get('Merge')
+    elif lower_label.startswith('respin-'):
+      field_value = label[len('respin-'):]
+      field_id = CUSTOM_FIELD_MAP.get('Respin')
+    elif lower_label.startswith('early-respin-'):
+      field_value = label[len('early-respin-'):]
+      field_value = field_value + '-early'
+      field_id = CUSTOM_FIELD_MAP.get('Respin')
+    elif lower_label.startswith('version-'):
+      field_value = label[len('version-'):]
+      field_id = CUSTOM_FIELD_MAP.get('QA-Version')
+    elif lower_label.startswith('qa-qualified-'):
+      field_value = label[len('qa-qualified-'):]
+      field_id = CUSTOM_FIELD_MAP.get('QA-Status')
+    elif lower_label.startswith('te-verified-'):
+      field_value = label[len('te-verified-'):]
+      field_id = CUSTOM_FIELD_MAP.get('TE-Verified')
+
+    if field_id != '' and field_value != '':
+      if request_type == 'search':
+        return 'customfield' + field_id, field_value
+      elif request_type == 'create':
+        return 'customFields', field_id + ':' + field_value
+      return None, None
+    return None, None
