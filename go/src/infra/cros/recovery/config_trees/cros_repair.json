@@ -125713,6 +125713,20 @@
           "docs": [
             "Plan stopper if the DUT has state 'needs_replacement'."
           ],
+          "recoveries": [
+            {
+              "name": "Place PROVISION repair-requests",
+              "exec_name": "dut_add_repair_requests",
+              "docs": [
+                "Place repair-request: provision to reimage the DUT.",
+                "The request will be applied when plan restarted and reached action to address it."
+              ],
+              "exec_args": [
+                "requests:PROVISION"
+              ],
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
           "exec_args": [
             "state:needs_replacement",
             "invert:true"
