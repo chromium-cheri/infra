@@ -16,6 +16,24 @@
       "message": "I don\u0027t have a strong opinion on this, but 2.72 is the latest, so if it is easy may as well use that?",
       "revId": "98c27ccd5ac3624ecbf1e26745d17dcd52ed4786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f5ddda_2c4de767",
+        "filename": "3pp/autoconf/3pp.pb",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-03-07T18:43:23Z",
+      "side": 1,
+      "message": "Looks like that requires a newer m4 on Mac.",
+      "parentUuid": "afc8790e_edacf855",
+      "revId": "98c27ccd5ac3624ecbf1e26745d17dcd52ed4786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
