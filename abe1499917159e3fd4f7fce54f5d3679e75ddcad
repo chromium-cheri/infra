@@ -70,6 +70,24 @@
       "parentUuid": "d4db1fca_5de880bf",
       "revId": "abe1499917159e3fd4f7fce54f5d3679e75ddcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb43083b_3d66b74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-03-07T19:27:11Z",
+      "side": 1,
+      "message": "AFAIK port 0 is reserved and unable to be used: https://datatracker.ietf.org/doc/html/rfc1340#page-9\n\nInstead of NET_BIND_SERVICE I\u0027d prefer if you picked a block of ports for use and mapped to those.  That way you could specify ports per container.\n\nOutside of all that, I\u0027m curious where these connections will be made.  Are you expecting something to be able to connect to these containers?  Where will it be connecting from?  This is not something we\u0027d generally support in our environment if so.",
+      "parentUuid": "bf9dccc5_be7d249d",
+      "revId": "abe1499917159e3fd4f7fce54f5d3679e75ddcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
