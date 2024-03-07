@@ -52,6 +52,24 @@
       "parentUuid": "356f62a6_6627fcc7",
       "revId": "abe1499917159e3fd4f7fce54f5d3679e75ddcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9dccc5_be7d249d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532146
+      },
+      "writtenOn": "2024-03-07T19:23:12Z",
+      "side": 1,
+      "message": "Looking at the tests, quic tries to bind to a random port (net/third_party/quiche/src/quiche/quic/core/http/end_to_end_test.cc) and another test (https://source.chromium.org/chromium/chromium/src/+/main:net/server/http_server_unittest.cc;l\u003d192?q\u003dhttp_server_unittest.cc\u0026ss\u003dchromium) needs port 0.\n\nWe can try to disable the tests for now. I guess with this fix multiple docker containers cannot run simultaneously on the machine, but I\u0027m not sure if that\u0027s ever the case.",
+      "parentUuid": "d4db1fca_5de880bf",
+      "revId": "abe1499917159e3fd4f7fce54f5d3679e75ddcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
