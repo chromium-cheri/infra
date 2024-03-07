@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9897722_a0288373",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-07T22:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9365e8c7_86a08e86",
+      "revId": "2f92c774cf967d5bdfcbb9692c1c26069ac8fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c782237_e74979ef",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-07T20:51:41Z",
       "side": 1,
       "message": "Not necessary but there is also `strconv.Itoa`.",
+      "revId": "2f92c774cf967d5bdfcbb9692c1c26069ac8fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1a0b45_fe80e379",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-07T22:58:38Z",
+      "side": 1,
+      "message": "There were some issues with int32 so I figured I\u0027ll just use `fmt` instead... I will also add a validator for requests later to minimize errors.",
+      "parentUuid": "4c782237_e74979ef",
       "revId": "2f92c774cf967d5bdfcbb9692c1c26069ac8fb02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a696d3e_1585d191",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-07T22:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0d3dea_561f1b55",
+      "revId": "2f92c774cf967d5bdfcbb9692c1c26069ac8fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c4bf09_c8dd5beb",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-03-07T20:51:41Z",
       "side": 1,
       "message": "I think we should make there is an upper limit on,\n\n1. How long a lease or extension can be in one request.\n2. How long the total lease duration can be for the lifetime of a lease.\n\nEnforcement could live in the model however or another more \"central\" place. Right now your models are a thin wrapper around executing queries so one way to do it would be to create a validation layer that you call into from the models. This will keep the validation separate from actual model logic and could be more easily shared (say with a thicker client that does fast failing) and tested.",
+      "revId": "2f92c774cf967d5bdfcbb9692c1c26069ac8fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09abefc_1c580e1e",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-07T22:58:38Z",
+      "side": 1,
+      "message": "I plan on adding a validator layer after getting the general API out. I created a bug here: b/328663293. This will also depend on our users so I will sync with Scheduke on this.",
+      "parentUuid": "35c4bf09_c8dd5beb",
       "revId": "2f92c774cf967d5bdfcbb9692c1c26069ac8fb02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
