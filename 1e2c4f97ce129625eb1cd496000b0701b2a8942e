@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4039fd3d_9b1d4776",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-07T17:42:34Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "63cc1f87_6329d1c1",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 43
+      },
+      "revId": "1e2c4f97ce129625eb1cd496000b0701b2a8942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6f9baa2_60cb3cfd",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-06T20:35:51Z",
       "side": 1,
       "message": "remove? if needed for comment clarify",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "1e2c4f97ce129625eb1cd496000b0701b2a8942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11d3ab4_c94c2aae",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-07T17:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f9baa2_60cb3cfd",
       "range": {
         "startLine": 385,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06bab07_aa6e0104",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-07T17:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44239732_dd2e0ba5",
+      "range": {
+        "startLine": 453,
+        "startChar": 7,
+        "endLine": 459,
+        "endChar": 0
+      },
+      "revId": "1e2c4f97ce129625eb1cd496000b0701b2a8942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838ca223_c327eb78",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-06T20:35:51Z",
       "side": 1,
       "message": "assumes there is one. What if the task failed provision?",
+      "range": {
+        "startLine": 134,
+        "startChar": 28,
+        "endLine": 134,
+        "endChar": 29
+      },
+      "revId": "1e2c4f97ce129625eb1cd496000b0701b2a8942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2027f4_9e3d1a20",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-07T17:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838ca223_c327eb78",
       "range": {
         "startLine": 134,
         "startChar": 28,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a54164_4f30d4b1",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-07T17:42:34Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "db605696_fb6d76ca",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "1e2c4f97ce129625eb1cd496000b0701b2a8942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b9fd89_26e5ffc9",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-03-06T20:35:51Z",
       "side": 1,
       "message": "pls DO this before CL",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 8
+      },
+      "revId": "1e2c4f97ce129625eb1cd496000b0701b2a8942e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778d76a2_842becb2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-07T17:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b9fd89_26e5ffc9",
       "range": {
         "startLine": 160,
         "startChar": 4,
