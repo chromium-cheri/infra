@@ -7,6 +7,7 @@ package ninja
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -14,6 +15,7 @@ import (
 	"testing"
 
 	"infra/build/siso/hashfs"
+	pb "infra/build/siso/hashfs/proto"
 )
 
 func TestBuild_Copy(t *testing.T) {
@@ -30,6 +32,47 @@ func TestBuild_Copy(t *testing.T) {
 		return err
 	}
 
+	checkFSStat := func(dir string, m map[string]*pb.Entry, wants []string, notWants []string) error {
+		var mismatches []string
+		for _, fname := range wants {
+			fullname := filepath.Join(dir, fname)
+			_, ok := m[fullname]
+			if !ok {
+				mismatches = append(mismatches, fmt.Sprintf("missing %q in fs state", fname))
+			}
+		}
+		for _, fname := range notWants {
+			fullname := filepath.Join(dir, fname)
+			_, ok := m[fullname]
+			if ok {
+				mismatches = append(mismatches, fmt.Sprintf("exists %q in fs state", fname))
+			}
+		}
+		if len(mismatches) > 0 {
+			var files []string
+			for k := range m {
+				files = append(files, k)
+			}
+			sort.Strings(files)
+			return fmt.Errorf("unexpected fs state: %s\nfs state=%#v", mismatches, files)
+		}
+		return nil
+	}
+
+	checkDisk := func(dir string, files []string, wantErr error) error {
+		var mismatches []string
+		for _, fname := range files {
+			fullname := filepath.Join(dir, fname)
+			_, err := os.Stat(fullname)
+			if !errors.Is(err, wantErr) {
+				mismatches = append(mismatches, fmt.Sprintf("%q on disk %v; want %v", fname, err, wantErr))
+			}
+		}
+		if len(mismatches) > 0 {
+			return fmt.Errorf("unexpected disk %s", mismatches)
+		}
+		return nil
+	}
 	// need to use this test name, not subtest name in subtests below.
 	tname := t.Name()
 
@@ -71,30 +114,55 @@ func TestBuild_Copy(t *testing.T) {
 				"out/siso/gen/cache/data/subdir/subdir.txt",
 				"out/siso/gen/file",
 			}
-			var missing bool
-			for _, fname := range wantFiles {
-				fullname := filepath.Join(dir, fname)
-				_, ok := m[fullname]
-				if !ok {
-					t.Errorf("missing %q in fs state", fname)
-					missing = true
-				}
-				_, err := os.Stat(fullname)
-				onDiskErr := tc.onDisk
-				if fname == "out/siso/gen/file" {
-					onDiskErr = nil // handler output are always written on the disk.
-				}
-				if !errors.Is(err, onDiskErr) {
-					t.Errorf("%q on disk: %v; want %v", fullname, err, onDiskErr)
-				}
+			err = checkFSStat(dir, m, wantFiles, nil)
+			if err != nil {
+				t.Error(err)
 			}
-			if missing {
-				var files []string
-				for k := range m {
-					files = append(files, k)
-				}
-				sort.Strings(files)
-				t.Logf("fs state=%#v", files)
+			// handler outputs are always written on the disk.
+			err = checkDisk(dir, []string{"out/siso/gen/file"}, nil)
+			if err != nil {
+				t.Error(err)
+			}
+			err = checkDisk(dir, wantFiles[:3], tc.onDisk)
+			if err != nil {
+				t.Error(err)
+			}
+			t.Logf("remove cache/info.txt and check copy remove info.txt in dst")
+			err = os.Remove(filepath.Join(dir, "cache/info.txt"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			err = ninja(t, dir, tc.outputLocal)
+			if err != nil {
+				t.Fatalf("ninja %v; want nil err", err)
+			}
+			st, err = hashfs.Load(ctx, filepath.Join(dir, "out/siso/.siso_fs_state"))
+			if err != nil {
+				t.Errorf("hashfs.Load=%v; want nil err", err)
+			}
+			m = hashfs.StateMap(st)
+
+			wantFiles = []string{
+				"out/siso/gen/cache/data/data.txt",
+				"out/siso/gen/cache/data/subdir/subdir.txt",
+				"out/siso/gen/file",
+			}
+			err = checkFSStat(dir, m, wantFiles, []string{"out/siso/gen/cache/info.txt"})
+			if err != nil {
+				t.Error(err)
+			}
+			// handler outputs are always written on the disk.
+			err = checkDisk(dir, []string{"out/siso/gen/file"}, nil)
+			if err != nil {
+				t.Error(err)
+			}
+			err = checkDisk(dir, []string{"out/siso/gen/cache/info.txt"}, fs.ErrNotExist)
+			if err != nil {
+				t.Error(err)
+			}
+			err = checkDisk(dir, wantFiles[:2], tc.onDisk)
+			if err != nil {
+				t.Error(err)
 			}
 		})
 	}
