@@ -295,6 +295,7 @@ This module uses the following named caches:
   * `windows_sdk` - Cache for `depot_tools/windows_sdk`. Only on Windows.
 """
 
+import contextlib
 import hashlib
 import itertools
 import posixpath
@@ -931,9 +932,16 @@ class Support3ppApi(recipe_api.RecipeApi):
       args.extend(('-spec-pool', d))
     args.extend(sorted(packages))
 
-    with self.m.context(env={'PKGBUILD_ENABLE_LUCIEXE': '1'}):
-      self.m.step.sub_build(
-          'build packages',
-          [base_dir.join('edge'), '--'] + args,
-          self.m.buildbucket.build,
-      )
+    sdk = contextlib.nullcontext() # no sdk
+    if compile_platform.startswith('mac-'):
+      sdk = api.osx_sdk('mac')
+    if compile_platform.startswith('windows-'):
+      sdk = api.windows_sdk(target_arch=_WINDOWS_SDK_PLATFORM[compile_platform])
+
+    with sdk:
+      with self.m.context(env={'PKGBUILD_ENABLE_LUCIEXE': '1'}):
+        self.m.step.sub_build(
+            'build packages',
+            [base_dir.join('edge'), '--'] + args,
+            self.m.buildbucket.build,
+        )
