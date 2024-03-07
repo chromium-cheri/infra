@@ -281,6 +281,7 @@ class DockerClient(object):
         name=container_desc.name,
         detach=True,  # Don't block until it exits.
         labels=labels,
+        cap_add=["NET_BIND_SERVICE"],
         **kwargs)
     new_container.start()
     container_desc.log_started()
