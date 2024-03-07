@@ -104,6 +104,24 @@
       "parentUuid": "996cd885_91477dfc",
       "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565620ed_b345ef53",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-07T02:18:43Z",
+      "side": 1,
+      "message": "Yes, either way, it\u0027d be better to just 1 style. Since the proto one is probably harder to change, then we just change the go one to match?",
+      "parentUuid": "078f8407_2a47c17e",
+      "revId": "a9481399025633623874e628dbc4d0c812fc52d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
