@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a69af8_f3039a52",
+        "filename": "3pp/cpython3/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-07T03:57:47Z",
+      "side": 1,
+      "message": "We\u0027ll need to fix this eventually if you require python in any way; cpython38 will eventually be deprecated.",
+      "revId": "11d0d98b82bc5380d1687c4a75b6ac7b7f538bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
