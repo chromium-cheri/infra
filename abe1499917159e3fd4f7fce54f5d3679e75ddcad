@@ -34,6 +34,24 @@
       "parentUuid": "04f7f5c7_0cc03166",
       "revId": "abe1499917159e3fd4f7fce54f5d3679e75ddcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4db1fca_5de880bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-03-07T17:05:28Z",
+      "side": 1,
+      "message": "I meant specifically what port are you trying to bind to? Why do you need that port?  Are there no workarounds?  Can you not let the internal containerized process bind to the privileged port (80?) and map that via `docker run` to something unprivileged like 8080, then adjust the test to look there?",
+      "parentUuid": "356f62a6_6627fcc7",
+      "revId": "abe1499917159e3fd4f7fce54f5d3679e75ddcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
