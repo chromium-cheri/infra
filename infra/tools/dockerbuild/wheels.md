@@ -5848,12 +5848,12 @@ wheel: <
 * *windows-x64-py3.8*
 * *windows-x86-py3.8*
 
-### 1.23.5.chromium.3
+### 1.23.5.chromium.4
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/numpy/${vpython_platform}"
-  version: "version:1.23.5.chromium.3"
+  version: "version:1.23.5.chromium.4"
 >
 ```
 
