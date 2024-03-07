@@ -46,6 +46,30 @@
       },
       "revId": "98027122d405758d54940053055f313d1f924d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92342478_da973dca",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-07T08:33:39Z",
+      "side": 1,
+      "message": "Then could you write why you don\u0027t do that too?",
+      "parentUuid": "6f72fb7e_fd0100e9",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "98027122d405758d54940053055f313d1f924d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
