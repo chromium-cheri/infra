@@ -1,0 +1,35 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+package main
+
+import (
+	"context"
+	"flag"
+
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server"
+	scron "go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/module"
+
+	"infra/cmd/bots_regulator/internal/cron"
+	"infra/cmd/bots_regulator/internal/regulator"
+)
+
+func main() {
+	mods := []module.Module{
+		scron.NewModuleFromFlags(),
+	}
+
+	r := regulator.RegulatorOptions{}
+	r.RegisterFlags(flag.CommandLine)
+
+	server.Main(nil, mods, func(srv *server.Server) error {
+		logging.Infof(srv.Context, "Starting server.")
+
+		scron.RegisterHandler("regulate-bots", func(ctx context.Context) error {
+			return cron.Regulate(ctx, &r)
+		})
+		return nil
+	})
+}
