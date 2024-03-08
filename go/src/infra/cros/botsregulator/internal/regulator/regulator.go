@@ -6,9 +6,20 @@
 package regulator
 
 import (
+	"context"
 	"flag"
+	"fmt"
+	"net/http"
+
+	"google.golang.org/grpc/metadata"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server/auth"
 
 	"infra/cros/botsregulator/internal/util"
+	ufspb "infra/unifiedfleet/api/v1/models"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
@@ -20,6 +31,43 @@ func NewRegulator(opts *RegulatorOptions) regulator {
 	return regulator{
 		opts: opts,
 	}
+}
+
+// FetchDUTsByHive fetches the available DUTs from UFS by hive
+// and returns a slice of hostname.
+func (r *regulator) FetchDUTsByHive(ctx context.Context) ([]*ufspb.MachineLSE, error) {
+	opts := r.opts
+	if opts == nil {
+		return nil, errors.New("regulator options cannot be nil")
+	}
+	ns := opts.namespace
+	ufs := opts.ufs
+	h := opts.hive
+	md := metadata.Pairs("namespace", ns)
+	ctx = metadata.NewOutgoingContext(ctx, md)
+
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
+	if err != nil {
+		return nil, errors.Annotate(err, "could not create http.RoundTripper").Err()
+	}
+	// TODO(b/328443703): Handle pagination. Current max value: 1000.
+	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: ufs,
+		Options: &prpc.Options{
+			UserAgent: "bots-regulator/0.1.0",
+		},
+	})
+	res, err := ic.ListMachineLSEs(ctx, &ufsAPI.ListMachineLSEsRequest{
+		Filter: fmt.Sprintf("hive=%s", h),
+		// KeysOnly option is faster.
+		KeysOnly: true,
+	})
+	if err != nil {
+		return nil, errors.Annotate(err, "could not list machinesLSEs").Err()
+	}
+	lses := res.GetMachineLSEs()
+	return lses, nil
 }
 
 // RegulatorOptions refers to the flag options needed
