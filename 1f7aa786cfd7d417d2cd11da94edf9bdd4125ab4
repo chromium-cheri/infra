@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d28d997_dc7632ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-08T18:11:22Z",
+      "side": 1,
+      "message": "Do make sure you have a bug for also pruning the this table periodically. Without a good retention policy this can become a problem.",
+      "revId": "1f7aa786cfd7d417d2cd11da94edf9bdd4125ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
