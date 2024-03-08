@@ -16,6 +16,24 @@
       "message": "We\u0027ll need to fix this eventually if you require python in any way; cpython38 will eventually be deprecated.",
       "revId": "11d0d98b82bc5380d1687c4a75b6ac7b7f538bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b580391_3049d250",
+        "filename": "3pp/cpython3/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1111085
+      },
+      "writtenOn": "2024-03-08T00:25:03Z",
+      "side": 1,
+      "message": "Understood.",
+      "parentUuid": "e8a69af8_f3039a52",
+      "revId": "11d0d98b82bc5380d1687c4a75b6ac7b7f538bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
