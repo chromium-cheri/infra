@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0713d74c_b3fa857c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-08T01:17:07Z",
+      "side": 1,
+      "message": "Pending fix from Vadim\u0027s crrev/c/5354710.\n\nNot fixing the Tricium issues in this CL. The dir has a lot of linter issues.",
+      "revId": "a12a5610e39efd5009a6065092bdb03c46b99867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
