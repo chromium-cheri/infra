@@ -57,6 +57,24 @@
       "parentUuid": "39a5de96_6fc94153",
       "revId": "83951bacd7acb8b79c0b4be1b40f5fb676effe05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aafa8d9_272cadca",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-08T00:50:54Z",
+      "side": 0,
+      "message": "sorry fro not being clear. let me resolve this comment and create another one in proper place.",
+      "parentUuid": "06e94582_3f294145",
+      "revId": "83951bacd7acb8b79c0b4be1b40f5fb676effe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
