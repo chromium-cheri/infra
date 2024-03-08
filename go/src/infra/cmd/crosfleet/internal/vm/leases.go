@@ -9,8 +9,10 @@ import (
 	"os"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 
+	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
 	"infra/vm_leaser/client"
 )
@@ -26,6 +28,7 @@ This command's behavior is subject to change without notice.
 Do not build automation around this subcommand.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &leasesRun{}
+		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.register(&c.Flags)
 		return c
 	},
@@ -33,6 +36,7 @@ Do not build automation around this subcommand.`,
 
 type leasesRun struct {
 	subcommands.CommandRunBase
+	authFlags authcli.Flags
 	envFlags
 }
 
@@ -51,6 +55,11 @@ func (c *leasesRun) innerRun(a subcommands.Application, env subcommands.Env) err
 	if err != nil {
 		return err
 	}
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return err
+	}
+	config.AuthOpts = authOpts
 	vmLeaser, err := client.NewClient(ctx, config)
 	if err != nil {
 		return err

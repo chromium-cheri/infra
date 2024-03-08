@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"reflect"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -28,6 +29,8 @@ type Config struct {
 	vmLeaserServicePort int
 	// Transport credentials
 	creds credentials.TransportCredentials
+	// Authentication options
+	AuthOpts auth.Options
 }
 
 // Client is a VM Leaser client.
@@ -86,11 +89,18 @@ func NewClient(ctx context.Context, c *Config) (*Client, error) {
 		grpc.WithBlock(),
 	}
 
-	auth := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
-		UseIDTokens: true,
-		Audience:    "https://" + c.vmLeaserServiceEndpoint,
-	}))
-	creds, err := auth.PerRPCCredentials()
+	var authenticator *auth.Authenticator
+	if reflect.DeepEqual(c.AuthOpts, auth.Options{}) {
+		authenticator = auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
+			UseIDTokens: true,
+			Audience:    "https://" + c.vmLeaserServiceEndpoint,
+		}))
+	} else {
+		c.AuthOpts.UseIDTokens = true
+		c.AuthOpts.Audience = "https://" + c.vmLeaserServiceEndpoint
+		authenticator = auth.NewAuthenticator(ctx, auth.SilentLogin, c.AuthOpts)
+	}
+	creds, err := authenticator.PerRPCCredentials()
 	if err != nil {
 		return nil, err
 	}
@@ -105,7 +115,7 @@ func NewClient(ctx context.Context, c *Config) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	email, _ := auth.GetEmail()
+	email, _ := authenticator.GetEmail()
 	return &Client{
 		conn:           conn,
 		VMLeaserClient: api.NewVMLeaserServiceClient(conn),
