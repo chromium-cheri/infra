@@ -13,8 +13,9 @@ PREFIX="$1"
 # because that will cause it to become a dependency for libnsl.
 # There is no clean way to disable this configure check, so instead
 # we intentionally break pkg-config.
-export PKG_CONFIG_LIBDIR=/invalid
-export CFLAGS+=" -I/usr/include/tirpc"
+if [[ $_3PP_PLATFORM != "linux-riscv64" ]]; then
+  export PKG_CONFIG_LIBDIR=/invalid
+fi
 
 ./configure --disable-shared \
   --prefix "$PREFIX" \
