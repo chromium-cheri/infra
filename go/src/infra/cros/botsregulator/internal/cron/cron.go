@@ -7,11 +7,13 @@ package cron
 
 import (
 	"context"
+	"infra/cros/botsregulator/internal/regulator"
 
 	"go.chromium.org/luci/common/logging"
 )
 
-func Regulate(ctx context.Context) error {
-	logging.Infof(ctx, "hello from cron!")
+func Regulate(ctx context.Context, opts *regulator.RegulatorOptions) error {
+	r := regulator.NewRegulator(opts)
+	logging.Infof(ctx, "current flags: %+v", r)
 	return nil
 }
