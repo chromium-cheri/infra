@@ -13,10 +13,12 @@ import (
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
 	croscommon "infra/cros/cmd/common_lib/common"
 	"infra/libs/vmlab"
@@ -61,6 +63,7 @@ This command's behavior is subject to change without notice.
 Do not build automation around this subcommand.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &leaseRun{}
+		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.register(&c.Flags)
 		c.leaseFlags.register(&c.Flags)
 		return c
@@ -69,6 +72,7 @@ Do not build automation around this subcommand.`,
 
 type leaseRun struct {
 	subcommands.CommandRunBase
+	authFlags authcli.Flags
 	envFlags
 	leaseFlags
 	printer common.CLIPrinter
@@ -92,6 +96,11 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 	if err != nil {
 		return err
 	}
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return err
+	}
+	config.AuthOpts = authOpts
 	vmLeaser, err := client.NewClient(ctx, config)
 	if err != nil {
 		return err

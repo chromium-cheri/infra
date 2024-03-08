@@ -13,8 +13,10 @@ import (
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 
+	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
 	croscommon "infra/cros/cmd/common_lib/common"
 	"infra/vm_leaser/client"
@@ -34,6 +36,7 @@ This command's behavior is subject to change without notice.
 Do not build automation around this subcommand.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &abandonRun{}
+		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.register(&c.Flags)
 		c.abandonFlags.register(&c.Flags)
 		return c
@@ -42,6 +45,7 @@ Do not build automation around this subcommand.`,
 
 type abandonRun struct {
 	subcommands.CommandRunBase
+	authFlags authcli.Flags
 	envFlags
 	abandonFlags
 }
@@ -61,6 +65,11 @@ func (c *abandonRun) innerRun(a subcommands.Application, args []string, env subc
 	if err != nil {
 		return err
 	}
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return err
+	}
+	config.AuthOpts = authOpts
 	vmLeaser, err := client.NewClient(ctx, config)
 	if err != nil {
 		return err
