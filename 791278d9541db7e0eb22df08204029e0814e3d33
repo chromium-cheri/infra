@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c61ff55_55a9d5b0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_copy_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-08T03:46:32Z",
+      "side": 1,
+      "message": "Can you leave a comment why it needs to wait 100ms?\n\n```suggestion\n\t// wait for 100ms to make sure mtime of snapshot.in is newer than the\n\t// previous one.\n\ttime.Sleep(100 * time.Millisecond)\n```",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 35
+      },
+      "revId": "791278d9541db7e0eb22df08204029e0814e3d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
