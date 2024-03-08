@@ -35,3 +35,9 @@ func CutHostnames(lses []*ufspb.MachineLSE) ([]string, error) {
 	}
 	return hns, nil
 }
+
+// IsSatlab determines if the server is running on a Satlab.
+// TODO: Implement.
+func IsSatlab() bool {
+	return false
+}
