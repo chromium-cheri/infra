@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 
+	"infra/cros/botsregulator/internal/provider"
 	"infra/cros/botsregulator/internal/util"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
@@ -61,6 +62,29 @@ func (r *regulator) FetchDUTsByHive(ctx context.Context) ([]*ufspb.MachineLSE, e
 	}
 	lses := res.GetMachineLSEs()
 	return lses, nil
+}
+
+// UpdateConfig creates a provider.BPI based on the server running environment.
+// The provider is responsible for the actual implementation in the provider package.
+// Providers currently supported are GCE Provider and Satlab(WIP).
+func (r *regulator) UpdateConfig(ctx context.Context, hns []string) error {
+	opts := r.opts
+	if opts == nil {
+		return errors.New("regulator options cannot be nil")
+	}
+	host := opts.bpi
+	cfID := opts.cfID
+
+	bc, err := provider.NewGCEPClient(ctx, host, cfID)
+	if err != nil {
+		return err
+	}
+
+	err = bc.UpdateConfig(ctx, hns)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 // RegulatorOptions refers to the flag options needed
