@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbba009a_17fbd27e",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-08T00:07:12Z",
+      "side": 0,
+      "message": "This is the id for the backend task (e.g. swarming task) running the build, and it should never be used as build id.",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 124,
+        "endChar": 83
+      },
+      "revId": "83951bacd7acb8b79c0b4be1b40f5fb676effe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
