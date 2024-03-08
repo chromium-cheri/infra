@@ -39,6 +39,24 @@
       "message": "based on the comment we can just deleted the code as that was old assumtion.",
       "revId": "83951bacd7acb8b79c0b4be1b40f5fb676effe05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e94582_3f294145",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-03-08T00:36:41Z",
+      "side": 0,
+      "message": "I don\u0027t understand this comment... Deleting the code is already part of the CL.\n\nIf you\u0027re asking about why use `state.Build().GetInfra().GetBackend().GetTask().GetId().GetId()` as `input.SwarmingTaskId`: it\u0027s because in the upcoming swarming -\u003e backend migration, information of `build.Infra.Swarming.*` will be moved to `build.Infra.Backend.*` (see http://shortn/_k3iYZPzrAa as an example)",
+      "parentUuid": "39a5de96_6fc94153",
+      "revId": "83951bacd7acb8b79c0b4be1b40f5fb676effe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
