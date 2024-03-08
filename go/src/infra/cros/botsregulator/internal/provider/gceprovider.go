@@ -74,16 +74,16 @@ func (g *gcepProvider) update(ctx context.Context, cf *gcepAPI.Config) error {
 // UpdateConfig is called as BPI.UpdateConfig and
 // is responsible for orchestrating the config update.
 func (g *gcepProvider) UpdateConfig(ctx context.Context, hns []string) error {
-	logging.Infof(ctx, "updateConfig: starting GCEP flow for duts: %v", hns)
+	logging.Infof(ctx, "UpdateConfig: starting GCEP flow for duts: %v", hns)
 	cf, err := g.get(ctx, g.cfID)
 	if err != nil {
 		return err
 	}
-	logging.Infof(ctx, "updateConfig: retrieved Config: %v", cf)
+	logging.Infof(ctx, "UpdateConfig: retrieved Config: %v", cf)
 	err = g.update(ctx, cf)
 	if err != nil {
 		return err
 	}
-	logging.Infof(ctx, "updateConfig: done for prefix: %s", cf.Prefix)
+	logging.Infof(ctx, "UpdateConfig: done for prefix: %s", cf.Prefix)
 	return nil
 }
