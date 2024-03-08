@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 
@@ -81,9 +82,16 @@ func (r *regulator) UpdateConfig(ctx context.Context, hns []string) error {
 	}
 	host := opts.bpi
 	cfID := opts.cfID
-	bc, err := provider.NewGCEPClient(ctx, host, cfID)
-	if err != nil {
-		return err
+
+	var bc provider.BPI
+	var err error
+	if util.IsSatlab() {
+		logging.Infof(ctx, "Satlab flow not implemented")
+	} else {
+		bc, err = provider.NewGCEPClient(ctx, host, cfID)
+		if err != nil {
+			return err
+		}
 	}
 	err = bc.UpdateConfig(ctx, hns)
 	if err != nil {
