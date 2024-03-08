@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb8f548_db562d11",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-03-08T17:53:50Z",
+      "side": 1,
+      "message": "I think with the original data structure..all these data can be saved in Datastore instead of  hardcode here.\nfor label (eg.need-feedback) that should be map to hotlist the entity will look like \n(\u0027\u003cprojectName\u003e\u0027, \u0027Label\u0027, \u0027need-feedback\u0027, \u0027Hotlist\u0027, \u0027\u003cneed-feedback-hotlistid\u003e\u0027)\n\nfor label (eg. reward-x) that should be map to customfiled the entity will look like\n(\u0027\u003cprojectNme\u003e\u0027, \u0027Lable-prefix\u0027, \u0027reward-\u0027, \u0027CustomFiled\u0027, \u0027\u003creward-customfiled-id\u003e\u0027)\n\nwhen doing the search for related mapping it will happen two round:\nentity \u003dRedirectCustomValue.get(projectName, \u0027Label\u0027, val)\nif entity:\n   return entity.RedirectType, entity.RedirectVal\nelse:\n   all-lable-prefix \u003d RedirectCustomValue.query(projectName, monorailType\u003d\u0027Lable-prefix\u0027)\n   #then find all the prefix that match current label, and deal with edge case if there are multiple match like merge-, merge-tbd, merge-na,....",
+      "revId": "1d4e0b145e44d7261c7daf3bbb65d213e882df3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8e167d_cf03faf3",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-03-08T17:53:50Z",
+      "side": 1,
+      "message": "one benefit I can think about with previous structure is sometime people is not search with label\u003dX but lable-prefix\u003dxxxx:\neg: https://bugs.chromium.org/p/monorail/issues/list?q\u003dRestrict%3DView-CoreTeam\u0026can\u003d2\n\nwe can expend the mapping to further as needed.",
+      "revId": "1d4e0b145e44d7261c7daf3bbb65d213e882df3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
