@@ -7,12 +7,13 @@ package main
 
 import (
 	"context"
-	"infra/cros/botsregulator/internal/cron"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	scron "go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
+
+	"infra/cros/botsregulator/internal/cron"
 )
 
 func main() {
