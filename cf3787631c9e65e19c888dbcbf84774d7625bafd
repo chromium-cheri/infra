@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de7f8fa_e1e985fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-08T04:48:57Z",
+      "side": 1,
+      "message": "(We built ed on mac-amd64 for mac-arm64 so it hasn\u0027t been rebuilt natively on mac-arm64)",
+      "revId": "cf3787631c9e65e19c888dbcbf84774d7625bafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
