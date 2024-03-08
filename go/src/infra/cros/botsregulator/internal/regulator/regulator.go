@@ -74,12 +74,10 @@ func (r *regulator) UpdateConfig(ctx context.Context, hns []string) error {
 	}
 	host := opts.bpi
 	cfID := opts.cfID
-
 	bc, err := provider.NewGCEPClient(ctx, host, cfID)
 	if err != nil {
 		return err
 	}
-
 	err = bc.UpdateConfig(ctx, hns)
 	if err != nil {
 		return err
