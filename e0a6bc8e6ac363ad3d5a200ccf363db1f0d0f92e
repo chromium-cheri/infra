@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab6d40b_023fb0d3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-08T20:46:53Z",
+      "side": 1,
+      "message": "add doc?",
+      "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da06add7_c5fc4e69",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-08T20:46:53Z",
+      "side": 1,
+      "message": "would this ever return err?",
+      "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f89647_4cd7e6b0",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-08T20:46:53Z",
+      "side": 1,
+      "message": "do you need to capture the board variation?",
+      "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
