@@ -22,6 +22,30 @@
       },
       "revId": "791278d9541db7e0eb22df08204029e0814e3d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3e75ed_dedbe8f9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_copy_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-08T03:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c61ff55_55a9d5b0",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 35
+      },
+      "revId": "791278d9541db7e0eb22df08204029e0814e3d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
