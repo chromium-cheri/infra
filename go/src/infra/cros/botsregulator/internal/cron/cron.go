@@ -7,6 +7,7 @@ package cron
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/common/logging"
 
@@ -18,6 +19,11 @@ import (
 // It fetches available DUTs from UFS based on specific filters
 // and sends out the result to a predefined Bots Provider Interface.
 func Regulate(ctx context.Context, opts *regulator.RegulatorOptions) error {
+	start := time.Now()
+	defer func() {
+		elapsed := time.Since(start)
+		logging.Infof(ctx, "ending Regulate cron flow after: %v", elapsed)
+	}()
 	r := regulator.NewRegulator(opts)
 	lses, err := r.FetchDUTsByHive(ctx)
 	if err != nil {
