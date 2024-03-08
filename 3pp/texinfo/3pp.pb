@@ -1,5 +1,5 @@
 create {
-  platform_re: ".*-arm.*|.*-mips.*|.*-riscv.*"
+  platform_re: ".*-mips.*|.*-riscv.*"
   unsupported: true
 }
 
