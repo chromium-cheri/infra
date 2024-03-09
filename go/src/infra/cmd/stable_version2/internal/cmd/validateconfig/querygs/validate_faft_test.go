@@ -7,6 +7,7 @@ package querygs
 import (
 	"context"
 	"testing"
+	"path/filepath"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -24,8 +25,32 @@ var validateFaftUseCases = []struct {
 		"gs://chromeos-image-archive/a-firmware/R10-11.12.13-aaaaaa/firmware_from_source.tar.bz2",
 	},
 	{
+		"happy path",
+		"firmware-b-12345.B-branch-firmware/R10-11.12.13-aaaaaa/b/firmware_from_source.tar.bz2",
+		false,
+		"gs://chromeos-image-archive/firmware-b-12345.B-branch-firmware/R10-11.12.13-aaaaaa/b/firmware_from_source.tar.bz2",
+	},
+	{
+		"happy path",
+		"firmware-c-12345.B-branch-firmware/R10-11.12.13-aaaaaa/firmware_from_source.tar.bz2",
+		false,
+		"gs://chromeos-image-archive/firmware-c-12345.B-branch-firmware/R10-11.12.13-aaaaaa/firmware_from_source.tar.bz2",
+	},
+	{
 		"has gs in the path",
 		"gs://chromeos-image-archive/a-firmware/R10-11.12.13-aaaaaa",
+		true,
+		"",
+	},
+	{
+		"has gs in the path",
+		"gs://chromeos-image-archive/firmware-b-12345.B-branch-firmware/R10-11.12.13-aaaaaa/b/",
+		true,
+		"",
+	},
+	{
+		"has gs in the path",
+		"gs://chromeos-image-archive/firmware-c-12345.B-branch-firmware/R10-11.12.13-aaaaaa/",
 		true,
 		"",
 	},
