@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc08e73_9844d269",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-10T22:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab6d40b_023fb0d3",
+      "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da06add7_c5fc4e69",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970528e0_9f2fef79",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-10T22:30:31Z",
+      "side": 1,
+      "message": "Good point. Removed the error for now since it\u0027s not used.",
+      "parentUuid": "da06add7_c5fc4e69",
+      "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f89647_4cd7e6b0",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-03-08T20:46:53Z",
       "side": 1,
       "message": "do you need to capture the board variation?",
+      "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08dc4d19_1f43e744",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-10T22:30:31Z",
+      "side": 1,
+      "message": "We don\u0027t need to capture the board variant here. The current requirement as discussed in the bug is to follow the existing behavior in the legacy test_runner, and the legacy one only populates these 3 variants.\n\nhttp://cs/chromeos_public/infra/recipes/recipes/test_platform/test_runner.py?l\u003d814-840",
+      "parentUuid": "46f89647_4cd7e6b0",
       "revId": "e0a6bc8e6ac363ad3d5a200ccf363db1f0d0f92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
