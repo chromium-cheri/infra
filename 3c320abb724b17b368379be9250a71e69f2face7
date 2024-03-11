@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fe5dc3_5d6ae7c8",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T17:58:59Z",
+      "side": 1,
+      "message": "maybe just pass these directly?\n\n```\nmd :\u003d metadata.Pairs(\"namespace\", opts.namespace)\n...\nHost: opts.ufs,\n...\nFilter: fmt.Sprintf(\"hive\u003d%s\", opts.hive),\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "3c320abb724b17b368379be9250a71e69f2face7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5998492e_e06eddd5",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T17:58:59Z",
+      "side": 1,
+      "message": "not needed now, but consider moving this out for reusability down the line.",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "3c320abb724b17b368379be9250a71e69f2face7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cdc8ed_185760c1",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-03-11T17:58:59Z",
+      "side": 1,
+      "message": "nit: maybe add that only IDs will be returned. I think KeysOnly was misnamed since it does not return actual datastore keys, but rather the IDs of the `MachineLSEEntity` entities fetche.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go;drc\u003d3aa673e7744acc0c02d19e231b015f1b08ce8c9d;l\u003d400",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "3c320abb724b17b368379be9250a71e69f2face7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
