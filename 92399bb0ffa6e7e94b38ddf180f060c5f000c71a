@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc7960a_7da7de39",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-11T00:22:57Z",
+      "side": 1,
+      "message": "I believe so. This is just a refactoring method and the original impl was introduced by this CL (https://chromium-review.googlesource.com/c/infra/infra/+/5049264). \n\nThe PrimaryDevice key is defined in the `constants.go`: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/common/constants.go;l\u003d70?q\u003dinfra%2Fgo%2Fsrc%2Finfra%2Fcros%2Fcmd%2Fcommon_lib%2Fcommon%2Fconstants.go",
+      "parentUuid": "6166448c_b265bdcd",
+      "revId": "92399bb0ffa6e7e94b38ddf180f060c5f000c71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3add78ae_168f34f3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9934b935_8b075472",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-11T00:22:57Z",
+      "side": 1,
+      "message": "Added an additional check here.",
+      "parentUuid": "3add78ae_168f34f3",
+      "revId": "92399bb0ffa6e7e94b38ddf180f060c5f000c71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7509bce7_7e818baf",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-03-08T21:09:13Z",
       "side": 1,
       "message": "Is it better to check the skylab strings instead or there are many of them?",
+      "revId": "92399bb0ffa6e7e94b38ddf180f060c5f000c71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42058a7a_2bc6300b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-11T00:22:57Z",
+      "side": 1,
+      "message": "Yes, there are many formats for skylab results so it\u0027s impossible to define a pattern to parse it. However, perhaps a better solution is to filter out satlab results here instead.\n\nWe can revisit this later if we need to support a new type of results.",
+      "parentUuid": "7509bce7_7e818baf",
       "revId": "92399bb0ffa6e7e94b38ddf180f060c5f000c71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
