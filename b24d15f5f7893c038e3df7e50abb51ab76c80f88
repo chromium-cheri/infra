@@ -16,6 +16,75 @@
       "message": "adding at the request of b/296512042",
       "revId": "b24d15f5f7893c038e3df7e50abb51ab76c80f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c01d81_7500b06c",
+        "filename": "go/src/infra/cros/cmd/kron/ctprequest/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-11T22:30:46Z",
+      "side": 1,
+      "message": "not being used",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "b24d15f5f7893c038e3df7e50abb51ab76c80f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b99866_126549d0",
+        "filename": "go/src/infra/cros/cmd/kron/ctprequest/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-11T22:30:46Z",
+      "side": 1,
+      "message": "should this be branchTrigger?",
+      "range": {
+        "startLine": 99,
+        "startChar": 42,
+        "endLine": 99,
+        "endChar": 55
+      },
+      "revId": "b24d15f5f7893c038e3df7e50abb51ab76c80f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30881a6e_52153835",
+        "filename": "go/src/infra/cros/cmd/kron/totmanager/totmanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-11T22:30:46Z",
+      "side": 1,
+      "message": "nit and most probably not for this cl: consider creating a branch class. `Branch(milestone)`. Then have the isCanary, isDev etc as it\u0027s member func. all these highlighted deets then will be abstracted under `curBranch.GetSuSchBranch()`",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 98
+      },
+      "revId": "b24d15f5f7893c038e3df7e50abb51ab76c80f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
