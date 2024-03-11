@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "199627cd_e51be01b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/validate_faft_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1605807
+      },
+      "writtenOn": "2024-03-11T18:44:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f70ad9c_0aa11f27",
+      "range": {
+        "startLine": 35,
+        "startChar": 58,
+        "endLine": 35,
+        "endChar": 86
+      },
+      "revId": "7df3547bc40e8ae35bcebaa049cc43fa769148cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a27e714_b63d0ace",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-09T00:27:10Z",
       "side": 1,
       "message": "need file name specification.",
+      "range": {
+        "startLine": 47,
+        "startChar": 88,
+        "endLine": 47,
+        "endChar": 89
+      },
+      "revId": "7df3547bc40e8ae35bcebaa049cc43fa769148cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ff036d_0e98d0de",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/validate_faft_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605807
+      },
+      "writtenOn": "2024-03-11T18:44:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a27e714_b63d0ace",
       "range": {
         "startLine": 47,
         "startChar": 88,
