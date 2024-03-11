@@ -16,6 +16,7 @@ func btpeerRepairPlan() *Plan {
 			"Set state: BROKEN",
 			"Device is pingable",
 			"Device is SSHable",
+			"Shrink rootfs",
 			"Chameleond version is up to date",
 			"Chameleond service is running",
 			"Device has been rebooted recently",
@@ -249,6 +250,138 @@ func btpeerRepairPlan() *Plan {
 				RecoveryActions: []string{
 					"AB Partition device",
 				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Temp Boot into A partition": {
+				Docs: []string{
+					"Temporarily boots into the A partition on the device so we can ",
+					"verify it's ok before setting it as the permanent boot device.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_temp_boot_into_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_A",
+				},
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+			"Set permanent boot partition as A": {
+				Docs: []string{
+					"Sets boot partition A as the default boot partition to use on reboot.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_set_permanent_boot_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_A",
+				},
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+			"Permanently boot into A partition": {
+				Docs: []string{
+					"Boots using the BOOT_A boot partition and sets it as the permanent ",
+					"boot partition.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Device is AB partitioned",
+					"Temp Boot into A partition",
+					"Set permanent boot partition as A",
+				},
+				ExecName:   "sample_pass",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Temp Boot into B partition": {
+				Docs: []string{
+					"Temporarily boots into the B partition on the device so we can ",
+					"verify it's ok before setting it as the permanent boot device.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_temp_boot_into_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_B",
+				},
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			},
+			"Set permanent boot partition as B": {
+				Docs: []string{
+					"Sets boot partition B as the default boot partition to use on reboot.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_set_permanent_boot_partition",
+				ExecExtraArgs: []string{
+					"partition:BOOT_B",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Permanently boot into B partition": {
+				Docs: []string{
+					"Boots using the BOOT_B boot partition and sets it as the permanent ",
+					"boot partition.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Device is AB partitioned",
+					"Temp Boot into B partition",
+					"Set permanent boot partition as B",
+				},
+				ExecName:   "sample_pass",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Download OS Image": {
+				Docs: []string{
+					"Downloads a the OS image to the device",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:    "btpeer_download_image",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+			"Flash B partitions": {
+				Docs: []string{
+					"Flashes a new OS onto the BOOT/ROOT_B partitions",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					// Download image to device,
+					"Device is AB partitioned",
+				},
+				ExecName:    "btpeer_provision_device",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1200},
+			},
+			"Provision OS": {
+				Docs: []string{
+					"Provisions a new OS",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Permanently boot into A partition",
+					"Download OS Image",
+					"Flash B partitions",
+					"Permanently boot into B partition",
+				},
+				ExecName:   "sample_pass",
 				RunControl: RunControl_ALWAYS_RUN,
 			},
 		},
