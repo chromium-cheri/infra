@@ -76,7 +76,6 @@ type Config struct {
 
 func DefaultConfig() *Config {
 	return &Config{
-		FindBinary:      exec.LookPath,
 		BuildPlatform:   generators.CurrentPlatform(),
 		DockerPullImage: true,
 	}
