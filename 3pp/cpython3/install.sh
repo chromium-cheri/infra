@@ -105,6 +105,8 @@ else
   # executable.
   BASEMODLIBS="-lpthread"
 
+  WITH_LIBS+=" -lc"
+
   # Linux requires -lrt.
   WITH_LIBS+=" -lrt"
 
