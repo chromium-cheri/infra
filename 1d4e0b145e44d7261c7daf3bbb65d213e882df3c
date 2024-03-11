@@ -33,6 +33,42 @@
       "message": "one benefit I can think about with previous structure is sometime people is not search with label\u003dX but lable-prefix\u003dxxxx:\neg: https://bugs.chromium.org/p/monorail/issues/list?q\u003dRestrict%3DView-CoreTeam\u0026can\u003d2\n\nwe can expend the mapping to further as needed.",
       "revId": "1d4e0b145e44d7261c7daf3bbb65d213e882df3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192955b7_adb83986",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-03-11T19:54:58Z",
+      "side": 1,
+      "message": "As discussed, we are going to revisit and implement if feasible for this use case later.",
+      "parentUuid": "fb8e167d_cf03faf3",
+      "revId": "1d4e0b145e44d7261c7daf3bbb65d213e882df3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3615d44_4b8e7cf6",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-03-11T19:54:58Z",
+      "side": 1,
+      "message": "As discussed, updated with the new design.",
+      "parentUuid": "8eb8f548_db562d11",
+      "revId": "1d4e0b145e44d7261c7daf3bbb65d213e882df3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
