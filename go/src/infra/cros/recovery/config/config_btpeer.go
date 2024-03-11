@@ -158,6 +158,30 @@ func btpeerRepairPlan() *Plan {
 				},
 				RunControl: RunControl_ALWAYS_RUN,
 			},
+			"Enable initrd": {
+				Docs: []string{
+					"Enable initrd on the Raspberry Pi so we can add a pre-load hook for rootfs.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:    "btpeer_enable_initrd",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
+			"Disable initrd": {
+				Docs: []string{
+					"Disables use of initrd on the raspberry PI",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:    "btpeer_disable_initrd",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
 		},
 	}
 }
