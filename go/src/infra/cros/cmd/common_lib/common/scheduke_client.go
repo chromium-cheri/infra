@@ -25,30 +25,23 @@ import (
 )
 
 var (
+	schedukeDevURL               = "https://front-door-2q7tjgq5za-wl.a.run.app"
 	schedukeProdURL              = "https://front-door-4vl5zcgwzq-wl.a.run.app"
-	schedukeShadowModeURL        = "https://front-door-usoglgosrq-wl.a.run.app"
 	schedukeExecutionEndpoint    = "tasks/add"
 	schedukeGetExecutionEndpoint = "tasks"
 	maxHTTPRetries               = 5
 )
 
 type SchedukeClient struct {
-	client  *http.Client
-	ctx     context.Context
-	baseURL string
-	local   bool
+	client *http.Client
+	ctx    context.Context
+	local  bool
 }
 
-func NewSchedukeClient(ctx context.Context, shadowMode, local bool) (*SchedukeClient, error) {
-	baseURL := schedukeProdURL
-	if shadowMode {
-		baseURL = schedukeShadowModeURL
-	}
-
-	client := SchedukeClient{ctx: ctx, baseURL: baseURL, local: local}
+func NewSchedukeClient(ctx context.Context, local bool) (*SchedukeClient, error) {
+	client := SchedukeClient{ctx: ctx, local: local}
 	err := client.setUpHTTPClient()
 	return &client, err
-
 }
 
 // httpClient returns an HTTP client with authentication set up.
@@ -119,8 +112,12 @@ func (s *SchedukeClient) parseGetIdsResponse(response *http.Response) (*scheduke
 }
 
 // ScheduleExecution will schedule TR executions via scheduke.
-func (s *SchedukeClient) ScheduleExecution(req *schedukeapi.KeyedTaskRequestEvents) (*schedukeapi.CreateTaskStatesResponse, error) {
-	endpoint, err := url.JoinPath(s.baseURL, schedukeExecutionEndpoint)
+func (s *SchedukeClient) ScheduleExecution(req *schedukeapi.KeyedTaskRequestEvents, dev bool) (*schedukeapi.CreateTaskStatesResponse, error) {
+	baseURL := schedukeProdURL
+	if dev {
+		baseURL = schedukeDevURL
+	}
+	endpoint, err := url.JoinPath(baseURL, schedukeExecutionEndpoint)
 	if err != nil {
 		return nil, errors.Annotate(err, "url.joinpath").Err()
 	}
@@ -190,8 +187,12 @@ func sendRequestWithRetries(c clientThatSendsRequests, req *http.Request) (*http
 }
 
 // GetBBIDs will call scheduke to attempt to get BBIDs for the given tasks.
-func (s *SchedukeClient) GetBBIDs(ids []int64) (*schedukeapi.ReadTaskStatesResponse, error) {
-	endpoint, err := url.JoinPath(s.baseURL, schedukeGetExecutionEndpoint)
+func (s *SchedukeClient) GetBBIDs(ids []int64, dev bool) (*schedukeapi.ReadTaskStatesResponse, error) {
+	baseURL := schedukeProdURL
+	if dev {
+		baseURL = schedukeDevURL
+	}
+	endpoint, err := url.JoinPath(baseURL, schedukeGetExecutionEndpoint)
 	if err != nil {
 		return nil, errors.Annotate(err, "url.joinpath").Err()
 	}
