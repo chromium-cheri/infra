@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc530629_7517ce81",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-11T03:19:17Z",
+      "side": 0,
+      "message": "It seems like now the only usage of FindBinary is from main_test. Do we still need it so that it can be mocked there?\n\nIf so, maybe add a comment that it is a testing hook.",
+      "revId": "1862a588b38ffd9292b3b9871cf276430dec14ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
