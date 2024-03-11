@@ -220,6 +220,37 @@ func btpeerRepairPlan() *Plan {
 				ExecName:   "btpeer_has_partition_room",
 				RunControl: RunControl_ALWAYS_RUN,
 			},
+			"AB Partition device": {
+				Docs: []string{
+					"Takes a normal-partitioned raspberry PI partitions it for AB booting.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Shrink rootfs",
+					"Disable initrd",
+				},
+				ExecName:    "btpeer_partition_device",
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+				RunControl:  RunControl_ALWAYS_RUN,
+			},
+			"Device is AB partitioned": {
+				Docs: []string{
+					"Checks that the raspberry pi is AB partitioned",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "btpeer_partitions_with_labels_exist",
+				ExecExtraArgs: []string{
+					"labels:BOOT_A,ROOT_A,BOOT_B,ROOT_B",
+				},
+				RecoveryActions: []string{
+					"AB Partition device",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
 		},
 	}
 }
