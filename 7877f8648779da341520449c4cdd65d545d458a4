@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf3d9fe_c9eaaa98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-11T05:14:47Z",
+      "side": 1,
+      "message": "Take this?",
+      "revId": "7877f8648779da341520449c4cdd65d545d458a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51867a48_d2e1c395",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-11T05:14:47Z",
+      "side": 1,
+      "message": "This is redundant?",
+      "revId": "7877f8648779da341520449c4cdd65d545d458a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
