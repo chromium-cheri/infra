@@ -378,9 +378,7 @@ func (v *validator) validateTagCriteriaTemplateParameters(
 		return fmt.Errorf("file %q is not templated, setting TemplateParameters has no effect", file)
 	}
 
-	// checkTagCriteriaNonEmpty is currently disabled b/c of Docker flakes.
-	// TODO(b/325551310): Re-enable after flakes arefixed.
-	return nil
+	return v.checkTagCriteriaNonEmpty(ctx, templateParameters)
 }
 
 var overlayRegex = regexp.MustCompile(`overlay-(\w+)(-private)?`)
