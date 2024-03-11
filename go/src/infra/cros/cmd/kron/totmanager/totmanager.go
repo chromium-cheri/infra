@@ -78,9 +78,9 @@ func IsTargetedBranch(milestone int, branches []suschpb.Branch) (bool, suschpb.B
 			isTargeted = isStable(milestone)
 			targetBranch = suschpb.Branch_STABLE
 		case suschpb.Branch_BRANCH_UNSPECIFIED:
-			return false, suschpb.Branch_BRANCH_UNSPECIFIED, fmt.Errorf("branch unspecified not supported")
+			return false, targetBranch, fmt.Errorf("branch unspecified not supported")
 		default:
-			return false, suschpb.Branch_BRANCH_UNSPECIFIED, fmt.Errorf("unknown branch enum value received")
+			return false, targetBranch, fmt.Errorf("unknown branch enum value received")
 		}
 
 		if isTargeted {
