@@ -34,6 +34,24 @@
       "parentUuid": "c16f5155_db22686d",
       "revId": "0a773c75b6ec92e71ce6e6425c6fdd1bbf4378ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f36652_be219f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-12T03:40:35Z",
+      "side": 1,
+      "message": "Can we add \"execution details\" to the pkgbuild steps, to match the python recipe steps? This would help figure out if some other \u0027git\u0027 is taking priority.",
+      "parentUuid": "de517ffc_6be7f3cd",
+      "revId": "0a773c75b6ec92e71ce6e6425c6fdd1bbf4378ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
