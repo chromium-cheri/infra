@@ -36,11 +36,7 @@ func initStdenv(build generators.Platform) {
 	So(stdenv.Init(&stdenv.Config{
 		XcodeDeveloper: &generators.ImportTargets{Name: "xcode_import"},
 		WinSDK:         &generators.ImportTargets{Name: "winsdk_files"},
-		FindBinary: func(bin string) (string, error) {
-			// We don't need to import binaries from host.
-			return filepath.FromSlash(fmt.Sprintf("//bin/%s", bin)), nil
-		},
-		BuildPlatform: build,
+		BuildPlatform:  build,
 	}), ShouldBeNil)
 }
 
