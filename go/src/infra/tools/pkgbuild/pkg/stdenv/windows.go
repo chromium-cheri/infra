@@ -8,6 +8,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"os/exec"
 	"path"
 	"path/filepath"
 
@@ -18,11 +19,11 @@ import (
 func importWindows(cfg *Config, bins ...string) (gs []generators.Generator, err error) {
 	// Import posix utilities from MinGW
 	// We use bash.exe to locate where MinGW is installed.
-	p, err := cfg.FindBinary("bash.exe")
+	p, err := exec.LookPath("bash.exe")
 	if err != nil {
 		return nil, fmt.Errorf("failed to find MinGW: %w", err)
 	}
-	p = filepath.Dir(p)
+	p = filepath.ToSlash(filepath.Dir(p))
 
 	g := &generators.ImportTargets{
 		Name:    "posix_import",
@@ -64,7 +65,7 @@ func importWindows(cfg *Config, bins ...string) (gs []generators.Generator, err 
 	gs = append(gs, winSDK)
 
 	// Import platform-specific tools
-	g, err = generators.FromPathBatch("windows_import", cfg.FindBinary,
+	g, err = generators.FromPathBatch("windows_import", nil,
 		"attrib",
 		"cmd",
 		"where",

@@ -71,9 +71,6 @@ type Config struct {
 	// other credentials to access private repositories, which are not available
 	// inside the derivation.
 	DockerPullImage bool
-
-	// For mock testing. Required binaries may not available in test environment.
-	FindBinary generators.FindBinaryFunc
 }
 
 func DefaultConfig() *Config {
