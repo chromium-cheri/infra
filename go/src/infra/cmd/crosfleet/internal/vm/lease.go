@@ -92,6 +92,7 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 	if err != nil {
 		return err
 	}
+	config.AuthOpts = c.envFlags.authOpts
 	vmLeaser, err := client.NewClient(ctx, config)
 	if err != nil {
 		return err

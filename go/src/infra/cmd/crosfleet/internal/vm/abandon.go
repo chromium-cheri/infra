@@ -61,10 +61,12 @@ func (c *abandonRun) innerRun(a subcommands.Application, args []string, env subc
 	if err != nil {
 		return err
 	}
+	config.AuthOpts = c.envFlags.authOpts
 	vmLeaser, err := client.NewClient(ctx, config)
 	if err != nil {
 		return err
 	}
+	defer vmLeaser.Close()
 
 	vms, err := listLeases(vmLeaser, ctx)
 	if err != nil {

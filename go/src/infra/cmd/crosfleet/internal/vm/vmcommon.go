@@ -15,7 +15,10 @@ import (
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 
+	"infra/cmd/crosfleet/internal/site"
 	croscommon "infra/cros/cmd/common_lib/common"
 	"infra/vm_leaser/client"
 )
@@ -61,11 +64,19 @@ func printVMList(vms []*api.VM, w io.Writer) {
 
 // envFlags contains parameters to config environment for "vm" subcommands.
 type envFlags struct {
-	env string
+	authOpts auth.Options
+	env      string
 }
 
 // Registers env flags.
 func (c *envFlags) register(f *flag.FlagSet) {
+	var authFlags authcli.Flags
+	authFlags.Register(f, site.DefaultAuthOptions)
+	authOpts, err := authFlags.Options()
+	if err == nil {
+		c.authOpts = authOpts
+	}
+
 	f.StringVar(&c.env, "env", "prod", "Environment of vm_leaser server. Choose from: prod, staging, local")
 }
 
