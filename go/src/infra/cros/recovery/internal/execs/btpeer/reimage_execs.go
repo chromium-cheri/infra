@@ -13,8 +13,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/components/btpeer"
+	"infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/wifirouter/ssh"
+	"infra/cros/recovery/internal/log"
 )
 
 const (
@@ -23,6 +25,7 @@ const (
 	// bPartitionsSize is the combined space for the B root+boot partitions, this
 	// is smaller than A to make sure that we can fit it all on a 32Gb SD card.
 	bPartitionsSize int64 = 12e9 // 12 Gb
+	imgFile               = "/tmp/rpi.img"
 )
 
 // copyInitrdUtils is a script that copies the required utilities into the initrd image when it
@@ -327,6 +330,32 @@ func createPartitionsExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// downloadImageExec downloads an OS Image and extracts (.xz) it.
+//
+// Currently  this downloads the images directly as we don't have a GCS bucket set up
+// for these images.
+func downloadImageExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+
+	argsMap := info.GetActionArgs(ctx)
+	img := argsMap.AsString(ctx, "image_url", "")
+	if img == "" {
+		return errors.Reason("download image: required url argument missing").Err()
+	}
+
+	downloadTimeout := argsMap.AsDuration(ctx, "download_timeout", 180, time.Second)
+	if _, _, _, err := ssh.WgetURL(ctx, runner, downloadTimeout, img, "-O", imgFile+".xz"); err != nil {
+		return errors.Annotate(err, "download image: failed to download image with wget").Err()
+	}
+
+	unxzTimeout := argsMap.AsDuration(ctx, "unxz_timeout", 300, time.Second)
+	if _, err := runner.Run(ctx, unxzTimeout, "unxz", imgFile+".xz"); err != nil {
+		return errors.Annotate(err, "download image: failed to unxz image").Err()
+	}
+
+	return nil
+}
+
 // partitionWithLabelsExistExec verifies that partitions can be found with the requested labels.
 func partitionWithLabelsExistExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
@@ -338,6 +367,205 @@ func partitionWithLabelsExistExec(ctx context.Context, info *execs.ExecInfo) err
 			return errors.Annotate(err, "check fs exists: failed to find partition with label: %q", label).Err()
 		}
 	}
+	return nil
+}
+
+// provisionExec flashes a raspberry pi image to the ROOT_B/BOOT_B partitions.
+func provisionExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+
+	// First find the partitions we are going to flash.
+	rootB, err := btpeer.GetFSWithLabel(ctx, runner, "ROOT_B")
+	if err != nil {
+		return errors.Annotate(err, "provision: failed to find ROOT_B partition").Err()
+	}
+	bootB, err := btpeer.GetFSWithLabel(ctx, runner, "BOOT_B")
+	if err != nil {
+		return errors.Annotate(err, "provision: failed to find BOOT_B partition").Err()
+	}
+
+	device, err := btpeer.LoopImage(ctx, runner, imgFile)
+	if err != nil {
+		return errors.Annotate(err, "provision: failed to get and associate image").Err()
+	}
+
+	imgBootDev := fmt.Sprintf("%sp1", device)
+	imgRootDev := fmt.Sprintf("%sp2", device)
+
+	// Change partition IDs on device before flashing.
+	// Do this here so if something goes wrong during the flashing the partition
+	// The ID will still exist so we can find the correct partition next time.
+	if err := btpeer.SetEXTLabel(ctx, runner, imgRootDev, "ROOT_B"); err != nil {
+		return errors.Annotate(err, "provision: failed to label ROOT_B").Err()
+	}
+
+	if err := btpeer.SetFAT32Label(ctx, runner, imgBootDev, "BOOT_B"); err != nil {
+		return errors.Annotate(err, "provision: failed to label BOOT_B").Err()
+	}
+
+	// Flash boot partition.
+	if err := btpeer.FlashImage(ctx, runner, imgBootDev, bootB); err != nil {
+		return errors.Annotate(err, "provision: failed to flash BOOT_B parition").Err()
+	}
+
+	// Flash root partition.
+	if err := btpeer.FlashImage(ctx, runner, imgRootDev, rootB); err != nil {
+		return errors.Annotate(err, "provision: failed to flash ROOT_B parition").Err()
+	}
+
+	// Finally, update the partition IDs to match the new device.
+	if err := updatePartitionID(ctx, runner, bootB, rootB, imgBootDev, imgRootDev); err != nil {
+		return errors.Annotate(err, "provision: failed to update image IDs after flashing").Err()
+	}
+
+	return nil
+}
+
+// updatePartitionID modifies the partition IDs in the newly flashed partitions to match those of the physical disk.
+//
+// Without this, the raspberry PI will search for partitions that match the UUID in the image since it's expecting
+// that we dd the entire .img to the device rather than individual partitions.
+//
+// This is similar to what is already done in the default raspberry pi OS during first boot:
+// https://github.com/RPi-Distro/raspi-config/blob/bookworm/usr/lib/raspi-config/init_resize.sh#L90-L91
+func updatePartitionID(ctx context.Context, runner ssh.Runner, bootB, rootB, imgBootDev, imgRootDev string) error {
+	// Replace the partition ID in the image with the ones on the actual device.
+	imgBootMount, err := btpeer.MountDevice(ctx, runner, bootB)
+	if err != nil {
+		return errors.Annotate(err, "update partition id: failed to mount image boot partition").Err()
+	}
+
+	imgRootMount, err := btpeer.MountDevice(ctx, runner, rootB)
+	if err != nil {
+		return errors.Annotate(err, "update partition id: failed to mount image boot partition").Err()
+	}
+
+	// Get the devices that we are going to flash.
+	bootBPartID, err := btpeer.GetPartitionID(ctx, runner, bootB)
+	if err != nil {
+		return errors.Annotate(err, "update partition id: failed to get BOOT_B partition ID").Err()
+	}
+
+	rootBPartID, err := btpeer.GetPartitionID(ctx, runner, rootB)
+	if err != nil {
+		return errors.Annotate(err, "update partition id: failed to get ROOT_B partition ID").Err()
+	}
+
+	imgBootPartID, err := btpeer.GetPartitionID(ctx, runner, imgBootDev)
+	if err != nil {
+		return errors.Annotate(err, "update partition id: failed to get image boot partition ID").Err()
+	}
+
+	imgRootPartID, err := btpeer.GetPartitionID(ctx, runner, imgRootDev)
+	if err != nil {
+		return errors.Annotate(err, "update partition id: failed to get image root partition ID").Err()
+	}
+
+	if err := btpeer.ReplaceText(ctx, runner, imgRootPartID, rootBPartID, imgRootMount+"/etc/fstab"); err != nil {
+		return errors.Annotate(err, "update partition id: failed to replace old image root PART ID").Err()
+	}
+
+	if err := btpeer.ReplaceText(ctx, runner, imgBootPartID, bootBPartID, imgRootMount+"/etc/fstab"); err != nil {
+		return errors.Annotate(err, "update partition id: failed to replace old image root PART ID").Err()
+	}
+
+	if err := btpeer.ReplaceText(ctx, runner, imgRootPartID, rootBPartID, imgBootMount+"/cmdline.txt"); err != nil {
+		return errors.Annotate(err, "update partition id: failed to replace old image root PART ID").Err()
+	}
+	return nil
+}
+
+// setTempBootPartitionExec temporarily boots into the specified partition.
+func setTempBootPartitionExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	partition := argsMap.AsString(ctx, "partition", "")
+	if partition == "" {
+		return errors.Reason("No partition label provided.").Err()
+	}
+
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	bootPart, err := btpeer.GetFSWithLabel(ctx, runner, partition)
+	if err != nil {
+		return errors.Annotate(err, "set temp boot partition: failed to find boot partition device").Err()
+	}
+
+	bootPartNumber, err := btpeer.GetPartitionNumber(ctx, runner, bootPart)
+	if err != nil {
+		return errors.Annotate(err, "set temp boot partition: failed to get boot partition number").Err()
+	}
+
+	// Reboot syscall on raspberry pi allows an argument to specify which partition to
+	// "try" to boot from on the next boot.
+	cmd := fmt.Sprintf("reboot %d", bootPartNumber)
+	if err := runner.RunInBackground(ctx, time.Minute, "sudo", cmd); err != nil {
+		return errors.Annotate(err, "set tmp boot partition: failed to reboot from partition %d", bootPartNumber).Err()
+	}
+
+	log.Debugf(ctx, "Waiting %s for host to start rebooting before reconnecting", 10*time.Second)
+	time.Sleep(10 * time.Second)
+	return cros.WaitUntilSSHable(ctx, 5*time.Minute, 10*time.Second, runner.Run, log.Get(ctx))
+}
+
+// setPermBootPartitionExec permanently boots into the requested partition.
+//
+// See: https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/config_txt/autoboot.adoc
+func setPermBootPartitionExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	partition := argsMap.AsString(ctx, "partition", "")
+	if partition == "" {
+		return errors.Reason("No partition label provided.").Err()
+	}
+
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	bootPart, err := btpeer.GetFSWithLabel(ctx, runner, partition)
+	if err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to find BOOT_A partition").Err()
+	}
+
+	bootPartNumber, err := btpeer.GetPartitionNumber(ctx, runner, bootPart)
+	if err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to get BOOT_A partition number").Err()
+	}
+
+	// Raspberry PI kernel will search the first partition (BOOT_A) for the autoboot.txt file,
+	// so mount that one (if it's not already).
+	bootA, err := btpeer.GetFSWithLabel(ctx, runner, "BOOT_A")
+	if err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to find BOOT_B partition").Err()
+	}
+
+	imgBootMount, err := btpeer.MountDevice(ctx, runner, bootA)
+	if err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to mount image boot partition").Err()
+	}
+
+	// Ensure that the partition that we're setting as the perm partition is the one we're
+	// currently booted into so there's no risk of booting into the wrong partition.
+	if dev, err := btpeer.GetMountDeviceForPath(ctx, runner, "/boot/"); err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to get current boot device.").Err()
+	} else if dev != bootPart {
+		return errors.Reason("set perm boot partition: cannot change boot partition, booted into %q, expected %q.", dev, bootPart).Err()
+	}
+
+	tryBootText := fmt.Sprintf("[all]\ntryboot_a_b=1\nboot_partition=%d", bootPartNumber)
+	filePath := imgBootMount + "/autoboot.txt"
+	cmd := fmt.Sprintf("cat > %s <<\"EOF\"\n%s\nEOF", filePath, tryBootText)
+	if _, err := runner.Run(ctx, time.Minute, "sudo", "bash", "-c", cmd); err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to write autoboot.txt file").Err()
+	}
+
+	rebootTime := argsMap.AsDuration(ctx, "wait_reboot", 300, time.Second)
+	if err := ssh.Reboot(ctx, runner, 10*time.Second, 10*time.Second, rebootTime); err != nil {
+		return errors.Annotate(err, "enable initrd: failed to reboot btpeer").Err()
+	}
+
+	// Verify after rebooting that we're booted into the expected partition
+	if dev, err := btpeer.GetMountDeviceForPath(ctx, runner, "/boot/"); err != nil {
+		return errors.Annotate(err, "set perm boot partition: failed to get current boot device.").Err()
+	} else if dev != bootPart {
+		return errors.Reason("set perm boot partition: failed to verify boot partition, got %q, expected %q.", dev, bootPart).Err()
+	}
+
 	return nil
 }
 
@@ -408,6 +636,11 @@ func init() {
 	execs.Register("btpeer_has_partition_room", hasRoomToPartitionExec)
 	execs.Register("btpeer_shrink_rootfs", shrinkRootFSExec)
 	execs.Register("btpeer_partition_device", createPartitionsExec)
+	execs.Register("btpeer_download_image", downloadImageExec)
+
+	execs.Register("btpeer_set_permanent_boot_partition", setPermBootPartitionExec)
+	execs.Register("btpeer_temp_boot_into_partition", setTempBootPartitionExec)
+	execs.Register("btpeer_provision_device", provisionExec)
 	execs.Register("btpeer_partitions_with_labels_exist", partitionWithLabelsExistExec)
 	execs.Register("btpeer_device_has_standard_partitions", hasStandardPartitioningExec)
 }
