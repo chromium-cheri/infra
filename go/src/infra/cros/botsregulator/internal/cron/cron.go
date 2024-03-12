@@ -9,9 +9,15 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/logging"
+	"infra/cros/botsregulator/internal/regulator"
 )
 
-func Regulate(ctx context.Context) error {
-	logging.Infof(ctx, "hello from cron!")
+func Regulate(ctx context.Context, opts *regulator.RegulatorOptions) error {
+	r := regulator.NewRegulator(opts)
+	lses, err := r.FetchDUTsByHive(ctx)
+	if err != nil {
+		return err
+	}
+	logging.Infof(ctx, "lses: %v\n", lses)
 	return nil
 }
