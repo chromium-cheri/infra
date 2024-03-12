@@ -25,14 +25,14 @@ var (
 
 func importLinux(cfg *Config, bins ...string) (gs []generators.Generator, err error) {
 	// Import posix utilities
-	g, err := generators.FromPathBatch("posix_import", cfg.FindBinary, bins...)
+	g, err := generators.FromPathBatch("posix_import", nil, bins...)
 	if err != nil {
 		return nil, err
 	}
 	gs = append(gs, g)
 
 	// Import docker
-	g, err = generators.FromPathBatch("docker_import", cfg.FindBinary, "docker")
+	g, err = generators.FromPathBatch("docker_import", nil, "docker")
 	if err != nil {
 		return nil, err
 	}

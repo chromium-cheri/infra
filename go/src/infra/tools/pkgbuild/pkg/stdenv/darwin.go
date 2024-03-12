@@ -14,7 +14,7 @@ import (
 
 func importDarwin(cfg *Config, bins ...string) (gs []generators.Generator, err error) {
 	// Import posix utilities
-	g, err := generators.FromPathBatch("posix_import", cfg.FindBinary, bins...)
+	g, err := generators.FromPathBatch("posix_import", nil, bins...)
 	if err != nil {
 		return nil, err
 	}
