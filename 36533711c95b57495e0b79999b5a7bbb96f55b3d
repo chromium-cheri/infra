@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985ccfc9_aa1ab82c",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/vmcommon.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-12T22:17:02Z",
+      "side": 1,
+      "message": "Ah it became redundant. I initially did not want to use `authFlags` inside `envFlags`.",
+      "parentUuid": "f64a2300_477a2872",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "36533711c95b57495e0b79999b5a7bbb96f55b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d37c46_c0411250",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-12T22:08:37Z",
       "side": 1,
       "message": "why? getClientConfig returns an error, let it return the error",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "36533711c95b57495e0b79999b5a7bbb96f55b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d7931b_cbd75ec1",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/vmcommon.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-12T22:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d37c46_c0411250",
       "range": {
         "startLine": 94,
         "startChar": 2,

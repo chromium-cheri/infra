@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9a2d50_c9b1f804",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/abandon.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-12T22:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cae91f2_cbf98482",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "a12a5610e39efd5009a6065092bdb03c46b99867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c94f97_428d36ed",
