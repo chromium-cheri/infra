@@ -16,6 +16,24 @@
       "message": "What does this mean that it \"should have\" been supported in 2.36.0? We were on 2.36.1 before, so why was it not working?",
       "revId": "0a773c75b6ec92e71ce6e6425c6fdd1bbf4378ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de517ffc_6be7f3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-12T03:37:57Z",
+      "side": 1,
+      "message": "It should work (and I have tested it on my local mac mini). We want to figure out why it was not working.\nFrom git\u0027s release note it\u0027s added in 2.36.0 but for unknown reason it failed on mac-arm64 with 2.36.1. We added `subprocess.check_call([\u0027git\u0027, \u0027-v\u0027])` to print out the version we are using for debugging.",
+      "parentUuid": "c16f5155_db22686d",
+      "revId": "0a773c75b6ec92e71ce6e6425c6fdd1bbf4378ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
