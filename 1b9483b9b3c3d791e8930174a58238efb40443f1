@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb12a6b_4f993cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-12T16:22:36Z",
+      "side": 1,
+      "message": "This is the proper fix for https://chromium-review.googlesource.com/c/infra/infra/+/5359020\n\nWe definitely need tests to verify derivation content we generated AND execution_detail in luci ui. Both can easily avoid/detect this bug",
+      "revId": "1b9483b9b3c3d791e8930174a58238efb40443f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
