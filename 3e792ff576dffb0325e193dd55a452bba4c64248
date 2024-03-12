@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66b2664_48c35b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-12T21:03:02Z",
+      "side": 1,
+      "message": "why this option is not part of image used for btpeers? what is the reason that it is part of repair flow?",
+      "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3779a09d_a8d35720",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-12T21:03:02Z",
+      "side": 1,
+      "message": "can we move this scripts to make them part of image?",
+      "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2018db0_0f721737",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-12T21:03:02Z",
+      "side": 1,
+      "message": "can we move this scripts to make them part of image?",
+      "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
