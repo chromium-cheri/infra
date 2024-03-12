@@ -6,17 +6,32 @@
 package main
 
 import (
+	"context"
+	"flag"
+
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/gaeemulation"
+	scron "go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
+
+	"infra/cros/botsregulator/internal/cron"
+	"infra/cros/botsregulator/internal/regulator"
 )
 
 func main() {
 	mods := []module.Module{
-		gaeemulation.NewModuleFromFlags(),
+		scron.NewModuleFromFlags(),
 	}
 
-	server.Main(nil, mods, func(*server.Server) error {
+	r := regulator.RegulatorOptions{}
+	r.RegisterFlags(flag.CommandLine)
+
+	server.Main(nil, mods, func(srv *server.Server) error {
+		logging.Infof(srv.Context, "Starting server.")
+
+		scron.RegisterHandler("regulate-bots", func(ctx context.Context) error {
+			return cron.Regulate(ctx, &r)
+		})
 		return nil
 	})
 }
