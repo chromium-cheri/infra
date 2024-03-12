@@ -33,6 +33,24 @@
       "message": "Please do add your metrics bug here in a comment.",
       "revId": "3cb8af915d76de4a6bde47c71e26959d11f4c91d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ea71c6_77f3bd46",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-12T21:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbd6a85_dcad744c",
+      "revId": "3cb8af915d76de4a6bde47c71e26959d11f4c91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
