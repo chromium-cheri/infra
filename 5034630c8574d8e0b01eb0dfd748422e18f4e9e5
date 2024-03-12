@@ -34,6 +34,24 @@
       "parentUuid": "3a6bb18f_f7ed1966",
       "revId": "5034630c8574d8e0b01eb0dfd748422e18f4e9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f895551_39d37204",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-12T15:51:35Z",
+      "side": 1,
+      "message": "nvm, sadly cfg.FindBinary is required. Though I avoided calling exec.LookPath directly.\n\nI don\u0027t have a clear idea for how to test this behaviour other than creating fake executable an put it in PATH. Otherwise any attempt require us mocking the exec.LookPath, which skip this bug entirely.",
+      "parentUuid": "e1c07a63_8d44f565",
+      "revId": "5034630c8574d8e0b01eb0dfd748422e18f4e9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
