@@ -182,6 +182,45 @@ func btpeerRepairPlan() *Plan {
 				RunControl:  RunControl_ALWAYS_RUN,
 				ExecTimeout: &durationpb.Duration{Seconds: 600},
 			},
+			"Shrink rootfs": {
+				Docs: []string{
+					"Shrinks the device rootfs so it can be partitioned.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+					"Device has space for B partitions",
+					"Device has standard partition scheme",
+					"Enable initrd",
+				},
+				ExecName:    "btpeer_shrink_rootfs",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 1000},
+			},
+			"Device has standard partition scheme": {
+				Docs: []string{
+					"Verifies that the device has the default raspberry PI partitioning scheme",
+					"consisting of 1 FAT32 boot partition and 1 EXT4 rootfs partition.",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:   "btpeer_device_has_standard_partitions",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Device has space for B partitions": {
+				Docs: []string{
+					"Verifies that the device has space to add the new",
+					"BOOT_B/ROOT_B partitions",
+				},
+				Conditions: []string{},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName:   "btpeer_has_partition_room",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
 		},
 	}
 }
