@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1761ef_b1691cff",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/trace.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-12T06:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0451eddb_326fd081",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "cb448f5a513a8ca02a9c0b03998fd6a4bf661669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "383a614a_b5654ba2",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f034db9d_29878fb5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/trace.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-12T06:39:11Z",
+      "side": 1,
+      "message": "Yes, but let me use newly created ID to simplify the implementation.",
+      "parentUuid": "383a614a_b5654ba2",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "cb448f5a513a8ca02a9c0b03998fd6a4bf661669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e933ab61_fecb156a",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-12T06:04:38Z",
       "side": 1,
       "message": "nit: Is it a bad idea to use the command hash of the action?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 24
+      },
+      "revId": "cb448f5a513a8ca02a9c0b03998fd6a4bf661669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357ade20_afd10e3c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/trace.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-12T06:39:11Z",
+      "side": 1,
+      "message": "This needs to be 8 bytes array, but command hash may not have the same size.",
+      "parentUuid": "e933ab61_fecb156a",
       "range": {
         "startLine": 115,
         "startChar": 0,
