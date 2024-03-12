@@ -22,6 +22,30 @@
       },
       "revId": "79907a4acc968a2612993b6844e04be516a204ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ad3feb_95d92131",
+        "filename": "go/src/infra/cros/botsregulator/internal/util/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-03-12T18:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8823fbb4_cdb0a242",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "79907a4acc968a2612993b6844e04be516a204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
