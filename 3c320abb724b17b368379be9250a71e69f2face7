@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a915b2b_23fd2c46",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-03-12T15:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3fe5dc3_5d6ae7c8",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "3c320abb724b17b368379be9250a71e69f2face7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5998492e_e06eddd5",
         "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
         "patchSetId": 2
