@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit confused here because in https://chromium-review.googlesource.com/c/infra/infra/+/5358494/3/go/src/infra/tools/pkgbuild/pkg/stdenv/common.go  you were saying that we should not use exec.LookPath for FindBinary -- yet here you are defaulting to that?\n\nIs there not any test that exercises this code? Could we write one?",
       "revId": "5034630c8574d8e0b01eb0dfd748422e18f4e9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c07a63_8d44f565",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-12T04:33:10Z",
+      "side": 1,
+      "message": "I were about to say this is a special case but then realized now (should do this in the CL you metioned) all os specific import path are intentionally skipped in tests. So we actually don\u0027t need cfg.FindBinary any more. Removed all together.\n\n\u003e Could we write one?\n\nSadly I can\u0027t find a way to test these in Go because mingw/win_sdk/xcode/docker are not available in infra ci (for go test). We can\u0027t test the code path.\n\nIt could somehow be tested by 3pp try job with on-the-fly go build to generate a pkgbuild binary.",
+      "parentUuid": "3a6bb18f_f7ed1966",
+      "revId": "5034630c8574d8e0b01eb0dfd748422e18f4e9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
