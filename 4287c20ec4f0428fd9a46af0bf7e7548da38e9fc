@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cbbbc1_e7709f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-12T00:56:10Z",
+      "side": 1,
+      "message": "It seems ok but + @iannucci@chromium.org in case you know of any python code lurking around that might need this? (But as Ryan said, we have been failing to build the module for 3.8 for a long time, with no apparent ill effects)",
+      "revId": "4287c20ec4f0428fd9a46af0bf7e7548da38e9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
