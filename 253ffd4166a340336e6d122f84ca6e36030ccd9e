@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2092c0_0390ed76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-13T15:05:07Z",
+      "side": 1,
+      "message": "And we are always going to push ToT right?",
+      "parentUuid": "5d345424_2831063a",
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a66b8b_0c766144",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-13T02:03:33Z",
       "side": 1,
       "message": "Typo: repository",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b0476b_02ac4084",
+        "filename": "go/src/infra/unifiedfleet/push",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-13T15:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a66b8b_0c766144",
       "range": {
         "startLine": 26,
         "startChar": 30,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "256717ca_7e0f3ad8",
+        "filename": "go/src/infra/unifiedfleet/push",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-13T15:05:07Z",
+      "side": 1,
+      "message": "It was the only way. (Or we could force everyone to install jq for json query in bash).",
+      "parentUuid": "61e52766_8dc9a1eb",
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa0e657c_6fb2c6e2",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-03-13T02:03:33Z",
       "side": 1,
       "message": "Typo: Aborting",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99eaa1bf_c45ffaa6",
+        "filename": "go/src/infra/unifiedfleet/push",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-13T15:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0e657c_6fb2c6e2",
       "range": {
         "startLine": 68,
         "startChar": 7,
