@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cdd604_4c68df01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-03-13T00:48:59Z",
+      "side": 1,
+      "message": "There\u0027s some empty OWNERS files:\n\ngo/src/infra/isolation/OWNERS\nrecipes/recipes/wpt_export.expected/OWNERS\nrecipes/recipes/wpt_import.expected/OWNERS\n\nLet me know if these should be deleted outright or suggestions for new owners.",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
