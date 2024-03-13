@@ -47,3 +47,31 @@ func RemoveOptionFromConfig(ctx context.Context, runner ssh.Runner, filePath str
 	}
 	return nil
 }
+
+// BuildInitrd builds a new /boot/initrd.img image.
+func BuildInitrd(ctx context.Context, runner ssh.Runner) error {
+	const buildCmd = "update-initramfs -v -c -k $(uname -r)"
+	if _, err := runner.Run(ctx, 2*time.Minute, buildCmd); err != nil {
+		return errors.Annotate(err, "build initrd: failed to re-create initrd.img").Err()
+	}
+
+	const copyCmd = `cp "/boot/initrd.img-$(uname -r)" /boot/initrd.img`
+	if _, err := runner.Run(ctx, time.Minute, copyCmd); err != nil {
+		return errors.Annotate(err, "build initrd: failed to copy initrd.img").Err()
+	}
+	return nil
+}
+
+// WriteScript writes an executable script to the btpeer.
+func WriteScript(ctx context.Context, runner ssh.Runner, text string, filePath string) error {
+	cmd := fmt.Sprintf("cat > %s <<\"EOF\"\n%s\nEOF", filePath, text)
+	if _, err := runner.Run(ctx, 30*time.Second, "bash", "-c", cmd); err != nil {
+		return errors.Annotate(err, "write script: failed to write script to file: %q", filePath).Err()
+	}
+
+	if _, err := runner.Run(ctx, 30*time.Second, "chmod", "+x", filePath); err != nil {
+		return errors.Annotate(err, "write script: failed to make script executable: %q", filePath).Err()
+	}
+
+	return nil
+}
