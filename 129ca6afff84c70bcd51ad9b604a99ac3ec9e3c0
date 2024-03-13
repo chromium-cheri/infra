@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45ddfcc_2774880b",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/components/btpeer` to fix this.\n\nPlease fix.",
+      "parentUuid": "91fb0716_57a83939",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491340ec_3b56b660",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "please do not use anything from execs",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e71968_aafdec37",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/components/btpeer` to fix this.\n\nPlease fix.",
+      "parentUuid": "f72754eb_4d330a8c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a242bd_752e34f6",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "do you mean `component.Runner`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 51,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b8e0cd_e772d4ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "\u003e func `enableInitrdExec` is unused\n\nPlease fix.",
+      "parentUuid": "e8d728d0_abe08dac",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000cfc37_58313183",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "\u003e func `disableInitrdExec` is unused\n\nPlease fix.",
+      "parentUuid": "4087a364_dbe1ce67",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d763dd_862bbe53",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-13T22:36:06Z",
+      "side": 1,
+      "message": "\u003e func `buildInitrd` is unused\n\nPlease fix.",
+      "parentUuid": "6895e4f7_c98e8c37",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
