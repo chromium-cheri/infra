@@ -514,8 +514,8 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 			wg.Add(1)
 			go func(hwInfoInput *hwInfo) {
 				defer wg.Done()
-				dims := CreateDims(hwInfoInput, solverData.cfg.pool, true)
-				dimsExcludingReady := CreateDims(hwInfoInput, solverData.cfg.pool, false)
+				dims := CreateDims(ctx, hwInfoInput, solverData.cfg.pool, true)
+				dimsExcludingReady := CreateDims(ctx, hwInfoInput, solverData.cfg.pool, false)
 
 				botCount, err := common.GetBotCount(ctx, dims, swarmingServ)
 				if err != nil {
@@ -538,7 +538,7 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 }
 
 // CreateDims creates dims list from hwInfo object.
-func CreateDims(hwInfo *hwInfo, pool string, readycheck bool) []string {
+func CreateDims(ctx context.Context, hwInfo *hwInfo, pool string, readycheck bool) []string {
 	if hwInfo == nil || hwInfo.req == nil || len(hwInfo.req.HwDefinition) < 1 {
 		return []string{}
 	}
@@ -547,8 +547,10 @@ func CreateDims(hwInfo *hwInfo, pool string, readycheck bool) []string {
 	if readycheck {
 		deafultDims = append(deafultDims, "dut_state:ready")
 	}
-
-	dims := ConvertSwarmingLabelsToDims(deafultDims, hwInfo.req.HwDefinition[0].GetSwarmingLabels())
+	db := hwInfo.req.HwDefinition[0].GetSwarmingLabels()
+	logging.Infof(ctx, "DIMS BEFORE: %s", db)
+	dims := ConvertSwarmingLabelsToDims(deafultDims, db)
+	logging.Infof(ctx, "DIMS after: %s", dims)
 
 	// Add labels from dut info
 	if hwInfo.req.HwDefinition[0].GetDutInfo() != nil {
@@ -580,7 +582,9 @@ func CreateDims(hwInfo *hwInfo, pool string, readycheck bool) []string {
 func ConvertSwarmingLabelsToDims(defaultDims []string, swarmingLabels []string) []string {
 	dims := defaultDims
 	for _, label := range swarmingLabels {
-		if strings.Contains(label, ":") {
+		if strings.Contains(label, "label-") {
+			dims = append(dims, label)
+		} else if strings.Contains(label, ":") {
 			dims = append(dims, fmt.Sprintf("label-%s", label))
 		} else {
 			dims = append(dims, fmt.Sprintf("label-%s:True", label))
