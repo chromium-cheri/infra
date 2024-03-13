@@ -273,10 +273,79 @@ func hasStandardPartitioningExec(ctx context.Context, info *execs.ExecInfo) erro
 	return nil
 }
 
+// createPartitionsExec partitions the boot device for AB partitioning.
+//
+// Perquisites: hasStandardPartitioningExec.
+func createPartitionsExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	helper, err := btpeer.NewPartitionHelperForPath(ctx, runner, "/")
+	if err != nil {
+		return errors.Annotate(err, "create partitions: failed to create partition helper").Err()
+	}
+
+	// Get current boot/root devices and add labels.
+	rootA, err := btpeer.GetMountDeviceForPath(ctx, runner, "/")
+	if err != nil {
+		return errors.Annotate(err, "create partitions: failed to get current root device").Err()
+	}
+
+	bootA, err := btpeer.GetMountDeviceForPath(ctx, runner, "/boot/")
+	if err != nil {
+		return errors.Annotate(err, "create partitions: failed to get current boot device").Err()
+	}
+
+	if err := btpeer.SetFAT32Label(ctx, runner, bootA, "BOOT_A"); err != nil {
+		return errors.Annotate(err, "create partitions: failed to label ROOT_A").Err()
+	}
+
+	if err := btpeer.SetEXTLabel(ctx, runner, rootA, "ROOT_A"); err != nil {
+		return errors.Annotate(err, "create partitions: failed to label ROOT_A").Err()
+	}
+
+	// Create new partitions and add labels.
+	bootB, err := helper.CreateNewPrimaryPartitionBytes(ctx, "fat32", int64(1e9))
+	if err != nil {
+		return errors.Annotate(err, "create partitions: failed to create boot partition").Err()
+	}
+
+	// Extend this partition to the end.
+	rootB, err := helper.CreateNewPrimaryPartitionPercent(ctx, "ext4", 100)
+	if err != nil {
+		return errors.Annotate(err, "create partitions: failed to create root partition").Err()
+	}
+
+	// Create default OSs on the newly created partitions.
+	if err := btpeer.InitFAT32FS(ctx, runner, rootB, "ROOT_B"); err != nil {
+		return errors.Annotate(err, "create partitions: failed initialize ROOT_B fs").Err()
+	}
+
+	if err := btpeer.InitEXT4FS(ctx, runner, bootB, "BOOT_B"); err != nil {
+		return errors.Annotate(err, "create partitions: failed initialize ROOT_B fs").Err()
+	}
+
+	return nil
+}
+
+// partitionWithLabelsExistExec verifies that partitions can be found with the requested labels.
+func partitionWithLabelsExistExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+
+	labels := argsMap.AsStringSlice(ctx, "labels", []string{})
+	for _, label := range labels {
+		if _, err := btpeer.GetFSWithLabel(ctx, runner, label); err != nil {
+			return errors.Annotate(err, "check fs exists: failed to find partition with label: %q", label).Err()
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("btpeer_enable_initrd", enableInitrdExec)
 	execs.Register("btpeer_disable_initrd", disableInitrdExec)
 	execs.Register("btpeer_has_partition_room", hasRoomToPartitionExec)
 	execs.Register("btpeer_shrink_rootfs", shrinkRootFSExec)
+	execs.Register("btpeer_partition_device", createPartitionsExec)
+	execs.Register("btpeer_partitions_with_labels_exist", partitionWithLabelsExistExec)
 	execs.Register("btpeer_device_has_standard_partitions", hasStandardPartitioningExec)
 }
