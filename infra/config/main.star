@@ -140,16 +140,6 @@ luci.bucket(name = "ci")
 luci.bucket(
     name = "ci.shadow",
     shadows = "ci",
-    constraints = luci.bucket_constraints(
-        pools = ["luci.infra.ci"],
-        service_accounts = ["infra-ci-builder@chops-service-accounts.iam.gserviceaccount.com"],
-    ),
-    bindings = [
-        luci.binding(
-            roles = "role/buildbucket.creator",
-            groups = "flex-ci-led-users",
-        ),
-    ],
     dynamic = True,
 )
 
