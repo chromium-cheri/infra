@@ -48,6 +48,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3e3999_1c2efc17",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45ddfcc_2774880b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e3e2cb_c9475d24",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491340ec_3b56b660",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e71968_aafdec37",
@@ -72,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a56929_b89d4f0f",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e71968_aafdec37",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a242bd_752e34f6",
@@ -85,6 +157,30 @@
       "writtenOn": "2024-03-13T22:36:06Z",
       "side": 1,
       "message": "do you mean `component.Runner`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 51,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb018cc_b199cefc",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Both should be interchangeable, fixed.",
+      "parentUuid": "66a242bd_752e34f6",
       "range": {
         "startLine": 19,
         "startChar": 51,
@@ -119,6 +215,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53bde67_607f2f3a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b8e0cd_e772d4ce",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "000cfc37_58313183",
@@ -143,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1313ee4f_6dd8158d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000cfc37_58313183",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d763dd_862bbe53",
@@ -157,6 +301,30 @@
       "side": 1,
       "message": "\u003e func `buildInitrd` is unused\n\nPlease fix.",
       "parentUuid": "6895e4f7_c98e8c37",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "129ca6afff84c70bcd51ad9b604a99ac3ec9e3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01ffef7_00047067",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-13T23:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d763dd_862bbe53",
       "range": {
         "startLine": 74,
         "startChar": 0,
