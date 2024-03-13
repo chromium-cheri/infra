@@ -52,6 +52,24 @@
       "parentUuid": "e1c07a63_8d44f565",
       "revId": "5034630c8574d8e0b01eb0dfd748422e18f4e9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db5787a_20f53ad1",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-13T01:48:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f895551_39d37204",
+      "revId": "5034630c8574d8e0b01eb0dfd748422e18f4e9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
