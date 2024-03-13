@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe03b3d7_64b59d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-13T20:39:35Z",
+      "side": 1,
+      "message": "That\u0027s actually a good point lol. Probably not the goal of this CL but what about rollbacks?",
+      "parentUuid": "ef2092c0_0390ed76",
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6a66b8b_0c766144",
         "filename": "go/src/infra/unifiedfleet/push",
         "patchSetId": 2
