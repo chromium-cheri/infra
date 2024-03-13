@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c38f162_fc07bb9c",
+        "filename": "appengine/findit/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-03-13T01:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86912f79_f5b6dd3f",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f9d64a1_7a00bd31",
@@ -83,6 +101,24 @@
       "writtenOn": "2024-03-13T00:56:05Z",
       "side": 1,
       "message": "I guess we should just delete this OWNERS file for now.\n\nUnless we want to add gregorynisbet, who was the last person to modify a file under this directory.",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea05145_119b078f",
+        "filename": "go/src/infra/isolation/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-03-13T01:15:36Z",
+      "side": 1,
+      "message": "Added gregorynisbet@google.com",
+      "parentUuid": "8f9d64a1_7a00bd31",
       "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "820dbf54_0cafe49f",
+        "filename": "recipes/recipes/wpt_export.expected/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-03-13T01:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7462b6e6_d3dadada",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afcb522c_de8dd093",
@@ -117,6 +171,24 @@
       "writtenOn": "2024-03-13T00:56:05Z",
       "side": 1,
       "message": "Ok to delete this one.",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed422fc_ebbf1280",
+        "filename": "recipes/recipes/wpt_import.expected/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-03-13T01:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcb522c_de8dd093",
       "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
