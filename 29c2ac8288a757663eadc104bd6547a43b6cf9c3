@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4131c20_9c550bb2",
+        "filename": "go/src/infra/build/siso/subcmd/recall/recall.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-13T06:22:20Z",
+      "side": 1,
+      "message": "Please add the explanation like you added in this CL description.\n\n```suggestion\n// buildTimeCmd builds a command from time.go.in that tracks resource usage.\n// This is similar to `/usr/bin/time -v`. However, /usr/bin/time isn\u0027t always availble on the container.\nfunc buildTimeCmd(ctx context.Context, fname string) error {\n```",
+      "range": {
+        "startLine": 519,
+        "startChar": 5,
+        "endLine": 519,
+        "endChar": 17
+      },
+      "revId": "29c2ac8288a757663eadc104bd6547a43b6cf9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86418576_cb8defd6",
+        "filename": "go/src/infra/build/siso/subcmd/recall/time.go.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-13T06:22:20Z",
+      "side": 1,
+      "message": "nit: Is there a better intuitive name than \u0027time\u0027? e.g. resource_trace etc?",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "29c2ac8288a757663eadc104bd6547a43b6cf9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
