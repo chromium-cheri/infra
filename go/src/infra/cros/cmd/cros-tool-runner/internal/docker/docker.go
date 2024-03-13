@@ -318,6 +318,15 @@ func cloudbotsDockerArgs() []string {
 	if v, found := os.LookupEnv("CLOUDBOTS_CA_CERTIFICATE"); found {
 		args = append(args, "-v", fmt.Sprintf("%s:%s", v, v))
 	}
+
+	hostSSHConfig := "/home/chrome-bot/.ssh/config"
+	cntSSHConfig := "/home/chromeos-test/.ssh/config"
+	if _, err := os.Stat(hostSSHConfig); err != nil {
+		log.Printf("warning: cloudbots .ssh/config file do no exist")
+	} else {
+		args = append(args, "-v", fmt.Sprintf("%s:%s", hostSSHConfig, cntSSHConfig))
+	}
+
 	return args
 }
 
