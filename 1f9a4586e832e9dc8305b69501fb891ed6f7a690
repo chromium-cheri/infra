@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25205f50_65378fc0",
+        "filename": "crdx/packages/log-viewer/tsconfig.build.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-03-13T06:42:32Z",
+      "side": 1,
+      "message": "nit: removing trailing spaces",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "1f9a4586e832e9dc8305b69501fb891ed6f7a690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
