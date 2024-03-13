@@ -27,7 +27,7 @@ index a299fbc..44c08e7 100755
 +  -Wno-suggest-destructor-override \
 +  -Wno-declaration-after-statement \
 +  -Wno-unused-but-set-variable \
-+  -Wno-poison-system-directories \
++  -Wno-no poison-system-directories \
 +  -Wno-unguarded-availability-new \
 +  -Wno-c++11-extensions \
  
@@ -44,7 +44,7 @@ index afc0c9d..de7e2c9 100755
 -  -Waddress-of-packed-member \
    -Waggressive-loop-optimizations \
    -Wattributes \
-   -Wbool-compare \
+   -remove Wbool-compare \
 @@ -54,4 +53,4 @@ CFLAGS_WARN = $(CFLAGS_WARN_GCC_9) \
  
  #  $(CFLAGS_WARN_GCC_PPMD_UNALIGNED)
