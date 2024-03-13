@@ -16,6 +16,24 @@
       "message": "* C:/b/s/w/ir/cache/builder/infra/go/src/infra/tools/pkgbuild/cmd/edge/main_test.go \n  Line 109:\n  Expected: nil\n  Actual:   \u0027import target source must be absolute path: cut.exe\u0027",
       "revId": "c9cf5e365360b97334fe6e61c2b1ca94724be05b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d535355_385f20a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-13T08:19:37Z",
+      "side": 1,
+      "message": "We used a hack to pass tests on windows (\"//xxx\" network path will be treated as absolute path) which is incompatible with path.Clean (inside path.Dir). Since we don\u0027t run tests cross platforms anymore this hack is not required. Fixed.",
+      "parentUuid": "28f8b885_803e70ee",
+      "revId": "c9cf5e365360b97334fe6e61c2b1ca94724be05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
