@@ -16,6 +16,109 @@
       "message": "There\u0027s some empty OWNERS files:\n\ngo/src/infra/isolation/OWNERS\nrecipes/recipes/wpt_export.expected/OWNERS\nrecipes/recipes/wpt_import.expected/OWNERS\n\nLet me know if these should be deleted outright or suggestions for new owners.",
       "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea2400d_82ac8cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2024-03-13T00:56:05Z",
+      "side": 1,
+      "message": "Thanks for taking care of this!",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cd7bb3_659c6115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2024-03-13T00:56:05Z",
+      "side": 1,
+      "message": "Thanks, added some comments to each one.",
+      "parentUuid": "d3cdd604_4c68df01",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86912f79_f5b6dd3f",
+        "filename": "appengine/findit/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2024-03-13T00:56:05Z",
+      "side": 1,
+      "message": "Can you remove these 3 comment lines also?",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9d64a1_7a00bd31",
+        "filename": "go/src/infra/isolation/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2024-03-13T00:56:05Z",
+      "side": 1,
+      "message": "I guess we should just delete this OWNERS file for now.\n\nUnless we want to add gregorynisbet, who was the last person to modify a file under this directory.",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7462b6e6_d3dadada",
+        "filename": "recipes/recipes/wpt_export.expected/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2024-03-13T00:56:05Z",
+      "side": 1,
+      "message": "Ok to delete this one.",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcb522c_de8dd093",
+        "filename": "recipes/recipes/wpt_import.expected/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2024-03-13T00:56:05Z",
+      "side": 1,
+      "message": "Ok to delete this one.",
+      "revId": "2cb8085a690da46a0b71555e03187a73f6a0b1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
