@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d345424_2831063a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-13T02:03:33Z",
+      "side": 1,
+      "message": "We are always going to push Dumper and Service together right?",
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a66b8b_0c766144",
+        "filename": "go/src/infra/unifiedfleet/push",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-13T02:03:33Z",
+      "side": 1,
+      "message": "Typo: repository",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e52766_8dc9a1eb",
+        "filename": "go/src/infra/unifiedfleet/push",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-13T02:03:33Z",
+      "side": 1,
+      "message": "Oh my... We\u0027re really running Python in the middle of a bash script for variables...",
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0e657c_6fb2c6e2",
+        "filename": "go/src/infra/unifiedfleet/push",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-13T02:03:33Z",
+      "side": 1,
+      "message": "Typo: Aborting",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "253ffd4166a340336e6d122f84ca6e36030ccd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
