@@ -278,6 +278,8 @@ func (s *StepDef) Binding(name string) string {
 	case "pool":
 		pool := s.edge.Pool()
 		return pool.Name()
+	case "siso_handler":
+		return s.rule.Handler
 	}
 	return s.edge.Binding(name)
 }
@@ -840,6 +842,7 @@ func (s *StepDef) Handle(ctx context.Context, cmd *execute.Cmd) error {
 	if handler == "" {
 		return nil
 	}
+	cmd.Inputs = s.ExpandedInputs(ctx)
 	err := s.globals.buildConfig.Handle(ctx, handler, s.globals.path, cmd, func() []string {
 		// expand here if handler calls cmd.expand_inputs().
 		// if handler is not set, expand later by depsExpandInput in build/builder.go
