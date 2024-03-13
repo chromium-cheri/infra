@@ -1,0 +1,49 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package btpeer
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"time"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/execs/wifirouter/ssh"
+)
+
+// AddOptionToConfig appends a single line option to a config file.
+func AddOptionToConfig(ctx context.Context, runner ssh.Runner, filePath string, option string) error {
+	// Check if line with option exists.
+	existsCmd := fmt.Sprintf("cat %q | grep -Fx %q", filePath, option)
+	if out, err := runner.Run(ctx, 30*time.Second, existsCmd); err == nil && strings.TrimSpace(out) != "" {
+		// Option already exists.
+		return nil
+	}
+
+	// Enable building initrd images in the kernel.
+	optionCmd := fmt.Sprintf("'echo %q >> %q'", option, filePath)
+	if _, err := runner.Run(ctx, 30*time.Second, "bash", "-c", optionCmd); err != nil {
+		return errors.Annotate(err, "add config option: failed to write %q to file %q", option, filePath).Err()
+	}
+	return nil
+}
+
+// RemoveOptionFromConfig removes any matching lines from a config file.
+func RemoveOptionFromConfig(ctx context.Context, runner ssh.Runner, filePath string, option string) error {
+	// Check if line with option exists.
+	existsCmd := fmt.Sprintf("cat %q | grep -Fx %q", filePath, option)
+	if out, err := runner.Run(ctx, 30*time.Second, existsCmd); err != nil || strings.TrimSpace(out) == "" {
+		// Option not found, nothing to do.
+		return nil
+	}
+
+	optionCmd := fmt.Sprintf("sed -i '/^%s$/d' %s", option, filePath)
+	if _, err := runner.Run(ctx, 30*time.Second, optionCmd); err != nil {
+		return errors.Annotate(err, "remove config option: failed to remove line %q to file %q", option, filePath).Err()
+	}
+	return nil
+}
