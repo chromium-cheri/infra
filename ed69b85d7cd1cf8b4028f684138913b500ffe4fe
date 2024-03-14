@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcfca30_fde5fc5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "defer to first reviewed by Jared as he is the export\n\nI reviewed the cl in cases that is ready, feel free assign me later after Jared reviewed them.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ad58a1_541ab6f8",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "probably help function and not need to be public if we move scripts in this package",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f4f350_a9b82dcf",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "maybe use `--block-size\u003d1` to be sure that values in bytes by default.",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640e6755_a834efd5",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "not need to be public if not used outside the package.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21b4d5e_7946da7d",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "not need to be public if not used outside the package.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39038add_60cdeb87",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "not need to be public if not used outside the package.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed8e6af_19e60989",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "probably oth structs can be private as not created outside. field still can be public.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17806493_d5f6b9d1",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "nit: please add test for that to be sure that it handle bad cases.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca53108_8b421268",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "does it make sense to move these functions to components to minimize count of public functions as  i think many of the is not going to used for other cases? then exec will just single function with all required paarams.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4797290_d5cd79ed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "please make it an exec param incase we will need adjust it.",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 34
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f63ef7_a43a1ee7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "please debug log it even it is smaller than rootsize",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 22
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63841073_b978f09e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T22:28:26Z",
+      "side": 1,
+      "message": "please log to debug logs for visibility",
+      "range": {
+        "startLine": 230,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 10
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
