@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb52e9b9_48bce66b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-03-14T00:00:32Z",
+      "side": 1,
+      "message": "This mounts for all docker containers. I believe you are trying to do only for cros-dut?",
+      "revId": "d7179963a10f60e9e0f4eff97ebe6974bcb2f79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
