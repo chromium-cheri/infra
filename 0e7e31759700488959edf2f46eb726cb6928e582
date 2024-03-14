@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aff9d72_0a002827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-14T17:47:06Z",
+      "side": 1,
+      "message": "CC\u0027ing so I know when it\u0027s safe to test my own CSA changes.",
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba098ae_51624e77",
