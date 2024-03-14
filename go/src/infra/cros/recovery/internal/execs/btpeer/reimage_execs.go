@@ -6,6 +6,7 @@ package btpeer
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -14,6 +15,104 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/wifirouter/ssh"
 )
+
+const (
+	// rootASize is the size of the new A partition rootFS after  shrinking.
+	rootASize int64 = 16e9 // 16Gb
+	// bPartitionsSize is the combined space for the B root+boot partitions, this
+	// is smaller than A to make sure that we can fit it all on a 32Gb SD card.
+	bPartitionsSize int64 = 12e9 // 12 Gb
+)
+
+// copyInitrdUtils is a script that copies the required utilities into the initrd image when it
+// is built so they are available to be used by the shrinkRootFSCmd script.
+const copyInitrdUtils = `#!/bin/sh
+
+# Required preamble for initramfs to load hook.
+PREREQ=""
+
+prereqs() {
+    echo "$PREREQ"
+}
+
+case "$1" in
+    prereqs)
+        prereqs
+        exit 0
+    ;;
+esac
+
+# Get access to hook utilities
+. /usr/share/initramfs-tools/hook-functions
+
+copy_exec /usr/bin/partx /usr/bin
+copy_exec /bin/lsblk /bin
+copy_exec /sbin/dumpe2fs /sbin
+copy_exec /sbin/e2fsck /sbin
+copy_exec /sbin/findfs /sbin
+copy_exec /sbin/parted /sbin
+copy_exec /sbin/resize2fs /sbin
+`
+
+// shrinkRootFSCmd is a script that is run prior to mounting the rootFS so we can
+// safely reduce its size.
+const shrinkRootFSCmd = `#!/bin/sh
+
+# Required preamble for initramfs to load hook.
+PREREQ=""
+
+prereqs() {
+    echo "$PREREQ"
+}
+
+case "$1" in
+    prereqs)
+        prereqs
+        exit 0
+    ;;
+esac
+
+set -x
+
+# Wait for device to be enumerated if it's not already.
+COUNT=0
+while [ -z "${ROOT_DEV}" ] && [ $COUNT -lt 15 ]; do
+	ROOT_DEV=$(findfs "$ROOT")
+	COUNT=$(( $COUNT + 1 ))
+	sleep 1
+done
+
+DEVICE=$(lsblk -pno pkname "$ROOT_DEV")
+PART_NUMBER=$(partx -rgo NR "$ROOT_DEV")
+
+# Perform the fs resize.
+e2fsck -y -v -f "$ROOT_DEV" || exit 1
+resize2fs -f "$ROOT_DEV" 16G
+
+# Get current device partitioning info.
+PART_TEXT=$(parted "$DEVICE" unit B -m print || exit 1)
+CURRENT_START=$(echo "$PART_TEXT" | grep ^$PART_NUMBER: | cut -f 2 -d: | tr -d B)
+CURRENT_END=$(echo "$PART_TEXT" | grep ^$PART_NUMBER: | cut -f 3 -d: | tr -d B)
+if [ -z $CURRENT_START ] || [ -z $CURRENT_END ]; then
+	echo "Error getting current partition info"
+	exit 1
+fi
+
+# Get the size of the new FS
+FS_TEXT=$(dumpe2fs "$ROOT_DEV" || exit 1)
+FS_SIZE=$(echo "$FS_TEXT" | grep "Block count" | tr -d ' ' | cut -f2 -d:)
+FS_BLOCK_SIZE=$(echo "$FS_TEXT" | grep "Block size" | tr -d ' ' | cut -f2 -d:)
+if [ -z $FS_SIZE ] || [ -z $FS_BLOCK_SIZE ]; then
+	echo "Error getting file system info"
+	exit 1
+fi
+
+NEW_END=$((CURRENT_START + FS_SIZE * FS_BLOCK_SIZE))
+echo Yes | parted "$DEVICE" ---pretend-input-tty resizepart $PART_NUMBER ${NEW_END}B
+
+# Verify that the fs is ok after shrinking, else return to original size.
+e2fsck -y -f "$ROOT_DEV" || echo Yes | parted "$DEVICE" ---pretend-input-tty resizepart $PART_NUMBER ${CURRENT_END}B
+`
 
 // enableInitrdExec enables initrd on the btpeer.
 func enableInitrdExec(ctx context.Context, info *execs.ExecInfo) error {
@@ -70,7 +169,114 @@ func disableInitrdExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// shrinkRootFSExec shrinks the root partition using a pre-mount hook that is executed
+// prior to mounting the root partition.
+func shrinkRootFSExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+
+	// Create a hook to copy CLI utilities into initrd image during build so it can be used by premount hok.
+	const shrinkUtilsFile = "/etc/initramfs-tools/hooks/shrinkutils"
+	if err := btpeer.WriteScript(ctx, runner.Run, copyInitrdUtils, shrinkUtilsFile); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to create copy utility hook").Err()
+	}
+
+	// Create a hook to resize the partition before the rootfs is mounted.
+	const resizePartitionFile = "/etc/initramfs-tools/scripts/init-premount/resizepart"
+	if err := btpeer.WriteScript(ctx, runner.Run, shrinkRootFSCmd, resizePartitionFile); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to create shrink hook").Err()
+	}
+
+	if err := btpeer.BuildInitrd(ctx, runner.Run); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to build initial initrd image").Err()
+	}
+
+	// Remove the scripts now that we built the image so they're not included next time an image is built.
+	if _, err := runner.Run(ctx, 30*time.Second, "rm", resizePartitionFile); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to remove resize hook").Err()
+	}
+
+	if _, err := runner.Run(ctx, 30*time.Second, "rm", shrinkUtilsFile); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to remove copy utilities hook").Err()
+	}
+
+	// Reboot device to run hook.
+	if err := ssh.Reboot(ctx, runner, 10*time.Second, 10*time.Second, 10*time.Minute); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to reboot device").Err()
+	}
+
+	// Finally, build a new image without the hooks (even though we will disable initrd later).
+	if err := btpeer.BuildInitrd(ctx, runner.Run); err != nil {
+		return errors.Annotate(err, "shrink rootfs: failed to build initial initrd image").Err()
+	}
+
+	return nil
+}
+
+// hasRoomToPartition verifies that the device has enough unused space to create the A/B partitioning.
+func hasRoomToPartitionExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+
+	if usedFSSpace, err := btpeer.GetUsedFSSpace(ctx, runner.Run, "/"); err != nil {
+		return errors.Reason("has room to partition: failed to get current used bytes").Err()
+	} else if usedFSSpace > rootASize {
+		return errors.Reason("has room to partition: current file system %dB is too large to resize, need %dB", usedFSSpace, rootASize).Err()
+	}
+
+	helper, err := btpeer.NewPartitionHelperForPath(ctx, runner.Run, "/")
+	if err != nil {
+		return errors.Annotate(err, "has room to partition: failed to create partition helper").Err()
+	}
+
+	freeSpace, err := helper.GetFreeSpace(ctx)
+	if err != nil {
+		return errors.Annotate(err, "has room to partition: failed to create partition helper").Err()
+	}
+
+	partitionSize, err := helper.GetPartitionSize(ctx, "/")
+	if err != nil {
+		return errors.Annotate(err, "has room to partition: failed to get current partition size").Err()
+	}
+
+	// Calculate final space available for the new partition.
+	partitionSpace := partitionSize + freeSpace - rootASize
+	if partitionSpace < bPartitionsSize {
+		return errors.Reason("has room to partition: not enough room for new partitions, have %dB space available, want %dB", partitionSpace, bPartitionsSize).Err()
+	}
+
+	return nil
+}
+
+// hasStandardPartitioningExec checks that the device has the normal OS partition scheme consisting of
+// 1 boot (fat32) and 1 rootfs (ext4) partition.
+func hasStandardPartitioningExec(ctx context.Context, info *execs.ExecInfo) error {
+	runner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	helper, err := btpeer.NewPartitionHelperForPath(ctx, runner.Run, "/")
+	if err != nil {
+		return errors.Annotate(err, "has standard partitioning: failed to create partition helper").Err()
+	}
+
+	parts, err := helper.GetPartitionInfo(ctx, "%", true)
+	if err != nil {
+		return errors.Annotate(err, "has standard partitioning: failed to get partition info").Err()
+	}
+
+	if len(parts) != 2 {
+		return errors.Reason("has standard partitioning: expected 2 partitions, got %d", len(parts)).Err()
+	}
+	if !strings.EqualFold(parts[0].Type, "fat32") {
+		return errors.Reason("has standard partitioning: expected first partition type fat32, got %q", parts[0].Type).Err()
+	}
+	if !strings.EqualFold(parts[1].Type, "ext4") {
+		return errors.Reason("has standard partitioning: expected second partition type ext4, got %q", parts[1].Type).Err()
+	}
+
+	return nil
+}
+
 func init() {
 	execs.Register("btpeer_enable_initrd", enableInitrdExec)
 	execs.Register("btpeer_disable_initrd", disableInitrdExec)
+	execs.Register("btpeer_has_partition_room", hasRoomToPartitionExec)
+	execs.Register("btpeer_shrink_rootfs", shrinkRootFSExec)
+	execs.Register("btpeer_device_has_standard_partitions", hasStandardPartitioningExec)
 }
