@@ -19,7 +19,6 @@ func servoRepairPlan() *Plan {
 			"Device is SSHable",
 			"Mark labstation as servod is in-use",
 			"Read release info",
-			"Power-cycle by smart-hub",
 			"Has enough free disk space",
 			"Cache latest servod start time",
 			"Servo_v4(p1) main present",
@@ -410,6 +409,7 @@ func servoRepairPlan() *Plan {
 				},
 				RecoveryActions: []string{
 					"Create request to reboot labstation",
+					"Power-cycle by smart-hub",
 				},
 			},
 			"All servo's fw updated": {
@@ -1021,6 +1021,9 @@ func servoRepairPlan() *Plan {
 					"file_check:true",
 				},
 				AllowFailAfterRecovery: true,
+				RecoveryActions: []string{
+					"Power-cycle by smart-hub",
+				},
 			},
 			"Is servo_v4(p1) used with type-c connector": {
 				Docs: []string{
@@ -1813,10 +1816,7 @@ func servoRepairPlan() *Plan {
 				Docs: []string{
 					"Try to reset(power-cycle) the servo via smart usbhub.",
 				},
-				Conditions: []string{
-					// We try restart only if we lost network to the dut.
-					"DUT is not SSHable",
-				},
+				Conditions: []string{},
 				Dependencies: []string{
 					"Device is SSHable",
 				},
