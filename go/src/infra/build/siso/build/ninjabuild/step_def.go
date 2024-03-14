@@ -278,6 +278,8 @@ func (s *StepDef) Binding(name string) string {
 	case "pool":
 		pool := s.edge.Pool()
 		return pool.Name()
+	case "siso_handler":
+		return s.rule.Handler
 	}
 	return s.edge.Binding(name)
 }
