@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f8a4ea_e95b0353",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-03-14T15:53:28Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "240abc76_23416a28",
+      "revId": "f9f0e19c0aa4f4918f9fe5f7a11b7edba5752731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843abe43_07c3ddb2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-13T17:40:17Z",
       "side": 1,
       "message": "nit: has_append_component",
+      "revId": "f9f0e19c0aa4f4918f9fe5f7a11b7edba5752731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5b9bf5_7c06e8d8",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1598938
+      },
+      "writtenOn": "2024-03-14T15:53:28Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "843abe43_07c3ddb2",
       "revId": "f9f0e19c0aa4f4918f9fe5f7a11b7edba5752731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
