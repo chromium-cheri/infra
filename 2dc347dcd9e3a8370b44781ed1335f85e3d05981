@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c3d298_38af254d",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T20:26:33Z",
+      "side": 1,
+      "message": "please swap the place as if device is recovered then we do not need reboot the labstation\n```suggestion\n\t\t\t\t\t\"Recover servo with Power-cycle by smart-hub\",\n\t\t\t\t\t\"Create request to reboot labstation\",\n```",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 413,
+        "endChar": 51
+      },
+      "revId": "2dc347dcd9e3a8370b44781ed1335f85e3d05981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
