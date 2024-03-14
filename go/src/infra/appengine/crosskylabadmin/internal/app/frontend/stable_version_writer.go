@@ -91,8 +91,9 @@ func validateSetSatlabStableVersion(req *fleet.SetSatlabStableVersionRequest) er
 	osVersion := req.GetCrosVersion()
 	fwVersion := req.GetFirmwareVersion()
 	fwImage := req.GetFirmwareImage()
+	isFlex := req.GetIsFlex()
 
-	if err := shallowValidateValueFields(osVersion, fwVersion, fwImage); err != nil {
+	if err := shallowValidateValueFields(osVersion, fwVersion, fwImage, isFlex); err != nil {
 		return errors.Annotate(err, "validate set satlab stable version").Err()
 	}
 
@@ -119,9 +120,13 @@ func shallowValidateKeyFields(hostname string, board string, model string) error
 // ShallowValidateValueFields validates the value fields, which correspond to fragments of gs:// URLs.
 //
 // This is a shallow validation because it does not consult any sources of truth to see if the information is valid.
-func shallowValidateValueFields(os string, fw string, fwImage string) error {
+func shallowValidateValueFields(os string, fw string, fwImage string, isFlex bool) error {
 	if err := stableversion.ValidateCrOSVersion(os); err != nil {
 		return errors.Annotate(err, "shallow validate value fields").Err()
+	}
+	if isFlex {
+		// ChromeOS Flex do not have the fw and the fw_image, so for these cases we need to skip these checks.
+		return nil
 	}
 	if err := stableversion.ValidateFirmwareVersion(fw); err != nil {
 		return errors.Annotate(err, "shallow validate value fields").Err()

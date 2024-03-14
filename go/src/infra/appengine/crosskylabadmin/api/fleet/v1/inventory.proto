@@ -92,6 +92,7 @@ message SetSatlabStableVersionRequest {
   string firmwareVersion = 4;
   // This is the same thing as the "faftVersion", but it uses the newer terminology.
   string firmwareImage = 5;
+  bool isFlex = 6;
 }
 
 message SetSatlabStableVersionResponse {
