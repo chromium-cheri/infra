@@ -15,14 +15,16 @@ import (
 	"strings"
 	"time"
 
-	"infra/libs/vmlab/api"
-
 	compute "cloud.google.com/go/compute/apiv1"
 	"cloud.google.com/go/compute/apiv1/computepb"
 	"cloud.google.com/go/storage"
 	"github.com/googleapis/gax-go/v2"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/api/iterator"
+	"google.golang.org/api/option"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"infra/libs/vmlab/api"
 )
 
 const (
@@ -94,6 +96,18 @@ func (s *storageClient) Exists(ctx context.Context, bucket string, object string
 	return true
 }
 
+// newImagesRESTClient creates a compute.ImagesClient with TokenSource
+func newImagesRESTClient(ctx context.Context) (*compute.ImagesClient, error) {
+	tokenSource, err := auth.GetTokenSource(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
+	if err != nil {
+		return nil, err
+	}
+	client, err := compute.NewImagesRESTClient(
+		ctx, option.WithTokenSource(tokenSource),
+	)
+	return client, err
+}
+
 func (c *cloudsdkImageApi) GetImage(buildPath string, wait bool) (*api.GceImage, error) {
 	buildInfo, err := parseBuildPath(buildPath)
 	if err != nil {
@@ -122,9 +136,9 @@ func (c *cloudsdkImageApi) GetImage(buildPath string, wait bool) (*api.GceImage,
 		Source:  gcsImagePath,
 	}
 
-	client, err := compute.NewImagesRESTClient(ctx)
+	client, err := newImagesRESTClient(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("NewImagesRESTClient: %v", err)
+		return nil, fmt.Errorf("GetImage: %v", err)
 	}
 	defer client.Close()
 
@@ -151,9 +165,9 @@ func (c *cloudsdkImageApi) ListImages(filter string) ([]*api.GceImage, error) {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	client, err := compute.NewImagesRESTClient(ctx)
+	client, err := newImagesRESTClient(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("NewImagesRESTClient: %v", err)
+		return nil, fmt.Errorf("ListImages: %v", err)
 	}
 	defer client.Close()
 
@@ -169,9 +183,9 @@ func (c *cloudsdkImageApi) DeleteImage(imageName string, wait bool) error {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	client, err := compute.NewImagesRESTClient(ctx)
+	client, err := newImagesRESTClient(ctx)
 	if err != nil {
-		return fmt.Errorf("NewImagesRESTClient: %v", err)
+		return fmt.Errorf("DeleteImage: %v", err)
 	}
 	defer client.Close()
 
