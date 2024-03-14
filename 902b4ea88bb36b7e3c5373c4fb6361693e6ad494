@@ -51,6 +51,24 @@
       "parentUuid": "3d148eb7_e4954502",
       "revId": "902b4ea88bb36b7e3c5373c4fb6361693e6ad494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914caae5_60e8cf30",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-14T04:43:12Z",
+      "side": 1,
+      "message": "\u003e Fixing step.def.Binding(\"siso_handler\") might work and can be done separately. -\u003e will try this.\n\nI tried linux build with this fix. But, there are many remote errors.\n\n```\n❯ SISO_PATH\u003d~/chrome_infra/infra/go/src/infra/build/siso/siso RBE_exec_strategy\u003dremote_local_fallback autoninja -C out/linux-rel \n...\npre:0 local:9 remote:4391 382.4/s cache: 3.60% fallback:181\n\n❯ grep siso_rule  out/linux-rel/siso_output | sort -u\nsiso_rule:rust_bin\nsiso_rule:typescript/ts_library\n```",
+      "parentUuid": "5380dc3a_f19dd714",
+      "revId": "902b4ea88bb36b7e3c5373c4fb6361693e6ad494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
