@@ -83,6 +83,9 @@ type SuiteSchedulerConfigs struct {
 	// Array of all configs. Allows quick access to all new build configurations.
 	newBuildList ConfigList
 
+	// Array of all 3D configs. Allows quick access to all 3D configurations.
+	newBuild3DList ConfigList
+
 	// newBuildMap stores a mapping of build target to relevant NEW_BUILD
 	// configs. Allows for retrieval of configs when searching by build target.
 	newBuildMap map[BuildTarget]ConfigList
@@ -104,6 +107,32 @@ type SuiteSchedulerConfigs struct {
 // addConfigToNewBuildMap takes a newBuild configuration and inserts it into the
 // appropriate tracking lists.
 func (s *SuiteSchedulerConfigs) addConfigToNewBuildMap(config *suschpb.SchedulerConfig, lab *LabConfigs, targetOptions TargetOptions) {
+
+	// Fetch all build buildTargets which can trigger this configuration.
+	buildTargets := GetBuildTargetsForAllTargets(targetOptions)
+
+	for _, target := range buildTargets {
+		// Add entry if no config with this build target has been
+		// ingested yet.
+		if _, ok := s.newBuildMap[target]; !ok {
+			s.newBuildMap[target] = ConfigList{}
+		}
+
+		// Add the pointer to the config into the tracking set.
+		s.newBuildMap[target] = append(s.newBuildMap[target], config)
+	}
+
+	// Add to the array tracking all SuSch configs.
+	s.configList = append(s.configList, config)
+	s.newBuildList = append(s.newBuildList, config)
+
+	// Add to the direct access map.
+	s.configMap[TestPlanName(config.Name)] = config
+}
+
+// addConfigToNewBuild3DMap takes a newBuild configuration and inserts it into the
+// appropriate tracking lists.
+func (s *SuiteSchedulerConfigs) addConfigToNewBuild3DMap(config *suschpb.SchedulerConfig, lab *LabConfigs, targetOptions TargetOptions) {
 
 	// Fetch all build buildTargets which can trigger this configuration.
 	buildTargets := GetBuildTargetsForAllTargets(targetOptions)
@@ -210,6 +239,19 @@ func (s *SuiteSchedulerConfigs) addConfigToFortnightlyMap(config *suschpb.Schedu
 	}
 	dayMap[configHour] = append(dayMap[configHour], config)
 
+	// Add to the array tracking all SuSch configs.
+	s.configList = append(s.configList, config)
+
+	// Add to the direct access map.
+	s.configMap[TestPlanName(config.Name)] = config
+
+	return nil
+}
+
+// addConfigToNewBuild3DList takes a 3D configuration and inserts it into the 3D config list.
+func (s *SuiteSchedulerConfigs) addConfigToNewBuild3DList(config *suschpb.SchedulerConfig) error {
+
+	s.newBuild3DList = append(s.newBuild3DList, config)
 	// Add to the array tracking all SuSch configs.
 	s.configList = append(s.configList, config)
 
