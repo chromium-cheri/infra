@@ -16,6 +16,52 @@
       "message": "Let me know if I didn\u0027t do this correctly.",
       "revId": "22f0eb71c8265715d22fdf02ecaf9ead769474e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a29c219_0bc33bed",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T18:40:08Z",
+      "side": 1,
+      "message": "use `\"Recover servo with Power-cycle by smart-hub\"` as a recovery action,\n\nnot sure it will work as to do so we need know the port and that logic based on detection which port used by servo.",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 412,
+        "endChar": 32
+      },
+      "revId": "22f0eb71c8265715d22fdf02ecaf9ead769474e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624669be_fe7059a8",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T18:40:08Z",
+      "side": 1,
+      "message": "probably better to create new action like and then use it as a recovery action.\n```\n\"Recover servo with Power-cycle by smart-hub\": {\n\tDocs: []string{\n\t\t\"Try to power-cycle the servo via smart usbhub to recover it.\",\n\t},\n\tExecName: \"servo_power_cycle_root_servo\",\n\tExecExtraArgs: []string{\n\t\t\"reset_timeout:60\",\n\t\t\"wait_timeout:20\",\n\t\t\"reset_authorized:false\",\n\t},\n\tExecTimeout:            \u0026durationpb.Duration{Seconds: 120},\n\tRunControl:             RunControl_ALWAYS_RUN,\n},\n```",
+      "range": {
+        "startLine": 1024,
+        "startChar": 4,
+        "endLine": 1026,
+        "endChar": 6
+      },
+      "revId": "22f0eb71c8265715d22fdf02ecaf9ead769474e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
