@@ -16,6 +16,24 @@
       "message": "This mounts for all docker containers. I believe you are trying to do only for cros-dut?",
       "revId": "d7179963a10f60e9e0f4eff97ebe6974bcb2f79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c8a01d_db68d66d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-03-14T00:03:52Z",
+      "side": 1,
+      "message": "This is mainly for `cros-test`. But it doesn\u0027t hurt to add to all other containers including `cros-dut`. When containers run on cloudbots we want them to use the `root ca certificate` and `.ssh/config` since they are routed differently than from drones in the lab.",
+      "parentUuid": "fb52e9b9_48bce66b",
+      "revId": "d7179963a10f60e9e0f4eff97ebe6974bcb2f79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
