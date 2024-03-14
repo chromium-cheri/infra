@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb81271_d7d1e7b2",
+        "filename": "go/src/infra/cros/fleetcost/cmd/fleetcostserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T20:20:53Z",
+      "side": 1,
+      "message": "nit: can we use httpClient from above?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "697492c2cfbbb261f75f4f267d06438fd3fc02a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903d1a63_6f35a519",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/costserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T20:20:53Z",
+      "side": 1,
+      "message": "q: why that is not a method of FleetCostFrontend? as use is always with this type.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "697492c2cfbbb261f75f4f267d06438fd3fc02a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
