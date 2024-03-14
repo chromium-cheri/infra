@@ -33,6 +33,24 @@
       "message": "ExpandedInputs is not cheap operation.\n\nhandler should call cmd.expanded_inputs() if it needs expanded inputs\nas explained in comment below.",
       "revId": "902b4ea88bb36b7e3c5373c4fb6361693e6ad494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5380dc3a_f19dd714",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-14T04:17:59Z",
+      "side": 1,
+      "message": "Chatted offline: \n- Some actions don\u0027t need to expand inputs. e.g. stamp, copy, clang/cxx etc\n- We want to control running ExpandedInputs only when necessary.\n- Fixing `step.def.Binding(\"siso_handler\")` might work and can be done separately. -\u003e will try this.",
+      "parentUuid": "3d148eb7_e4954502",
+      "revId": "902b4ea88bb36b7e3c5373c4fb6361693e6ad494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
