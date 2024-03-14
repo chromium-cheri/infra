@@ -22,6 +22,7 @@ func IngestSuSchConfigs(configs ConfigList, lab *LabConfigs) (*SuiteSchedulerCon
 		configList:     ConfigList{},
 		newBuildList:   []*suschpb.SchedulerConfig{},
 		newBuildMap:    map[BuildTarget]ConfigList{},
+		newBuild3DList: ConfigList{},
 		configTargets:  map[string]TargetOptions{},
 		configMap:      map[TestPlanName]*suschpb.SchedulerConfig{},
 		dailyMap:       map[common.Hour]ConfigList{},
@@ -65,6 +66,11 @@ func IngestSuSchConfigs(configs ConfigList, lab *LabConfigs) (*SuiteSchedulerCon
 			}
 		case suschpb.SchedulerConfig_LaunchCriteria_FORTNIGHTLY:
 			err := configDS.addConfigToFortnightlyMap(config)
+			if err != nil {
+				return nil, err
+			}
+		case suschpb.SchedulerConfig_LaunchCriteria_NEW_BUILD_3D:
+			err := configDS.addConfigToNewBuild3DList(config)
 			if err != nil {
 				return nil, err
 			}
