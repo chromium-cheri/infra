@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bec949_ec259e72",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-03-14T19:04:16Z",
+      "side": 1,
+      "message": "Do these need to be in GiB or in GB? It looks like where these are used it might need to be GiB. This should probably be clarified around usage and calculation steps or they will be slightly off.\n\nCould also have these as in raw GiB values (e.g. just `16` and `12`) and caclulate the bytes later.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "e6dad8f77db2f6db6dfb9d774610d07e7e4b8054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

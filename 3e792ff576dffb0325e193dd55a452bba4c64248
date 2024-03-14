@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "328acd14_d93faa10",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-03-14T19:04:16Z",
+      "side": 1,
+      "message": "optional: Could we move the script to a bash file and read it as a string at runtime rather than making a big constant like this? Would be easier to maintain as we\u0027d be able to use linters on the bash script.\n\nNot sure if PARIS allows resource files though, might not be worth it.",
+      "parentUuid": "2ff396c4_ad6e9cc6",
+      "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2018db0_0f721737",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
         "patchSetId": 5
