@@ -22,6 +22,30 @@
       },
       "revId": "b5a922940f61f0a336ac25141344b392da8bc69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ea5446_b24e7daf",
+        "filename": "go/src/infra/cros/fleetcost/api/detail.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-14T18:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f047ce_32d776e4",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "b5a922940f61f0a336ac25141344b392da8bc69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
