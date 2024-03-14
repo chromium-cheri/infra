@@ -51,6 +51,24 @@
       "message": "super nit. remove empty line at start of function.",
       "revId": "0295055654a9a4486e3ed77fb4688943945c3c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ea9d83_9af0109f",
+        "filename": "go/src/infra/cros/cmd/kron/configparser/types.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-03-14T18:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83443cd5_e78b21f6",
+      "revId": "0295055654a9a4486e3ed77fb4688943945c3c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
