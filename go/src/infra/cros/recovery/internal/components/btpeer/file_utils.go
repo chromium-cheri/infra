@@ -75,3 +75,12 @@ func WriteScript(ctx context.Context, runner components.Runner, text string, fil
 
 	return nil
 }
+
+// ReplaceText replaces text in a file.
+func ReplaceText(ctx context.Context, runner components.Runner, find string, replace string, file string) error {
+	cmd := fmt.Sprintf(`sed -i "s/%s/%s/g" %q`, find, replace, file)
+	if _, err := runner(ctx, time.Minute, cmd); err != nil {
+		return errors.Annotate(err, "failed to replace text in file").Err()
+	}
+	return nil
+}

@@ -28,6 +28,75 @@ func GetUsedFSSpace(ctx context.Context, runner components.Runner, path string) 
 	}
 }
 
+// FlashImage writes an image to a device using dd.
+func FlashImage(ctx context.Context, runner components.Runner, input string, outputDev string) error {
+	if err := UnmountDevice(ctx, runner, outputDev); err != nil {
+		return errors.Annotate(err, "flash image: failed to unmount destination device before flashing").Err()
+	}
+
+	cmd := fmt.Sprintf("dd if=%q of=%q", input, outputDev)
+	if _, err := runner(ctx, 10*time.Minute, cmd); err != nil {
+		return errors.Annotate(err, "flash image: failed to flash image with dd").Err()
+	}
+	return nil
+}
+
+// LoopImage loads an image as a loopback device and returns the device.
+func LoopImage(ctx context.Context, runner components.Runner, image string) (string, error) {
+	cmd := fmt.Sprintf("losetup -f --show -P %s", image)
+	dev, err := runner(ctx, 2*time.Minute, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "loop image: failed to mount image to loopback device").Err()
+	}
+	return strings.TrimSpace(dev), nil
+}
+
+// GetMountPoint returns the mount point of a device or an empty string if it is not mounted.
+func GetMountPoint(ctx context.Context, runner components.Runner, device string) (string, error) {
+	cmd := fmt.Sprintf("lsblk -no mountpoint %q", device)
+	mnt, err := runner(ctx, 15*time.Second, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "is mounted: failed to check device mount state with lsblk").Err()
+	}
+	return strings.TrimSpace(mnt), nil
+}
+
+// MountDevice returns a devices mount point if it's already mounted or otherwise mounts it and returns the new mount path.
+func MountDevice(ctx context.Context, runner components.Runner, device string) (string, error) {
+	if mount, err := GetMountPoint(ctx, runner, device); err == nil && mount != "" {
+		return mount, nil
+	}
+
+	mount, err := runner(ctx, time.Minute, "mktemp -d")
+	if err != nil {
+		return "", errors.Annotate(err, "flash image: failed to flash image with dd").Err()
+	}
+
+	mount = strings.TrimSpace(mount)
+	if _, err := runner(ctx, 2*time.Minute, "mount", device, mount); err != nil {
+		return "", errors.Annotate(err, "flash image: failed to flash image with dd").Err()
+	}
+	return mount, nil
+}
+
+// UnmountDevice unmounts a device if it is mounted.
+func UnmountDevice(ctx context.Context, runner components.Runner, device string) error {
+	mount, err := GetMountPoint(ctx, runner, device)
+	if err != nil {
+		return errors.Annotate(err, "unmount device: failed to get mount point for device %q", device).Err()
+	}
+	if mount == "" {
+		// Not mounted, nothing to do.
+		return nil
+	}
+
+	cmd := fmt.Sprintf("umount %q", mount)
+	if _, err := runner(ctx, 2*time.Minute, cmd); err != nil {
+		return errors.Annotate(err, "unmount device: failed to unmount device %q", device).Err()
+	}
+	return nil
+}
+
 // GetFSWithLabel returns a device whose FS has the matching label.
 func GetFSWithLabel(ctx context.Context, runner components.Runner, label string) (string, error) {
 	// Use lsblk to list devices rather than findfs since we can filter out loopback devices.
@@ -84,6 +153,16 @@ func InitEXT4FS(ctx context.Context, runner components.Runner, device, label str
 		return errors.Annotate(err, "make ext4 fs: failed to initialize fs").Err()
 	}
 	return nil
+}
+
+// GetPartitionID gets the UUID of a partition/device.
+func GetPartitionID(ctx context.Context, runner components.Runner, device string) (string, error) {
+	cmd := fmt.Sprintf("blkid %q -s PARTUUID -o value", device)
+	dev, err := runner(ctx, time.Minute, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get device for path: failed to get mount with findmnt").Err()
+	}
+	return strings.TrimSpace(dev), nil
 }
 
 // GetPartitionNumber gets the partition number of a device.
