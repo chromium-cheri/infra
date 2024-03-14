@@ -22,6 +22,30 @@
       },
       "revId": "438715a628a4db3cc06d9629a0f811ca4a0ca3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c53ce0_0d892824",
+        "filename": "go/src/infra/build/siso/osfs/osfs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-14T04:35:34Z",
+      "side": 1,
+      "message": "it\u0027s marker method that LocalFileSource interface should satisfy.\nnon-local FileSource should not have this method.",
+      "parentUuid": "79ca411f_876df951",
+      "range": {
+        "startLine": 148,
+        "startChar": 18,
+        "endLine": 148,
+        "endChar": 25
+      },
+      "revId": "438715a628a4db3cc06d9629a0f811ca4a0ca3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
