@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba098ae_51624e77",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T16:59:05Z",
+      "side": 1,
+      "message": "please do not expose this logic in proto by name of team\n\ni think we can just allow satlab manage it fully own logic when fw data provided or not",
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f1fa46_9b897849",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T16:59:05Z",
+      "side": 1,
+      "message": "feel free to create sepaarte cl to update versions of other files.",
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9ead43_11157cfe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/stable_version_writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-14T16:59:05Z",
+      "side": 1,
+      "message": "i think it will be much easier\n\n```\nif fw \u003d\u003d \"\" \u0026\u0026 fwImage !\u003d \"\" {\n     error fw version is not specified\n}\nif fw !\u003d \"\" {\n   if err :\u003d stableversion.ValidateFirmwareVersion(fw); err !\u003d nil {\n\treturn errors.Annotate(err, \"shallow validate value fields\").Err()\n   }\n}\nif fwImage !\u003d \"\" {\n   if err :\u003d stableversion.ValidateFaftVersion(fwImage); err !\u003d nil {\n\treturn errors.Annotate(err, \"shallow validate value fields\").Err()\n   }\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 11
+      },
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
