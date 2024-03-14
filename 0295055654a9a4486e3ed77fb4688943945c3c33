@@ -16,6 +16,41 @@
       "message": "You also want a map like new buildMap. I would suggest just copying that code entirely because the ingestion will be nearly identical. The commit message mentions not listing by target as that\u0027s handled by the resolver but this section is for ingesting the configs into a quickly searchable cache. If it\u0027s not indexed by buildTarget also you\u0027ll find your self iterating over the full list per buildTarget to see which configs were effected.",
       "revId": "0295055654a9a4486e3ed77fb4688943945c3c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d68451_f7d47dfe",
+        "filename": "go/src/infra/cros/cmd/kron/configparser/ingest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-14T17:30:34Z",
+      "side": 1,
+      "message": "Resolved offline, not needd.",
+      "parentUuid": "acfda5cd_f466c41b",
+      "revId": "0295055654a9a4486e3ed77fb4688943945c3c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83443cd5_e78b21f6",
+        "filename": "go/src/infra/cros/cmd/kron/configparser/types.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-14T17:30:34Z",
+      "side": 1,
+      "message": "super nit. remove empty line at start of function.",
+      "revId": "0295055654a9a4486e3ed77fb4688943945c3c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
