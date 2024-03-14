@@ -1,0 +1,3506 @@
+{
+  "buildbucket": {
+    "bbagent_args": {
+      "payload_path": "kitchen-checkout",
+      "cache_dir": "cache",
+      "known_public_gerrit_hosts": [
+        "android.googlesource.com",
+        "aomedia.googlesource.com",
+        "boringssl.googlesource.com",
+        "chromium.googlesource.com",
+        "dart.googlesource.com",
+        "dawn.googlesource.com",
+        "fuchsia.googlesource.com",
+        "gn.googlesource.com",
+        "go.googlesource.com",
+        "llvm.googlesource.com",
+        "pdfium.googlesource.com",
+        "quiche.googlesource.com",
+        "skia.googlesource.com",
+        "swiftshader.googlesource.com",
+        "webrtc.googlesource.com"
+      ],
+      "build": {
+        "builder": {
+          "project": "chromeos",
+          "bucket": "testplatform",
+          "builder": "cros_test_platform"
+        },
+        "input": {
+          "properties": {
+              "$chromeos/cros_build_api": {
+                    "capture_stdout_stderr": true,
+                    "publish_emerge_stats_to_bq": true
+                  },
+              "$chromeos/cros_test_platform": {
+                    "version": {
+                          "cipd_label": "prod"
+                        }
+                  },
+              "$chromeos/cros_tool_runner": {
+                    "version": {
+                          "cipd_label": "prod"
+                        }
+                  },
+              "$chromeos/ctpv2": {
+                    "version": {
+                          "cipd_label": "varun-test"
+                        }
+                  },
+              "$chromeos/goma": {
+                    "goma_approach": "RBE_CHROMEOS"
+                  },
+              "$recipe_engine/resultdb/test_presentation": {
+                    "column_keys": [
+                          "v.build_target"
+                        ],
+                    "grouping_keys": [
+                          "v.build_target"
+                        ]
+                  },
+              "config": {
+                    "pubsub": {
+                          "project": "chromeos-test-platform-data",
+                          "topic": "result_flow_topic_ctp"
+                        },
+                    "result_flow_channel": {
+                          "project": "chromeos-test-platform-data",
+                          "topic": "result_flow_topic_ctp"
+                        },
+                    "skylab_isolate": {
+                        },
+                    "skylab_swarming": {
+                          "server": "https://chromeos-swarming.appspot.com/"
+                        },
+                    "skylab_worker": {
+                          "log_dog_host": "luci-logdog.appspot.com",
+                          "luci_project": "chromeos"
+                        },
+                    "test_runner": {
+                          "bb_status_update_channel": {
+                                "project": "chromeos-test-platform-data",
+                                "topic": "bb_test_runner_prod"
+                              },
+                          "buildbucket": {
+                                "bucket": "test_runner",
+                                "builder": "test_runner",
+                                "host": "cr-buildbucket.appspot.com",
+                                "project": "chromeos"
+                              }
+                        }
+                  },
+              "recipe": "test_platform/cros_test_platform",
+              "requests": {
+                    "brask_lisbon": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:brask",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:lisbon",
+                                            "build:brask-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "lisbon"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/brask-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brask-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/zork-snapshot/R124-15817.0.0-96078-8753540995458829537"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "brask"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "brask-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "brya": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:brya",
+                                            "analytics_name:ddd_kernel_wifi__functional__canary_daily__wificell__wifi_matfunc_flaky__normal__tfc",
+                                            "build:brya-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:ddd_kernel_wifi__functional__canary_daily__wificell__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell"
+                                          ]
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/zork-snapshot/R124-15817.0.0-96078-8753540995458829537"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "brya"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "brya-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "brya_1": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:brya",
+                                            "analytics_name:ddd_kernel_wifi__functional__canary_daily__wificell__wifi_matfunc_flaky__persistence__tfc",
+                                            "build:brya-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:ddd_kernel_wifi__functional__canary_daily__wificell__wifi_matfunc_flaky__persistence__tfc",
+                                            "label-pool:wificell"
+                                          ]
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "brya"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "brya-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable",
+                                            "wificell_reboot"
+                                          ]
+                                    }
+                              }
+                        },
+                    "brya_2": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:brya",
+                                            "analytics_name:ddd_kernel_wifi__functional__canary_daily__wificell__wifi_matfunc_flaky__suspend__tfc",
+                                            "build:brya-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:ddd_kernel_wifi__functional__canary_daily__wificell__wifi_matfunc_flaky__suspend__tfc",
+                                            "label-pool:wificell"
+                                          ]
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "brya"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "brya-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable",
+                                            "wificell_suspend"
+                                          ]
+                                    }
+                              }
+                        },
+                    "brya_osiris": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:brya",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:osiris",
+                                            "build:brya-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "osiris"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "brya"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "brya-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "brya_skolas": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:brya",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:skolas",
+                                            "build:brya-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "skolas"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/brya-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "brya"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "brya-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "corsola_magikarp360": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:corsola",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:magikarp360",
+                                            "build:corsola-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "magikarp360"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/corsola-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/corsola-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/corsola-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "corsola"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "corsola-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "corsola_voltorb": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:corsola",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:voltorb",
+                                            "build:corsola-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "voltorb"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/corsola-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/corsola-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/corsola-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "corsola"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "corsola-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_botenflex": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:botenflex",
+                                            "build:dedede-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "botenflex"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_cret360": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:cret360",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "cret360"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_drawper": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:drawper",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "drawper"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_kracko": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:kracko",
+                                            "build:dedede-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "kracko"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_landia": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:landia",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "landia"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_madoo": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:madoo",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "madoo"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_magister": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:magister",
+                                            "build:dedede-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "magister"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_maglet": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:maglet",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "maglet"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_magolor": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:magolor",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "magolor"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_metaknight": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:metaknight",
+                                            "build:dedede-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "metaknight"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_pasara": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:pasara",
+                                            "build:dedede-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "pasara"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "dedede_sasukette": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:dedede",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:sasukette",
+                                            "build:dedede-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "sasukette"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/dedede-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "dedede"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "dedede-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "excelsior_excelsior": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:excelsior",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:excelsior",
+                                            "build:excelsior-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "excelsior"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/excelsior-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/excelsior-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/excelsior-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "excelsior"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "excelsior-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "fizz_teemo": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:fizz",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:teemo",
+                                            "build:fizz-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "teemo"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/fizz-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/fizz-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/fizz-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "fizz"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "fizz-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "guybrush_guybrush": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:guybrush",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:guybrush",
+                                            "build:guybrush-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "guybrush"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/guybrush-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/guybrush-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/guybrush-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "guybrush"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "guybrush-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "hatch_dragonair": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:hatch",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:dragonair",
+                                            "build:hatch-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "dragonair"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/hatch-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/hatch-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/hatch-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "hatch"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "hatch-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "jacuzzi_burnet": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:jacuzzi",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:burnet",
+                                            "build:jacuzzi-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "burnet"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "jacuzzi"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "jacuzzi-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "jacuzzi_damu": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:jacuzzi",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:damu",
+                                            "build:jacuzzi-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "damu"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "jacuzzi"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "jacuzzi-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "jacuzzi_esche": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:jacuzzi",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:esche",
+                                            "build:jacuzzi-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "esche"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/jacuzzi-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "jacuzzi"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "jacuzzi-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "jacuzzi_pico": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:jacuzzi",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:pico",
+                                            "build:jacuzzi-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "pico"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/jacuzzi-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "jacuzzi"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "jacuzzi-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "kukui_kakadu": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:kukui",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:kakadu",
+                                            "build:kukui-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "kakadu"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/kukui-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/kukui-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/kukui-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "kukui"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "kukui-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "kukui_krane": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:kukui",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:krane",
+                                            "build:kukui-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "krane"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/kukui-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/kukui-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/kukui-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "kukui"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "kukui-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "nami_vayne": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:nami",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:vayne",
+                                            "build:nami-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "vayne"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/nami-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/nami-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/nami-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "nami"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "nami-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "nissa_anraggar360": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:nissa",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:anraggar360",
+                                            "build:nissa-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "anraggar360"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/nissa-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/nissa-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/nissa-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "nissa"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "nissa-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "nissa_craasneto": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:nissa",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:craasneto",
+                                            "build:nissa-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "craasneto"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/nissa-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/nissa-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/nissa-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "nissa"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "nissa-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "nissa_pujjoteen": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:nissa",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:pujjoteen",
+                                            "build:nissa-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "pujjoteen"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/nissa-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/nissa-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/nissa-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "nissa"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "nissa-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "nissa_yavijo": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:nissa",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:yavijo",
+                                            "build:nissa-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "yavijo"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/nissa-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/nissa-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/nissa-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "nissa"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "nissa-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "nissa_yavilla": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:nissa",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:yavilla",
+                                            "build:nissa-release/R122-15753.40.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "yavilla"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/nissa-release/R122-15753.40.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/nissa-release/R122-15753.40.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/nissa-release/R122-15753.40.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "nissa"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "nissa-release/R122-15753.40.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "octopus_apel": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:octopus",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:apel",
+                                            "build:octopus-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "apel"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "octopus"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "octopus-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "octopus_bloog": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:octopus",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:bloog",
+                                            "build:octopus-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "bloog"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "octopus"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "octopus-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "octopus_foob": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:octopus",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:foob",
+                                            "build:octopus-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "foob"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/octopus-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "octopus"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "octopus-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "octopus_sparky360": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:octopus",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:sparky360",
+                                            "build:octopus-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "sparky360"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/octopus-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/octopus-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/octopus-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "octopus"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "octopus-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "rex_rex4es": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:rex",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:rex4es",
+                                            "build:rex-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "rex4es"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/rex-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/rex-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/rex-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "rex"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "rex-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "sarien_arcada": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:sarien",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:arcada",
+                                            "build:sarien-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "arcada"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/sarien-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/sarien-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/sarien-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "sarien"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "sarien-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "staryu_starmie": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:staryu",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:starmie",
+                                            "build:staryu-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "starmie"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/staryu-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/staryu-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/staryu-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "staryu"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "staryu-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "trogdor_limozeen": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:trogdor",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:limozeen",
+                                            "build:trogdor-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "limozeen"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/trogdor-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/trogdor-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/trogdor-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "trogdor"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "trogdor-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "volteer_eldrid": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:volteer",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:eldrid",
+                                            "build:volteer-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "eldrid"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "volteer"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "volteer-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "volteer_elemi": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:volteer",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:elemi",
+                                            "build:volteer-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "elemi"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "volteer"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "volteer-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "volteer_lillipup": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:volteer",
+                                            "analytics_name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-model:lillipup",
+                                            "build:volteer-release/R124-15805.0.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__canary_daily__wificell_proto_ap_nuc__wifi_matfunc_flaky__normal__tfc_hour_16",
+                                            "label-pool:wificell_proto_ap_nuc"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "lillipup"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/volteer-release/R124-15805.0.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap_nuc"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "volteer"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "volteer-release/R124-15805.0.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "volteer_voema": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:volteer",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:voema",
+                                            "build:volteer-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "voema"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "volteer"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "volteer-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "volteer_volet": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:volteer",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:volet",
+                                            "build:volteer-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "volet"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "volteer"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "volteer-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        },
+                    "volteer_volteer": {
+                          "params": {
+                                "decorations": {
+                                      "tags": [
+                                            "label-board:volteer",
+                                            "analytics_name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-model:volteer",
+                                            "build:volteer-release/R123-15786.13.0",
+                                            "suite:wifi_matfunc_flaky",
+                                            "ctp-fwd-task-name:kernel_wifi__functional__perbuild__wificell_proto_ap__wifi_matfunc_flaky__normal__tfc",
+                                            "label-pool:wificell_proto_ap"
+                                          ]
+                                    },
+                                "hardwareAttributes": {
+                                      "model": "volteer"
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/volteer-release/R123-15786.13.0"
+                                    },
+                                "runViaCft": true,
+                                "scheduling": {
+                                      "qsAccount": "unmanaged_p4",
+                                      "unmanagedPool": "wificell_proto_ap"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "volteer"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "volteer-release/R123-15786.13.0"
+                                          }
+                                    ],
+                                "time": {
+                                      "maximumDuration": "142200s"
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "wifi_matfunc_flaky",
+                                            "testArgs": "None"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "wificell_reboot",
+                                            "wificell_suspend"
+                                          ],
+                                      "tags": [
+                                            "group:wificell",
+                                            "wificell_func",
+                                            "wificell_unstable"
+                                          ]
+                                    }
+                              }
+                        }
+                  }
+            },
+          "experimental": true,
+          "experiments": [
+            "chromeos.cros_build_api.deployable_chromite",
+            "chromeos.cros_infra_config.filtering_enabled",
+            "chromeos.cros_infra_config.optimized_shard_allocation",
+            "chromeos.cros_infra_config.suite_execution_limited",
+            "chromeos.cros_infra_config.vmlab.launch",
+            "chromeos.sysroot_util.chrome_cache",
+            "chromeos.sysroot_util.chrome_cache_purge",
+            "luci.buildbucket.agent.cipd_installation",
+            "luci.buildbucket.agent.start_build",
+            "luci.buildbucket.backend_go",
+            "luci.buildbucket.bbagent_getbuild",
+            "luci.buildbucket.bq_exporter_go",
+            "luci.buildbucket.parent_tracking",
+            "luci.buildbucket.use_bbagent",
+            "luci.recipes.use_python3"
+          ]
+        },
+        "infra": {
+          "buildbucket": {
+            "experiment_reasons": {
+              "chromeos.cros_build_api.deployable_chromite": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.filtering_enabled": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.optimized_shard_allocation": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.suite_execution_limited": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.vmlab.launch": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.sysroot_util.chrome_cache": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.sysroot_util.chrome_cache_purge": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.best_effort_platform": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.cipd_installation": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.start_build": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.backend_alt": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.backend_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bbagent_getbuild": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bq_exporter_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.canary_software": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.parent_tracking": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.use_bbagent": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.use_bbagent_race": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.non_production": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.recipes.use_python3": "EXPERIMENT_REASON_BUILDER_CONFIG"
+            },
+            "agent": {
+              "input": {
+                "data": {
+                  "bbagent_utility_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/luci/cas/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "bbagent_utility_packages",
+                      "bbagent_utility_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/git/${platform}",
+                          "version": "version:2@2.42.0.chromium.11"
+                        },
+                        {
+                          "package": "infra/tools/git/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        },
+                        {
+                          "package": "infra/tools/luci/git-credential-luci/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        },
+                        {
+                          "package": "infra/tools/luci/docker-credential-luci/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        },
+                        {
+                          "package": "infra/tools/luci/vpython3/${platform}",
+                          "version": "git_revision:945a329d2bba98e96b5ca18e936094faa3283fc0"
+                        },
+                        {
+                          "package": "infra/tools/luci/lucicfg/${platform}",
+                          "version": "git_revision:6a4656842fbff0654cb743b53ac95a9b5986509f"
+                        },
+                        {
+                          "package": "infra/tools/luci-auth/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        },
+                        {
+                          "package": "infra/tools/bb/${platform}",
+                          "version": "git_revision:b1ef34e3c86269b1261ccbc039ff2cfe3baaa961"
+                        },
+                        {
+                          "package": "infra/tools/cloudtail/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        },
+                        {
+                          "package": "infra/tools/prpc/${platform}",
+                          "version": "git_revision:ec494f363fdfd8cdd5926baad4508d562b7353d4"
+                        },
+                        {
+                          "package": "infra/tools/rdb/${platform}",
+                          "version": "git_revision:cbcb6b9a7008e31d33674b1ce0023db5d018b149"
+                        },
+                        {
+                          "package": "infra/tools/luci/led/${platform}",
+                          "version": "git_revision:3533cc64973555e09249964c6efbd8ad8a53f53c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages",
+                      "cipd_bin_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages/cpython3": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/cpython3/${platform}",
+                          "version": "version:2@3.8.10.chromium.26"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages/cpython3",
+                      "cipd_bin_packages/cpython3/bin"
+                    ]
+                  },
+                  "kitchen-checkout": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+                          "version": "ctp-prod"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "cipd_source": {
+                  "cipd": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/cipd/${platform}",
+                          "version": "git_revision:200dbdf0e967e81388359d3f85f095d39b35db67"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd",
+                      "cipd/bin"
+                    ]
+                  }
+                }
+              },
+              "source": {
+                "cipd": {
+                  "package": "infra/tools/luci/bbagent/${platform}",
+                  "version": "git_revision:1f801c4894a7ced859ae672642feeeb8960da330",
+                  "server": "chrome-infra-packages.appspot.com"
+                }
+              },
+              "purposes": {
+                "bbagent_utility_packages": "PURPOSE_BBAGENT_UTILITY",
+                "kitchen-checkout": "PURPOSE_EXE_PAYLOAD"
+              },
+              "cipd_client_cache": {
+                "name": "cipd_client_94d075114ccb6d64ac0d357ecb40289d54053d7e03644dd7294fd289629c6ce0",
+                "path": "cipd_client"
+              },
+              "cipd_packages_cache": {
+                "name": "cipd_cache_78e67f93399b213ea20dcd6203837d54f5d4c11cacfe5aa036a8002aeb9715b0",
+                "path": "cipd_cache"
+              }
+            },
+            "known_public_gerrit_hosts": [
+              "android.googlesource.com",
+              "aomedia.googlesource.com",
+              "boringssl.googlesource.com",
+              "chromium.googlesource.com",
+              "dart.googlesource.com",
+              "dawn.googlesource.com",
+              "fuchsia.googlesource.com",
+              "gn.googlesource.com",
+              "go.googlesource.com",
+              "llvm.googlesource.com",
+              "pdfium.googlesource.com",
+              "quiche.googlesource.com",
+              "skia.googlesource.com",
+              "swiftshader.googlesource.com",
+              "webrtc.googlesource.com"
+            ]
+          },
+          "swarming": {
+            "hostname": "chromeos-swarming.appspot.com",
+            "task_service_account": "chromeos-test-infra-prod@chromeos-bot.iam.gserviceaccount.com",
+            "priority": 40,
+            "task_dimensions": [
+              {
+                "key": "pool",
+                "value": "ChromeOSTestPlatform"
+              },
+              {
+                "key": "role",
+                "value": "crostfe"
+              }
+            ],
+            "bot_dimensions": [
+              {
+                "key": "bot_config",
+                "value": "bot_config.py"
+              },
+              {
+                "key": "bot_size",
+                "value": "e2-medium"
+              },
+              {
+                "key": "caches",
+                "value": "cipd_cache_78e67f93399b213ea20dcd6203837d54f5d4c11cacfe5aa036a8002aeb9715b0"
+              },
+              {
+                "key": "caches",
+                "value": "cipd_client_94d075114ccb6d64ac0d357ecb40289d54053d7e03644dd7294fd289629c6ce0"
+              },
+              {
+                "key": "caches",
+                "value": "vpython"
+              },
+              {
+                "key": "cipd_platform",
+                "value": "linux-amd64"
+              },
+              {
+                "key": "cores",
+                "value": "2"
+              },
+              {
+                "key": "cpu",
+                "value": "x86"
+              },
+              {
+                "key": "cpu",
+                "value": "x86-64"
+              },
+              {
+                "key": "cpu",
+                "value": "x86-64-Broadwell_GCE"
+              },
+              {
+                "key": "cpu",
+                "value": "x86-64-avx2"
+              },
+              {
+                "key": "gce",
+                "value": "1"
+              },
+              {
+                "key": "gcp",
+                "value": "chromeos-bot"
+              },
+              {
+                "key": "gpu",
+                "value": "none"
+              },
+              {
+                "key": "id",
+                "value": "chromeos-test-crostfe-us-east1-d-x1-182-k7ww"
+              },
+              {
+                "key": "image",
+                "value": "crostest-jammy-24022700-2180d34a521"
+              },
+              {
+                "key": "inside_docker",
+                "value": "0"
+              },
+              {
+                "key": "kernel",
+                "value": "6.5.0-1014-gcp"
+              },
+              {
+                "key": "kvm",
+                "value": "1"
+              },
+              {
+                "key": "locale",
+                "value": "en_US.UTF-8"
+              },
+              {
+                "key": "machine_type",
+                "value": "e2-medium"
+              },
+              {
+                "key": "os",
+                "value": "Linux"
+              },
+              {
+                "key": "os",
+                "value": "Ubuntu"
+              },
+              {
+                "key": "os",
+                "value": "Ubuntu-22"
+              },
+              {
+                "key": "os",
+                "value": "Ubuntu-22.04"
+              },
+              {
+                "key": "os",
+                "value": "Ubuntu-22.04.3"
+              },
+              {
+                "key": "pool",
+                "value": "ChromeOSTestPlatform"
+              },
+              {
+                "key": "python",
+                "value": "3"
+              },
+              {
+                "key": "python",
+                "value": "3.8"
+              },
+              {
+                "key": "python",
+                "value": "3.8.10+chromium.23"
+              },
+              {
+                "key": "role",
+                "value": "crostfe"
+              },
+              {
+                "key": "server_version",
+                "value": "7547-8961962"
+              },
+              {
+                "key": "ssd",
+                "value": "0"
+              },
+              {
+                "key": "zone",
+                "value": "us"
+              },
+              {
+                "key": "zone",
+                "value": "us-east"
+              },
+              {
+                "key": "zone",
+                "value": "us-east1"
+              },
+              {
+                "key": "zone",
+                "value": "us-east1-d"
+              }
+            ],
+            "caches": [
+              {
+                "name": "builder",
+                "path": "builder"
+              },
+              {
+                "name": "git",
+                "path": "git"
+              },
+              {
+                "name": "goma_v2",
+                "path": "goma"
+              },
+              {
+                "name": "vpython",
+                "path": "vpython",
+                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+              }
+            ]
+          },
+          "logdog": {
+            "hostname": "logs.chromium.org",
+            "project": "chromeos"
+          },
+          "resultdb": {
+            "hostname": "results.api.cr.dev",
+            "invocation": "invocations/build-8754516834862435841",
+            "enable": true
+          },
+          "bbagent": {
+            "payload_path": "kitchen-checkout",
+            "cache_dir": "cache"
+          }
+        },
+        "exe": {
+          "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+          "cipd_version": "ctp-prod",
+          "cmd": [
+            "luciexe"
+          ]
+        },
+        "scheduling_timeout": "21600s",
+        "execution_timeout": "144000s",
+        "grace_period": "30s"
+      }
+    },
+    "env_prefixes": [
+      {
+        "key": "VPYTHON_VIRTUALENV_ROOT",
+        "value": [
+          "cache/vpython"
+        ]
+      }
+    ],
+    "bot_ping_tolerance": "0s",
+    "containment": {
+
+    },
+    "name": "led: get-build 8754516834862435841",
+    "final_build_proto_path": "build.proto.json"
+  }
+}

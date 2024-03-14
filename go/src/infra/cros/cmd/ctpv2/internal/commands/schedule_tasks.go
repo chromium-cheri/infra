@@ -113,13 +113,14 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	cmd.MiddledOutResp = sk.MiddledOutResp
 	cmd.BuildState = sk.BuildState
 	// Assign scheduler
-	if sk.Scheduler == api.SchedulerInfo_QSCHEDULER {
-		cmd.Scheduler = schedulers.NewDirectBBScheduler()
-	} else if sk.Scheduler == api.SchedulerInfo_PRINT_REQUEST_ONLY {
-		cmd.Scheduler = schedulers.NewLocalScheduler()
-	} else if sk.Scheduler == api.SchedulerInfo_SCHEDUKE {
-		cmd.Scheduler = schedulers.NewSchedukeScheduler()
-	}
+	cmd.Scheduler = schedulers.NewLocalScheduler()
+	// if sk.Scheduler == api.SchedulerInfo_QSCHEDULER {
+	// 	cmd.Scheduler = schedulers.NewDirectBBScheduler()
+	// } else if sk.Scheduler == api.SchedulerInfo_PRINT_REQUEST_ONLY {
+	// 	cmd.Scheduler = schedulers.NewLocalScheduler()
+	// } else if sk.Scheduler == api.SchedulerInfo_SCHEDUKE {
+	// 	cmd.Scheduler = schedulers.NewSchedukeScheduler()
+	// }
 	return nil
 }
 
