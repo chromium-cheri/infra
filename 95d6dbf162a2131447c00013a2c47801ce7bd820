@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de8d353f_7812e250",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-15T03:10:43Z",
+      "side": 1,
+      "message": "My understanding is if we want this to be valid in python, it has to follow PEP 440. patch version in 3pp (.chromium123) doesn\u0027t work because source is cached without patch version. Do you have any other idea how we can update this?",
+      "parentUuid": "e6c1c2ff_f21ee873",
+      "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfab0b19_384d9013",
         "filename": "3pp/mingw/fetch.py",
         "patchSetId": 2
@@ -49,6 +67,24 @@
       "writtenOn": "2024-03-15T02:48:22Z",
       "side": 1,
       "message": "I don\u0027t suppose there is a more stable download link we can use?",
+      "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f84f9f0_52c51d13",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-15T03:10:43Z",
+      "side": 1,
+      "message": "I can\u0027t find any...also it seems like not only windows-default-manifest, all its links are not available.",
+      "parentUuid": "dfab0b19_384d9013",
       "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
