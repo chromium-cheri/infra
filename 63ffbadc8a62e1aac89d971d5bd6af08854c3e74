@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396a2db2_33b67185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-15T23:16:41Z",
+      "side": 1,
+      "message": "Ack some changes and testing the UI `Apply Fix` option on Gerrit.",
+      "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75f473cc_aa1a95a5",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7015be8a_03eec4b1",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-15T23:16:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "32a3dc82_f488023a",
+      "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc0a135_dc89b707",
@@ -48,6 +83,24 @@
       "writtenOn": "2024-03-15T21:41:18Z",
       "side": 1,
       "message": "The client should get some indication that this was a bad.\n\n```suggestion\n\t\t}, errors.New(\"ReleaseDevice: lease is already released\")\n```",
+      "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3fd045_47fb24a7",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-03-15T23:16:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2cc0a135_dc89b707",
       "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
