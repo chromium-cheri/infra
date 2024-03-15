@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13282eb_d2233b87",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-15T17:27:06Z",
+      "side": 1,
+      "message": "Staging for the next table; CL coming will populate",
+      "parentUuid": "0777144f_c9011d5f",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "5641240eb85023b373c8df5735ef016e0c6a1670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2673e5b_3a387b7c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678c4288_0efa5c5f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_commands/container_start_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-15T17:27:06Z",
+      "side": 1,
+      "message": "the `start` log needs info to the suite/build/etc other info.",
+      "parentUuid": "d2673e5b_3a387b7c",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "5641240eb85023b373c8df5735ef016e0c6a1670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a846c3_38d820d7",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-15T17:25:15Z",
       "side": 1,
       "message": "what\u0027s the use of this?",
+      "range": {
+        "startLine": 116,
+        "startChar": 25,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "5641240eb85023b373c8df5735ef016e0c6a1670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28bf37b_41bf1426",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-15T17:27:06Z",
+      "side": 1,
+      "message": "buildState is used to get info, like the BBID, when uploading to the tables",
+      "parentUuid": "e9a846c3_38d820d7",
       "range": {
         "startLine": 116,
         "startChar": 25,
