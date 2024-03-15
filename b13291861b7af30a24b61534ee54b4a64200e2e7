@@ -93,6 +93,30 @@
       },
       "revId": "b13291861b7af30a24b61534ee54b4a64200e2e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bb84e4_8ad698c6",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_MacOSXSDK/tools/clang++.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-15T05:09:05Z",
+      "side": 1,
+      "message": "Then could you leave comments explaining why unused args are necessary here?",
+      "parentUuid": "1820d7f4_f93f4664",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "b13291861b7af30a24b61534ee54b4a64200e2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
