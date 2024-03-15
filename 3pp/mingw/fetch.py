@@ -9,7 +9,7 @@ import os
 
 
 def do_latest():
-  print('11.2.0-6')
+  print('11.2.0-6-1.dev1')
 
 
 def get_download_url():
@@ -31,7 +31,7 @@ def get_download_url():
       "mpfr-4.1.0.p13-1-any.pkg.tar.zst",
       "zlib-1.2.11-9-any.pkg.tar.zst",
       "zstd-1.5.1-1-any.pkg.tar.zst",
-      "windows-default-manifest-6.4-3-any.pkg.tar.xz",
+      "windows-default-manifest-6.4-4-any.pkg.tar.zst",
       "winpthreads-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
   ]
   # Note: windows-arm64 will package the windows-amd64 build.
