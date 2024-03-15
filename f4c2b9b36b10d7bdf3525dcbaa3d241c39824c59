@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50ee8ef_2ab58bd3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-15T04:16:18Z",
+      "side": 1,
+      "message": "This one is actually converted by a proto field, so we couldn\u0027t update it. Reverted it back.\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:infra/proto_branched/src/test_platform/common/task.proto;l\u003d22-24?q\u003dinfra%2Fproto_branched%2Fsrc%2Ftest_platform%2Fcommon%2Ftask.proto",
+      "parentUuid": "4707582d_21667fb4",
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a660543_1935723d",
