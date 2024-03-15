@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4707582d_21667fb4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-15T03:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8f4aca_9456bfa3",
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a660543_1935723d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-15T03:21:01Z",
       "side": 1,
       "message": "Default this to fusion? \n\nThough could be for later as well since we want to deprecate `fusion` from the path.\n\n+amirmousavi@google.com",
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54838cef_826d75ba",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-15T03:39:11Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as is for now since this CL is just for the renaming.\n\nWe can update all the testhaus URL usages in infra later when it\u0027s ready.",
+      "parentUuid": "4a660543_1935723d",
       "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -49,6 +85,30 @@
       "side": 1,
       "message": "\u003e ST1003: func parameter gcsUrl should be gcsURL\n\nPlease fix.",
       "parentUuid": "5a41601e_ca4bb12f",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475342c5_2c2ed368",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-15T03:39:11Z",
+      "side": 1,
+      "message": "Do you also want me to refactor the `gcsUrl` field in this CL? Not sure if it would make this CL too wide.\n\nI actually ignored the `gcsUrl` field on purpose since it\u0027s not related to the stainless URL cleanup. I could refactor it in a separate CL if needed.",
+      "parentUuid": "d8ce5bd7_97045cb2",
       "range": {
         "startLine": 136,
         "startChar": 0,
