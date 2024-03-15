@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 
+	"infra/cros/dutstate"
 	invV1 "infra/libs/skylab/inventory"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
@@ -21,7 +22,16 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
-type inventoryCounter map[bucket]int
+type inventoryCounter map[bucket]map[dutstate.State]int
+
+func (c inventoryCounter) increment(b bucket, s dutstate.State) {
+	sc := c[b]
+	if sc == nil {
+		sc = make(map[dutstate.State]int)
+		c[b] = sc
+	}
+	sc[s]++
+}
 
 // suMetric is the metric name for scheduling unit count.
 var suMetric = metric.NewInt(
@@ -33,6 +43,7 @@ var suMetric = metric.NewInt(
 	field.String("pool"),
 	field.String("environment"),
 	field.String("zone"),
+	field.String("state"),
 )
 
 // reportUFSInventoryCronHandler push the ufs duts metrics to tsmon
@@ -68,7 +79,7 @@ func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 	for _, su := range sUnits {
 		if len(su.GetMachineLSEs()) > 0 {
 			b := getBucketForDevice(nil, nil, env)
-			c[b]++
+			c.increment(b, dutstate.Unknown)
 			for _, lseName := range su.GetMachineLSEs() {
 				lseInSUnitMap[lseName] = true
 			}
@@ -88,7 +99,8 @@ func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 			continue
 		}
 		b := getBucketForDevice(lse, machine, env)
-		c[b]++
+		s := dutstate.ConvertFromUFSState(lse.GetResourceState())
+		c.increment(b, s)
 	}
 	logging.Infof(ctx, "report UFS inventory metrics for %d devices", len(c))
 	c.Report(ctx)
@@ -96,9 +108,14 @@ func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 }
 
 func (c inventoryCounter) Report(ctx context.Context) {
-	for b, count := range c {
-		//logging.Infof(ctx, "bucket: %s, number: %d", b.String(), count)
-		suMetric.Set(ctx, int64(count), b.board, b.model, b.pool, b.environment, b.zone)
+	for b, counts := range c {
+		if counts == nil {
+			continue
+		}
+		for status, count := range counts {
+			//logging.Infof(ctx, "bucket: %s, status: %s, number: %d", b.String(), string(status), count)
+			suMetric.Set(ctx, int64(count), b.board, b.model, b.pool, b.environment, b.zone, string(status))
+		}
 	}
 }
 
