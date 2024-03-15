@@ -260,7 +260,7 @@ touch Modules/_blake2/blake2s_impl.c
 # at the end of the linker command for old gcc's (like 4.9, still used on e.g.
 # arm64 as of Nov 2019). This can likely go away when the dockcross base images
 # update to gcc-6 or later.
-make -j $(nproc) python BASEMODLIBS=$BASEMODLIBS
+make -j $(nproc) BASEMODLIBS=$BASEMODLIBS
 make install BASEMODLIBS=$BASEMODLIBS
 
 # Augment the Python installation.
