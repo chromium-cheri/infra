@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b762c2a3_6e9e53bb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-15T22:35:47Z",
+      "side": 1,
+      "message": "i\u0027ll fix this as well",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "9f11e5fd549ed3274def3f4c3862f3f080a0ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32666234_a9974c9d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-03-15T22:35:47Z",
+      "side": 1,
+      "message": "I am going to remove this and re-add it in a follow up",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 3
+      },
+      "revId": "9f11e5fd549ed3274def3f4c3862f3f080a0ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
