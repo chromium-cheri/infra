@@ -16,6 +16,70 @@
       "message": "Do you guys know why branch_util unit tests are timing out? I can\u0027t think of a reason",
       "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3109a450_2eda18da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-03-15T17:15:57Z",
+      "side": 1,
+      "message": "From the stack traces it looks like they\u0027re trying to actually push to git? Not sure why this would only fail on jammy.",
+      "parentUuid": "eb4d7ecc_bf8c0e38",
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19954a4_ab766bf6",
+        "filename": "go/src/infra/cros/internal/branch/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-03-15T17:15:57Z",
+      "side": 1,
+      "message": "Will we always use this bug? Or would it make sense to have a flag to supply a bug specific to the branch?",
+      "range": {
+        "startLine": 377,
+        "startChar": 138,
+        "endLine": 377,
+        "endChar": 149
+      },
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a98e1d4_ffa2cad5",
+        "filename": "go/src/infra/cros/internal/git/genoptions/genoptions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-03-15T17:15:57Z",
+      "side": 1,
+      "message": "Nit: this arg doesn\u0027t seem specific to push justifications. I think it would be more accurate to say \"Used to send push options to the server, for example a push-justification for direct git pushes\". If this opt could be made specific to push-justification it would seem better, I guess that\u0027s hard with the current generation scheme.",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
