@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e05f313_255e98f5",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-15T18:39:40Z",
+      "side": 1,
+      "message": "Ok, could you check with Amir or add TODO?",
+      "parentUuid": "54838cef_826d75ba",
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8ce5bd7_97045cb2",
         "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
         "patchSetId": 2
@@ -127,6 +145,30 @@
       "side": 1,
       "message": "Do you also want me to refactor the `gcsUrl` field in this CL? Not sure if it would make this CL too wide.\n\nI actually ignored the `gcsUrl` field on purpose since it\u0027s not related to the stainless URL cleanup. I could refactor it in a separate CL if needed.",
       "parentUuid": "d8ce5bd7_97045cb2",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883376f7_9e4bdaad",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-03-15T18:39:40Z",
+      "side": 1,
+      "message": "No, only for the input param here, the rest can be a follow up cleanup if you\u0027d like to do so. Or you could change this one when you do the follow up also.",
+      "parentUuid": "475342c5_2c2ed368",
       "range": {
         "startLine": 136,
         "startChar": 0,
