@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f473cc_aa1a95a5",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-15T21:41:18Z",
+      "side": 1,
+      "message": "How are we going to ultimately let users know if this was a server error or a client error?\n\nAlso, why not `nil`?\n\n```suggestion\n\t\treturn nil, err\n```",
+      "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a3dc82_f488023a",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-15T21:41:18Z",
+      "side": 1,
+      "message": "A misbehaving client should not trigger a warning on our end.\n\nThis logic here is fine, but let\u0027s not release the device right away on expire and have a small buffer of say 5s. Clocks can drift apart on different devices.\n\n\n```suggestion\n\t\tlogging.Debugf(ctx, \"ReleaseDevice: leased device was already released\")\n```",
+      "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc0a135_dc89b707",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-15T21:41:18Z",
+      "side": 1,
+      "message": "The client should get some indication that this was a bad.\n\n```suggestion\n\t\t}, errors.New(\"ReleaseDevice: lease is already released\")\n```",
+      "revId": "63ffbadc8a62e1aac89d971d5bd6af08854c3e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
