@@ -119,10 +119,12 @@ def get_commit_message(roll_result, build_id):
   if not trivial:
     message += NON_TRIVIAL_MESSAGE
 
+  hasher = hashlib.sha256()
   blame = []
-  for project, commits in commit_infos.items():
+  for project, commits in sorted(commit_infos.items()):
     blame.append('')
     blame.append('%s:' % project)
+    hasher.update(project)
     remote = deps[project]['url']
     if len(commits) == 1:
       blame.append('%s/+/%s' % (remote, commits[0]['revision']))
@@ -138,10 +140,12 @@ def get_commit_message(roll_result, build_id):
       if len(summary_line) > max_line_length:
         summary_line = summary_line[:max_line_length - 3].rstrip() + '...'
       blame.append(summary_line)
+      hasher.update(commit['revision'])
 
   message += ''.join(l + '\n' for l in blame)
   message += COMMIT_MESSAGE_INFO
   message += COMMIT_MESSAGE_FOOTER
+  message += f'Change-Id: I{hasher.hexdigest()[:40]}'
   return message
 
 
