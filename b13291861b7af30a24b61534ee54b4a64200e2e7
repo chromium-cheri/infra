@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b908080_ed44aa38",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_MacOSXSDK/build/config/siso/main.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-15T05:05:58Z",
+      "side": 1,
+      "message": "ah, in test case?\nDone",
+      "parentUuid": "c4f52748_53046acb",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "b13291861b7af30a24b61534ee54b4a64200e2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "270dddaa_deb4556b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-15T05:00:50Z",
       "side": 1,
       "message": "I think it is not necessary to have unused args.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "b13291861b7af30a24b61534ee54b4a64200e2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1820d7f4_f93f4664",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_MacOSXSDK/tools/clang++.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-15T05:05:58Z",
+      "side": 1,
+      "message": "-isysroot and -F are needed for this test\nto set directory and precomputed tree in input tree.",
+      "parentUuid": "270dddaa_deb4556b",
       "range": {
         "startLine": 15,
         "startChar": 0,
