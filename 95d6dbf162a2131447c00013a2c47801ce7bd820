@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab3e133_34d46419",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-15T03:23:31Z",
+      "side": 1,
+      "message": "Update mingw to latest version instead",
+      "parentUuid": "de8d353f_7812e250",
+      "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfab0b19_384d9013",
