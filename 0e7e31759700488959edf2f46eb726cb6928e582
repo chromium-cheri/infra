@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edb9250_32e8f506",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-03-15T14:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba098ae_51624e77",
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66f1fa46_9b897849",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2308047_8651f561",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-03-15T14:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f1fa46_9b897849",
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e9ead43_11157cfe",
@@ -65,6 +101,30 @@
       "writtenOn": "2024-03-14T16:59:05Z",
       "side": 1,
       "message": "i think it will be much easier\n\n```\nif fw \u003d\u003d \"\" \u0026\u0026 fwImage !\u003d \"\" {\n     error fw version is not specified\n}\nif fw !\u003d \"\" {\n   if err :\u003d stableversion.ValidateFirmwareVersion(fw); err !\u003d nil {\n\treturn errors.Annotate(err, \"shallow validate value fields\").Err()\n   }\n}\nif fwImage !\u003d \"\" {\n   if err :\u003d stableversion.ValidateFaftVersion(fwImage); err !\u003d nil {\n\treturn errors.Annotate(err, \"shallow validate value fields\").Err()\n   }\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 11
+      },
+      "revId": "0e7e31759700488959edf2f46eb726cb6928e582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e4b99f_a0d68a5c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/stable_version_writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-03-15T14:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e9ead43_11157cfe",
       "range": {
         "startLine": 127,
         "startChar": 1,
