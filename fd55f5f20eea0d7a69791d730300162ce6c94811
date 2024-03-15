@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "428fd132_15d83651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296309
+      },
+      "writtenOn": "2024-03-15T17:24:53Z",
+      "side": 1,
+      "message": "Not sure why a unittest would ever actually push.",
+      "parentUuid": "3109a450_2eda18da",
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c19954a4_ab766bf6",
         "filename": "go/src/infra/cros/internal/branch/helper.go",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2024-03-15T17:15:57Z",
       "side": 1,
       "message": "Will we always use this bug? Or would it make sense to have a flag to supply a bug specific to the branch?",
+      "range": {
+        "startLine": 377,
+        "startChar": 138,
+        "endLine": 377,
+        "endChar": 149
+      },
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73f345f_43159a01",
+        "filename": "go/src/infra/cros/internal/branch/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1296309
+      },
+      "writtenOn": "2024-03-15T17:24:53Z",
+      "side": 1,
+      "message": "See http://b/329312303#comment2. There\u0027s no need for branch-specific bug.",
+      "parentUuid": "c19954a4_ab766bf6",
       "range": {
         "startLine": 377,
         "startChar": 138,
@@ -72,6 +114,30 @@
       "writtenOn": "2024-03-15T17:15:57Z",
       "side": 1,
       "message": "Nit: this arg doesn\u0027t seem specific to push justifications. I think it would be more accurate to say \"Used to send push options to the server, for example a push-justification for direct git pushes\". If this opt could be made specific to push-justification it would seem better, I guess that\u0027s hard with the current generation scheme.",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1396750_ba97e487",
+        "filename": "go/src/infra/cros/internal/git/genoptions/genoptions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1296309
+      },
+      "writtenOn": "2024-03-15T17:24:53Z",
+      "side": 1,
+      "message": "Done. Yeah, it\u0027s hard to customize.",
+      "parentUuid": "4a98e1d4_ffa2cad5",
       "range": {
         "startLine": 131,
         "startChar": 17,
