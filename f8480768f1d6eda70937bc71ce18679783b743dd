@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4e3ce8_48f1b34a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/trace.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-15T05:56:25Z",
+      "side": 1,
+      "message": "Is this necessary? It looks duplicated.\nhttp://screen/8WpqrarqdFyCHmB",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "f8480768f1d6eda70937bc71ce18679783b743dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
