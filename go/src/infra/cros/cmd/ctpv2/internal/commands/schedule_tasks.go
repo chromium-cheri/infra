@@ -12,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	"cloud.google.com/go/bigquery"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -19,8 +20,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
 	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/protobuf/proto"
 	protobuf "google.golang.org/protobuf/proto"
 
+	"infra/cros/cmd/common_lib/analytics"
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/schedulers"
@@ -51,8 +54,14 @@ type ScheduleTasksCmd struct {
 	BuildState     *build.State
 	Scheduler      interfaces.SchedulerInterface
 
+	// Deps
+	InternalTestPlan *api.InternalTestplan
+
 	// Updates
 	TestResults map[string]*data.TestResults
+
+	// For logging
+	BQClient *bigquery.Client
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -84,7 +93,7 @@ func (cmd *ScheduleTasksCmd) UpdateStateKeeper(
 	var err error
 	switch sk := ski.(type) {
 	case *data.FilterStateKeeper:
-		err = cmd.updateFilterStateKeeper(ctx, sk)
+		err = cmd.updateScheduleStateKeeper(ctx, sk)
 	}
 
 	if err != nil {
@@ -109,24 +118,35 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	if sk.Scheduler == api.SchedulerInfo_UNSPECIFIED {
 		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
 	}
+	if sk.BQClient != nil {
+		cmd.BQClient = sk.BQClient
+	}
 
+	cmd.InternalTestPlan = proto.Clone(sk.TestPlanStates[len(sk.TestPlanStates)-1]).(*api.InternalTestplan)
 	cmd.MiddledOutResp = sk.MiddledOutResp
 	cmd.BuildState = sk.BuildState
 	// Assign scheduler
-	if sk.Scheduler == api.SchedulerInfo_QSCHEDULER {
-		cmd.Scheduler = schedulers.NewDirectBBScheduler()
-	} else if sk.Scheduler == api.SchedulerInfo_PRINT_REQUEST_ONLY {
-		cmd.Scheduler = schedulers.NewLocalScheduler()
-	} else if sk.Scheduler == api.SchedulerInfo_SCHEDUKE {
-		cmd.Scheduler = schedulers.NewSchedukeScheduler()
-	}
+	// cmd.Scheduler = schedulers.NewLocalScheduler()
+
+	// if sk.Scheduler == api.SchedulerInfo_QSCHEDULER {
+	// 	cmd.Scheduler = schedulers.NewDirectBBScheduler()
+	// } else if sk.Scheduler == api.SchedulerInfo_PRINT_REQUEST_ONLY {
+	// 	cmd.Scheduler = schedulers.NewLocalScheduler()
+	// } else if sk.Scheduler == api.SchedulerInfo_SCHEDUKE {
+	// 	cmd.Scheduler = schedulers.NewSchedukeScheduler()
+	// }
+
+	cmd.Scheduler = schedulers.NewLocalScheduler()
+
 	return nil
 }
 
-func (cmd *ScheduleTasksCmd) updateFilterStateKeeper(ctx context.Context, sk *data.FilterStateKeeper) error {
+func (cmd *ScheduleTasksCmd) updateScheduleStateKeeper(ctx context.Context, sk *data.FilterStateKeeper) error {
 	if cmd.TestResults != nil && len(cmd.TestResults) != 0 {
 		sk.SuiteTestResults = cmd.TestResults
 	}
+
+	cmd.InternalTestPlan = proto.Clone(sk.TestPlanStates[len(sk.TestPlanStates)-1]).(*api.InternalTestplan)
 
 	return nil
 }
@@ -137,14 +157,29 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Schedule tasks")
 	defer func() { step.End(err) }()
 
+	key := "scheduleTasks"
+	if cmd.BQClient != nil {
+		analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, &analytics.BqData{Step: key, Status: analytics.Start}, cmd.InternalTestPlan, cmd.BuildState)
+	}
+	start := time.Now()
+	status := analytics.Success
+
 	cmd.TestResults = map[string]*data.TestResults{}
 	suiteName := suiteName(cmd.MiddledOutResp.SuiteInfo)
 	if len(cmd.MiddledOutResp.TrReqs) == 0 {
 		logging.Infof(ctx, "no test found in middle-out response")
+		if cmd.BQClient != nil {
+			data := &analytics.BqData{Step: key, Status: analytics.Fail, Freeform: "enumeration error: no test found", Duration: float32(time.Now().Sub(start).Seconds())}
+			analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, data, cmd.InternalTestPlan, cmd.BuildState)
+
+		} else {
+			logging.Infof(ctx, "NO BQ CLIENT ")
+		}
 		step.SetSummaryMarkdown("enumeration error: no test found")
 		err = &data.EnumerationError{SuiteName: suiteName}
 		cmd.TestResults[common.EnumerationErrKey] = &data.TestResults{Suite: suiteName, Key: common.EnumerationErrKey, TopLevelError: &err}
 		common.WriteAnyObjectToStepLog(ctx, step, cmd.TestResults, "consolidated results")
+
 		return err
 	}
 
@@ -154,18 +189,30 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 		step.SetSummaryMarkdown("enumeration error: no valid test found")
 		err = &data.EnumerationError{SuiteName: suiteName}
 		cmd.TestResults[common.EnumerationErrKey] = &data.TestResults{Suite: suiteName, Key: common.EnumerationErrKey, TopLevelError: &err}
+		if cmd.BQClient != nil {
+			data := &analytics.BqData{Step: key, Status: analytics.Fail, Freeform: "enumeration error: no test found", Duration: float32(time.Now().Sub(start).Seconds())}
+			analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, data, cmd.InternalTestPlan, cmd.BuildState)
+		}
 		return err
 	}
 
 	scheduler := cmd.Scheduler
 	if cmd.Scheduler == nil {
 		logging.Infof(ctx, "empty scheduler")
+		if cmd.BQClient != nil {
+			data := &analytics.BqData{Step: key, Status: analytics.Fail, Freeform: "empty scheduler", Duration: float32(time.Now().Sub(start).Seconds())}
+			analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, data, cmd.InternalTestPlan, cmd.BuildState)
+		}
 		return fmt.Errorf("empty scheduler")
 	}
 	pool := pool(cmd.MiddledOutResp.SuiteInfo)
 	err = scheduler.Setup(pool)
 	if err != nil {
 		logging.Infof(ctx, "error while setting up scheduler: %s", err)
+		if cmd.BQClient != nil {
+			data := &analytics.BqData{Step: key, Status: analytics.Fail, Freeform: "error while setting up scheduler", Duration: float32(time.Now().Sub(start).Seconds())}
+			analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, data, cmd.InternalTestPlan, cmd.BuildState)
+		}
 		return errors.Annotate(err, "error while setting up scheduler").Err()
 	}
 
@@ -189,6 +236,11 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 			mapKey = fmt.Sprintf("%s-retry-%d", result.Key, result.Attempt)
 		}
 		cmd.TestResults[mapKey] = result
+	}
+
+	// TODO get the status of pass/fail for the schedule aspect (not the test result)
+	if cmd.BQClient != nil {
+		analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, &analytics.BqData{Step: key, Status: status, Duration: float32(time.Now().Sub(start).Seconds())}, cmd.InternalTestPlan, cmd.BuildState)
 	}
 	common.WriteAnyObjectToStepLog(ctx, step, cmd.TestResults, "consolidated results")
 	return nil
@@ -226,6 +278,15 @@ func GenerateRequests(ctx context.Context, moResp *data.MiddleOutResponse, build
 		modifiedKey := fmt.Sprintf("%s-shard-%d", key, shardMap[key])
 
 		buildReq := &BuildRequest{}
+		_ = &analytics.TaskData{
+			Board:     key,
+			SuiteName: suiteName(moResp.SuiteInfo),
+			Duration:  0.1,
+			Step:      "TBD",
+			Status:    "TBD",
+
+			AnalyticsName: moResp.SuiteInfo.GetSuiteRequest().GetAnalyticsName(),
+		}
 		req, err := GenerateReq(ctx, trReq, modifiedKey, buildState, moResp.SuiteInfo, shardMap[key])
 		if err != nil {
 			buildReq.err = err

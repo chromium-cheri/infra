@@ -8,11 +8,17 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
+	"infra/cros/cmd/common_lib/analytics"
 	"infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/ctpv2/data"
 
+	"cloud.google.com/go/bigquery"
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/luciexe/build"
 )
 
 // CommandExecutorPairedConfig represents command and executor pair
@@ -206,6 +212,23 @@ func (tecfg *CmdExecutionConfig) executeCommands(
 			logging.Infof(ctx, "Command type %s extract dependencies failed, %s", cmdType, singleErr)
 			continue
 		}
+
+		var bqClient *bigquery.Client
+		var req *api.CTPv2Request
+		var buildstate *build.State
+		switch sk := tecfg.StateKeeper.(type) {
+		case *data.PrePostFilterStateKeeper:
+			bqClient = sk.BQClient
+			req = sk.CtpV2Request
+			buildstate = sk.BuildState
+		}
+
+		analytics.SoftInsertStepWCtp2Req(ctx, bqClient, &analytics.BqData{Step: fmt.Sprintf("%s", cmdType), Status: analytics.Start}, req, buildstate)
+		startTime := time.Now()
+		if bqClient == nil {
+			logging.Infof(ctx, "no bq client: %s", bqClient)
+		}
+
 		if singleErr = cmd.Execute(ctx); singleErr != nil {
 			foundErr = true
 			allErr = errors.Append(allErr, singleErr)
@@ -213,8 +236,12 @@ func (tecfg *CmdExecutionConfig) executeCommands(
 			if innerErr := cmd.UpdateStateKeeper(ctx, tecfg.StateKeeper); innerErr != nil {
 				logging.Infof(ctx, "Command type %s could not update state keeper: %s", cmdType, innerErr)
 			}
+			analytics.SoftInsertStepWCtp2Req(ctx, bqClient, &analytics.BqData{Step: fmt.Sprintf("%s", cmdType), Status: analytics.Fail, Duration: float32(time.Now().Sub(startTime).Seconds())}, req, buildstate)
+
 			continue
 		}
+		analytics.SoftInsertStepWCtp2Req(ctx, bqClient, &analytics.BqData{Step: fmt.Sprintf("%s", cmdType), Status: analytics.Success, Duration: float32(time.Now().Sub(startTime).Seconds())}, req, buildstate)
+
 		logging.Infof(ctx, "Cmd completed: %s", cmdType)
 		tecfg.executedCommands[cmdType] = true
 		if singleErr = cmd.UpdateStateKeeper(ctx, tecfg.StateKeeper); singleErr != nil {
