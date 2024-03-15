@@ -25,7 +25,7 @@ const (
 	TKOPublishTestArtifactsDir             = "/tmp/tko-publish-test-artifacts/"
 	CpconPublishTestArtifactsDir           = "/tmp/cpcon-publish-test-artifacts/"
 	RdbPublishTestArtifactDir              = "/tmp/rdb-publish-test-artifacts/"
-	TesthausUrlPrefix                      = "https://cros-test-analytics.appspot.com/p/chromeos/logs/browse/"
+	TesthausURLPrefix                      = "https://cros-test-analytics.appspot.com/p/chromeos/logs/browse/"
 	GcsUrlPrefix                           = "https://pantheon.corp.google.com/storage/browser/"
 	HwTestCtrInputPropertyName             = "$chromeos/cros_tool_runner"
 	CftServiceMetadataFileName             = ".cftmeta"

@@ -132,9 +132,9 @@ func GetValueFromRequestKeyvals(ctx context.Context, cftReq *skylab_test_runner.
 	return value
 }
 
-// GetTesthausUrl gets testhaus log viewer url.
-func GetTesthausUrl(gcsUrl string) string {
-	return fmt.Sprintf("%s%s", TesthausUrlPrefix, gcsUrl[len("gs://"):])
+// GetTesthausURL gets testhaus log viewer url.
+func GetTesthausURL(gcsUrl string) string {
+	return fmt.Sprintf("%s%s", TesthausURLPrefix, gcsUrl[len("gs://"):])
 }
 
 // GetGcsUrl gets gcs url where all the artifacts will be uploaded.
