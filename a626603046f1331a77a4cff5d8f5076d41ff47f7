@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e48a154_4a6118a0",
+        "filename": "go/src/infra/cros/internal/testplan/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2024-03-15T17:59:52Z",
+      "side": 1,
+      "message": "Do we want to change this to dedede to match https://crrev.com/i/6871666 or do both?",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 36
+      },
+      "revId": "a626603046f1331a77a4cff5d8f5076d41ff47f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
