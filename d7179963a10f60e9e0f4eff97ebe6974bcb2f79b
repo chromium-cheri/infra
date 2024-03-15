@@ -57,6 +57,30 @@
       },
       "revId": "d7179963a10f60e9e0f4eff97ebe6974bcb2f79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fc7fca_33d9a7ce",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-03-15T17:59:16Z",
+      "side": 1,
+      "message": "Yes, but the .ssh/config defined in the DockerFile which connects dut from drone will not work for cloudbots. It needs to be be replaced by https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:data/config/configs/gce-provider/metadata/chromeos/cloudbots/.ssh/config which enable connection from cloudbots vm to dut.",
+      "parentUuid": "41bde8ae_0501a63d",
+      "range": {
+        "startLine": 322,
+        "startChar": 6,
+        "endLine": 322,
+        "endChar": 48
+      },
+      "revId": "d7179963a10f60e9e0f4eff97ebe6974bcb2f79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
