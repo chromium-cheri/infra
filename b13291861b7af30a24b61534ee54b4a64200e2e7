@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f52748_53046acb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_MacOSXSDK/build/config/siso/main.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-15T05:00:50Z",
+      "side": 1,
+      "message": "These don\u0027t exist?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "b13291861b7af30a24b61534ee54b4a64200e2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270dddaa_deb4556b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_MacOSXSDK/tools/clang++.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-15T05:00:50Z",
+      "side": 1,
+      "message": "I think it is not necessary to have unused args.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "b13291861b7af30a24b61534ee54b4a64200e2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
