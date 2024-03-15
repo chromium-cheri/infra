@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0777144f_c9011d5f",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-15T17:25:15Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "5641240eb85023b373c8df5735ef016e0c6a1670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2673e5b_3a387b7c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_commands/container_start_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-15T17:25:15Z",
+      "side": 1,
+      "message": "can we not do this in the container execution step? that step already should have this info.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "5641240eb85023b373c8df5735ef016e0c6a1670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a846c3_38d820d7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-15T17:25:15Z",
+      "side": 1,
+      "message": "what\u0027s the use of this?",
+      "range": {
+        "startLine": 116,
+        "startChar": 25,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "5641240eb85023b373c8df5735ef016e0c6a1670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
