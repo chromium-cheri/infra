@@ -3,6 +3,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93c3be64_f38f1077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-16T00:09:44Z",
+      "side": 1,
+      "message": "LGTN %  add some docs",
+      "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25dc36c9_914cde24",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-16T00:09:44Z",
+      "side": 1,
+      "message": "please add description how it will be used and what is planning to be used as key for first mp and second.",
+      "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97565440_c1390ed7",
         "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
         "patchSetId": 1
@@ -14,6 +48,24 @@
       "writtenOn": "2024-03-15T22:52:08Z",
       "side": 1,
       "message": "For the time being, we\u0027ll ignore DUT status for scheduling units (ie. multiple DUTs). We already ignore pools for scheduling units.\n\nIn both cases, we could report them? I\u0027m not sure why we\u0027re ignoring the per-DUT values, but we are.",
+      "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1929d4_3963a451",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-16T00:09:44Z",
+      "side": 1,
+      "message": "please add todo with explanation why it skipped.",
+      "parentUuid": "97565440_c1390ed7",
       "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
