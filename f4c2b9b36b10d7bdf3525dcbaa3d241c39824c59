@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f232949c_b9d8a4e7",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-17T23:25:12Z",
+      "side": 1,
+      "message": "Done. Created a tracking bug and added it to the comment.",
+      "parentUuid": "4e05f313_255e98f5",
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8ce5bd7_97045cb2",
@@ -169,6 +187,30 @@
       "side": 1,
       "message": "No, only for the input param here, the rest can be a follow up cleanup if you\u0027d like to do so. Or you could change this one when you do the follow up also.",
       "parentUuid": "475342c5_2c2ed368",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "f4c2b9b36b10d7bdf3525dcbaa3d241c39824c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d06999_d9f27d8d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-17T23:25:12Z",
+      "side": 1,
+      "message": "Updated here. Will refactor the `gcsUrl` if there is no much dependency on it.",
+      "parentUuid": "883376f7_9e4bdaad",
       "range": {
         "startLine": 136,
         "startChar": 0,
