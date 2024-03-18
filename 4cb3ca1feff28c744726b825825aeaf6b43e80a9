@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c432befb_5ea5ef03",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/setup/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T02:50:20Z",
+      "side": 1,
+      "message": "Where does this print() logging go to, when the recipe is running on a builder?\n\nI\u0027d think we would want it to go to a \"log file\" like the old \"execution details\"?",
+      "revId": "4cb3ca1feff28c744726b825825aeaf6b43e80a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

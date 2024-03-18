@@ -16,6 +16,23 @@
       "message": "I think this is left in code when debugging user fetch checkout workflow...It should panic.",
       "revId": "9434d5c9b3f61dc1fecc56047297dacfb2bbeaed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d34fcc0_5e56aa60",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T02:50:20Z",
+      "side": 0,
+      "message": "This looks unrelated, and seems like it would trigger the panic? Several of the \"drivers\" package use fetch_checkout_workflow",
+      "revId": "9434d5c9b3f61dc1fecc56047297dacfb2bbeaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
