@@ -16,6 +16,29 @@
       "message": "LED for TOT-1:\nhttps://chromeos-swarming.appspot.com/task?id\u003d686b9e3156e18310\n\nSeeing a good amount of passing fw provisions.",
       "revId": "547d49fc75ef20b49ce4494d917d50912c5f3553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a678bd_a4bebcfd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-18T19:07:52Z",
+      "side": 1,
+      "message": "can you create a function that takes in the container name and provides the sha. In case we have to add more containers going forward to this list, maintaining that will be easier (similar to how ctpv2 backwards compat check works)",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 3
+      },
+      "revId": "547d49fc75ef20b49ce4494d917d50912c5f3553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
