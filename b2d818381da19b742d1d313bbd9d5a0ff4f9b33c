@@ -34,6 +34,24 @@
       "parentUuid": "1941b3bd_11584e18",
       "revId": "b2d818381da19b742d1d313bbd9d5a0ff4f9b33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112041fb_aedb6832",
+        "filename": "3pp/httpd-php/3pp.pb",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T05:01:11Z",
+      "side": 1,
+      "message": "Yes, it\u0027s definitely a failure calling gcc:\n\u003e gcc res \u003d  1\n\nIt seems like the stdout/stderr output from gcc is not making it into the log. Would you mind trying to get that output logged and we can see if it\u0027s an easy fix?\n\nI feel like we are likely to forget about this issue if we don\u0027t fix it now.",
+      "parentUuid": "9674d4ff_19a96873",
+      "revId": "b2d818381da19b742d1d313bbd9d5a0ff4f9b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
