@@ -384,7 +384,8 @@ func populatePrimaryEnvInfo(
 	if testTaskId := getTaskRequestId(build.GetInfra().GetSwarming().GetTaskId()); testTaskId != "" {
 		swarmingInfo.TaskId = testTaskId
 	}
-	if suiteTaskId := getTaskRequestId(build.GetInfra().GetSwarming().GetParentRunId()); suiteTaskId != "" {
+
+	if suiteTaskId := getTaskRequestId(getSingleTagValue(build.Tags, "parent_task_id")); suiteTaskId != "" {
 		swarmingInfo.SuiteTaskId = suiteTaskId
 	}
 
