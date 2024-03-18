@@ -331,6 +331,8 @@ const envEnableLuciexe = "PKGBUILD_ENABLE_LUCIEXE"
 
 type step struct {
 	b *build.Step
+
+	logs map[string]io.Writer
 }
 
 func startStep(ctx context.Context, name string) (*step, context.Context) {
@@ -350,9 +352,18 @@ func (s *step) End(err error) {
 	}
 }
 
+func (s *step) log(name string) io.Writer {
+	if w, ok := s.logs[name]; ok {
+		return w
+	}
+	w := s.b.Log(name)
+	s.logs[name] = w
+	return w
+}
+
 func (s *step) Stdout() io.Writer {
 	if s.b != nil {
-		return s.b.Log("stdout")
+		return s.log("stdout")
 	}
 	return io.Discard
 }
