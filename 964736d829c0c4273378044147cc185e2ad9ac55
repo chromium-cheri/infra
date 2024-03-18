@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f98abb_d9ff668b",
+        "filename": "go/src/infra/cros/satlab/common/dut/add.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-03-18T19:53:53Z",
+      "side": 1,
+      "message": "nit: Why not to use `log` package for better verbosity instead (also in other places)?. `log.Printf()` writes to stderr by default.",
+      "revId": "964736d829c0c4273378044147cc185e2ad9ac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
