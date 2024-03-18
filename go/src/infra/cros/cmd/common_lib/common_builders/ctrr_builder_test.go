@@ -9,6 +9,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	tpcommon "go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
@@ -42,6 +43,9 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 				Build: &api.BuildMode{},
 			},
 			Params: &api.CrosTestRunnerParams{
+				ContainerMetadata: &buildapi.ContainerMetadata{
+					Containers: make(map[string]*buildapi.ContainerImageMap),
+				},
 				TestSuites: []*api.TestSuite{},
 				Keyvals:    make(map[string]string),
 			},
@@ -90,6 +94,9 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 				},
 			},
 			Params: &api.CrosTestRunnerParams{
+				ContainerMetadata: &buildapi.ContainerMetadata{
+					Containers: make(map[string]*buildapi.ContainerImageMap),
+				},
 				TestSuites: []*api.TestSuite{
 					{
 						Name: "test1",
@@ -135,6 +142,9 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 				},
 			},
 			Params: &api.CrosTestRunnerParams{
+				ContainerMetadata: &buildapi.ContainerMetadata{
+					Containers: make(map[string]*buildapi.ContainerImageMap),
+				},
 				TestSuites: []*api.TestSuite{
 					{
 						Name: "test1",
@@ -197,6 +207,9 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 				},
 			},
 			Params: &api.CrosTestRunnerParams{
+				ContainerMetadata: &buildapi.ContainerMetadata{
+					Containers: make(map[string]*buildapi.ContainerImageMap),
+				},
 				TestSuites: []*api.TestSuite{
 					{
 						Name: "test1",
