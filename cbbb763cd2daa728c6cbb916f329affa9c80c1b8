@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb67955e_0c8fe82a",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-18T23:30:47Z",
+      "side": 1,
+      "message": "please add desctiption and details for fields.",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abf552f_973f975a",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-18T23:30:47Z",
+      "side": 1,
+      "message": "can we have unittest for this function, always careful with any data parser.",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d3c652_e78b520d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-18T23:30:47Z",
+      "side": 1,
+      "message": "please add more details to understand when we need it and what it does",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdda505_c74a4b0a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-18T23:30:47Z",
+      "side": 1,
+      "message": "is the labels which created at the end?\n\nmaybe minimize the context here to the each function or create comment to explain all function below? (to make it more helpful for reader, i honestly read al internal function again as i thought that labels are here as all following function has own comments.)",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2e61ac_4bfa71ef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-18T23:30:47Z",
+      "side": 1,
+      "message": "i think that is will work if all labels found and please add note what success mean for the exec.\n\n1) what if labels not provided?\n2) does duplicates are ok or if we specified 2 times means we expected 2 partitions? (example `ROOT` for `ROOT_A` and `ROOT_B`)\n\nplease print to debug log: the name of partitions which found for each label\n\nmaybe rename to `hasPartitionsWithLabelsExec`",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60816c6d_46f35f19",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-18T23:30:47Z",
+      "side": 1,
+      "message": "/btpeer_partitions_with_labels_exist/btpeer_has_partitions_with_labels",
+      "range": {
+        "startLine": 239,
+        "startChar": 17,
+        "endLine": 239,
+        "endChar": 52
+      },
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
