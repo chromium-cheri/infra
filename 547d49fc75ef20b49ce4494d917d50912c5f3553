@@ -39,6 +39,30 @@
       },
       "revId": "547d49fc75ef20b49ce4494d917d50912c5f3553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d5902a_d4017f7f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-03-18T19:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a678bd_a4bebcfd",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 3
+      },
+      "revId": "547d49fc75ef20b49ce4494d917d50912c5f3553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
