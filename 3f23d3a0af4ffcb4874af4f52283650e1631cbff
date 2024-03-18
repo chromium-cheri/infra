@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "3f23d3a0af4ffcb4874af4f52283650e1631cbff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b7df48_be0316db",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-03-18T23:13:15Z",
+      "side": 1,
+      "message": "use getSingleTagValue func\n```suggestion\n\tif suiteTaskId :\u003d getSingleTagValue(build.GetTags(), \"parent_task_id\"); suiteTaskId !\u003d \"\" {\n\t\tswarmingInfo.SuiteTaskId \u003d suiteTaskId\n\t}\n```",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 0
+      },
+      "revId": "3f23d3a0af4ffcb4874af4f52283650e1631cbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
