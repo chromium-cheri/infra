@@ -16,6 +16,24 @@
       "message": "wait, so does this not build properly with the new mingw? what\u0027s the error?",
       "revId": "b2d818381da19b742d1d313bbd9d5a0ff4f9b33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9674d4ff_19a96873",
+        "filename": "3pp/httpd-php/3pp.pb",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-18T04:52:11Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/b/8753429737000079953 It\u0027s related to the windows-arm64 hack, probably cause by the newer gcc. I don\u0027t have accessible windows machine on hand to debug this and I feel like this will only be a issue if someone tries to update httpd-php.",
+      "parentUuid": "1941b3bd_11584e18",
+      "revId": "b2d818381da19b742d1d313bbd9d5a0ff4f9b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
