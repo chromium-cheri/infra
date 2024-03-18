@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a038d70a_c5de36e0",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ad58a1_541ab6f8",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f4f350_a9b82dcf",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-14T22:28:26Z",
       "side": 1,
       "message": "maybe use `--block-size\u003d1` to be sure that values in bytes by default.",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56255f3_c549b620",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f4f350_a9b82dcf",
       "range": {
         "startLine": 21,
         "startChar": 21,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5f6383_5edbf3b3",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "640e6755_a834efd5",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21b4d5e_7946da7d",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e718eba6_bdcd9bf6",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21b4d5e_7946da7d",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39038add_60cdeb87",
@@ -111,6 +195,24 @@
       "writtenOn": "2024-03-14T22:28:26Z",
       "side": 1,
       "message": "not need to be public if not used outside the package.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc195e2_82f54026",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39038add_60cdeb87",
       "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63b8cd2_73cc727b",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed8e6af_19e60989",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17806493_d5f6b9d1",
@@ -155,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c114be60_958c935a",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17806493_d5f6b9d1",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ca53108_8b421268",
@@ -168,6 +312,24 @@
       "writtenOn": "2024-03-14T22:28:26Z",
       "side": 1,
       "message": "does it make sense to move these functions to components to minimize count of public functions as  i think many of the is not going to used for other cases? then exec will just single function with all required paarams.",
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328a76d4_4302a35e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done. Moved most of the logic into a dedicated function.",
+      "parentUuid": "4ca53108_8b421268",
       "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +380,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd5ad6d_8d79ce82",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4797290_d5cd79ed",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 34
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65da2c33_815f7545",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f63ef7_a43a1ee7",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 22
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63841073_b978f09e",
@@ -231,6 +441,30 @@
       "writtenOn": "2024-03-14T22:28:26Z",
       "side": 1,
       "message": "please log to debug logs for visibility",
+      "range": {
+        "startLine": 230,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 10
+      },
+      "revId": "ed69b85d7cd1cf8b4028f684138913b500ffe4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54a2220_0a72002c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63841073_b978f09e",
       "range": {
         "startLine": 230,
         "startChar": 1,

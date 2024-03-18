@@ -22,6 +22,30 @@
       },
       "revId": "e6dad8f77db2f6db6dfb9d774610d07e7e4b8054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdbdb6e_0dff0ec4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "All of the functions args/returns should be in bytes to avoid any ambiguity. Did change this to be the GB value though so we can use less unwieldy when passed in as an exec arg.",
+      "parentUuid": "20bec949_ec259e72",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "e6dad8f77db2f6db6dfb9d774610d07e7e4b8054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

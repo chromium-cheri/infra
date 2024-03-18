@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93996cdb_ab381218",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done. Moved to components and added additional details.",
+      "parentUuid": "3621b2ab_556fe75b",
+      "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2018db0_0f721737",
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Ditto",
       "parentUuid": "a2018db0_0f721737",
+      "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e03b3d_2f254ebf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-18T21:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0818c1dd_a7a3485f",
       "revId": "3e792ff576dffb0325e193dd55a452bba4c64248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
