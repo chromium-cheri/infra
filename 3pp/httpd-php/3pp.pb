@@ -22,7 +22,7 @@ create {
     tool: "tools/cmake"
     tool: "tools/perl"
     tool: "tools/nasm"
-    tool: "build_support/mingw"
+    tool: "build_support/mingw
     install: "install_win.py"
   }
 }
