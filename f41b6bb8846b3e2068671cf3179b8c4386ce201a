@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6aea568c_0e1b2f8b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-18T15:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25dc36c9_914cde24",
+      "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97565440_c1390ed7",
         "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "please add todo with explanation why it skipped.",
       "parentUuid": "97565440_c1390ed7",
+      "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c394be_fb49ed99",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-18T15:08:31Z",
+      "side": 1,
+      "message": "I had no idea why these values are skipped. When I run `git log -L66-76:app/dumper/utilization.go`, I only see one change written by eshwarn@ back in 2021.\n\nb/180138776\nhttps://crrev.com/c/2803463\n\nThere are no remarks as to why we\u0027re skipping pool for scheduling units.",
+      "parentUuid": "4f1929d4_3963a451",
       "revId": "f41b6bb8846b3e2068671cf3179b8c4386ce201a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
