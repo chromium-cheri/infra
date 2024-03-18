@@ -30,6 +30,25 @@ func DownloadImageToServoUSBDrive(gsImagePath, imageName string) *Configuration 
 	return rc
 }
 
+// ProvisionBtpeerConfig creates configuration to download image to USB-drive connected to the servo.
+func ProvisionBtpeerConfig(imagePath string) *Configuration {
+	rc := &Configuration{
+		PlanNames: []string{
+			PlanBluetoothPeer,
+		},
+		Plans: map[string]*Plan{
+			PlanBluetoothPeer: btpeerProvisionPlan(),
+		},
+	}
+	var newArgs []string
+	if imagePath != "" {
+		newArgs = append(newArgs, fmt.Sprintf("image_path:%s", imagePath))
+	}
+	const targetAction = "Download OS Image"
+	rc.Plans[PlanBluetoothPeer].GetActions()[targetAction].ExecExtraArgs = newArgs
+	return rc
+}
+
 // ReserveDutConfig creates configuration to reserve a dut
 func ReserveDutConfig() *Configuration {
 	return &Configuration{
