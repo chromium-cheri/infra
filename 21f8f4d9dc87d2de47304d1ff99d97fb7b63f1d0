@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64367cc0_f9a57cdd",
+        "filename": "go/src/infra/build/siso/subcmd/report/report.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-18T08:25:34Z",
+      "side": 1,
+      "message": "nit: either is fine, but is it better to always require `-C` option explicitly?\n`siso report` returns an error when `\u0026c.dir \u003d\u003d \"\"`.\n\n```suggestion\n\tc.Flags.StringVar(\u0026c.dir, \"C\", \"\", \"ninja running directory\")\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "21f8f4d9dc87d2de47304d1ff99d97fb7b63f1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
