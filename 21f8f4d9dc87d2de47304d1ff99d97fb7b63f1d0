@@ -22,6 +22,30 @@
       },
       "revId": "21f8f4d9dc87d2de47304d1ff99d97fb7b63f1d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365a1ea5_c86b9607",
+        "filename": "go/src/infra/build/siso/subcmd/report/report.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-18T08:27:22Z",
+      "side": 1,
+      "message": "there are users who runs ninja in out dir without `-C`,\nso I think it\u0027s better to be consistent with ninja.",
+      "parentUuid": "64367cc0_f9a57cdd",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "21f8f4d9dc87d2de47304d1ff99d97fb7b63f1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
