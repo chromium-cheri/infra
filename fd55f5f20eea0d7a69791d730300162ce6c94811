@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a27fd8d4_13389a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-03-18T17:19:26Z",
+      "side": 1,
+      "message": "I think we should at least disable the test on jammy and file a bug to fix it.",
+      "parentUuid": "2c6df071_b6004b6b",
+      "revId": "fd55f5f20eea0d7a69791d730300162ce6c94811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c19954a4_ab766bf6",
         "filename": "go/src/infra/cros/internal/branch/helper.go",
         "patchSetId": 1
