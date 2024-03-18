@@ -16,6 +16,24 @@
       "message": "Where does this print() logging go to, when the recipe is running on a builder?\n\nI\u0027d think we would want it to go to a \"log file\" like the old \"execution details\"?",
       "revId": "4cb3ca1feff28c744726b825825aeaf6b43e80a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e1bd22_76ba9644",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/setup/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-18T03:46:44Z",
+      "side": 1,
+      "message": "It\u0027s in stdout(raw), I don\u0027t know how we can access luciexe api from python script.\nWe can add execution details at derivation level (see execution scheduler CL).",
+      "parentUuid": "c432befb_5ea5ef03",
+      "revId": "4cb3ca1feff28c744726b825825aeaf6b43e80a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

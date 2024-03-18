@@ -33,6 +33,24 @@
       "message": "This looks unrelated, and seems like it would trigger the panic? Several of the \"drivers\" package use fetch_checkout_workflow",
       "revId": "9434d5c9b3f61dc1fecc56047297dacfb2bbeaed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0c11b3_96505028",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-03-18T03:46:44Z",
+      "side": 0,
+      "message": "ok...those are added to infra/3pp after this is implemented. Now fetch_checkout_workflow is required to be implemented :/ I will keep the return first...",
+      "parentUuid": "1d34fcc0_5e56aa60",
+      "revId": "9434d5c9b3f61dc1fecc56047297dacfb2bbeaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
