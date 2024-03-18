@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f846eb_6baec438",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T03:01:58Z",
+      "side": 1,
+      "message": "Then is it a good opportunity to change this to a more standard sort of version string?\n\nI\u0027m wondering if their versioning scheme is equivalent to changing the \u0027-\u0027 to a \u0027.\u0027?",
+      "parentUuid": "aab3e133_34d46419",
+      "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfab0b19_384d9013",
         "filename": "3pp/mingw/fetch.py",
         "patchSetId": 2
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I can\u0027t find any...also it seems like not only windows-default-manifest, all its links are not available.",
       "parentUuid": "dfab0b19_384d9013",
+      "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0df83b_beb30612",
+        "filename": "3pp/mingw/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T03:01:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f84f9f0_52c51d13",
       "revId": "95d6dbf162a2131447c00013a2c47801ce7bd820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
