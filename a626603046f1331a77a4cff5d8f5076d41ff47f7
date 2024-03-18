@@ -22,6 +22,30 @@
       },
       "revId": "a626603046f1331a77a4cff5d8f5076d41ff47f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570d2d94_4e3fd9cb",
+        "filename": "go/src/infra/cros/internal/testplan/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-03-18T15:32:12Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "4e48a154_4a6118a0",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 36
+      },
+      "revId": "a626603046f1331a77a4cff5d8f5076d41ff47f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
