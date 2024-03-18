@@ -51,6 +51,24 @@
       "parentUuid": "1d34fcc0_5e56aa60",
       "revId": "9434d5c9b3f61dc1fecc56047297dacfb2bbeaed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e68960_76b89ac3",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-18T05:41:27Z",
+      "side": 0,
+      "message": "Yeah, it\u0027s not ideal. We can chat with bsheedy about alternatives if this will be too difficult to implement.",
+      "parentUuid": "9f0c11b3_96505028",
+      "revId": "9434d5c9b3f61dc1fecc56047297dacfb2bbeaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
