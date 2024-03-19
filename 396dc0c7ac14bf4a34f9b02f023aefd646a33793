@@ -16,6 +16,52 @@
       "message": "This is another approach to getting DUT metrics. Moving it from CSA because I\u0027m convinced GAE is causing problems w.r.t. reporting metrics.\n\nAlso, we need to track \"running\" state as UFS tracks \"running\" (operational) as \"needs_repair\" (non-operational).",
       "revId": "396dc0c7ac14bf4a34f9b02f023aefd646a33793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e81fd3_1801ed9b",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-19T22:06:32Z",
+      "side": 1,
+      "message": "Doesn\u0027t UFS contain information on bots hosted in multiple swarming services?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "396dc0c7ac14bf4a34f9b02f023aefd646a33793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a57ed20_676d923f",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-19T22:06:32Z",
+      "side": 1,
+      "message": "bots",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "396dc0c7ac14bf4a34f9b02f023aefd646a33793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
