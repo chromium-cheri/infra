@@ -16,6 +16,92 @@
       "message": "I need to split this CL based on whether we use Swarming or UFS resource_state field as the source of truth for DUT status.",
       "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e097c2b3_3a603cf2",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-19T16:50:32Z",
+      "side": 1,
+      "message": "wonder as now we pass bucket for a few functions, maybe that is time to make it ref type before use as key. for key we still can use it struct but between function use it ref type.",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce7c565_730db237",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-19T16:50:32Z",
+      "side": 1,
+      "message": "i think better to move it in the switch code as it will explain the calls.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 2
+      },
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa80be0_7c3a0b34",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-19T16:50:32Z",
+      "side": 1,
+      "message": "i assume you wanted it works for both cases? if so then the code need to be \n```\ncase ufspb.SchedulingUnit_DEFAULT, ufspb.SchedulingUnit_DEFAULT_PLUS_PRIMARY:\n````",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 48
+      },
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3047f5b9_72a8e34d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-19T16:50:32Z",
+      "side": 1,
+      "message": "please add details of how it used. for all maps and new functions.",
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
