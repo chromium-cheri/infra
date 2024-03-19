@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df07a5f8_28edaddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T00:32:52Z",
+      "side": 1,
+      "message": "This changes are non-trivial and require another review. But also maybe we\u0027ll just switch to Swarming for status info instead?",
+      "revId": "fcb01434c77fe7235d6b3c9aa51dd9a24f6483bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
