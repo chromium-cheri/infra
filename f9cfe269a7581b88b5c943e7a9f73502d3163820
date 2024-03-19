@@ -34,6 +34,23 @@
       "parentUuid": "edf4ad26_ef9a9991",
       "revId": "f9cfe269a7581b88b5c943e7a9f73502d3163820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87346299_0d042e5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-19T21:27:54Z",
+      "side": 1,
+      "message": "SGTM, though I\u0027d test it by build a shivas locally and try `internal-print-bot-info` for a scheduling unit.",
+      "revId": "f9cfe269a7581b88b5c943e7a9f73502d3163820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
