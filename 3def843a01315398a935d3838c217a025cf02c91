@@ -34,6 +34,24 @@
       "parentUuid": "f2ced065_f609d63a",
       "revId": "3def843a01315398a935d3838c217a025cf02c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ce1abe_0089264c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-19T22:36:16Z",
+      "side": 1,
+      "message": "Do we need to add these states? I don\u0027t think we ever expect these state would appear on any DUTs.",
+      "parentUuid": "a8195c4b_38768d4f",
+      "revId": "3def843a01315398a935d3838c217a025cf02c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
