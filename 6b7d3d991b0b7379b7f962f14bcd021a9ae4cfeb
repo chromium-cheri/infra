@@ -16,6 +16,24 @@
       "message": "This should really renamed to \"status\"",
       "revId": "6b7d3d991b0b7379b7f962f14bcd021a9ae4cfeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9072e9_fd79f4b4",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602d094f_94ed6125",
+      "revId": "6b7d3d991b0b7379b7f962f14bcd021a9ae4cfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
