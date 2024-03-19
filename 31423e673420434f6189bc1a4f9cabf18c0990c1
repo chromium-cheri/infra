@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de78f99b_ed85ab4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:53:45Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "c18e72ac_cfb2fb26",
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fee9c46_b15b4786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:53:45Z",
+      "side": 1,
+      "message": "I\u0027ve split this CL into https://crrev.com/c/5379024 (submitted) and https://crrev.com/c/5376710 (WIP)",
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e097c2b3_3a603cf2",
@@ -31,6 +66,30 @@
       "writtenOn": "2024-03-19T16:50:32Z",
       "side": 1,
       "message": "wonder as now we pass bucket for a few functions, maybe that is time to make it ref type before use as key. for key we still can use it struct but between function use it ref type.",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ef2f52_2af5ebb2",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:53:45Z",
+      "side": 1,
+      "message": "I did think that was weird. Fixed.",
+      "parentUuid": "e097c2b3_3a603cf2",
       "range": {
         "startLine": 29,
         "startChar": 36,
@@ -64,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f4c5a9_5138be89",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce7c565_730db237",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 2
+      },
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa80be0_7c3a0b34",
@@ -87,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7293e9a6_7b64ded3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:53:45Z",
+      "side": 1,
+      "message": "`ufspb.SchedulingUnit_DEFAULT` does not pick up any values from the primary lse. I\u0027ll add a comment.",
+      "parentUuid": "8aa80be0_7c3a0b34",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 48
+      },
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3047f5b9_72a8e34d",
@@ -100,6 +207,24 @@
       "writtenOn": "2024-03-19T16:50:32Z",
       "side": 1,
       "message": "please add details of how it used. for all maps and new functions.",
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff3b7d3_5f57ad45",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T19:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3047f5b9_72a8e34d",
       "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
