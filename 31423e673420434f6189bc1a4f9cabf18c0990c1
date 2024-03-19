@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18e72ac_cfb2fb26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-19T00:33:59Z",
+      "side": 1,
+      "message": "I need to split this CL based on whether we use Swarming or UFS resource_state field as the source of truth for DUT status.",
+      "revId": "31423e673420434f6189bc1a4f9cabf18c0990c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
