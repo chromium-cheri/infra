@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eccb9eb_044f4a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-03-19T22:12:58Z",
+      "side": 1,
+      "message": "with CL: https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/2667/overview\nw/o CL: https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/2665/overview\n\nSee properties log on step 1. Without CL, led_builder_is_bootstrapped and led_recipe_bundle are present, with CL they are absent.",
+      "revId": "fdafcbad912e435ce51cabf6d651e1640d375e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
