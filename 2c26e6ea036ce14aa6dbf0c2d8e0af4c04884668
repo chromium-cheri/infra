@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c1b0ac_9a989ac0",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-19T15:28:44Z",
+      "side": 1,
+      "message": "\u003e SA5000: assignment to nil map\n\nPlease fix.",
+      "parentUuid": "8ecdcb06_c0989bd3",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "2c26e6ea036ce14aa6dbf0c2d8e0af4c04884668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
