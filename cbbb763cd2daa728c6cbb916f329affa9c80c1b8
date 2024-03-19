@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c29f23_e89f2b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "All of the execs should be in `reimage_execs` and roughly arranged in order of call. Will add a separate CL to add a block comment explaining call order more throughly at the top of the file.",
+      "parentUuid": "2ee5572c_1e27ed99",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb67955e_0c8fe82a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-18T23:30:47Z",
       "side": 1,
       "message": "please add desctiption and details for fields.",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc381f6_b6307a47",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb67955e_0c8fe82a",
       "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "829d9dd5_e98e0427",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1abf552f_973f975a",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d3c652_e78b520d",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-03-18T23:30:47Z",
       "side": 1,
       "message": "please add more details to understand when we need it and what it does",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d605077_9003eba9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d3c652_e78b520d",
       "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb023164_eac9264f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "Rearranged and added comments to each function call to make it clearer. There are two steps here:\n1. Create new partitions\n2. Add labels to newly created partitions",
+      "parentUuid": "ffdda505_c74a4b0a",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb2e61ac_4bfa71ef",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
         "patchSetId": 12
@@ -111,6 +207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "635f5503_bab7165c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "Updated function comment, renamed, and added the following checks:\n1. Fail if no labels arg is provided\n2. Fail if more than one FS with the label are found.\n\nAlso added logging for the existing device.",
+      "parentUuid": "fb2e61ac_4bfa71ef",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60816c6d_46f35f19",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
         "patchSetId": 12
@@ -122,6 +236,30 @@
       "writtenOn": "2024-03-18T23:30:47Z",
       "side": 1,
       "message": "/btpeer_partitions_with_labels_exist/btpeer_has_partitions_with_labels",
+      "range": {
+        "startLine": 239,
+        "startChar": 17,
+        "endLine": 239,
+        "endChar": 52
+      },
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d45cda_275ef7d6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-19T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60816c6d_46f35f19",
       "range": {
         "startLine": 239,
         "startChar": 17,
