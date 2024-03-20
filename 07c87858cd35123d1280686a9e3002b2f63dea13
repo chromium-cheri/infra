@@ -16,6 +16,23 @@
       "message": "or should we just get rid of this?",
       "revId": "07c87858cd35123d1280686a9e3002b2f63dea13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e4e22a_c9647aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-20T06:08:26Z",
+      "side": 1,
+      "message": "Honestly we should probably drop this... this was working around brokeness in py2.7 - I doubt it\u0027s doing anything useful anymore.",
+      "revId": "07c87858cd35123d1280686a9e3002b2f63dea13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
