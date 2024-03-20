@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36029c7a_516ed365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-20T00:49:33Z",
+      "side": 1,
+      "message": "I realized that removing --enable-optimizations for cross compiles will cause it to stop using -fno-semantic-interposition, which may have performance implications.\n\nUnfortunately this is all rolled in together with the PGO conditionals in configure, which seems unfortunate.\n\nI will do this a different way by changing the make target for native vs cross builds.",
+      "revId": "829151537246e44c08b9a3a0a86510badd589ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
