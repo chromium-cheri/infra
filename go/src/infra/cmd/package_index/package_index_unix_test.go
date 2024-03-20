@@ -65,7 +65,7 @@ func TestPackageIndexUnix(t *testing.T) {
 			t.Fatal(err)
 		}
 		ip := newIndexPack(ctx, outputPath, rootDir, "src/out/Debug", compDbPath, gnPath, kzipPath,
-			"chromium-test", "linux")
+			"chromium-test", "linux", "")
 
 		// Read expected units and place into a map.
 		unitMap := make(map[unitKey]string)
@@ -134,7 +134,7 @@ func TestPackageIndexUnix(t *testing.T) {
 				go func() {
 					// Process clang files.
 					err := clangTargets.ProcessClangTargets(ip.ctx, ip.rootPath, ip.outDir, ip.corpus,
-						ip.buildConfig, ip.hashMaps, dataFileChannel, unitProtoChannel)
+						ip.buildConfig, "", ip.hashMaps, dataFileChannel, unitProtoChannel)
 					if err != nil {
 						t.Error(err)
 					}
