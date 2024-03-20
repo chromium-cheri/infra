@@ -33,6 +33,23 @@
       "message": "Honestly we should probably drop this... this was working around brokeness in py2.7 - I doubt it\u0027s doing anything useful anymore.",
       "revId": "07c87858cd35123d1280686a9e3002b2f63dea13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858eca32_cd2be736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-20T06:10:44Z",
+      "side": 1,
+      "message": "lgtm in case you want to land this, though",
+      "revId": "07c87858cd35123d1280686a9e3002b2f63dea13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
