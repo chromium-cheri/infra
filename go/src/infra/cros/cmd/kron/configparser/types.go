@@ -150,7 +150,6 @@ func (s *SuiteSchedulerConfigs) addConfigToDailyMap(config *suschpb.SchedulerCon
 
 	// Add to the direct access map.
 	s.configMap[TestPlanName(config.Name)] = config
-
 	return nil
 }
 
