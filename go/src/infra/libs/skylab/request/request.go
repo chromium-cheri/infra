@@ -13,6 +13,7 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 	structpb "github.com/golang/protobuf/ptypes/struct"
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
@@ -70,6 +71,8 @@ type Args struct {
 	TestRunnerRequest *skylab_test_runner.Request
 	// Describes the test to be run via CFT workflow.
 	CFTTestRunnerRequest *skylab_test_runner.CFTTestRequest
+	// Describes the dynamic workflow by which tests will be ran via CFT.
+	DynamicTestRunnerRequest *api.CrosTestRunnerDynamicRequest
 	// Experiments to pass on to test_runner builders.
 	Experiments []string
 	// The Gerrit Changes associated with the test_runner invocation.
@@ -110,6 +113,22 @@ func (a *Args) NewBBRequest(b *buildbucket_pb.BuilderID) (*buildbucket_pb.Schedu
 	}
 
 	if a.CFTIsEnabled {
+		if a.DynamicTestRunnerRequest != nil {
+			dynReq, err := protoToStructPB(a.DynamicTestRunnerRequest)
+			if err != nil {
+				return nil, errors.Annotate(err, "create bb request: dynamicTestRunnerRequestToStructPB").Err()
+			}
+			props.Fields["cros_test_runner_dynamic_request"] = dynReq
+			// Needed to signal trv2 path for recipes.
+			// This is due to recipes having trouble handling some of the Any
+			// protos within Trv2's dynamic request object.
+			// TODO(cdelagarza): Add deadline to trv2 dynamic request.
+			a.CFTTestRunnerRequest = &skylab_test_runner.CFTTestRequest{
+				RunViaTrv2:    true,
+				Deadline:      a.CFTTestRunnerRequest.Deadline,
+				ParentBuildId: a.CFTTestRunnerRequest.ParentBuildId,
+			}
+		}
 		cftReq, err := protoToStructPB(a.CFTTestRunnerRequest)
 		if err != nil {
 			return nil, errors.Annotate(err, "create bb request: cftRequestToStructPB").Err()
