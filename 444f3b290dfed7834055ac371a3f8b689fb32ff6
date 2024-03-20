@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7675fc3_3fb8ce03",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:53:36Z",
+      "side": 1,
+      "message": "if we do not use this plan somewhere then create configuration here in this cl to keep all test, json and configuration in the single cl\n\n(move it from crrev.com/c/5370389)",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d20849e_d1dc5e7c",
         "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
         "patchSetId": 8
@@ -54,6 +71,23 @@
         "endLine": 14,
         "endChar": 24
       },
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c7bb1b_55d65090",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:53:36Z",
+      "side": 1,
+      "message": "migration of the configuration in this LC will help to add logic for custom execs in place to avoid confusions.\n\nplease keep empty params as example or add fake value.",
       "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
