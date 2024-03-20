@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59537977_126035a4",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-20T06:34:15Z",
+      "side": 1,
+      "message": "Done. Refactored this one.",
+      "parentUuid": "3dca31c1_71e47cc0",
+      "revId": "5815461398172b7968219ed3bb4122db4f7abb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c109714_d4ee3eb8",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-20T01:30:39Z",
       "side": 1,
       "message": "curious is this file still used since tko is gone?",
+      "revId": "5815461398172b7968219ed3bb4122db4f7abb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bf68e9_0d23aede",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tko_direct_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-20T06:34:15Z",
+      "side": 1,
+      "message": "@azrahman@google.com Aziz, is the tko upload still being used nowadays?",
+      "parentUuid": "1c109714_d4ee3eb8",
       "revId": "5815461398172b7968219ed3bb4122db4f7abb6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
