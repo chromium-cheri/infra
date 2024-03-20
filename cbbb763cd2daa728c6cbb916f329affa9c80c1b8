@@ -190,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2637465f_d876b364",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T00:32:32Z",
+      "side": 1,
+      "message": "i like it.\n\nsmall nits (just idea): i think the call can be arange like below to reduce scope of variables\n```\nif disk, err :\u003d createDisk(..); err !\u003d nil {\n    throw err\nelse if err \u003d setLabel(disk, ...); err !\u003d nil {\n    throw err\n}\n```",
+      "parentUuid": "fb023164_eac9264f",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb2e61ac_4bfa71ef",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
         "patchSetId": 12
@@ -219,6 +243,24 @@
       "side": 1,
       "message": "Updated function comment, renamed, and added the following checks:\n1. Fail if no labels arg is provided\n2. Fail if more than one FS with the label are found.\n\nAlso added logging for the existing device.",
       "parentUuid": "fb2e61ac_4bfa71ef",
+      "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb62f69b_de8cb4a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T00:32:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "635f5503_bab7165c",
       "revId": "cbbb763cd2daa728c6cbb916f329affa9c80c1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
