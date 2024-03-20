@@ -201,6 +201,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 			},
 		}
 		wantTestResult := &artifactpb.TestResult{
+			Version: 1,
 			TestInvocation: &artifactpb.TestInvocation{
 				PrimaryExecutionInfo: &artifactpb.ExecutionInfo{
 					BuildInfo: &artifactpb.BuildInfo{

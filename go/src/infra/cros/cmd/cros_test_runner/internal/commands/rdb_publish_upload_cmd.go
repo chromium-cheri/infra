@@ -165,6 +165,9 @@ func constructTestResultFromStateKeeper(
 
 	resultProto := &artifactpb.TestResult{}
 
+	// Version info
+	resultProto.Version = 1
+
 	// Invocation level info
 	populateTestInvocationInfo(ctx, resultProto, sk)
 
