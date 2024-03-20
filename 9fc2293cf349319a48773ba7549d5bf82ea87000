@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bf2a44_9220119f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "why do we need empty line?",
+      "revId": "9fc2293cf349319a48773ba7549d5bf82ea87000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

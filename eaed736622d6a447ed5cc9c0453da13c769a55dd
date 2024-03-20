@@ -1,0 +1,449 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89f7b71_a4db84c6",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "nits: partition -\u003e `bootPartitionLabel`",
+      "range": {
+        "startLine": 23,
+        "startChar": 74,
+        "endLine": 23,
+        "endChar": 83
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33af5064_c444a7ba",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "that usually hang the connection for the time of the device boot. Maybe we need run the comment in background and then wait till device is available?\n\nnote: 1 minute is how long it will allowed to execute+wait and if something will go slow then connection will be disturbed and return with error.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c180d1_5d28e28e",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "`recoveryLabel` - \u003e `recoveryPartitionLabel`\n`bootLabel` - \u003e `bootPartitionLabel` \n\nto be consistent with other methods",
+      "range": {
+        "startLine": 61,
+        "startChar": 74,
+        "endLine": 61,
+        "endChar": 87
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a848a54e_93f6d931",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "just wonder do we need try to unmound in defer to avoid cases when it was mounted and try to mount again? \n\ni saw this issue in some cases, so we alwasy starting from unmount then mount and as\u003dlso defer for unmount",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7c3457_255c8560",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "q: that seem the same as in `TempBootIntoPartition` maybe extract as `RebootToTargetPartition` methods?",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edc01da_3f3a981d",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "nits: this function confused as i think it is better to keeep it inline if used in single place as it will be more clear in the place.\n\nthe function names confuses as it is like replace text of btpeer and not clear which one. maybe: move to linux package and then call it \u0027RemoteReplaceTextOfFileByRegex(ctx, run, remoteFilepath, target, replacement)\u0027",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e81b3a_64e28982",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "why do we unmount before flashing? is it not part of description and not clear why it was it mounted?\n\nif i understand right then it happening as part of `LoopImage`, wonder if the order is correct and we can unmount part of loopback?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316393d8_2e7f3f0a",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "`LoopImage` -\u003e `MountImageFileAsLoopBackPartition`",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2acc241_6b622902",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "do we need return list if device has several mount points? or fail if we can that case?",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da764773_4259e94b",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "please log when mounted point found and action skipped to mount it again.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67daf3d5_3136aa5d",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "please log this case to debug log.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf80a459_59be7b5c",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "probably good to use `--match-tag` to specify which value you try to get?\n\nalternative to use `... -o export |grep \u0027DEVNAME\u003d\u0027` to extract tag with value.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22c519d_4e609126",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "i think to replace you need use tag+value to avoid case to replace incorrect text in the file. for that comment for `getPartitionID` should help",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "682e56b7_a3047a54",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "please rename to explain what the image and specify that is a path.\n\nas i understand that is path where we plan to download the file, then `localOSImageStorePath`",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336878bd_6ca0284e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "please receive location path from args in case we want to change it.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acab100d_08ca0c91",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "nits: if possible extract args at the top of the function to be able to qucikly find them in the exec.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d7d4c8_d636e85d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "please receive location path from args in case we want to change it.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d3ed47_6b01380f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "i think many labels ars common over the execs of actions and probably good candidate for extraction as consts to avoid mistakes",
+      "range": {
+        "startLine": 284,
+        "startChar": 54,
+        "endLine": 284,
+        "endChar": 62
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f991ec_a28830f1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "i think it is not used more than once so it can be merged to function it called. with details of the scope.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11139543_070d9512",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "that is partition label, right? if so the `boot_partition_label`",
+      "range": {
+        "startLine": 372,
+        "startChar": 37,
+        "endLine": 372,
+        "endChar": 46
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c103c2f9_7c63adb6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "`setPermBootPartitionExec` -\u003e `setPermanentBootPartitionExec`",
+      "range": {
+        "startLine": 387,
+        "startChar": 5,
+        "endLine": 387,
+        "endChar": 29
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feeac88b_a25363f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "rename to `boot_partition_label`",
+      "range": {
+        "startLine": 389,
+        "startChar": 37,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af559cb2_1ac96dc2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:43:17Z",
+      "side": 1,
+      "message": "q: Are execs sorted in the execution order? can we do so?",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
