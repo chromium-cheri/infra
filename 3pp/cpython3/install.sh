@@ -104,7 +104,15 @@ else
   # during execution.
   #
   # Maybe look into this if we have time later.
-  EXTRA_CONFIGURE_ARGS="$EXTRA_CONFIGURE_ARGS --enable-optimizations"
+  # Also disable PGO when cross-compiling, since a profile can't be generated.
+  if [[ $_3PP_TOOL_PLATFORM == $_3PP_PLATFORM ]]; then
+    EXTRA_CONFIGURE_ARGS="$EXTRA_CONFIGURE_ARGS --enable-optimizations"
+  else
+    # We still want this flag, which is for some reason only used when
+    # PGO is enabled.
+    CFLAGS_NODIST="-fno-semantic-interposition"
+    LDFLAGS_NODIST="-fno-semantic-interposition"
+  fi
 
   # TODO(iannucci) This assumes we're building for linux under docker (which is
   # currently true).
@@ -132,7 +140,7 @@ else
   # We use LDFLAGS_NODIST instead of LDFLAGS so that distutils doesn't use this
   # for building extensions. It would break the build, as gnu_version_script.txt
   # isn't available when we build wheels. It's not necessary there anyway.
-  LDFLAGS_NODIST="${LDFLAGS}"
+  LDFLAGS_NODIST="${LDFLAGS_NODIST} ${LDFLAGS}"
   LDFLAGS_NODIST+=" -Wl,--version-script=$SCRIPT_DIR/gnu_version_script.txt"
 
   if [[ $_3PP_PLATFORM != $_3PP_TOOL_PLATFORM ]]; then
@@ -273,7 +281,8 @@ touch Modules/_blake2/blake2s_impl.c
 # at the end of the linker command for old gcc's (like 4.9, still used on e.g.
 # arm64 as of Nov 2019). This can likely go away when the dockcross base images
 # update to gcc-6 or later.
-make -j $(nproc) python BASEMODLIBS=$BASEMODLIBS GITTAG="${GITTAG}"
+make profile-clean-stamp  # Seems to not be parallel-safe
+make -j $(nproc) BASEMODLIBS=$BASEMODLIBS GITTAG="${GITTAG}"
 make install BASEMODLIBS=$BASEMODLIBS GITTAG="${GITTAG}"
 
 # Augment the Python installation.
