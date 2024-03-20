@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd3290b_347272ba",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-03-20T16:57:28Z",
+      "side": 1,
+      "message": "\u003e ST1003: func parameter compDbPath should be compDBPath\n\nDone.",
+      "parentUuid": "5b6577e3_c075ee67",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "5feb9d5ee22ba2124ba39ce55191adae35f53792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4039b79d_0382304b",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-03-20T16:57:28Z",
+      "side": 1,
+      "message": "\u003e ST1003: var compDbFlag should be compDBFlag\n\nDone.",
+      "parentUuid": "4b10d084_d4256a22",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "5feb9d5ee22ba2124ba39ce55191adae35f53792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
