@@ -56,6 +56,23 @@
       },
       "revId": "51bd970535c66895d994381af387dad9d2ad997f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db877ed5_4a1698f9",
+        "filename": "go/src/infra/unifiedfleet/app/util/su_utility.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T16:27:53Z",
+      "side": 1,
+      "message": "no action required: my first though was that you will put them to dutstate package as it has all logic related to states.",
+      "revId": "51bd970535c66895d994381af387dad9d2ad997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
