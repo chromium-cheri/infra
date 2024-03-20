@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136f4a6c_583e4b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:48:55Z",
+      "side": 1,
+      "message": "i will trust the sequence as i do not know it well, please merge after manual testing it.\n\nLGTM \u0026 comments\n\nif we do not need collect overal metrics please add skip collect metrics for all actions.",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d20849e_d1dc5e7c",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:48:55Z",
+      "side": 1,
+      "message": "please add description when and why we use the configuration.\n\nplease include it for regular testing to https://crsrc.org/i/go/src/infra/cros/recovery/recovery_configs_unix_test.go;l\u003d25 and https://crsrc.org/i/go/src/infra/cros/recovery/recovery_test.go;l\u003d25",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69458a6c_82200f2b",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-20T01:48:55Z",
+      "side": 1,
+      "message": "nits: not needs as that is recovery tool and we nee ssh by default.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
