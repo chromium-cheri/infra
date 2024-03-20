@@ -16,6 +16,30 @@
       "message": "Kythe indexing hit some failures to recognize our CPU, which I believe is caused by attempting to cross-compile without specifying the target arch. It looks like Browser is hard-coding the target arch for `mac`; let\u0027s extend that to enable custom target architectures specified by the caller.",
       "revId": "a57b14add31adc14a78789240580cc5477e373f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917c1eea_cafe3d8b",
+        "filename": "go/src/infra/cmd/package_index/compdb_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-03-20T16:24:39Z",
+      "side": 1,
+      "message": "\u003e SA1019: ptypes.MarshalAny is deprecated: Call the anypb.New function instead. \n\nDone.",
+      "parentUuid": "5ea510af_4cb3c7b2",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "a57b14add31adc14a78789240580cc5477e373f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
