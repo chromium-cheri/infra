@@ -33,6 +33,24 @@
       "message": "These weights seem largely arbitrary. I\u0027m pulling this from the internals for `shivas internal-print-bot-info`\n\nhttps://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go\n\n@xianuowang@chromium.org Do you have any thoughts on how to approach this? I\u0027ve started another CL chain to move the `su_utility.go` from shivas to UFS: https://crrev.com/c/5376713",
       "revId": "cef3a4c6046a5229621c598dce56070e44bbda64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8438be9_a86c7449",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-20T15:05:22Z",
+      "side": 1,
+      "message": "Resolved by https://crrev.com/c/5376713. We will not be adding the additional states as per comments in https://crrev.com/c/5376714.",
+      "parentUuid": "191edc4b_8542fb73",
+      "revId": "cef3a4c6046a5229621c598dce56070e44bbda64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
