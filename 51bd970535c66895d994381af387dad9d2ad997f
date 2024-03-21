@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "561e0919_99f071da",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-21T20:59:12Z",
+      "side": 1,
+      "message": "I\u0027ll remove it.",
+      "parentUuid": "e6b8e9cf_4ab67f69",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "51bd970535c66895d994381af387dad9d2ad997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db877ed5_4a1698f9",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-03-20T16:27:53Z",
       "side": 1,
       "message": "no action required: my first though was that you will put them to dutstate package as it has all logic related to states.",
+      "revId": "51bd970535c66895d994381af387dad9d2ad997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e050c9_33220570",
+        "filename": "go/src/infra/unifiedfleet/app/util/su_utility.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-03-21T20:59:12Z",
+      "side": 1,
+      "message": "That\u0027s a good suggestion. I\u0027ll move it in a separate CL.",
+      "parentUuid": "db877ed5_4a1698f9",
       "revId": "51bd970535c66895d994381af387dad9d2ad997f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
