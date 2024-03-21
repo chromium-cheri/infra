@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e6a1cd_49c4892a",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/inventory/ufs/fetcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-21T22:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed50e1b8_9b15fea3",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "4fb00f36df628f2da40d812dd5e7e483c787eaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "183997e4_7810b8c4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818710f3_8544aec2",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/inventory/ufs/fetcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-21T22:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183997e4_7810b8c4",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "4fb00f36df628f2da40d812dd5e7e483c787eaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf055ee_09e95408",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-21T22:47:11Z",
       "side": 1,
       "message": "Move this above the comment?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "4fb00f36df628f2da40d812dd5e7e483c787eaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f622ff5_2847207c",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-21T22:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf055ee_09e95408",
       "range": {
         "startLine": 36,
         "startChar": 0,
