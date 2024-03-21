@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faeaa1bf_4781517a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-21T00:40:41Z",
+      "side": 1,
+      "message": "The reason this is being done is so that we can dedupe builds based on the deterministic hash it would produce. This will be required for the PSQL DB and will be advantageous during analytics in in plx.",
+      "revId": "5d323f2b4d4440881c1ae935facad751c14884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
