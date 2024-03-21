@@ -33,6 +33,24 @@
       "message": "LGTM, curios to know why is hash being used instead of UUID",
       "revId": "5d323f2b4d4440881c1ae935facad751c14884ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597d014e_df6b38dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-21T19:30:20Z",
+      "side": 1,
+      "message": "UUIDs by nature are always unique. But with with builds we are just tagging an image from release and storing it rather than creating an item. So to dedupe incase of publishing failure I switched the builds \"uuid\" to a hash so that we cannot add the same build twice to the PostgreSQL db (the \"uuid\" is the primary key) and we can also check for dupes in plx easily.",
+      "parentUuid": "17e64d24_e8755ae4",
+      "revId": "5d323f2b4d4440881c1ae935facad751c14884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
