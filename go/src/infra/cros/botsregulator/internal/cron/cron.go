@@ -11,29 +11,31 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cros/botsregulator/internal/regulator"
-	"infra/cros/botsregulator/internal/util"
 )
 
 // Regulate is BotsRegulator main flow.
 // It fetches available DUTs from UFS based on specific filters
 // and sends out the result to a predefined Bots Provider Interface.
 func Regulate(ctx context.Context, opts *regulator.RegulatorOptions) error {
-	r := regulator.NewRegulator(opts)
+	r, err := regulator.NewRegulator(ctx, opts)
+	if err != nil {
+		return err
+	}
 	lses, err := r.FetchDUTsByHive(ctx)
 	if err != nil {
 		return err
 	}
 	logging.Infof(ctx, "lses: %v\n", lses)
 
-	hns, err := util.CutHostnames(lses)
-	if err != nil {
-		return err
-	}
-	logging.Infof(ctx, "hostnames: %v\n", hns)
+	// hns, err := util.CutHostnames(lses)
+	// if err != nil {
+	// 	return err
+	// }
+	// logging.Infof(ctx, "hostnames: %v\n", hns)
 
-	err = r.UpdateConfig(ctx, hns)
-	if err != nil {
-		return err
-	}
+	// err = r.UpdateConfig(ctx, hns)
+	// if err != nil {
+	// 	return err
+	// }
 	return nil
 }
