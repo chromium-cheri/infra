@@ -33,8 +33,9 @@ func ToIndicatorType(x string) (fleetcostpb.IndicatorType, error) {
 // line (none of the stuff in math/big is an exact match) and partially to
 // exhort my future self or other readers to replace this function with something
 // better.
+const billion = 1000 * 1000 * 1000
+
 func ToUSD(x string) (*money.Money, error) {
-	const billion = 1000 * 1000 * 1000
 	var val float64
 	if _, err := fmt.Sscanf(x, "%f", &val); err != nil {
 		return nil, fmt.Errorf("invalid number %q", x)
@@ -48,6 +49,10 @@ func ToUSD(x string) (*money.Money, error) {
 		Units:        units,
 		Nanos:        nanos,
 	}, nil
+}
+
+func MoneyToFloat(v *money.Money) float64 {
+	return float64(v.GetUnits()) + float64(v.GetNanos())/billion
 }
 
 // ToCostCadence converts a string to a cost cadence.
