@@ -116,6 +116,7 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 		TargetRequirements: targs,
 		Pool:               cmd.CtpReq.GetPool(),
 		ExecutionMetadata:  executionMetadata(cmd.CtpReq),
+		DynamicUpdates:     []*api.UserDefinedDynamicUpdate{},
 	}
 
 	suitemd.SchedulerInfo = generateSchedulerInfo(cmd.CtpReq)
