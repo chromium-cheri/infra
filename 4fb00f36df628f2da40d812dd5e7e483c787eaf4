@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed50e1b8_9b15fea3",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/inventory/ufs/fetcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-21T22:47:11Z",
+      "side": 1,
+      "message": "Add doc to the exported function?\n```suggestion\n// GetLabstationDutMapping gets a mapping of labstation to DUTs in chromeos namespace.\nfunc GetLabstationDutMapping(ctx context.Context, ic ufsAPI.FleetClient, labs []string) (map[string][]string, error) {\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "4fb00f36df628f2da40d812dd5e7e483c787eaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183997e4_7810b8c4",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/inventory/ufs/fetcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-21T22:47:11Z",
+      "side": 1,
+      "message": "listMachineLSEs?\n```suggestion\n// listMachineLSEs calls the list MachineLSE in UFS to get a list of MachineLSEs\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "4fb00f36df628f2da40d812dd5e7e483c787eaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf055ee_09e95408",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-03-21T22:47:11Z",
+      "side": 1,
+      "message": "Move this above the comment?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "4fb00f36df628f2da40d812dd5e7e483c787eaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
