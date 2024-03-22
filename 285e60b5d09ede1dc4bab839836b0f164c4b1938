@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e6531e_30d6f8df",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-22T19:20:25Z",
+      "side": 1,
+      "message": "please pass it to `btpeerProvisionPlan` and create args in place to avoid extra adjustment by key here as it increase maintanance and possibility of mistake, as we do not have json to check how everything is changeing.",
+      "range": {
+        "startLine": 25,
+        "startChar": 57,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "285e60b5d09ede1dc4bab839836b0f164c4b1938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

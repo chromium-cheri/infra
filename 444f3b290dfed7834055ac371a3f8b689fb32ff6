@@ -168,6 +168,24 @@
       "parentUuid": "58c7bb1b_55d65090",
       "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41de982_22f4f543",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-22T19:20:25Z",
+      "side": 1,
+      "message": "the ask was to receive param to btpeerProvisionPlan and then apply it here",
+      "parentUuid": "8b4b4ab3_0363d78b",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
