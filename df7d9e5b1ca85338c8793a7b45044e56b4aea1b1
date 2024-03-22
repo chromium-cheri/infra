@@ -33,6 +33,24 @@
       "message": "Update the type annotation for the return value?  (seems like we must not be enforcing these)",
       "revId": "df7d9e5b1ca85338c8793a7b45044e56b4aea1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29d4cc4_20599c11",
+        "filename": "3pp/intel_arc_and_xe_drivers/pull_current_intel_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-03-22T00:26:37Z",
+      "side": 1,
+      "message": "Done.\n\nMost Chromium-adjacent code doesn\u0027t have type hinting enforced. I enabled it on a couple directories that I own in chromium/src, but AFAIK those are the only places.",
+      "parentUuid": "40d98868_435b139c",
+      "revId": "df7d9e5b1ca85338c8793a7b45044e56b4aea1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
