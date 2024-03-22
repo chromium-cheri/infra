@@ -33,6 +33,23 @@
       "message": "Hm... I was hoping that build.Step could be used without wrapping. Maybe we should extend build.Step with like... GetOrAddLog or something to that effect?",
       "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c82ca3_e3e1973c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-22T17:56:56Z",
+      "side": 1,
+      "message": "the behavior it has today is the safer one, I think - if you have two portions of the program each of which wants a log named \u0027stuff\u0027, the behavior gives those two areas their own logs.\n\nNote that the luci logging library is already hooked up to a log called \"log\" automatically on the context returned when making a new Step in a build context. If you are just looking for simple logging, then I would recommend that.",
+      "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
