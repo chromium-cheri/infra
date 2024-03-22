@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3ecd18_4d3f3618",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision_btpeer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c433c628_083ad48d",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "f2ce95045c5666b7c8a2ec105fb86a5d7174746a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "948fc151_94d8d96c",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-03-20T02:00:44Z",
       "side": 1,
       "message": "please move to previous cl to add it all in single cl",
+      "revId": "f2ce95045c5666b7c8a2ec105fb86a5d7174746a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da3802c_6fbb2263",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "948fc151_94d8d96c",
       "revId": "f2ce95045c5666b7c8a2ec105fb86a5d7174746a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
