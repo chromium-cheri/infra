@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f39d96d_d69d188f",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7675fc3_3fb8ce03",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d20849e_d1dc5e7c",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-03-20T01:48:55Z",
       "side": 1,
       "message": "please add description when and why we use the configuration.\n\nplease include it for regular testing to https://crsrc.org/i/go/src/infra/cros/recovery/recovery_configs_unix_test.go;l\u003d25 and https://crsrc.org/i/go/src/infra/cros/recovery/recovery_test.go;l\u003d25",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8f2241_616d611f",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d20849e_d1dc5e7c",
       "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6173e3e_6e1670d6",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69458a6c_82200f2b",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c7bb1b_55d65090",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-03-20T01:53:36Z",
       "side": 1,
       "message": "migration of the configuration in this LC will help to add logic for custom execs in place to avoid confusions.\n\nplease keep empty params as example or add fake value.",
+      "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4b4ab3_0363d78b",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c7bb1b_55d65090",
       "revId": "444f3b290dfed7834055ac371a3f8b689fb32ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
