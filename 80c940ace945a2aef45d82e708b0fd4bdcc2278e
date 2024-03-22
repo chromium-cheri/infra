@@ -16,6 +16,23 @@
       "message": "I wonder if this is intentional or not ... @iannucci@chromium.org ?",
       "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb3d187_41cd71c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-22T17:55:10Z",
+      "side": 1,
+      "message": "Hm... I was hoping that build.Step could be used without wrapping. Maybe we should extend build.Step with like... GetOrAddLog or something to that effect?",
+      "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
