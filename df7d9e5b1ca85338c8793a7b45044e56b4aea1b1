@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "df7d9e5b1ca85338c8793a7b45044e56b4aea1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d98868_435b139c",
+        "filename": "3pp/intel_arc_and_xe_drivers/pull_current_intel_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-22T00:18:16Z",
+      "side": 1,
+      "message": "Update the type annotation for the return value?  (seems like we must not be enforcing these)",
+      "revId": "df7d9e5b1ca85338c8793a7b45044e56b4aea1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
