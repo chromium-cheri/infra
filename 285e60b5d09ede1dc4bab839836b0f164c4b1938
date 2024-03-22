@@ -22,6 +22,30 @@
       },
       "revId": "285e60b5d09ede1dc4bab839836b0f164c4b1938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a602790c_f044803d",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T20:47:43Z",
+      "side": 1,
+      "message": "OK, added it as an argument to `btpeerProvisionPlan`",
+      "parentUuid": "19e6531e_30d6f8df",
+      "range": {
+        "startLine": 25,
+        "startChar": 57,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "285e60b5d09ede1dc4bab839836b0f164c4b1938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
