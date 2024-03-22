@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5260b297_3a5ffe65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-22T19:16:18Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "1f720f8267611888b58a8c83c57ee6eaa0281b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67831c3f_57e32044",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision_btpeer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-22T19:16:18Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "6592d603_bac31d37",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "1f720f8267611888b58a8c83c57ee6eaa0281b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342427b8_c8a9f3dc",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision_btpeer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-03-22T19:16:18Z",
+      "side": 1,
+      "message": "nits: `fmt.Fprintf(app.GetOut(), \"%s\", plan)`",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "1f720f8267611888b58a8c83c57ee6eaa0281b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
