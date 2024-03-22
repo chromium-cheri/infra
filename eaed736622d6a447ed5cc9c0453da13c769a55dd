@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "992dc744_a3b17459",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89f7b71_a4db84c6",
+      "range": {
+        "startLine": 23,
+        "startChar": 74,
+        "endLine": 23,
+        "endChar": 83
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33af5064_c444a7ba",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "that usually hang the connection for the time of the device boot. Maybe we need run the comment in background and then wait till device is available?\n\nnote: 1 minute is how long it will allowed to execute+wait and if something will go slow then connection will be disturbed and return with error.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "947566d4_84cce7ce",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Here we add `\u0026` at the end of the command so it runs in the background to avoid the connection hanging. Did lower the timeout to 15 seconds though since it should return immediately.",
+      "parentUuid": "33af5064_c444a7ba",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035ec0e2_f1606c25",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c180d1_5d28e28e",
+      "range": {
+        "startLine": 61,
+        "startChar": 74,
+        "endLine": 61,
+        "endChar": 87
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a848a54e_93f6d931",
@@ -77,6 +143,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "just wonder do we need try to unmound in defer to avoid cases when it was mounted and try to mount again? \n\ni saw this issue in some cases, so we alwasy starting from unmount then mount and as\u003dlso defer for unmount",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d37a4e_f02ebf23",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Probably can\u0027t defer since the partition may not be mounted after rebooting, but added unmount shortly after.",
+      "parentUuid": "a848a54e_93f6d931",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8426a272_39acfbe9",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "It\u0027s a little bit different since TempBootIntoPartition passes an additional argument to reboot. Extracted the second part though into `waitForBootPartition`",
+      "parentUuid": "4d7c3457_255c8560",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1edc01da_3f3a981d",
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0ed543_7388a703",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done, inlined this into ReplacePartID.",
+      "parentUuid": "1edc01da_3f3a981d",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e81b3a_64e28982",
@@ -134,6 +260,30 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "why do we unmount before flashing? is it not part of description and not clear why it was it mounted?\n\nif i understand right then it happening as part of `LoopImage`, wonder if the order is correct and we can unmount part of loopback?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1389bb4a_a93b53fb",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Added a comment, this is just to ensure that the output device is unmounted before we attempt to flash it since the OS might mount it automatically.\n\n\\\n`LoopImage` doesn\u0027t really mount the device in the traditional sense, it loads the image as if it was a device so we can flash/interact with the individual partitions so `/tmp/raspi.img` would be loaded as `/dev/loop0` with partitions `/dev/loop0p1, /dev/loop0p2`",
+      "parentUuid": "91e81b3a_64e28982",
       "range": {
         "startLine": 33,
         "startChar": 1,
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd347eb_acb07281",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Changed to `LoadImageAsLoopbackDevice`",
+      "parentUuid": "316393d8_2e7f3f0a",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2acc241_6b622902",
@@ -180,6 +354,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "do we need return list if device has several mount points? or fail if we can that case?",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e623e452_1cce0b7f",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Updated to return all mount points.",
+      "parentUuid": "a2acc241_6b622902",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +393,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac1ebf0_710b5012",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da764773_4259e94b",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67daf3d5_3136aa5d",
@@ -214,6 +424,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "please log this case to debug log.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e1841d_17ce8527",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67daf3d5_3136aa5d",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e188217_c4134fb6",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "`-s` is equivalent to `--match-tag`:\n\n\n` -s, --match-tag \u003ctag\u003e      show specified tag(s) (default show all tags)`",
+      "parentUuid": "bf80a459_59be7b5c",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b22c519d_4e609126",
@@ -248,6 +494,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "i think to replace you need use tag+value to avoid case to replace incorrect text in the file. for that comment for `getPartitionID` should help",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b5dd82_4c18cafd",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/partition_helper.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "ditto, the `-s` option is equivalent to `--match-tag` so we should only ever return the \"PARTUUID\". Added an additional check to ensure return value is not empty.",
+      "parentUuid": "b22c519d_4e609126",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +533,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7963f3_89d8a775",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682e56b7_a3047a54",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "336878bd_6ca0284e",
@@ -282,6 +564,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "please receive location path from args in case we want to change it.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898c5c1d_2d01622f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336878bd_6ca0284e",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -303,6 +603,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeff839_41f7efed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acab100d_08ca0c91",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2d7d4c8_d636e85d",
@@ -316,6 +634,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "please receive location path from args in case we want to change it.",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "202380c6_604480f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d7d4c8_d636e85d",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -343,6 +679,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e368471_03947fe0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "SG, moved to a constant.",
+      "parentUuid": "c4d3ed47_6b01380f",
+      "range": {
+        "startLine": 284,
+        "startChar": 54,
+        "endLine": 284,
+        "endChar": 62
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f991ec_a28830f1",
@@ -360,6 +720,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d08e11_9592f199",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f991ec_a28830f1",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11139543_070d9512",
@@ -373,6 +751,30 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "that is partition label, right? if so the `boot_partition_label`",
+      "range": {
+        "startLine": 372,
+        "startChar": 37,
+        "endLine": 372,
+        "endChar": 46
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee5ad04_c21bd6fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11139543_070d9512",
       "range": {
         "startLine": 372,
         "startChar": 37,
@@ -406,6 +808,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ecd116_0f36a5c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c103c2f9_7c63adb6",
+      "range": {
+        "startLine": 387,
+        "startChar": 5,
+        "endLine": 387,
+        "endChar": 29
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feeac88b_a25363f8",
@@ -429,6 +855,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa24314_18dc7e3a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feeac88b_a25363f8",
+      "range": {
+        "startLine": 389,
+        "startChar": 37,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af559cb2_1ac96dc2",
@@ -442,6 +892,24 @@
       "writtenOn": "2024-03-20T01:43:17Z",
       "side": 1,
       "message": "q: Are execs sorted in the execution order? can we do so?",
+      "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83583b7c_85471671",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-22T18:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af559cb2_1ac96dc2",
       "revId": "eaed736622d6a447ed5cc9c0453da13c769a55dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
