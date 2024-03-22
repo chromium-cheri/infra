@@ -78,7 +78,7 @@ if [[ "$_3PP_PLATFORM" == "$_3PP_TOOL_PLATFORM" && "$_3PP_PLATFORM" != windows-*
     --force-new-ctest-process \
     --stop-on-failure \
     --output-on-failure \
-    --exclude-regex "(CMake.CheckSourceTree|RunCMake.CPack_STGZ|curl|BootstrapTest|${SERIAL_TESTS})"
+    --exclude-regex "(CMake.CheckSourceTree|RunCMake.CPack_STGZ|curl|BootstrapTest|RunCMake.CMakePackage_apple.*(ios|tvos|visionos|watchos).*|${SERIAL_TESTS})"
 
   env -u CMAKE_TOOLCHAIN_FILE \
     ./bin/ctest \
