@@ -16,6 +16,23 @@
       "message": "https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/c9ac728246dfccaf4cf6a459e606182748c11a05092dbcc388d77676b3cd2273/+/build.proto?server\u003dchromeos-swarming.appspot.com",
       "revId": "20de14513225f72d2f11b145a6c1d780bc63bca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2b1e84_b15d921a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-03-22T18:33:02Z",
+      "side": 1,
+      "message": "LGTM since it\u0027s a simple change but I have no context in this area so I will let Aziz give the approval vote.",
+      "revId": "20de14513225f72d2f11b145a6c1d780bc63bca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
