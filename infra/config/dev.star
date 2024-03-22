@@ -321,7 +321,7 @@ adhoc_builder(
     },
     schedule = "with 10m interval",
     experiments = {
-        "luci.buildbucket.backend_alt": 50,
+        "luci.buildbucket.backend_alt": 0,
     },
 )
 
