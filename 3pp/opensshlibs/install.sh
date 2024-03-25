@@ -10,13 +10,38 @@ set -o pipefail
 PREFIX="$1"
 DEPS_PREFIX="$2"
 
-./configure \
-  --with-ssl-dir="${DEPS_PREFIX}" \
-  --prefix="${PREFIX}" \
-  --host="${CROSS_TRIPLE}" \
-  || cat config.log
+ls -l "${DEPS_PREFIX}"
+ls -l "${DEPS_PREFIX}/bin"
+ls -l "${DEPS_PREFIX}/include"
+ls -l "${DEPS_PREFIX}/lib"
 
-make libssh.a openbsd-compat/libopenbsd-compat.a
+_CONFIG_ARGS=(
+  "--with-ssl-dir=${DEPS_PREFIX}"
+  "--prefix=${PREFIX}"
+)
+
+if [[ -n "${CROSS_TRIPLE}" ]]; then
+  _CONFIG_ARGS=( "${_CONFIG_ARGS[@]}" "--host=${CROSS_TRIPLE}" )
+fi
+
+_MAKE_ARGS=(
+  "libssh.a"
+  "openbsd-compat/libopenbsd-compat.a"
+)
+
+case "${_3PP_PLATFORM}" in
+  mac-*)
+    _MAKE_ARGS=( "-j" "$(sysctl -n hw.logicalcpu)" "${_MAKE_ARGS[@]}" )
+    ;;
+  linux-*)
+    _CONFIG_ARGS=( "--without-zlib" "${_CONFIG_ARGS[@]}" "LIBS=-lpthread" )
+    _MAKE_ARGS=( "-j" "$(nproc)" "${_MAKE_ARGS[@]}" )
+    ;;
+esac
+
+./configure "${_CONFIG_ARGS[@]}" || cat config.log
+
+make "${_MAKE_ARGS[@]}"
 
 # OpenSSH does not export *.a and *.h files with a make install. So we have to
 # copy them instead.
