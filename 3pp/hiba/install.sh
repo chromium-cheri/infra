@@ -10,17 +10,42 @@ set -o pipefail
 PREFIX="$1"
 DEPS_PREFIX="$2"
 
+ls -l "${DEPS_PREFIX}"
+ls -l "${DEPS_PREFIX}/bin"
+ls -l "${DEPS_PREFIX}/include"
+ls -l "${DEPS_PREFIX}/lib"
+
+_CONFIG_ARGS=(
+  "--disable-shared"
+  "--with-opensshdir=${DEPS_PREFIX}/include/openssh"
+  "--with-openssldir=${DEPS_PREFIX}"
+  "--prefix=${PREFIX}"
+)
+
+if [[ -n "${CROSS_TRIPLE}" ]]; then
+  _CONFIG_ARGS=( "${_CONFIG_ARGS[@]}" "--host=${CROSS_TRIPLE}" )
+fi
+
+_MAKE_ARGS=( install )
+
+case "${_3PP_PLATFORM}" in
+  mac-*)
+    _CONFIG_ARGS=(
+      "${_CONFIG_ARGS[@]}"
+      "CFLAGS=-Wno-unused-command-line-argument"
+    )
+    _MAKE_ARGS=( "-j" "$(sysctl -n hw.logicalcpu)" "${_MAKE_ARGS[@]}" )
+    export LIBRARY_PATH="${DEPS_PREFIX}/lib"
+    ;;
+  linux-*)
+    _MAKE_ARGS=( "-j" "$(nproc)" "${_MAKE_ARGS[@]}" )
+    export LIBRARY_PATH="${DEPS_PREFIX}/lib"
+    export LD_LIBRARY_PATH="${DEPS_PREFIX}/lib"
+    ;;
+esac
+
 ./autogen.sh
 
-export LIBRARY_PATH="${DEPS_PREFIX}/lib"
+./configure "${_CONFIG_ARGS[@]}" || cat config.log
 
-./configure \
-  --disable-shared \
-  --with-opensshdir="${DEPS_PREFIX}/include/openssh" \
-  --with-openssldir="${DEPS_PREFIX}" \
-  --prefix="${PREFIX}" \
-  --host="${CROSS_TRIPLE}" \
-  CFLAGS="-Wno-unused-command-line-argument" \
-  || cat config.log
-
-make install
+make "${_MAKE_ARGS[@]}"
