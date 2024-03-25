@@ -16,6 +16,46 @@
       "message": "Hi Garry,\n\nThis CL, adds the chameleon_connection_types proto on skylab\u0027s device.proto file. The other changes are because of version change of protobuf.\n\nBest,\nEugene.",
       "revId": "efb1041f89389d7d8304a5dbee446d73b7ed834c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd5214b_3c72baf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-25T23:43:21Z",
+      "side": 1,
+      "message": "SGTM % a typo fix.",
+      "revId": "efb1041f89389d7d8304a5dbee446d73b7ed834c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e744b1e2_b8de6f23",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-25T23:43:21Z",
+      "side": 1,
+      "message": "Remove unexpected space.",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 2
+      },
+      "revId": "efb1041f89389d7d8304a5dbee446d73b7ed834c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
