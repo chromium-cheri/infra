@@ -10,6 +10,16 @@ set -o pipefail
 PREFIX="$1"
 DEPS_PREFIX="$2"
 
+PROCS=""
+case "${_3PP_PLATFORM}" in
+  mac-*)
+    PROCS="-j $(sysctl -n hw.logicalcpu)"
+    ;;
+  linux-*)
+    PROCS="-j $(nproc)"
+    ;;
+esac
+
 ./autogen.sh
 
 export LIBRARY_PATH="${DEPS_PREFIX}/lib"
@@ -23,4 +33,4 @@ export LIBRARY_PATH="${DEPS_PREFIX}/lib"
   CFLAGS="-Wno-unused-command-line-argument" \
   || cat config.log
 
-make install
+make ${PROCS} install
