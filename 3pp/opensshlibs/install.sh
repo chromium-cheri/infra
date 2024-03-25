@@ -10,13 +10,23 @@ set -o pipefail
 PREFIX="$1"
 DEPS_PREFIX="$2"
 
+PROCS=""
+case "${_3PP_PLATFORM}" in
+  mac-*)
+    PROCS="-j $(sysctl -n hw.logicalcpu)"
+    ;;
+  linux-*)
+    PROCS="-j $(nproc)"
+    ;;
+esac
+
 ./configure \
   --with-ssl-dir="${DEPS_PREFIX}" \
   --prefix="${PREFIX}" \
   --host="${CROSS_TRIPLE}" \
   || cat config.log
 
-make libssh.a openbsd-compat/libopenbsd-compat.a
+make ${PROCS} libssh.a openbsd-compat/libopenbsd-compat.a
 
 # OpenSSH does not export *.a and *.h files with a make install. So we have to
 # copy them instead.
