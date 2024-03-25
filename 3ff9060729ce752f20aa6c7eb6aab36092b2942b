@@ -16,6 +16,23 @@
       "message": "Hi Garry,\n\nThis CL adds the translation from Skylab to swarming and autotest,\n\nBest,\nEugene.",
       "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f8c156_d7b75110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-25T23:51:39Z",
+      "side": 1,
+      "message": "Hi Eugene, the autotest converter is under freeze as it\u0027s in the process been deprecated. With CTPv2, the new label added should works right away without having to add into autotest converter. +azrahman@ +dbeckett@ for VIS from CTPV2 side.",
+      "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
