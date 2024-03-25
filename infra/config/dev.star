@@ -820,11 +820,7 @@ luci.builder(
     name = "fake-on-lite",
     bucket = "ci",
     # Technically this executable should have no effect
-    executable = luci.recipe(
-        name = "placeholder",
-        cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
-    ),
+    executable = luci.executable(name = "unused", cipd_package = "unused"),
     properties = {
         "status": "SUCCESS",
         "steps": [
