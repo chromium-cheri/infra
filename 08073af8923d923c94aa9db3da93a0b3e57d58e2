@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6eb2ea1_970d6539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-03-25T11:32:42Z",
+      "side": 1,
+      "message": "Hi Garry,\n\nI am not sure if this CL is needed, but it adds some default value(empty array) on chameleon_type and chameleon_connection_types.\n\nBest,\nEugene.",
+      "revId": "08073af8923d923c94aa9db3da93a0b3e57d58e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
