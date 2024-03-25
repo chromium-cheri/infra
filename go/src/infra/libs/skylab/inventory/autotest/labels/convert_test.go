@@ -77,8 +77,9 @@ peripherals: {
   mimo: true
   huddly: true
   conductive: true
-  chameleon_type: 2
-  chameleon_type: 5
+  chameleon_type: 9
+  chameleon_connection_types: 3
+  chameleon_connection_types: 4
   chameleon: true
   chameleon_state: 1
   audiobox_jackplugger_state: 1
@@ -220,8 +221,9 @@ var fullLabels = []string{
 	"cellular_modem_state:NEED_REPLACEMENT",
 	"cellular_variant:somecellularvariant",
 	"chameleon",
-	"chameleon:dp",
-	"chameleon:hdmi",
+	"chameleon:v2",
+	"chameleon_connection:dp",
+	"chameleon_connection:hdmi",
 	"chameleon_state:WORKING",
 	"chaos_dut",
 	"chaos_nightly",
@@ -710,8 +712,9 @@ peripherals: {
   mimo: true
   huddly: true
   conductive: true
-  chameleon_type: 2
-  chameleon_type: 5
+  chameleon_type: 9
+  chameleon_connection_types: 3
+  chameleon_connection_types: 4
   chameleon: true
   chameleon_state: 1
   audiobox_jackplugger_state: 1
@@ -851,8 +854,9 @@ var fullLabelsSpecial = []string{
 	"cellular_modem_state:NEED_REPLACEMENT",
 	"cellular_variant:somecellularvariant",
 	"chameleon",
-	"chameleon:dp",
-	"chameleon:hdmi",
+	"chameleon:v2",
+	"chameleon_connection:dp",
+	"chameleon_connection:hdmi",
 	"chameleon_state:WORKING",
 	"audiobox_jackplugger_state:WORKING",
 	"trrs_type:CTIA",

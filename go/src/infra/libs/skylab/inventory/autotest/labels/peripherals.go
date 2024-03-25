@@ -84,6 +84,13 @@ func otherPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 		lv := "chameleon:" + strings.ToLower(v.String()[plen:])
 		labels = append(labels, lv)
 	}
+
+	for _, v := range p.GetChameleonConnectionTypes() {
+		const plen = len("CHAMELEON_CONNECTION_TYPE_")
+		lv := "chameleon_connection:" + strings.ToLower(v.String()[plen:])
+		labels = append(labels, lv)
+	}
+
 	if invSState := p.GetServoState(); invSState != inventory.PeripheralState_UNKNOWN {
 		if labSState, ok := lab.PeripheralState_name[int32(invSState)]; ok {
 			lv := "servo_state:" + labSState
@@ -291,6 +298,14 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 			type t = inventory.Peripherals_ChameleonType
 			vals := inventory.Peripherals_ChameleonType_value
 			p.ChameleonType = append(p.ChameleonType, t(vals[vn]))
+		case "chameleon_connection":
+			if v == "" {
+				continue
+			}
+			vn := "CHAMELEON_CONNECTION_TYPE_" + strings.ToUpper(v)
+			type t = inventory.Peripherals_ChameleonConnectionType
+			vals := inventory.Peripherals_ChameleonConnectionType_value
+			p.ChameleonConnectionTypes = append(p.ChameleonConnectionTypes, t(vals[vn]))
 		case "servo_state":
 			if v == "" {
 				continue
