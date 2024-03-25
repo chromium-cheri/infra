@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b31b9c7_0005a076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-03-25T11:29:59Z",
+      "side": 1,
+      "message": "Hi Garry,\n\nThis CL, adds the chameleon_connection_types proto on skylab\u0027s device.proto file. The other changes are because of version change of protobuf.\n\nBest,\nEugene.",
+      "revId": "efb1041f89389d7d8304a5dbee446d73b7ed834c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
