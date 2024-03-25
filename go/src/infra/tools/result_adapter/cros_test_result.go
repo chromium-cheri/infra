@@ -328,6 +328,23 @@ func configBuildMetaDataTags(tags []*pb.StringPair, buildMetadata *artifactpb.Bu
 		}
 	}
 
+	gfxInfo := buildMetadata.GetGfxInfo()
+	if gfxInfo != nil {
+		newTags = AppendTags(newTags, "gpu_id", gfxInfo.GetGpuId())
+		newTags = AppendTags(newTags, "gpu_family", gfxInfo.GetGpuFamliy())
+		newTags = AppendTags(newTags, "gpu_open_gles_version", gfxInfo.GetGpuOpenGlesVersion())
+		newTags = AppendTags(newTags, "gpu_vendor", gfxInfo.GetVendor())
+		newTags = AppendTags(newTags, "gpu_vulkan_version", gfxInfo.GetGpuVulkanVersion())
+		newTags = AppendTags(newTags, "platform_cpu_vendor", gfxInfo.GetPlatformCpuVendor())
+		newTags = AppendTags(newTags, "platform_disk_size", strconv.FormatInt(gfxInfo.GetPlatformDiskSize(), 10))
+		newTags = AppendTags(newTags, "platform_memory_size", strconv.FormatInt(gfxInfo.GetPlatformMemorySize(), 10))
+		newTags = AppendTags(newTags, "display_panel_name", gfxInfo.GetDisplayPanelName())
+		newTags = AppendTags(newTags, "display_present_hdr", gfxInfo.GetDisplayPresentHdr())
+		newTags = AppendTags(newTags, "display_present_psr", gfxInfo.GetDisplayPresentPsr())
+		newTags = AppendTags(newTags, "display_present_vrr", gfxInfo.GetDisplayPresentVrr())
+		newTags = AppendTags(newTags, "display_refresh_rate", gfxInfo.GetDisplayRefreshRate())
+		newTags = AppendTags(newTags, "display_resolution", gfxInfo.GetDisplayResolution())
+	}
 	return newTags
 }
 
