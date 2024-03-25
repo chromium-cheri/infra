@@ -16,6 +16,23 @@
       "message": "Hi Garry,\n\nThis CL adds the translation between skylab and ufs.\n\nBest,\nEugene.",
       "revId": "fb68831f2b4859bc10326e957d9e2fe8125730f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380145fd_b3126303",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-03-25T11:37:18Z",
+      "side": 1,
+      "message": "When I add `chameleon_connection_type: CHAMELEON_CONNECTION_TYPE_INVALID` the test will fail, therefore I didn\u0027t add them. \n\nBecause both `chameleon_connection_type` and `chameleon_type` are arrays, the `..._INVALID` enum should almost never be used.",
+      "revId": "fb68831f2b4859bc10326e957d9e2fe8125730f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
