@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cc6187_03027d06",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1515677
+      },
+      "writtenOn": "2024-03-26T23:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b255fe_35d2a1d7",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "b5e5366f457226836ea0bb63234016343de4ceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01aa7e9a_2caf35a9",
@@ -60,6 +84,54 @@
       "writtenOn": "2024-03-26T22:54:45Z",
       "side": 1,
       "message": "Is this `uint32` or `uint64`?",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 192,
+        "endChar": 75
+      },
+      "revId": "b5e5366f457226836ea0bb63234016343de4ceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385cf7f7_e93d6b27",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1515677
+      },
+      "writtenOn": "2024-03-26T23:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01aa7e9a_2caf35a9",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 47
+      },
+      "revId": "b5e5366f457226836ea0bb63234016343de4ceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc480c7_fe5dc264",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1515677
+      },
+      "writtenOn": "2024-03-26T23:16:52Z",
+      "side": 1,
+      "message": "According to this field: https://source.corp.google.com/piper///depot/google3/third_party/chromiumos_config/proto/chromiumos/test/artifact/test_result.proto;rcl\u003d617551719;l\u003d25\n\nThe variable would be uint32, however to convert it to string, the `FormatUint` function only takes in uint64, therefore need this cast.",
+      "parentUuid": "bd80948c_12adde54",
       "range": {
         "startLine": 192,
         "startChar": 69,
