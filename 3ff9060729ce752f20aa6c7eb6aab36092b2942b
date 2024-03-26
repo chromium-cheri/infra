@@ -105,6 +105,24 @@
       "parentUuid": "4c781823_3590ce87",
       "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8917da5b_39a4eba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-26T20:29:04Z",
+      "side": 1,
+      "message": "Re Kailin\u0027s comment, if you depends on this label for scheduling and result reporting(additional work might needed in reporting side to parse the label) then current change in this CL is good enough.\n\nThe reason I\u0027m asking whether test want to access this label is historically autotest converter also responsible to convert labels into autotest host_info_store format, which some tests need certain label to determine their testing logic.",
+      "parentUuid": "db465197_87d404ac",
+      "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
