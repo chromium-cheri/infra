@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c62bb29_7079e580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-26T16:03:15Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "66057140bb1dcce73e049c9c4ee8b158b3b50514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5b90c4_ef09cc1d",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-26T16:03:15Z",
+      "side": 1,
+      "message": "Should this be uncommented for future generate runs? Also on line above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "66057140bb1dcce73e049c9c4ee8b158b3b50514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f159568_13072af1",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-26T16:03:15Z",
+      "side": 1,
+      "message": "(nit) Swapping the `if longtest` and `if race` statements would make their order more consistent with that of the `longtest, race bool` parameters here, and their order elsewhere.\n\n(If you think it\u0027s worth swapping, consider also doing it in `goDistTestTime`.)",
+      "revId": "66057140bb1dcce73e049c9c4ee8b158b3b50514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9027d87d_cd27effb",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/raw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-26T16:03:15Z",
+      "side": 1,
+      "message": "Most builders use 10 shards for GOROOT/test dirs, so you might generate more useful weights by also using that number here. You can set it either explicitly with `GO_TEST_SHARDS\u003d10`, or by setting a pretend non-empty builder name via `GO_BUILDER_NAME`. See [here](https://cs.opensource.google/go/go/+/master:src/cmd/dist/test.go;l\u003d899-908;drc\u003d83a6c13e7344394d32d4114c3504ffecaae37b1e).",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "66057140bb1dcce73e049c9c4ee8b158b3b50514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c9be32_a173908f",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/weights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-26T16:03:15Z",
+      "side": 1,
+      "message": "(trivial nit) Maybe swap so the \"entry not present in map\" case is more indented:\n\n```suggestion\n\tif !ok {\n\t\treturn 1\n\t}\n\treturn weight\n```\n\nBut it\u0027s probably fairly arbitrary so maybe it\u0027s not really an improvement.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 9
+      },
+      "revId": "66057140bb1dcce73e049c9c4ee8b158b3b50514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
