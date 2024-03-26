@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fffab7_bd53f4e5",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-26T02:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c592d119_1e0eabbc",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "c656cfbdae79387f542c571b5474f2826ddfc846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca2675e_d4b985c6",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-26T02:35:58Z",
       "side": 1,
       "message": "nit: Should this be called just `phony` now?",
+      "range": {
+        "startLine": 224,
+        "startChar": 13,
+        "endLine": 224,
+        "endChar": 23
+      },
+      "revId": "c656cfbdae79387f542c571b5474f2826ddfc846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb57f929_dc2af907",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-26T02:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca2675e_d4b985c6",
       "range": {
         "startLine": 224,
         "startChar": 13,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "135830eb_c3f7fb79",
+        "filename": "go/src/infra/build/siso/build/mtimecheck.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-26T02:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae3bf1e_65e4ebcd",
+      "revId": "c656cfbdae79387f542c571b5474f2826ddfc846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361930ce_7fa9fe5a",
@@ -77,6 +143,24 @@
       "writtenOn": "2024-03-26T02:35:58Z",
       "side": 1,
       "message": "Is it worth checking second build after modifying inputs?",
+      "revId": "c656cfbdae79387f542c571b5474f2826ddfc846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c593b83_dad9db48",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_phony_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-26T02:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361930ce_7fa9fe5a",
       "revId": "c656cfbdae79387f542c571b5474f2826ddfc846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
