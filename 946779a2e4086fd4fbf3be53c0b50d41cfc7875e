@@ -39,6 +39,30 @@
       },
       "revId": "946779a2e4086fd4fbf3be53c0b50d41cfc7875e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93423caa_168c5e8f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/chameleon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-03-26T17:51:21Z",
+      "side": 1,
+      "message": "Oh sure, I think I am missing this part. Thanks!",
+      "parentUuid": "fd6d31dd_0cdccd09",
+      "range": {
+        "startLine": 244,
+        "startChar": 17,
+        "endLine": 244,
+        "endChar": 37
+      },
+      "revId": "946779a2e4086fd4fbf3be53c0b50d41cfc7875e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
