@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddae49be_f878fd28",
+        "filename": "3pp/hiba/install.sh",
+        "patchSetId": 34
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-26T04:27:32Z",
+      "side": 1,
+      "message": "I\u0027d recommend -O2 on all platforms.",
+      "revId": "c083826e6291e2cfeb43cfc9b74e9dfa4454bb69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4424ece_1b134fe1",
+        "filename": "3pp/hiba/install.sh",
+        "patchSetId": 34
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-26T04:27:32Z",
+      "side": 1,
+      "message": "I suspect there is no harm in always setting the -D defines on Linux, regardless of architecture. Up to you.",
+      "revId": "c083826e6291e2cfeb43cfc9b74e9dfa4454bb69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4044ca_9d1e4de9",
+        "filename": "3pp/hiba/install.sh",
+        "patchSetId": 34
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-03-26T04:27:32Z",
+      "side": 1,
+      "message": "We probably want this on all platforms too (I\u0027m curious what the error is without it, actually)\n\nIf this isn\u0027t in the final link command we definitely risk it depending on the dynamic libs from the docker container rather than the 3pp static libs.",
+      "revId": "c083826e6291e2cfeb43cfc9b74e9dfa4454bb69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
