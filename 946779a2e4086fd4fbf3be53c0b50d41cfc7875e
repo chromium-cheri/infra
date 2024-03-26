@@ -16,6 +16,29 @@
       "message": "Hi Garry,\n\nThis CL adds shivas support for chameleon_connection_types. At the same time there is some deprecation warning for the user if they tried to use the older values. I am not sure if the deprecation is the good idea, would you mind to give some comments on it?\n\nBest,\nEugene.",
       "revId": "946779a2e4086fd4fbf3be53c0b50d41cfc7875e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6d31dd_0cdccd09",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/chameleon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-26T00:24:51Z",
+      "side": 1,
+      "message": "Should this be `empty connection type`? So we can distinguish it with `empty type` above.",
+      "range": {
+        "startLine": 244,
+        "startChar": 17,
+        "endLine": 244,
+        "endChar": 37
+      },
+      "revId": "946779a2e4086fd4fbf3be53c0b50d41cfc7875e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
