@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b255fe_35d2a1d7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-26T22:54:45Z",
+      "side": 1,
+      "message": "nit: specify that the version info will need to be updated and aligned to the corresponding version every time the cros_publish adopts a new proto change.",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "b5e5366f457226836ea0bb63234016343de4ceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01aa7e9a_2caf35a9",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-26T22:54:45Z",
+      "side": 1,
+      "message": "nit: it should be fine and more straightforward to use a full name `test_result_proto_version`.",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 47
+      },
+      "revId": "b5e5366f457226836ea0bb63234016343de4ceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd80948c_12adde54",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-03-26T22:54:45Z",
+      "side": 1,
+      "message": "Is this `uint32` or `uint64`?",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 192,
+        "endChar": 75
+      },
+      "revId": "b5e5366f457226836ea0bb63234016343de4ceba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
