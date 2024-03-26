@@ -165,6 +165,11 @@ func constructTestResultFromStateKeeper(
 
 	resultProto := &artifactpb.TestResult{}
 
+	// Version info
+	// The version number will need to be updated and aligned to the corresponding version
+	// every time the cros_publish adopts a new proto change
+	resultProto.Version = 1
+
 	// Invocation level info
 	populateTestInvocationInfo(ctx, resultProto, sk)
 

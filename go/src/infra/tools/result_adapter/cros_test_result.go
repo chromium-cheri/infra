@@ -64,7 +64,7 @@ func (r *CrosTestResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, er
 			// TODO(b/251357069): Move the invocation-level info and
 			// result-level info to the new JSON type columns accordingly when
 			// the new JSON type columns are ready in place.
-			Tags: genTestResultTags(testRun, r.TestResult.GetTestInvocation()),
+			Tags: genTestResultTags(r.TestResult.GetVersion(), testRun, r.TestResult.GetTestInvocation()),
 		}
 
 		if len(testCaseResult.Errors) > 0 &&
@@ -185,8 +185,11 @@ func PopulateProperties(testResult *sinkpb.TestResult, testRun *artifactpb.TestR
 // ResultDB schema.
 // genTestResultTags generates test result tags based on the ChromeOS test
 // result contract proto and returns the sorted tags.
-func genTestResultTags(testRun *artifactpb.TestRun, testInvocation *artifactpb.TestInvocation) []*pb.StringPair {
+func genTestResultTags(testResultVersion uint32, testRun *artifactpb.TestRun, testInvocation *artifactpb.TestInvocation) []*pb.StringPair {
 	tags := []*pb.StringPair{}
+
+	// For TestResult proto version.
+	tags = AppendTags(tags, "test_result_proto_version", strconv.FormatUint(uint64(testResultVersion), 10))
 
 	// For common tags.
 	// TODO(b/316624079): Support the "is_cft_run" field in the contract proto
