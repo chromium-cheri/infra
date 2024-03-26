@@ -16,6 +16,24 @@
       "message": "nit: you can extract this and the one below to a file called `test_utils.ts`",
       "revId": "b55cd1dc36d526d75c34a1f92e9644ea81287994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73931ff_857a8c5b",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/logs_tree_node/logs_tree_node.stories.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-03-26T02:13:51Z",
+      "side": 1,
+      "message": "on second thought this seems to be only required here. ignore that.",
+      "parentUuid": "7c21af70_66ad6e87",
+      "revId": "b55cd1dc36d526d75c34a1f92e9644ea81287994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
