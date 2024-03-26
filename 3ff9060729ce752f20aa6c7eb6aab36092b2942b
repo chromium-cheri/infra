@@ -33,6 +33,24 @@
       "message": "Hi Eugene, the autotest converter is under freeze as it\u0027s in the process been deprecated. With CTPv2, the new label added should works right away without having to add into autotest converter. +azrahman@ +dbeckett@ for VIS from CTPV2 side.",
       "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2b1dcb_f31a2c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-03-26T17:50:33Z",
+      "side": 1,
+      "message": "Thanks Garry, may I know what label name/values it will have? I will remove the autotest part here.",
+      "parentUuid": "f8f8c156_d7b75110",
+      "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
