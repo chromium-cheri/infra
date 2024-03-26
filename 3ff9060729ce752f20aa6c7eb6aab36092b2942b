@@ -69,6 +69,24 @@
       "parentUuid": "da2b1dcb_f31a2c6d",
       "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136b8162_3af593a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002374
+      },
+      "writtenOn": "2024-03-26T20:20:07Z",
+      "side": 1,
+      "message": "Why/How would it be used inside a test?\nIMO this label will be used for\n- scheduling\n- reporting via Testhaus",
+      "parentUuid": "4c781823_3590ce87",
+      "revId": "3ff9060729ce752f20aa6c7eb6aab36092b2942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
