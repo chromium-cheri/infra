@@ -50,6 +50,7 @@ type ScheduleTasksCmd struct {
 	MiddledOutResp *data.MiddleOutResponse
 	BuildState     *build.State
 	Scheduler      interfaces.SchedulerInterface
+	DynamicRun     bool
 
 	// Updates
 	TestResults map[string]*data.TestResults
@@ -110,6 +111,11 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
 	}
 
+	if sk.CtpReq == nil {
+		return fmt.Errorf("Cmd %q missing dependency: CtpReq", cmd.GetCommandType())
+	}
+
+	cmd.DynamicRun = sk.CtpReq.RunDynamic
 	cmd.MiddledOutResp = sk.MiddledOutResp
 	cmd.BuildState = sk.BuildState
 	// Assign scheduler
@@ -149,7 +155,7 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	}
 
 	// GenerateRequests
-	buildMap := GenerateRequests(ctx, cmd.MiddledOutResp, cmd.BuildState)
+	buildMap := GenerateRequests(ctx, cmd.MiddledOutResp, cmd.BuildState, cmd.DynamicRun)
 	if len(buildMap) == 0 {
 		step.SetSummaryMarkdown("enumeration error: no valid test found")
 		err = &data.EnumerationError{SuiteName: suiteName}
@@ -174,7 +180,7 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	wg := &sync.WaitGroup{}
 	for k, v := range buildMap {
 		wg.Add(1)
-		go ScheduleAndMonitor(ctx, cmd.Scheduler, v, cmd.BuildState, k, wg, resultsChan, suiteName, 0)
+		go ScheduleAndMonitor(ctx, cmd.Scheduler, v, cmd.BuildState, k, wg, resultsChan, suiteName, 0, cmd.DynamicRun)
 	}
 
 	go func() {
@@ -204,7 +210,7 @@ type BuildRequest struct {
 	err                  error
 }
 
-func GenerateRequests(ctx context.Context, moResp *data.MiddleOutResponse, buildState *build.State) map[string]*BuildRequest {
+func GenerateRequests(ctx context.Context, moResp *data.MiddleOutResponse, buildState *build.State, dynamicRun bool) map[string]*BuildRequest {
 	var err error
 	step, ctx := build.StartStep(ctx, "Generate Trv2 Requests")
 	defer func() { step.End(err) }()
@@ -230,7 +236,7 @@ func GenerateRequests(ctx context.Context, moResp *data.MiddleOutResponse, build
 		modifiedKey := fmt.Sprintf("%s-shard-%d", key, shardMap[key])
 
 		buildReq := &BuildRequest{Key: modifiedKey, OriginalTrReq: trReq, shardNum: shardMap[key], SuiteInfo: moResp.SuiteInfo}
-		req, err := GenerateReq(ctx, trReq, modifiedKey, buildState, moResp.SuiteInfo, shardMap[key])
+		req, err := GenerateReq(ctx, trReq, modifiedKey, buildState, moResp.SuiteInfo, shardMap[key], dynamicRun)
 		if err != nil {
 			buildReq.err = err
 			errCount++
@@ -277,7 +283,7 @@ func GetBoardModelVariantKey(ctx context.Context, trReq *data.TrRequest) (string
 	return builderString, nil
 }
 
-func GenerateReq(ctx context.Context, trReq *data.TrRequest, key string, buildState *build.State, suiteInfo *api.SuiteInfo, shardNum int) (*buildbucketpb.ScheduleBuildRequest, error) {
+func GenerateReq(ctx context.Context, trReq *data.TrRequest, key string, buildState *build.State, suiteInfo *api.SuiteInfo, shardNum int, dynamicRun bool) (*buildbucketpb.ScheduleBuildRequest, error) {
 	var err error
 
 	// '0'ed index because we should always have one hw here. It supports multiple
@@ -303,6 +309,7 @@ func GenerateReq(ctx context.Context, trReq *data.TrRequest, key string, buildSt
 		build:      buildState,
 		suiteInfo:  suiteInfo,
 		shardNum:   shardNum,
+		dynamicRun: dynamicRun,
 	}
 
 	req, err := GenerateTrv2Req(ctx, true, helper)
@@ -313,7 +320,7 @@ func GenerateReq(ctx context.Context, trReq *data.TrRequest, key string, buildSt
 	return req, nil
 }
 
-func ScheduleAndMonitor(rootCtx context.Context, scheduler interfaces.SchedulerInterface, buildReq *BuildRequest, buildState *build.State, key string, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, suiteName string, retryNum int) error {
+func ScheduleAndMonitor(rootCtx context.Context, scheduler interfaces.SchedulerInterface, buildReq *BuildRequest, buildState *build.State, key string, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, suiteName string, retryNum int, dynamicRun bool) error {
 	defer wg.Done()
 	var err error
 
@@ -407,11 +414,11 @@ func ScheduleAndMonitor(rootCtx context.Context, scheduler interfaces.SchedulerI
 
 		// Retry if qualifies
 		if buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount() > int64(retryNum) {
-			newBuildReq := RetryReqIfQualifies(ctx, trResult, step, buildReq, buildState)
+			newBuildReq := RetryReqIfQualifies(ctx, trResult, step, buildReq, buildState, dynamicRun)
 			if newBuildReq != nil && newBuildReq.ScheduleBuildRequest != nil {
 				// Schedule retry
 				wg.Add(1)
-				go ScheduleAndMonitor(rootCtx, scheduler, newBuildReq, buildState, newBuildReq.Key, wg, resultsChan, suiteName, retryNum+1)
+				go ScheduleAndMonitor(rootCtx, scheduler, newBuildReq, buildState, newBuildReq.Key, wg, resultsChan, suiteName, retryNum+1, dynamicRun)
 			}
 		}
 
@@ -423,7 +430,7 @@ func ScheduleAndMonitor(rootCtx context.Context, scheduler interfaces.SchedulerI
 	return nil
 }
 
-func RetryReqIfQualifies(ctx context.Context, trResult *skylab_test_runner.Result, step *build.Step, buildReq *BuildRequest, buildState *build.State) *BuildRequest {
+func RetryReqIfQualifies(ctx context.Context, trResult *skylab_test_runner.Result, step *build.Step, buildReq *BuildRequest, buildState *build.State, dynamicRun bool) *BuildRequest {
 	retriableTestsMap := determineRetriablity(trResult)
 	if len(retriableTestsMap) == 0 {
 		logging.Infof(ctx, "no retriable tests found for: %s", buildReq.Key)
@@ -437,7 +444,7 @@ func RetryReqIfQualifies(ctx context.Context, trResult *skylab_test_runner.Resul
 	common.WriteAnyObjectToStepLog(ctx, step, newBuildReq, "new build req for retry")
 
 	// Generate a new req
-	req, err := GenerateReq(ctx, newBuildReq.OriginalTrReq, newBuildReq.Key, buildState, newBuildReq.SuiteInfo, newBuildReq.shardNum)
+	req, err := GenerateReq(ctx, newBuildReq.OriginalTrReq, newBuildReq.Key, buildState, newBuildReq.SuiteInfo, newBuildReq.shardNum, dynamicRun)
 	if err != nil {
 		newBuildReq.err = err
 		logging.Infof(ctx, "no more retry will take place for %s since trv2 req generation failed: %s", newBuildReq.Key, err)

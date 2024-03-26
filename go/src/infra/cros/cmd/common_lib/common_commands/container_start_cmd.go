@@ -152,11 +152,15 @@ func (cmd *ContainerStartCmd) extractDepsFromHwTestStateKeeper(
 		return fmt.Errorf("cmd %q failed injecting dependencies, %s", cmd.GetCommandType(), err)
 	}
 
-	containerImage, err := common.GetContainerImageFromMap(cmd.ContainerRequest.ContainerImageKey, sk.ContainerImages)
-	if err != nil {
-		return fmt.Errorf("cmd %q missing dependency: ContainerImage, %s", cmd.GetCommandType(), err)
+	if cmd.ContainerRequest.ContainerImagePath != "" {
+		cmd.ContainerImage = cmd.ContainerRequest.ContainerImagePath
+	} else {
+		containerImage, err := common.GetContainerImageFromMap(cmd.ContainerRequest.ContainerImageKey, sk.ContainerImages)
+		if err != nil {
+			return fmt.Errorf("cmd %q missing dependency: ContainerImage, %s", cmd.GetCommandType(), err)
+		}
+		cmd.ContainerImage = containerImage
 	}
-	cmd.ContainerImage = containerImage
 
 	return nil
 }

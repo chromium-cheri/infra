@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	structpb "github.com/golang/protobuf/ptypes/struct"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
@@ -74,15 +75,34 @@ func ScheduleBuildReqToSchedukeReq(bbReq *buildbucketpb.ScheduleBuildRequest) (*
 	if err != nil {
 		return nil, fmt.Errorf("error compressing and encoding ScheduleBuildRequest %v: %w", bbReq, err)
 	}
-	cftReq, ok := bbReq.GetProperties().GetFields()["cft_test_request"]
-	if !ok {
-		return nil, fmt.Errorf("no cft test request found on ScheduleBuildRequest %v", bbReq)
+	var deadlineStruct *structpb.Value
+	var parentBBIDStr string
+	if dynReq, ok := bbReq.GetProperties().GetFields()["cros_test_runner_dynamic_request"]; ok {
+		params, ok := dynReq.GetStructValue().GetFields()["params"]
+		if !ok {
+			return nil, fmt.Errorf("no CrosTestRequestParams found on ScheduleBuildRequest %v", bbReq)
+		}
+		deadlineStruct, ok = params.GetStructValue().GetFields()["deadline"]
+		if !ok {
+			return nil, fmt.Errorf("no deadline found on ScheduleBuildRequest %v", bbReq)
+		}
+		buildStartRequest, ok := dynReq.GetStructValue().GetFields()["build"]
+		if !ok {
+			return nil, fmt.Errorf("no BuildStartRequest found on ScheduleBuildRequest %v", bbReq)
+		}
+		parentBBIDStr = buildStartRequest.GetStructValue().GetFields()["parentBuildId"].GetStringValue()
+	} else {
+
+		cftReq, ok := bbReq.GetProperties().GetFields()["cft_test_request"]
+		if !ok {
+			return nil, fmt.Errorf("no cft test request found on ScheduleBuildRequest %v", bbReq)
+		}
+		deadlineStruct, ok = cftReq.GetStructValue().GetFields()["deadline"]
+		if !ok {
+			return nil, fmt.Errorf("no deadline found on ScheduleBuildRequest %v", bbReq)
+		}
+		parentBBIDStr = cftReq.GetStructValue().GetFields()["parentBuildId"].GetStringValue()
 	}
-	deadlineStruct, ok := cftReq.GetStructValue().GetFields()["deadline"]
-	if !ok {
-		return nil, fmt.Errorf("no deadline found on ScheduleBuildRequest %v", bbReq)
-	}
-	parentBBIDStr := cftReq.GetStructValue().GetFields()["parentBuildId"].GetStringValue()
 	var parentBBID int64
 	// Fail softly if parentBuildId field is not set on the request, as Scheduke
 	// only uses this for metadata/logging.
