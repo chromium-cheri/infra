@@ -16,6 +16,24 @@
       "message": "Looks like it is still flaky, e.g. https://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-mac-10.15-64/33691/overview",
       "revId": "b962e8b2c4d1015e46d552ec645fc57846f75290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535e06fa_47cbb5b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-03-27T22:28:57Z",
+      "side": 1,
+      "message": "crrev.com/c/5401900",
+      "parentUuid": "12c8457e_8e5098eb",
+      "revId": "b962e8b2c4d1015e46d552ec645fc57846f75290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
