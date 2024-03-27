@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de66c07f_673a89a4",
+        "filename": "go/src/infra/cros/fleetcost/internal/easydatastore/easydatastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-27T21:18:48Z",
+      "side": 1,
+      "message": "This function writes a propertyMap using a datastore.Key",
+      "revId": "570720969ee31b82d733ef492f34a7013e2ed0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d63601_9da202ee",
+        "filename": "go/src/infra/cros/fleetcost/internal/easydatastore/easydatastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-27T21:18:48Z",
+      "side": 1,
+      "message": "This function reads a propertyMap using a datastore.Key",
+      "revId": "570720969ee31b82d733ef492f34a7013e2ed0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
