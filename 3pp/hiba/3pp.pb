@@ -21,4 +21,13 @@ create {
   }
 }
 
+create {
+  platform_re: "windows-.*"
+  build {
+    dep: "static_libs/opensshlibs"
+    dep: "static_libs/openssl"
+    dep: "static_libs/zlib"
+  }
+}
+
 upload { pkg_prefix: "tools" }

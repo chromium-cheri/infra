@@ -14,4 +14,9 @@ create {
   }
 }
 
+create {
+  platform_re: "windows-.*"
+  build { install: "install_win.sh" }
+}
+
 upload { pkg_prefix: "static_libs" }
