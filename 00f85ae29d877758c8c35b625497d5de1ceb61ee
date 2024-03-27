@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca18946_391b9041",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-27T09:19:56Z",
+      "side": 1,
+      "message": "Should this be `case \"reads\"`? and deafult to be unsupported mode?",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 10
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c363ac0e_fecd59d9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-27T09:19:56Z",
+      "side": 1,
+      "message": "I wonder if build should stop if it failed to switch redirect mode to writes.",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 118
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d80cfef_f0281c69",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/cog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-27T09:19:56Z",
+      "side": 1,
+      "message": "Can this be done at initialization instead of repeating it for every BuildfsInsert?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1194d689_dff8471b",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/cog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-27T09:19:56Z",
+      "side": 1,
+      "message": "Should it check if mode is either of \"reads\" or \"writes\"?",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
