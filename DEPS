@@ -182,7 +182,7 @@ deps = {
     'packages': [
       {
         'package': 'infra/tools/result_adapter/${{platform}}',
-        'version': 'git_revision:e893aa29add926a17d9c151195720eced57d9657',
+        'version': 'git_revision:f44ad74ddd28eebd89353d4c1b3b7441732988e1',
       },
     ],
     'dep_type': 'cipd',
