@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5e73d8_454b69ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-03-27T17:12:19Z",
+      "side": 1,
+      "message": "LED forcing cros-dut to fail:\n\nhttps://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/64faf4116eebd18b489cba94c86fe8f518386c9484904052ba5f57dab1237999/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "revId": "569dd9600f4322357c08c8387690fbfb01cf1cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
