@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6654d8f_7e0d6931",
+        "filename": "go/src/infra/cros/fleetcost/internal/easydatastore/easydatastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-27T21:21:17Z",
+      "side": 1,
+      "message": "We should be able to extract the kind from the key.",
+      "range": {
+        "startLine": 14,
+        "startChar": 39,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "570720969ee31b82d733ef492f34a7013e2ed0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085b73a2_6a4ec7d3",
+        "filename": "go/src/infra/cros/fleetcost/internal/easydatastore/easydatastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-03-27T21:21:17Z",
+      "side": 1,
+      "message": "There might be more that you need to do to set all the meta properties correctly here.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "570720969ee31b82d733ef492f34a7013e2ed0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d63601_9da202ee",
         "filename": "go/src/infra/cros/fleetcost/internal/easydatastore/easydatastore.go",
         "patchSetId": 1
