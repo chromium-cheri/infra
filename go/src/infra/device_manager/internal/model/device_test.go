@@ -33,16 +33,32 @@ func TestGetDeviceByName(t *testing.T) {
 				}
 			}()
 
-			rows := sqlmock.NewRows([]string{"id", "device_address", "device_type", "device_state"}).
-				AddRow("test-device-1", "1.1.1.1:1", "DEVICE_TYPE_PHYSICAL", "DEVICE_STATE_AVAILABLE").
-				AddRow("test-device-2", "2.2.2.2:2", "DEVICE_TYPE_VIRTUAL", "DEVICE_STATE_LEASED")
+			rows := sqlmock.NewRows([]string{
+				"id",
+				"device_address",
+				"device_type",
+				"device_state",
+				"schedulable_labels"}).
+				AddRow(
+					"test-device-1",
+					"1.1.1.1:1",
+					"DEVICE_TYPE_PHYSICAL",
+					"DEVICE_STATE_AVAILABLE",
+					`{"label-test":{"Values":["test-value-1"]}}`).
+				AddRow(
+					"test-device-2",
+					"2.2.2.2:2",
+					"DEVICE_TYPE_VIRTUAL",
+					"DEVICE_STATE_LEASED",
+					`{"label-test":{"Values":["test-value-2"]}}`)
 
 			mock.ExpectQuery(regexp.QuoteMeta(`
 				SELECT
 					id,
 					device_address,
 					device_type,
-					device_state
+					device_state,
+					schedulable_labels
 				FROM "Devices"
 				WHERE id=$1;`)).
 				WithArgs("test-device-1").
@@ -55,6 +71,11 @@ func TestGetDeviceByName(t *testing.T) {
 				DeviceAddress: "1.1.1.1:1",
 				DeviceType:    "DEVICE_TYPE_PHYSICAL",
 				DeviceState:   "DEVICE_STATE_AVAILABLE",
+				SchedulableLabels: SchedulableLabels{
+					"label-test": LabelValues{
+						Values: []string{"test-value-1"},
+					},
+				},
 			})
 		})
 		Convey("GetDeviceByName: invalid request; no device name match", func() {
@@ -75,7 +96,8 @@ func TestGetDeviceByName(t *testing.T) {
 					id,
 					device_address,
 					device_type,
-					device_state
+					device_state,
+					schedulable_labels
 				FROM "Devices"
 				WHERE id=$1;`)).
 				WithArgs("test-device-2").
@@ -120,10 +142,16 @@ func TestUpdateDevice(t *testing.T) {
 				SET
 					device_address=COALESCE($2, device_address),
 					device_type=COALESCE($3, device_type),
-					device_state=COALESCE($4, device_state)
+					device_state=COALESCE($4, device_state),
+					schedulable_labels=COALESCE($5, schedulable_labels)
 				WHERE
 					id=$1;`)).
-				WithArgs("test-device-1", "2.2.2.2:2", "DEVICE_TYPE_VIRTUAL", "DEVICE_STATE_LEASED").
+				WithArgs(
+					"test-device-1",
+					"2.2.2.2:2",
+					"DEVICE_TYPE_VIRTUAL",
+					"DEVICE_STATE_LEASED",
+					`{"label-test":{"Values":["test-value-1"]}}`).
 				WillReturnResult(sqlmock.NewResult(1, 1))
 
 			err = UpdateDevice(ctx, tx, Device{
@@ -131,6 +159,11 @@ func TestUpdateDevice(t *testing.T) {
 				DeviceAddress: "2.2.2.2:2",
 				DeviceType:    "DEVICE_TYPE_VIRTUAL",
 				DeviceState:   "DEVICE_STATE_LEASED",
+				SchedulableLabels: SchedulableLabels{
+					"label-test": LabelValues{
+						Values: []string{"test-value-1"},
+					},
+				},
 			})
 			So(err, ShouldBeNil)
 		})
