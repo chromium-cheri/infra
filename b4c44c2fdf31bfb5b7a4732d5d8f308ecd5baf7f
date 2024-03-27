@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a07e72f_25567f90",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T07:42:42Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
+      "parentUuid": "cac650e6_0766a80b",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "b4c44c2fdf31bfb5b7a4732d5d8f308ecd5baf7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e097519b_00edfae4",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T07:42:42Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
+      "parentUuid": "1c4f43bd_8f0a2455",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b4c44c2fdf31bfb5b7a4732d5d8f308ecd5baf7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
