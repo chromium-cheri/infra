@@ -84,6 +84,13 @@ func TestGetDevice(t *testing.T) {
 				},
 				Type:  api.DeviceType_DEVICE_TYPE_PHYSICAL,
 				State: api.DeviceState_DEVICE_STATE_AVAILABLE,
+				HardwareReqs: &api.HardwareRequirements{
+					SchedulableLabels: map[string]*api.HardwareRequirements_LabelValues{
+						"label-test": {
+							Values: []string{"test-value-1"},
+						},
+					},
+				},
 			})
 		})
 		Convey("GetDevice: invalid request; no device name match", func() {
