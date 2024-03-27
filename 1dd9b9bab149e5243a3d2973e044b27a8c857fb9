@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865a91e5_1164f6ee",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-27T08:27:17Z",
+      "side": 1,
+      "message": "exist?",
+      "range": {
+        "startLine": 890,
+        "startChar": 19,
+        "endLine": 890,
+        "endChar": 23
+      },
+      "revId": "1dd9b9bab149e5243a3d2973e044b27a8c857fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd7f94b_a75def68",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-27T08:27:17Z",
+      "side": 1,
+      "message": "better to merge this?",
+      "range": {
+        "startLine": 452,
+        "startChar": 1,
+        "endLine": 453,
+        "endChar": 45
+      },
+      "revId": "1dd9b9bab149e5243a3d2973e044b27a8c857fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed50ecf_e743a434",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/cog.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-27T08:27:17Z",
+      "side": 1,
+      "message": "This is not used?",
+      "range": {
+        "startLine": 133,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "1dd9b9bab149e5243a3d2973e044b27a8c857fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b97205_96e58f10",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/cog.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-27T08:27:17Z",
+      "side": 1,
+      "message": "This is not used?",
+      "range": {
+        "startLine": 142,
+        "startChar": 36,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "1dd9b9bab149e5243a3d2973e044b27a8c857fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
