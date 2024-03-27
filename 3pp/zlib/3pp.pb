@@ -1,5 +1,5 @@
 create {
-  platform_re: "linux-.*|mac-.*"
+  platform_re: "linux-.*|mac-.*|windows-.*"
   source {
     url {
       download_url: "https://zlib.net/fossils/zlib-1.2.12.tar.gz"
