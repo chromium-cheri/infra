@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7644c13b_0df762c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T09:36:48Z",
+      "side": 1,
+      "message": "on cog/buildfs, yes.\nall outputs will be accessible via buildfs, siso just sets digest of file, and download is controlled by buildfs.\n\nfor local redirect mode, we might want to similar fix in `gclient sync` (which should also set .gclient and make src symlink?), and `gn` ?",
+      "parentUuid": "d6826250_a29882b5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca18946_391b9041",
