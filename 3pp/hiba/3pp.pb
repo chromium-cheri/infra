@@ -21,4 +21,19 @@ create {
   }
 }
 
+create {
+  platform_re: "windows-.*"
+  source {
+    git {
+      repo: "https://github.com/google/hiba.git"
+      tag_pattern: "v%s"
+    }
+  }
+  build {
+    dep: "static_libs/opensshlibs"
+    dep: "static_libs/openssl"
+    dep: "static_libs/zlib"
+  }
+}
+
 upload { pkg_prefix: "tools" }
