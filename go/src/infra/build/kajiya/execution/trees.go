@@ -108,17 +108,23 @@ func (t *TreeRepository) StageDirectory(dirDigest *repb.Digest, path string) ([]
 }
 
 // materializeDirectory recursively materializes the given directory in the tree repository.
-func (t *TreeRepository) materializeDirectory(dirDigest *repb.Digest, nodePath string) (*treeNode, []digest.Digest, error) {
+func (t *TreeRepository) materializeDirectory(d *repb.Digest, nodePath string) (*treeNode, []digest.Digest, error) {
 	var missingBlobs []digest.Digest
 
+	// Parse the directory digest.
+	dirDigest, err := digest.NewFromProto(d)
+	if err != nil {
+		return nil, nil, fmt.Errorf("failed to parse digest: %w", err)
+	}
+
 	// Get the directory message from the CAS.
-	d := &repb.Directory{}
-	if err := t.cas.Proto(dirDigest, d); err != nil {
+	dir := &repb.Directory{}
+	if err := t.cas.Proto(dirDigest, dir); err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
-			missingBlobs = append(missingBlobs, digest.NewFromProtoUnvalidated(dirDigest))
+			missingBlobs = append(missingBlobs, dirDigest)
 			return nil, missingBlobs, nil
 		}
-		return nil, missingBlobs, fmt.Errorf("failed to fetch directory proto: %w", err)
+		return nil, nil, fmt.Errorf("failed to fetch directory proto: %w", err)
 	}
 
 	// Check if we already have the directory materialized on disk.
@@ -131,7 +137,7 @@ func (t *TreeRepository) materializeDirectory(dirDigest *repb.Digest, nodePath s
 
 		// If yes, we trust its contents and reuse it, instead of materializing it again.
 		// We still need to check whether all subdirectories are there, too, though.
-		for _, sd := range d.Directories {
+		for _, sd := range dir.Directories {
 			sdNode, sdMissingBlobs, err := t.materializeDirectory(sd.Digest, filepath.Join(nodePath, sd.Name))
 			if err != nil {
 				return nil, missingBlobs, fmt.Errorf("failed to materialize subdirectory: %w", err)
@@ -167,7 +173,7 @@ func (t *TreeRepository) materializeDirectory(dirDigest *repb.Digest, nodePath s
 		}()
 
 		// First, materialize all the input files and symlinks in the directory.
-		for _, f := range d.Files {
+		for _, f := range dir.Files {
 			filePath := filepath.Join(tmpPath, f.Name)
 			if err = t.materializeFile(filePath, f); err != nil {
 				if errors.Is(err, fs.ErrNotExist) {
@@ -177,7 +183,7 @@ func (t *TreeRepository) materializeDirectory(dirDigest *repb.Digest, nodePath s
 				return nil, fmt.Errorf("failed to materialize file: %w", err)
 			}
 		}
-		for _, sl := range d.Symlinks {
+		for _, sl := range dir.Symlinks {
 			slPath := filepath.Join(tmpPath, sl.Name)
 			if err = os.Symlink(sl.Target, slPath); err != nil {
 				return nil, fmt.Errorf("failed to create symlink: %w", err)
@@ -185,7 +191,7 @@ func (t *TreeRepository) materializeDirectory(dirDigest *repb.Digest, nodePath s
 		}
 
 		// Materialize all the subdirectories.
-		for _, sd := range d.Directories {
+		for _, sd := range dir.Directories {
 			sdNode, sdMissingBlobs, err := t.materializeDirectory(sd.Digest, filepath.Join(nodePath, sd.Name))
 			if err != nil {
 				return nil, fmt.Errorf("failed to materialize subdirectory: %w", err)
@@ -200,15 +206,15 @@ func (t *TreeRepository) materializeDirectory(dirDigest *repb.Digest, nodePath s
 		// Finally, set the directory properties. We have to do this after the files have been
 		// materialized, because otherwise the mtime of the directory would be updated to the
 		// current time.
-		if d.NodeProperties != nil {
-			if d.NodeProperties.UnixMode != nil {
-				if err = os.Chmod(tmpPath, os.FileMode(d.NodeProperties.UnixMode.Value)); err != nil {
+		if dir.NodeProperties != nil {
+			if dir.NodeProperties.UnixMode != nil {
+				if err = os.Chmod(tmpPath, os.FileMode(dir.NodeProperties.UnixMode.Value)); err != nil {
 					return nil, fmt.Errorf("failed to set mode: %w", err)
 				}
 			}
 
-			if d.NodeProperties.Mtime != nil {
-				time := d.NodeProperties.Mtime.AsTime()
+			if dir.NodeProperties.Mtime != nil {
+				time := dir.NodeProperties.Mtime.AsTime()
 				if err = os.Chtimes(tmpPath, time, time); err != nil {
 					return nil, fmt.Errorf("failed to set mtime: %w", err)
 				}
