@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b44be44_dad72148",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T09:24:11Z",
+      "side": 1,
+      "message": "it just forces \"writes\" mode during the build,\nrevert original mode no matter what it did.",
+      "parentUuid": "7ca18946_391b9041",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 10
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c363ac0e_fecd59d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-27T09:19:56Z",
       "side": 1,
       "message": "I wonder if build should stop if it failed to switch redirect mode to writes.",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 118
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f2611b_50aacc1b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T09:24:11Z",
+      "side": 1,
+      "message": "not sure which is better...",
+      "parentUuid": "c363ac0e_fecd59d9",
       "range": {
         "startLine": 465,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48764e9_12f1bd4e",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/cog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T09:24:11Z",
+      "side": 1,
+      "message": "but need to create this request for each call (because we can\u0027t share Insertions)?",
+      "parentUuid": "0d80cfef_f0281c69",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1194d689_dff8471b",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-27T09:19:56Z",
       "side": 1,
       "message": "Should it check if mode is either of \"reads\" or \"writes\"?",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "00f85ae29d877758c8c35b625497d5de1ceb61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7b47c4_01baee91",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/cog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T09:24:11Z",
+      "side": 1,
+      "message": "need that?",
+      "parentUuid": "1194d689_dff8471b",
       "range": {
         "startLine": 145,
         "startChar": 67,
