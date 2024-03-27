@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f53764_a12678be",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-03-27T16:18:51Z",
+      "side": 1,
+      "message": "While the logic is correct but the name throws me off. lsesInSU sounded like the duts in scheduling units. But it is more like a dutIsSUMap where key is dut name, value is true/false. Considering using `dutIsSUMap`, `isSUMap` or `isSU`",
+      "range": {
+        "startLine": 108,
+        "startChar": 24,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "c822a1f16ba9d14adba208de8ec47a38093faa76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
