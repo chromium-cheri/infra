@@ -205,6 +205,30 @@
       },
       "revId": "9f777d63f19e3bf2021279cee4dbc3c36c3d8e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9722ae4d_da6d5957",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/proto/local_rpc_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T08:10:02Z",
+      "side": 1,
+      "message": "was used before (at #27 before edition\u003d\"2023\")",
+      "parentUuid": "3a1435d0_1ac36123",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "9f777d63f19e3bf2021279cee4dbc3c36c3d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
