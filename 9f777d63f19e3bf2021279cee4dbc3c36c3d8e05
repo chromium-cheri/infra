@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11452023_a5e12ecd",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/proto/local_rpc_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T07:53:56Z",
+      "side": 1,
+      "message": "better to not leak internal stuff as much as possible?",
+      "parentUuid": "02611caf_e9edbee1",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 10
+      },
+      "revId": "9f777d63f19e3bf2021279cee4dbc3c36c3d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b9b2369_dce1ee36",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51ef904_b67386b0",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/proto/local_rpc_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T07:53:56Z",
+      "side": 1,
+      "message": "better to use the same as original proto?",
+      "parentUuid": "5b9b2369_dce1ee36",
+      "revId": "9f777d63f19e3bf2021279cee4dbc3c36c3d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f45fc9c_42604aa0",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-27T07:51:20Z",
       "side": 1,
       "message": "This is not necessary now?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "9f777d63f19e3bf2021279cee4dbc3c36c3d8e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb2ee65_95608430",
+        "filename": "go/src/infra/build/siso/toolsupport/cogutil/proto/local_rpc_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-27T07:53:56Z",
+      "side": 1,
+      "message": "better to use the same as original proto?",
+      "parentUuid": "9f45fc9c_42604aa0",
       "range": {
         "startLine": 18,
         "startChar": 2,
