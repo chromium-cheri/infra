@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1455b115_4851075f",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-27T07:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30034b1e_f2d67f70",
+      "revId": "85945995e320031cc3519c7aa6a4afdca6db5ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9acb691_1c9f96f9",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-04T01:08:02Z",
       "side": 1,
       "message": "no need to remove the tmp file?",
+      "revId": "85945995e320031cc3519c7aa6a4afdca6db5ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df35e90c_6e0d5c68",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-27T07:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9acb691_1c9f96f9",
       "revId": "85945995e320031cc3519c7aa6a4afdca6db5ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b905cd93_3352e5aa",
+        "filename": "go/src/infra/build/kajiya/actioncache/local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-27T07:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a60400_227aa4ce",
+      "revId": "85945995e320031cc3519c7aa6a4afdca6db5ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5865b8f_0d077b8b",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-03-04T01:08:02Z",
       "side": 1,
       "message": "check cache and put action result in singleflight ?",
+      "revId": "85945995e320031cc3519c7aa6a4afdca6db5ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b1e894_0c1ea344",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-27T07:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5865b8f_0d077b8b",
       "revId": "85945995e320031cc3519c7aa6a4afdca6db5ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
