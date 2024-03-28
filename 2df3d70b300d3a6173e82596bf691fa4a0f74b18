@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20723593_47e9eb55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-03-28T04:55:34Z",
+      "side": 1,
+      "message": "Mhm.. of course base64 is a good encoding for []byte, but hashes are traditionally printed as hex strings. Other tools also expect hashes as hex strings, so if Siso prints them base64 encoded, I would have to convert them first when (for example) searching for the same digest in the log files of another system.\n\nIs this `cmdhash` something purely internal of Siso, or is it part of the REAPI? If it\u0027s just some internal opaque identifier of Siso, I guess it\u0027s fine. But if it is also used as part of REAPI protos, I think it would be better to use hex encoding.\n\nYou write \"but cmdhash is used in json (`siso fs export`), and json uses base64-encoding\" - I just ran `siso fs export -C out/fastbuild`, but I didn\u0027t see any base64 encoded hashes?\n\nExample:\n```\n$ siso fs export -C out/fastbuild\n...\n  {\n   \"id\": {\n    \"mod_time\": 1711042188021637678\n   },\n   \"name\": \"/usr/local/google/home/philwo/chromium/src/third_party/rust-toolchain/lib/rustlib/src/rust/vendor/libz-sys-1.1.15/src/zlib-ng/arch/s390/self-hosted-builder/fs/usr/bin/actions-runner\",\n   \"digest\": {\n    \"hash\": \"f647e18728ea15fe927ac9f8cba83a5b343654a0e91b5ebe653bae7af7375110\",\n    \"size_bytes\": 991\n   },\n   \"is_executable\": true,\n   \"updated_time\": 1711042188021637678\n  },\n...\n```",
+      "revId": "2df3d70b300d3a6173e82596bf691fa4a0f74b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
