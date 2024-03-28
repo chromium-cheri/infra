@@ -70,6 +70,24 @@
       "parentUuid": "09981922_07268333",
       "revId": "1f37c9b152b4b6dc77b2610f07a3127b2dfb954b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4937062_b2052ea4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-28T20:41:26Z",
+      "side": 1,
+      "message": "Yea, that\u0027s actually a good solution, we can do a one time backfill and then start to enforce that in MachineLSE creation.",
+      "parentUuid": "58c602a0_b741cba4",
+      "revId": "1f37c9b152b4b6dc77b2610f07a3127b2dfb954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
