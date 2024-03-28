@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e291687b_adf6a182",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-28T19:58:14Z",
+      "side": 1,
+      "message": "Renamed to `AddLineToFile`",
+      "parentUuid": "4e6e729d_ef88debe",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 67
+      },
+      "revId": "3b82f411138aaf60bab6830c27d58f8d95db4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2fdfa2_a1a62c1a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8eba370_2387fc4d",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-28T19:58:14Z",
+      "side": 1,
+      "message": "Removed stale comment",
+      "parentUuid": "6a2fdfa2_a1a62c1a",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "3b82f411138aaf60bab6830c27d58f8d95db4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd6ffe9_434f54a1",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-25T21:06:10Z",
       "side": 1,
       "message": "If it just removes a line, then why have the config context here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "3b82f411138aaf60bab6830c27d58f8d95db4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af60cbf_dd25ab97",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-03-28T19:58:14Z",
+      "side": 1,
+      "message": "Renamed to `RemoveLineFromFile`",
+      "parentUuid": "9dd6ffe9_434f54a1",
       "range": {
         "startLine": 36,
         "startChar": 5,
