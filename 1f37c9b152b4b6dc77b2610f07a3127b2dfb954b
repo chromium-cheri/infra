@@ -52,6 +52,24 @@
       "parentUuid": "0b7fa2bd_be1a4f90",
       "revId": "1f37c9b152b4b6dc77b2610f07a3127b2dfb954b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c602a0_b741cba4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-03-28T19:38:21Z",
+      "side": 1,
+      "message": "I see that makes sense. Would it be helpful to include this hive calculation logic directly in MachineLSE creation? So that when creating a new machineLSE if the user passes a blank hive, UFS determines the hive based on hostname and stores that value in datastore?\n\nIn any case, I will update my cl to match your feedback, thank you for the clarification!",
+      "parentUuid": "09981922_07268333",
+      "revId": "1f37c9b152b4b6dc77b2610f07a3127b2dfb954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
