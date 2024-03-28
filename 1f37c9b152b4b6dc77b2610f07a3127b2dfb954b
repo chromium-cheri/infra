@@ -16,6 +16,24 @@
       "message": "Use the same way [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/dumper/queen.go#82) to get hive, so it handles empty hive case?",
       "revId": "1f37c9b152b4b6dc77b2610f07a3127b2dfb954b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7fa2bd_be1a4f90",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-03-28T14:52:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is a good idea. `GetHiveForDut` determines the hive from the hostname not from the datastore value. IIUC, this means that it is possible for `GetHiveForDut` to return 2 different hive values for 2 DUTs with empty datastore hive.\n\nThis might be disconcerting for the user creating/updating the Scheduling Unit. The user might see empty hive when getting the LSEs through shivas but will get an error message (DUTs have different hive) when trying to create a Scheduling Unit.",
+      "parentUuid": "1a55a8be_4a2daf55",
+      "revId": "1f37c9b152b4b6dc77b2610f07a3127b2dfb954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
