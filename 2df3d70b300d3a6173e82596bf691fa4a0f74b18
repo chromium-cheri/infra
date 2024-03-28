@@ -52,6 +52,29 @@
       "parentUuid": "caf5451f_423f0a47",
       "revId": "2df3d70b300d3a6173e82596bf691fa4a0f74b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ca57f3_4345452c",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-03-28T05:06:56Z",
+      "side": 1,
+      "message": "Is it better to have `CmdHashString()` or some function so that it doesn\u0027t need to repeat EncodeToString?",
+      "range": {
+        "startLine": 309,
+        "startChar": 31,
+        "endLine": 309,
+        "endChar": 79
+      },
+      "revId": "2df3d70b300d3a6173e82596bf691fa4a0f74b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
