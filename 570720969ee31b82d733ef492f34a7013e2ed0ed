@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "582bed20_bb4d8744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-03-28T01:26:38Z",
+      "side": 1,
+      "message": "discussed in chat - gae library could grow a \u0027lowlevel\u0027 sub-package (name TBD) which contains a slightly nicer interface than the RawInterface exposed by the datastore api, but not nearly as magical as the high-level API exposed there. Agreed that RawInterface actually does what\u0027s needed here, just annoying to use directly.",
+      "revId": "570720969ee31b82d733ef492f34a7013e2ed0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de66c07f_673a89a4",
