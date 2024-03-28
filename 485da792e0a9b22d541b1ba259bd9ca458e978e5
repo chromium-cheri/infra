@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b51548_8ce39995",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-28T17:49:45Z",
+      "side": 1,
+      "message": "Some possibilities are that it has to do with PATHEXT having \".EXE\" and our binaries having \".exe\", maybe it became case-sensitive somehow. Or something to do with \"[...] and has an executable file extension [...]\" of https://go.dev/doc/go1.22#os/exec triggering in our case somehow.\n\nShould be easy to reproduce and zero-in.\n\nThanks for the fix in the meantime.",
+      "revId": "485da792e0a9b22d541b1ba259bd9ca458e978e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2d030f_4ea1bd07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-03-28T17:49:45Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "485da792e0a9b22d541b1ba259bd9ca458e978e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
