@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90dc3b84_ac5868fe",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-03-28T17:31:05Z",
+      "side": 1,
+      "message": "This is the fix.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "46274829f0563b3c0fe290382db3681fd46cc9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
