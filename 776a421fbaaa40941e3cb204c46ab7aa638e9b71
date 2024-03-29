@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d3f2dc_4da0d08d",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-29T04:32:16Z",
+      "side": 1,
+      "message": "depfile contains \"\u003ctarget\u003e: \u003cdependencyList\u003e\".\nit is better to check \u003ctarget\u003e is step\u0027s output, but not yet checked.",
+      "parentUuid": "1bd6855c_19d8cc5f",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 51
+      },
+      "revId": "776a421fbaaa40941e3cb204c46ab7aa638e9b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0682846c_fe768b27",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-29T04:29:16Z",
       "side": 1,
       "message": "showIncludes",
+      "range": {
+        "startLine": 129,
+        "startChar": 45,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "776a421fbaaa40941e3cb204c46ab7aa638e9b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710c6d66_20ca9a55",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-29T04:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0682846c_fe768b27",
       "range": {
         "startLine": 129,
         "startChar": 45,
