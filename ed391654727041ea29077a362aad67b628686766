@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2738fc78_17bd15e4",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-29T08:13:50Z",
+      "side": 1,
+      "message": "😱 (nit, obviously)\n\n```suggestion\nfunc labelsToDimensions(ctx context.Context, labels model.SchedulableLabels) *schedulingAPI.SwarmingDimensions {\n```",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb89e03_cb3c2e9b",
@@ -37,6 +54,40 @@
       "writtenOn": "2024-03-29T00:40:12Z",
       "side": 1,
       "message": "Consider using existing utils in [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/utils/output.go#132) and wrap it into func like `GetAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb.MachineLSE, error)`? So we can save a lot of indentation to have better readability:\n\n```\nres, err :\u003d GetAllMachineLSEs()\nif err !\u003d nil {\n    return err\n}\nfor lse :\u003d res {\n   do things..\n}\n```",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e45f81_10327703",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-29T08:13:50Z",
+      "side": 1,
+      "message": "There are a lot of nesting going on in there. Some of which you can avoid by not having anonymous function.",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3607ad_47d89d88",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-03-29T08:13:50Z",
+      "side": 1,
+      "message": "Why?",
       "revId": "ed391654727041ea29077a362aad67b628686766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
