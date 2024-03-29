@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19144d8_71b8403d",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-29T08:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364c29f7_e1ca1914",
+      "range": {
+        "startLine": 257,
+        "startChar": 109,
+        "endLine": 257,
+        "endChar": 110
+      },
+      "revId": "ae152d4511aa49fcb724d1c4b2135facc0feb546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd141f31_4b376f26",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-29T08:04:24Z",
       "side": 1,
       "message": "Is it fine if dep is in direct inputs too?",
+      "range": {
+        "startLine": 274,
+        "startChar": 52,
+        "endLine": 274,
+        "endChar": 60
+      },
+      "revId": "ae152d4511aa49fcb724d1c4b2135facc0feb546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82a7ac4_b3d7d54f",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-29T08:08:45Z",
+      "side": 1,
+      "message": "yeah, indirect inputs contains direct inputs.",
+      "parentUuid": "fd141f31_4b376f26",
       "range": {
         "startLine": 274,
         "startChar": 52,
