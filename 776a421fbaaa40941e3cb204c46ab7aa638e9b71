@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab961a6_f314b487",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-29T04:34:41Z",
+      "side": 1,
+      "message": "I think the comment is still not clear what asking for to readers.\nIs this asking readers to change deps output? If so, why it is written in check function?",
+      "parentUuid": "3823ce2d_870e621f",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 51
+      },
+      "revId": "776a421fbaaa40941e3cb204c46ab7aa638e9b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0682846c_fe768b27",
         "filename": "go/src/infra/build/siso/build/deps_msvc.go",
         "patchSetId": 2
