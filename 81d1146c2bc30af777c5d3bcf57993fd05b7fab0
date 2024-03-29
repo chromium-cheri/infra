@@ -22,6 +22,30 @@
       },
       "revId": "81d1146c2bc30af777c5d3bcf57993fd05b7fab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c529385b_4ec403a2",
+        "filename": "go/src/infra/build/siso/toolsupport/makeutil/deps_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-29T09:00:08Z",
+      "side": 1,
+      "message": "maybe, there is no formal syntax for that (in makefile)?",
+      "parentUuid": "4a66c6b6_defaa1fc",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "81d1146c2bc30af777c5d3bcf57993fd05b7fab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
