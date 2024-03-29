@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb89e03_cb3c2e9b",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-29T00:40:12Z",
+      "side": 1,
+      "message": "Use `ufsUtil.OSNamespace`?",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee672f53_eb8cba36",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-29T00:40:12Z",
+      "side": 1,
+      "message": "Consider using existing utils in [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/utils/output.go#132) and wrap it into func like `GetAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb.MachineLSE, error)`? So we can save a lot of indentation to have better readability:\n\n```\nres, err :\u003d GetAllMachineLSEs()\nif err !\u003d nil {\n    return err\n}\nfor lse :\u003d res {\n   do things..\n}\n```",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e3f811_4603f7f0",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-29T00:40:12Z",
+      "side": 1,
+      "message": "A problem here is we cannot assume every DUT in UFS should be present to scheduling layer, e.g. if a DUT is added to a scheduling unit, then itself shouldn\u0027t be exposed. You may reference some logic in here https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/dumper/queen.go#35",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47ed78b_a63a54a5",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-03-29T00:40:12Z",
+      "side": 1,
+      "message": "Consider split https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go#160 into a standalone util and reuse it?",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
