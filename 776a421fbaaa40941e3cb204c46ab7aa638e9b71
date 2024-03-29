@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fb8011_cad75eff",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-03-29T04:59:08Z",
+      "side": 1,
+      "message": "it should have such check, but not yet implemented.",
+      "parentUuid": "dab961a6_f314b487",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 51
+      },
+      "revId": "776a421fbaaa40941e3cb204c46ab7aa638e9b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0682846c_fe768b27",
