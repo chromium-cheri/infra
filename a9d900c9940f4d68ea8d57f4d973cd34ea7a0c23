@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83121606_ccc33b9b",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-29T05:14:12Z",
+      "side": 1,
+      "message": "Better to show which targets we need to use this config?",
+      "range": {
+        "startLine": 257,
+        "startChar": 85,
+        "endLine": 257,
+        "endChar": 89
+      },
+      "revId": "a9d900c9940f4d68ea8d57f4d973cd34ea7a0c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299f7ac3_e127b86e",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-03-29T05:14:12Z",
+      "side": 1,
+      "message": "What do we want to check and why do we need to check indirect inpus?",
+      "range": {
+        "startLine": 274,
+        "startChar": 32,
+        "endLine": 274,
+        "endChar": 59
+      },
+      "revId": "a9d900c9940f4d68ea8d57f4d973cd34ea7a0c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
