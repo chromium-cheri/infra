@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0dbd62_a7bad026",
+        "filename": "3pp/cpython3_dynamic/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1333190
+      },
+      "writtenOn": "2024-03-30T00:08:47Z",
+      "side": 1,
+      "message": "This is updated.",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "0070a1d322e207bf3b98d4cef213f8ecdc792696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051e5634_3abcd47b",
+        "filename": "3pp/cpython3_dynamic/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1333190
+      },
+      "writtenOn": "2024-03-30T00:08:47Z",
+      "side": 1,
+      "message": "Commented out.",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 51
+      },
+      "revId": "0070a1d322e207bf3b98d4cef213f8ecdc792696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
