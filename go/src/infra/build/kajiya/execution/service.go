@@ -10,16 +10,15 @@ import (
 	"fmt"
 	"io/fs"
 	"log"
-	"sync"
 	"time"
 
 	"cloud.google.com/go/longrunning/autogen/longrunningpb"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"golang.org/x/sync/singleflight"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 
 	"infra/build/kajiya/actioncache"
@@ -34,10 +33,8 @@ type Service struct {
 	actionCache *actioncache.ActionCache
 	cas         *blobstore.ContentAddressableStorage
 
-	// actionDigestMutexes is a map of action digests to mutexes.
-	// It's used to prevent multiple clients from executing the same action at the same time.
-	// TODO: Implement garbage collection of old entries?
-	actionDigestMutexes sync.Map
+	// actionDigestDeduper merges multiple parallel requests for the same action.
+	actionDigestDeduper singleflight.Group
 }
 
 // ExecutorInterface is an interface of Executor.
@@ -78,6 +75,22 @@ func (s *Service) Execute(request *repb.ExecuteRequest, executeServer repb.Execu
 	start := time.Now()
 	err := s.execute(request, executeServer)
 	duration := time.Since(start)
+
+	if err != nil {
+		// Postprocess the error to better fit into gRPC status codes.
+		var mberr *blobstore.MissingBlobsError
+		if errors.As(err, &mberr) {
+			// If the underlying error is a MissingBlobsError, it already implements the
+			// GRPCStatus method, so we can return it directly. We could also return it
+			// directly, because status.FromError will correctly handle wrapped errors.
+			// But that would return the full error chain in the message, which is not
+			// very useful and wastes bytes.
+			err = mberr
+		} else if _, ok := status.FromError(err); !ok {
+			err = status.Errorf(codes.Internal, "failed to execute action: %v", err)
+		}
+	}
+
 	if err != nil {
 		log.Printf("🚨 Execute(%v) => Error: %v", request.ActionDigest, err)
 	} else {
@@ -98,93 +111,76 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 		return status.Errorf(codes.InvalidArgument, "invalid action digest: %v", err)
 	}
 
-	// If we have an action cache, check if the action is already cached.
-	// If so, return the cached result.
-	if s.actionCache != nil && !request.SkipCacheLookup {
-		resp, err := s.checkActionCache(actionDigest)
-		if err != nil {
-			if !errors.Is(err, fs.ErrNotExist) {
-				return status.Errorf(codes.Internal, "failed to check action cache: %v", err)
-			}
-		}
-		if resp != nil {
-			return executeServer.Send(resp)
-		}
-	}
-
 	// Fetch the Action from the CAS.
-	action, err := s.getAction(actionDigest)
-	if err != nil {
+	action := &repb.Action{}
+	if err := s.cas.Proto(actionDigest, action); err != nil {
 		return err
 	}
 
-	// According to the REAPI specification, in-flight requests for the same `Action` may not be
-	// merged if the `DoNotCache` bit is set.
-	if !action.DoNotCache {
-		// By locking on the action digest, we ensure that only one client can execute the action at
-		// a time. Other clients will block until the action is done executing, and then they will
-		// get the result from the cache. This improves efficiency and performance by avoiding
-		// duplicate work.
-		actionDigestMutex, _ := s.actionDigestMutexes.LoadOrStore(actionDigest, &sync.Mutex{})
-		actionDigestMutex.(*sync.Mutex).Lock()
-		defer actionDigestMutex.(*sync.Mutex).Unlock()
-	}
+	// According to the REAPI specification, in-flight requests for the same `Action` may be
+	// merged unless the `DoNotCache` bit is set. This improves efficiency and performance by
+	// avoiding duplicate work.
+	var reply *longrunningpb.Operation
+	if action.DoNotCache {
+		var ar *repb.ActionResult
+		ar, err = s.executor.Execute(action)
+		if err != nil {
+			return err
+		}
+		reply, err = wrapActionResult(actionDigest, ar, false)
+	} else {
+		var r any
+		r, err, _ = s.actionDigestDeduper.Do(actionDigest.String(), func() (interface{}, error) {
+			// If we have an action cache, check if the action is already cached.
+			if s.actionCache != nil && !request.SkipCacheLookup {
+				ar, err := s.actionCache.Get(actionDigest)
+				if err != nil && !errors.Is(err, fs.ErrNotExist) {
+					return nil, fmt.Errorf("failed to get action from cache: %w", err)
+				}
+				if ar != nil {
+					return wrapActionResult(actionDigest, ar, true)
+				}
+			}
 
-	// Execute the action.
-	actionResult, err := s.executor.Execute(action)
+			// Otherwise, execute the action.
+			ar, err := s.executor.Execute(action)
+			if err != nil {
+				return nil, err
+			}
+
+			// Store the result in the action cache if possible.
+			if s.actionCache != nil && !action.DoNotCache && ar.ExitCode == 0 {
+				if err := s.actionCache.Put(actionDigest, ar); err != nil {
+					return nil, fmt.Errorf("failed to put action into cache: %w", err)
+				}
+			}
+
+			return wrapActionResult(actionDigest, ar, false)
+		})
+		if r != nil {
+			reply = r.(*longrunningpb.Operation)
+		}
+	}
 	if err != nil {
-		// If the underlying error is a MissingBlobsError, it already implements the
-		// GRPCStatus method, so we can return it directly.
-		var mbe *blobstore.MissingBlobsError
-		if errors.As(err, &mbe) {
-			return mbe
-		}
-		// Otherwise, return a generic internal error.
-		return status.Errorf(codes.Internal, "failed to execute action: %v", err)
-	}
-
-	// Store the result in the action cache.
-	if s.actionCache != nil && !action.DoNotCache && actionResult.ExitCode == 0 {
-		if err = s.actionCache.Put(actionDigest, actionResult); err != nil {
-			return status.Errorf(codes.Internal, "failed to put action into cache: %v", err)
-		}
+		return err
 	}
 
 	// Send the result to the client.
-	op, err := s.wrapActionResult(actionDigest, actionResult, false)
-	if err != nil {
-		return err
-	}
-	if err = executeServer.Send(op); err != nil {
-		return status.Errorf(codes.Internal, "failed to send result to client: %v", err)
+	if err := executeServer.Send(reply); err != nil {
+		return fmt.Errorf("failed to send result to client: %w", err)
 	}
 
 	return nil
 }
 
-func (s *Service) checkActionCache(d digest.Digest) (*longrunningpb.Operation, error) {
-	// Try to get the result from the cache.
-	actionResult, err := s.actionCache.Get(d)
-	if err != nil {
-		return nil, err
-	}
-
-	// Nice, cache hit! Let's wrap it up and send it to the client.
-	op, err := s.wrapActionResult(d, actionResult, true)
-	if err != nil {
-		return nil, err
-	}
-	return op, nil
-}
-
-func (s *Service) wrapActionResult(d digest.Digest, r *repb.ActionResult, cached bool) (*longrunningpb.Operation, error) {
+func wrapActionResult(d digest.Digest, r *repb.ActionResult, cached bool) (*longrunningpb.Operation, error) {
 	// Construct some metadata for the execution operation and wrap it in an Any.
 	md, err := anypb.New(&repb.ExecuteOperationMetadata{
 		Stage:        repb.ExecutionStage_COMPLETED,
 		ActionDigest: d.ToProto(),
 	})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to marshal metadata: %v", err)
+		return nil, fmt.Errorf("failed to marshal metadata: %w", err)
 	}
 
 	// Put the action result into an Any-wrapped ExecuteResponse.
@@ -193,7 +189,7 @@ func (s *Service) wrapActionResult(d digest.Digest, r *repb.ActionResult, cached
 		CachedResult: cached,
 	})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to marshal response: %v", err)
+		return nil, fmt.Errorf("failed to marshal response: %w", err)
 	}
 
 	// Wrap all the protos in another proto and return it.
@@ -206,24 +202,6 @@ func (s *Service) wrapActionResult(d digest.Digest, r *repb.ActionResult, cached
 		},
 	}
 	return op, nil
-}
-
-// getAction fetches the repb.Action with the given digest.Digest from our CAS.
-func (s *Service) getAction(d digest.Digest) (*repb.Action, error) {
-	// Fetch the Action from the CAS.
-	actionBytes, err := s.cas.Get(d)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to get action from CAS: %v", err)
-	}
-
-	// Unmarshal the Action.
-	action := &repb.Action{}
-	err = proto.Unmarshal(actionBytes, action)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to unmarshal action: %v", err)
-	}
-
-	return action, nil
 }
 
 // WaitExecution waits for the specified execution to complete.
