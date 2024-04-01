@@ -133,6 +133,13 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 	// Execute the action.
 	actionResult, err := s.executor.Execute(action)
 	if err != nil {
+		// If the underlying error is a MissingBlobsError, it already implements the
+		// GRPCStatus method, so we can return it directly.
+		var mbe *blobstore.MissingBlobsError
+		if errors.As(err, &mbe) {
+			return mbe
+		}
+		// Otherwise, return a generic internal error.
 		return status.Errorf(codes.Internal, "failed to execute action: %v", err)
 	}
 
