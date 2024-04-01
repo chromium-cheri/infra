@@ -45,6 +45,7 @@ _SOURCE_BUILDERS = {
     'win10-code-coverage': _CLANG_SUPPORTED_EXTENSIONS,
     'android-code-coverage': ['.java'],
     'android-code-coverage-native': _CLANG_SUPPORTED_EXTENSIONS,
+    'android-cronet-code-coverage-native': _CLANG_SUPPORTED_EXTENSIONS,
     'ios-simulator-code-coverage': _CLANG_SUPPORTED_EXTENSIONS,
     'linux-chromeos-code-coverage': _CLANG_SUPPORTED_EXTENSIONS,
     'linux-code-coverage_unit': _CLANG_SUPPORTED_EXTENSIONS,
@@ -52,6 +53,7 @@ _SOURCE_BUILDERS = {
     'win10-code-coverage_unit': _CLANG_SUPPORTED_EXTENSIONS,
     'android-code-coverage_unit': ['.java'],
     'android-code-coverage-native_unit': _CLANG_SUPPORTED_EXTENSIONS,
+    'android-cronet-code-coverage-native_unit': _CLANG_SUPPORTED_EXTENSIONS,
     'ios-simulator-code-coverage_unit': _CLANG_SUPPORTED_EXTENSIONS,
     'linux-chromeos-code-coverage_unit': _CLANG_SUPPORTED_EXTENSIONS,
 }
