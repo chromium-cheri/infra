@@ -182,9 +182,14 @@ func (c *ContentAddressableStorage) Put(data []byte) (digest.Digest, error) {
 		if err != nil {
 			return nil, err
 		}
+		defer func() {
+			// Best effort cleanup in case something goes wrong.
+			if f != nil {
+				_ = f.Close()
+				_ = os.Remove(f.Name())
+			}
+		}()
 		if _, err := f.Write(data); err != nil {
-			// Safe to ignore, because we're returning an error anyway.
-			_ = f.Close()
 			return nil, err
 		}
 		if err := f.Close(); err != nil {
@@ -193,6 +198,8 @@ func (c *ContentAddressableStorage) Put(data []byte) (digest.Digest, error) {
 		if err := c.Adopt(d, f.Name()); err != nil {
 			return nil, err
 		}
+		f = nil // prevent defer from trying to remove the temporary file
+
 		return nil, nil
 	})
 	return d, err
