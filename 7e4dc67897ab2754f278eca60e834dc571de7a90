@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb20f1c5_b8a3c7fc",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-01T13:35:33Z",
+      "side": 1,
+      "message": "I feel `NewMissingBlobsError` sounds more natural.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34bc5253_85189b1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/kajiya/blobstore/errors.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\tErrMissingBlob \u003d NewMissingBlobsError()\n"
+            },
+            {
+              "path": "go/src/infra/build/kajiya/blobstore/errors.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "func NewMissingBlobsError(blobs ...digest.Digest) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db3e0bf_fd6f286d",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-01T13:35:33Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "96dd2bea_0835c4e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/kajiya/blobstore/errors.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
