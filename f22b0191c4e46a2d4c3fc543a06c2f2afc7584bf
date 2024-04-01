@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc9070c_2898f11c",
+        "filename": "go/src/infra/tools/vpython/cmd/vpython3/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-01T23:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f7e3d5_4d921582",
+      "revId": "f22b0191c4e46a2d4c3fc543a06c2f2afc7584bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12380f0e_dfa3493b",
@@ -42,6 +60,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4d67e3_1f81d818",
+        "filename": "go/src/infra/tools/vpython/vpythoncommon/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-01T23:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12380f0e_dfa3493b",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "f22b0191c4e46a2d4c3fc543a06c2f2afc7584bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ba572b_c9cf53a9",
@@ -55,6 +97,30 @@
       "writtenOn": "2024-03-26T22:41:48Z",
       "side": 1,
       "message": "2.7",
+      "range": {
+        "startLine": 8,
+        "startChar": 24,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "f22b0191c4e46a2d4c3fc543a06c2f2afc7584bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457d3a95_4640f866",
+        "filename": "go/src/infra/tools/vpython/vpythoncommon/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-01T23:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ba572b_c9cf53a9",
       "range": {
         "startLine": 8,
         "startChar": 24,
