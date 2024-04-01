@@ -34,6 +34,24 @@
       "parentUuid": "aa4cc091_0fed9011",
       "revId": "f8bb5df7c041a935f1f4a57e0ce338c5fc7731df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45f21f0_26ddc505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-04-01T14:23:51Z",
+      "side": 1,
+      "message": "The metric is showing up from UFS just fine: http://shortn/_VuHRfDys8A",
+      "parentUuid": "1adc1daf_65830175",
+      "revId": "f8bb5df7c041a935f1f4a57e0ce338c5fc7731df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
