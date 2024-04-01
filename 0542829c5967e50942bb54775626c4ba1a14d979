@@ -16,6 +16,74 @@
       "message": "All race conditions have been fixed. Together with the parent CLs, Kajiya now passes high parallelism build tests of Chrome with 0% fallback and no errors in the log again.",
       "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5030047e_291d76a8",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:53:13Z",
+      "side": 1,
+      "message": "better to reply long running operation name when long running operation starts?",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bd024d_8436f692",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:53:13Z",
+      "side": 1,
+      "message": "prefer less indent for normal flow\n\n  if action.DoNotCache {\n     ..\n     return ..\n  }\n  r, err, _ :\u003d s.actionDigestDeduper.Do(..",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537ac6f3_fcae8348",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:53:13Z",
+      "side": 1,
+      "message": "better to reply long running operation name when long running operation starts?",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe13d596_1df14d00",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:53:13Z",
+      "side": 1,
+      "message": "operation name is not action digest?\noperation name should be distinct per each action execution even if action digest is the same (e.g. failed action, non-cached action etc) ?",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
