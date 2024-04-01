@@ -40,6 +40,16 @@ func ReserveDutConfig() *Configuration {
 			PlanCrOS: {
 				CriticalActions: []string{
 					"dut_state_reserved",
+					"Set DUT reason",
+				},
+				Actions: map[string]*Action{
+					"Set DUT reason": {
+						ExecName: "dut_state_reason_set_from_tags",
+						ExecExtraArgs: []string{
+							"tag_name:comment",
+						},
+						AllowFailAfterRecovery: true,
+					},
 				},
 			},
 		},
