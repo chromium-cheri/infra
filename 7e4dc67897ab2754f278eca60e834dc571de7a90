@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23531196_ba609254",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:41:04Z",
+      "side": 1,
+      "message": "need this?",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0aad0e_e7fb5add",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:41:04Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb20f1c5_b8a3c7fc",
         "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
         "patchSetId": 2
@@ -48,6 +82,57 @@
           ]
         }
       ],
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613af621_2b891e0b",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:41:04Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47ab948_106a2f7d",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:41:04Z",
+      "side": 1,
+      "message": "if len(blobs) \u003d\u003d 0 {\n  return nil\n}\n?",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7d4838_62eb5592",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-01T23:41:04Z",
+      "side": 1,
+      "message": "better to add comment that it just checks type equality, but not checks missing blobs equality?\n\nbtw, better to use As() rather than Is() for such check?",
       "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
