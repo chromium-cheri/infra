@@ -16,6 +16,24 @@
       "message": "We\u0027ll see if the focal builds are still needed for old machines in the fleet...",
       "revId": "e93fef15e98e1d4280773a84e92395180332274c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b149c0_9de9078e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-01T17:30:17Z",
+      "side": 1,
+      "message": "Oh, actually, these are ci, not internal so these are just for visibility",
+      "parentUuid": "a182d115_e8298108",
+      "revId": "e93fef15e98e1d4280773a84e92395180332274c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
