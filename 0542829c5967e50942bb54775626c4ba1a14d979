@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14db276_4a31a2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-01T12:29:11Z",
+      "side": 1,
+      "message": "All race conditions have been fixed. Together with the parent CLs, Kajiya now passes high parallelism build tests of Chrome with 0% fallback and no errors in the log again.",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
