@@ -214,12 +214,18 @@ func Parse(fname string, r io.Reader) (*NinjaLog, error) {
 		// multi threads. So, it adds 1 minute buffer.
 		if step.End+1*time.Minute < lastStep.End {
 			nlog.Start = lineno
-			nlog.Steps = nil
+			nlog.Steps = []Step{
+				{
+					End: step.Start,
+					Out: "loading ninja file?",
+				},
+			}
 		}
 		nlog.Steps = append(nlog.Steps, step)
 		lastStep = step
 		lineno++
 	}
+
 	if err := scanner.Err(); err != nil {
 		return nil, fmt.Errorf("error at %d: %v", lineno, err)
 	}
