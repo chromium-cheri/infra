@@ -179,6 +179,9 @@ func (s *Service) read(request *bspb.ReadRequest, server bspb.ByteStream_ReadSer
 	// Open the file and seek to the offset.
 	f, err := s.cas.Open(d, request.ReadOffset, request.ReadLimit)
 	if err != nil {
+		if errors.Is(err, ErrMissingBlob) {
+			return status.Errorf(codes.NotFound, "blob not found: %v", err)
+		}
 		return status.Errorf(codes.Internal, "failed to open file: %v", err)
 	}
 	defer func() {
@@ -498,7 +501,7 @@ func (s *Service) batchReadBlobs(request *repb.BatchReadBlobsRequest) (*repb.Bat
 		// Read the blob from the CAS.
 		data, err := s.cas.Get(dg)
 		if err != nil {
-			if errors.Is(err, fs.ErrNotExist) {
+			if errors.Is(err, ErrMissingBlob) {
 				// The blob doesn't exist. Add a response with an appropriate status code.
 				response.Responses = append(response.Responses, &repb.BatchReadBlobsResponse_Response{
 					Digest: d,
