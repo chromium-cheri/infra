@@ -84,6 +84,81 @@
       },
       "revId": "73e4ed7921923b8d3408bf4e79df0cb685b44d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e317fa3f_26d196b1",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T06:15:27Z",
+      "side": 1,
+      "message": "This isn\u0027t a good layer to fix the issue.",
+      "parentUuid": "4281ba2e_75212c0c",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "revId": "73e4ed7921923b8d3408bf4e79df0cb685b44d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d446e8e9_7d9ca499",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T06:15:27Z",
+      "side": 1,
+      "message": "Is it better to prepend startupOverhead?",
+      "range": {
+        "startLine": 236,
+        "startChar": 21,
+        "endLine": 236,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b000f9b_a05f5760",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "\t\tnlog.Steps \u003d append([]Step{Step{\n"
+            },
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\t\t}}, nlog.Steps...)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73e4ed7921923b8d3408bf4e79df0cb685b44d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
