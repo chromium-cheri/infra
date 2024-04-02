@@ -81,6 +81,30 @@
       },
       "revId": "759fe7e3c91ee113ae6ac59f6feb41aaa9811edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef13f28_b2f689c8",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-02T19:20:11Z",
+      "side": 1,
+      "message": "I see no reason why device-manager can\u0027t be upgrades. It doesn\u0027t use any pgx features.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5414020",
+      "parentUuid": "ca66279c_779a5d53",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "759fe7e3c91ee113ae6ac59f6feb41aaa9811edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
