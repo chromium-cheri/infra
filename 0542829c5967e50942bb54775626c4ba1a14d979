@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9495cb29_8ca00906",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T10:09:03Z",
+      "side": 1,
+      "message": "Yeah, but if we do this, then the client might disconnect and attempt to use the WaitExecute or GetOperation RPC methods which we don\u0027t implement yet...\n\nI will add a full implementation for this in a follow-up CL. :)\nI\u0027ve added a TODO for this in the wrapActionResult function.",
+      "parentUuid": "5030047e_291d76a8",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13bd024d_8436f692",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-01T23:53:13Z",
       "side": 1,
       "message": "prefer less indent for normal flow\n\n  if action.DoNotCache {\n     ..\n     return ..\n  }\n  r, err, _ :\u003d s.actionDigestDeduper.Do(..",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9bb857_51378a9a",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T10:09:03Z",
+      "side": 1,
+      "message": "Ah, yes, thanks. Much nicer.",
+      "parentUuid": "13bd024d_8436f692",
       "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a325fc69_c3c77001",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T10:09:03Z",
+      "side": 1,
+      "message": "(see above)",
+      "parentUuid": "537ac6f3_fcae8348",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe13d596_1df14d00",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-04-01T23:53:13Z",
       "side": 1,
       "message": "operation name is not action digest?\noperation name should be distinct per each action execution even if action digest is the same (e.g. failed action, non-cached action etc) ?",
+      "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671574fd_865d0f73",
+        "filename": "go/src/infra/build/kajiya/execution/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T10:09:03Z",
+      "side": 1,
+      "message": "Mhm... good point. I\u0027ve made this a UUID here for now, which is fine as we only return a single operation response per request, and we don\u0027t implement GetOperations or WaitExecution yet.\n\nI will later in a follow-up CL implement that the operation name is kept consistent across the lifetime of a running action and also implement the missing RPC methods.",
+      "parentUuid": "fe13d596_1df14d00",
       "revId": "0542829c5967e50942bb54775626c4ba1a14d979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
