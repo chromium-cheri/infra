@@ -16,6 +16,24 @@
       "message": "Why change the year?",
       "revId": "4ea797d089ace13c40fff70af3f62004ee007b24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709f50db_debba190",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_indicator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-02T21:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1df538a_f07efa64",
+      "revId": "4ea797d089ace13c40fff70af3f62004ee007b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
