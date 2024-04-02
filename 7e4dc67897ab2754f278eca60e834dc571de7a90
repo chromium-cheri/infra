@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1511e315_ce80b479",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "23531196_ba609254",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c0aad0e_e7fb5add",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-01T23:41:04Z",
       "side": 1,
       "message": "doc comment on exported API",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875658f9_f0dbfbcb",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c0aad0e_e7fb5add",
       "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec18a14_01d4586e",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613af621_2b891e0b",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996ec6af_ee3e6c02",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Mhm, I think that\u0027s too verbose...\n\nThis function is called seven times in the code at the moment, and it would look unidiomatic in my eyes to have code like:\n\n```\nreturn nil, blobstore.NewMissingBlobsError(missingBlobs...)\n```\n\ncompared to other errors like \n\n\n. While Kajiya already has methods such as `NewService`, I don\u0027t think \n\nI checked the style guide / best practices and it has some guidance saying:\n\n\u003e Functions that return something are given noun-like names.\n\u003e Example: `func (c *Config) JobName(key string) (value string, ok bool)`\n\nSimilarly, it should be avoided to prefix method names with `Get`.\n\nhttps://google.github.io/styleguide/go/best-practices#naming-conventions",
+      "parentUuid": "eb20f1c5_b8a3c7fc",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47ab948_106a2f7d",
@@ -120,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b2eb25_d22e8362",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47ab948_106a2f7d",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d7d4838_62eb5592",
@@ -133,6 +229,24 @@
       "writtenOn": "2024-04-01T23:41:04Z",
       "side": 1,
       "message": "better to add comment that it just checks type equality, but not checks missing blobs equality?\n\nbtw, better to use As() rather than Is() for such check?",
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8be5c91_0a250f67",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Good idea, I replaced most usages with `As()` now.\n\nI also changed the `Is` method to check for equality with `fs.ErrNotExist`.",
+      "parentUuid": "1d7d4838_62eb5592",
       "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +306,30 @@
       "side": 1,
       "message": "Yes, the `Is` method implements an interface used by the `errors.Is` function from the standard library: https://github.com/golang/go/blob/3b29222ffdcaea70842ed167632468f54a1783ae/src/errors/wrap.go#L58\n\nIt ensures that you can compare any MissingBlobsError successfully against ErrMissingBlob like this:\n\n```\n_, err :\u003d someFunction()\nif errors.Is(err, ErrMissingBlob) {\n    // handle it as a missing blob error\n}\n```\n\nHowever, it turned out that my understanding of how custom error types should be written in Go wasn\u0027t correct. The `Is` method usually doesn\u0027t have to be overridden, because one should only use `errors.Is` when comparing errors against explicit sentinel errors, such as `fs.ErrNotExist` (which is just defined as `ErrNotExist   \u003d errors.New(\"file does not exist\")`, not as a `struct`).\n\nWhen using more complex custom error types that are defined as a struct, we shouldn\u0027t implement a custom `Is` method, instead these kind of errors should always be handled via `errors.As`, which will work out of the box:\n\n```\n_, err :\u003d someFunction()\nvar mberr *MissingBlobsError\nif errors.As(err, \u0026mberr) {\n    // handle it as a missing blob error\n} else {\n    // some other kind of error\n}\n```\n\nSo, I\u0027ll remove this and change the rest of the code accordingly.",
       "parentUuid": "1db3e0bf_fd6f286d",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "7e4dc67897ab2754f278eca60e834dc571de7a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312a21dd_972df5fa",
+        "filename": "go/src/infra/build/kajiya/blobstore/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-02T09:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ac2291_f986ab02",
       "range": {
         "startLine": 37,
         "startChar": 0,
