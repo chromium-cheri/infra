@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db861197_8bab7dfc",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T05:55:00Z",
+      "side": 1,
+      "message": "Can you add a comment for the reason as you explained in the CL description?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "9b59bffe368f2d4cd348779531b8a94e97aef4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
