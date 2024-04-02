@@ -20,6 +20,10 @@ import (
 var (
 	stepsTestCase = []ninjalog.Step{
 		{
+			End: 76 * time.Millisecond,
+			Out: "loading ninja file?",
+		},
+		{
 			Start:   76 * time.Millisecond,
 			End:     187 * time.Millisecond,
 			Out:     "resources/inspector/devtools_extension_api.js",

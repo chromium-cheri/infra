@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"regexp"
 	"sort"
 	"strconv"
@@ -195,7 +196,10 @@ func Parse(fname string, r io.Reader) (*NinjaLog, error) {
 		return nil, fmt.Errorf("unexpected format: %s", line)
 	}
 	nlog.Start = lineno
-	var lastStep Step
+	lastStep := Step{
+		End: time.Duration(math.MaxInt64),
+	}
+
 	for scanner.Scan() {
 		line := scanner.Text()
 		if line == "# end of ninja log" {
@@ -214,12 +218,18 @@ func Parse(fname string, r io.Reader) (*NinjaLog, error) {
 		// multi threads. So, it adds 1 minute buffer.
 		if step.End+1*time.Minute < lastStep.End {
 			nlog.Start = lineno
-			nlog.Steps = nil
+			nlog.Steps = []Step{
+				{
+					End: step.Start,
+					Out: "loading ninja file?",
+				},
+			}
 		}
 		nlog.Steps = append(nlog.Steps, step)
 		lastStep = step
 		lineno++
 	}
+
 	if err := scanner.Err(); err != nil {
 		return nil, fmt.Errorf("error at %d: %v", lineno, err)
 	}
@@ -295,6 +305,10 @@ func Dump(w io.Writer, steps []Step) error {
 		return err
 	}
 	for _, s := range steps {
+		if s.Out == "loading ninja file?" {
+			// Ignore ninja loading step as that is added in Parse.
+			continue
+		}
 		_, err = fmt.Fprintln(w, stepToLine(s))
 		if err != nil {
 			return err
