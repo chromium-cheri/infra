@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a4cf6b_8f5a7ec6",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T04:30:27Z",
+      "side": 1,
+      "message": "Is it better to stop the build as a failure at this point? \nIs there any use case where you want to run a use_remoteexec\u003dtrue build without `reproxyAddr`?",
+      "fixSuggestions": [
+        {
+          "fixId": "9f962243_51e10024",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 386,
+                "startChar": 0,
+                "endLine": 387,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn stats, fmt.Errorf(\"use_remoteexec\u003dtrue but reproxy is not running. need to use `autoninja`?\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca267a0a3eb93e089eea552b9e0eb7065702a79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
