@@ -53,6 +53,8 @@ fields:
             type: double
           - name: weighted_duration_sec
             type: double
+          - name: drag_duration_sec
+            type: double
   # This is also used for time partitioning in BQ table.
   - name: created_at
     type:
