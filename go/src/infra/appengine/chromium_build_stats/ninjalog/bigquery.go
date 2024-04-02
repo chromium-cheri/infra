@@ -84,6 +84,11 @@ var bqSchema = bigquery.Schema{
 				Name: "weighted_duration_sec",
 				Type: bigquery.FloatFieldType,
 			},
+			{
+				Name: "drag_duration_sec",
+				Type: bigquery.FloatFieldType,
+			},
+
 		},
 		Repeated: true,
 	},
