@@ -68,6 +68,24 @@
       "parentUuid": "8fb3d187_41cd71c8",
       "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c574428d_53e36d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-02T00:28:35Z",
+      "side": 1,
+      "message": "Related topic: if we store a step for creating sub step later, it\u0027s not possible to log into the parent step using its context anymore. Maybe something like `GetLogContext` or `step.WithContext(ctx) context.Context`? For latter one `step.StartStep(ctx, ...)` will be equivalent to `StartStep(step.WithContext(ctx), ...)`",
+      "parentUuid": "d5c82ca3_e3e1973c",
+      "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
