@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fbb149_9dfc0e5d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T00:47:19Z",
+      "side": 1,
+      "message": "I prefer a constant for the dummy output. also want to avoid `?` e.g. `startup overhead`",
+      "range": {
+        "startLine": 224,
+        "startChar": 11,
+        "endLine": 224,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e1572d5_ad12e1b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "const (\n\tstartupOverhead \u003d \"startup overhead\"\n)\n\n"
+            },
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tOut: startupOverhead,\n"
+            },
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "\t\tif s.Out \u003d\u003d startupOverhead {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e773d8f9437be99bf8c2292782570dd6c2949781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
