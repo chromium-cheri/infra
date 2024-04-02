@@ -220,16 +220,23 @@ func Parse(fname string, r io.Reader) (*NinjaLog, error) {
 		// multi threads. So, it adds 1 minute buffer.
 		if step.End+1*time.Minute < lastStep.End {
 			nlog.Start = lineno
-			nlog.Steps = []Step{
-				{
-					End: step.Start,
-					Out: startupOverhead,
-				},
-			}
+			nlog.Steps = nil
 		}
 		nlog.Steps = append(nlog.Steps, step)
 		lastStep = step
 		lineno++
+	}
+
+	minStart := time.Duration(math.MaxInt64)
+	for _, step := range nlog.Steps {
+		minStart = min(minStart, step.Start)
+	}
+
+	if minStart < time.Duration(math.MaxInt64) {
+		nlog.Steps = append(nlog.Steps, Step{
+			End: minStart,
+			Out: startupOverhead,
+		})
 	}
 
 	if err := scanner.Err(); err != nil {

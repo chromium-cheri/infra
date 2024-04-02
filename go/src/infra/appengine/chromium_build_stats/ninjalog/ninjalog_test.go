@@ -29,10 +29,6 @@ var (
 
 	stepsTestCase = []Step{
 		{
-			End: 76 * time.Millisecond,
-			Out: "ninja startup overhead",
-		},
-		{
 			Start:   76 * time.Millisecond,
 			End:     187 * time.Millisecond,
 			Out:     "resources/inspector/devtools_extension_api.js",
@@ -74,9 +70,13 @@ var (
 			Out:     "obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp",
 			CmdHash: "b211d373de72f455",
 		},
+		{
+			End: 76 * time.Millisecond,
+			Out: "ninja startup overhead",
+		},
 	}
 
-	stepsTestCaseLast = append(stepsTestCase, []Step{
+	stepsTestCaseLast = append(stepsTestCase[:len(stepsTestCase)-1], []Step{
 		{
 			Start:   900 * time.Millisecond,
 			End:     1000 * time.Millisecond,
@@ -88,6 +88,10 @@ var (
 			End:     999 * time.Millisecond,
 			Out:     "out/Release/obj/chrome/test/mini_installer/mini_installer_tests.stamp",
 			CmdHash: "b40242acfdb206f6",
+		},
+		{
+			End: 76 * time.Millisecond,
+			Out: "ninja startup overhead",
 		},
 	}...)
 

@@ -24,10 +24,6 @@ import (
 var (
 	stepsTestCase = []ninjalog.Step{
 		{
-			End: 76 * time.Millisecond,
-			Out: "ninja startup overhead",
-		},
-		{
 			Start:   76 * time.Millisecond,
 			End:     187 * time.Millisecond,
 			Out:     "resources/inspector/devtools_extension_api.js",
@@ -68,6 +64,10 @@ var (
 			End:     290 * time.Millisecond,
 			Out:     "obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp",
 			CmdHash: "b211d373de72f455",
+		},
+		{
+			End: 76 * time.Millisecond,
+			Out: "ninja startup overhead",
 		},
 	}
 
