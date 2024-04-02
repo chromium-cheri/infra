@@ -50,6 +50,30 @@
       ],
       "revId": "0c3f0bfa3c29dfa60b5b3df66b74110b097eab59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd17b13_2d546749",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-04-02T08:11:54Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ef84dee2_d48d304f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "0c3f0bfa3c29dfa60b5b3df66b74110b097eab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
