@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8b5d78_da7fa96e",
+        "filename": "go/src/infra/device_manager/internal/external/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-02T00:59:53Z",
+      "side": 1,
+      "message": "Same as comment in another CL, I think we need to unify the lib we generate bot dimension and use the same source for both `internal-print-bot-info` and here, so that we can handles scheduling unit and don\u0027t generate more diff during migration.",
+      "revId": "fe0edb320321a8df53d03d16ceb80615baba3b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
