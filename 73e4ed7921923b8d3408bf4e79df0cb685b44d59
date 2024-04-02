@@ -60,6 +60,30 @@
       ],
       "revId": "73e4ed7921923b8d3408bf4e79df0cb685b44d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4281ba2e_75212c0c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T06:06:10Z",
+      "side": 1,
+      "message": "Ah, it can\u0027t simply sort because it would mix up steps from multiple builds.",
+      "parentUuid": "5f34a200_d84848e7",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "revId": "73e4ed7921923b8d3408bf4e79df0cb685b44d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
