@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f34a200_d84848e7",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T06:04:43Z",
+      "side": 1,
+      "message": "Hmm, should we fix this workaround first? \n\n- Sort steps by end time\n  - Also, find min start.\n- Iterate sorted steps starting with the overhead step.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45759a52_cf80972e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "\n\tsort.Sort(ByEnd{Steps: nlog.Steps})\n\tminStart :\u003d time.Duration(math.MaxInt64)\n\tfor _, step :\u003d range nlog.Steps {\n\t\tminStart \u003d min(minStart, step.Start)\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "\t\tif step.End \u003c lastStep.End {\n"
+            },
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "73e4ed7921923b8d3408bf4e79df0cb685b44d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

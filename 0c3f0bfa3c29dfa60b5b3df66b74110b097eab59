@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef84dee2_d48d304f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-02T06:04:43Z",
+      "side": 0,
+      "message": "Why isn\u0027t it at the top of steps?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8126f0f7_09e2a49f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/app/pubsub_test.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\t\t{\n\t\t\tEnd: 76 * time.Millisecond,\n\t\t\tOut: \"ninja startup overhead\",\n\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/appengine/chromium_build_stats/app/pubsub_test.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0c3f0bfa3c29dfa60b5b3df66b74110b097eab59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
