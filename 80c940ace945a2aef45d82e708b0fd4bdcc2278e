@@ -50,6 +50,24 @@
       "message": "the behavior it has today is the safer one, I think - if you have two portions of the program each of which wants a log named \u0027stuff\u0027, the behavior gives those two areas their own logs.\n\nNote that the luci logging library is already hooked up to a log called \"log\" automatically on the context returned when making a new Step in a build context. If you are just looking for simple logging, then I would recommend that.",
       "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25872c01_7abe2866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-02T00:17:34Z",
+      "side": 1,
+      "message": "Is it possible to make build.Step no-op outside luci environment (e.g. if we don\u0027t call `build.Main`)? That\u0027s actually the biggest reason to have a wrapper here.",
+      "parentUuid": "8fb3d187_41cd71c8",
+      "revId": "80c940ace945a2aef45d82e708b0fd4bdcc2278e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
