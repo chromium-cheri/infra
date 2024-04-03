@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb897df6_4e7807ff",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "I don\u0027t think we are going to make the default provision container dynamic per other discussion",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d83175_17906805",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "I know you didn\u0027t do the first one; but this really should be a method lol\n\n\n`getParentBBIDstr(bbreq)`",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6372bb48_fef63d5a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "these are still used?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805ec2ee_5b0eb7a0",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "nit, `dynamic :\u003d buildDynamicRequest(builder, test suite, keyvals)`\n\n\nThe logical methods it\u0027s good to keep as clean as possible, and the verbosity behind other methods. It makes it easier to skim the method and understand what\u0027s going on without information overload",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b7ac3b_d9a7f804",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "due to the complexity of this code I am on the fence on if this should be hidden behind a method for readability. eg\n\n```\nif shouldProvision(builder) {\n  addProvisionStep(dynamic, builder)\n}\n```\n(for each if statement)\n\nIMO its _only_ worth doing if these can all be like singular method level checks/minimal args.\n\n\neg if it turns out you\u0027d need\n\n```\nif shouldProvision(builder, foo, bar, fizz, buzz) {\n  this.that.foo.mat.addProvisionStep(dynamic, builder, arg2, arg5, arg9)\n}\n\n```\n\nthen the change is not going to improve readability (thus ignore this comment)",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 70
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3c8fc1_bf23722d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "what is the use case here? When are we expecting this to be set vs not?",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 36
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ec83ac_db9c7984",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "what if its a non-chromeos device? Are these fields the same?",
+      "range": {
+        "startLine": 380,
+        "startChar": 50,
+        "endLine": 380,
+        "endChar": 85
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34bde97_0b4be38e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "what are we actually doing here? just changing the duplicated companion dut keys from `atlas` to `atlas_2`? What\u0027s the second level `for` for?",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 4
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ac2eea_1d6ab00b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "hm. is this really dynamic when we have direct calls to Android/FW? \n\nOr are these just holdovers from before?",
+      "range": {
+        "startLine": 411,
+        "startChar": 43,
+        "endLine": 411,
+        "endChar": 66
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b813d8c_7e959331",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "curious, if I am reading this method correctly if we had 2 DUTS, and both wanted a cros +FW provision we\u0027d do:\n\ncros-provision (dut1)\ncros-provision (dut2)\nfw-provision (dut1)\nfw-provision (dut2)\n\n\n?",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 1
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91608917_365169dd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "this is a good example of a well abstracted method. the dirty details are in here, and then you call it elsewhere.\n\n\nOne question, are we going to be using the keys `serviceAddress` ,`testRequest.companions`, `testRequest.primary\"`, etc other places? If so might be good for a consts file. IF not, then this is good as is",
+      "range": {
+        "startLine": 453,
+        "startChar": 5,
+        "endLine": 453,
+        "endChar": 34
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef197d1_2731901e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T17:19:54Z",
+      "side": 1,
+      "message": "based of this, I think my answer above is \"yes they will be in several spots 😊",
+      "range": {
+        "startLine": 521,
+        "startChar": 15,
+        "endLine": 521,
+        "endChar": 29
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
