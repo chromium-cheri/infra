@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c070e1_1c70f445",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T16:38:25Z",
+      "side": 1,
+      "message": "this would be a good method to have a test for. Maybe can do it in a follow up CL (rather than holding up this one for it)",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db37268_04d6c0f8",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T16:38:25Z",
+      "side": 1,
+      "message": "make this its own method, so that we can thoroughly test it. It seems very critical to this CL that this works.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e130ff_c73d9a47",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/updaters/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-03T16:38:25Z",
+      "side": 1,
+      "message": "nit; in follow up CL test these 2",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
