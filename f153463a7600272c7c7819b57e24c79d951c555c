@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01238ea_6b3d0c8d",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-03T18:49:05Z",
+      "side": 1,
+      "message": "We shouldn\u0027t do this?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "f153463a7600272c7c7819b57e24c79d951c555c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
