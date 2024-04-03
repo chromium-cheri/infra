@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "438d1ff3_c4fed48e",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-03T20:30:58Z",
+      "side": 1,
+      "message": "have a comment explaining what this means",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4c070e1_1c70f445",
         "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
         "patchSetId": 2
