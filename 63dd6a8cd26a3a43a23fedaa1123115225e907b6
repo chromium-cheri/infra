@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4841bec6_cafadecc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-03T23:43:15Z",
+      "side": 1,
+      "message": "is it nil proofed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "805ec2ee_5b0eb7a0",
         "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
         "patchSetId": 2
