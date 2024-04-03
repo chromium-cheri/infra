@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e0a517_e47360ed",
+        "filename": "go/src/infra/build/kajiya/execution/trees.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-03T03:50:24Z",
+      "side": 1,
+      "message": "Is it better to pass reference `\u0026` like `errors.New`?\n\nhttps://cs.opensource.google/go/go/+/refs/tags/go1.22.1:src/errors/errors.go;l\u003d62;drc\u003d925a4d93dcc958ee9250bcc213baa0fc7bd892ae",
+      "range": {
+        "startLine": 138,
+        "startChar": 15,
+        "endLine": 138,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d4ad76a7_eb36d955",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/kajiya/execution/trees.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn nil, \u0026blobstore.MissingBlobsError{Blobs: missingBlobs}\n"
+            },
+            {
+              "path": "go/src/infra/build/kajiya/execution/trees.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn nil, \u0026blobstore.MissingBlobsError{Blobs: missingBlobs}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d16bee1af79241b96322000ce8088292380a099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
