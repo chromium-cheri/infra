@@ -31227,6 +31227,15 @@
           "run_control": "ALWAYS_RUN"
         },
         {
+          "name": "Device Uptime",
+          "exec_name": "cros_uptime_print",
+          "docs": [
+            "Print uptime of the DUT."
+          ],
+          "allow_fail_after_recovery": true,
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
           "name": "Verify access to cache",
           "exec_name": "cache_download_check",
           "docs": [
