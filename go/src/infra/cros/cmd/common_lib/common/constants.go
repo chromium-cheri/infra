@@ -25,6 +25,7 @@ const (
 	TKOPublishTestArtifactsDir   = "/tmp/tko-publish-test-artifacts/"
 	CpconPublishTestArtifactsDir = "/tmp/cpcon-publish-test-artifacts/"
 	RdbPublishTestArtifactDir    = "/tmp/rdb-publish-test-artifacts/"
+	CrosTestCqLight              = "cros-test-cq-light"
 	// TODO(b/330067464): Update the default Testhaus URL to the fusion view
 	TesthausURLPrefix                      = "https://cros-test-analytics.appspot.com/p/chromeos/logs/browse/"
 	GcsURLPrefix                           = "https://pantheon.corp.google.com/storage/browser/"
@@ -76,6 +77,17 @@ const (
 	// Device base identifiers.
 	Primary   = "primary"
 	Companion = "companion"
+
+	// Commonly used Dynamic Dependecy keys.
+	ServiceAddress            = "serviceAddress"
+	CrosDutCacheServer        = "crosDut.cacheServer"
+	CrosDutDutAddress         = "crosDut.dutAddress"
+	ProvisionStartupDut       = "startupRequest.dut"
+	ProvisionStartupDutServer = "startupRequest.dutServer"
+	TestRequestTestSuites     = "testRequest.testSuites"
+	TestRequestPrimary        = "testRequest.primary"
+	TestRequestCompanions     = "testRequest.companions"
+	RequestTestSuites         = "req.params.testSuites"
 )
 
 var (
