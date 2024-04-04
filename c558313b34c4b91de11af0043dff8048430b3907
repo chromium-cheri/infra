@@ -16,6 +16,24 @@
       "message": "can you also add some unit tests in buildplan_test.go?",
       "revId": "c558313b34c4b91de11af0043dff8048430b3907",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5dbcc1_39bd51e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-04-04T22:29:08Z",
+      "side": 1,
+      "message": "Good point - added a case to verify that toolchain manifest changes are ignored even if other files are changed.",
+      "parentUuid": "0b8426dd_f27e33fd",
+      "revId": "c558313b34c4b91de11af0043dff8048430b3907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
