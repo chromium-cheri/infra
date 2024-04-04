@@ -16,6 +16,23 @@
       "message": "Depends on https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5417958",
       "revId": "1924291e892c86af0242c4ddbe75a428526bd652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda29992_755c0a2b",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-04T23:23:17Z",
+      "side": 1,
+      "message": "I\u0027m not super loving this function approach... this seems like it\u0027s going to +x something that it shouldn\u0027t",
+      "revId": "1924291e892c86af0242c4ddbe75a428526bd652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
