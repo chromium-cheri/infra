@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bd1930_75c35be9",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T17:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "438d1ff3_c4fed48e",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c070e1_1c70f445",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-03T16:38:25Z",
       "side": 1,
       "message": "this would be a good method to have a test for. Maybe can do it in a follow up CL (rather than holding up this one for it)",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df269f3_eeba5d46",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T17:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c070e1_1c70f445",
       "range": {
         "startLine": 20,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f616c7_70f8266d",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/resolver/resolve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T17:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db37268_04d6c0f8",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e130ff_c73d9a47",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-03T16:38:25Z",
       "side": 1,
       "message": "nit; in follow up CL test these 2",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "461b3fb1e3822d14f04920da2c9833fb0ae28e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4102f988_9bb766ce",
+        "filename": "go/src/infra/cros/cmd/common_lib/dynamic_updates/updaters/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T17:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e130ff_c73d9a47",
       "range": {
         "startLine": 10,
         "startChar": 5,
