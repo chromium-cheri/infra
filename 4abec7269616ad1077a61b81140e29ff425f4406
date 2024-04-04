@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c1b9f5_7ba7d845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-04T16:04:53Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "4abec7269616ad1077a61b81140e29ff425f4406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4c6e60_d820507f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-04T16:04:53Z",
+      "side": 1,
+      "message": "please move to the end of the action to keep common order.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 3,
+        "endLine": 1517,
+        "endChar": 32
+      },
+      "revId": "4abec7269616ad1077a61b81140e29ff425f4406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
