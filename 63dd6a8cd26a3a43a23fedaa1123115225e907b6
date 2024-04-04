@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e665ca7_6ef15a2d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "New discussion points to moving dynamic into provision container.",
+      "parentUuid": "fb897df6_4e7807ff",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60d83175_17906805",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-03T17:19:54Z",
       "side": 1,
       "message": "I know you didn\u0027t do the first one; but this really should be a method lol\n\n\n`getParentBBIDstr(bbreq)`",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd11b95_82d6d880",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d83175_17906805",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4732645_eace38f9",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Believe so, would have to dig through deep to see if they aren\u0027t",
+      "parentUuid": "6372bb48_fef63d5a",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4841bec6_cafadecc",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-03T23:43:15Z",
       "side": 1,
       "message": "is it nil proofed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f829ac_dcad05be",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Tested in a playground. No panics, just returns empty string if nil or key doesn\u0027t exist",
+      "parentUuid": "4841bec6_cafadecc",
       "range": {
         "startLine": 59,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef3971a_7a94b33d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Moved to its own function. No need to pass things individually as all that info is present within the builder itself.",
+      "parentUuid": "805ec2ee_5b0eb7a0",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b7ac3b_d9a7f804",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-03T17:19:54Z",
       "side": 1,
       "message": "due to the complexity of this code I am on the fence on if this should be hidden behind a method for readability. eg\n\n```\nif shouldProvision(builder) {\n  addProvisionStep(dynamic, builder)\n}\n```\n(for each if statement)\n\nIMO its _only_ worth doing if these can all be like singular method level checks/minimal args.\n\n\neg if it turns out you\u0027d need\n\n```\nif shouldProvision(builder, foo, bar, fizz, buzz) {\n  this.that.foo.mat.addProvisionStep(dynamic, builder, arg2, arg5, arg9)\n}\n\n```\n\nthen the change is not going to improve readability (thus ignore this comment)",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 70
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24670e40_a5fb102e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Moved behind some `try` functions to indicate that it has the possibility of adding these steps based on some conditions hidden from the top level function. Should be more readable now",
+      "parentUuid": "78b7ac3b_d9a7f804",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e329e9_666868bb",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "No real use case, making check for empty and returning error.",
+      "parentUuid": "4d3c8fc1_bf23722d",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 36
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ec83ac_db9c7984",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-04-03T17:19:54Z",
       "side": 1,
       "message": "what if its a non-chromeos device? Are these fields the same?",
+      "range": {
+        "startLine": 380,
+        "startChar": 50,
+        "endLine": 380,
+        "endChar": 85
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820099a1_948d0cd3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "As I\u0027m aware, this is the same field for Android as well.",
+      "parentUuid": "15ec83ac_db9c7984",
       "range": {
         "startLine": 380,
         "startChar": 50,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1365b734_af6b962f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Correct, postfixes with _2 if duplicated DUT key. The second level for is extra logic in case there was ever the event of the need for _3 or beyond",
+      "parentUuid": "e34bde97_0b4be38e",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 4
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5ac2eea_1d6ab00b",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-04-03T17:19:54Z",
       "side": 1,
       "message": "hm. is this really dynamic when we have direct calls to Android/FW? \n\nOr are these just holdovers from before?",
+      "range": {
+        "startLine": 411,
+        "startChar": 43,
+        "endLine": 411,
+        "endChar": 66
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ca6fda_930854a5",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "These are only for the requests being translated from the CftTestRequest. Its only \"dynamic\" in the sense that it uses the dynamic requests. True dynamic requests will come from CTPv2 and don\u0027t build up a provision request. Instead provision requests come from the provision-filter in the form of a dynamic update",
+      "parentUuid": "c5ac2eea_1d6ab00b",
       "range": {
         "startLine": 411,
         "startChar": 43,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01530c86_0516ad2e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "No, primary and companion calls this method which bundles both provision types together, so it would be:\n\ncros-provision(dut1)\nfw-provision(dut1)\ncros-provision(dut2)\nfw-provision(dut2)",
+      "parentUuid": "1b813d8c_7e959331",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 1
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91608917_365169dd",
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832acae1_6954386e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Yeah, I can bring some of these to the consts file",
+      "parentUuid": "91608917_365169dd",
+      "range": {
+        "startLine": 453,
+        "startChar": 5,
+        "endLine": 453,
+        "endChar": 34
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef197d1_2731901e",
@@ -290,6 +578,30 @@
       "writtenOn": "2024-04-03T17:19:54Z",
       "side": 1,
       "message": "based of this, I think my answer above is \"yes they will be in several spots 😊",
+      "range": {
+        "startLine": 521,
+        "startChar": 15,
+        "endLine": 521,
+        "endChar": 29
+      },
+      "revId": "63dd6a8cd26a3a43a23fedaa1123115225e907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a08661_cd94db30",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-04T15:37:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fef197d1_2731901e",
       "range": {
         "startLine": 521,
         "startChar": 15,
