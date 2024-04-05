@@ -68,6 +68,24 @@
       "message": "can we trim space before checking if it is empty?",
       "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3284589a_dd4be57d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-05T21:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c32b38_e56d0c18",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
