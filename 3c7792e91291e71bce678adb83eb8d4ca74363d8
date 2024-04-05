@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731bf916_76a1f3f2",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-05T20:25:06Z",
+      "side": 1,
+      "message": "What about failure paths?",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "3c7792e91291e71bce678adb83eb8d4ca74363d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aae925a_cc7c6f24",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-05T20:25:06Z",
+      "side": 1,
+      "message": "\u003e Error return value of `tf.Frontend.CreateCostIndicator` is not checked\n\nPlease fix.",
+      "parentUuid": "14184dde_9f33fdf0",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "3c7792e91291e71bce678adb83eb8d4ca74363d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
