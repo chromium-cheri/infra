@@ -25,6 +25,7 @@ type simInfo struct {
 			ICCID        string `json:"iccid,omitempty"`
 			EID          string `json:"eid,omitempty"`
 			OperatorName string `json:"operator-name,omitempty"`
+			OperatorCode string `json:"operator-code,omitempty"`
 			TypeString   string `json:"sim-type,omitempty"`
 		} `json:"properties,omitempty"`
 	} `json:"sim,omitempty"`
@@ -73,6 +74,38 @@ func (s *simInfo) EID() string {
 func (s *simInfo) CarrierName() tlw.Cellular_NetworkProvider {
 	if s == nil || s.SIM == nil || s.SIM.Properties == nil {
 		return tlw.Cellular_NETWORK_UNSPECIFIED
+	}
+
+	// First try to determine Carrier Name from OperatorCode,
+	// if that fails then fallback to the OperatorName.
+	oc := s.SIM.Properties.OperatorCode
+	switch oc {
+	case "310280", "310410":
+		return tlw.Cellular_NETWORK_ATT
+	case "311480":
+		return tlw.Cellular_NETWORK_VERIZON
+	case "310260", "311882":
+		return tlw.Cellular_NETWORK_TMOBILE
+	case "00101", "001010":
+		return tlw.Cellular_NETWORK_AMARISOFT
+	case "44010":
+		return tlw.Cellular_NETWORK_DOCOMO
+	case "44051":
+		return tlw.Cellular_NETWORK_KDDI
+	case "44011":
+		return tlw.Cellular_NETWORK_RAKUTEN
+	case "44020":
+		return tlw.Cellular_NETWORK_SOFTBANK
+	case "310120":
+		return tlw.Cellular_NETWORK_SPRINT
+	case "23415":
+		return tlw.Cellular_NETWORK_VODAFONE
+	case "23430":
+		return tlw.Cellular_NETWORK_EE
+	case "302220":
+		return tlw.Cellular_NETWORK_TELUS
+	case "302720":
+		return tlw.Cellular_NETWORK_ROGER
 	}
 
 	on := s.SIM.Properties.OperatorName
