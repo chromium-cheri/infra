@@ -572,6 +572,23 @@ func (s *DecoratedFleet) GetMachineLSEBySerial(ctx context.Context, req *GetMach
 	return
 }
 
+func (s *DecoratedFleet) GetHostDataBySerial(ctx context.Context, req *GetHostDataBySerialRequest) (rsp *GetHostDataBySerialResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetHostDataBySerial", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetHostDataBySerial(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetHostDataBySerial", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedFleet) ListMachineLSEs(ctx context.Context, req *ListMachineLSEsRequest) (rsp *ListMachineLSEsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context

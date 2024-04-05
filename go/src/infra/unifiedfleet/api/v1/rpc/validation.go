@@ -492,6 +492,14 @@ func (r *GetMachineLSEBySerialRequest) Validate() error {
 	return nil
 }
 
+// Validate validates input requests of GetHostDataBySerial.
+func (r *GetHostDataBySerialRequest) Validate() error {
+	if r.Serial == "" {
+		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	return nil
+}
+
 // Validate validates input requests of DeleteMachineLSE.
 func (r *DeleteMachineLSERequest) Validate() error {
 	return validateResourceName(machineLSERegex, MachineLSENameFormat, r.Name)
