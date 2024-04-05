@@ -24,6 +24,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6839caf_39d9dede",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-05T18:27:39Z",
+      "side": 1,
+      "message": "Recover or recovery, both will be fine, just that there is a spelling mistake in \"Recoevry\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "9acb3d0b505c5ddbf233f23f4b7a56878a3a4fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b06f02ad_d82553cd",
