@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8621373_85f74a2a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-05T21:10:45Z",
+      "side": 1,
+      "message": "This is supposed to be a replacement for `GetMachineLSEBySerial`, which I will deprecate later. If we need to get host based on a bunch or conditions we could use `ListMachineLSE` for that purpose. This is only meant to get the host if serial number is known (which is the case in MDM). I don\u0027t know of any other data that is represented in machine and not in the host (`asset_tag` maybe, But then this could easily be expanded without needing `oneof`).",
+      "parentUuid": "5052e423_58953aee",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71c32b38_e56d0c18",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 5
