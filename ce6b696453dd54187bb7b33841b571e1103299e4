@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebf642a1_7ac4ce8d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-05T22:57:13Z",
+      "side": 1,
+      "message": "In that case can we at least rename this RPC, the way it is named it is only for returning a Host based on serial number and cannot be extended to any other parameter.",
+      "parentUuid": "c8621373_85f74a2a",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71c32b38_e56d0c18",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 5

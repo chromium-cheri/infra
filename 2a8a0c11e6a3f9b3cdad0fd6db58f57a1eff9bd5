@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb196d32_6faa5c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-05T22:57:13Z",
+      "side": 1,
+      "message": "LGTM %comment about the naming. I will leave the naming up to you as you are planning to replace an existing RPC which has similar functionality.",
+      "revId": "2a8a0c11e6a3f9b3cdad0fd6db58f57a1eff9bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
