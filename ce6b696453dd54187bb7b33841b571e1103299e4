@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef60afd_c54c4aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-05T19:01:12Z",
+      "side": 1,
+      "message": "Still reviewing, but I was wondering if we can make the new RPC flexible enough to add new filters to GetHostData in the future. Let me know what you think.",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5052e423_58953aee",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-05T19:01:12Z",
+      "side": 1,
+      "message": "Can we make this RPC more re-usable in the future if we need to get a host by something other than name and serial number? One possible way I can think of is to wrap the \"serial\" in a one_of. Based on what I am reading we may even be able to re-use GetHostData by moving \"name\" into a one-of but if we want to play safe with backward compatibility we can at least try to make this new RPC flexible.",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c32b38_e56d0c18",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-05T19:01:12Z",
+      "side": 1,
+      "message": "can we trim space before checking if it is empty?",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
