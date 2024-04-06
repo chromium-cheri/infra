@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97827ccf_1329889f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333190
+      },
+      "writtenOn": "2024-04-06T01:09:14Z",
+      "side": 1,
+      "message": "Hi Brian,\n\nI took a stab at creating a dynamically linked Cpython3 package in 3PP. Here\u0027s the CL.\n\nI managed to get it to pass the [3pp_linux-amd64](https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8751450335147007857/overview) try job.\n\nSome cursory checks I\u0027ve done:\n\n* Confirmed [list dir](https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8751450335147007857/+/u/building_tools_cpython3_dyn/List_files_to_be_packaged/listdir) includes the `.so` files under /lib-dynload.\n\n* Confirmed no unexpected extension modules build failures during `install.sh`\n\n   ```\n   The necessary bits to build these optional modules were not found:\n_crypt                _dbm                  _gdbm              \n_tkinter                                                       \nTo find the necessary bits, look in setup.py in detect_modules() for the module\u0027s name.\n ```\n \nI was not able to get `run_locally.sh` to work though so I haven\u0027t been able to actually get my hands on the 3PP-built dynamically linked Python for further experimentation. Let me know if getting this code submitted is the only way to experiment further or if there\u0027s another way to grab the try-job\u0027s artifact.",
+      "revId": "2120b962e2257c2e4e4633fff536ae9617766231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
