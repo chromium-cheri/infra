@@ -54,6 +54,21 @@ recipes.led_recipes_tester(
     repo_name = "build",
 )
 
+# Trybot that launches .
+luci.builder(
+    name = "UTR Tester",
+    bucket = "try",
+    dimensions = {
+        "os": "Ubuntu-22.04",
+        "cpu": "x86-64",
+        "pool": "luci.infra.try",
+    },
+    executable = build.recipe("universal_test_runner_test", use_python3 = True),
+    properties = {"repo_name": "build"},
+    service_account = infra.SERVICE_ACCOUNT_TRY,
+    execution_timeout = 2 * time.hour,
+)
+
 # Recipes ecosystem.
 recipes.simulation_tester(
     name = "build-recipes-tests",
