@@ -33,6 +33,24 @@
       "message": "I\u0027m not super loving this function approach... this seems like it\u0027s going to +x something that it shouldn\u0027t",
       "revId": "1924291e892c86af0242c4ddbe75a428526bd652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da03f89_b54e798e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-07T06:56:21Z",
+      "side": 1,
+      "message": "I feels like anything is directly under bin/ should be expected as executable. Though this can be updated later if we decided function is overkill.",
+      "parentUuid": "fda29992_755c0a2b",
+      "revId": "1924291e892c86af0242c4ddbe75a428526bd652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
