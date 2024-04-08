@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bf6abb_0241f9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-08T23:13:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5affb653_13411b7c",
@@ -70,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9f274e_ab0f968a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-08T23:13:45Z",
+      "side": 1,
+      "message": "Sure, I understand, its fine.",
+      "parentUuid": "e94406e9_9a340cec",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d2189c_b0353aae",
@@ -101,6 +136,24 @@
       "side": 1,
       "message": "keep it as copy to explain need to address in future. if that is ok i prefer to keep it.",
       "parentUuid": "98d2189c_b0353aae",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc43c636_23457667",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-08T23:13:45Z",
+      "side": 1,
+      "message": "Same: sure, I understand, its fine",
+      "parentUuid": "b448c902_9a4251a8",
       "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
