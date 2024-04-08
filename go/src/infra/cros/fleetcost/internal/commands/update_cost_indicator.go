@@ -6,7 +6,6 @@ package commands
 
 import (
 	"context"
-	"fmt"
 	"math"
 	"net/http"
 	"time"
@@ -173,6 +172,6 @@ func (c *updateCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 			Paths: c.getFieldMaskPaths(),
 		},
 	})
-	fmt.Printf("%#v\n", resp)
+	_, err = showProto(a.GetOut(), resp)
 	return err
 }
