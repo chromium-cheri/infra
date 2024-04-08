@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2802a9b5_67186134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-08T17:54:58Z",
+      "side": 1,
+      "message": "We can extend the proto message to add new filters. It will work as the RPC is expected to return data on one host. If there is multiple filters and no host or more than one host matching the filters, it\u0027s an error",
+      "parentUuid": "4ef60afd_c54c4aaa",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5052e423_58953aee",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "In that case can we at least rename this RPC, the way it is named it is only for returning a Host based on serial number and cannot be extended to any other parameter.",
       "parentUuid": "c8621373_85f74a2a",
+      "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d707409_a8fd5a0f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-08T17:54:58Z",
+      "side": 1,
+      "message": "Renamed the RPC",
+      "parentUuid": "ebf642a1_7ac4ce8d",
       "revId": "ce6b696453dd54187bb7b33841b571e1103299e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
