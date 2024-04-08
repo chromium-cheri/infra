@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a85376_d8ced553",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-08T20:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19293a69_935e896a",
+      "range": {
+        "startLine": 119,
+        "startChar": 90,
+        "endLine": 119,
+        "endChar": 137
+      },
+      "revId": "1392c7d6741d6eb152d99ef094831b78d9ebdba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80fc2c39_2a164d89",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-08T20:35:18Z",
       "side": 1,
       "message": "I am guessing this will be expanded to android, crosier etc later on.. have a comment about it?\n```suggestion\n\t// TODO: Add other types of DUTs.\n\treturn \"nonChromeos\"\n```",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 20
+      },
+      "revId": "1392c7d6741d6eb152d99ef094831b78d9ebdba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bb13e2_2b86c1e6",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-08T20:48:34Z",
+      "side": 1,
+      "message": "crosier isn\u0027t a dut type 😊; added the comment.",
+      "parentUuid": "80fc2c39_2a164d89",
       "range": {
         "startLine": 194,
         "startChar": 9,
