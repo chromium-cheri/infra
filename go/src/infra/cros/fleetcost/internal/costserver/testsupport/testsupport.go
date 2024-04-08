@@ -54,3 +54,17 @@ func NewFixtureWithData(ctx context.Context, t *testing.T) *Fixture {
 	}
 	return tf
 }
+
+// ErrorToString converts an error to a string.
+func ErrorToString(e error) string {
+	if e == nil {
+		return ""
+	}
+	// If e is not nil but stringifies to "", then just panic.
+	// This is a very misleading error object.
+	message := e.Error()
+	if message == "" {
+		panic(`misleading error object is not nil but stringifies to ""`)
+	}
+	return message
+}
