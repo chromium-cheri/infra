@@ -20,6 +20,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
@@ -187,7 +188,7 @@ type loading struct {
 }
 
 type hwInfo struct {
-	req                *api.HWRequirements
+	req                *api.SchedulingUnitOptions
 	labLoading         *loading
 	numInCurrentShard  int
 	hwValue            uint64
@@ -219,7 +220,7 @@ type middleOutData struct {
 	hwEquivalenceMap map[uint64][]uint64
 
 	// the Sha of the HWRequirements object from a TC, pointing back to the HWRequirements object
-	hwUUIDMap map[uint64]*api.HWRequirements
+	hwUUIDMap map[uint64]*api.SchedulingUnitOptions
 
 	cfg distroCfg
 
@@ -237,7 +238,7 @@ func newMiddleOutData() *middleOutData {
 	mo := &middleOutData{
 		hwToTCMap:        make(map[uint64][]string),
 		hwEquivalenceMap: make(map[uint64][]uint64),
-		hwUUIDMap:        make(map[uint64]*api.HWRequirements),
+		hwUUIDMap:        make(map[uint64]*api.SchedulingUnitOptions),
 		cfg:              distroCfg{},
 		flatHWUUIDMap:    make(map[uint64]*hwInfo),
 		tcUUIDMap:        make(map[string]*api.CTPTestCase),
@@ -267,10 +268,10 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		// tc.HwRequirements example:
 		// [[hw1] && [hw2] && [hw3]]
 		// OR [[hw1 || hw2] && [hw3 || hw4]]
-		for _, hw := range tc.HwRequirements {
+		for _, hw := range tc.SchedulingUnitOptions {
 			// Note: Each `hw` is still a repeated list of HW *options* for the test.
 			hash := addHWtohwUUIDMap(solverData.hwUUIDMap, hw)
-			for k, v := range flattenList(ctx, []*api.HWRequirements{hw}) {
+			for k, v := range flattenList(ctx, []*api.SchedulingUnitOptions{hw}) {
 				err := addHWtoFlatHWUUIDMap(solverData.flatHWUUIDMap, k, v)
 				if err != nil {
 					logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
@@ -377,29 +378,96 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 type helper struct {
 	hwOption       *api.SwarmingDefinition
 	hashV          uint64
-	hashProvV      uint64
+	secondaryhashV uint64
 	swarmingLabels []string
 }
 
-// findMatches: find options for the given hwOption from the given flatHWUUIDMap
-func findMatches(hwOption *api.HWRequirements, flatHWUUIDMap map[uint64]*hwInfo) []uint64 {
+// findMatches: find options for the given hwOption from the given allFlatHWUUIDMap
+func findMatches(oneOfHws *api.SchedulingUnitOptions, allFlatHWUUIDMap map[uint64]*hwInfo) []uint64 {
 	matches := []uint64{}
 	cnt := 0
 
+	/* Using this example:
+	 {tc.SchedulingUnits = [
+		SchedulingUnitOptions = {
+			Schedulingunits = [
+				SchedulingUnit = {
+					Primary = SwarmingDef1
+				},
+				SchedulingUnit = {
+					Primary = SwarmingDef12
+				},
+			],
+			state: ONEOF
+		},
+		SchedulingUnitOptions = {
+			Schedulingunits = [
+				SchedulingUnit = {
+					Primary = SwarmingDef3
+				},
+				SchedulingUnit = {
+					Primary = SwarmingDef2
+				},
+			],
+			state: ONEOF
+		},
+
+	]}
+
+
+	`hwOption` is going to only _one_ of the `SchedulingUnitOptions` (not the enitre []SchedulingUnits)
+
+		SchedulingUnitOptions = {
+			Schedulingunits = [
+				SchedulingUnit = {
+					Primary = SwarmingDef1
+				},
+				SchedulingUnit = {
+					Primary = SwarmingDef12
+				},
+			],
+			state: ONEOF
+		}
+
+	`flatHWUUIDMap` is going to be a full list of all flat HW. Eg:
+
+	[
+				SchedulingUnit = {
+					Primary = SwarmingDef1
+				},
+				SchedulingUnit = {
+					Primary = SwarmingDef2
+				},
+				SchedulingUnit = {
+					Primary = SwarmingDef3
+				},
+	]
+
+
+	The goal of the method is to see per option in `SchedulingUnitOptions`; which DUTS in the flat map match it.
+	This is useful for bundling tests which have semi-overlapping deps.
+	*/
 	helperList := []*helper{}
-	for _, child := range hwOption.HwDefinition {
-		childHash, _ := hashstructure.Hash(child.DutInfo, hashstructure.FormatV2, nil)
-		childHashProv, _ := hashstructure.Hash(child.ProvisionInfo, hashstructure.FormatV2, nil)
+	for _, child := range oneOfHws.SchedulingUnits {
+
+		hasher := []*labapi.Dut{child.PrimaryTarget.SwarmingDef.DutInfo}
+
+		for _, secondary := range child.GetCompanionTargets() {
+			if secondary.GetSwarmingDef().GetDutInfo() != nil {
+				hasher = append(hasher, secondary.GetSwarmingDef().DutInfo)
+			}
+		}
+		childHash, _ := hashstructure.Hash(hasher, hashstructure.FormatV2, nil)
 		h := &helper{
 			hashV:          childHash,
-			hashProvV:      childHashProv,
-			swarmingLabels: child.GetSwarmingLabels(),
+			swarmingLabels: child.PrimaryTarget.SwarmingDef.GetSwarmingLabels(),
 		}
 		helperList = append(helperList, h)
 	}
 
-	for sha, foundHW := range flatHWUUIDMap {
-		if len(foundHW.req.HwDefinition) > 1 {
+	// From the existing HWUIID map, see if one is the parent of all? of the children from the given request?
+	for sha, foundHW := range allFlatHWUUIDMap {
+		if len(foundHW.req.SchedulingUnits) > 1 {
 			panic("foundHW.req.HwDefinition should not have more than 1 object inside it")
 		}
 
@@ -425,10 +493,10 @@ func isParent(parentSrc *hwInfo, childSrc []*helper) bool {
 	correct := true
 	for _, child := range childSrc {
 		childHash := child.hashV
-		childHashProv := child.hashProvV
 
 		// TODO (dbeckett/azrahman): determine if the AllItemsIn check is going to be problematic and needs to be cached.
-		if childHash == parentSrc.hwValue && childHashProv == parentSrc.provValue && allItemsIn(child.swarmingLabels, parentSrc.req.HwDefinition[0].GetSwarmingLabels()) {
+		// Note: the [0] index is safe, as long as parentSrc is checked for len.
+		if childHash == parentSrc.hwValue && allItemsIn(child.swarmingLabels, parentSrc.req.SchedulingUnits[0].PrimaryTarget.SwarmingDef.GetSwarmingLabels()) {
 			return true
 		}
 		correct = false
@@ -508,7 +576,16 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 
 	hwFound := make(map[uint64]*loading)
 	for _, value := range solverData.flatHWUUIDMap {
-		hash, _ := hashstructure.Hash(value.req.HwDefinition[0].DutInfo, hashstructure.FormatV2, nil)
+
+		hasher := []*labapi.Dut{value.req.SchedulingUnits[0].PrimaryTarget.SwarmingDef.DutInfo}
+
+		for _, secondary := range value.req.SchedulingUnits[0].GetCompanionTargets() {
+			if secondary.GetSwarmingDef().GetDutInfo() != nil {
+				hasher = append(hasher, secondary.GetSwarmingDef().DutInfo)
+			}
+		}
+		hash, _ := hashstructure.Hash(hasher, hashstructure.FormatV2, nil)
+
 		_, exists := hwFound[hash]
 		if exists {
 			value.labLoading = hwFound[hash]
@@ -562,19 +639,19 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 
 // CreateDims creates dims list from hwInfo object.
 func CreateDims(hwInfo *hwInfo, pool string, readycheck bool) []string {
-	if hwInfo == nil || hwInfo.req == nil || len(hwInfo.req.HwDefinition) < 1 {
+	if hwInfo == nil || hwInfo.req == nil || len(hwInfo.req.SchedulingUnits) < 1 {
 		return []string{}
 	}
-
+	dut := hwInfo.req.SchedulingUnits[0].PrimaryTarget.SwarmingDef
 	deafultDims := []string{}
 	if readycheck {
 		deafultDims = append(deafultDims, "dut_state:ready")
 	}
-	dims := ConvertSwarmingLabelsToDims(deafultDims, hwInfo.req.HwDefinition[0].GetSwarmingLabels())
+	dims := ConvertSwarmingLabelsToDims(deafultDims, dut.GetSwarmingLabels())
 
 	// Add labels from dut info
-	if hwInfo.req.HwDefinition[0].GetDutInfo() != nil {
-		dutInfo := hwInfo.req.HwDefinition[0].GetDutInfo()
+	if dut.GetDutInfo() != nil {
+		dutInfo := dut.GetDutInfo()
 
 		// TODO (azrahman/dbeckett): Handle android and devboard cases
 		if dutInfo.GetChromeos().GetDutModel() != nil {
@@ -620,12 +697,12 @@ func ConvertSwarmingLabelsToDims(defaultDims []string, swarmingLabels []string) 
 // EG [id1=[1 || 2] || id2=[3 || 4]] needs to be [[1, 2, 3, 4]]
 // hwEquivalenceMap is like id1 = [id1, id2]
 // now needs to be like id1 = [newid1, newid2, newid3, newid4]
-func flattenEqMap(hwEquivalenceMap map[uint64][]uint64, hwUUIDMap map[uint64]*api.HWRequirements) (map[uint64][]uint64, map[uint64]*hwInfo) {
+func flattenEqMap(hwEquivalenceMap map[uint64][]uint64, hwUUIDMap map[uint64]*api.SchedulingUnitOptions) (map[uint64][]uint64, map[uint64]*hwInfo) {
 	newHWUUIDMap := make(map[uint64]*hwInfo)
 	newHwEquivalenceMap := make(map[uint64][]uint64)
 
 	for hw, results := range hwEquivalenceMap {
-		var allHw []*api.HWRequirements
+		var allHw []*api.SchedulingUnitOptions
 		newHwEquivalenceMap[hw] = []uint64{}
 
 		allHw = append(allHw, hwUUIDMap[hw])
@@ -645,24 +722,20 @@ func flattenEqMap(hwEquivalenceMap map[uint64][]uint64, hwUUIDMap map[uint64]*ap
 }
 
 // flattenList translates [hw.requirements=[1||2], hw.requirements=[3||4]] into [[1],[2],[3],[4]]
-func flattenList(ctx context.Context, allHw []*api.HWRequirements) map[uint64]*hwInfo {
+func flattenList(ctx context.Context, allHw []*api.SchedulingUnitOptions) map[uint64]*hwInfo {
 
 	flatHW := make(map[uint64]*hwInfo)
 
 	for _, hw := range allHw {
 
-		for _, innerHW := range hw.HwDefinition {
+		for _, innerHW := range hw.SchedulingUnits {
 
-			flattened := &api.HWRequirements{
-				HwDefinition: []*api.SwarmingDefinition{innerHW},
+			flattened := &api.SchedulingUnitOptions{
+				SchedulingUnits: []*api.SchedulingUnit{innerHW},
 			}
-			dutInfoHash, err := hashstructure.Hash(innerHW.DutInfo, hashstructure.FormatV2, nil)
+			dutInfoHash, err := hashstructure.Hash(innerHW, hashstructure.FormatV2, nil)
 			if err != nil {
 				logging.Infof(ctx, fmt.Sprintf("error while creating hash for dutInfo: %s", err))
-			}
-			provInfoHash, err := hashstructure.Hash(innerHW.ProvisionInfo, hashstructure.FormatV2, nil)
-			if err != nil {
-				logging.Infof(ctx, fmt.Sprintf("error while creating hash for provisionInfo: %s", err))
 			}
 
 			flattenedHash, err := hashstructure.Hash(flattened, hashstructure.FormatV2, nil)
@@ -671,9 +744,8 @@ func flattenList(ctx context.Context, allHw []*api.HWRequirements) map[uint64]*h
 			}
 
 			newHwInfo := &hwInfo{
-				req:       flattened,
-				hwValue:   dutInfoHash,
-				provValue: provInfoHash,
+				req:     flattened,
+				hwValue: dutInfoHash,
 			}
 
 			flatHW[flattenedHash] = newHwInfo
@@ -762,7 +834,7 @@ func hwSearchOrdering(flatEqMap map[uint64][]uint64) []kv {
 }
 
 // addHWtohwUUIDMap is a helper method to inject into the map without overwriting the keys existing values.
-func addHWtohwUUIDMap(hwUUIDMap map[uint64]*api.HWRequirements, hw *api.HWRequirements) uint64 {
+func addHWtohwUUIDMap(hwUUIDMap map[uint64]*api.SchedulingUnitOptions, hw *api.SchedulingUnitOptions) uint64 {
 	hash, _ := hashstructure.Hash(hw, hashstructure.FormatV2, nil)
 	_, hwExists := hwUUIDMap[hash]
 	// Add the HW to the lookup map if not seen before.
