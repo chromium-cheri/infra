@@ -54,6 +54,26 @@ recipes.led_recipes_tester(
     repo_name = "build",
 )
 
+# Trybot that tests the Universal Test Runner.
+luci.builder(
+    name = "UTR Build Tester",
+    bucket = "try",
+    dimensions = {
+        "os": "Ubuntu-22.04",
+        "cpu": "x86-64",
+        "pool": "luci.infra.try",
+    },
+    executable = build.recipe("universal_test_runner_test", use_python3 = True),
+    properties = {"repo_name": "build"},
+    service_account = infra.SERVICE_ACCOUNT_TRY,
+    execution_timeout = 2 * time.hour,
+)
+# TODO(41492686): Uncomment after verifying builder
+# luci.cq_tryjob_verifier(
+#     builder = "UTR Build Tester",
+#     cq_group = "build",
+# )
+
 # Recipes ecosystem.
 recipes.simulation_tester(
     name = "build-recipes-tests",
