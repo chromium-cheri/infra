@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0995474_edf49de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-08T22:50:35Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5affb653_13411b7c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-08T22:50:35Z",
+      "side": 1,
+      "message": "This commented statement looks like can be removed.",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d2189c_b0353aae",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-08T22:50:35Z",
+      "side": 1,
+      "message": "Same, perhaps this commented statement can be removed.",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
