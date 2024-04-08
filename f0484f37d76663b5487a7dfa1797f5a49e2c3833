@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "470800d0_09098a4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-08T23:12:31Z",
+      "side": 1,
+      "message": "Let me know if that is ok.",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5affb653_13411b7c",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e94406e9_9a340cec",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-08T23:12:31Z",
+      "side": 1,
+      "message": "keep it as copy to explain need to address in future. if that is ok i prefer to keep it.",
+      "parentUuid": "5affb653_13411b7c",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98d2189c_b0353aae",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
         "patchSetId": 2
@@ -48,6 +83,24 @@
       "writtenOn": "2024-04-08T22:50:35Z",
       "side": 1,
       "message": "Same, perhaps this commented statement can be removed.",
+      "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b448c902_9a4251a8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-08T23:12:31Z",
+      "side": 1,
+      "message": "keep it as copy to explain need to address in future. if that is ok i prefer to keep it.",
+      "parentUuid": "98d2189c_b0353aae",
       "revId": "f0484f37d76663b5487a7dfa1797f5a49e2c3833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
