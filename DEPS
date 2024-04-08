@@ -112,7 +112,7 @@ deps = {
     'packages': [
       {
         'package': 'infra/3pp/tools/gcloud/${{os=mac,linux}}-${{arch=amd64}}',
-        'version': 'version:2@463.0.0.chromium.4',
+        'version': 'version:2@471.0.0.chromium.4',
       }
     ],
     'dep_type': 'cipd',
