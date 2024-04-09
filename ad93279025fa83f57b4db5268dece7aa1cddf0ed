@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f57f1c6_37945f65",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-09T22:01:27Z",
+      "side": 1,
+      "message": "I think query cached data should be handled at `GetCostResult` API level as the function is `CalculateCostForOsResource`, also we need handles `force_update` in `GetCostResultRequest`.",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb906b8_3fe39662",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-09T22:01:27Z",
+      "side": 1,
+      "message": "We don\u0027t need caching for each sub-cost attribute to a DUT, when we receive an `GetCostResultRequest` we should either calculate everything from latest data, or return cached result for the particular DUT.",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06ad40b_c77b73af",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/models/cached_dut_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-09T22:01:27Z",
+      "side": 1,
+      "message": "Should we call this cached_cost_result for consistency? applies to all similar naming in this file.",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135749a9_655cb58d",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/models/cached_dut_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-09T22:01:27Z",
+      "side": 1,
+      "message": "Do we need this? Having the latest update time should be sufficient for this purpose?",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
