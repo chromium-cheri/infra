@@ -7,7 +7,7 @@ package ufs
 import (
 	"context"
 
-	// UFS and shivas still uses deprecated "github.com/golang/protobuf/proto" package, hence we use the apater here.
+	// UFS and shivas still uses deprecated "github.com/golang/protobuf/proto" package, hence we use the adapter here.
 	"google.golang.org/protobuf/protoadapt"
 
 	"go.chromium.org/luci/common/errors"
