@@ -16,6 +16,24 @@
       "message": "Nit: Need to fix the bug url.",
       "revId": "a7b246d37423c11176b07b02a4f959cc86de948d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b5df90_96b53e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-09T21:53:10Z",
+      "side": 1,
+      "message": "We unified the two bug-tracking systems above a certain number a while back. At some point we\u0027ll be able to drop the `b:` or `b/` prefix. I also tested it on this CL and it works now, which is cool.",
+      "parentUuid": "9e6c3a7f_f0060a1a",
+      "revId": "a7b246d37423c11176b07b02a4f959cc86de948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
