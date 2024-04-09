@@ -203,6 +203,9 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 							labapi.Chameleon_V3,
 						},
 					},
+					ModemInfo: &labapi.ModemInfo{
+						Type: labapi.ModemType_MODEM_TYPE_FIBOCOMM_L850GL,
+					},
 				},
 			},
 		}
@@ -232,6 +235,9 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 									labapi.Chameleon_V2,
 									labapi.Chameleon_V3,
 								},
+							},
+							ModemInfo: &labapi.ModemInfo{
+								Type: labapi.ModemType_MODEM_TYPE_FIBOCOMM_L850GL,
 							},
 						},
 					},
@@ -282,6 +288,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						"ctp-fwd-task-name": "Bluetooth_Sa_Perbuild",
 						"qs_account":        "unmanaged_p2",
 						"parent_task_id":    "parentId1",
+						"branch-trigger":    "DEV",
 					},
 				},
 			},
@@ -305,6 +312,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						Suite:           "arc-cts-vm",
 						Branch:          "main",
 						MainBuilderName: "main-release",
+						Channel:         "DEV",
 					},
 					LogsInfo: []*configpb.StoragePath{
 						{
@@ -342,6 +350,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 				{Key: "ctp-fwd-task-name", Value: "Bluetooth_Sa_Perbuild"},
 				{Key: "qs_account", Value: "unmanaged_p2"},
 				{Key: "parent_task_id", Value: "parentId1"},
+				{Key: "branch-trigger", Value: "DEV"},
 			},
 			CreateTime: createTime,
 			Infra: &bbpb.BuildInfra{Swarming: &bbpb.BuildInfra_Swarming{

@@ -259,6 +259,7 @@ func genTestResultTags(testRun *artifactpb.TestRun, testInvocation *artifactpb.T
 			tags = AppendTags(tags, "main_builder_name", testCaseInfo.GetMainBuilderName())
 			tags = AppendTags(tags, "contacts", strings.Join(testCaseInfo.GetContacts(), ","))
 			tags = AppendTags(tags, "suite", testCaseInfo.GetSuite())
+			tags = AppendTags(tags, "channel", testCaseInfo.GetChannel())
 
 			tags = configTestMetadataTags(tags, testCaseInfo.GetTestCaseResult().GetTestCaseMetadata())
 		}
@@ -326,6 +327,11 @@ func configBuildMetaDataTags(tags []*pb.StringPair, buildMetadata *artifactpb.Bu
 		if len(chameleonTypes) != 0 {
 			newTags = AppendTags(newTags, "chameleon_type", strings.Join(chameleonTypes, ","))
 		}
+	}
+
+	modemInfo := buildMetadata.GetModemInfo()
+	if modemInfo != nil {
+		newTags = AppendTags(newTags, "modem_type", modemInfo.GetType().Enum().String())
 	}
 
 	return newTags

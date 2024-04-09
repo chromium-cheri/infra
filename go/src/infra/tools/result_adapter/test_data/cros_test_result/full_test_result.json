@@ -34,6 +34,9 @@
                             "V2",
                             "V3"
                         ]
+                    },
+                    "modem_info": {
+                        "type": "MODEM_TYPE_FIBOCOMM_L850GL"
                     }
                 }
             },
@@ -132,7 +135,8 @@
                 "branch":"main",
                 "main_builder_name":"main-release",
                 "contacts": ["user@google.com"],
-                "suite":"arc-cts-vm"
+                "suite": "arc-cts-vm",
+                "channel": "DEV"
             },
             "logs_info":[
                 {
