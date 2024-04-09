@@ -47,7 +47,7 @@ func (attribute *IndicatorAttribute) AsEntity() *models.CostIndicatorEntity {
 //
 // So far, only ChromeOS devices are supported.
 func CalculateCostForOsResource(ctx context.Context, ic ufsAPI.FleetClient, hostname string) (*fleetcostpb.CostResult, error) {
-	res, err := ic.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{Hostname: hostname})
+	res, err := getDeviceData(ctx, ic, hostname)
 	if err != nil {
 		return nil, errors.Annotate(err, "calculate cost for os resource").Err()
 	}
@@ -61,6 +61,23 @@ func CalculateCostForOsResource(ctx context.Context, ic ufsAPI.FleetClient, host
 	default:
 		return nil, errors.Reason("Cannot find a valid resource type for %s: %s", hostname, res.GetResourceType()).Err()
 	}
+}
+
+// getDeviceData gets device data from the cache first, otherwise it falls back to the inventory client.
+func getDeviceData(ctx context.Context, ic ufsAPI.FleetClient, hostname string) (*ufsAPI.GetDeviceDataResponse, error) {
+	resp, err := GetCachedDUTByHostname(ctx, hostname)
+	if err != nil {
+		return resp, err
+	}
+	resp, err = ic.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{
+		Hostname: hostname,
+	})
+	if err != nil {
+		return nil, err
+	}
+	// TODO(gregorynisbet): Log this error or do something with it.
+	_ = PutCachedDUTByHostname(ctx, hostname, resp)
+	return resp, nil
 }
 
 // CalculateCostForSingleChromeosDut calculates the cost of a ChromeOS DUT.
@@ -127,6 +144,7 @@ func GetDutHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, location 
 	return v, nil
 }
 
+// TODO(gregorynisbet): implement caching for labstation costs.
 func getLabstationCost(ctx context.Context, ic ufsAPI.FleetClient, hostname string, location fleetcostpb.Location) (float64, error) {
 	data, err := ufsFetcher.GetChromeosDeviceData(ctx, ic, hostname)
 	if err != nil {
