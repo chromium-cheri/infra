@@ -34,6 +34,24 @@
       "parentUuid": "9e6c3a7f_f0060a1a",
       "revId": "a7b246d37423c11176b07b02a4f959cc86de948d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7640f4d5_c109f4e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-09T22:19:10Z",
+      "side": 1,
+      "message": "I think it didn\u0027t work for me because I was not logged into chromium issues.",
+      "parentUuid": "50b5df90_96b53e1d",
+      "revId": "a7b246d37423c11176b07b02a4f959cc86de948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
