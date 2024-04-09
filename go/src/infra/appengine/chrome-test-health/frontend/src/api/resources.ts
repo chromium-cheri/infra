@@ -23,6 +23,22 @@ export async function listComponents(auth: Auth):
   return resp;
 }
 
+export async function testPing(auth: Auth):
+  Promise<Response> {
+  const response = await fetch('https://oauth-teamsgraph.corp.googleapis.com/v1/teamgraph:ping', {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      // 'Authorization': 'OAuth ' + auth?.accessToken,
+      'Authorization': 'OAuth ' + auth?.accessToken,
+    },
+    // body: JSON.stringify(message),
+  });
+  return response;
+}
+
+
 export interface TestDateMetricData {
   testId: string,
   testName: string,
