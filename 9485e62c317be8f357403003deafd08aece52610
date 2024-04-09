@@ -34,6 +34,77 @@
       "parentUuid": "d7b91403_cb4c3c06",
       "revId": "9485e62c317be8f357403003deafd08aece52610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b621e36_d5f2051f",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-09T08:08:22Z",
+      "side": 1,
+      "message": "Why not doing `append(res.Sources, ...)` directly at L71, L86, L88?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2cecb5f9_b859c7a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tres.Sources \u003d append(res.Sources, filepath.ToSlash(args[i]))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tres.Sources \u003d append(res.Sources, filepath.ToSlash(strings.TrimPrefix(arg, \"-FI\")))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tres.Sources \u003d append(res.Sources, filepath.ToSlash(strings.TrimPrefix(arg, \"/FI\")))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9485e62c317be8f357403003deafd08aece52610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
