@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os/exec"
 	"path"
+	"path/filepath"
 
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 	"go.chromium.org/luci/cipkg/base/generators"
@@ -230,7 +231,7 @@ func (g *Generator) Generate(ctx context.Context, plats generators.Platforms) (*
 				Version: g.Version,
 			},
 		},
-		Args:         []string{"{{.stdenv_python3}}/bin/python3", "-I", "-B", "{{.stdenv}}/setup/main.py"},
+		Args:         []string{filepath.Join("{{.stdenv_python3}}", "bin", "python3"), "-I", "-B", filepath.Join("{{.stdenv}}", "setup", "main.py")},
 		Env:          env,
 		Dependencies: deps,
 	}
