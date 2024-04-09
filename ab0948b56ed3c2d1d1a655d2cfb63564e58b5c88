@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df224dba_64f96f27",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-09T08:32:56Z",
+      "side": 1,
+      "message": "Can you make it clear that includes come before sources?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d31d004_c9d945d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/scandeps/scandeps.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t// Sources are source files.\n\t// Includes by -include or /FI are added before sources.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab0948b56ed3c2d1d1a655d2cfb63564e58b5c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6f4b38_4f3fa135",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-09T08:32:56Z",
+      "side": 1,
+      "message": "Can you make it clear that includes come before sources?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "749c646e_073720fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "\t// Sources are source files (*.cc, *.h etc).\n\t// Includes are added before sources.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab0948b56ed3c2d1d1a655d2cfb63564e58b5c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

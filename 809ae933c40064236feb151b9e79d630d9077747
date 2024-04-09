@@ -22,6 +22,29 @@
       },
       "revId": "809ae933c40064236feb151b9e79d630d9077747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f490ee3_bd0fb72e",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-09T08:32:56Z",
+      "side": 0,
+      "message": "Can you explain why it was ok to not use `addInclude` for includes?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "809ae933c40064236feb151b9e79d630d9077747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
