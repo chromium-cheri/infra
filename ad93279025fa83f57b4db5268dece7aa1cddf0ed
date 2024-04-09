@@ -67,6 +67,24 @@
       "message": "Do we need this? Having the latest update time should be sufficient for this purpose?",
       "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b585fd8_0d81d983",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/models/cached_dut_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-09T22:34:54Z",
+      "side": 1,
+      "message": "We do need this. Even if the time of computation was stored in the CostResult, we need to purge entries that are too old.",
+      "parentUuid": "135749a9_655cb58d",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
