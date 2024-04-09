@@ -16,6 +16,24 @@
       "message": "This seems a bit strange to me since we already have `e.Error()` method. What is the need for this function and why does it need a panic? Can you not just annotate the error if nil?",
       "revId": "4e0d21de40ed2d04be7d04f6f35431a48efce5a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7dda45_dce6908f",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/testsupport/testsupport.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-09T03:44:48Z",
+      "side": 1,
+      "message": "I have been wanting to get this function into a project (and then later into some common library) off and on for a few years now.\n\nIt\u0027s actually really annoying to make a few changes to your code, cause some error to no longer be nil, and then get a panic which swallows up some the remaining messages.\n\nI\u0027m not going to try to get my function into some random utility library here though. I\u0027ll talk with some of the LUCI folks and get their opinion.\n\nAnyhoodle, I took out the function and replaced it with an `(err !\u003d nil) \u0026\u0026 ...`.",
+      "parentUuid": "5d6be802_3cffd6a9",
+      "revId": "4e0d21de40ed2d04be7d04f6f35431a48efce5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
