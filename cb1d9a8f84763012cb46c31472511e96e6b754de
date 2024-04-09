@@ -33,6 +33,23 @@
       "message": "Thank you! No matter what the conclusion of the discussion in the bug will be, I think bumping this to the latest version (when the Python issue that Chan noticed is fixed) seems good to me :)",
       "revId": "cb1d9a8f84763012cb46c31472511e96e6b754de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310efb04_2126f164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-04-09T01:18:31Z",
+      "side": 1,
+      "message": "Oof, this actually complicates things quite a bit then - the current version of gcloud I think is needed to run the tests for these specific appengine apps, which are still python2 (buildbucket and swarming I think are the only two left)...\n\nI think maybe a bigger change is needed to separately provision a gcloud specifically for these appengine apps.",
+      "revId": "cb1d9a8f84763012cb46c31472511e96e6b754de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
