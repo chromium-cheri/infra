@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d681181b_4dcb26b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-09T18:13:32Z",
+      "side": 1,
+      "message": "Why do we want to cache DUT data in the cost service? I think in the design doc we determined to cache result only.",
+      "revId": "00be199c70c333803d5a0bd4058d574bf2bd9af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
