@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f646d3_b6fa5f10",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-09T08:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df224dba_64f96f27",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "ab0948b56ed3c2d1d1a655d2cfb63564e58b5c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd6f4b38_4f3fa135",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "ab0948b56ed3c2d1d1a655d2cfb63564e58b5c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9759fb88_6675feca",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-09T08:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6f4b38_4f3fa135",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
       "revId": "ab0948b56ed3c2d1d1a655d2cfb63564e58b5c88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

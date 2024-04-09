@@ -45,6 +45,30 @@
       },
       "revId": "809ae933c40064236feb151b9e79d630d9077747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffac0ea_44701eeb",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-09T08:48:51Z",
+      "side": 0,
+      "message": "addInclude is similar with addSource, but slightly differs about search dirs.\n\nmaybe, it is ok to use the same logic as addSource or normal #include for -include, or -FI.",
+      "parentUuid": "7f490ee3_bd0fb72e",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "809ae933c40064236feb151b9e79d630d9077747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
