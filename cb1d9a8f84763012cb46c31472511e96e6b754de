@@ -16,6 +16,23 @@
       "message": "I can see https://screenshot.googleplex.com/e7mY9g59T9G3wKz in the error message, looks like python will need to be updated as well?",
       "revId": "cb1d9a8f84763012cb46c31472511e96e6b754de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22b6660_ac9477a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-09T01:14:34Z",
+      "side": 1,
+      "message": "Thank you! No matter what the conclusion of the discussion in the bug will be, I think bumping this to the latest version (when the Python issue that Chan noticed is fixed) seems good to me :)",
+      "revId": "cb1d9a8f84763012cb46c31472511e96e6b754de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
