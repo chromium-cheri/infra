@@ -2,16 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package utils
+package utils_test
 
 import (
+	"context"
 	"testing"
 
 	"google.golang.org/genproto/googleapis/type/money"
 
 	"go.chromium.org/luci/common/testing/typed"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	fleetcostpb "infra/cros/fleetcost/api/models"
+	"infra/cros/fleetcost/internal/costserver/models"
+	"infra/cros/fleetcost/internal/costserver/testsupport"
+	"infra/cros/fleetcost/internal/utils"
 )
 
 // TestToIndicatorType checks the output of the indicator type.
@@ -61,7 +66,7 @@ func TestToIndicatorType(t *testing.T) {
 			t.Parallel()
 
 			got := tt.output
-			want, _ := ToIndicatorType(tt.input)
+			want, _ := utils.ToIndicatorType(tt.input)
 			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
@@ -126,7 +131,7 @@ func TestToUSD(t *testing.T) {
 			t.Parallel()
 
 			got := tt.output
-			want, _ := ToUSD(tt.input)
+			want, _ := utils.ToUSD(tt.input)
 			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
@@ -181,7 +186,7 @@ func TestToCostCadence(t *testing.T) {
 			t.Parallel()
 
 			want := tt.output
-			got, _ := ToCostCadence(tt.input)
+			got, _ := utils.ToCostCadence(tt.input)
 			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
@@ -236,10 +241,31 @@ func TestToLocation(t *testing.T) {
 			t.Parallel()
 
 			want := tt.output
-			got, _ := ToLocation(tt.input)
+			got, _ := utils.ToLocation(tt.input)
 			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
 		})
+	}
+}
+
+// TestGetExactlyOne tests getting exactly one item out of datastore as a propertyMap.
+func TestGetExactlyOne(t *testing.T) {
+	t.Parallel()
+
+	tf := testsupport.NewFixture(context.Background(), t)
+
+	if err := datastore.Put(tf.Ctx, &models.CachedDUTCostEntity{
+		Hostname: "fake-dut",
+		CostResult: &fleetcostpb.CostResult{
+			SharedCost: 72.00,
+		},
+	}); err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+
+	_, err := utils.GetExactlyOne(tf.Ctx, datastore.NewQuery(models.CachedDUTCostKind))
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
 	}
 }

@@ -5,12 +5,15 @@
 package utils
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"math"
 	"strings"
 
 	"google.golang.org/genproto/googleapis/type/money"
+
+	"go.chromium.org/luci/gae/service/datastore"
 
 	fleetcostpb "infra/cros/fleetcost/api/models"
 )
@@ -82,4 +85,27 @@ func lookupValue(m map[string]int32, key string, prefix string) (int32, error) {
 		}
 	}
 	return 0, errNotFound
+}
+
+var errTooManyDatastoreRecords = errors.New("too many datastore records")
+
+// GetExactlyOne gets exactly one datastore.PropertyMap using a query
+func GetExactlyOne(ctx context.Context, query *datastore.Query) (datastore.PropertyMap, error) {
+	var outputErr = datastore.ErrNoSuchEntity
+	var outputPropertyMap datastore.PropertyMap
+	tally := 0
+	if err := datastore.Run(ctx, query, func(propertyMap datastore.PropertyMap) error {
+		if tally == 0 {
+			outputPropertyMap = propertyMap
+			outputErr = nil
+			tally++
+			return nil
+		} else {
+			outputErr = errTooManyDatastoreRecords
+			return outputErr
+		}
+	}); err != nil {
+		return nil, err
+	}
+	return outputPropertyMap, outputErr
 }

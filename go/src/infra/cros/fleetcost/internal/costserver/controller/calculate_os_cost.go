@@ -8,10 +8,12 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	fleetcostpb "infra/cros/fleetcost/api/models"
 	ufsFetcher "infra/cros/fleetcost/internal/costserver/inventory/ufs"
 	"infra/cros/fleetcost/internal/costserver/models"
+	"infra/cros/fleetcost/internal/utils"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
@@ -47,13 +49,37 @@ func (attribute *IndicatorAttribute) AsEntity() *models.CostIndicatorEntity {
 //
 // So far, only ChromeOS devices are supported.
 func CalculateCostForOsResource(ctx context.Context, ic ufsAPI.FleetClient, hostname string) (*fleetcostpb.CostResult, error) {
-	res, err := ic.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{Hostname: hostname})
+	query := datastore.NewQuery(models.CachedDUTCostKind).Eq("hostname", hostname).Limit(1)
+	propertyMap, err := utils.GetExactlyOne(ctx, query)
+	if err == nil {
+		out := models.CachedDUTCostEntity{}
+		if err := out.Load(propertyMap); err != nil {
+			return nil, err
+		}
+		return out.CostResult, nil
+	}
+	var out []*models.CachedDUTCostEntity
+	if err := datastore.GetAll(ctx, query, &out); err != nil && !datastore.IsErrNoSuchEntity(err) {
+		return nil, err
+	}
+	res, err := ic.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{
+		Hostname: hostname,
+	})
 	if err != nil {
 		return nil, errors.Annotate(err, "calculate cost for os resource").Err()
 	}
 	switch res.GetResourceType() {
 	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_CHROMEOS_DEVICE:
-		return CalculateCostForSingleChromeosDut(ctx, ic, res.GetChromeOsDeviceData())
+		resp, err := CalculateCostForSingleChromeosDut(ctx, ic, res.GetChromeOsDeviceData())
+		if err != nil {
+			return nil, err
+		}
+		// TODO(gregorynisbet): Do something useful with this info.
+		_ = datastore.Put(ctx, &models.CachedDUTCostEntity{
+			Hostname:   hostname,
+			CostResult: resp,
+		})
+		return resp, nil
 	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_ATTACHED_DEVICE:
 		return nil, errors.Reason("%s is an attached device, support is not implemented yet.", hostname).Err()
 	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_SCHEDULING_UNIT:
@@ -127,6 +153,7 @@ func GetDutHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, location 
 	return v, nil
 }
 
+// TODO(gregorynisbet): implement caching for labstation costs.
 func getLabstationCost(ctx context.Context, ic ufsAPI.FleetClient, hostname string, location fleetcostpb.Location) (float64, error) {
 	data, err := ufsFetcher.GetChromeosDeviceData(ctx, ic, hostname)
 	if err != nil {
