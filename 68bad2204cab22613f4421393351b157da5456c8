@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d45624e_9aa9e61b",
+        "filename": "go/src/infra/cros/fleetcost/api/rpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-10T17:48:03Z",
+      "side": 1,
+      "message": "Sort?\n```suggestion\n  int32 pageSize \u003d 1;\n  // TODO(gregorynisbet): Do we need filter disjunctions here? For the moment, don\u0027t add them.\n  ListCostIndicatorsFilter filter \u003d 2;\n}\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "68bad2204cab22613f4421393351b157da5456c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
