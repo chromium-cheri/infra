@@ -11,11 +11,14 @@ import (
 
 	fleetcostAPI "infra/cros/fleetcost/api/rpc"
 	"infra/cros/fleetcost/internal/costserver/models"
+	"infra/cros/fleetcost/internal/validation"
 )
 
 // CreateCostIndicator creates a cost indicator.
 func (f *FleetCostFrontend) CreateCostIndicator(ctx context.Context, request *fleetcostAPI.CreateCostIndicatorRequest) (*fleetcostAPI.CreateCostIndicatorResponse, error) {
-	// TODO(gregorynisbet): Do some kind of input validation here.
+	if err := validation.ValidateCreateCostIndicatorRequest(request); err != nil {
+		return nil, err
+	}
 	costIndicator := request.GetCostIndicator()
 	entity := models.NewCostIndicatorEntity(costIndicator)
 	if err := models.PutCostIndicatorEntity(ctx, entity); err != nil {
