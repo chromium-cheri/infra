@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3152deed_66dc36b2",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-10T17:24:35Z",
+      "side": 1,
+      "message": "Yeah. Annotate renders the stack frame. In which case I don\u0027t see why this message here is needed (because it would be included by annotate). Wouldn\u0027t a message descriptive of the situation be more suited here (as opposed to function name written with spaces and lowercase?)",
+      "parentUuid": "2afb1971_b1d60923",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cfd6eb19_79cb63cc",
         "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "That is a fair point, but the error messages that I\u0027ve seen generally do not use literal class names in them if the class doesn\u0027t have some kind of relevance to the end user.\n\nI don\u0027t have a strong opinion about exactly what the error messages should look like, but I wrote this CL because without it there\u0027s no real indication at all of what path the `fleetcost` thingy took to arrive at a particular error, which is a little frustrating.",
       "parentUuid": "cfd6eb19_79cb63cc",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 61
+      },
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9887c62d_a439a7ae",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-10T17:24:35Z",
+      "side": 1,
+      "message": "In that case, for all the error messages annotated. The messages are just rehashing of the class names. \n\nMaybe a message like `failed to get a secure client, Bad auth options?` would me more descriptive. The end user knows what command was run. There is no new information learnt from this message. You still have to check the stack trace and then look at the code to determine what went wrong.",
+      "parentUuid": "b4f8857d_346cf681",
       "range": {
         "startLine": 147,
         "startChar": 32,
