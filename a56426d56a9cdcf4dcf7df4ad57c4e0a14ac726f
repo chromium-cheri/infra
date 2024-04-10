@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1f692f_0bd4e1bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-10T16:55:41Z",
+      "side": 1,
+      "message": "some nits of negligible importance",
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a7721a_22c8b363",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-10T16:55:41Z",
+      "side": 1,
+      "message": "Could this be a helper function?",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd6eb19_79cb63cc",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-04-10T16:55:41Z",
+      "side": 1,
+      "message": "Why do this? If you\u0027d just used the class name, It would be easier to grep/find at least.",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 61
+      },
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
