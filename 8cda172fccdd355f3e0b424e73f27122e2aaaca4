@@ -16,6 +16,40 @@
       "message": "Please check with Gowri if this affects anything",
       "revId": "8cda172fccdd355f3e0b424e73f27122e2aaaca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acdb98d_038f1859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-10T23:04:08Z",
+      "side": 1,
+      "message": "Isn\u0027t this the issue filed in b/330745561? Can we abandon this change in that case as I want to fix the code so things work for multiple cfg sources.",
+      "revId": "8cda172fccdd355f3e0b424e73f27122e2aaaca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da56be9_ed808b1c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-04-10T23:04:08Z",
+      "side": 1,
+      "message": "We want to be able to get data from multiple sources.",
+      "revId": "8cda172fccdd355f3e0b424e73f27122e2aaaca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
