@@ -16,6 +16,24 @@
       "message": "What does ergonomically mean here?",
       "revId": "d0dfab22ff09e398627fb7757695e7f57fb94c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bff885_c3044e22",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/cost_indicator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-10T20:56:49Z",
+      "side": 1,
+      "message": "Easily.",
+      "parentUuid": "99e66f73_f6f80a2f",
+      "revId": "d0dfab22ff09e398627fb7757695e7f57fb94c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
