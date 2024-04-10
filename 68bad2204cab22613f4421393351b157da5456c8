@@ -22,6 +22,30 @@
       },
       "revId": "68bad2204cab22613f4421393351b157da5456c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62b6144_9c8229e7",
+        "filename": "go/src/infra/cros/fleetcost/api/rpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-10T17:49:13Z",
+      "side": 1,
+      "message": "I don\u0027t think sorting is a good idea here. The page size is logically the last field, it was just added first because of the order in which I implemented bits of the service.",
+      "parentUuid": "6d45624e_9aa9e61b",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "68bad2204cab22613f4421393351b157da5456c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
