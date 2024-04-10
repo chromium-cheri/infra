@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c87dc9_394f915e",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-10T05:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dae9585_04efa099",
+      "revId": "44e9443bf4ba5e462951bdaeed06c23ff939000a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e19c354_db9d7162",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-10T04:52:32Z",
       "side": 1,
       "message": "```suggestion\n\t// Files are input files, such as sanitizer ignore list.\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "44e9443bf4ba5e462951bdaeed06c23ff939000a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65af22b_e064095e",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-10T05:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e19c354_db9d7162",
       "range": {
         "startLine": 22,
         "startChar": 35,
