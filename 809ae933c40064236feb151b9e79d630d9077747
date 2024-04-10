@@ -69,6 +69,30 @@
       },
       "revId": "809ae933c40064236feb151b9e79d630d9077747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4eb9be_0f37730f",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-10T02:29:37Z",
+      "side": 0,
+      "message": "ah, no.\n\n/FI seems to be equivalent with `#include \"filename\"`",
+      "parentUuid": "6ffac0ea_44701eeb",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "809ae933c40064236feb151b9e79d630d9077747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
