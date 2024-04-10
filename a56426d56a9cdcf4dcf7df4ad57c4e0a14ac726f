@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2afb1971_b1d60923",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-10T17:02:43Z",
+      "side": 1,
+      "message": "I don\u0027t think the error annotations are supposed to be helper functions. First of all `Annotate` does some weird stuff regarding stack inspection, second, making a helper function makes it more difficult to track down where a literal string was inserted into the error message.",
+      "parentUuid": "02a7721a_22c8b363",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cfd6eb19_79cb63cc",
         "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-10T16:55:41Z",
       "side": 1,
       "message": "Why do this? If you\u0027d just used the class name, It would be easier to grep/find at least.",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 61
+      },
+      "revId": "a56426d56a9cdcf4dcf7df4ad57c4e0a14ac726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f8857d_346cf681",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-10T17:02:43Z",
+      "side": 1,
+      "message": "That is a fair point, but the error messages that I\u0027ve seen generally do not use literal class names in them if the class doesn\u0027t have some kind of relevance to the end user.\n\nI don\u0027t have a strong opinion about exactly what the error messages should look like, but I wrote this CL because without it there\u0027s no real indication at all of what path the `fleetcost` thingy took to arrive at a particular error, which is a little frustrating.",
+      "parentUuid": "cfd6eb19_79cb63cc",
       "range": {
         "startLine": 147,
         "startChar": 32,
