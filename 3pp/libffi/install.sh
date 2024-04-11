@@ -10,11 +10,13 @@ set -o pipefail
 PREFIX=$1
 DEPS_PREFIX=$2
 
+if [[ $_3PP_PLATFORM == "linux-riscv64" ]]; then
+  # For compiling into Python C extensions.
+  export CFLAGS="${CFLAGS} -fPIC"
+fi  # On other platforms, this is hardcoded via a patch.
+
 # generate configure, using libtool from DEPS_PREFIX
 PATH=$DEPS_PREFIX/bin:$PATH ./autogen.sh
-
-# For compiling into Python C extensions.
-export CFLAGS="${CFLAGS} -fPIC"
 
 ./configure --enable-static --disable-shared \
   --disable-docs \
