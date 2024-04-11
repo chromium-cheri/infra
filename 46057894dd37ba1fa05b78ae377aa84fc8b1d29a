@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "561f5a41_21b52ead",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-11T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06028b9_08ba7150",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "46057894dd37ba1fa05b78ae377aa84fc8b1d29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4510fc10_21dfd79c",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-11T00:27:26Z",
       "side": 1,
       "message": "Why do we want this check?",
+      "revId": "46057894dd37ba1fa05b78ae377aa84fc8b1d29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ebc583_087a3066",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-11T17:21:10Z",
+      "side": 1,
+      "message": "The `servo` cost indicator has a board but not a model.",
+      "parentUuid": "4510fc10_21dfd79c",
       "revId": "46057894dd37ba1fa05b78ae377aa84fc8b1d29a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
