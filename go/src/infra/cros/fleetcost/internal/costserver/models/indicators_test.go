@@ -339,3 +339,31 @@ func TestUpdateCostIndicatorHappyPath(t *testing.T) {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
 }
+
+func TestDeleteCostIndicatorEntity(t *testing.T) {
+	t.Parallel()
+
+	tf := testsupport.NewFixture(context.Background(), t)
+
+	if err := utils.InsertOneWithoutReplacement(tf.Ctx, false, &models.CostIndicatorEntity{
+		CostIndicator: &fleetcostpb.CostIndicator{
+			Board:       "fake-board",
+			BurnoutRate: 14.0,
+		},
+	}, nil); err != nil {
+		panic(err)
+	}
+
+	if _, err := tf.Frontend.DeleteCostIndicator(tf.Ctx, &fleetcostAPI.DeleteCostIndicatorRequest{
+		CostIndicator: &fleetcostpb.CostIndicator{
+			Board: "fake-board",
+		},
+	}); err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+
+	_, err := models.GetCostIndicatorEntity(tf.Ctx, &models.CostIndicatorEntity{})
+	if !datastore.IsErrNoSuchEntity(err) {
+		t.Errorf("unexpected error: %s", err)
+	}
+}
