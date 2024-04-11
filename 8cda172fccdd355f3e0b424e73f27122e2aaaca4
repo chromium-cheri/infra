@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7d7fc39_9bd33568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-11T00:02:00Z",
+      "side": 1,
+      "message": "This issue is blocking UFS being `staticcheck` clean and the bug in question is P2.\n\nI\u0027d prefer to fix the issue with a dedicated CL, with the understanding that the code may be modified later.",
+      "parentUuid": "1acdb98d_038f1859",
+      "revId": "8cda172fccdd355f3e0b424e73f27122e2aaaca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6da56be9_ed808b1c",
         "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-10T23:04:08Z",
       "side": 1,
       "message": "We want to be able to get data from multiple sources.",
+      "revId": "8cda172fccdd355f3e0b424e73f27122e2aaaca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247c12a2_bccc354f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-11T00:02:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6da56be9_ed808b1c",
       "revId": "8cda172fccdd355f3e0b424e73f27122e2aaaca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
