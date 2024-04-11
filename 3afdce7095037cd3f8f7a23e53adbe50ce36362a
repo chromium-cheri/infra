@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46b7e8c_20b3f6e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-11T19:14:38Z",
+      "side": 1,
+      "message": "Thanks.\n\nI checked locally that all 17 commands cross-compile with Go 1.22.2 (the same version as currently used by the infra packagers), and they did so without errors.",
+      "revId": "3afdce7095037cd3f8f7a23e53adbe50ce36362a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
