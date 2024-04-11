@@ -33,6 +33,24 @@
       "message": "Do we also need a corresponding change in gitwatcher?",
       "revId": "6e68baa35c644413c02f8ff8be920a2c6636e32d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb104d2_6f789598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-04-11T19:20:10Z",
+      "side": 1,
+      "message": "Not this time. Gitwatcher is configured per host, and the v8 repo is already covered under chromium-review.googlesource.com",
+      "parentUuid": "9c4caa80_32679c24",
+      "revId": "6e68baa35c644413c02f8ff8be920a2c6636e32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
