@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5751844_f966c517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "For a plan only meant to be locally executed I think this is okay but most of these actions can lose their duplicate deps to clean it up and make it go faster",
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846f4b53_916c9b2e",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "You repeat this a lot. Maybe reduce this to only run this check when necessary.\n\nSince it\u0027s set to always run it\u0027ll run it each time it\u0027s marked as a dependency IIRC",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd8ac4f_a58adfed",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "unused, should be first critical action",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3f02f8_6f07490b",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "For ease of development here I recommend just making this a constant in this config file. Later we\u0027ll have to add a step to fetch it dynamically",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 45
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699ef0ba_f84ee522",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "This is already covered by upper deps, can remove",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 32
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc3e632_a8e70432",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "typo: it",
+      "range": {
+        "startLine": 234,
+        "startChar": 75,
+        "endLine": 234,
+        "endChar": 77
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039adb8a_9ef01206",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:42:31Z",
+      "side": 1,
+      "message": "typo: device",
+      "range": {
+        "startLine": 234,
+        "startChar": 14,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
