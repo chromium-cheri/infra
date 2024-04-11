@@ -8,10 +8,9 @@ import (
 	"context"
 	"fmt"
 
-	"google.golang.org/protobuf/proto"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/proto"
 
 	fleetcostpb "infra/cros/fleetcost/api/models"
 	fleetcostAPI "infra/cros/fleetcost/api/rpc"
@@ -101,14 +100,6 @@ func NewCostIndicatorEntity(costIndicator *fleetcostpb.CostIndicator) *CostIndic
 	return &CostIndicatorEntity{
 		CostIndicator: costIndicator,
 	}
-}
-
-// PutCostIndicatorEntity puts a cost indicator entity into the database.
-func PutCostIndicatorEntity(ctx context.Context, entity *CostIndicatorEntity) error {
-	if entity == nil {
-		return errors.New("cost indicator entity cannot be nil")
-	}
-	return datastore.Put(ctx, entity)
 }
 
 // GetCostIndicatorEntity extracts a cost indicator from the database.
