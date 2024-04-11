@@ -16,7 +16,6 @@ import (
 	"net"
 	"os"
 	"regexp"
-	"strconv"
 	"strings"
 	"time"
 
@@ -342,12 +341,13 @@ func expandHostToken(token, host string) string {
 	}
 	hostname, port, err := net.SplitHostPort(host)
 	if err != nil {
-		// The port is not specified, using the given value.
+		// The port is not specified, using the default value.
 		hostname = host
+		port = "22"
 	}
-	r := strings.NewReplacer("%h", hostname)
+	r := strings.NewReplacer("%h", hostname, "%p", port)
 	hostname = r.Replace(token)
-	if port != "" && port != strconv.Itoa(DefaultPort) {
+	if !strings.HasSuffix(token, ":%p") && port != "22" {
 		hostname = net.JoinHostPort(hostname, port)
 	}
 	return hostname
