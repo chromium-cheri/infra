@@ -5,12 +5,15 @@
 package utils
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"math"
 	"strings"
 
 	"google.golang.org/genproto/googleapis/type/money"
+
+	"go.chromium.org/luci/gae/service/datastore"
 
 	fleetcostpb "infra/cros/fleetcost/api/models"
 )
@@ -82,4 +85,45 @@ func lookupValue(m map[string]int32, key string, prefix string) (int32, error) {
 		}
 	}
 	return 0, errNotFound
+}
+
+// RunPerhapsInTransaction runs a datastore command perhaps in a transaction.
+func RunPerhapsInTransaction(ctx context.Context, newTransaction bool, callback func(context.Context) error, options *datastore.TransactionOptions) error {
+	if newTransaction {
+		return datastore.RunInTransaction(ctx, callback, options)
+	}
+	return callback(ctx)
+}
+
+var errItemExists = errors.New("item already exists, cannot replace")
+
+// IsErrItemExists checks if an error is errItemExists as defined in this package.
+//
+// We have a dedicated function for this because errItemExists might change in the future
+// from a global variable (unexported, of course) to a type or something and I don't want
+// that change (which is extremely foreseeable) to require a code change. It would make me
+// very sad if that did require a code change.
+func IsErrItemExists(err error) bool {
+	return errors.Is(err, errItemExists)
+}
+
+// InsertOneWithoutReplacement inserts an item without replacement.
+//
+// We insist on having a PropertyLoadSaver+MetaGetterSetter (rather than taking an any) because this function only inserts one thing without replacement.
+// (It's not clear what the semantics should be if you want to replace multiple things without replacement).
+func InsertOneWithoutReplacement(ctx context.Context, newTransaction bool, entity interface {
+	datastore.PropertyLoadSaver
+	datastore.MetaGetterSetter
+}, options *datastore.TransactionOptions) error {
+	return RunPerhapsInTransaction(ctx, newTransaction, func(ctx context.Context) error {
+		err := datastore.Get(ctx, entity)
+		switch {
+		case datastore.IsErrNoSuchEntity(err):
+			return datastore.Put(ctx, entity)
+		case err == nil:
+			return errItemExists
+		default:
+			return err
+		}
+	}, options)
 }
