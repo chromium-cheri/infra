@@ -21,7 +21,7 @@ wheel: <
 >
 """
 
-VPYTHON_CIPD_PACKAGE = b'infra/tools/luci/vpython/${platform} git_revision:788e09418ced22000a9774e4549b9ad42084b814'
+VPYTHON_CIPD_PACKAGE = b'infra/tools/luci/vpython/${platform} git_revision:54edd25b784c750239eaaf07a21ed1e548dec39e'
 
 class TestPython(unittest.TestCase):
 
