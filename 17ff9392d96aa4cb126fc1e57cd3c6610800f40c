@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6aac651_66e93929",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-11T01:33:16Z",
+      "side": 1,
+      "message": "Can you leave the same comment with the one in the ninja.go?\n\n```\n// reclient_helper.py sets the RBE_server_address\n// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 20,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a44c32a_de60432a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/limits.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\t// reclient_helper.py sets the RBE_server_address\n\t// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840b\n\t// d9a04f4\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17ff9392d96aa4cb126fc1e57cd3c6610800f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
