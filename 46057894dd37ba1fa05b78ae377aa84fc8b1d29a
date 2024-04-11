@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9c5a9b_c84ab16a",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-11T20:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2514e1_12a6ce13",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "46057894dd37ba1fa05b78ae377aa84fc8b1d29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4510fc10_21dfd79c",
@@ -121,6 +145,24 @@
       "side": 1,
       "message": "Sorry, I still don\u0027t understand this check, I don\u0027t think we need to treat servo differently, also where is the hardcoded \"servo\" string come from for the board field?",
       "parentUuid": "d3ebc583_087a3066",
+      "revId": "46057894dd37ba1fa05b78ae377aa84fc8b1d29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39706bb3_9a5cd9fb",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-11T20:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c840f7b1_9794714d",
       "revId": "46057894dd37ba1fa05b78ae377aa84fc8b1d29a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
