@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "510e4a1f_5c40e076",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-11T22:44:30Z",
+      "side": 1,
+      "message": "Nvm this is fine as-is, I see how you made it a mallet arg which is nicer than what I was proposing.",
+      "parentUuid": "df3f02f8_6f07490b",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 45
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "699ef0ba_f84ee522",
