@@ -46,6 +46,30 @@
       },
       "revId": "570012c496c03d385718f1891f315ed984dd0f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df85e117_bbc9215a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-11T09:26:12Z",
+      "side": 1,
+      "message": "ah, it is a question why accumulate doesn\u0027t need to check resursively?\n\nI think there is no such case yet.\n(accumulate is used for alink thin archive, and it won\u0027t include other alink target?)",
+      "parentUuid": "e7900b44_06bb9b8f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "570012c496c03d385718f1891f315ed984dd0f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
