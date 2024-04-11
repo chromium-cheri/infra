@@ -22,6 +22,30 @@
       },
       "revId": "570012c496c03d385718f1891f315ed984dd0f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7900b44_06bb9b8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-11T08:45:10Z",
+      "side": 1,
+      "message": "accumulate adds inputs of the target.\n\nit adds solibs binding of the target.",
+      "parentUuid": "db8ddff3_da083a43",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "570012c496c03d385718f1891f315ed984dd0f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
