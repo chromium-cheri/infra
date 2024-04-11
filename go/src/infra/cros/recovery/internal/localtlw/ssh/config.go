@@ -16,7 +16,6 @@ import (
 	"net"
 	"os"
 	"regexp"
-	"strconv"
 	"strings"
 	"time"
 
@@ -24,8 +23,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 )
-
-const DefaultPort = 22
 
 var defaultClientConfig = &ssh.ClientConfig{
 	User:            "root",
@@ -253,7 +250,7 @@ func (s *section) parse(tokens []string) error {
 		// Ignored, as auth mechanism is global for all SSH connections.
 		// It is implemented with explicitly passed sshKeyPaths.
 	case "Port":
-		// Ignored, DefaultPort (22) is used.
+		// Ignored, default port (22) is used.
 	case "ProxyCommand":
 		if err := s.parseProxyCommand(tokens[1:]); err != nil {
 			return errors.Annotate(err, "parse SSH config").Err()
@@ -342,12 +339,13 @@ func expandHostToken(token, host string) string {
 	}
 	hostname, port, err := net.SplitHostPort(host)
 	if err != nil {
-		// The port is not specified, using the given value.
+		// The port is not specified, using the default value.
 		hostname = host
+		port = "22"
 	}
-	r := strings.NewReplacer("%h", hostname)
+	r := strings.NewReplacer("%h", hostname, "%p", port)
 	hostname = r.Replace(token)
-	if port != "" && port != strconv.Itoa(DefaultPort) {
+	if !strings.HasSuffix(token, ":%p") && port != "22" {
 		hostname = net.JoinHostPort(hostname, port)
 	}
 	return hostname
