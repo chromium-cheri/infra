@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfcd3870_2df6d117",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-11T22:08:09Z",
+      "side": 1,
+      "message": "this should be `\u003d\u003d` instead of `!\u003d` right?",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "f689a821d9093e7b92b9367b292de701a4d0deda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ea4a9c_f3361e42",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-11T22:08:09Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f689a821d9093e7b92b9367b292de701a4d0deda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
