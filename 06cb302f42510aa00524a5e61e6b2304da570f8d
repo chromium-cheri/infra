@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4e261b_e2dc10cd",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-12T02:17:21Z",
+      "side": 1,
+      "message": "I still don\u0027t get why we need this, can we remove it if we don\u0027t use it right now?",
+      "revId": "06cb302f42510aa00524a5e61e6b2304da570f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50594562_6b362919",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-12T02:17:21Z",
+      "side": 1,
+      "message": "`datastore.Exists(ctx, entity)` is a better option for this purpose, where you can handle result without having to add `switch`.",
+      "revId": "06cb302f42510aa00524a5e61e6b2304da570f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
