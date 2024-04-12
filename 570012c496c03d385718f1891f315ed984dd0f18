@@ -118,6 +118,30 @@
       },
       "revId": "570012c496c03d385718f1891f315ed984dd0f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ebf1f8_c82657b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-12T05:53:17Z",
+      "side": 1,
+      "message": "accumulate\u003dtrue and solibs are different.\n\naccumulate\u003dtrue is specified in siso config, to use inputs of the target step are used as inputs for the step that uses the target as input.\n\nsolibs is set by gn in *.ninja for executable / link target.\nwhen the executable is used as inputs, we need to have solibs as inputs for remote execution, since executables requires solibs to run",
+      "parentUuid": "2606d371_31bcc91f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "570012c496c03d385718f1891f315ed984dd0f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
