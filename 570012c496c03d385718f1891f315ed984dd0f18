@@ -70,6 +70,30 @@
       },
       "revId": "570012c496c03d385718f1891f315ed984dd0f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2606d371_31bcc91f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-12T05:50:52Z",
+      "side": 1,
+      "message": "I thought we could have a Siso rule for solink with accumulate\u003dtrue (this also needs to be evaluated recursively?). \nThat might be different from what this CL does. But I just want to understand the difference for my knowledge.",
+      "parentUuid": "df85e117_bbc9215a",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "570012c496c03d385718f1891f315ed984dd0f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
