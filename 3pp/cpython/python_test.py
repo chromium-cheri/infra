@@ -21,7 +21,7 @@ wheel: <
 >
 """
 
-VPYTHON_CIPD_PACKAGE = b'infra/tools/luci/vpython/${platform} git_revision:788e09418ced22000a9774e4549b9ad42084b814'
+VPYTHON_CIPD_PACKAGE = b'infra/tools/luci/vpython/${platform} git_revision:54edd25b784c750239eaaf07a21ed1e548dec39e'
 
 class TestPython(unittest.TestCase):
 
@@ -35,9 +35,9 @@ class TestPython(unittest.TestCase):
 
     cls.tdir = tempfile.mkdtemp(dir=os.getcwd(), suffix='test_python')
 
-    cpython_dir = os.path.join(cls.tdir, '_cpython')
+    cls.cpython_dir = os.path.join(cls.tdir, '_cpython')
     subprocess.check_call([
-      'cipd', 'pkg-deploy', PYTHON_TEST_CIPD_PACKAGE, '-root', cpython_dir],
+      'cipd', 'pkg-deploy', PYTHON_TEST_CIPD_PACKAGE, '-root', cls.cpython_dir],
       shell=cls._is_windows)
 
     vpython_dir = os.path.join(cls.tdir, '_vpython')
@@ -45,7 +45,7 @@ class TestPython(unittest.TestCase):
       'cipd', 'ensure', '--ensure-file', '-', '-root', vpython_dir],
       input=VPYTHON_CIPD_PACKAGE, shell=cls._is_windows)
 
-    cls.python = os.path.join(cpython_dir, 'bin', 'python' + cls._exe_suffix)
+    cls.python = os.path.join(cls.cpython_dir, 'bin', 'python' + cls._exe_suffix)
     cls.vpython = os.path.join(vpython_dir, 'vpython' + cls._exe_suffix)
 
   @classmethod
@@ -68,6 +68,7 @@ class TestPython(unittest.TestCase):
   def setUp(self):
     self.test_tdir = tempfile.mkdtemp(dir=self.tdir)
     self.env = os.environ.copy()
+    self.env['VPYTHON_INTERPRETER'] = self.cpython_dir
 
   def _write_file(self, content):
     fd = None
@@ -129,8 +130,6 @@ class TestPython(unittest.TestCase):
     script = 'import psutil; print psutil'
     cmd = [
         self.vpython,
-        '-vpython-interpreter',
-        self.python,
         '-vpython-spec',
         vpython_spec,
         '-vpython-root',
@@ -138,7 +137,7 @@ class TestPython(unittest.TestCase):
         '-c',
         script,
     ]
-    rv = subprocess.call(cmd)
+    rv = subprocess.call(cmd, env=self.env)
     self.assertEqual(rv, 0)
 
   def test_cryptography_import(self):
@@ -155,8 +154,6 @@ class TestPython(unittest.TestCase):
       'import cryptography.hazmat.bindings.openssl.binding')
     cmd = [
         self.vpython,
-        '-vpython-interpreter',
-        self.python,
         '-vpython-spec',
         os.path.join(os.path.dirname(__file__), 'example.vpython'),
         '-vpython-root',
