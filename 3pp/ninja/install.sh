@@ -25,8 +25,9 @@ if [[ $_3PP_TOOL_PLATFORM != $_3PP_PLATFORM ]]; then
   ninja -j $(nproc)
   # Can't run tests when cross-compiling.
 else
-  CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" python3 ./configure.py --bootstrap
-  ./ninja -j $(nproc) all
+  CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" cmake -Bbuild-cmake
+  cmake --build build-cmake
+  cd build-cmake
 
   if [[ $_3PP_PLATFORM == windows* ]]; then
     # Override the PATH to avoid using posix tools in ninja_test
