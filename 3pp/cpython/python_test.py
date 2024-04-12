@@ -21,7 +21,7 @@ wheel: <
 >
 """
 
-VPYTHON_CIPD_PACKAGE = b'infra/tools/luci/vpython/${platform} git_revision:788e09418ced22000a9774e4549b9ad42084b814'
+VPYTHON_CIPD_PACKAGE = b'infra/tools/luci/vpython2.7/${platform} git_revision:54edd25b784c750239eaaf07a21ed1e548dec39e'
 
 class TestPython(unittest.TestCase):
 
@@ -46,7 +46,7 @@ class TestPython(unittest.TestCase):
       input=VPYTHON_CIPD_PACKAGE, shell=cls._is_windows)
 
     cls.python = os.path.join(cpython_dir, 'bin', 'python' + cls._exe_suffix)
-    cls.vpython = os.path.join(vpython_dir, 'vpython' + cls._exe_suffix)
+    cls.vpython = os.path.join(vpython_dir, 'vpython2.7' + cls._exe_suffix)
 
   @classmethod
   def tearDownClass(cls):
