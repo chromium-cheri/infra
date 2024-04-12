@@ -93,6 +93,30 @@
       },
       "revId": "b14dd3d1ba25dbaa1b62ffa734fcf03c2961fb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fa6288_43c5bbf9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2024-04-12T01:23:35Z",
+      "side": 1,
+      "message": "Thanks and sorry",
+      "parentUuid": "8c301c4d_f786af26",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 167,
+        "endChar": 30
+      },
+      "revId": "b14dd3d1ba25dbaa1b62ffa734fcf03c2961fb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
