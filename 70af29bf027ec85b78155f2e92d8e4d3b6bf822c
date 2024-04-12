@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b943791d_4ec86ba2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-12T18:12:04Z",
+      "side": 1,
+      "message": "what is the reason of duplicate record?",
+      "revId": "70af29bf027ec85b78155f2e92d8e4d3b6bf822c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc061f0_69c50e5c",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/cost_indicator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-12T18:12:04Z",
+      "side": 1,
+      "message": "if i understand right the new indicator will be always created due to keep history of indicators. if so, probably good to explain that we create indicator as all calculation logic always takes latest created one for calculation but we avoid replacement to be able to see the history or changes. or something like that.",
+      "revId": "70af29bf027ec85b78155f2e92d8e4d3b6bf822c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f335e8_bbe0981f",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-12T18:12:04Z",
+      "side": 1,
+      "message": "extra empty line, please remove.",
+      "revId": "70af29bf027ec85b78155f2e92d8e4d3b6bf822c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9806859_f374973b",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-12T18:12:04Z",
+      "side": 1,
+      "message": "q: is there reason when you plan insert without transaction?",
+      "range": {
+        "startLine": 105,
+        "startChar": 54,
+        "endLine": 105,
+        "endChar": 73
+      },
+      "revId": "70af29bf027ec85b78155f2e92d8e4d3b6bf822c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
