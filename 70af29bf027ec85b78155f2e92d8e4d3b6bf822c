@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1bf00b_b6ce2d6a",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-12T19:31:22Z",
+      "side": 1,
+      "message": "This was added by `golangci-lint run --fix ./...`. It is not actually a mistake.",
+      "parentUuid": "df67806b_2752479e",
+      "revId": "70af29bf027ec85b78155f2e92d8e4d3b6bf822c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9806859_f374973b",
