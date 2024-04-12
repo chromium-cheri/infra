@@ -46,7 +46,7 @@ class TestPython(unittest.TestCase):
       input=VPYTHON_CIPD_PACKAGE, shell=cls._is_windows)
 
     cls.python = os.path.join(cpython_dir, 'bin', 'python' + cls._exe_suffix)
-    cls.vpython = os.path.join(vpython_dir, 'vpython' + cls._exe_suffix)
+    cls.vpython = os.path.join(vpython_dir, 'vpython2.7' + cls._exe_suffix)
 
   @classmethod
   def tearDownClass(cls):
@@ -68,6 +68,7 @@ class TestPython(unittest.TestCase):
   def setUp(self):
     self.test_tdir = tempfile.mkdtemp(dir=self.tdir)
     self.env = os.environ.copy()
+    self.env["HOME"] = os.getcwd()
 
   def _write_file(self, content):
     fd = None
@@ -138,7 +139,7 @@ class TestPython(unittest.TestCase):
         '-c',
         script,
     ]
-    rv = subprocess.call(cmd)
+    rv = subprocess.call(cmd, env=self.env)
     self.assertEqual(rv, 0)
 
   def test_cryptography_import(self):
