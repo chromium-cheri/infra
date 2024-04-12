@@ -140,6 +140,7 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	} else if sk.Scheduler == api.SchedulerInfo_SCHEDUKE {
 		cmd.Scheduler = schedulers.NewSchedukeScheduler()
 	}
+	cmd.Scheduler = schedulers.NewLocalScheduler()
 
 	return nil
 }
