@@ -12,6 +12,10 @@ DEPS_PREFIX="$2"
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 
+# Workaround to avoid posixpath importing pwd which generates
+# ImportError: 'pwd' is not a built-in module
+HOME="$(pwd)"
+
 # Transform the patch version into a "git tag" name that will be
 # embedded into the python build info.
 GITTAG_NAME=$(echo -n "$_3PP_PATCH_VERSION" \
