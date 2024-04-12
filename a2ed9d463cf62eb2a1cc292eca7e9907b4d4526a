@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5d0b68_54f0215b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:39:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6dca0578_ba1146c5",
+      "range": {
+        "startLine": 453,
+        "startChar": 32,
+        "endLine": 453,
+        "endChar": 65
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42945208_43503d15",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-04-08T22:08:39Z",
       "side": 1,
       "message": "getify",
+      "range": {
+        "startLine": 457,
+        "startChar": 55,
+        "endLine": 457,
+        "endChar": 62
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c69f3d_f0ca96db",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:39:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42945208_43503d15",
       "range": {
         "startLine": 457,
         "startChar": 55,
@@ -389,6 +437,30 @@
       "writtenOn": "2024-04-08T22:08:39Z",
       "side": 1,
       "message": "looks like this is being repeated in multiple places; let\u0027s create a separate func for it",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 3
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27390608_3d7af120",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f69b22b_56f66892",
       "range": {
         "startLine": 580,
         "startChar": 0,
