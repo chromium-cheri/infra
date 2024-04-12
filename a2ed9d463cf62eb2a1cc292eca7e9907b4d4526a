@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23301c1_0e9ed29b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "no, variant is included in the definition now; where it used to be in the provV. Its not needed on the new proto.",
+      "parentUuid": "dbfc600b_4bb8ad31",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dca0578_ba1146c5",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf256887_a1597ccf",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "510a7699_d8c46e66",
+      "range": {
+        "startLine": 463,
+        "startChar": 25,
+        "endLine": 463,
+        "endChar": 50
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fadd175d_b6c263b1",
@@ -139,6 +187,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a73af7c_b7e6b3f5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aff936c_005d81ae",
+      "range": {
+        "startLine": 471,
+        "startChar": 22,
+        "endLine": 471,
+        "endChar": 34
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a91937_feed7de7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "yes; the map must be flat.",
+      "parentUuid": "fadd175d_b6c263b1",
+      "range": {
+        "startLine": 471,
+        "startChar": 10,
+        "endLine": 471,
+        "endChar": 81
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a488b5_73f499eb",
@@ -152,6 +248,30 @@
       "writtenOn": "2024-04-08T22:08:39Z",
       "side": 1,
       "message": "let\u0027s do a len check beginning of this func (I know upstream it\u0027s being done but to be on safe side)",
+      "range": {
+        "startLine": 498,
+        "startChar": 14,
+        "endLine": 498,
+        "endChar": 74
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70445bde_566139da",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a488b5_73f499eb",
       "range": {
         "startLine": 498,
         "startChar": 14,
@@ -185,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd51ed8_34baada9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10866b3_2f498a68",
+      "range": {
+        "startLine": 580,
+        "startChar": 54,
+        "endLine": 580,
+        "endChar": 85
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c5b944_4842966e",
@@ -198,6 +342,30 @@
       "writtenOn": "2024-04-08T22:08:39Z",
       "side": 1,
       "message": "getify",
+      "range": {
+        "startLine": 584,
+        "startChar": 55,
+        "endLine": 584,
+        "endChar": 62
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ddf615_4a52219f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c5b944_4842966e",
       "range": {
         "startLine": 584,
         "startChar": 55,
@@ -244,6 +412,30 @@
       "writtenOn": "2024-04-08T22:08:39Z",
       "side": 1,
       "message": "getify",
+      "range": {
+        "startLine": 645,
+        "startChar": 38,
+        "endLine": 645,
+        "endChar": 63
+      },
+      "revId": "a2ed9d463cf62eb2a1cc292eca7e9907b4d4526a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be764dd8_2e2bbbe8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ffc2a0_09199a8f",
       "range": {
         "startLine": 645,
         "startChar": 38,

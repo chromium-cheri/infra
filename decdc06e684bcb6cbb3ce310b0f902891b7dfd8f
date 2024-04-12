@@ -22,6 +22,30 @@
       },
       "revId": "decdc06e684bcb6cbb3ce310b0f902891b7dfd8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176178f1_8e310035",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-12T22:38:44Z",
+      "side": 0,
+      "message": "not needed as variant is being set in the swarmingDef now (instead of provisionInfo)",
+      "parentUuid": "9fbf7ed5_19fb6f43",
+      "range": {
+        "startLine": 663,
+        "startChar": 3,
+        "endLine": 663,
+        "endChar": 15
+      },
+      "revId": "decdc06e684bcb6cbb3ce310b0f902891b7dfd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
