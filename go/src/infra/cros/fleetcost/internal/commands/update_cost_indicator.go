@@ -39,7 +39,7 @@ var UpdateCostIndicatorCommand *subcommands.Command = &subcommands.Command{
 		c.Flags.Func("type", "name of cost indicator", func(name string) error {
 			typ, err := utils.ToIndicatorType(name)
 			if err != nil {
-				return errors.Reason("type %s is invalid", name).Err()
+				return err
 			}
 			c.typ = typ
 			return nil
