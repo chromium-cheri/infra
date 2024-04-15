@@ -45,9 +45,9 @@ const (
 	ProdProjectID        = "google.com:suite-scheduler"
 	ProdProjectNumber    = 542690066668
 
-	BuildsSubscription          = "chromeos-builds-all"
-	BuildsSubscriptionTesting   = "chromeos-builds-all-testing"
-	BuildsSubscription3dTesting = "chromeos-builds-all-3D-testing"
+	BuildsSubscription        = "chromeos-builds-all"
+	BuildsSubscriptionTesting = "chromeos-builds-all-testing"
+	BuildsSubscription3d      = "chromeos-builds-all-3d"
 
 	BuildsPubSubTopic = "kron-builds"
 	EventsPubSubTopic = "kron-events"
@@ -60,7 +60,8 @@ const (
 	// combine per CTP builder run.
 	MultirequestSize = 25
 
-	StagingMaxRequests = 5
+	StagingMaxRequests   = 5
+	StagingMax3dRequests = 1
 
 	// Names are shared across environments but versions may have skew depending
 	// on individual key recycling. If a different version needs to be targeted

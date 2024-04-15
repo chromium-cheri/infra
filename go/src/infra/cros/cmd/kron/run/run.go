@@ -7,7 +7,6 @@
 package run
 
 import (
-	"context"
 	"sync"
 	"time"
 
@@ -18,8 +17,6 @@ import (
 	"infra/cros/cmd/kron/common"
 	"infra/cros/cmd/kron/configparser"
 	"infra/cros/cmd/kron/ctprequest"
-	"infra/cros/cmd/kron/process3d"
-	"infra/cros/cmd/kron/pubsub"
 )
 
 // TimedEvents fetches all configs which are are triggered at the current
@@ -28,22 +25,10 @@ import (
 // TODO(b/315340446 | b/319463660): This function cannot be completed till we have some sort
 // of long term storage to fetch build image information from.
 func TimedEvents() error {
-	// Ingest lab configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
-	common.Stdout.Println("Fetch lab configs")
-	labConfigs, err := configparser.FetchLabConfigs("")
+	suiteSchedulerConfigs, err := fetchSuschConfigs()
 	if err != nil {
 		return err
-	}
 
-	// Ingest SuiteScheduler configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
-	common.Stdout.Println("Fetch SuSch configs")
-	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
-	if err != nil {
-		return err
 	}
 	// Format time as KronTime for searching through the configs.
 	// TODO(b/319463660): implement option for passed in time, similar to the
@@ -80,29 +65,12 @@ func TimedEvents() error {
 // triggered NEW_BUILD configs, then builds their respective CTP requests for
 // BB.
 func NewBuilds(authOpts *authcli.Flags, isProd, dryRun bool) error {
-	// Ingest lab configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
-	common.Stdout.Println("Fetch lab configs")
-	labConfigs, err := configparser.FetchLabConfigs("")
+	suiteSchedulerConfigs, err := fetchSuschConfigs()
 	if err != nil {
 		return err
-	}
 
-	// Ingest SuiteScheduler configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
-	common.Stdout.Println("Fetch SuSch configs")
-	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
-	if err != nil {
-		return err
 	}
-
-	projectID := common.StagingProjectID
-	if isProd {
-		projectID = common.ProdProjectID
-	}
-
+	projectID := fetchProjectID(isProd)
 	// Get build information
 	// TODO(b/315340446): Inside this client we need to not ACK the builds until
 	// we can launch the BB task. This may require that we do a lot of heavy
@@ -144,16 +112,7 @@ func NewBuilds(authOpts *authcli.Flags, isProd, dryRun bool) error {
 		ctpRequests = limitStagingRequests(ctpRequests)
 	}
 
-	// Initialize an authenticated BuildBucket client for scheduling.
-	common.Stdout.Printf("Initializing BuildBucket scheduling client prod: %t dryrun: %t", isProd, dryRun)
-	schedulerClient, err := buildbucket.InitScheduler(context.Background(), authOpts, isProd, dryRun)
-	if err != nil {
-		return err
-	}
-
-	// Initialize the Pub/Sub client for event message publishing.
-	common.Stdout.Printf("Initializing client for pub sub topic %s", common.EventsPubSubTopic)
-	publishClient, err := pubsub.InitPublishClient(context.Background(), projectID, common.EventsPubSubTopic)
+	schedulerClient, publishClient, err := initializeScheduleAndPublisClient(authOpts, projectID, isProd, dryRun)
 	if err != nil {
 		return err
 	}
@@ -174,36 +133,73 @@ func NewBuilds(authOpts *authcli.Flags, isProd, dryRun bool) error {
 	return nil
 }
 
-// Process3d fetches all builds from the release Pub/Sub queue, checks
+// NewBuilds3d fetches all builds from the release Pub/Sub queue, checks
 // if all builds have completed, then builds CTP request for all 3d configs and executes them.
-func Process3d(authOpts *authcli.Flags, isProd, dryRun bool) error {
-	// Ingest lab configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
-	common.Stdout.Println("Fetch lab configs")
-	labConfigs, err := configparser.FetchLabConfigs("")
+func NewBuilds3d(authOpts *authcli.Flags, isProd, dryRun bool) error {
+	suiteSchedulerConfigs, err := fetchSuschConfigs()
+	if err != nil {
+		return err
+
+	}
+	projectID := fetchProjectID(isProd)
+
+	bbClient, err := buildbucket.NewBBClient(authOpts)
+	if err != nil {
+		return err
+	}
+	process3d, err := builds.Process3d(projectID, common.BuildsSubscription3d, bbClient)
+	if err != nil {
+		common.Stdout.Println("Error occurred while initializing newBuilds3d")
+		return err
+	}
+	buildPackagesMap, err := process3d.GenerateBuildPackagesMapFromPubSub()
+	if err != nil {
+		common.Stdout.Println("Error occurred while generating build packages map from pubsub")
+		return err
+	}
+
+	// log number of kron builds, milestone & version for each parent release build
+	common.Stdout.Printf("Completed release builds for building 3d configs\n")
+	for parentBuildID, buildPackage3d := range buildPackagesMap {
+		common.Stdout.Printf("Release Orchestrator R%d-%s go/bbid/%d identified as %s branch. Has %d completed builds.\n", buildPackage3d.Builds[0].Milestone, buildPackage3d.Builds[0].Version, parentBuildID, buildPackage3d.Branch, len(buildPackage3d.Builds))
+	}
+
+	all3dConfigs := suiteSchedulerConfigs.FetchAllNewBuild3dConfigs()
+	common.Stdout.Printf("Length of configlist is %d\n", len(all3dConfigs))
+
+	all3dEventWrapper, err := buildCTPRequestsFor3dConfigs(buildPackagesMap, all3dConfigs)
+	if err != nil {
+		common.Stdout.Println("Error occurred while building ctp requests/event wrappers")
+		return err
+	}
+
+	if len(all3dEventWrapper) == 0 {
+		common.Stderr.Println("No builds found")
+		return nil
+	}
+
+	// If staging reduce requests to 1 MAX
+	if !isProd {
+		all3dEventWrapper = limit3dStagingRequests(all3dEventWrapper)
+	}
+
+	schedulerClient, publishClient, err := initializeScheduleAndPublisClient(authOpts, projectID, isProd, dryRun)
 	if err != nil {
 		return err
 	}
 
-	// Ingest SuiteScheduler configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
-	common.Stdout.Println("Fetch SuSch configs")
-	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
-	if err != nil {
-		return err
-	}
-	projectID := common.StagingProjectID
-	if isProd {
-		projectID = common.ProdProjectID
+	// Introduce a wait group to hold for all spun out goroutines.
+	var wg sync.WaitGroup
+
+	// Schedule all requests via BuildBucket in parallel. Processes one config one branch in one batch.
+	for _, eventWrapper3d := range all3dEventWrapper {
+		wg.Add(1)
+		go sendBatch3d(schedulerClient, publishClient, &wg, eventWrapper3d)
 	}
 
-	process3d := process3d.NewProcess3d(projectID, common.BuildsSubscription3dTesting, suiteSchedulerConfigs.FetchAllNewBuild3dConfigs())
-	err = process3d.Process3d()
-	if err != nil {
-		common.Stdout.Println("Error occurred while processing 3d configs")
-		return err
-	}
+	common.Stdout.Println("Waiting for batched requests to finish scheduling...")
+	wg.Wait()
+	common.Stdout.Println("NEW_BUILD_3D scheduling completed")
+
 	return nil
 }

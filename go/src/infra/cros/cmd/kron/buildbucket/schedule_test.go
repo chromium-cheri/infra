@@ -5,6 +5,7 @@
 package buildbucket
 
 import (
+	"encoding/json"
 	"testing"
 
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
@@ -14,6 +15,77 @@ import (
 
 	"infra/cros/cmd/kron/builds"
 )
+
+// setupEventWrapper3dRequest is helper fucntion returns an instance of process3d.EventWrapper3d for testing
+func setupEventWrapper3dRequest() *builds.EventWrapper3d {
+	return &builds.EventWrapper3d{
+		CtpRequests: []*test_platform.Request{
+			{
+				Params: &test_platform.Request_Params{
+					SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+						{
+							Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+								ChromeosBuild: "ambassador-release/R124-15823.24.0",
+							},
+						},
+					},
+					DddSuite: true,
+				},
+				TestPlan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "au-perbuild",
+						},
+					},
+				},
+			},
+			{
+				Params: &test_platform.Request_Params{
+					SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+						{
+							Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+								ChromeosBuild: "atlas-kernelnext-release/R124-15823.24.0",
+							},
+						},
+					},
+					DddSuite: true,
+				},
+				TestPlan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "au-perbuild",
+						},
+					},
+				},
+			},
+			{
+				Params: &test_platform.Request_Params{
+					SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+						{
+							Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+								ChromeosBuild: "betty-pi-arc-release/R124-15823.24.0",
+							},
+						},
+					},
+					DddSuite: true,
+				},
+				TestPlan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "au-perbuild",
+						},
+					},
+				},
+			},
+		},
+		Event: &kron.Event{
+			ConfigName: "sample3d",
+			SuiteName:  "au-perbuild",
+			BuildUuid:  "879845652314",
+			EventUuid:  "2cb067ad-1068-4f53-8bc6-c9f0ba3cda0e",
+		},
+	}
+}
 
 // TestMergeRequests verifies that the mergeRequests() is properly formatting
 // the keys and not mutating the objects.
@@ -31,6 +103,13 @@ func TestMergeRequests(t *testing.T) {
 				SoftwareAttributes: &test_platform.Request_Params_SoftwareAttributes{
 					BuildTarget: &chromiumos.BuildTarget{
 						Name: "testBoard1",
+					},
+				},
+				SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+					{
+						Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+							ChromeosBuild: "testboards1-release/R120-156662.080.21",
+						},
 					},
 				},
 			},
@@ -51,6 +130,13 @@ func TestMergeRequests(t *testing.T) {
 						Name: "testBoard2",
 					},
 				},
+				SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+					{
+						Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+							ChromeosBuild: "testboards2-release/R120-156662.080.21",
+						},
+					},
+				},
 			},
 		},
 	}
@@ -66,6 +152,13 @@ func TestMergeRequests(t *testing.T) {
 				SoftwareAttributes: &test_platform.Request_Params_SoftwareAttributes{
 					BuildTarget: &chromiumos.BuildTarget{
 						Name: "testBoard3",
+					},
+				},
+				SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+					{
+						Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+							ChromeosBuild: "testboards3-release/R120-156662.080.21",
+						},
 					},
 				},
 			},
@@ -85,6 +178,13 @@ func TestMergeRequests(t *testing.T) {
 						Name: "testBoard3",
 					},
 				},
+				SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+					{
+						Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+							ChromeosBuild: "testboards3-variant-release/R120-156662.080.21",
+						},
+					},
+				},
 			},
 		},
 	}
@@ -98,11 +198,11 @@ func TestMergeRequests(t *testing.T) {
 
 	expectedProps := &ctppb.CrosTestPlatformProperties{
 		Requests: map[string]*test_platform.Request{
-			"testBoard1.test1.testSuite1": mockEvent1.CtpRequest,
-			"testBoard3.test1.testSuite1": mockEvent3.CtpRequest,
-			"testBoard2.test2.testSuite2": mockEvent2.CtpRequest,
+			"testboards1.test1.testSuite1": mockEvent1.CtpRequest,
+			"testboards3.test1.testSuite1": mockEvent3.CtpRequest,
+			"testboards2.test2.testSuite2": mockEvent2.CtpRequest,
 			// Test that UUID is added to dedupe a key already used
-			"testBoard3.test1.testSuite1.uuid1": mockEvent4.CtpRequest,
+			"testboards3-variant.test1.testSuite1": mockEvent4.CtpRequest,
 		},
 	}
 
@@ -120,5 +220,46 @@ func TestMergeRequests(t *testing.T) {
 			t.Errorf("given request for key %s does not match expected request.", key)
 			return
 		}
+	}
+}
+
+// TestCreateCTPInputProperties verifies that createCTPInputProperties() is correctly
+// generating ctpRequestInputProps from a given EventWrapper3d object.
+func TestCreateCTPInputProperties(t *testing.T) {
+	eventWrapper3d := setupEventWrapper3dRequest()
+
+	ctpRequestInputProps := createCTPInputProperties(eventWrapper3d)
+
+	if len(ctpRequestInputProps.GetRequests()) != len(eventWrapper3d.CtpRequests) {
+		t.Errorf("ctpRequestInputProps.Requests length expected to be equal %d", len(eventWrapper3d.CtpRequests))
+	}
+
+	expectedRequestKeys := []string{
+		"ambassador.sample3d.au-perbuild",
+		"atlas-kernelnext.sample3d.au-perbuild",
+		"betty-pi-arc.sample3d.au-perbuild",
+	}
+
+	for _, expectedRequestKey := range expectedRequestKeys {
+		if _, ok := ctpRequestInputProps.Requests[expectedRequestKey]; !ok {
+			t.Errorf("ctpRequestInputProps.Requests expected to have %s", expectedRequestKey)
+		}
+	}
+
+}
+
+// TestEventWrapper3dToBBRequest verifies that eventWrapper3dToBBRequest() is correctly
+// generating BB request for a given EventWrapper3d object.
+func TestEventWrapper3dToBBRequest(t *testing.T) {
+	eventWrapper3dReq := setupEventWrapper3dRequest()
+	actualBBRequest, _ := eventWrapper3dToBBRequest(eventWrapper3dReq, false, true)
+	expectedBBRequest := `{"builder":{"project":"chromeos","bucket":"testplatform","builder":"cros_test_platform-dev"},"properties":{"requests":{"ambassador.sample3d.au-perbuild":{"params":{"dddSuite":true,"softwareDependencies":[{"chromeosBuild":"ambassador-release/R124-15823.24.0"}]},"testPlan":{"suite":[{"name":"au-perbuild"}]}},"atlas-kernelnext.sample3d.au-perbuild":{"params":{"dddSuite":true,"softwareDependencies":[{"chromeosBuild":"atlas-kernelnext-release/R124-15823.24.0"}]},"testPlan":{"suite":[{"name":"au-perbuild"}]}},"betty-pi-arc.sample3d.au-perbuild":{"params":{"dddSuite":true,"softwareDependencies":[{"chromeosBuild":"betty-pi-arc-release/R124-15823.24.0"}]},"testPlan":{"suite":[{"name":"au-perbuild"}]}}}},"tags":[{"key":"kron-run"},{"key":"suite","value":"au-perbuild"},{"key":"label-suite","value":"au-perbuild"},{"key":"user_agent","value":"kron"},{"key":"suite-scheduler-config","value":"sample3d"},{"key":"label-image","value":"ambassador-release/R124-15823.24.0"},{"key":"label-image","value":"atlas-kernelnext-release/R124-15823.24.0"},{"key":"label-image","value":"betty-pi-arc-release/R124-15823.24.0"},{"key":"build-id","value":"879845652314"},{"key":"event-id","value":"2cb067ad-1068-4f53-8bc6-c9f0ba3cda0e"}],"dry_run":true}`
+	json, err := json.Marshal(actualBBRequest)
+	if err != nil {
+		t.Errorf("json.Marshal failed: %v", err)
+	}
+
+	if expectedBBRequest != string(json) {
+		t.Errorf("expectedBBRequest %s different from actualBBRequest %s", expectedBBRequest, string(json))
 	}
 }

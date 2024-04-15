@@ -6,6 +6,7 @@ package run
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 	"sync"
 
@@ -14,6 +15,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	kronpb "go.chromium.org/chromiumos/infra/proto/go/test_platform/kron"
 	suschpb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/luci/auth/client/authcli"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 
 	"infra/cros/cmd/kron/buildbucket"
@@ -178,7 +180,7 @@ func buildPerModelConfigs(models []string, config *suschpb.SchedulerConfig, buil
 	if len(models) > 0 {
 		// Generate a CTP Request for each board/model combo.
 		for _, model := range models {
-			request := ctprequest.BuildCTPRequest(config, build.Board, model, build.BuildTarget, strconv.FormatInt(build.Milestone, 10), build.Version, branch)
+			request := ctprequest.BuildCTPRequest(config, build.Board, model, build.BuildTarget, strconv.FormatInt(build.Milestone, 10), build.Version, branch, false)
 			event, err := wrapEvent(request, config, build.BuildUuid, build.Board, model)
 			if err != nil {
 				return nil, err
@@ -186,7 +188,7 @@ func buildPerModelConfigs(models []string, config *suschpb.SchedulerConfig, buil
 			events = append(events, event)
 		}
 	} else {
-		request := ctprequest.BuildCTPRequest(config, build.Board, "", build.BuildTarget, strconv.FormatInt(build.Milestone, 10), build.Version, branch)
+		request := ctprequest.BuildCTPRequest(config, build.Board, "", build.BuildTarget, strconv.FormatInt(build.Milestone, 10), build.Version, branch, false)
 		event, err := wrapEvent(request, config, build.BuildUuid, build.Board, "")
 		if err != nil {
 			return nil, err
@@ -227,6 +229,44 @@ func buildCTPRequests(buildPackages []*builds.BuildPackage, suiteSchedulerConfig
 		}
 	}
 	return nil
+}
+
+// buildCTPRequestsFor3dConfigs creates list of ctp requests for each config per branch.
+func buildCTPRequestsFor3dConfigs(buildPackagesMap map[int64]*builds.BuildPackage3d, all3dConfigs configparser.ConfigList) ([]*builds.EventWrapper3d, error) {
+	allEventWrapper3d := []*builds.EventWrapper3d{}
+	for _, config := range all3dConfigs {
+		for parentBuildID, buildPackage3d := range buildPackagesMap {
+			targeted, _, err := totmanager.IsTargetedBranch(int(buildPackage3d.Builds[0].Milestone), config.Branches)
+			if err != nil {
+				return nil, err
+			}
+			// if the branch corresponding to this release orchestrator is found in the targeted branch configuration,
+			// generate CTP requests for all child builds. Consolidate them into a single event for metrics and
+			// encapsulate them in an EventWrapper3d.
+			if targeted {
+				ctpRequests := build3dCTPRequests(buildPackage3d, config)
+				event := &builds.EventWrapper3d{
+					CtpRequests: ctpRequests,
+				}
+				event.Event, err = metrics.GenerateEventMessage(config, nil, 0, fmt.Sprint(parentBuildID), "3d", "3d")
+				if err != nil {
+					return nil, err
+				}
+				allEventWrapper3d = append(allEventWrapper3d, event)
+			}
+		}
+	}
+	return allEventWrapper3d, nil
+}
+
+// build3dCTPRequests creates set of ctp requests for one config with given list of completed builds on same branch
+func build3dCTPRequests(buildPackage3d *builds.BuildPackage3d, config *suschpb.SchedulerConfig) []*test_platform.Request {
+	ctpRequests := []*test_platform.Request{}
+	for _, build := range buildPackage3d.Builds {
+		ctpRequest := ctprequest.BuildCTPRequest(config, build.Board, "", build.BuildTarget, strconv.FormatInt(build.Milestone, 10), build.Version, buildPackage3d.Branch.String(), true)
+		ctpRequests = append(ctpRequests, ctpRequest)
+	}
+	return ctpRequests
 }
 
 // combineCTPRequests fetches all CTP Requests from inside the puck packages and
@@ -295,6 +335,53 @@ func sendBatch(configName string, schedulerClient buildbucket.Scheduler, publish
 	}
 }
 
+// sendBatch3d sends the request batch to the BuildBucket client, attaches the
+// scheduling responses to the events, and finally publishes one single event
+func sendBatch3d(schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, wg *sync.WaitGroup, eventWrapper *builds.EventWrapper3d) {
+	defer wg.Done()
+	// Schedule the builds.
+	// TODO(b/309683890): Add better support for failure/infra_failure/cancelled.
+	response, err := schedulerClient.Schedule3d(eventWrapper)
+	if err != nil {
+
+		eventWrapper.Event.Decision = &kronpb.SchedulingDecision{
+			Type:         kronpb.DecisionType_UNKNOWN,
+			Scheduled:    false,
+			FailedReason: err.Error(),
+		}
+		common.Stderr.Printf("Event %s failed to schedule: %s", eventWrapper.Event.EventUuid, err)
+
+	}
+
+	// Populate scheduling status field.
+
+	if response.Status == buildbucketpb.Status_SCHEDULED {
+		eventWrapper.Event.Decision = &kronpb.SchedulingDecision{
+			Type:      kronpb.DecisionType_SCHEDULED,
+			Scheduled: true,
+		}
+
+		eventWrapper.Event.Bbid = response.Id
+
+		common.Stdout.Printf("Event %s for config %s scheduled at http://go/bbid/%d using buildId %s", eventWrapper.Event.EventUuid, eventWrapper.Event.ConfigName, response.Id, eventWrapper.Event.BuildUuid)
+	} else {
+		eventWrapper.Event.Decision = &kronpb.SchedulingDecision{
+			Type:         kronpb.DecisionType_UNKNOWN,
+			Scheduled:    false,
+			FailedReason: buildbucketpb.Status_name[int32(response.Status.Number())],
+		}
+
+		common.Stdout.Printf("Event %s failed to schedule for unknown reason", eventWrapper.Event.EventUuid)
+	}
+
+	// Publish the events that just got sent.
+	err = publishEvent(publishClient, eventWrapper.Event)
+	if err != nil {
+		common.Stderr.Println(err)
+	}
+
+}
+
 // scheduleBatchViaBB batches the requests according to common.MultirequestSize
 // and sends it off to be scheduled via BuildBucket.
 func scheduleBatchViaBB(requests []*builds.EventWrapper, configName string, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, wg *sync.WaitGroup) {
@@ -344,11 +431,80 @@ func limitStagingRequests(requestMap map[string][]*builds.EventWrapper) map[stri
 			if count == common.StagingMaxRequests {
 				break
 			}
-
 			returnMap[configName] = append(returnMap[configName], request)
-			count += 1
+			count++
 		}
 	}
 
 	return returnMap
+}
+
+// limit3dStagingRequests limits the number of instances of EventWrapper3d to 1.
+// Each instance represents one set of CTP requests, comprising of one 3D config for one branch only.
+func limit3dStagingRequests(all3dEventWrapper []*builds.EventWrapper3d) []*builds.EventWrapper3d {
+	if all3dEventWrapper == nil {
+		return nil
+	}
+
+	returnEventWrapperList := make([]*builds.EventWrapper3d, 0)
+	count := 0
+	for _, eventWrapper3d := range all3dEventWrapper {
+		if count == common.StagingMax3dRequests {
+			break
+		}
+		returnEventWrapperList = append(returnEventWrapperList, eventWrapper3d)
+		count++
+	}
+
+	return returnEventWrapperList
+}
+
+// fetchSuschConfigs returns ingested SuiteScheduler configs into memory
+func fetchSuschConfigs() (*configparser.SuiteSchedulerConfigs, error) {
+	// Ingest lab configs into memory.
+	// TODO(b/319273179): Implement option to pass in a local config as to bypass
+	// network reliance.
+	common.Stdout.Println("Fetch lab configs")
+	labConfigs, err := configparser.FetchLabConfigs("")
+	if err != nil {
+		return nil, err
+	}
+
+	// Ingest SuiteScheduler configs into memory.
+	// TODO(b/319273179): Implement option to pass in a local config as to bypass
+	// network reliance.
+	common.Stdout.Println("Fetch SuSch configs")
+	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
+	if err != nil {
+		return nil, err
+	}
+	return suiteSchedulerConfigs, nil
+}
+
+// fetchProjectID returns projectID based on runtime environment
+func fetchProjectID(isProd bool) string {
+
+	projectID := common.StagingProjectID
+	if isProd {
+		projectID = common.ProdProjectID
+	}
+	return projectID
+}
+
+// initializeScheduleAndPublisClient returns a schedulerClient and publishClient required for scheduling bbrequest and publishing metric event
+func initializeScheduleAndPublisClient(authOpts *authcli.Flags, projectID string, isProd, dryRun bool) (buildbucket.Scheduler, pubsub.PublishClient, error) {
+	// Initialize an authenticated BuildBucket client for scheduling.
+	common.Stdout.Printf("Initializing BuildBucket scheduling client prod: %t dryrun: %t", isProd, dryRun)
+	schedulerClient, err := buildbucket.InitScheduler(context.Background(), authOpts, isProd, dryRun)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	// Initialize the Pub/Sub client for event message publishing.
+	common.Stdout.Printf("Initializing client for pub sub topic %s", common.EventsPubSubTopic)
+	publishClient, err := pubsub.InitPublishClient(context.Background(), projectID, common.EventsPubSubTopic)
+	if err != nil {
+		return nil, nil, err
+	}
+	return schedulerClient, publishClient, nil
 }

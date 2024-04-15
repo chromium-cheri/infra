@@ -152,19 +152,22 @@ func validateReport(report *buildPB.BuildReport) error {
 		return fmt.Errorf("report for go/bbid/%d contains a nil config", reportBBID)
 	}
 
-	if report.Config.Target == nil {
+	if report.GetConfig().GetTarget() == nil {
 		return fmt.Errorf("report for go/bbid/%d contains a nil build target", reportBBID)
 	}
 
-	if report.Status == nil {
+	if report.GetStatus() == nil {
 		return fmt.Errorf("report for go/bbid/%d contains a nil status field", reportBBID)
+	}
+
+	if report.GetParent().GetBuildbucketId() == 0 {
+		return fmt.Errorf("report for go/bbid/%d does not contains parent bbid", reportBBID)
 	}
 	return nil
 }
 
-// processPSMessage is called within the Pubsub receive callback to process the
-// contents of the message.
-func (h *handler) processPSMessage(msg *cloudPubsub.Message) error {
+// validateAndgenerateKronBuild validates message and returns an equivalent kronBuild
+func validateAndGenerateKronBuild(msg *cloudPubsub.Message) (*kronpb.Build, int64, error) {
 	// Unmarshall the raw data into the BuildReport format.
 	buildReport := buildPB.BuildReport{}
 	// google.golang.org/protobuf/proto specifically needs to be used here to
@@ -172,28 +175,42 @@ func (h *handler) processPSMessage(msg *cloudPubsub.Message) error {
 	// builder.
 	err := proto.Unmarshal(msg.Data, &buildReport)
 	if err != nil {
-		return err
+		return nil, 0, err
 	}
+
 	if err := validateReport(&buildReport); err != nil {
 		// Ack the invalid report because it will just sit in the queue otherwise.
 		msg.Ack()
 		common.Stderr.Println(err)
-		return nil
+		return nil, 0, nil
 	}
 
 	// Check for a successful release build. Ignore all types of reports.
 	if !(buildReport.Type == buildPB.BuildReport_BUILD_TYPE_RELEASE && buildReport.Status.Value.String() == "SUCCESS") {
 		msg.Ack()
-		return nil
+		return nil, 0, nil
 	}
 
 	common.Stdout.Printf("Processing build report for go/bbid/%d\n", buildReport.GetBuildbucketId())
 	// Ingest the report and return all kron usable builds.
 	kronBuild, err := transformReportToKronBuild(&buildReport)
 	if err != nil {
+		return nil, 0, err
+	}
+	return kronBuild, buildReport.GetParent().GetBuildbucketId(), nil
+}
+
+// processPSMessage is called within the Pubsub receive callback to process the
+// contents of the message.
+func (h *handler) processPSMessage(msg *cloudPubsub.Message) error {
+
+	kronBuild, _, err := validateAndGenerateKronBuild(msg)
+	if err != nil {
 		return err
 	}
-
+	if kronBuild == nil {
+		return nil
+	}
 	// Store build locally for NEW_BUILD configs.
 	// NOTE: We are using a channel here because this function will only be
 	// called asynchronously via goroutines.

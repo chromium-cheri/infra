@@ -291,7 +291,7 @@ func TestLimitStagingRequestsMultipleConfigsUnderMax(t *testing.T) {
 		}
 
 		for range requestList {
-			requestCount += 1
+			requestCount++
 		}
 	}
 
@@ -301,5 +301,181 @@ func TestLimitStagingRequestsMultipleConfigsUnderMax(t *testing.T) {
 
 	if !(suite1Seen && suite2Seen) {
 		t.Errorf("Suite 1 and 2 were expected to be seen. suite1Seen:%t\tsuite2Seen:%t", suite1Seen, suite2Seen)
+	}
+}
+
+// TestBuild3dCTPRequests verifies build3dCTPRequests() correctly list of ctp requests
+// for a given build3dCTPRequests
+func TestBuild3dCTPRequests(t *testing.T) {
+	config := &testplans.SchedulerConfig{
+		Name:  "Sample3d",
+		Suite: "au-perbuild",
+		Contacts: []*testplans.SchedulerConfig_Contact{
+			{
+				Email: "varunsrivastav@google.com",
+			},
+		},
+		LaunchCriteria: &testplans.SchedulerConfig_LaunchCriteria{
+			LaunchProfile: testplans.SchedulerConfig_LaunchCriteria_NEW_BUILD_3D,
+		},
+		Branches: []testplans.Branch{
+			testplans.Branch_BETA,
+			testplans.Branch_CANARY,
+			testplans.Branch_STABLE,
+			testplans.Branch_DEV,
+		},
+		TargetOptions: &testplans.SchedulerConfig_TargetOptions{
+			ExcludeBoards: []string{
+				"amd64-generic",
+				"betty",
+				"reven",
+			},
+			ExcludeVariants: []*testplans.BoardVariant{
+				{
+					Board:   "asurada",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "atlas",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "betty",
+					Variant: "-arc-r",
+				},
+				{
+					Board:   "betty",
+					Variant: "-arc-t",
+				},
+				{
+					Board:   "betty",
+					Variant: "-arc-v",
+				},
+				{
+					Board:   "caroline",
+					Variant: "-userdebug",
+				},
+				{
+					Board:   "brya",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "dedede",
+					Variant: "-pvs-lab",
+				},
+				{
+					Board:   "elm",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "hana",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "hatch",
+					Variant: "-arc-r",
+				},
+				{
+					Board:   "hatch",
+					Variant: "-arc-r-userdebug",
+				},
+				{
+					Board:   "hatch",
+					Variant: "-arc-s",
+				},
+				{
+					Board:   "hatch",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "herobrine",
+					Variant: "-angle",
+				},
+				{
+					Board:   "kevin",
+					Variant: "-userdebug",
+				},
+				{
+					Board:   "rammus",
+					Variant: "-arc-r-userdebug",
+				},
+				{
+					Board:   "reven",
+					Variant: "-kernelnext",
+				},
+				{
+					Board:   "reven",
+					Variant: "-vmtest",
+				},
+				{
+					Board:   "rex",
+					Variant: "-uwb",
+				},
+				{
+					Board:   "trogdor",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "zork",
+					Variant: "-connectivitynext",
+				},
+				{
+					Board:   "zork",
+					Variant: "-floss",
+				},
+			},
+			AnyModel: true,
+		},
+		PoolOptions: &testplans.SchedulerConfig_PoolOptions{
+			QsAccount: "legacypool-suites",
+			Pool:      "MANAGED_POOL_QUOTA",
+		},
+		RunOptions: &testplans.SchedulerConfig_RunOptions{
+			TimeoutMins:                 2340,
+			OnlySuccessfulBuildRequired: true,
+			RunViaCft:                   true,
+		},
+		AnalyticsName: "Sample3d",
+	}
+
+	buildPackage3d := &builds.BuildPackage3d{
+		Builds: []*kron.Build{
+			{
+				RunUuid:     "12345",
+				BuildTarget: "ambassador-release",
+				ImagePath:   "gs://chromeos-image-archive/ambassador-release/R124-15823.24.0/image.zip",
+				Board:       "ambassador",
+				Milestone:   124,
+				Version:     "15823.24.0",
+				Variant:     "",
+				BuildUuid:   "12345",
+			},
+			{
+				RunUuid:     "54321",
+				BuildTarget: "atlas-kernelnext-release",
+				ImagePath:   "gs://chromeos-image-archive/atlas-kernelnext-release/R124-15823.24.0/image.zip",
+				Board:       "atlas",
+				Milestone:   124,
+				Version:     "15823.24.0",
+				Variant:     "kernelnext",
+				BuildUuid:   "54321",
+			},
+		},
+		Branch: testplans.Branch_DEV,
+	}
+
+	actualCtpReq := build3dCTPRequests(buildPackage3d, config)
+
+	if len(actualCtpReq) != 2 {
+		t.Errorf("Expected length of actualCtpReq is %s", actualCtpReq)
+	}
+	if actualCtpReq[0].GetParams().GetDddSuite() != true {
+		t.Errorf("DDDSuite should be set to true")
+	}
+	if actualCtpReq[0].Params.GetSoftwareDependencies() == nil {
+		t.Errorf("Software Dependencies shouldn't be nil")
+	}
+	if len(actualCtpReq[0].GetParams().GetDecorations().GetTags()) != 8 {
+		t.Errorf("Expected length of atgs is %d", 8)
 	}
 }

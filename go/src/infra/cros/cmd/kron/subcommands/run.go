@@ -178,7 +178,7 @@ func (c *runCommand) Run(a subcommands.Application, args []string, env subcomman
 	// Launch execution path for all 3d configs
 	if c.newBuilds3d {
 		common.Stdout.Println("Launching 3d events")
-		err := run.Process3d(&c.authFlags, c.prod, c.dryRun)
+		err := run.NewBuilds3d(&c.authFlags, c.prod, c.dryRun)
 		if err != nil {
 			// Stop run timer and publish the message to pubsub
 			endRunErr := endRun(c.prod)

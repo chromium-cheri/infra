@@ -98,3 +98,23 @@ func IsTargetedBranch(milestone int, branches []suschpb.Branch) (bool, suschpb.B
 
 	return false, suschpb.Branch_BRANCH_UNSPECIFIED, nil
 }
+
+// IdentifyBranch returns the branch which the given milestone maps to based on the current ToT.
+func IdentifyBranch(milestone int) suschpb.Branch {
+	targetBranch := suschpb.Branch_BRANCH_UNSPECIFIED
+
+	if isCanary(milestone) {
+		targetBranch = suschpb.Branch_CANARY
+	}
+	if isDev(milestone) {
+		targetBranch = suschpb.Branch_DEV
+	}
+	if isBeta(milestone) {
+		targetBranch = suschpb.Branch_BETA
+	}
+	if isStable(milestone) {
+		targetBranch = suschpb.Branch_STABLE
+	}
+
+	return targetBranch
+}
