@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daa9b27_75772e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-15T16:39:16Z",
+      "side": 1,
+      "message": "LGTM, just some very minor comments. resolve as you see fit, no need to wait for me to submit.\n\nthank you for implementing this!",
+      "revId": "f3c0371185aa801a0435ad65a3ab9da58fa1560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c32ae8f_e919495c",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-15T16:39:16Z",
+      "side": 1,
+      "message": "this function is now small and simple enough that I think it might be worth inlining it into its caller. there\u0027s little reason for the long function signature when the caller already has all the necessary context, and the caller is what\u0027s being tested anyway.",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "f3c0371185aa801a0435ad65a3ab9da58fa1560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b297add1_00dd5273",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-15T16:39:16Z",
+      "side": 1,
+      "message": "I think it would be worthwhile listing out the valid values. it\u0027ll be a bit less fragile to new strings being added and it\u0027s nice to see explicitly what the possible values of Result might be.",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 9
+      },
+      "revId": "f3c0371185aa801a0435ad65a3ab9da58fa1560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b8de55_34be64a1",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-15T16:39:16Z",
+      "side": 1,
+      "message": "it may be worth an additional comment that this is different from how Go represents package failures (as \"failed\" if any test failed).",
+      "range": {
+        "startLine": 253,
+        "startChar": 35,
+        "endLine": 253,
+        "endChar": 50
+      },
+      "revId": "f3c0371185aa801a0435ad65a3ab9da58fa1560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f62b73_0860f901",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-15T16:39:16Z",
+      "side": 1,
+      "message": "just thinking out loud: right now timeouts are reported in a really awkward way where a whole bunch of tests are reported as having failed and only one of them contains the \"test timed out\" text that is most useful.\n\nnot for this CL, but it would be nice if timeouts were reported at the package level as well, as a single test failure containing the full timeout output, perhaps with the \"ABORT\" status. timeouts are already defined at the package level (one test binary corresponds to one test package) so this lines up nicely.\n\nis there anything that could be done in this CL to lay the groundwork for that? do you think you\u0027d need an explicit timeout signal from `go test -json` to identify this case? totally optional, just wanted to bring it up.",
+      "range": {
+        "startLine": 274,
+        "startChar": 63,
+        "endLine": 274,
+        "endChar": 81
+      },
+      "revId": "f3c0371185aa801a0435ad65a3ab9da58fa1560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
