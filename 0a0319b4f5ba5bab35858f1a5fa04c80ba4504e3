@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f67ded2e_40251764",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-15T04:12:44Z",
+      "side": 1,
+      "message": "The error message tells the user what the options are for location and type. (It will print out the candidates)",
+      "parentUuid": "b3081e6b_8176e279",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "0a0319b4f5ba5bab35858f1a5fa04c80ba4504e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "002f81d7_0716d812",
         "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-12T21:42:17Z",
       "side": 1,
       "message": "error messages need to be in lower case.",
+      "range": {
+        "startLine": 94,
+        "startChar": 20,
+        "endLine": 94,
+        "endChar": 21
+      },
+      "revId": "0a0319b4f5ba5bab35858f1a5fa04c80ba4504e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bdbadf_3b3c72e6",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-15T04:12:44Z",
+      "side": 1,
+      "message": "This error message is intended to be human-readable.",
+      "parentUuid": "002f81d7_0716d812",
       "range": {
         "startLine": 94,
         "startChar": 20,
