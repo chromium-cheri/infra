@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e20277_d5b6271b",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-15T18:14:40Z",
+      "side": 1,
+      "message": "I want to communicate that we made a deliberate choice *not* to enable this, since this field is mentioned in the docs.",
+      "parentUuid": "c97ee7c7_d4a27ebd",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "6f09605c049d44b8d9f4c21d62cd9e28d0cf2656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d237e336_0e95a3c1",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-15T18:03:13Z",
       "side": 1,
       "message": "Don\u0027t panic. Don\u0027t want this to cause an outage.",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 97
+      },
+      "revId": "6f09605c049d44b8d9f4c21d62cd9e28d0cf2656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5921b87_4e6686f1",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-15T18:14:40Z",
+      "side": 1,
+      "message": "Done. But I\u0027m leaving in a TODO to upgrade it to a panic once we\u0027re ready. It really is helpful for the pubsub error below.",
+      "parentUuid": "d237e336_0e95a3c1",
       "range": {
         "startLine": 63,
         "startChar": 3,
