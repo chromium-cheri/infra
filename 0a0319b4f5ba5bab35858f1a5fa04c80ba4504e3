@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b127fd5e_1ae4e56a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-15T22:40:32Z",
+      "side": 1,
+      "message": "please include to the message.",
+      "parentUuid": "f67ded2e_40251764",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "0a0319b4f5ba5bab35858f1a5fa04c80ba4504e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "002f81d7_0716d812",
         "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
         "patchSetId": 3
