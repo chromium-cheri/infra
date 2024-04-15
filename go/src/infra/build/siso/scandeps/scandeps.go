@@ -27,10 +27,11 @@ type ScanDeps struct {
 }
 
 // New creates new ScanDeps.
-func New(hashfs *hashfs.HashFS, inputDeps map[string][]string) *ScanDeps {
+func New(hashfs *hashfs.HashFS, cache *Cache, inputDeps map[string][]string) *ScanDeps {
 	s := &ScanDeps{
 		fs: &filesystem{
 			hashfs: hashfs,
+			cache:  cache,
 			seed:   maphash.MakeSeed(),
 		},
 		inputDeps: inputDeps,
