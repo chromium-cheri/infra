@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce9722d_4f3d3025",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/update_cost_indicator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-15T21:17:27Z",
+      "side": 0,
+      "message": "that seem need rollback based on offline talk",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 58
+      },
+      "revId": "cd3067a9c07254059826f5587a302fa3c25d271b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

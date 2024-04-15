@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf071ac_8a1620e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-15T21:17:27Z",
+      "side": 1,
+      "message": "LGTM % rollbacks which required here",
+      "revId": "2ffa2d468e80305de1f80f8944909107e11b60ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cd7e8b_e09cff2d",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-15T21:17:27Z",
+      "side": 1,
+      "message": "that seem need rollback based on offline talk",
+      "revId": "2ffa2d468e80305de1f80f8944909107e11b60ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
