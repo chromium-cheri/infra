@@ -174,6 +174,17 @@ func (r *baseRun) run(ctx context.Context, args []string, f converter) (ret int)
 		logging.Warningf(ctx, "Warning: failed to upload invocation level link artifacts: %q, err: %v", r.invocationLinkArtifact, err)
 	}
 
+	// Upload invocations level artifacts
+	invArtifacts, err := invocationArtifacts(r.artifactDir, trs)
+	logging.Infof(ctx, "Info: Uploading %d invocation level artifacts to resultdb from dir: %q", len(invArtifacts), r.artifactDir)
+	if err != nil {
+		logging.Warningf(ctx, "Warning: failed to prepare invocation level artifacts from dir: %q, err: %v", r.artifactDir, err)
+	} else {
+		if _, err := r.sinkC.ReportInvocationLevelArtifacts(ctx, &sinkpb.ReportInvocationLevelArtifactsRequest{Artifacts: invArtifacts}); err != nil {
+			logging.Warningf(ctx, "Warning: failed to upload invocation level artifacts from dir: %q, err: %v", r.artifactDir, err)
+		}
+	}
+
 	if _, err := r.sinkC.ReportTestResults(ctx, &sinkpb.ReportTestResultsRequest{TestResults: trs}); err != nil {
 		return r.done(err)
 	}
