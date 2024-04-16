@@ -164,6 +164,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2676eb27_7ac7b689",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T06:39:18Z",
+      "side": 1,
+      "message": "0 indexing safe?",
+      "range": {
+        "startLine": 496,
+        "startChar": 147,
+        "endLine": 496,
+        "endChar": 149
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a29f7d_50acc489",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T06:39:18Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 617,
+        "endChar": 74
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29d69fb_2ce86f78",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T06:39:18Z",
+      "side": 1,
+      "message": "assuming 0 indexing is safe here?",
+      "range": {
+        "startLine": 621,
+        "startChar": 106,
+        "endLine": 621,
+        "endChar": 109
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c8f6d85_42a53994",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
         "patchSetId": 6
@@ -210,6 +279,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7152937_ff02e7b2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T06:39:18Z",
+      "side": 1,
+      "message": "nit: combine line 871 \u0026 874\n\nallHw :\u003d []*api.HWRequirements{hwUUIDMap[hw]}",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 874,
+        "endChar": 38
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9b544e_565d91fa",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T06:39:18Z",
+      "side": 1,
+      "message": "do it inline\n```suggestion\n\tif _, hwExists :\u003d hwUUIDMap[hash]; ! hwExists {\n\t// Add the HW to the lookup map if not seen before.\n\t\thwUUIDMap[hash] \u003d hw\n\t}\n```",
+      "range": {
+        "startLine": 1040,
+        "startChar": 1,
+        "endLine": 1044,
+        "endChar": 2
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5bae5a2c_8d2550b9",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
         "patchSetId": 6
@@ -226,6 +341,29 @@
         "startChar": 5,
         "endLine": 1095,
         "endChar": 32
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a9ea48_c2f69076",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T06:39:18Z",
+      "side": 1,
+      "message": "merge these two func to one with an extra param(considerVariant)",
+      "range": {
+        "startLine": 1078,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 1
       },
       "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
