@@ -16,6 +16,7 @@ import (
 
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
+	"infra/build/siso/reapi/digest"
 )
 
 // filesystem is mirror of hashfs to optimize for scandeps access pattern.
@@ -24,6 +25,9 @@ import (
 // header files for every include directory.
 type filesystem struct {
 	hashfs *hashfs.HashFS
+
+	// scanResults cache
+	cache *Cache
 
 	// shard by basename to reduce lock contention
 	dirs  sync.Map // basename -> dir -> []dirents
@@ -201,6 +205,14 @@ func (fsys *filesystem) setFile(execRoot, fname string, sr *scanResult) {
 	v, _ := fsys.files.LoadOrStore(filepath.Base(fname), new(sync.Map))
 	m := v.(*sync.Map)
 	m.Store(filepath.ToSlash(filepath.Join(execRoot, fname)), sr)
+}
+
+func (fsys *filesystem) scanResult(ctx context.Context, d digest.Digest) (*scanResult, error) {
+	return fsys.cache.scanResult(ctx, d)
+}
+
+func (fsys *filesystem) setScanResult(ctx context.Context, d digest.Digest, sr *scanResult) error {
+	return fsys.cache.setScanResult(ctx, d, sr)
 }
 
 type hmapresult struct {
