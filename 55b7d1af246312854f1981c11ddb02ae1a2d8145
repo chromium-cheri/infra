@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac7b733_75e348d4",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-16T20:28:48Z",
+      "side": 1,
+      "message": "Ended up just leaving this, the overhead is super small and it\u0027s a little easier to be more explicit for debugginb in case the device becomes non-sshable in the middle of the run.",
+      "parentUuid": "846f4b53_916c9b2e",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccd8ac4f_a58adfed",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-11T22:42:31Z",
       "side": 1,
       "message": "unused, should be first critical action",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0d9023_1c0902ed",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-16T20:28:48Z",
+      "side": 1,
+      "message": "Removed from config since it\u0027s unneeded.",
+      "parentUuid": "ccd8ac4f_a58adfed",
       "range": {
         "startLine": 50,
         "startChar": 3,
@@ -134,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a672750a_fd855d95",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-16T20:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699ef0ba_f84ee522",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 32
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddc3e632_a8e70432",
@@ -175,6 +247,54 @@
         "startChar": 14,
         "endLine": 234,
         "endChar": 19
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bf6f6a_5e281afe",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-16T20:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "039adb8a_9ef01206",
+      "range": {
+        "startLine": 234,
+        "startChar": 14,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65ad424_16b6ce26",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer_provision.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-16T20:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc3e632_a8e70432",
+      "range": {
+        "startLine": 234,
+        "startChar": 75,
+        "endLine": 234,
+        "endChar": 77
       },
       "revId": "55b7d1af246312854f1981c11ddb02ae1a2d8145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
