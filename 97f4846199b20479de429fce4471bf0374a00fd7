@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663a6d44_6fe73a34",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-16T00:45:20Z",
+      "side": 1,
+      "message": "nit: use %q here?",
+      "revId": "97f4846199b20479de429fce4471bf0374a00fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b136889_8cef8c40",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-16T00:45:20Z",
+      "side": 1,
+      "message": "will this override the link artifact above or they\u0027re different?",
+      "revId": "97f4846199b20479de429fce4471bf0374a00fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad846ea2_08667c58",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-16T00:45:20Z",
+      "side": 1,
+      "message": "any test for this?",
+      "revId": "97f4846199b20479de429fce4471bf0374a00fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312363f8_8878f865",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-16T00:45:20Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix tools/result_adapter` to fix this.\n\nPlease fix.",
+      "parentUuid": "42f610eb_52a1bed8",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "97f4846199b20479de429fce4471bf0374a00fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a472d8_0e82d8b9",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-16T00:45:20Z",
+      "side": 1,
+      "message": "is this preferred over `WalkDir`?",
+      "revId": "97f4846199b20479de429fce4471bf0374a00fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b6c501_a7294f37",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-16T00:45:20Z",
+      "side": 1,
+      "message": "is the path here full path or similar to the one used in testArts?",
+      "revId": "97f4846199b20479de429fce4471bf0374a00fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
