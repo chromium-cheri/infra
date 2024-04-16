@@ -229,6 +229,30 @@
       },
       "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4750daf_d614dbea",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:15:40Z",
+      "side": 1,
+      "message": "\u003e ST1019(related information): other import of \"go.chromium.org/chromiumos/config/go/test/lab/api\"\n\nPlease fix.",
+      "parentUuid": "533be301_93462310",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
