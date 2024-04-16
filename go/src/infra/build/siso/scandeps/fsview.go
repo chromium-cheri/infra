@@ -180,11 +180,42 @@ func (fv *fsview) scanFile(ctx context.Context, fname string) (*scanResult, erro
 	if sr.done {
 		return sr, sr.err
 	}
+
+	fi, err := fv.fs.hashfs.Stat(ctx, fv.execRoot, fname)
+	if err != nil {
+		sr.err = err
+		return sr, sr.err
+	}
+	d := fi.Digest()
+	if !d.IsZero() {
+		r, err := fv.fs.scanResult(ctx, d)
+		if err == nil {
+			sr.includes = make([]string, 0, len(r.includes))
+			for _, incname := range r.includes {
+				sr.includes = append(sr.includes, fv.fs.intern(incname))
+			}
+			sr.defines = make(map[string][]string, len(r.defines))
+			for k, v := range r.defines {
+				k := fv.fs.intern(k)
+				values := make([]string, 0, len(v))
+				for _, val := range v {
+					values = append(values, fv.fs.intern(val))
+				}
+				sr.defines[k] = values
+			}
+			sr.done = true
+			return sr, nil
+		}
+	} else {
+		clog.Warningf(ctx, "digest of %s not calculated, so skip scanResults cache", fname)
+	}
+
 	ctx, span := trace.NewSpan(ctx, "scanFile")
 	defer span.Close(nil)
 
 	buf, err := fv.fs.hashfs.ReadFile(ctx, fv.execRoot, fname)
 	if err != nil {
+		sr.err = err
 		return sr, sr.err
 	}
 	var includes []string
@@ -209,6 +240,22 @@ func (fv *fsview) scanFile(ctx context.Context, fname string) (*scanResult, erro
 		sr.defines[k] = values
 	}
 	sr.done = true
+	if sr.err == nil {
+		if d.IsZero() {
+			ents, err := fv.fs.hashfs.Entries(ctx, fv.execRoot, []string{fname})
+			if err != nil {
+				clog.Warningf(ctx, "failed to get entry for %s: %v", fname, err)
+				return sr, sr.err
+			}
+			d = ents[0].Data.Digest()
+			if d.IsZero() {
+				clog.Warningf(ctx, "digest of %s is zero?", fname)
+				return sr, sr.err
+			}
+		}
+		err = fv.fs.setScanResult(ctx, d, sr)
+		clog.Infof(ctx, "store scanResult %s: %v", d, err)
+	}
 	return sr, sr.err
 }
 

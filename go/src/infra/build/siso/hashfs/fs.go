@@ -2177,6 +2177,11 @@ func (fi FileInfo) Target() string {
 	return fi.e.target
 }
 
+// Digest returns a file digest if already caclculated, or zero digest if not.
+func (fi FileInfo) Digest() digest.Digest {
+	return fi.e.digest()
+}
+
 // DirEntry implements https://pkg.go.dev/io/fs#DirEntry.
 type DirEntry struct {
 	fi FileInfo

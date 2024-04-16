@@ -102,8 +102,9 @@ func (c *run) run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	// TODO: use scandeps cache?
 
-	s := scandeps.New(hashFS, inputDeps)
+	s := scandeps.New(hashFS, nil, inputDeps)
 
 	result, err := s.Scan(ctx, execRoot, req)
 	if err != nil {
