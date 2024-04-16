@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "238709ac_f7551fa5",
+        "filename": "go/src/infra/build/kajiya/atomicio/files.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-16T08:42:23Z",
+      "side": 1,
+      "message": "Ok, thank you for your explanation. \nCan you leave a comment why not google/renameio?",
+      "parentUuid": "37b5807c_90b9fba6",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "324c886dc41ebcd69764b60f4d4c5d8769f60a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19619ea6_eea8eefc",
         "filename": "go/src/infra/build/kajiya/atomicio/files.go",
         "patchSetId": 3
