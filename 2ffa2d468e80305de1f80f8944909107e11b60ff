@@ -33,6 +33,24 @@
       "message": "that seem need rollback based on offline talk",
       "revId": "2ffa2d468e80305de1f80f8944909107e11b60ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d54e16b_34e91559",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-16T01:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cd7e8b_e09cff2d",
+      "revId": "2ffa2d468e80305de1f80f8944909107e11b60ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
