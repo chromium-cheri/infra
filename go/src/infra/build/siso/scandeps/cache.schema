@@ -1,0 +1,12 @@
+--- Copyright 2024 The Chromium Authors
+--- Use of this source code is governed by a BSD-style license that can be
+--- found in the LICENSE file.
+---
+--- schema for scanResults cacne
+
+CREATE TABLE scanResults (
+  digest TEXT PRIMARY KEY -- hash/size
+, includes TEXT -- json for []string
+, defines TEXT -- json for map[string][]string
+, timestamp INTEGER -- unix timestamp, last accessed
+);

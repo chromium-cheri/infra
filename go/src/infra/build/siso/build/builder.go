@@ -77,6 +77,8 @@ type Options struct {
 	ReproxyAddr string
 	ActionSalt  []byte
 
+	ScanDepsCache *scandeps.Cache
+
 	OutputLocal          OutputLocalFunc
 	Cache                *Cache
 	FailureSummaryWriter io.Writer
@@ -280,7 +282,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		stepSema:          semaphore.New("step", opts.Limits.Step),
 		preprocSema:       semaphore.New("preproc", opts.Limits.Preproc),
 		scanDepsSema:      semaphore.New("scandeps", opts.Limits.ScanDeps),
-		scanDeps:          scandeps.New(opts.HashFS, graph.InputDeps(ctx)),
+		scanDeps:          scandeps.New(opts.HashFS, opts.ScanDepsCache, graph.InputDeps(ctx)),
 		localSema:         semaphore.New("localexec", opts.Limits.Local),
 		localExec:         le,
 		rewrapSema:        semaphore.New("rewrap", opts.Limits.REWrap),
