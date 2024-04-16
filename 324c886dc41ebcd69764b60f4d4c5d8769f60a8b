@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c660a6_51d72882",
+        "filename": "go/src/infra/build/kajiya/atomicio/files.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-16T09:02:20Z",
+      "side": 1,
+      "message": "I\u0027ll add it in a follow-up CL tomorrow, submitting this so that the CQ can run while I go home...",
+      "parentUuid": "238709ac_f7551fa5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "324c886dc41ebcd69764b60f4d4c5d8769f60a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19619ea6_eea8eefc",
