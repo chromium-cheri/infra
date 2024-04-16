@@ -47,6 +47,7 @@ import (
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
+	"infra/build/siso/scandeps"
 	"infra/build/siso/toolsupport/cogutil"
 	"infra/build/siso/toolsupport/ninjautil"
 	"infra/build/siso/ui"
@@ -320,6 +321,13 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	if err != nil {
 		return stats, err
 	}
+	if c.cacheDir != "" {
+		err = os.MkdirAll(c.cacheDir, 0755)
+		if err != nil {
+			return stats, err
+		}
+	}
+
 	buildPath := build.NewPath(execRoot, c.dir)
 
 	buildID := uuid.New().String()
@@ -457,6 +465,22 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			return fname == ninjaLogFname
 		}
 	}
+
+	var scanDepsCache *scandeps.Cache
+	if c.cacheDir != "" {
+		scanDepsCache, err = scandeps.NewCache(ctx, filepath.Join(c.cacheDir, "file"))
+		if err != nil {
+			clog.Warningf(ctx, "failed to intiialize scandeps cache: %v", err)
+		} else {
+			defer func() {
+				err := scanDepsCache.Close(ctx)
+				if err != nil {
+					clog.Warningf(ctx, "failed to close scandeps cache: %v", err)
+				}
+			}()
+		}
+	}
+
 	// TODO: pass reopt for reclient mode?
 	cogfs, err := cogutil.New(ctx, execRoot, c.reopt)
 	if err != nil && !errors.Is(err, errors.ErrUnsupported) {
@@ -543,6 +567,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		return stats, err
 	}
 	defer done(&err)
+	bopts.ScanDepsCache = scanDepsCache
 	spin.Start("loading/recompacting deps log")
 	err = eg.Wait()
 	spin.Stop(err)
@@ -1359,12 +1384,13 @@ type dataSource struct {
 }
 
 func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential cred.Cred) (dataSource, error) {
-	if !c.localCacheEnable {
-		c.cacheDir = ""
+	var cacheDir string
+	if c.localCacheEnable && c.cacheDir != "" {
+		cacheDir = filepath.Join(c.cacheDir, "local_cache")
 	}
 	var ds dataSource
 	var err error
-	ds.cache, err = build.NewLocalCache(c.cacheDir)
+	ds.cache, err = build.NewLocalCache(cacheDir)
 	if err != nil {
 		clog.Warningf(ctx, "no local cache enabled: %v", err)
 	}
