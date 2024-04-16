@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63474df2_2a56866a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "remove all this logging",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 2
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274437d5_b3c0a596",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b136f3a_4bb219b8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 55
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4837d678_4f73f12f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 61
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006cb0c2_97dba3c7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 9
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325df534_1cf7088f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 74
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11792047_e7e1424a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 22
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8f6d85_42a53994",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "specifically mention why we need to exclude variant",
+      "range": {
+        "startLine": 708,
+        "startChar": 10,
+        "endLine": 708,
+        "endChar": 37
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb46750_3408bd66",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "handle a clean error when len(0) for this as well",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 42
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bae5a2c_8d2550b9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T01:11:13Z",
+      "side": 1,
+      "message": "comment that this specifically ignores variant",
+      "range": {
+        "startLine": 1095,
+        "startChar": 5,
+        "endLine": 1095,
+        "endChar": 32
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
