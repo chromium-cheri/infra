@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee6a863_fb1ec37f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63474df2_2a56866a",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 2
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "274437d5_b3c0a596",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-16T01:11:13Z",
       "side": 1,
       "message": "rm",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22b7015_e61e5b9e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274437d5_b3c0a596",
       "range": {
         "startLine": 328,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "095f225d_5c530cd2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b136f3a_4bb219b8",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 55
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4837d678_4f73f12f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-16T01:11:13Z",
       "side": 1,
       "message": "rm",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 61
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2a4dd0_507860db",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4837d678_4f73f12f",
       "range": {
         "startLine": 381,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2d8eb9_119c4044",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006cb0c2_97dba3c7",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 9
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "325df534_1cf7088f",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-16T01:11:13Z",
       "side": 1,
       "message": "rm",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 74
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d3e606_6adce7bd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325df534_1cf7088f",
       "range": {
         "startLine": 401,
         "startChar": 0,
@@ -162,6 +306,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37be811c_c582af8f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11792047_e7e1424a",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 22
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6db0db7_c186264e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "\u003e field `secondaryhashV` is unused\n\nPlease fix.",
+      "parentUuid": "631f817c_79db6824",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 0
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2676eb27_7ac7b689",
@@ -175,6 +367,30 @@
       "writtenOn": "2024-04-16T06:39:18Z",
       "side": 1,
       "message": "0 indexing safe?",
+      "range": {
+        "startLine": 496,
+        "startChar": 147,
+        "endLine": 496,
+        "endChar": 149
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfedb00a_1afcca5d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "the calling function handles length check (L466); but I added something very explicit just incase",
+      "parentUuid": "2676eb27_7ac7b689",
       "range": {
         "startLine": 496,
         "startChar": 147,
@@ -208,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644feb9a_e0faed37",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a29f7d_50acc489",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 617,
+        "endChar": 74
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f29d69fb_2ce86f78",
@@ -221,6 +461,30 @@
       "writtenOn": "2024-04-16T06:39:18Z",
       "side": 1,
       "message": "assuming 0 indexing is safe here?",
+      "range": {
+        "startLine": 621,
+        "startChar": 106,
+        "endLine": 621,
+        "endChar": 109
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6ab189_d2fec315",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "yea, its safe guarded with the len check above, and the caller has a note on why we are [0] indexing",
+      "parentUuid": "f29d69fb_2ce86f78",
       "range": {
         "startLine": 621,
         "startChar": 106,
@@ -254,6 +518,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a61203_7f50fb0d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c8f6d85_42a53994",
+      "range": {
+        "startLine": 708,
+        "startChar": 10,
+        "endLine": 708,
+        "endChar": 37
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb46750_3408bd66",
@@ -267,6 +555,30 @@
       "writtenOn": "2024-04-16T01:11:13Z",
       "side": 1,
       "message": "handle a clean error when len(0) for this as well",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 42
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b7bd33_035ee01e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb46750_3408bd66",
       "range": {
         "startLine": 783,
         "startChar": 0,
@@ -300,6 +612,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c649b5c_107715ec",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7152937_ff02e7b2",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 874,
+        "endChar": 38
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9b544e_565d91fa",
@@ -313,6 +649,30 @@
       "writtenOn": "2024-04-16T06:39:18Z",
       "side": 1,
       "message": "do it inline\n```suggestion\n\tif _, hwExists :\u003d hwUUIDMap[hash]; ! hwExists {\n\t// Add the HW to the lookup map if not seen before.\n\t\thwUUIDMap[hash] \u003d hw\n\t}\n```",
+      "range": {
+        "startLine": 1040,
+        "startChar": 1,
+        "endLine": 1044,
+        "endChar": 2
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceeed32a_916376c9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9b544e_565d91fa",
       "range": {
         "startLine": 1040,
         "startChar": 1,
@@ -346,6 +706,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb76a14_b632e9f9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bae5a2c_8d2550b9",
+      "range": {
+        "startLine": 1095,
+        "startChar": 5,
+        "endLine": 1095,
+        "endChar": 32
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a9ea48_c2f69076",
@@ -359,6 +743,30 @@
       "writtenOn": "2024-04-16T06:39:18Z",
       "side": 1,
       "message": "merge these two func to one with an extra param(considerVariant)",
+      "range": {
+        "startLine": 1078,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 1
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1d590c_a2fad4e8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a9ea48_c2f69076",
       "range": {
         "startLine": 1078,
         "startChar": 0,
@@ -383,6 +791,30 @@
       "side": 1,
       "message": "\u003e ST1019(related information): other import of \"go.chromium.org/chromiumos/config/go/test/lab/api\"\n\nPlease fix.",
       "parentUuid": "533be301_93462310",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "9d028ba468b0c41ce020d099859f0631fd8a5932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d13b8a_08e43079",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T15:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4750daf_d614dbea",
       "range": {
         "startLine": 16,
         "startChar": 0,
