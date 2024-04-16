@@ -33,6 +33,24 @@
       "message": "Add a `if len(b) \u003e 0` condition in here to avoid invalid type case?",
       "revId": "580374cf2bcd931a322811f7414f8e1e4cfcd215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2411e6d_95a62d29",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T23:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a564aa7_ecbfab10",
+      "revId": "580374cf2bcd931a322811f7414f8e1e4cfcd215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
