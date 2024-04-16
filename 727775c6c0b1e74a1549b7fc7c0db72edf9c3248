@@ -16,6 +16,123 @@
       "message": "LED logs:\nhttps://logs.chromium.org/logs/chromeos/led/dbeckett_google.com/1eb05a180c4cfa2890c01dacf3ecaa02f2d9a10ff4ab8747d2a2cf3c7d88c8c5/+/u/ctpv2_sub-build__async_/u/step/86/log/0",
       "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a63a9b_0433ec4c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T21:47:58Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in Go names; var primary_board should be primaryBoard\n\nPlease fix.",
+      "parentUuid": "ee235578_ba10a083",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 0
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248de832_4637eb2e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T21:47:58Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in Go names; var primary_model should be primaryModel\n\nPlease fix.",
+      "parentUuid": "62bb5175_e48ee5a7",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 0
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd2ae45_9a3a73c3",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T21:47:58Z",
+      "side": 1,
+      "message": "do it once and then assign to a var; then use the var",
+      "range": {
+        "startLine": 769,
+        "startChar": 18,
+        "endLine": 769,
+        "endChar": 83
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9bfaff1_90793167",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T21:47:58Z",
+      "side": 1,
+      "message": "s_3, s_4 etc could be possible? if not now; then in future may be? if there\u0027s any possiblity, let\u0027s future proof it.",
+      "range": {
+        "startLine": 778,
+        "startChar": 25,
+        "endLine": 778,
+        "endChar": 28
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcfe198_3d108c1a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-16T21:47:58Z",
+      "side": 1,
+      "message": "!\u003d",
+      "range": {
+        "startLine": 847,
+        "startChar": 22,
+        "endLine": 847,
+        "endChar": 24
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
