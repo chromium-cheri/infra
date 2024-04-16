@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed94ebd3_c11027cb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T21:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a63a9b_0433ec4c",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 0
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "248de832_4637eb2e",
@@ -89,6 +113,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247d1bf4_ed3c49d2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T21:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248de832_4637eb2e",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 0
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea9fafe_2c063773",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T21:52:33Z",
+      "side": 1,
+      "message": "it is.",
+      "parentUuid": "bcd2ae45_9a3a73c3",
+      "range": {
+        "startLine": 769,
+        "startChar": 18,
+        "endLine": 769,
+        "endChar": 83
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9bfaff1_90793167",
@@ -112,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9452acca_6bffc4dd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T21:52:33Z",
+      "side": 1,
+      "message": "this matches the swarming impl; which does *not* allow any higher than 2",
+      "parentUuid": "c9bfaff1_90793167",
+      "range": {
+        "startLine": 778,
+        "startChar": 25,
+        "endLine": 778,
+        "endChar": 28
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcfe198_3d108c1a",
@@ -125,6 +221,30 @@
       "writtenOn": "2024-04-16T21:47:58Z",
       "side": 1,
       "message": "!\u003d",
+      "range": {
+        "startLine": 847,
+        "startChar": 22,
+        "endLine": 847,
+        "endChar": 24
+      },
+      "revId": "727775c6c0b1e74a1549b7fc7c0db72edf9c3248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c215b9_4942daff",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-16T21:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dcfe198_3d108c1a",
       "range": {
         "startLine": 847,
         "startChar": 22,
