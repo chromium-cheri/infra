@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b5807c_90b9fba6",
+        "filename": "go/src/infra/build/kajiya/atomicio/files.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-16T08:12:51Z",
+      "side": 1,
+      "message": "Yes, but that package does not work for Kajiya, because it refuses to provide support for Windows. It tries to solve the issue of writing files atomically in a generic way, and apparently there\u0027s no way to ensure atomic writes on Windows that *always* works. Thus the authors decided: \"As it is not possible to provide a correct implementation, this package does not export any functions on Windows.\"\n\nIn my case, luckily Kajiya is the only process that should have open file handles to files in the action cache and CAS. So the goal of this helper function is only to prevent other threads from accidentally reading a not yet fully written file, and to make a best effort attempt at cleaning up temporary files in case an error happens.",
+      "parentUuid": "a1153970_1dc7759d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "324c886dc41ebcd69764b60f4d4c5d8769f60a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19619ea6_eea8eefc",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "324c886dc41ebcd69764b60f4d4c5d8769f60a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07e6c1a_19f6fb3c",
+        "filename": "go/src/infra/build/kajiya/atomicio/files.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-16T08:12:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "19619ea6_eea8eefc",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 53
+      },
       "revId": "324c886dc41ebcd69764b60f4d4c5d8769f60a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
