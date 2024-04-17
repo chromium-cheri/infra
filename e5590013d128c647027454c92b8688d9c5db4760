@@ -22,6 +22,30 @@
       },
       "revId": "e5590013d128c647027454c92b8688d9c5db4760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6115ddc1_23365d54",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-17T04:12:56Z",
+      "side": 1,
+      "message": "go/go/performance#memory-optimizations\n\n2. \"This replaces two memory allocations with a single allocation\"",
+      "parentUuid": "8b1a5241_6c3717cd",
+      "range": {
+        "startLine": 1809,
+        "startChar": 5,
+        "endLine": 1809,
+        "endChar": 7
+      },
+      "revId": "e5590013d128c647027454c92b8688d9c5db4760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
