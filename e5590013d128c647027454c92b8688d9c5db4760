@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53efabf8_1f08858f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1808,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-17T04:13:07Z",
+      "side": 1,
+      "message": "nit: Directly specifying log.V(1) here (and other places) would be easy to read. \n(Since there is also log.V(8), `vlogIsOn` looks ambiguous.)",
+      "range": {
+        "startLine": 1808,
+        "startChar": 7,
+        "endLine": 1808,
+        "endChar": 15
+      },
+      "revId": "e5590013d128c647027454c92b8688d9c5db4760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b1a5241_6c3717cd",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 1
