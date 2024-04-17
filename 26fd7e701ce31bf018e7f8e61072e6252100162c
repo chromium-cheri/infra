@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc78723_f1f987ae",
+        "filename": "crdx/packages/log-viewer/src/logs_table/logs_header_cell.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-17T06:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02656ec8_271dbd50",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "26fd7e701ce31bf018e7f8e61072e6252100162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c2dfd8d_9bce5a61",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-16T06:15:33Z",
       "side": 1,
       "message": "why disable it when not sorted?\n\nwhat does `sorted` mean? does it mean the column is sorted? or means the column is sortable?\nif it\u0027s the later, maybe rename it to `sortable`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "26fd7e701ce31bf018e7f8e61072e6252100162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8086bb4_bd3d72e3",
+        "filename": "crdx/packages/log-viewer/src/logs_table/logs_header_cell.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-17T06:05:53Z",
+      "side": 1,
+      "message": "yeah sortable is a better name.",
+      "parentUuid": "0c2dfd8d_9bce5a61",
       "range": {
         "startLine": 76,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1124b78_7c834a91",
+        "filename": "crdx/packages/log-viewer/src/logs_table/logs_header_cell.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-17T06:05:53Z",
+      "side": 1,
+      "message": "This is for a11y, screen readers will be able to tell that this is sorted in a certain direction while visually it has no effect.",
+      "parentUuid": "54140765_8d0b265b",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "26fd7e701ce31bf018e7f8e61072e6252100162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfcea340_240ba1c8",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-16T06:15:33Z",
       "side": 1,
       "message": "optional nit: `Array(20).fill(0).map((_, idx) \u003d\u003e {` is slightly cleaner because there\u0027s no nested brackets.",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "26fd7e701ce31bf018e7f8e61072e6252100162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e828c56_3fdf7317",
+        "filename": "crdx/packages/log-viewer/src/logs_table/test_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-17T06:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfcea340_240ba1c8",
       "range": {
         "startLine": 11,
         "startChar": 9,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44643d42_38a3af0b",
+        "filename": "crdx/packages/log-viewer/src/logs_table/virtualized_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-17T06:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096d894f_8fad3cf4",
+      "range": {
+        "startLine": 92,
+        "startChar": 24,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "26fd7e701ce31bf018e7f8e61072e6252100162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93486ca1_8fb69698",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-04-16T06:15:33Z",
       "side": 1,
       "message": "optional: it\u0027s a bit odd to that `getOrDefaultRowColor` totally bypass itself function when getRowColor is defined.\n\nmaybe change `getOrDefaultRowColor` to `zebraColor`, make it return a zebra styling.\nThen here we do\n`backgroundColor: getRowColor?.(item.entryId, index) ?? zebraColor(palette, index)`.\n\nThen it\u0027s very clear that zebra color is the default.",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "26fd7e701ce31bf018e7f8e61072e6252100162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec879714_3dd030c7",
+        "filename": "crdx/packages/log-viewer/src/logs_table/virtualized_table.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-17T06:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93486ca1_8fb69698",
       "range": {
         "startLine": 98,
         "startChar": 29,
