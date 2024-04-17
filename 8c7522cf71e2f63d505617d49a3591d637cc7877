@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a026f65b_168f962e",
+        "filename": "go/src/infra/cros/cmd/kron/run/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-17T22:56:59Z",
+      "side": 1,
+      "message": "to be on safe side, should these be ORs?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "8c7522cf71e2f63d505617d49a3591d637cc7877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
