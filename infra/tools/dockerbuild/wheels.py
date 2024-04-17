@@ -67,6 +67,7 @@ import packaging.version
 
 from . import build_platform
 from .builder import BuildDependencies, TppLib, TppTool
+from .wheel_wheel import Prebuilt
 
 # This is the NumPy-ecosystem list of platforms that their mac-x64 wheel
 # supports.
@@ -238,6 +239,26 @@ _LATEST_NUMPY = SourceOrPrebuilt(
     pyversions=['py3'],
 )
 
+_LIBCST_1_3_1 = Prebuilt(
+    'libcst',
+    '1.3.1',
+    [
+        'manylinux-x64-py3.8',
+        'manylinux-x64-py3.11',
+        'linux-arm64-py3.8',
+        'linux-arm64-py3.11',
+        'mac-x64-py3.8',
+        'mac-arm64-py3.8',
+        'windows-x64-py3.8',
+        'windows-x64-py3.11',
+    ],
+    arch_map={
+        'linux-arm64-py3.8': ['manylinux2014_aarch64'],
+        'linux-arm64-py3.11': ['manylinux2014_aarch64'],
+    },
+    pyversions=['py3'],
+)
+
 # lxml doesn't emmbed dependencies in the repo. Instead it downloads
 # the dependencies' source code in the build script. We use
 # LIBXML2_VERSION and LIBXSLT_VERSION to specify the versions of
@@ -294,6 +315,12 @@ SPECS.update({
         SourceOrPrebuilt(
             'MarkupSafe',
             '2.0.1',
+            packaged=(),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
+            'MarkupSafe',
+            '2.1.5',
             packaged=(),
             pyversions=['py3'],
         ),
@@ -1264,6 +1291,28 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'pytype',
+            '2024.4.11',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools',
+                    'wheel',
+                    'Cython',
+                ],
+                local=[_LIBCST_1_3_1],
+            ),
+            packaged=(),
+            only_plat=[
+                'manylinux-x64-py3.8',
+                'manylinux-x64-py3.11',
+                'mac-x64-py3.8',
+                'mac-x64-py3.11',
+                'mac-arm64-py3.8',
+                'mac-arm64-py3.11',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'ruamel.yaml.clib',
             '0.2.6',
             packaged=(),
@@ -1339,7 +1388,6 @@ SPECS.update({
 # Prebuilts only. These are packages where the build process is pretty complex,
 # but fortunately the prebuilts cover all the platforms that we care about in
 # practice.
-from .wheel_wheel import Prebuilt
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'Prebuilt',
@@ -1440,6 +1488,7 @@ SPECS.update({
             },
             pyversions=['py3'],
         ),
+        _LIBCST_1_3_1,
         Prebuilt(
             'lxml',
             '4.6.2',
@@ -1654,6 +1703,7 @@ SPECS.update({
         UniversalSource('importlab', '0.6.1', pyversions=['py3']),
         UniversalSource('importlab', '0.7', pyversions=['py3']),
         UniversalSource('importlab', '0.8', pyversions=['py3']),
+        UniversalSource('importlab', '0.8.1', pyversions=['py3']),
         UniversalSource('ink-extensions', '1.0.2'),
         UniversalSource('inotify_simple', '1.1.7'),
         UniversalSource('itsdangerous', '1.1.0'),
@@ -1686,6 +1736,7 @@ SPECS.update({
         UniversalSource('pycparser', '2.17'),
         UniversalSource('pycparser', '2.19'),
         UniversalSource('pydot', '1.4.2'),
+        UniversalSource('pydot', '2.0.0'),
         UniversalSource('pyftpdlib', '0.7.0'),
         UniversalSource('pyftpdlib', '1.0.0'),
         UniversalSource('pyftpdlib', '1.5.3'),
@@ -1729,6 +1780,7 @@ SPECS.update({
         Universal('Jinja2', '2.10.1'),
         Universal('Jinja2', '3.0.2', pyversions=['py3']),
         Universal('Jinja2', '3.1.2', pyversions=['py3']),
+        Universal('Jinja2', '3.1.3', pyversions=['py3']),
         Universal('Keras-Preprocessing', '1.1.2'),
         Universal('Markdown', '3.0.1'),
         Universal('Markdown', '3.3.4', pyversions=['py3']),
@@ -1786,6 +1838,7 @@ SPECS.update({
         Universal('attrs', '20.3.0'),
         Universal('attrs', '21.4.0'),
         Universal('attrs', '23.1.0', pyversions=['py3']),
+        Universal('attrs', '23.2.0', pyversions=['py3']),
         Universal('backoff', '2.2.1', pyversions=['py3']),
         Universal('backports.functools_lru_cache', '1.5'),
         Universal('backports.shutil_get_terminal_size', '1.0.0'),
@@ -1937,6 +1990,7 @@ SPECS.update({
         Universal('idna', '3.2', pyversions=['py3']),
         Universal('idna', '3.4', pyversions=['py3']),
         Universal('immutabledict', '4.1.0', pyversions=['py3']),
+        Universal('immutabledict', '4.2.0', pyversions=['py3']),
         Universal('importlib-metadata', '1.6.0'),
         Universal('importlib-metadata', '6.0.0', pyversions=['py3']),
         Universal('importlib-metadata', '7.0.0', pyversions=['py3']),
@@ -1977,12 +2031,15 @@ SPECS.update({
         Universal('mozprocess', '1.2.1'),
         Universal('mozprocess', '1.3.0', pyversions=['py3']),
         Universal('mozterm', '1.0.0'),
+        Universal('msgspec', '0.18.6', pyversions=['py3']),
         Universal('multiprocessing-logging', '0.3.1'),
         Universal('mypy', '1.2.0', pyversions=['py3']),
+        Universal('mypy', '1.9.0', pyversions=['py3']),
         Universal('mypy-extensions', '0.4.3', pyversions=['py3']),
         Universal('mypy-extensions', '1.0.0', pyversions=['py3']),
         Universal('natsort', '8.3.1', pyversions=['py3']),
         Universal('networkx', '2.5', pyversions=['py3']),
+        Universal('networkx', '3.3', pyversions=['py3']),
         Universal('nose', '1.3.7', pyversions=['py3']),
         Universal('nose2', '0.9.1'),
         Universal('nose2', '0.9.2'),
@@ -2107,6 +2164,7 @@ SPECS.update({
         Universal('pyparsing', '2.4.7'),
         Universal('pyparsing', '3.0.7', pyversions=['py3']),
         Universal('pyparsing', '3.1.1', pyversions=['py3']),
+        Universal('pyparsing', '3.1.2', pyversions=['py3']),
         Universal('pyserial', '3.4'),
         Universal('pytest', '3.5.0'),
         Universal('pytest', '3.6.2'),
@@ -2175,6 +2233,7 @@ SPECS.update({
         Universal('sqlparse', '0.4.4', pyversions=['py3']),
         Universal('tabulate', '0.8.9', pyversions=['py3']),
         Universal('tabulate', '0.8.10', pyversions=['py3']),
+        Universal('tabulate', '0.9.0', pyversions=['py3']),
         Universal('tempora', '1.11'),
         Universal('tenacity', '8.2.3', pyversions=['py3']),
         Universal('tensorboard', '2.5.0', pyversions=['py3']),
@@ -2194,6 +2253,7 @@ SPECS.update({
         Universal('tf-agents', '0.7.1', pyversions=['py3']),
         Universal('tf-agents', '0.11.0', pyversions=['py3']),
         Universal('toml', '0.10.1', pyversions=['py3']),
+        Universal('toml', '0.10.2', pyversions=['py3']),
         Universal('toml', '0.10.2', pyversions=['py3']),
         Universal('tomli', '1.1.0', pyversions=['py3']),
         Universal('tomli', '2.0.1', pyversions=['py3']),
@@ -2218,6 +2278,7 @@ SPECS.update({
         Universal('typing-extensions', '3.10.0.2', pyversions=['py3']),
         Universal('typing-extensions', '4.0.1', pyversions=['py3']),
         Universal('typing-extensions', '4.3.0', pyversions=['py3']),
+        Universal('typing-extensions', '4.11.0', pyversions=['py3']),
         Universal('typing-inspect', '0.7.1', pyversions=['py3']),
         Universal('tzdata', '2023.4'),
         Universal('uritemplate', '3.0.0'),
