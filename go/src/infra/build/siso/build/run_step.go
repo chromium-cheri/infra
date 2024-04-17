@@ -79,10 +79,12 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 		if !step.metrics.skip {
 			duration := time.Since(stepStart)
 			step.metrics.Duration = IntervalMetric(duration)
-			step.metrics.ActionEndTime = IntervalMetric(step.startTime.Add(duration).Sub(b.start))
+			stepEnd := step.startTime.Add(duration).Sub(b.start)
+			step.metrics.ActionEndTime = IntervalMetric(stepEnd)
 			step.metrics.Err = err != nil
 			stepLogEntry(ctx, logger, step, duration, err)
 			b.recordMetrics(ctx, step.metrics)
+			clog.Infof(ctx, "debug log for b/335360927: stepStart: %s, stepEnd: %s", stepStart, stepEnd)
 			b.recordNinjaLogs(ctx, step)
 			b.stats.update(ctx, &step.metrics, step.cmd.Pure)
 			b.finalizeTrace(ctx, tc)
