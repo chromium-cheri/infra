@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864bd7b4_e694666b",
+        "filename": "crdx/packages/log-viewer/src/logs_table/virtualized_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-17T15:24:46Z",
+      "side": 1,
+      "message": "nit: sort the props such that the callback and functions are declared last? ditto below",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "44ea84eaef871b4738d1b28f1636cd833d805875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab15f614_dc251a50",
+        "filename": "crdx/packages/log-viewer/src/logs_table/virtualized_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-17T15:24:46Z",
+      "side": 1,
+      "message": "nit: does it need the extra `{}`?",
+      "range": {
+        "startLine": 84,
+        "startChar": 48,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "44ea84eaef871b4738d1b28f1636cd833d805875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6debf41c_dbdb213d",
+        "filename": "crdx/packages/log-viewer/src/logs_table/virutalized_table.stories.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-04-17T15:24:46Z",
+      "side": 1,
+      "message": "nit: remove the `{}`",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "44ea84eaef871b4738d1b28f1636cd833d805875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
