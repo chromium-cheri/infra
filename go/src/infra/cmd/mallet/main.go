@@ -51,6 +51,8 @@ func getApplication() *cli.Application {
 			tasks.SerialConsole,
 			tasks.TestStateChange,
 			tasks.ProvisionBtpeers,
+			tasks.GcepConfig,
+			tasks.RBE,
 		},
 	}
 }
