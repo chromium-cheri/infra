@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf482a0_5ab6bf05",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-17T23:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f57f1c6_37945f65",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb906b8_3fe39662",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6db895_e319963e",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-17T23:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb906b8_3fe39662",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06ad40b_c77b73af",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-04-09T22:01:27Z",
       "side": 1,
       "message": "Should we call this cached_cost_result for consistency? applies to all similar naming in this file.",
+      "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72051bf3_2ea71544",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/models/cached_dut_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-17T23:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06ad40b_c77b73af",
       "revId": "ad93279025fa83f57b4db5268dece7aa1cddf0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
