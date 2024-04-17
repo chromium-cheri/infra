@@ -33,6 +33,42 @@
       "message": "wrong indent?",
       "revId": "9b220e009e215a2347bdf5d2ab4b3eaec6f4ce0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6da7be_545f9cfd",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-17T04:14:31Z",
+      "side": 1,
+      "message": "No way to confirm on my side. But it\u0027s safer to limit for Siso native on a bad hardware, too.",
+      "parentUuid": "4158c2d4_0a1c9e92",
+      "revId": "9b220e009e215a2347bdf5d2ab4b3eaec6f4ce0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b1be67_ee66e541",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-17T04:14:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef32d088_40ecd5c1",
+      "revId": "9b220e009e215a2347bdf5d2ab4b3eaec6f4ce0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
