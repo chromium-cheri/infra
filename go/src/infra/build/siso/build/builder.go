@@ -736,7 +736,7 @@ func (b *Builder) recordNinjaLogs(ctx context.Context, s *Step) {
 	// TODO: b/298594790 - Use the same mtime with hashFS.
 	// end time = start time + duration
 	mtime := s.startTime.Add(time.Duration(s.metrics.Duration))
-
+	clog.Infof(ctx, "debug log for b/335360927: stepStart: %s, stepEnd: %s", start, end)
 	ninjautil.WriteNinjaLogEntries(ctx, b.ninjaLogWriter, start, end, mtime, s.cmd.Outputs, s.cmd.Args)
 }
 
