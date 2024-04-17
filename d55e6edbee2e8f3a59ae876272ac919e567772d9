@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b179b3_37a57e2b",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-17T04:29:39Z",
+      "side": 1,
+      "message": "I\u0027d suggest just \"Upload packages\" (drop the \u0027try\u0027 -- we are always trying :-) ), Also note typo fix.",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b3957c_a22b014a",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-17T04:29:39Z",
+      "side": 1,
+      "message": "Does this happen if there is no upload { } in the spec?",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7b8afc_f9f2725b",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-17T04:29:39Z",
+      "side": 1,
+      "message": "Should we attach some kind of output/log to this step?",
+      "range": {
+        "startLine": 320,
+        "startChar": 30,
+        "endLine": 320,
+        "endChar": 33
+      },
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46828635_8d8d4b57",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-17T04:29:39Z",
+      "side": 1,
+      "message": "This seems like we will end the root step on the first failure -- but won\u0027t we continue trying to build the other packages?",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5486e6_4463abb2",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-17T04:29:39Z",
+      "side": 1,
+      "message": "The fact that you\u0027re checking this in every cipdPackage method makes me think we should just have the cipdPackage be nil in this situation?",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
