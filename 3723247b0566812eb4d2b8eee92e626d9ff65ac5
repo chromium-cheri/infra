@@ -16,6 +16,24 @@
       "message": "nit: *to determine\n```suggestion\n// isAllowed checks the migration rules to determine if a config has been\n```",
       "revId": "3723247b0566812eb4d2b8eee92e626d9ff65ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76fbecc_efdf8fda",
+        "filename": "go/src/infra/cros/cmd/kron/run/migration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-04-17T22:55:41Z",
+      "side": 1,
+      "message": "oof, thanks for catching that!",
+      "parentUuid": "9228c950_0f41c66b",
+      "revId": "3723247b0566812eb4d2b8eee92e626d9ff65ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
