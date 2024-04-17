@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4158c2d4_0a1c9e92",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-17T04:02:03Z",
+      "side": 1,
+      "message": "does it happen with siso native too?",
+      "revId": "9b220e009e215a2347bdf5d2ab4b3eaec6f4ce0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef32d088_40ecd5c1",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-17T04:02:03Z",
+      "side": 1,
+      "message": "wrong indent?",
+      "revId": "9b220e009e215a2347bdf5d2ab4b3eaec6f4ce0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
