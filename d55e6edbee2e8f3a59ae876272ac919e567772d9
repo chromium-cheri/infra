@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29bd7c4_8854ca46",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-17T07:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b179b3_37a57e2b",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80b3957c_a22b014a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1268922b_dca9bc68",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-17T07:01:51Z",
+      "side": 1,
+      "message": "Discussed offline. Yes as expected.",
+      "parentUuid": "80b3957c_a22b014a",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7b8afc_f9f2725b",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-04-17T04:29:39Z",
       "side": 1,
       "message": "Should we attach some kind of output/log to this step?",
+      "range": {
+        "startLine": 320,
+        "startChar": 30,
+        "endLine": 320,
+        "endChar": 33
+      },
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2525df3c_4b0b5ec8",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-17T07:01:51Z",
+      "side": 1,
+      "message": "StartStep will create a log stream by default and set the logger in the context. We can use e.g. `logging.Infof(ctx, ...)` to log to the step.",
+      "parentUuid": "6c7b8afc_f9f2725b",
       "range": {
         "startLine": 320,
         "startChar": 30,
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec06f4eb_6f7fc846",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-17T07:01:51Z",
+      "side": 1,
+      "message": "It may continue but\n\n```\nfunc (r *RootStep) RunSubstep(ctx context.Context, sub SubstepFn) error {\n\tif r.IsEnded() {\n\t\treturn fmt.Errorf(\"root step ended\")\n\t}\n\t...\n}\n```\n\nreturns the error immediately. For steps under other roots, in `PackageExecutor.Execute`\n\n```\n\t\t// Ensure all build dependencies are referenced by the PackageExecutor.\n\t\tfor _, dep :\u003d range pkg.BuildDependencies {\n\t\t\tif _, ok :\u003d p.refs[dep.DerivationID]; !ok {\n\t\t\t\treturn fmt.Errorf(\"dependency not available: %s\", dep.DerivationID)\n\t\t\t}\n\t\t}\n```\n\nchecks if all build dependencies are ready.",
+      "parentUuid": "46828635_8d8d4b57",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b5486e6_4463abb2",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
         "patchSetId": 6
@@ -88,6 +166,24 @@
       "writtenOn": "2024-04-17T04:29:39Z",
       "side": 1,
       "message": "The fact that you\u0027re checking this in every cipdPackage method makes me think we should just have the cipdPackage be nil in this situation?",
+      "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8183a3_d43b2b02",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-17T07:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5486e6_4463abb2",
       "revId": "d55e6edbee2e8f3a59ae876272ac919e567772d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
