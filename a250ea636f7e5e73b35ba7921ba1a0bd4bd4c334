@@ -33,6 +33,24 @@
       "message": "ERROR: Could not find a version that satisfies the requirement libcst\u003d\u003d1.3.1\n\nYou\u0027ll probably have to add this as a build-time dependency using BuildDependencies(). Let me know if you need any pointers on how to do this.",
       "revId": "a250ea636f7e5e73b35ba7921ba1a0bd4bd4c334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb24a2f_47e7b607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-17T11:36:01Z",
+      "side": 1,
+      "message": "Ok, I think i need some assistance I\u0027ve not unsuccessfully tried to cargo cult  :P",
+      "parentUuid": "2828355a_3ef196f8",
+      "revId": "a250ea636f7e5e73b35ba7921ba1a0bd4bd4c334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
