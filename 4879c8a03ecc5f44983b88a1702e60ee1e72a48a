@@ -33,6 +33,24 @@
       "message": "Does this affect any of the packages I added in https://crrev.com/c/5384685? My goal was to add only the pgx tools and not opentel. If it is a dependency of pgx then that code will begin failing",
       "revId": "4879c8a03ecc5f44983b88a1702e60ee1e72a48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b0976e_6f618689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-04-17T00:14:18Z",
+      "side": 1,
+      "message": "I checked this code out, built kron, and ran a staging run locally and it worked. No issues on my end LGTM.",
+      "parentUuid": "f4c2a41d_2e92e43a",
+      "revId": "4879c8a03ecc5f44983b88a1702e60ee1e72a48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
