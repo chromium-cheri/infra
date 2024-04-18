@@ -46,7 +46,9 @@ func getSecureClient(ctx context.Context, host string, authFlags authcli.Flags) 
 }
 
 // Message showProto writes a proto message as an indentend object.
-func showProto(dst io.Writer, message proto.Message) (int, error) {
+//
+// suffix is used to print trailing newlines "\n" for command line tools.
+func showProto(dst io.Writer, message proto.Message, suffix string) (int, error) {
 	if dst == nil {
 		return 0, errors.New("dest cannot be nil")
 	}
@@ -56,7 +58,7 @@ func showProto(dst io.Writer, message proto.Message) (int, error) {
 	if err != nil {
 		return 0, errors.Annotate(err, "show proto").Err()
 	}
-	return dst.Write(bytes)
+	return dst.Write(append(bytes, []byte(suffix)...))
 }
 
 // Function makeLocationRecorder makes a func(string) error that writes the location

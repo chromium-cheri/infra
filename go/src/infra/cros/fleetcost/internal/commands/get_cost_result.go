@@ -80,6 +80,6 @@ func (c *getCostResultCommand) innerRun(ctx context.Context, a subcommands.Appli
 	if err == nil {
 		return errors.Annotate(err, "get cost result").Err()
 	}
-	_, err = showProto(a.GetOut(), resp)
+	_, err = showProto(a.GetOut(), resp, "\n")
 	return errors.Annotate(err, "get cost result").Err()
 }
