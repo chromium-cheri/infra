@@ -151,6 +151,17 @@ message GetCostResultRequest {
 // GetCostResultResponse is the cost detail information obtained by GetCostResult.
 message GetCostResultResponse {
   models.CostResult result = 1;
+  // In cases of failure, return descriptions of what went wrong.
+  repeated CostResultFailureDescription failure_description = 2;
+}
+
+// CostResultFailureDescription is a description of why an estimate could not be produced.
+message CostResultFailureDescription {
+  // The supported types are:
+  // 1) missing-indicator
+  string type = 1;
+  // Message is an error message that is intended to be directed at a human.
+  string message = 2;
 }
 
 // DeleteCostIndicatorRequest deletes a cost_indicator
