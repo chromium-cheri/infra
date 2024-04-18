@@ -50,6 +50,30 @@
       ],
       "revId": "f808f8a6acc508a34bd61e69895151bf3e302d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46146509_3d71702b",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-18T02:12:29Z",
+      "side": 1,
+      "message": "we set err message in stdout/stderr, and got\nstdout:\nfailed to read blobs bec0db327f77530f49a5584360c12137d7aa60eb09f2d5fab8ce19096550d36e/441655 for stdout: rpc error: code \u003d DeadlineExceeded desc \u003d context deadline exceeded\n\nso, err already include \"failed to ...\"",
+      "parentUuid": "55af7397_4f6bd490",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 12
+      },
+      "revId": "f808f8a6acc508a34bd61e69895151bf3e302d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
