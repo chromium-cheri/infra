@@ -4,19 +4,26 @@
 
 package site
 
-import "flag"
+import (
+	"flag"
+	"fmt"
+
+	"github.com/maruel/subcommands"
+)
 
 // CommonFlags are the flags common to all commands.
 type CommonFlags struct {
 	// http forces the use of the http protocol rather than https.
-	http bool
-	dev  bool
+	http    bool
+	dev     bool
+	verbose bool
 }
 
 // Register the common flags.
 func (fl *CommonFlags) Register(f *flag.FlagSet) {
 	f.BoolVar(&fl.http, "http", false, "force use of http")
 	f.BoolVar(&fl.dev, "dev", false, "use the dev cloud run project")
+	f.BoolVar(&fl.verbose, "verbose", false, "log verbosely")
 }
 
 // HTTP returns whether to use HTTP or HTTPS (default).
@@ -35,4 +42,11 @@ func (fl *CommonFlags) Host() (string, error) {
 		return "", nil
 	}
 	panic("internal error in .../internal/site/commonflags.go: impossible")
+}
+
+// VerboseLog writes a log message to stderr precisely when the verbose setting is on.
+func (fl *CommonFlags) VerboseLog(a subcommands.Application, message string) {
+	if fl.verbose {
+		fmt.Fprintf(a.GetErr(), "%s\n", message)
+	}
 }
