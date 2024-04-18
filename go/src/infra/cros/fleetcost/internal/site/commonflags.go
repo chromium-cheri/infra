@@ -4,7 +4,10 @@
 
 package site
 
-import "flag"
+import (
+	"errors"
+	"flag"
+)
 
 // CommonFlags are the flags common to all commands.
 type CommonFlags struct {
@@ -33,6 +36,19 @@ func (fl *CommonFlags) Host() (string, error) {
 		return "localhost:8800", nil
 	case !fl.dev && !fl.http:
 		return "", nil
+	}
+	panic("internal error in .../internal/site/commonflags.go: impossible")
+}
+
+// NonProdHost gets a non-prod host, for the times when you don't want prod.
+func (fl *CommonFlags) NonProdHost() (string, error) {
+	switch {
+	case fl.dev:
+		return "fleet-cost-dev-see5vh56pa-uc.a.run.app", nil
+	case !fl.dev && fl.http:
+		return "localhost:8800", nil
+	case !fl.dev && !fl.http:
+		return "", errors.New("cannot use prod host with this command")
 	}
 	panic("internal error in .../internal/site/commonflags.go: impossible")
 }
