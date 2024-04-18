@@ -84,7 +84,7 @@ func (c *getCostIndicatorCommand) innerRun(ctx context.Context, a subcommands.Ap
 	if err != nil {
 		return err
 	}
-	if _, err := showProto(a.GetOut(), resp); err != nil {
+	if _, err := showProto(a.GetOut(), resp, "\n"); err != nil {
 		return err
 	}
 	return nil
