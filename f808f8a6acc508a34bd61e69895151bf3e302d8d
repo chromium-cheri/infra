@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55af7397_4f6bd490",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-18T02:09:09Z",
+      "side": 1,
+      "message": "It\u0027s better to keep the `failed to get stdout:` so that it\u0027s easy to see where the error comes from?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f6d5b28e_d325481c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"failed to get stdout: %w\", err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+              "range": {
+                "startLine": 255,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"failed to get stderr: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f808f8a6acc508a34bd61e69895151bf3e302d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
