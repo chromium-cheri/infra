@@ -129,6 +129,6 @@ func (c *createCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 	if err != nil {
 		return errors.Annotate(err, "create cost indicator command").Err()
 	}
-	_, err = showProto(a.GetOut(), resp)
+	_, err = showProto(a.GetOut(), resp, "\n")
 	return errors.Annotate(err, "create cost indicator command").Err()
 }

@@ -77,6 +77,6 @@ func (c *pingCommand) innerRun(ctx context.Context, a subcommands.Application, a
 	if err != nil {
 		return errors.Annotate(err, "ping").Err()
 	}
-	_, err = showProto(a.GetOut(), resp)
+	_, err = showProto(a.GetOut(), resp, "\n")
 	return errors.Annotate(err, "ping").Err()
 }
