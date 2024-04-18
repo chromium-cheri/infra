@@ -25,10 +25,13 @@ func retriableError(err error, called int) bool {
 		st = status.FromContextError(err)
 	}
 
+	// https://github.com/bazelbuild/bazel/blob/7.1.1/src/main/java/com/google/devtools/build/lib/remote/RemoteRetrier.java#L47
 	switch st.Code() {
 	case codes.ResourceExhausted,
 		codes.Internal,
-		codes.Unavailable:
+		codes.Unavailable,
+		codes.Aborted,
+		codes.Unknown:
 		return true
 	case
 		// may get
