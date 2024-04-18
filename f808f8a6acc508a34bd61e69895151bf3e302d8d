@@ -74,6 +74,30 @@
       },
       "revId": "f808f8a6acc508a34bd61e69895151bf3e302d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0318ed_ba40d7c6",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-18T04:23:28Z",
+      "side": 1,
+      "message": "Ack!",
+      "parentUuid": "46146509_3d71702b",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 12
+      },
+      "revId": "f808f8a6acc508a34bd61e69895151bf3e302d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
