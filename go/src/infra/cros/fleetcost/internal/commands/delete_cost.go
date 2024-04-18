@@ -98,6 +98,6 @@ func (c *deleteCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 	if err == nil {
 		return errors.Annotate(err, "delete cost result").Err()
 	}
-	_, err = showProto(a.GetOut(), resp)
+	_, err = showProto(a.GetOut(), resp, "\n")
 	return errors.Annotate(err, "delete cost result").Err()
 }
