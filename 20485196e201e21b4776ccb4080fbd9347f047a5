@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a593a3_d8a89fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-04-19T18:18:58Z",
+      "side": 1,
+      "message": "nit: we should fix the linter comments.",
+      "revId": "20485196e201e21b4776ccb4080fbd9347f047a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78c9d5d_658fd369",
+        "filename": "go/src/infra/appengine/drone-queen/internal/clients/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-04-19T18:18:58Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package clients ...\"\n\nPlease fix.",
+      "parentUuid": "82fae6c7_119cf6ce",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "20485196e201e21b4776ccb4080fbd9347f047a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e112f721_0bd073f6",
+        "filename": "go/src/infra/appengine/drone-queen/internal/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-04-19T18:18:58Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package clients ...\"\n\nPlease fix.",
+      "parentUuid": "20cfb27a_280eaa98",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "20485196e201e21b4776ccb4080fbd9347f047a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
