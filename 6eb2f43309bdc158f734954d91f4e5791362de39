@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4b35e0_15313800",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-19T04:01:53Z",
+      "side": 1,
+      "message": "SGTM % a renaming comment.",
+      "revId": "6eb2f43309bdc158f734954d91f4e5791362de39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5ce0a1_34a2169c",
+        "filename": "go/src/infra/libs/fleet/device/schedulingunit/su_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-19T04:01:53Z",
+      "side": 1,
+      "message": "Feeling the name here is a bit misleading since we\u0027re not actually intend to dedupe input labels, instead we join them with some special processing given duplicated labels will be ignored by swarming.\n\nCase example, I have a SU contains three DUTs: two octopus and one nami, if I provide a list of `[\"octopus\", \"octopus\", \"nami\"]` as `label-board` to swarming, it will show up on the bot as `label-board: octopus | nami` since swarming do dedup on the dimensions. Hence we add a suffix for repeating values when we report them to swarming, with the assumption that test scheduling stack will also do the same when they need multiple devices with same label value.",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "6eb2f43309bdc158f734954d91f4e5791362de39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
