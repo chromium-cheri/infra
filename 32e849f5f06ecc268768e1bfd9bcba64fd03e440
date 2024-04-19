@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9063badb_4faac88f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002188
+      },
+      "writtenOn": "2024-04-19T10:13:56Z",
+      "side": 1,
+      "message": "Hi,\n\n  May I ask why disabling the flag ? \n  \n  Chrome Bisector (https://crosperf.googleplex.com/) depends on this flag to function properly. Our service is affected by the change.",
+      "revId": "32e849f5f06ecc268768e1bfd9bcba64fd03e440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
