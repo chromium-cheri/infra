@@ -33,6 +33,23 @@
       "message": "Is there anything else that needs to be done to this CL to move it forward?",
       "revId": "3afdce7095037cd3f8f7a23e53adbe50ce36362a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b6ea74_28c50a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-04-19T17:50:53Z",
+      "side": 1,
+      "message": "Also need to add openbsd-riscv64 and openbsd-ppc64 to https://chromium.googlesource.com/infra/infra/+/refs/heads/main/recipes/recipes/infra_continuous.py#57 to actually start building them.",
+      "revId": "3afdce7095037cd3f8f7a23e53adbe50ce36362a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
