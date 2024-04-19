@@ -11,13 +11,16 @@ import (
 	"time"
 
 	"infra/appengine/drone-queen/api"
+	"infra/appengine/drone-queen/internal/clients"
 	"infra/appengine/drone-queen/internal/entities"
 
+	"github.com/golang/mock/gomock"
 	"github.com/golang/protobuf/ptypes"
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
+	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"google.golang.org/grpc/metadata"
 )
 
@@ -199,6 +202,58 @@ func TestDroneQueenImpl_DeclareDuts(t *testing.T) {
 		}
 		assertDatastoreDUTs(ctx, t, want)
 	})
+	t.Run("declare DUTs running on cloudbots", func(t *testing.T) {
+		t.Parallel()
+		ctx := gaetesting.TestingContextWithAppID("go-test")
+		datastore.GetTestable(ctx).Consistent(true)
+		var d DroneQueenImpl
+		availableDuts := []*api.DeclareDutsRequest_Dut{
+			{Name: "ion", Hive: "hive-A"},
+			{Name: "test", Hive: "hive-A"},
+			{Name: "nelo", Hive: "hive-B"},
+			{Name: "test2", Hive: "hive-C"},
+		}
+		mc := gomock.NewController(t)
+		msc := clients.NewMockSwarmingClient(mc)
+		ctx = context.WithValue(ctx, &clients.MockSwarmingClientKey, msc)
+		msc.EXPECT().ListBots(gomock.Any(), gomock.Any()).Return(
+			&apipb.BotInfoListResponse{
+				Cursor: "",
+				Items: []*apipb.BotInfo{
+					{
+						Dimensions: []*apipb.StringListPair{
+							{
+								Key:   "dut_name",
+								Value: []string{"ion"},
+							},
+						},
+					},
+					{
+						Dimensions: []*apipb.StringListPair{
+							{
+								Key:   "dut_name",
+								Value: []string{"test2"},
+							},
+						},
+					},
+				},
+				Now:          nil,
+				DeathTimeout: 0,
+			},
+			nil)
+		_, err := d.DeclareDuts(ctx, &api.DeclareDutsRequest{AvailableDuts: availableDuts})
+		if err != nil {
+			t.Fatal(err)
+		}
+		k := entities.DUTGroupKey(ctx)
+		want := []*entities.DUT{
+			{ID: "test", Hive: "hive-A", Group: k},
+			{ID: "nelo", Hive: "hive-B", Group: k},
+		}
+		assertDatastoreDUTs(ctx, t, want)
+
+	})
+
 }
 
 func TestDroneQueenImpl_ReleaseDuts(t *testing.T) {
@@ -487,6 +542,40 @@ func testHappyPath(t *testing.T) {
 	if e := goTime(res.ExpirationTime); !e.After(now) {
 		t.Errorf("Got expiration time %v; expected time after %v", e, now)
 	}
+}
+
+func TestDroneQueenImpl_listCloudbots(t *testing.T) {
+	t.Parallel()
+
+	t.Run("listCloudbots", func(t *testing.T) {
+		t.Parallel()
+		ctx := gaetesting.TestingContextWithAppID("go-test")
+		mc := gomock.NewController(t)
+		msc := clients.NewMockSwarmingClient(mc)
+		msc.EXPECT().ListBots(gomock.Any(), gomock.Any()).Return(
+			&apipb.BotInfoListResponse{
+				Cursor: "",
+				Items: []*apipb.BotInfo{
+					{
+						Dimensions: []*apipb.StringListPair{
+							{
+								Key:   "dut_name",
+								Value: []string{"ion"},
+							},
+						},
+					},
+				},
+				Now:          nil,
+				DeathTimeout: 0,
+			},
+			nil)
+		ctx = context.WithValue(ctx, &clients.MockSwarmingClientKey, msc)
+		bots, _ := listCloudbots(ctx)
+		if len(bots) != 1 {
+			t.Errorf("Got %v; want %v", len(bots), 1)
+		}
+
+	})
 }
 
 // goTime converts a protobuf timestamp to a Go Time.
