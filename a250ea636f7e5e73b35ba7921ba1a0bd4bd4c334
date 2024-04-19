@@ -51,6 +51,24 @@
       "parentUuid": "2828355a_3ef196f8",
       "revId": "a250ea636f7e5e73b35ba7921ba1a0bd4bd4c334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1df20e8_de208e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-19T05:22:42Z",
+      "side": 1,
+      "message": "Wow, ok this is a new one for us.\n\nnetworkx (a universal wheel) requires python 3.10 or newer. This doesn\u0027t work in our current system because we download all universal wheels with --python-version\u003d38 and pip enforces the version constraint.\n\nLooking back at the release history on pypi.org, networkx 3.1 did support 3.8, so if that works for your usage this would be a workaround for the time being. But clearly we will need to figure out how to support universal wheels requiring newer python versions.",
+      "parentUuid": "ebb24a2f_47e7b607",
+      "revId": "a250ea636f7e5e73b35ba7921ba1a0bd4bd4c334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
