@@ -33,6 +33,24 @@
       "message": "this should be 2?\n```suggestion\n\t\t\tt.Errorf(\"Got %v; want %v\", len(bots), 2)\n```",
       "revId": "0cb768ded8efe1d1883f1fd4a5b3043b4069130a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a89d17_52ddf96f",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-04-19T19:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6c7239_78e4a3f2",
+      "revId": "0cb768ded8efe1d1883f1fd4a5b3043b4069130a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
