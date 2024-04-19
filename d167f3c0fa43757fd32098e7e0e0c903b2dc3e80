@@ -33,6 +33,24 @@
       "message": "is there reason to keep it as separate function insted just inline the call of single line?\n\ni think it is better to keep it in place when you need instead abstruct.",
       "revId": "d167f3c0fa43757fd32098e7e0e0c903b2dc3e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763d0e09_726178af",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-19T20:26:57Z",
+      "side": 1,
+      "message": "I think this function is worth the tradeoff for keeping the calling code simple.\n\nI think it would be confusing if we replaced the line below with an expanded definition.\n\n```\nreturn nil, utils.MaybeErrorf(ctx, errors.Annotate(err, \"calculate cost for single chromeos dut\").Err())\n```",
+      "parentUuid": "92fc60b1_46eb170b",
+      "revId": "d167f3c0fa43757fd32098e7e0e0c903b2dc3e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
