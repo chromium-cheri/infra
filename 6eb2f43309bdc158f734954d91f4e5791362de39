@@ -39,6 +39,30 @@
       },
       "revId": "6eb2f43309bdc158f734954d91f4e5791362de39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5947590_e01c8c91",
+        "filename": "go/src/infra/libs/fleet/device/schedulingunit/su_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-19T22:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5ce0a1_34a2169c",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "6eb2f43309bdc158f734954d91f4e5791362de39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
