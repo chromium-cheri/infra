@@ -42,6 +42,7 @@ import (
 	"infra/build/siso/auth/cred"
 	"infra/build/siso/build"
 	"infra/build/siso/build/buildconfig"
+	"infra/build/siso/build/depscache"
 	"infra/build/siso/build/ninjabuild"
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
@@ -102,7 +103,8 @@ type ninjaCmdRun struct {
 	outputLocalStrategy string
 
 	depsLogFile string
-	// depsLogBucket
+
+	depsCacheEnable bool
 
 	logDir             string
 	failureSummaryFile string
@@ -321,6 +323,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	if err != nil {
 		return stats, err
 	}
+	if c.cacheDir != "" {
+		err = os.MkdirAll(c.cacheDir, 0755)
+		if err != nil {
+			return stats, err
+		}
+	}
 	buildPath := build.NewPath(execRoot, c.dir)
 
 	buildID := uuid.New().String()
@@ -464,6 +472,29 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			return fname == ninjaLogFname
 		}
 	}
+
+	var depsCache *depscache.DepsCache
+	if c.cacheDir != "" {
+		if c.depsCacheEnable {
+			depsCache, err = depscache.New(ctx, filepath.Join(c.cacheDir, "deps"))
+			if err != nil {
+				clog.Warningf(ctx, "failed to initialize deps cache: %v", err)
+			} else {
+				defer func() {
+					err := depsCache.Close(ctx)
+					if err != nil {
+						clog.Warningf(ctx, "failed to close deps cache: %v", err)
+					}
+				}()
+			}
+			clog.Warningf(ctx, "deps cache enabled")
+		} else {
+			clog.Warningf(ctx, "deps cache disabled")
+		}
+	} else {
+		clog.Warningf(ctx, "no cache dir")
+	}
+
 	// TODO: pass reopt for reclient mode?
 	cogfs, err := cogutil.New(ctx, execRoot, c.reopt)
 	if err != nil && !errors.Is(err, errors.ErrUnsupported) {
@@ -550,6 +581,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		return stats, err
 	}
 	defer done(&err)
+	bopts.DepsCache = depsCache
 	spin.Start("loading/recompacting deps log")
 	err = eg.Wait()
 	spin.Stop(err)
@@ -702,6 +734,7 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.StringVar(&c.configFilename, "load", "@config//main.star", "config filename (@config// is --config_repo_dir)")
 	c.Flags.StringVar(&c.outputLocalStrategy, "output_local_strategy", "full", `strategy for output_local. "full": download all outputs. "greedy": downloads most outputs except intermediate objs. "minimum": downloads as few as possible`)
 	c.Flags.StringVar(&c.depsLogFile, "deps_log", ".siso_deps", "deps log filename (relative to -C)")
+	c.Flags.BoolVar(&c.depsCacheEnable, "deps_cache_enable", false, "deps cache enable")
 
 	c.Flags.StringVar(&c.logDir, "log_dir", ".", "log directory (relative to -C")
 	c.Flags.StringVar(&c.failureSummaryFile, "failure_summary", "", "filename for failure summary (relative to -log_dir)")
@@ -1366,12 +1399,13 @@ type dataSource struct {
 }
 
 func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential cred.Cred) (dataSource, error) {
+	cacheDir := c.cacheDir
 	if !c.localCacheEnable {
-		c.cacheDir = ""
+		cacheDir = ""
 	}
 	var ds dataSource
 	var err error
-	ds.cache, err = build.NewLocalCache(c.cacheDir)
+	ds.cache, err = build.NewLocalCache(cacheDir)
 	if err != nil {
 		clog.Warningf(ctx, "no local cache enabled: %v", err)
 	}

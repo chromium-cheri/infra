@@ -29,6 +29,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"infra/build/siso/build/depscache"
 	"infra/build/siso/build/metadata"
 	"infra/build/siso/execute"
 	"infra/build/siso/execute/localexec"
@@ -77,8 +78,11 @@ type Options struct {
 	ReproxyAddr string
 	ActionSalt  []byte
 
-	OutputLocal          OutputLocalFunc
-	Cache                *Cache
+	OutputLocal OutputLocalFunc
+
+	Cache     *Cache
+	DepsCache *depscache.DepsCache
+
 	FailureSummaryWriter io.Writer
 	FailedCommandsWriter io.Writer
 	OutputLogWriter      io.Writer
@@ -177,6 +181,8 @@ type Builder struct {
 
 	cacheSema *semaphore.Semaphore
 	cache     *Cache
+
+	depsCache *depscache.DepsCache
 
 	explainWriter        io.Writer
 	failureSummaryWriter io.Writer
@@ -298,6 +304,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		outputLocal:          opts.OutputLocal,
 		cacheSema:            semaphore.New("cache", opts.Limits.Cache),
 		cache:                opts.Cache,
+		depsCache:            opts.DepsCache,
 		failureSummaryWriter: opts.FailureSummaryWriter,
 		failedCommandsWriter: opts.FailedCommandsWriter,
 		outputLogWriter:      opts.OutputLogWriter,

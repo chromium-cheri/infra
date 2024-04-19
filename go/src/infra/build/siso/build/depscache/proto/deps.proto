@@ -1,0 +1,13 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package siso.build.depscache;
+
+option go_package = "infra/build/siso/build/depscache/proto";
+
+message Deps {
+  repeated string inputs = 1;
+};
