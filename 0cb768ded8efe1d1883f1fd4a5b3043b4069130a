@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba78fcad_7eab4e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-04-19T18:38:51Z",
+      "side": 1,
+      "message": "nit: same, we should fix the linter.",
+      "revId": "0cb768ded8efe1d1883f1fd4a5b3043b4069130a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6c7239_78e4a3f2",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-04-19T18:38:51Z",
+      "side": 1,
+      "message": "this should be 2?\n```suggestion\n\t\t\tt.Errorf(\"Got %v; want %v\", len(bots), 2)\n```",
+      "revId": "0cb768ded8efe1d1883f1fd4a5b3043b4069130a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
