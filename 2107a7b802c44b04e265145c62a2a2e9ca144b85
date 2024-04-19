@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d873d799_f3a6035c",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-19T19:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79f8154_4fd003f5",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 11
+      },
+      "revId": "2107a7b802c44b04e265145c62a2a2e9ca144b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc1f1e49_fb7b1b08",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-19T17:48:46Z",
       "side": 1,
       "message": "DutModel inside each type is same, so we can just have the same code to get board/model for each type instead of returning \"nonChromeOS\"",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 21
+      },
+      "revId": "2107a7b802c44b04e265145c62a2a2e9ca144b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1019012c_6e2372eb",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-19T19:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1f1e49_fb7b1b08",
       "range": {
         "startLine": 230,
         "startChar": 0,
