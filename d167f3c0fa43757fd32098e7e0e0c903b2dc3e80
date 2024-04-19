@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f379525_102e36b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-19T18:06:44Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "d167f3c0fa43757fd32098e7e0e0c903b2dc3e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fc60b1_46eb170b",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-19T18:06:44Z",
+      "side": 1,
+      "message": "is there reason to keep it as separate function insted just inline the call of single line?\n\ni think it is better to keep it in place when you need instead abstruct.",
+      "revId": "d167f3c0fa43757fd32098e7e0e0c903b2dc3e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
