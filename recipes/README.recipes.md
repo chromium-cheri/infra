@@ -2050,4 +2050,4 @@ This recipe executes offline_winpe_customization.
 [recipe_engine/recipe_modules/time]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/a11c8e67d6e51b4bcd313a845afce58bfbd8d83b/README.recipes.md#recipe_modules-time
 [recipe_engine/recipe_modules/tricium]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/a11c8e67d6e51b4bcd313a845afce58bfbd8d83b/README.recipes.md#recipe_modules-tricium
 [recipe_engine/recipe_modules/url]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/a11c8e67d6e51b4bcd313a845afce58bfbd8d83b/README.recipes.md#recipe_modules-url
-[recipe_engine/wkt/RecipeApi]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/a11c8e67d6e51b4bcd313a845afce58bfbd8d83b/recipe_engine/recipe_api.py#471
+[recipe_engine/wkt/RecipeApi]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/a11c8e67d6e51b4bcd313a845afce58bfbd8d83b/recipe_engine/recipe_api.py#433
