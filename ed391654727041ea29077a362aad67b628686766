@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56ccc28_7316e8bb",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-19T23:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb89e03_cb3c2e9b",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee672f53_eb8cba36",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-03-29T00:40:12Z",
       "side": 1,
       "message": "Consider using existing utils in [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/utils/output.go#132) and wrap it into func like `GetAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb.MachineLSE, error)`? So we can save a lot of indentation to have better readability:\n\n```\nres, err :\u003d GetAllMachineLSEs()\nif err !\u003d nil {\n    return err\n}\nfor lse :\u003d res {\n   do things..\n}\n```",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc05715_d85e1633",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-19T23:31:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ee672f53_eb8cba36",
       "revId": "ed391654727041ea29077a362aad67b628686766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b038f8_fdca6ee0",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-19T23:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e45f81_10327703",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c3607ad_47d89d88",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-03-29T08:13:50Z",
       "side": 1,
       "message": "Why?",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d24ad6b_7b0c6a92",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-19T23:31:18Z",
+      "side": 1,
+      "message": "Once in a while, there are DUTs that fail to update during processing. Network issue is an example. I have not dug into the types of issues yet.",
+      "parentUuid": "9c3607ad_47d89d88",
       "revId": "ed391654727041ea29077a362aad67b628686766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +200,24 @@
       "writtenOn": "2024-03-29T00:40:12Z",
       "side": 1,
       "message": "Consider split https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go#160 into a standalone util and reuse it?",
+      "revId": "ed391654727041ea29077a362aad67b628686766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe53f477_f8b02ff3",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-19T23:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47ed78b_a63a54a5",
       "revId": "ed391654727041ea29077a362aad67b628686766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
