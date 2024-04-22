@@ -556,3 +556,46 @@ func TestListHwidData(t *testing.T) {
 		})
 	})
 }
+
+func TestParseHwidComponent(t *testing.T) {
+	t.Parallel()
+
+	t.Run("parse correct hwid component", func(t *testing.T) {
+		res := parseHwidComponent("stylus/stylus_1234", "stylus")
+		if res != "stylus_1234" {
+			t.Errorf("parseHwidComponent returned wrong response: want stylus_1234, got %s\n", res)
+		}
+	})
+}
+
+func TestSetHwidDataWithDutLabels(t *testing.T) {
+	t.Parallel()
+
+	t.Run("set correct hwid data", func(t *testing.T) {
+		hwidData := mockHwidData()
+		hwidData.GetDutLabel().Labels = []*ufspb.DutLabel_Label{
+			{
+				Name:  "hwid_component",
+				Value: "stylus/stylus_1234",
+			},
+			{
+				Name:  "hwid_component",
+				Value: "touchpad/touchpad_1234",
+			},
+			{
+				Name:  "hwid_component",
+				Value: "touchscreen/touchscreen_1234",
+			},
+		}
+		res := SetHwidDataWithDutLabels(hwidData)
+		if res.GetStylus() != "stylus_1234" {
+			t.Errorf("SetHwidDataWithDutLabels set wrong component for stylus: want stylus_1234, got %s\n", res)
+		}
+		if res.GetTouchpad() != "touchpad_1234" {
+			t.Errorf("SetHwidDataWithDutLabels set wrong component for touchpad: want touchpad_1234, got %s\n", res)
+		}
+		if res.GetTouchscreen() != "touchscreen_1234" {
+			t.Errorf("SetHwidDataWithDutLabels set wrong component for touchscreen: want touchscreen_1234, got %s\n", res)
+		}
+	})
+}

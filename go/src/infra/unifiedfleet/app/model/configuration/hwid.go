@@ -171,9 +171,26 @@ func SetHwidDataWithDutLabels(hwidData *ufspb.HwidData) *ufspb.HwidData {
 			hwidData.Sku = l.GetValue()
 		case "variant":
 			hwidData.Variant = l.GetValue()
+		case "hwid_component":
+			if hwidData.Stylus == "" {
+				hwidData.Stylus = parseHwidComponent(l.GetValue(), "stylus")
+			}
+			if hwidData.Touchpad == "" {
+				hwidData.Touchpad = parseHwidComponent(l.GetValue(), "touchpad")
+			}
+			if hwidData.Touchscreen == "" {
+				hwidData.Touchscreen = parseHwidComponent(l.GetValue(), "touchscreen")
+			}
 		}
 	}
 	return hwidData
+}
+
+func parseHwidComponent(component, prefix string) string {
+	if strings.HasPrefix(component, prefix) {
+		return component[len(prefix)+1:]
+	}
+	return ""
 }
 
 // ParseHwidDataIntoMfgCfg takes HWID data from the HWID server and conforms it
