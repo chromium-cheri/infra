@@ -39,6 +39,30 @@
       },
       "revId": "1454dc5498e403f9b7762c28595d12109d3cb687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f2c183_772e4eb1",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-22T22:43:45Z",
+      "side": 1,
+      "message": "It is not. I\u0027m going to change this to only supply an error code of `NotFound` when we get a `NoSuchEntity` error.",
+      "parentUuid": "c7a3f809_184b06eb",
+      "range": {
+        "startLine": 160,
+        "startChar": 45,
+        "endLine": 160,
+        "endChar": 59
+      },
+      "revId": "1454dc5498e403f9b7762c28595d12109d3cb687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
