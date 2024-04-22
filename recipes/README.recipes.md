@@ -1436,8 +1436,8 @@ Returns ZipPackage object that can be used to compress a set of files.
 
 Usage:
   pkg = api.zip.make_package(root, output)
-  pkg.add_file(root.join('file'))
-  pkg.add_directory(root.join('directory'))
+  pkg.add_file(root / 'file')
+  pkg.add_directory(root / 'directory')
   yield pkg.zip('zipping step')
 
 Args:
@@ -1470,8 +1470,8 @@ Returns ZipPackage object that can be used to update an existing package.
 
 Usage:
   pkg = api.zip.update_package(root, output)
-  pkg.add_file(root.join('file'))
-  pkg.add_directory(root.join('directory'))
+  pkg.add_file(root / 'file')
+  pkg.add_directory(root / 'directory')
   yield pkg.zip('updating zip step')
 
 Args:
