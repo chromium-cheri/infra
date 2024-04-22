@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbd83ff_072bc683",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-22T04:02:44Z",
+      "side": 1,
+      "message": "I think we should document this somewhere explicitly. \nCan you add TODO with http://b/336185923?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a5c82d9_8ffdfa0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO(b/336185923): document this.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfddc55b38993d048c07d503371014c5c05c1ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
