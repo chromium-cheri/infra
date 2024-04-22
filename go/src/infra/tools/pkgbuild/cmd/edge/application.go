@@ -277,6 +277,9 @@ func (b *PackageBuilder) Load(ctx context.Context, name string) error {
 // download the prebuilt package using PreExecuteHook.
 // - Otherwise, we will build the package locally.
 func (b *PackageBuilder) BuildAll(ctx context.Context, skipUploaded bool) ([]actions.Package, error) {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
 	// TODO(fancl): we should use a real temp directory.
 	if err := filesystem.RemoveAll(b.BuildTempDir); err != nil {
 		return nil, err
