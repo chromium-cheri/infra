@@ -42,6 +42,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e86561_e8af34ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-22T23:42:15Z",
+      "side": 1,
+      "message": "Yeah it\u0027s the same public bucket where we have our other btpeer/router files.",
+      "parentUuid": "395efb0b_0439c93c",
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70bc89c9_8426f70e",
@@ -55,6 +73,30 @@
       "writtenOn": "2024-04-22T21:41:33Z",
       "side": 1,
       "message": "please receive timouts as params of exec for flexibility of exec",
+      "range": {
+        "startLine": 279,
+        "startChar": 27,
+        "endLine": 279,
+        "endChar": 40
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc020ed_e7fb06e0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-22T23:42:15Z",
+      "side": 1,
+      "message": "These execs will eventually move to repair steps and image sizes will vary over time but these timeouts should be sufficient for all images we create. Why parameterize it?",
+      "parentUuid": "70bc89c9_8426f70e",
       "range": {
         "startLine": 279,
         "startChar": 27,
