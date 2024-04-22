@@ -16,6 +16,24 @@
       "message": "what\u0027s the reason for the copyright file?",
       "revId": "9be23aaab28596715fca59518a8d4399b1678909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0001e313_fb9ac76e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-04-22T16:06:27Z",
+      "side": 1,
+      "message": "It is used to auto generate copyright headers for mock files. `-copyright_file\u003dcopyright`",
+      "parentUuid": "fdd4923d_2667c01d",
+      "revId": "9be23aaab28596715fca59518a8d4399b1678909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
