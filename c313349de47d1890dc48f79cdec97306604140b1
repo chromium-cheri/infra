@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc09328d_64a2c174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-22T21:08:33Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "c313349de47d1890dc48f79cdec97306604140b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d027a4f1_5f2abf92",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-22T21:08:33Z",
+      "side": 1,
+      "message": "(minor) The comment on line 141 says \"go1.X.Y\", and Go 1.21 being the minimum version we support now, there\u0027s never going to be a \"go1.X\" version, so shouldn\u0027t this be:\n\n```suggestion\nvar versionRegexp \u003d regexp.MustCompile(`^go1([.]\\d+){2}$`)\n```\n\n(Sorry for another comment here; I didn\u0027t catch this in my first pass.)",
+      "revId": "c313349de47d1890dc48f79cdec97306604140b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
