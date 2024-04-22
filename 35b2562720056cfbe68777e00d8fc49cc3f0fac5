@@ -93,6 +93,30 @@
       },
       "revId": "35b2562720056cfbe68777e00d8fc49cc3f0fac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc2c1fc_af1d340d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-22T06:53:39Z",
+      "side": 1,
+      "message": "What happens if any child process is still running? \n\nhttps://man7.org/linux/man-pages/man2/flock.2.html\n\n\u003e      Locks created by flock() are associated with an open file\n       description (see open(2)).  This means that duplicate file\n       descriptors (created by, for example, fork(2) or dup(2)) refer to\n       the same lock, and this lock may be modified or released using\n       any of these file descriptors.  Furthermore, the lock is released\n       either by an explicit LOCK_UN operation on any of these duplicate\n       file descriptors, or when all such file descriptors have been\n       closed.",
+      "parentUuid": "3b9c23df_272175a3",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 0
+      },
+      "revId": "35b2562720056cfbe68777e00d8fc49cc3f0fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
