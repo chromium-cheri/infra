@@ -141,6 +141,30 @@
       },
       "revId": "35b2562720056cfbe68777e00d8fc49cc3f0fac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4b2bf9_d7537fe3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-22T07:05:05Z",
+      "side": 1,
+      "message": "\u003e I think go runtime won\u0027t leak file descriptor to child processes.\n\nThanks. that sounds fine.",
+      "parentUuid": "15868415_5bd71368",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 0
+      },
+      "revId": "35b2562720056cfbe68777e00d8fc49cc3f0fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
