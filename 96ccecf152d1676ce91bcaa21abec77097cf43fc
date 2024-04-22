@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec175b39_85a77cf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-22T19:07:00Z",
+      "side": 1,
+      "message": "It seems over time various places have started to depend on the string (or prefix) \"devel\" being present in development (non-released) versions of Go. For example, see https://cs.opensource.google/search?q\u003d%22%5C%22devel%5C%22%22\u0026sq\u003d\u0026ss\u003dgo.\n\nWe can\u0027t both keep \"devel\" as a prefix and also make this change, but it is straightforward to keep \"devel\" as a substring by putting it into the \"suffix\" part of \"go1.x.y-suffix\". For use cases where it\u0027s important and they check for an exact prefix, they can be updated to check for it as a substring instead.\n\nWhat do you think about making it something like:\n\n\u003e we append `-devel_\u003ccommit\u003e` or `-devel_\u003cchange\u003e_\u003cpatchset\u003e` to the version.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e469350a_32a4a0b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-22T19:07:00Z",
+      "side": 1,
+      "message": "This generally looks good, thanks. Long term it might be good to eventually have a pattern that works for all commits and branches, and is consistent, but that can wait.\n\nSee an inline comment about possibly preserving \"devel\" as a substring.",
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53feb074_efa4bc28",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-22T19:07:00Z",
+      "side": 1,
+      "message": "It might be slightly more readable to handle inputs.VersionFile !\u003d \"\" as a special case, separately from the rest which needs to read the VERSION file and check if newVersion !\u003d version. Something like:\n\n```\nif inputs.VersionFile !\u003d \"\" {\n    // Write the exact specified VERSION file content.\n    return writeFile(ctx, versionPath, inputs.VersionFile)\n}\n```",
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7910feab_e4a809d4",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-22T19:07:00Z",
+      "side": 1,
+      "message": "(nit) Since you made the second \u0027.\u0027 match that and not any character, maybe do it for all?\n\n```suggestion\nvar versionRegexp \u003d regexp.MustCompile(`^go1[.]\\d+([.]\\d+)?$`)\n```",
+      "range": {
+        "startLine": 168,
+        "startChar": 44,
+        "endLine": 168,
+        "endChar": 45
+      },
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
