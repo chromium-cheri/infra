@@ -39,4 +39,7 @@ message HwidData {
   string variant = 2;
   string hwid = 3;
   DutLabel dut_label = 4;
+  string stylus = 5;
+  string touchpad = 6;
+  string touchscreen = 7;
 }

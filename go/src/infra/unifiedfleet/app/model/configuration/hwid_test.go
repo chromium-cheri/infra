@@ -556,3 +556,14 @@ func TestListHwidData(t *testing.T) {
 		})
 	})
 }
+
+func TestParseHwidComponent(t *testing.T) {
+	t.Parallel()
+
+	t.Run("parse correct hwid component", func(t *testing.T) {
+		res := parseHwidComponent("stylus/stylus_3864_12315", "stylus")
+		if res != "stylus_3864_12315" {
+			t.Errorf("parseHwidComponent returned wrong response: want stylus_3864_12315, got %s\n", res)
+		}
+	})
+}
