@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6da5fbd3_2418c275",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-22T20:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec175b39_85a77cf8",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e469350a_32a4a0b9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2024-04-22T19:07:00Z",
       "side": 1,
       "message": "It might be slightly more readable to handle inputs.VersionFile !\u003d \"\" as a special case, separately from the rest which needs to read the VERSION file and check if newVersion !\u003d version. Something like:\n\n```\nif inputs.VersionFile !\u003d \"\" {\n    // Write the exact specified VERSION file content.\n    return writeFile(ctx, versionPath, inputs.VersionFile)\n}\n```",
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa32417_9abc3fb6",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-22T20:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53feb074_efa4bc28",
       "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +137,30 @@
       "side": 1,
       "message": "(Alternatively with less repetition `^go1([.]\\d+){1,2}$` if you find that more readable.)",
       "parentUuid": "7910feab_e4a809d4",
+      "range": {
+        "startLine": 168,
+        "startChar": 44,
+        "endLine": 168,
+        "endChar": 45
+      },
+      "revId": "96ccecf152d1676ce91bcaa21abec77097cf43fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde8b656_c7bc7645",
+        "filename": "go/src/infra/experimental/golangbuild/buildmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-04-22T20:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19bfef39_ee486336",
       "range": {
         "startLine": 168,
         "startChar": 44,
