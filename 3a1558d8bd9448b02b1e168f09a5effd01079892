@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5d694a_11aeb077",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-04-22T08:32:03Z",
+      "side": 1,
+      "message": "I think it is better to support extensions like\nhttps://source.chromium.org/chromium/chromium/src/+/main:.clang-format;l\u003d48;drc\u003dd0bcf212a46a6728f57b31057cb8219d7140964e",
+      "range": {
+        "startLine": 287,
+        "startChar": 12,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "3a1558d8bd9448b02b1e168f09a5effd01079892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
