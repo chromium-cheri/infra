@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f069cd76_05b19256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-22T22:43:12Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "d5451fa1e311f99d22abdfd4a39b7142501a6d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d88c78_b74fbd72",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-22T22:43:12Z",
+      "side": 1,
+      "message": "nit: Is this for length of a delimiter between prefix and actual value? if so probably make it a const so it\u0027s easier to understand it.",
+      "range": {
+        "startLine": 191,
+        "startChar": 31,
+        "endLine": 191,
+        "endChar": 32
+      },
+      "revId": "d5451fa1e311f99d22abdfd4a39b7142501a6d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
