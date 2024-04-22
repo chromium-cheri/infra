@@ -117,6 +117,30 @@
       },
       "revId": "35b2562720056cfbe68777e00d8fc49cc3f0fac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15868415_5bd71368",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-22T07:03:28Z",
+      "side": 1,
+      "message": "siso ninja fails like\n```\n 0.00s Error: .siso_lock is locked by pid\u003d628206: resource temporarily unavailable\n```\n\nwhat child processes here?\nI think go runtime won\u0027t leak file descriptor to child processes.",
+      "parentUuid": "dfc2c1fc_af1d340d",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 0
+      },
+      "revId": "35b2562720056cfbe68777e00d8fc49cc3f0fac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
