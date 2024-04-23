@@ -156,6 +156,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85b6b4ed_05d10a2f",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-23T23:07:19Z",
+      "side": 1,
+      "message": "I see. So, to use this (e.g. for calculating the cost for a CL) will we need to sum up `dedicated_cost`, `shared_cost` and `cloud_cost` and consider that as the total hourly cost for this host?",
+      "parentUuid": "a3936b83_a19eb3cb",
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d7b4f8_94704992",
         "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
         "patchSetId": 1
