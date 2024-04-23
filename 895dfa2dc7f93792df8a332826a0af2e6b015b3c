@@ -16,6 +16,24 @@
       "message": "http://b/335792430 doesn\u0027t explain expected behavior. Is this really requested fix?",
       "revId": "895dfa2dc7f93792df8a332826a0af2e6b015b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219bc1ab_b802a339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T07:51:56Z",
+      "side": 1,
+      "message": "expected behavior is `want to analyze any .cc file which has a direct #include \"foo.h\"`\n\nThis fixes the majority cases, I think.",
+      "parentUuid": "1732555b_a72c5c05",
+      "revId": "895dfa2dc7f93792df8a332826a0af2e6b015b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
