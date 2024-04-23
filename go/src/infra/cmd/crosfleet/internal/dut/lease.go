@@ -12,12 +12,13 @@ import (
 	"time"
 
 	"infra/cmd/crosfleet/internal/buildbucket"
-	"infra/cmd/crosfleet/internal/common"
+	crosfleetcommon "infra/cmd/crosfleet/internal/common"
 	"infra/cmd/crosfleet/internal/flagx"
 	crosfleetpb "infra/cmd/crosfleet/internal/proto"
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmd/crosfleet/internal/ufs"
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/cmd/common_lib/common"
 	"infra/libs/skylab/common/heuristics"
 
 	"github.com/maruel/subcommands"
@@ -36,6 +37,7 @@ const (
 	// Default DUT pool available for leasing from.
 	defaultLeasesPool        = "DUT_POOL_QUOTA"
 	maxLeaseReasonCharacters = 30
+	poolLabelName            = "label-pool"
 )
 
 var lease = &subcommands.Command{
@@ -65,13 +67,13 @@ type leaseRun struct {
 	subcommands.CommandRunBase
 	leaseFlags
 	authFlags authcli.Flags
-	envFlags  common.EnvFlags
-	printer   common.CLIPrinter
+	envFlags  crosfleetcommon.EnvFlags
+	printer   crosfleetcommon.CLIPrinter
 }
 
 func (c *leaseRun) Run(a subcommands.Application, _ []string, env subcommands.Env) int {
 	if err := c.innerRun(a, env); err != nil {
-		common.PrintCmdError(a, err)
+		crosfleetcommon.PrintCmdError(a, err)
 		return 1
 	}
 	return 0
@@ -103,39 +105,57 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 		"lease_length_minutes": c.durationMins,
 	}
 
-	leasesBBClient, err := buildbucket.NewClient(ctx, c.envFlags.Env().DUTLeaserBuilder, c.envFlags.Env().BuildbucketService, c.authFlags)
+	useScheduke, err := shouldUseScheduke(c.freeformDims)
 	if err != nil {
 		return err
 	}
+
 	var leaseInfo crosfleetpb.LeaseInfo
-	leaseInfo.Build, err = leasesBBClient.ScheduleBuild(ctx, buildProps, botDims, buildTags, dutLeaserBuildPriority)
-	if err != nil {
-		return err
-	}
-	c.printer.WriteTextStderr("Requesting %d minute lease at %s", c.durationMins, leasesBBClient.BuildURL(leaseInfo.Build.Id))
-	if !c.exitEarly {
-		c.printer.WriteTextStderr("Waiting to confirm DUT %s request validation and print leased DUT details...\n(To skip this step, pass the -exit-early flag on future DUT %s commands)", leaseCmdName, leaseCmdName)
+	var host string
+	if useScheduke {
+		c.printer.WriteTextStderr("Requesting %d minute lease from Scheduke")
+		c.printer.WriteTextStderr("Waiting to confirm DUT %s request validation and print leased DUT details...", leaseCmdName, leaseCmdName)
+		listDims := map[string][]string{}
+		for key, val := range botDims {
+			listDims[key] = []string{val}
+		}
+		host, err = common.LeaseDUT(ctx, &c.authFlags, listDims, c.durationMins)
+		if err != nil {
+			return err
+		}
+	} else {
+		leasesBBClient, err := buildbucket.NewClient(ctx, c.envFlags.Env().DUTLeaserBuilder, c.envFlags.Env().BuildbucketService, c.authFlags)
+		if err != nil {
+			return err
+		}
+		leaseInfo.Build, err = leasesBBClient.ScheduleBuild(ctx, buildProps, botDims, buildTags, dutLeaserBuildPriority)
+		if err != nil {
+			return err
+		}
+		c.printer.WriteTextStderr("Requesting %d minute lease at %s", c.durationMins, leasesBBClient.BuildURL(leaseInfo.Build.Id))
+
+		c.printer.WriteTextStderr("Waiting to confirm DUT %s request validation and print leased DUT details...", leaseCmdName, leaseCmdName)
 		leaseInfo.Build, err = leasesBBClient.WaitForBuildStepStart(ctx, leaseInfo.Build.Id, c.leaseStartStepName())
 		if err != nil {
 			return err
 		}
-		host := buildbucket.FindDimValInFinalDims("dut_name", leaseInfo.Build)
-		endTime := time.Now().Add(time.Duration(c.durationMins) * time.Minute).Format(time.RFC822)
-		c.printer.WriteTextStdout("Leased %s until %s\n", host, endTime)
+		host = buildbucket.FindDimValInFinalDims("dut_name", leaseInfo.Build)
+	}
+	endTime := time.Now().Add(time.Duration(c.durationMins) * time.Minute).Format(time.RFC822)
+	c.printer.WriteTextStdout("Leased %s until %s\n", host, endTime)
 
-		// Swallow all errors from here on, since the DUT is already leased.
-		allInfoFound := false
-		ufsClient, err := ufs.NewUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
-		if err == nil {
-			leaseInfo.DUT, allInfoFound, err = getDutInfo(ctx, ufsClient, host)
-		}
-		c.printer.WriteTextStderr("%s\n", dutInfoAsBashVariables(leaseInfo.DUT))
-		if !allInfoFound {
-			c.printer.WriteTextStderr("Couldn't fetch complete DUT info for %s, possibly due to transient UFS RPC errors;\nrun `crosfleet dut %s %s` to try again", host, infoCmdName, host)
-		}
-		if err != nil {
-			c.printer.WriteTextStderr("RPC error: %s", err.Error())
-		}
+	// Swallow all errors from here on, since the DUT is already leased.
+	allInfoFound := false
+	ufsClient, err := ufs.NewUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
+	if err == nil {
+		leaseInfo.DUT, allInfoFound, err = getDutInfo(ctx, ufsClient, host)
+	}
+	c.printer.WriteTextStderr("%s\n", dutInfoAsBashVariables(leaseInfo.DUT))
+	if !allInfoFound {
+		c.printer.WriteTextStderr("Couldn't fetch complete DUT info for %s, possibly due to transient UFS RPC errors;\nrun `crosfleet dut %s %s` to try again", host, infoCmdName, host)
+	}
+	if err != nil {
+		c.printer.WriteTextStderr("RPC error: %s", err.Error())
 	}
 	c.printer.WriteJSONStdout(&leaseInfo)
 	c.printer.WriteTextStdout("Visit http://go/chromeos-lab-duts-ssh for up-to-date docs on SSHing to a leased DUT")
@@ -182,7 +202,7 @@ func botDimsAndBuildTags(ctx context.Context, swarmingBotsClient swarmingapi.Bot
 		}
 	}
 	// Add these metadata tags last to avoid being overwritten by freeform dims.
-	tags[common.CrosfleetToolTag] = leaseCmdName
+	tags[crosfleetcommon.CrosfleetToolTag] = leaseCmdName
 	tags["lease-reason"] = leaseFlags.reason
 	tags["qs_account"] = "leases"
 	return
@@ -247,4 +267,23 @@ func (c *leaseRun) leaseStartStepName() string {
 	hours := c.durationMins / 60
 	mins := c.durationMins % 60
 	return fmt.Sprintf("lease DUT for %d hr %d min", hours, mins)
+}
+
+// shouldUseScheduke returns a bool indicating whether a lease request with the
+// given dimensions should use Scheduke.
+func shouldUseScheduke(dims map[string]string) (bool, error) {
+	pool, ok := dims[poolLabelName]
+	if !ok {
+		pool = defaultLeasesPool
+	}
+	schedukePools, err := schedukePools()
+	if err != nil {
+		return false, err
+	}
+	for _, schedukePool := range schedukePools {
+		if pool == schedukePool {
+			return true, nil
+		}
+	}
+	return false, nil
 }
