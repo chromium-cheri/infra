@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c315bc94_f2ffc97e",
+        "filename": "3pp/android_toolchain/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-23T01:11:49Z",
+      "side": 1,
+      "message": "This is just a prefix, the package name is already appended to it so you should not duplicate it here.\n\nI\u0027d suggest \"tools\" for this package.",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d147f642_a8dd32f2",
+        "filename": "3pp/android_toolchain/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-23T01:11:49Z",
+      "side": 1,
+      "message": "Similar here.",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c41dd1_5154b1a5",
+        "filename": "3pp/android_toolchain_canary/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-23T01:11:49Z",
+      "side": 1,
+      "message": "For canary, you could consider adopting a similar approach to what we do in https://source.chromium.org/chromium/infra/infra/+/main:3pp/cpython38/3pp.pb : \n\n* set pkg_name_override in \"upload\" to make it share the android_toolchain package name\n* set disable_latest_ref in create.package to disable updating the `latest` ref to point to the canary version\n\nThat way everything will be consolidated under a single package name.\n\nThoughts?",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6baab11_37417176",
+        "filename": "3pp/android_toolchain_canary/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-23T01:11:49Z",
+      "side": 1,
+      "message": "The more standard way to do this would be to have \"11746098\" (I think?) as the hardcoded version, then increment patch_version in 3pp.pb if you need to change install.sh to force a rebuild.",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
