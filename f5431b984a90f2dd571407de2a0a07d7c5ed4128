@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c328a2da_29c546c5",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-23T05:36:36Z",
+      "side": 1,
+      "message": "@cdelagarza@google.com Chris, I found out that you made changes related to DUT topology in this file before. This CL is mainly for refactoring without touching the population logic.\n\nCan you please review the code (especially for `populatePrimaryExecutionInfo` and `populateSecondaryExecutionInfo` functions) in case there is anything missing? Feel free to provide a build id if you would like me to verify by LED.",
+      "revId": "f5431b984a90f2dd571407de2a0a07d7c5ed4128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
