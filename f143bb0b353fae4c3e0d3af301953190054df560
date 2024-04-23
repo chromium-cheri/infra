@@ -16,6 +16,52 @@
       "message": "led tests:\n----------\n\nNew proto flow:\n---------------\n1. 3D - https://chromeos-swarming.appspot.com/task?id\u003d6925fb46dce1b010\n2. Non-3D - https://chromeos-swarming.appspot.com/task?id\u003d6925a65f3f62a110\n3. Non-3D Multi dut 1 (fake scheduling) - https://chromeos-swarming.appspot.com/task?id\u003d6925a5f87f83eb10\n4. Non-3D Multi dut 1 (real scheduling) - https://chromeos-swarming.appspot.com/task?id\u003d6921e67d7fdf8110\n5. Non-3d Multi dut 2 (real scheduling) - https://chromeos-swarming.appspot.com/task?id\u003d6921e6fe84e74910 \n\nOld proto flow:\n---------------\n1. 3D - https://chromeos-swarming.appspot.com/task?id\u003d6925e318922e1610\n2. Non-3D - https://chromeos-swarming.appspot.com/task?id\u003d6925dd1a03016310",
       "revId": "f143bb0b353fae4c3e0d3af301953190054df560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4b7abb_8a0db590",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-23T22:55:31Z",
+      "side": 1,
+      "message": "fyi @cdelagarza@google.com",
+      "range": {
+        "startLine": 498,
+        "startChar": 9,
+        "endLine": 498,
+        "endChar": 19
+      },
+      "revId": "f143bb0b353fae4c3e0d3af301953190054df560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ea3398_b9bd0c25",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-23T22:55:31Z",
+      "side": 1,
+      "message": "we should add retry to analytics (in a follow up cl) @dbeckett@chromium.org",
+      "range": {
+        "startLine": 462,
+        "startChar": 19,
+        "endLine": 462,
+        "endChar": 27
+      },
+      "revId": "f143bb0b353fae4c3e0d3af301953190054df560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
