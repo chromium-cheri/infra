@@ -377,6 +377,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 						pbutil.StringPair("board", "hatch"),
 						pbutil.StringPair("branch", "main"),
 						pbutil.StringPair("bug_component", "b:1234"),
+						pbutil.StringPair("bug_id", "1234"),
 						pbutil.StringPair("build", "R106-15048.0.0"),
 						pbutil.StringPair("buildbucket_builder", "test_runner-dev"),
 						pbutil.StringPair("carrier", "CARRIER_ESIM"),
