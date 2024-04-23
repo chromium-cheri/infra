@@ -14135,48 +14135,24 @@
                   "run_control": "RUN_ONCE"
                 },
                 {
-                  "name": "Power OFF DUT by servo",
-                  "exec_name": "servo_set",
+                  "name": "Power-off the DUT using AMT",
+                  "exec_name": "cros_flex_amt_power_off",
                   "docs": [
-                    "Turn DUT OFF by servo and do not wait."
+                    "Power the DUT off using Intel AMT (vPro)."
                   ],
-                  "dependencies": [
+                  "conditions": [
                     {
-                      "name": "Is servod running",
-                      "exec_name": "sample_pass",
+                      "name": "Is Flex device",
+                      "exec_name": "dut_check_board",
                       "docs": [
-                        "Verify that servo host specified in setup and servod is running."
+                        "Check that DUT is a Flex board"
                       ],
-                      "dependencies": [
-                        {
-                          "name": "Setup has servo info",
-                          "exec_name": "dut_servo_host_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        },
-                        {
-                          "name": "Verify servod is responsive",
-                          "exec_name": "servod_echo",
-                          "conditions": [
-                            {
-                              "name": "Setup has servo info",
-                              "exec_name": "dut_servo_host_present",
-                              "run_control": "RERUN_AFTER_RECOVERY"
-                            }
-                          ],
-                          "exec_args": [
-                            "ssh_check:false"
-                          ],
-                          "timeout": "10s",
-                          "run_control": "ALWAYS_RUN"
-                        }
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
                       ],
-                      "run_control": "ALWAYS_RUN"
+                      "run_control": "RERUN_AFTER_RECOVERY"
                     }
-                  ],
-                  "exec_args": [
-                    "command:power_state",
-                    "string_value:off",
-                    "timeout:30"
                   ],
                   "run_control": "ALWAYS_RUN"
                 },
@@ -14237,47 +14213,24 @@
                   "run_control": "ALWAYS_RUN"
                 },
                 {
-                  "name": "Power ON DUT by servo",
-                  "exec_name": "servo_set",
+                  "name": "Power-on the DUT using AMT",
+                  "exec_name": "cros_flex_amt_power_on",
                   "docs": [
-                    "Turn DUT ON by servo and do not wait."
+                    "Power the DUT on using Intel AMT (vPro)."
                   ],
-                  "dependencies": [
+                  "conditions": [
                     {
-                      "name": "Is servod running",
-                      "exec_name": "sample_pass",
+                      "name": "Is Flex device",
+                      "exec_name": "dut_check_board",
                       "docs": [
-                        "Verify that servo host specified in setup and servod is running."
+                        "Check that DUT is a Flex board"
                       ],
-                      "dependencies": [
-                        {
-                          "name": "Setup has servo info",
-                          "exec_name": "dut_servo_host_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        },
-                        {
-                          "name": "Verify servod is responsive",
-                          "exec_name": "servod_echo",
-                          "conditions": [
-                            {
-                              "name": "Setup has servo info",
-                              "exec_name": "dut_servo_host_present",
-                              "run_control": "RERUN_AFTER_RECOVERY"
-                            }
-                          ],
-                          "exec_args": [
-                            "ssh_check:false"
-                          ],
-                          "timeout": "10s",
-                          "run_control": "ALWAYS_RUN"
-                        }
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
                       ],
-                      "run_control": "ALWAYS_RUN"
+                      "run_control": "RERUN_AFTER_RECOVERY"
                     }
-                  ],
-                  "exec_args": [
-                    "command:power_state",
-                    "string_value:on"
                   ],
                   "run_control": "ALWAYS_RUN"
                 },
@@ -14382,48 +14335,24 @@
                   "run_control": "ALWAYS_RUN"
                 },
                 {
-                  "name": "Power OFF DUT by servo",
-                  "exec_name": "servo_set",
+                  "name": "Power-off the DUT using AMT",
+                  "exec_name": "cros_flex_amt_power_off",
                   "docs": [
-                    "Turn DUT OFF by servo and do not wait."
+                    "Power the DUT off using Intel AMT (vPro)."
                   ],
-                  "dependencies": [
+                  "conditions": [
                     {
-                      "name": "Is servod running",
-                      "exec_name": "sample_pass",
+                      "name": "Is Flex device",
+                      "exec_name": "dut_check_board",
                       "docs": [
-                        "Verify that servo host specified in setup and servod is running."
+                        "Check that DUT is a Flex board"
                       ],
-                      "dependencies": [
-                        {
-                          "name": "Setup has servo info",
-                          "exec_name": "dut_servo_host_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        },
-                        {
-                          "name": "Verify servod is responsive",
-                          "exec_name": "servod_echo",
-                          "conditions": [
-                            {
-                              "name": "Setup has servo info",
-                              "exec_name": "dut_servo_host_present",
-                              "run_control": "RERUN_AFTER_RECOVERY"
-                            }
-                          ],
-                          "exec_args": [
-                            "ssh_check:false"
-                          ],
-                          "timeout": "10s",
-                          "run_control": "ALWAYS_RUN"
-                        }
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
                       ],
-                      "run_control": "ALWAYS_RUN"
+                      "run_control": "RERUN_AFTER_RECOVERY"
                     }
-                  ],
-                  "exec_args": [
-                    "command:power_state",
-                    "string_value:off",
-                    "timeout:30"
                   ],
                   "run_control": "ALWAYS_RUN"
                 },
@@ -14474,47 +14403,24 @@
                   "run_control": "ALWAYS_RUN"
                 },
                 {
-                  "name": "Power ON DUT by servo",
-                  "exec_name": "servo_set",
+                  "name": "Power-on the DUT using AMT",
+                  "exec_name": "cros_flex_amt_power_on",
                   "docs": [
-                    "Turn DUT ON by servo and do not wait."
+                    "Power the DUT on using Intel AMT (vPro)."
                   ],
-                  "dependencies": [
+                  "conditions": [
                     {
-                      "name": "Is servod running",
-                      "exec_name": "sample_pass",
+                      "name": "Is Flex device",
+                      "exec_name": "dut_check_board",
                       "docs": [
-                        "Verify that servo host specified in setup and servod is running."
+                        "Check that DUT is a Flex board"
                       ],
-                      "dependencies": [
-                        {
-                          "name": "Setup has servo info",
-                          "exec_name": "dut_servo_host_present",
-                          "run_control": "RERUN_AFTER_RECOVERY"
-                        },
-                        {
-                          "name": "Verify servod is responsive",
-                          "exec_name": "servod_echo",
-                          "conditions": [
-                            {
-                              "name": "Setup has servo info",
-                              "exec_name": "dut_servo_host_present",
-                              "run_control": "RERUN_AFTER_RECOVERY"
-                            }
-                          ],
-                          "exec_args": [
-                            "ssh_check:false"
-                          ],
-                          "timeout": "10s",
-                          "run_control": "ALWAYS_RUN"
-                        }
+                      "exec_args": [
+                        "string_values:aurora,reven",
+                        "invert_result:false"
                       ],
-                      "run_control": "ALWAYS_RUN"
+                      "run_control": "RERUN_AFTER_RECOVERY"
                     }
-                  ],
-                  "exec_args": [
-                    "command:power_state",
-                    "string_value:on"
                   ],
                   "run_control": "ALWAYS_RUN"
                 },

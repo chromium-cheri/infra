@@ -2721,19 +2721,19 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
-				"Power OFF DUT by servo",
+				"Power-off the DUT using AMT",
 				"Direct USB-drive to DUT",
 				"Sleep 10 seconds",
-				"Power ON DUT by servo",
+				"Power-on the DUT using AMT",
 				"Sleep 10 seconds",
 				"Wait to be SSHable (normal boot)",
 				"Print active devices",
 				"Is Flex booted from USB-drive",
 				"Run chromeos-install for Flex",
 				"Sleep 10 seconds",
-				"Power OFF DUT by servo",
+				"Power-off the DUT using AMT",
 				"Direct USB-drive to servo host",
-				"Power ON DUT by servo",
+				"Power-on the DUT using AMT",
 				"Wait to be SSHable (normal boot)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
 			},
@@ -4571,6 +4571,26 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"force_override:false",
 			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Power-off the DUT using AMT": {
+			Docs: []string {
+				"Power the DUT off using Intel AMT (vPro).",
+			},
+			Conditions: []string{
+				"Is Flex device",
+			},
+			ExecName: "cros_flex_amt_power_off",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Power-on the DUT using AMT": {
+			Docs: []string {
+				"Power the DUT on using Intel AMT (vPro).",
+			},
+			Conditions: []string{
+				"Is Flex device",
+			},
+			ExecName: "cros_flex_amt_power_on",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
 	}
