@@ -16,6 +16,24 @@
       "message": "Both paths can be used, but for some reason RPI12 doesn\u0027t like to pick up the `/etc/initramfs-tools/hooks/` one: https://manpages.ubuntu.com/manpages/xenial/man8/initramfs-tools.8.html#examples",
       "revId": "9c00ff06151ae6c9131b0f7192ff96709f5dcec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d74c8ca_7ad24198",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/shrink_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-23T15:47:15Z",
+      "side": 1,
+      "message": "please it as a comment to the doc. for future reference",
+      "parentUuid": "f55dbefb_40dbcdcc",
+      "revId": "9c00ff06151ae6c9131b0f7192ff96709f5dcec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
