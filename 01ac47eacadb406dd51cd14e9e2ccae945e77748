@@ -58,6 +58,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65707e9e_c5e515b0",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-23T21:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36949cba_a179071f",
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25a5d12_f25e51b4",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-23T21:05:07Z",
+      "side": 1,
+      "message": "I added a cadence, that matches what we use in datastore.\n\nDo you think that will complicate queries for the end user?",
+      "parentUuid": "329ca932_9b4ca8bb",
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d7b4f8_94704992",
@@ -71,6 +107,30 @@
       "writtenOn": "2024-04-23T19:30:27Z",
       "side": 1,
       "message": "Perhaps this should be string?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e7e3c5_a555796a",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-23T21:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d7b4f8_94704992",
       "range": {
         "startLine": 17,
         "startChar": 2,
@@ -104,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9380c9d_ea54c239",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-23T21:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c7101e2_48b5b082",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da4f84a3_623f9311",
@@ -117,6 +201,30 @@
       "writtenOn": "2024-04-23T19:30:27Z",
       "side": 1,
       "message": "Should this be a string too?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b839563_8afc349c",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-23T21:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da4f84a3_623f9311",
       "range": {
         "startLine": 20,
         "startChar": 2,
