@@ -2750,6 +2750,7 @@ func crosRepairActions() map[string]*Action {
 				"Is Flex device",
 				"Is servod running",
 				"Is servo USB key detected",
+				"Device does not have Intel AMT",
 			},
 			Dependencies: []string{
 				"Servo USB-Key needs to be reflashed",
@@ -2764,9 +2765,44 @@ func crosRepairActions() map[string]*Action {
 				"Is Flex booted from USB-drive",
 				"Run chromeos-install for Flex",
 				"Sleep 10 seconds",
-				"Power OFF DUT by servo",
+				"Power-off the DUT using AMT",
 				"Direct USB-drive to servo host",
-				"Power ON DUT by servo",
+				"Power-on the DUT using AMT",
+				"Wait to be SSHable (normal boot)",
+				"Remove REIMAGE_BY_USBKEY repair-request",
+			},
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Install OS in recovery mode by booting from servo USB-drive (Flex with AMT)": {
+			Docs: []string{
+				"The action design only for Flex devices.",
+				"This action installs the test image on DUT utilizing the features of servo.",
+				"Uses Intel AMT (vPro) to power off and power on the DUT.",
+				"When DUT sees USB-key it will always try to boot from it.",
+			},
+			Conditions: []string{
+				"Is Flex device",
+				"Is servod running",
+				"Is servo USB key detected",
+				"Device has Intel AMT",
+			},
+			Dependencies: []string{
+				"Servo USB-Key needs to be reflashed",
+				"Download stable version OS image to servo usbkey if necessary (allow fail)",
+				"Power-off the DUT using AMT",
+				"Direct USB-drive to DUT",
+				"Sleep 10 seconds",
+				"Power-on the DUT using AMT",
+				"Sleep 10 seconds",
+				"Wait to be SSHable (normal boot)",
+				"Print active devices",
+				"Is Flex booted from USB-drive",
+				"Run chromeos-install for Flex",
+				"Sleep 10 seconds",
+				"Power-off the DUT using AMT",
+				"Direct USB-drive to servo host",
+				"Power-on the DUT using AMT",
 				"Wait to be SSHable (normal boot)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
 			},
@@ -4618,6 +4654,58 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "cros_collect_gpu_id",
 			AllowFailAfterRecovery: true,
 			RunControl:             RunControl_ALWAYS_RUN,
+		},
+		"Power-off the DUT using AMT": {
+			Docs: []string {
+				"Power the DUT off using Intel AMT (vPro).",
+			},
+			Conditions: []string{
+				"Is Flex device",
+				"Intel AMT is present",
+			},
+			ExecName: "cros_flex_amt_power_off",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Power-on the DUT using AMT": {
+			Docs: []string {
+				"Power the DUT on using Intel AMT (vPro).",
+			},
+			Conditions: []string{
+				"Is Flex device",
+				"Intel AMT is present",
+			},
+			ExecName: "cros_flex_amt_power_on",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Intel AMT is present": {
+			Docs: []string {
+				"Check if Intel AMT (vPro) is present.",
+			},
+			Conditions: []string{
+				"Is Flex device",
+			},
+			ExecName: "cros_flex_amt_present",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Device has Intel AMT": {
+			Docs: []string {
+				"Verify that the device has Intel AMT (vPro).",
+			},
+			Dependencies: []string{
+				"Is Flex device",
+				"Intel AMT is present",
+			},
+			ExecName: "sample_pass",
+		},
+		"Device does not have Intel AMT": {
+			Docs: []string {
+				"Verify that the device does not have Intel AMT (vPro).",
+			},
+			Dependencies: []string{
+				"Is Flex device",
+				"Intel AMT is present",
+			},
+			ExecName: "sample_fail",
 		},
 	}
 }
