@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36949cba_a179071f",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T19:05:36Z",
+      "side": 1,
+      "message": "Also includes a column for `total_cost`?",
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7101e2_48b5b082",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T19:05:36Z",
+      "side": 1,
+      "message": "Remove the extra space.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
