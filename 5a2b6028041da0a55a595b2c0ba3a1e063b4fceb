@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba3c30dc_afbf4d73",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-23T00:45:47Z",
+      "side": 1,
+      "message": "in cases the timeout too long we want to be able to reduce them and for testing before apply, also if they are short then we can test with longer timeout if needed without code changes\n\n+ for params you can explain why you need so long time to set.",
+      "parentUuid": "afc020ed_e7fb06e0",
+      "range": {
+        "startLine": 279,
+        "startChar": 27,
+        "endLine": 279,
+        "endChar": 40
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce68856f_3a09009e",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
         "patchSetId": 1
