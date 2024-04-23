@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c72dd96a_e2634fa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-23T23:26:46Z",
+      "side": 1,
+      "message": "New proto 3d (updated) - https://chromeos-swarming.appspot.com/task?id\u003d692614f62fd66b10",
+      "parentUuid": "0943f65c_36a6b811",
+      "revId": "f143bb0b353fae4c3e0d3af301953190054df560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bf4b7abb_8a0db590",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
         "patchSetId": 2
