@@ -1,0 +1,70 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// This module implments just enough WS-Management to query and set the DUT's
+// power state.
+
+package flex
+
+import (
+  fmt
+
+  "github.com/google/uuid"
+)
+
+var powerStates = map[string]int{
+  "on": 2,
+  "off": 8,
+}
+
+func getRequest(uri, resource) string {
+  fmtString := `<?xml version="1.0" encoding="UTF-8"?>
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsman="http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd">
+   <s:Header>
+       <wsa:Action s:mustUnderstand="true">http://schemas.xmlsoap.org/ws/2004/09/transfer/Get</wsa:Action>
+       <wsa:To s:mustUnderstand="true">%(uri)s</wsa:To>
+       <wsman:ResourceURI s:mustUnderstand="true">%(resource)s</wsman:ResourceURI>
+       <wsa:MessageID s:mustUnderstand="true">uuid:%(uuid)s</wsa:MessageID>
+       <wsa:ReplyTo>
+           <wsa:Address>http://schemas.xmlsoap.org/ws/2004/08/addressing/role/anonymous</wsa:Address>
+       </wsa:ReplyTo>
+   </s:Header>
+   <s:Body/>
+</s:Envelope>`
+  return fmt.Sprintf(uri, resource, uuid.NewString())
+}
+
+func powerStateRequest(uri, powerState) string {
+  fmtString := `<?xml version="1.0" encoding="UTF-8"?>
+    <s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsman="http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd" xmlns:n1="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService">
+    <s:Header>
+    <wsa:Action s:mustUnderstand="true">http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService/RequestPowerStateChange</wsa:Action>
+    <wsa:To s:mustUnderstand="true">%s</wsa:To>
+    <wsman:ResourceURI s:mustUnderstand="true">http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService</wsman:ResourceURI>
+    <wsa:MessageID s:mustUnderstand="true">uuid:%s</wsa:MessageID>
+    <wsa:ReplyTo>
+        <wsa:Address>http://schemas.xmlsoap.org/ws/2004/08/addressing/role/anonymous</wsa:Address>
+    </wsa:ReplyTo>
+    <wsman:SelectorSet>
+       <wsman:Selector Name="Name">Intel(r) AMT Power Management Service</wsman:Selector>
+    </wsman:SelectorSet>
+    </s:Header>
+    <s:Body>
+      <n1:RequestPowerStateChange_INPUT>
+        <n1:PowerState>%d</n1:PowerState>
+        <n1:ManagedElement>
+          <wsa:Address>http://schemas.xmlsoap.org/ws/2004/08/addressing/role/anonymous</wsa:Address>
+          <wsa:ReferenceParameters>
+             <wsman:ResourceURI>http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_ComputerSystem</wsman:ResourceURI>
+             <wsman:SelectorSet>
+                <wsman:Selector wsman:Name="Name">ManagedSystem</wsman:Selector>
+             </wsman:SelectorSet>
+           </wsa:ReferenceParameters>
+         </n1:ManagedElement>
+       </n1:RequestPowerStateChange_INPUT>
+      </s:Body></s:Envelope>`
+  return fmt.Sprintf(fmtString, uri, powerState, uuid.NewString())
+}
+
+
