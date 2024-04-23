@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a95d44c_882eb790",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T04:40:02Z",
+      "side": 1,
+      "message": "Same thing for a easy solution to avoid having to handle dedpuplication later, e.g.\n```\nif location \u003d\u003d fleetcostpb.Location_LOCATION_ALL {\n    return []*IndicatorAttribute{attribute.Clone()}\n}\n```",
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bea34d1_949a596a",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T04:40:02Z",
+      "side": 1,
+      "message": "I see you have comments for remove duplicates but probably adding a if statement here is easier?\nE.g. \n```\nif sku !\u003d \"\" {\n    out \u003d append(out, getLocationFallbackSequence(typ, board, model, sku, location)...)\n}\n```\n\nSame applies to model and board.",
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fcd246_71a3f66e",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T04:40:02Z",
+      "side": 1,
+      "message": "Better to have a const for empty value, e.g. probably something like `emptyCategoryValue` since we\u0027re already thinking about renaming board/model/sku.",
+      "range": {
+        "startLine": 97,
+        "startChar": 66,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3a3b7a_3de42636",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T04:40:02Z",
+      "side": 1,
+      "message": "Do we need to pass in a slice of attributes? When `usefallbacks` set to `true` we should be able to generate fall backs from `GetIndicatorFallbacks()`.\n\nAlso consider move `GetIndicatorFallbacks` and its helper function to here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
