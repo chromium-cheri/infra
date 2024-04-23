@@ -83,6 +83,117 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7cf7bd7_7f45b350",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-23T06:41:15Z",
+      "side": 1,
+      "message": "Why not do early return to avoid the indentation?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3dd08122_8549aac6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\tif filepath.Ext(t) !\u003d \".h\" \u0026\u0026 filepath.Ext(t) !\u003d \".hxx\" \u0026\u0026 filepath.Ext(t) !\u003d \".hpp\" \u0026\u0026 filepath.Ext(t) !\u003d \".inc\" {\n\t\treturn nil, false\n\t}\n\tincname :\u003d filepath.Base(t)\n\tdirname :\u003d filepath.Dir(t)\n\t// check the file include the header file.\n\t// TODO: use hashfs here?\n\tdir, err :\u003d os.Open(dirname)\n\tif err !\u003d nil {\n\t\treturn nil, false\n\t}\n\tdefer dir.Close()\n\tfilenames, err :\u003d dir.Readdirnames(-1)\n\tif err !\u003d nil {\n\t\treturn nil, false\n\t}\n\tfiles :\u003d make(map[string]bool)\n\tfor _, fname :\u003d range filenames {\n\t\tfiles[fname] \u003d true\n\t}\n\ttbase :\u003d strings.TrimSuffix(t, filepath.Ext(t))\n\n\tcheckNode :\u003d func(fname string) (*Node, bool) {\n\t\tbuf, err :\u003d os.ReadFile(fname)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "\t\tincludes, _, err :\u003d scandeps.CPPScan(ctx, fname, buf)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor _, inc :\u003d range includes {\n\t\t\t// inc should be `\"foo.h\"` or `\u003cfoo.h\u003e`\n\t\t\tswitch inc[len(inc)-1] {\n\t\t\tcase \u0027\"\u0027, \u0027\u003e\u0027:\n\t\t\t\tinc \u003d inc[1 : len(inc)-1]\n\t\t\tdefault:\n\t\t\t\tcontinue\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif filepath.Base(inc) \u003d\u003d incname {\n\t\t\t\tn, ok :\u003d s.LookupNode(fname)\n\t\t\t\tif ok {\n\t\t\t\t\treturn n, true\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, false\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "\t// prefer same stem or unittest.\n\tsourceExts :\u003d []string{\".cc\", \"_unittest.cc\", \".c\", \".cxx\", \".cpp\", \".m\", \".mm\", \".S\"}\n\tfor _, ext :\u003d range sourceExts {\n\t\ttt :\u003d tbase + ext\n\t\tdelete(files, filepath.Base(tt))\n\t\tn, ok :\u003d checkNode(tt)\n\t\tif ok {\n\t\t\treturn n, true\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "\t}\n\tfilenames \u003d nil\n\tfor fname :\u003d range files {\n\t\tfilenames \u003d append(filenames, fname)\n\t}\n\tsort.Strings(filenames)\n\tfor _, fname :\u003d range filenames {\n\t\tn, ok :\u003d checkNode(filepath.ToSlash(filepath.Join(dirname, fname)))\n\t\tif ok {\n\t\t\treturn n, true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac07be5e_83c8c8ab",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 3
