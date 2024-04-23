@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "329ca932_9b4ca8bb",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-23T19:34:40Z",
+      "side": 1,
+      "message": "Will any of the costs for this `hostname` also represent an hourly (or, per minute, or per-second) cost (in say, USD) of executing tasks on this machine? \n\nBecause that is what we will need to convert the cost of a CL from units of time to actual currency numbers.",
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d7b4f8_94704992",
         "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
         "patchSetId": 1
