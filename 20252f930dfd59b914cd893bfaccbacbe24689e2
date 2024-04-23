@@ -22,6 +22,30 @@
       },
       "revId": "20252f930dfd59b914cd893bfaccbacbe24689e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0159781b_1f5f20e5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:48:15Z",
+      "side": 1,
+      "message": "not sure it\u0027s good to add dependency to hashfs here..",
+      "parentUuid": "7d35caa4_cda2e748",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 27
+      },
+      "revId": "20252f930dfd59b914cd893bfaccbacbe24689e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
