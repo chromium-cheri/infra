@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57fe0f3d_109fad83",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1335267
+      },
+      "writtenOn": "2024-04-23T02:03:15Z",
+      "side": 1,
+      "message": "This only applies for components with verification payload enabled[1] (i.e. can be probed by runtime_probe).  Could you refer to the keys `\"stylus\"`, `\"touchpad\"`, and `\"touchscreen\"` with empty values[2] if you only need the availability of these component types?\n\n[1] https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/factory/py/hwid/service/appengine/hwid_api_helpers/decoding_apis.py;l\u003d283;drc\u003d41a02384738002a27143e4f3e166058db8c22a3e\n[2] https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/factory/py/hwid/service/appengine/hwid_api_helpers/decoding_apis.py;l\u003d278;drc\u003d41a02384738002a27143e4f3e166058db8c22a3e",
+      "revId": "d5451fa1e311f99d22abdfd4a39b7142501a6d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89d88c78_b74fbd72",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
         "patchSetId": 2
