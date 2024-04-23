@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd657f4_0b65ca11",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-23T07:03:44Z",
+      "side": 1,
+      "message": "What about os.ReadDir?\n\n\u003e os.ReadDir is a more efficient and correct choice",
+      "parentUuid": "1b2f367e_ec720d7e",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "e8f73b5a312308ce7d0e3d19b493db7ac1f0f465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72184f1f_e5f9fb06",
@@ -123,6 +147,30 @@
       "side": 1,
       "message": "order of range on map is flaky.\n\nbetter to be determinisitc?",
       "parentUuid": "72184f1f_e5f9fb06",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "e8f73b5a312308ce7d0e3d19b493db7ac1f0f465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824490b0_fbd39d87",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-23T07:03:44Z",
+      "side": 1,
+      "message": "Hmm, I see... Sounds annoying for unit testing.",
+      "parentUuid": "f254a0de_6a8afb21",
       "range": {
         "startLine": 299,
         "startChar": 1,
