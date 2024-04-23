@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb61771_ec70b4df",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaac4337_7db810f0",
+      "range": {
+        "startLine": 227,
+        "startChar": 20,
+        "endLine": 227,
+        "endChar": 23
+      },
+      "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c0aab4_34c40995",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:43:29Z",
+      "side": 1,
+      "message": "yeah, but only pick one.",
+      "parentUuid": "b2dd61ae_f3debee0",
+      "range": {
+        "startLine": 227,
+        "startChar": 24,
+        "endLine": 227,
+        "endChar": 39
+      },
+      "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ec42be_af2582b3",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-04-23T06:16:10Z",
       "side": 1,
       "message": "I think this reference is not necessary.",
+      "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c54b4fe_bd313d58",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ec42be_af2582b3",
       "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f163fcf_99c3dad8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7cf7bd7_7f45b350",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac07be5e_83c8c8ab",
@@ -205,6 +295,30 @@
       "writtenOn": "2024-04-23T06:16:10Z",
       "side": 1,
       "message": "_test.cc seems popular than _unittest.cc?\nhttps://source.chromium.org/search?q\u003df:_unittest.cc\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc\nhttps://source.chromium.org/search?q\u003df:_test.cc\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "range": {
+        "startLine": 288,
+        "startChar": 33,
+        "endLine": 288,
+        "endChar": 42
+      },
+      "revId": "262d82d76d2cef1462cb1d9eb187906a4061485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501aa084_15d73291",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac07be5e_83c8c8ab",
       "range": {
         "startLine": 288,
         "startChar": 33,
