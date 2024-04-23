@@ -22,6 +22,30 @@
       },
       "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320630a3_3f346842",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-23T21:47:58Z",
+      "side": 1,
+      "message": "Will have to do that separately, @otabek@chromium.org correct me if I\u0027m wrong but IIRC we\u0027re not supposed to reference `internal/execs` from within `internal/components` .",
+      "parentUuid": "3fee5827_f1bd2735",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
