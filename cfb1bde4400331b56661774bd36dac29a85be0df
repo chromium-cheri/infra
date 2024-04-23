@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4d79ca_6f362ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-23T21:37:06Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "cfb1bde4400331b56661774bd36dac29a85be0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d093f4c9_8abb214c",
+        "filename": "go/src/infra/experimental/golangbuild/prebuilt_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-04-23T21:37:06Z",
+      "side": 1,
+      "message": "Maybe it\u0027s worth updating this comment, it\u0027s missing the mention of host OS/arch + target OS/arch, and now also this v1 suffix.",
+      "range": {
+        "startLine": 37,
+        "startChar": 79,
+        "endLine": 37,
+        "endChar": 109
+      },
+      "revId": "cfb1bde4400331b56661774bd36dac29a85be0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
