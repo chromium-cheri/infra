@@ -46,6 +46,30 @@
       },
       "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c409670a_149b7454",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-23T22:23:59Z",
+      "side": 1,
+      "message": "Runner is in the components package (https://crsrc.org/i/go/src/infra/cros/recovery/internal/components/components.go;l\u003d19)",
+      "parentUuid": "320630a3_3f346842",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
