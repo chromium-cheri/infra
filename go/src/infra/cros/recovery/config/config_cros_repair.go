@@ -2932,6 +2932,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "servo_power_state_reset",
 			ExecExtraArgs: []string{
 				"timeout:30",
+				"more_logs:true",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
 		},
