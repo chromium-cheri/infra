@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d65586_d691b653",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-04-23T06:34:05Z",
+      "side": 1,
+      "message": "I think this name is a bit confusing due to possibility of overlap with bug_component and LUCI Analysis failure associations.\n\nNaming it avl_bug_id or qual_bug_id might be better... or even project_tracker_bug_id which should be consistent with your proto even if I don\u0027t know what \"project tracker\" means.",
+      "range": {
+        "startLine": 484,
+        "startChar": 32,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
