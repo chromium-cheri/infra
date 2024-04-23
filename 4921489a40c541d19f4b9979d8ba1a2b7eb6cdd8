@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11831b1_866b0474",
+        "filename": "3pp/android_toolchain/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-04-23T05:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c315bc94_f2ffc97e",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d147f642_a8dd32f2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-23T01:11:49Z",
       "side": 1,
       "message": "Similar here.",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85160cb8_295d97e4",
+        "filename": "3pp/android_toolchain/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-04-23T05:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d147f642_a8dd32f2",
       "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34f96c9_3922817a",
+        "filename": "3pp/android_toolchain_canary/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-04-23T05:07:45Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "31c41dd1_5154b1a5",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6baab11_37417176",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-04-23T01:11:49Z",
       "side": 1,
       "message": "The more standard way to do this would be to have \"11746098\" (I think?) as the hardcoded version, then increment patch_version in 3pp.pb if you need to change install.sh to force a rebuild.",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f943080_14d49507",
+        "filename": "3pp/android_toolchain_canary/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-04-23T05:07:45Z",
+      "side": 1,
+      "message": "Done, though I\u0027ve used Python f-strings which are available in 3.6+. Can you confirm that the infrastructure running this is using Python 3.6+?",
+      "parentUuid": "b6baab11_37417176",
       "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
