@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2399d4df_dc6a90e7",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-04-23T05:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c840fe8_5e05918c",
+      "revId": "d5451fa1e311f99d22abdfd4a39b7142501a6d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d88c78_b74fbd72",
