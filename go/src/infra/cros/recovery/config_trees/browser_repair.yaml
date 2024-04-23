@@ -1045,6 +1045,30 @@ plans:
                           conditions:
                             - name: Setup has servo info
                               exec_name: dut_servo_host_present
+                - name: Device does not have Intel AMT
+                  exec_name: sample_fail
+                  docs:
+                    - Verify that the device does not have Intel AMT (vPro).
+                  dependencies:
+                    - name: Is Flex device
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
+                      docs:
+                        - Check that DUT is a Flex board
+                    - name: Intel AMT is present (ALWAYS_RUN)
+                      exec_name: cros_flex_amt_present
+                      docs:
+                        - Check if Intel AMT (vPro) is present.
+                      conditions:
+                        - name: Is Flex device
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
               dependencies:
                 - name: Servo USB-Key needs to be reflashed
                   exec_name: sample_pass
@@ -1293,29 +1317,30 @@ plans:
                   exec_name: sample_sleep
                   exec_args:
                     - sleep:10
-                - name: Power OFF DUT by servo (ALWAYS_RUN)
-                  exec_name: servo_set
-                  exec_args:
-                    - command:power_state
-                    - string_value:off
-                    - timeout:30
+                - name: Power-off the DUT using AMT (ALWAYS_RUN)
+                  exec_name: cros_flex_amt_power_off
                   docs:
-                    - Turn DUT OFF by servo and do not wait.
-                  dependencies:
-                    - name: Is servod running (ALWAYS_RUN)
-                      exec_name: sample_pass
+                    - Power the DUT off using Intel AMT (vPro).
+                  conditions:
+                    - name: Is Flex device
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
                       docs:
-                        - Verify that servo host specified in setup and servod is running.
-                      dependencies:
-                        - name: Setup has servo info
-                          exec_name: dut_servo_host_present
-                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                          exec_name: servod_echo
+                        - Check that DUT is a Flex board
+                    - name: Intel AMT is present (ALWAYS_RUN)
+                      exec_name: cros_flex_amt_present
+                      docs:
+                        - Check if Intel AMT (vPro) is present.
+                      conditions:
+                        - name: Is Flex device
+                          exec_name: dut_check_board
                           exec_args:
-                            - ssh_check:false
-                          conditions:
-                            - name: Setup has servo info
-                              exec_name: dut_servo_host_present
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                 - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
                   exec_name: servo_set
                   exec_args:
@@ -1338,28 +1363,30 @@ plans:
                           conditions:
                             - name: Setup has servo info
                               exec_name: dut_servo_host_present
-                - name: Power ON DUT by servo (ALWAYS_RUN)
-                  exec_name: servo_set
-                  exec_args:
-                    - command:power_state
-                    - string_value:on
+                - name: Power-on the DUT using AMT (ALWAYS_RUN)
+                  exec_name: cros_flex_amt_power_on
                   docs:
-                    - Turn DUT ON by servo and do not wait.
-                  dependencies:
-                    - name: Is servod running (ALWAYS_RUN)
-                      exec_name: sample_pass
+                    - Power the DUT on using Intel AMT (vPro).
+                  conditions:
+                    - name: Is Flex device
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
                       docs:
-                        - Verify that servo host specified in setup and servod is running.
-                      dependencies:
-                        - name: Setup has servo info
-                          exec_name: dut_servo_host_present
-                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                          exec_name: servod_echo
+                        - Check that DUT is a Flex board
+                    - name: Intel AMT is present (ALWAYS_RUN)
+                      exec_name: cros_flex_amt_present
+                      docs:
+                        - Check if Intel AMT (vPro) is present.
+                      conditions:
+                        - name: Is Flex device
+                          exec_name: dut_check_board
                           exec_args:
-                            - ssh_check:false
-                          conditions:
-                            - name: Setup has servo info
-                              exec_name: dut_servo_host_present
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                 - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                   exec_name: cros_ssh
                   docs:
