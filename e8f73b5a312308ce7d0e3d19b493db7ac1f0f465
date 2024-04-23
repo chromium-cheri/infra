@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2f367e_ec720d7e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:56:03Z",
+      "side": 1,
+      "message": "ioutil.ReadDir is deprecated.\nhttps://pkg.go.dev/io/ioutil#ReadDir",
+      "parentUuid": "0e13f2fa_e638329c",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "e8f73b5a312308ce7d0e3d19b493db7ac1f0f465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72184f1f_e5f9fb06",
@@ -81,6 +105,30 @@
           ]
         }
       ],
+      "revId": "e8f73b5a312308ce7d0e3d19b493db7ac1f0f465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f254a0de_6a8afb21",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-23T06:56:03Z",
+      "side": 1,
+      "message": "order of range on map is flaky.\n\nbetter to be determinisitc?",
+      "parentUuid": "72184f1f_e5f9fb06",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 303,
+        "endChar": 24
+      },
       "revId": "e8f73b5a312308ce7d0e3d19b493db7ac1f0f465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
