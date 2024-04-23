@@ -10,7 +10,6 @@ import (
 	"sync"
 	"time"
 
-	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/protoadapt"
 
 	"go.chromium.org/luci/common/errors"
@@ -27,18 +26,12 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
-// setupContext sets up context with a UFS namespace.
-func setupContext(ctx context.Context, namespace string) context.Context {
-	md := metadata.Pairs(ufsUtil.Namespace, namespace)
-	return metadata.NewOutgoingContext(ctx, md)
-}
-
 // ImportUFSDevices registers the cron to trigger import for all Device
 // information from UFS.
 func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClients) error {
 	// TODO (b/331644796): Import non-OS device data
 	// TODO (b/328662436): Collect metrics
-	ctx = setupContext(ctx, ufsUtil.OSNamespace)
+	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
 	ufsClient, err := external.NewUFSClient(ctx, "ufs.api.cr.dev")
 	if err != nil {
 		return err
