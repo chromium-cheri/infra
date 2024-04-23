@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6fb6fef_1ad34520",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-23T19:12:32Z",
+      "side": 1,
+      "message": "Synced offline, we can consolidate both of them into name.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36949cba_a179071f",
         "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
         "patchSetId": 1
