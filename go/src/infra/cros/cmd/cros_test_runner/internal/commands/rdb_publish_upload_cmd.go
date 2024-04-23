@@ -189,7 +189,11 @@ func constructTestResultFromStateKeeper(
 	populateSecondaryExecutionInfo(ctx, resultProto, sk)
 
 	// - Scheduling metadata
-	populateSchedulingMetadata(ctx, resultProto, build.GetTags())
+	bbTags := build.GetTags()
+	populateSchedulingMetadata(ctx, resultProto, bbTags)
+
+	// - Project tracker metadata
+	populateProjectTrackerMetadata(ctx, resultProto, bbTags)
 
 	// TestRuns
 	populateTestRunsInfo(ctx, resultProto, sk, botDims, build)
@@ -498,6 +502,21 @@ func populateSchedulingMetadata(
 			&artifactpb.SchedulingMetadata{
 				SchedulingArgs: schedulingArgs,
 			}
+	}
+}
+
+// populateProjectTrackerMetadata populates project tracker metadata.
+func populateProjectTrackerMetadata(
+	ctx context.Context,
+	resultProto *artifactpb.TestResult,
+	tags []*buildbucketpb.StringPair) {
+	projectTrackerMetadata := &artifactpb.ProjectTrackerMetadata{}
+	resultProto.TestInvocation.ProjectTrackerMetadata = projectTrackerMetadata
+
+	for _, tag := range tags {
+		if tag.GetKey() == "bug_id" {
+			projectTrackerMetadata.BugId = tag.GetValue()
+		}
 	}
 }
 
