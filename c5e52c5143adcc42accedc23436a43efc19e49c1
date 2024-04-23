@@ -118,6 +118,30 @@
       },
       "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c532e38a_198b7864",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-23T22:42:17Z",
+      "side": 1,
+      "message": "These are probably too different of interfaces to combine right now. Easiest way is probably to move /ssh to /components separately.",
+      "parentUuid": "bdafb190_fe9e85eb",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
