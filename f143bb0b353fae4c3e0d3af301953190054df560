@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0943f65c_36a6b811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-23T22:53:33Z",
+      "side": 1,
+      "message": "led tests:\n----------\n\nNew proto flow:\n---------------\n1. 3D - https://chromeos-swarming.appspot.com/task?id\u003d6925fb46dce1b010\n2. Non-3D - https://chromeos-swarming.appspot.com/task?id\u003d6925a65f3f62a110\n3. Non-3D Multi dut 1 (fake scheduling) - https://chromeos-swarming.appspot.com/task?id\u003d6925a5f87f83eb10\n4. Non-3D Multi dut 1 (real scheduling) - https://chromeos-swarming.appspot.com/task?id\u003d6921e67d7fdf8110\n5. Non-3d Multi dut 2 (real scheduling) - https://chromeos-swarming.appspot.com/task?id\u003d6921e6fe84e74910 \n\nOld proto flow:\n---------------\n1. 3D - https://chromeos-swarming.appspot.com/task?id\u003d6925e318922e1610\n2. Non-3D - https://chromeos-swarming.appspot.com/task?id\u003d6925dd1a03016310",
+      "revId": "f143bb0b353fae4c3e0d3af301953190054df560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
