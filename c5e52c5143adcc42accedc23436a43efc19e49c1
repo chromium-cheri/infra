@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fee5827_f1bd2735",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/boot_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-23T21:41:54Z",
+      "side": 1,
+      "message": "Use the ssh.Runner interface so that you can check the return code rather than just treating any error as a DNE",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "c5e52c5143adcc42accedc23436a43efc19e49c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
