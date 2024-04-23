@@ -22,6 +22,30 @@
       },
       "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e46d49_42fc2436",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-23T06:53:13Z",
+      "side": 1,
+      "message": "The `bug_id` name is set and used in the upstream buildbucket tags ([screenshot](https://screenshot.googleplex.com/3XEsWVvVZYJQJpT.png)) and `cft_test_request` ([screenshot](https://screenshot.googleplex.com/yJxcw8G9zLNSb3B.png)).\n\nFor Testhaus, I think we prefer to keep it consistent with the upstream to avoid confusion. However, if it makes sense to rename it in the upstream, then we\u0027re also flexible to rename our contract proto and BQ schema since we haven\u0027t rolled it out to Testhaus users yet.\n\n@bbrotherton@google.com Brett, any insight here?",
+      "parentUuid": "30d65586_d691b653",
+      "range": {
+        "startLine": 484,
+        "startChar": 32,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
