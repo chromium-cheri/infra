@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d35caa4_cda2e748",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-23T06:43:23Z",
+      "side": 1,
+      "message": "Yeah, I thought the same. \nIs there any reason for not using hashfs here?",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 27
+      },
+      "revId": "20252f930dfd59b914cd893bfaccbacbe24689e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
