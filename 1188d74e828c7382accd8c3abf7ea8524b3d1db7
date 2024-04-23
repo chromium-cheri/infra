@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6e2c8b_b20bf8e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-23T22:33:26Z",
+      "side": 1,
+      "message": "LGTM % nits (optional)",
+      "revId": "1188d74e828c7382accd8c3abf7ea8524b3d1db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b32f60_fb373eb6",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-23T22:33:26Z",
+      "side": 1,
+      "message": "nits: usually i\u0027d call it as `parseDeviceAdress` (iti snot request for changes, thatis jsut sharing opinion as that is not critical)",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "1188d74e828c7382accd8c3abf7ea8524b3d1db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4dfc06_895419ea",
+        "filename": "go/src/infra/device_manager/internal/controller/device_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-23T22:33:26Z",
+      "side": 1,
+      "message": "nits: not need to repeat parent name as it will be added as pat of test report as that is convey in convey. (here and rest changes)",
+      "range": {
+        "startLine": 266,
+        "startChar": 10,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "1188d74e828c7382accd8c3abf7ea8524b3d1db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
