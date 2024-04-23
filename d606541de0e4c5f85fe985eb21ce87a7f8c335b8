@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfa069c_634b6227",
+        "filename": "3pp/android_ndk/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-04-23T05:19:20Z",
+      "side": 1,
+      "message": "IIUC this will cause the upload to be tagged with `version:r23c.chromium.1`, e.g. a combo of the version in the fetch.py and this patch_version. Can you confirm my understanding? I just want to make sure this patch_version won\u0027t conflict with the canary side of things, since both are uploading under the same package name.",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "d606541de0e4c5f85fe985eb21ce87a7f8c335b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
