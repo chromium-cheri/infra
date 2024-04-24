@@ -22,6 +22,7 @@ import (
 func init() {
 	execs.Register("carrier_not_in", carrierNotInExec)
 	execs.Register("cros_audit_cellular_modem", auditCellularModemExec)
+	execs.Register("cros_audit_cellular_composite_labels", auditCellularCompositeLabels)
 	execs.Register("cros_update_cellular_modem_labels", updateCellularModemLabelsExec)
 	execs.Register("cros_update_cellular_sim_labels", updateCellularSIMLabelsExec)
 	execs.Register("cros_has_only_one_sim_profile", hasOnlyOneSIMProfileExec)
@@ -431,5 +432,31 @@ func auditCellularModemExec(ctx context.Context, info *execs.ExecInfo) error {
 	// not found and not expected, don't report an error, instead just log it
 	log.Errorf(ctx, err.Error())
 	c.ModemState = tlw.HardwareState_HARDWARE_NOT_DETECTED
+	return nil
+}
+
+// auditCellularCompositeLabels populates schedulable labels that are deduced based on other device labels.
+func auditCellularCompositeLabels(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("audit cellular modem: cellular data is not present in dut info").Err()
+	}
+
+	// If the DUT is a "starfish" device then this DUT supports multiple carriers and its
+	// supported_carriers just a list of all the SIM network operators on the device.
+	// Otherwise, we only support 1 carrier and it is the default one on the device.
+	carriers := make([]string, 0)
+	if strings.EqualFold(c.GetCarrier(), "STARFISH") || strings.EqualFold(c.GetCarrier(), "STARFISHPLUS") {
+		for _, s := range c.GetSimInfos() {
+			for _, p := range s.GetProfileInfos() {
+				name := strings.TrimPrefix(p.GetCarrierName().String(), "NETWORK_")
+				carriers = append(carriers, name)
+			}
+		}
+	} else {
+		carriers = []string{c.GetCarrier()}
+	}
+
+	c.SupportedCarriers = carriers
 	return nil
 }
