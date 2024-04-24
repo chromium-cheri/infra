@@ -406,7 +406,6 @@ func (c *client) CancelBuildsByUser(ctx context.Context, printer common.CLIPrint
 		}
 		cancelledBuildIdList.Ids = append(cancelledBuildIdList.Ids, build.Id)
 	}
-	printer.WriteJSONStdout(&cancelledBuildIdList)
 	if cancellationErr != nil {
 		return err
 	}
