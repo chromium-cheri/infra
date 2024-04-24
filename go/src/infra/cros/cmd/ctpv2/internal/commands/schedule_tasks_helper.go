@@ -686,7 +686,7 @@ func makeDisplayName(buildStr string, suite string, TRName string) string {
 // it will migrate to the dynamic TRv2 stuff in the near future.
 func buildProvisionState(provInfo []*testapi.ProvisionInfo) (*testapi.ProvisionState, error) {
 	if len(provInfo) == 0 {
-		return nil, fmt.Errorf("No Provision Info items given")
+		return nil, fmt.Errorf("No Provision UFSDeviceInfo items given")
 	}
 	gcsPath := provInfo[0].GetInstallRequest().GetImagePath().GetPath()
 	if gcsPath == "" {
