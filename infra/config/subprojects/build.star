@@ -54,6 +54,13 @@ recipes.led_recipes_tester(
     repo_name = "build",
 )
 
+# Trybot that tests the Universal Test Runner.
+luci.cq_tryjob_verifier(
+    builder = "chromium:try/utr-tester",
+    cq_group = "build",
+    includable_only = True,
+)
+
 # Recipes ecosystem.
 recipes.simulation_tester(
     name = "build-recipes-tests",
