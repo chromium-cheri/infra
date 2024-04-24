@@ -46,7 +46,7 @@ func (li *localLoggerImpl) Debugf(format string, args ...interface{}) {
 	li.LogCall(logging.Debug, 1, format, args)
 }
 
-// Infof performs a Info level log call.
+// Infof performs a UFSDeviceInfo level log call.
 func (li *localLoggerImpl) Infof(format string, args ...interface{}) {
 	li.LogCall(logging.Info, 1, format, args)
 }
@@ -269,7 +269,7 @@ func dumpStepToFolder(step *Step, parentFolder string) {
 //
 // It will use logging level and fields specified in the context. Pass 'nil' as
 // a context to completely disable context-related checks. Note that default
-// context (e.g. context.Background()) is configured for Info logging level, not
+// context (e.g. context.Background()) is configured for UFSDeviceInfo logging level, not
 // Debug.
 //
 // lc.NewLogger is in fact logging.Factory and can be used in SetFactory.
