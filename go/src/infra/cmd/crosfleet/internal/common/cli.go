@@ -6,6 +6,7 @@ package common
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
 	"flag"
 	"fmt"
@@ -13,15 +14,15 @@ import (
 	"os"
 	"time"
 
+	"github.com/golang/protobuf/proto"
+	"google.golang.org/protobuf/encoding/protojson"
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
 
-	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/gcloud/googleoauth"
-	"google.golang.org/protobuf/encoding/protojson"
 )
 
 // Tag to add to Buildbucket builds to indicate which crosfleet subcommand was
@@ -179,4 +180,25 @@ func PrintCmdError(a subcommands.Application, err error) {
 		err = fmt.Errorf("%s: %s", err.Error(), "run `crosfleet login`")
 	}
 	cmdlib.PrintError(a, err)
+}
+
+// FetchFileFromURL retrieves text from the given URL, using LUCI auth.
+func FetchFileFromURL(url string) ([]byte, error) {
+	a := auth.NewAuthenticator(context.Background(), auth.SilentLogin, site.DefaultAuthOptions)
+	c, err := a.Client()
+	if err != nil {
+		return []byte{}, err
+	}
+
+	resp, err := c.Get(url)
+	if err != nil {
+		return []byte{}, err
+	}
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return []byte{}, err
+	}
+
+	return base64.StdEncoding.DecodeString(string(data))
 }

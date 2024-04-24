@@ -12,6 +12,10 @@ import (
 	"strings"
 	"time"
 
+	"infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/site"
+	"infra/cmdsupport/cmdlib"
+
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/buildbucket"
@@ -24,11 +28,6 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/timestamppb"
-
-	"infra/cmd/crosfleet/internal/common"
-	dutinfopb "infra/cmd/crosfleet/internal/proto"
-	"infra/cmd/crosfleet/internal/site"
-	"infra/cmdsupport/cmdlib"
 )
 
 const (
@@ -393,7 +392,6 @@ func (c *client) CancelBuildsByUser(ctx context.Context, printer common.CLIPrint
 		return nil
 	}
 
-	var cancelledBuildIdList dutinfopb.BuildIdList
 	var cancellationErr error
 	for _, build := range buildsToCancel {
 		printer.WriteTextStdout("Canceling build at %s", c.BuildURL(build.Id))
@@ -404,9 +402,7 @@ func (c *client) CancelBuildsByUser(ctx context.Context, printer common.CLIPrint
 		if cancellationErr != nil {
 			break
 		}
-		cancelledBuildIdList.Ids = append(cancelledBuildIdList.Ids, build.Id)
 	}
-	printer.WriteJSONStdout(&cancelledBuildIdList)
 	if cancellationErr != nil {
 		return err
 	}
