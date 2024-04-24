@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346645f3_3df70e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T22:44:09Z",
+      "side": 1,
+      "message": "FYI https://crrev.com/c/5471046 is in-flight.",
+      "revId": "e4a5422264438e96bf5a208a9475952f8820b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06eec35_0e6ab8c1",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T22:44:09Z",
+      "side": 1,
+      "message": "typo: Populate\nnit: add space after //",
+      "revId": "e4a5422264438e96bf5a208a9475952f8820b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e2781d_6e3c9602",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T22:44:09Z",
+      "side": 1,
+      "message": "`GetPartnerconfig()` can\u0027t be nil, right?",
+      "revId": "e4a5422264438e96bf5a208a9475952f8820b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
