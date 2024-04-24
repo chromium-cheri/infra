@@ -132,6 +132,11 @@
                                     "value": "requirement 2"
                                 }
                             ]
+                        },
+                        "test_case_exec": {
+                            "test_harness": {
+                                "tast": {}
+                            }
                         }
                     }
                 },

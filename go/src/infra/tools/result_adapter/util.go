@@ -254,37 +254,62 @@ func metadataToTags(metadata *api.TestCaseMetadata) []*pb.StringPair {
 	}
 
 	tags := make([]*pb.StringPair, 0)
-	info := metadata.TestCaseInfo
-	if info == nil {
-		return []*pb.StringPair{}
-	}
 
-	if info.Owners != nil {
-		owners := make([]string, 0)
-		for _, o := range info.Owners {
-			owners = append(owners, o.Email)
+	// Fetches tags from test case testCaseInfo
+	testCaseInfo := metadata.GetTestCaseInfo()
+	if testCaseInfo != nil {
+		if testCaseInfo.Owners != nil {
+			owners := make([]string, 0)
+			for _, o := range testCaseInfo.Owners {
+				owners = append(owners, o.Email)
+			}
+			tags = AppendTags(tags, "owners", strings.Join(owners, ","))
 		}
-		tags = AppendTags(tags, "owners", strings.Join(owners, ","))
-	}
 
-	if info.Requirements != nil {
-		requirements := make([]string, 0)
-		for _, r := range info.Requirements {
-			requirements = append(requirements, r.Value)
+		if testCaseInfo.Requirements != nil {
+			requirements := make([]string, 0)
+			for _, r := range testCaseInfo.Requirements {
+				requirements = append(requirements, r.Value)
+			}
+			tags = AppendTags(tags, "requirements", strings.Join(requirements, ","))
 		}
-		tags = AppendTags(tags, "requirements", strings.Join(requirements, ","))
+
+		if testCaseInfo.BugComponent != nil && strings.TrimSpace(testCaseInfo.BugComponent.Value) != "" {
+			tags = AppendTags(tags, "bug_component", testCaseInfo.BugComponent.Value)
+		}
+
+		if testCaseInfo.Criteria != nil {
+			tags = AppendTags(tags, "criteria", testCaseInfo.Criteria.Value)
+		}
+
+		if testCaseInfo.HwAgnostic != nil {
+			tags = AppendTags(tags, "hw_agnostic", strconv.FormatBool(testCaseInfo.HwAgnostic.Value))
+		}
 	}
 
-	if info.BugComponent != nil && strings.TrimSpace(info.BugComponent.Value) != "" {
-		tags = AppendTags(tags, "bug_component", info.BugComponent.Value)
-	}
-
-	if info.Criteria != nil {
-		tags = AppendTags(tags, "criteria", info.Criteria.Value)
-	}
-
-	if info.HwAgnostic != nil {
-		tags = AppendTags(tags, "hw_agnostic", strconv.FormatBool(info.HwAgnostic.Value))
+	// Fetches tags from test case execution
+	testCaseExec := metadata.GetTestCaseExec()
+	if testCaseExec != nil {
+		if testHarness := testCaseExec.GetTestHarness(); testHarness != nil {
+			testHarnessVal := ""
+			switch testHarness.GetTestHarnessType().(type) {
+			case *api.TestHarness_Manual_:
+				testHarnessVal = "manual"
+			case *api.TestHarness_Tauto_:
+				testHarnessVal = "tauto"
+			case *api.TestHarness_Tast_:
+				testHarnessVal = "tast"
+			case *api.TestHarness_Gtest_:
+				testHarnessVal = "gtest"
+			case *api.TestHarness_Mobly_:
+				testHarnessVal = "mobly"
+			case *api.TestHarness_Crosier_:
+				testHarnessVal = "crosier"
+			}
+			if testHarnessVal != "" {
+				tags = AppendTags(tags, "test_harness", testHarnessVal)
+			}
+		}
 	}
 
 	return tags
