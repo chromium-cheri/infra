@@ -56,8 +56,9 @@ func Abandon(ctx context.Context, flags *authcli.Flags, deviceNames []string) er
 	return sc.CancelTasks(nil, []string{user}, deviceNames)
 }
 
-// Info returns device information for the device with the given name.
-func Info(ctx context.Context, deviceName string, flags *authcli.Flags, uc ufsapi.FleetClient) (*DeviceInfo, error) {
+// UFSDeviceInfo returns device information from UFS for the device with the
+// given name.
+func UFSDeviceInfo(ctx context.Context, deviceName string, flags *authcli.Flags, uc ufsapi.FleetClient) (*DeviceInfo, error) {
 	info := &DeviceInfo{Name: deviceName}
 	err := addDeviceInfo(ctx, info, uc)
 	if err != nil {
