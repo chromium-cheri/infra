@@ -190,6 +190,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3d7956_fcdfc2fd",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T06:43:34Z",
+      "side": 1,
+      "message": "\u003e I see. So, to use this (e.g. for calculating the cost for a CL) will we need to sum up dedicated_cost, shared_cost and cloud_cost and consider that as the total hourly cost for this host?\n\nGregory has added a `total_cost` field for that, we keep individual(dedicated, shared, cloud) cost category is for flexibility of other future integration.",
+      "parentUuid": "b6d771f2_e1db4060",
+      "revId": "01ac47eacadb406dd51cd14e9e2ccae945e77748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d7b4f8_94704992",

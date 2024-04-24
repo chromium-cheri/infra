@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108348bf_9bdd9b3b",
+        "filename": "go/src/infra/cros/fleetcost/api/bigquery/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T06:43:34Z",
+      "side": 1,
+      "message": "Update the comment to make it clear that it\u0027s an hourly cost, same applies to other cost fields.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "3dc1a6f47ba345c9c03037f065a6cd4b1fec8073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
