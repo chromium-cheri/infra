@@ -16,6 +16,24 @@
       "message": "LGTM from ResultDB perspective",
       "revId": "3dadccaab591e7b789862ee55f5e66b3e718f030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e75c99b_f6109fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-24T07:21:49Z",
+      "side": 1,
+      "message": "Thanks for the quick review! I added a warning logging for the `default` case in the switch statement, and then the +1 was removed.\n\nPlease take a look and add +1 again if the change looks good to you : )",
+      "parentUuid": "898e8c38_0de6e00b",
+      "revId": "3dadccaab591e7b789862ee55f5e66b3e718f030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
