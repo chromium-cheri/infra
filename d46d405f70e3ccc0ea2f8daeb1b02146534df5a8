@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2759b8c_48a4b78a",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-04-24T21:53:57Z",
+      "side": 1,
+      "message": "Kind of. We don\u0027t expect others to use cloudbots- prefix on swarming bots. We will make it stronger if there is a need. It servers its purpose for now?",
+      "parentUuid": "a7e6d411_282ea3bc",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 329,
+        "endChar": 18
+      },
+      "revId": "d46d405f70e3ccc0ea2f8daeb1b02146534df5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427ecbab_4562cec3",
         "filename": "go/src/infra/cros/tlslib/server.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-24T21:29:03Z",
       "side": 1,
       "message": "```suggestion\n\tif env.IsCloudBot() {\n\t\t// Skip ip lookup on CloudBots since it\u0027s in a different network.\n\t\treturn name, nil\n\t}\n```",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 2
+      },
+      "revId": "d46d405f70e3ccc0ea2f8daeb1b02146534df5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd859c8_81a0e6b0",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-04-24T21:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427ecbab_4562cec3",
       "range": {
         "startLine": 328,
         "startChar": 0,
