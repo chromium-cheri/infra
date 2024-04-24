@@ -22,6 +22,30 @@
       },
       "revId": "d606541de0e4c5f85fe985eb21ce87a7f8c335b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d4e848_9e539e93",
+        "filename": "3pp/android_ndk/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:24:48Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct. The patch_version is appended to the source version returned by fetch.py.",
+      "parentUuid": "fbfa069c_634b6227",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "d606541de0e4c5f85fe985eb21ce87a7f8c335b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -139,6 +139,24 @@
       "parentUuid": "b6baab11_37417176",
       "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912d56e9_91d8d693",
+        "filename": "3pp/android_toolchain_canary/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:24:48Z",
+      "side": 1,
+      "message": "Yep, this all runs with 3.11 (controlled by https://source.chromium.org/chromium/infra/infra/+/main:3pp/.vpython3 )",
+      "parentUuid": "4f943080_14d49507",
+      "revId": "4921489a40c541d19f4b9979d8ba1a2b7eb6cdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

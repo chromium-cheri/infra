@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98a3437_6d2b4f41",
+        "filename": "3pp/android_ndk/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-24T05:24:48Z",
+      "side": 1,
+      "message": "Will we ever have this package on non-linux platforms?\n\nBy default (without universal: true), 3pp will automatically try to build the package on all platforms, and append the platform name (for example \"/linux-amd64\") to the CIPD package name. This avoids us needing to have different top-level 3pp packages for each platform.\n\nMy suggestion would be to drop the pkg_name_override in this 3pp.pb, add `platform_re: \"linux-amd64\"` to the create {} to restrict it to building on this platform, and also update the pkg_name_override for canary to be just \"android_ndk\" (and add the same platform_re there)",
+      "revId": "9eae6669cc8c8d8ad88590bedba2e7ef49cec057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
