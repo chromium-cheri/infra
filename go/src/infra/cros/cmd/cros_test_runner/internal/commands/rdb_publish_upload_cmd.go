@@ -214,6 +214,8 @@ func populateTestInvocationInfo(
 	for _, device := range sk.Devices {
 		testInv.DutTopology.Duts = append(testInv.DutTopology.Duts, device.GetDut())
 	}
+	// Populate Partner related info.
+	populatePartnerInfo(ctx, testInv, sk)
 }
 
 // getPrimaryDut get the primary Dut if exists. Otherwise, return nil.
@@ -255,9 +257,7 @@ func populatePrimaryBuildInfo(
 	if buildTarget := common.GetValueFromRequestKeyvals(ctx, sk.CftTestRequest, sk.CrosTestRunnerRequest, "build_target"); buildTarget != "" {
 		primaryBuildInfo.BuildTarget = buildTarget
 	}
-
 	populatePrimaryBuildMetadata(ctx, primaryBuildInfo, sk, botDims)
-
 }
 
 // populatePrimaryBuildMetadata populates primary build metadata.
@@ -556,6 +556,20 @@ func populateTestRunsInfo(
 	}
 
 	resultProto.TestRuns = testRuns
+}
+
+// populatePartnerInfo populates partner info.
+func populatePartnerInfo(
+	ctx context.Context,
+	testInv *artifactpb.TestInvocation,
+	sk *data.HwTestStateKeeper) {
+	testInv.PartnerInfo = &artifactpb.PartnerInfo{}
+	if sk.CommonConfig != nil {
+		partnerInfo := sk.CommonConfig.GetPartnerConfig()
+		if partnerInfo != nil && partnerInfo.GetAccountId() != 0 {
+			testInv.PartnerInfo.AccountId = partnerInfo.GetAccountId()
+		}
+	}
 }
 
 // getTagValues gets tag values from provided string pairs.
