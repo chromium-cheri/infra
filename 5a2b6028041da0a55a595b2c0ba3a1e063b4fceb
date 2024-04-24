@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "085cd64d_a2657799",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T01:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2067aa_fe3b29af",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395efb0b_0439c93c",
@@ -131,6 +155,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9bf8e8_13e23433",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T01:10:29Z",
+      "side": 1,
+      "message": "I added params back.\n\nI still don\u0027t think we\u0027d ever use them, IMO we _should_ be updating the code if timeouts need increasing.",
+      "parentUuid": "ba3c30dc_afbf4d73",
+      "range": {
+        "startLine": 279,
+        "startChar": 27,
+        "endLine": 279,
+        "endChar": 40
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce68856f_3a09009e",
@@ -144,6 +192,30 @@
       "writtenOn": "2024-04-22T21:41:33Z",
       "side": 1,
       "message": "please receive timouts as params of exec for flexibility of exec",
+      "range": {
+        "startLine": 284,
+        "startChar": 27,
+        "endLine": 284,
+        "endChar": 40
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab42c71_f904c2f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T01:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce68856f_3a09009e",
       "range": {
         "startLine": 284,
         "startChar": 27,
