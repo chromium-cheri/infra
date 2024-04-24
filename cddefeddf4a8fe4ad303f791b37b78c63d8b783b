@@ -16,6 +16,24 @@
       "message": "We won\u0027t want to release this change until we\u0027re ready for the DM integration.",
       "revId": "cddefeddf4a8fe4ad303f791b37b78c63d8b783b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8ff53b_5655b20c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-04-24T23:12:09Z",
+      "side": 1,
+      "message": "At that point, we will be able to change the scheduke server URL this code is hitting from dev to prod.\n\nThat said, I did test every command on devices in the schedukeTest pool.",
+      "parentUuid": "4fa45ff1_494c28e1",
+      "revId": "cddefeddf4a8fe4ad303f791b37b78c63d8b783b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
