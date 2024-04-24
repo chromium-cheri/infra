@@ -12,21 +12,21 @@ import (
 	"strconv"
 	"strings"
 
+	"infra/cmd/crosfleet/internal/buildbucket"
+	"infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/site"
+	"infra/cmd/crosfleet/internal/ufs"
+	crosbb "infra/cros/lib/buildbucket"
+	ufspb "infra/unifiedfleet/api/v1/rpc"
+
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	"github.com/maruel/subcommands"
-
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	luciflag "go.chromium.org/luci/common/flag"
-
-	"infra/cmd/crosfleet/internal/buildbucket"
-	"infra/cmd/crosfleet/internal/common"
-	"infra/cmd/crosfleet/internal/site"
-	"infra/cmd/crosfleet/internal/ufs"
-	crosbb "infra/cros/lib/buildbucket"
 )
 
 // suiteCmdName is the name of the `crosfleet run suite` command.
@@ -89,7 +89,7 @@ func (c *suiteRun) Run(a subcommands.Application, args []string, env subcommands
 		return 1
 	}
 
-	ufsClient, err := ufs.NewUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
+	ufsClient, err := ufs.NewClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
 	if err != nil {
 		common.PrintCmdError(a, err)
 		return 2
@@ -102,7 +102,7 @@ func (c *suiteRun) Run(a subcommands.Application, args []string, env subcommands
 	return 0
 }
 
-func (c *suiteRun) innerRun(a subcommands.Application, args []string, ctx context.Context, ctpBBClient buildbucket.Client, ufsClient ufs.Client) error {
+func (c *suiteRun) innerRun(a subcommands.Application, args []string, ctx context.Context, ctpBBClient buildbucket.Client, ufsClient ufspb.FleetClient) error {
 	bbService := c.envFlags.Env().BuildbucketService
 	if err := c.validateAndAutocompleteFlags(ctx, &c.Flags, args, suiteCmdName, bbService, c.authFlags, c.printer); err != nil {
 		return err

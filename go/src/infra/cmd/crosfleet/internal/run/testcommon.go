@@ -17,9 +17,7 @@ import (
 	"infra/cmd/crosfleet/internal/flagx"
 	crosfleetpb "infra/cmd/crosfleet/internal/proto"
 	"infra/cmd/crosfleet/internal/site"
-	"infra/cmd/crosfleet/internal/ufs"
 	"infra/cmdsupport/cmdlib"
-
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -546,7 +544,7 @@ func testOrSuiteNamesTag(names []string) string {
 // This method calls UFS CheckFleetTestsPolicy RPC for each testName, board, image and model combination.
 // The test run stops if an invalid board or image is specified.
 // After this validation only valid models and tests will be used in the run command.
-func (c *testCommonFlags) verifyFleetTestsPolicy(ctx context.Context, ufsClient ufs.Client, cmdName string,
+func (c *testCommonFlags) verifyFleetTestsPolicy(ctx context.Context, ufsClient ufsapi.FleetClient, cmdName string,
 	testNames []string, allowPublicUserAccount bool) (*fleetValidationResults, error) {
 	validTestNamesMap := map[string]bool{}
 	validModelsMap := map[string]bool{}

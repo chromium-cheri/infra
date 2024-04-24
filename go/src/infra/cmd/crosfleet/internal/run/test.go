@@ -70,7 +70,7 @@ func (c *testRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	ufsClient, err := ufs.NewUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
+	ufsClient, err := ufs.NewClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
 	if err != nil {
 		return err
 	}

@@ -6,26 +6,17 @@ package ufs
 
 import (
 	"context"
+
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/grpc/prpc"
-	"google.golang.org/grpc"
-
-	models "infra/unifiedfleet/api/v1/models"
-	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
-// Client exposes a deliberately chosen subset of the UFS functionality.
-type Client interface {
-	GetMachineLSE(context.Context, *ufsapi.GetMachineLSERequest, ...grpc.CallOption) (*models.MachineLSE, error)
-	GetMachine(context.Context, *ufsapi.GetMachineRequest, ...grpc.CallOption) (*models.Machine, error)
-	CheckFleetTestsPolicy(context.Context, *ufsapi.CheckFleetTestsPolicyRequest, ...grpc.CallOption) (*ufsapi.CheckFleetTestsPolicyResponse, error)
-}
-
-// newUFSClient returns a new client to interact with the Unified Fleet System.
-func NewUFSClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (Client, error) {
+// NewClient returns a new client to interact with the Unified Fleet System.
+func NewClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufsapi.FleetClient, error) {
 	httpClient, err := cmdlib.NewHTTPClient(ctx, authFlags)
 	if err != nil {
 		return nil, err

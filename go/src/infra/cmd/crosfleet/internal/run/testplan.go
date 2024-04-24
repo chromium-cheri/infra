@@ -8,15 +8,15 @@ import (
 	"fmt"
 	"os"
 
-	"go.chromium.org/luci/common/cli"
-
-	"github.com/maruel/subcommands"
-	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
-	"go.chromium.org/luci/auth/client/authcli"
 	"infra/cmd/crosfleet/internal/buildbucket"
 	"infra/cmd/crosfleet/internal/common"
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmd/crosfleet/internal/ufs"
+
+	"github.com/maruel/subcommands"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
 )
 
 // testPlanCmdName is the name of the `crosfleet run testplan` command.
@@ -82,7 +82,7 @@ func (c *planRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	ufsClient, err := ufs.NewUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
+	ufsClient, err := ufs.NewClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
 	if err != nil {
 		return err
 	}

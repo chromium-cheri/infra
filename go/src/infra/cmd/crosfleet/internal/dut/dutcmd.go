@@ -6,6 +6,7 @@ package dut
 
 import (
 	"fmt"
+
 	"infra/cmd/crosfleet/internal/common"
 
 	"github.com/maruel/subcommands"
@@ -46,7 +47,7 @@ type dutCmdRun struct {
 func (c *dutCmdRun) Run(a subcommands.Application, args []string, _ subcommands.Env) int {
 	status := subcommands.Run(dutApplication, args)
 	if status == 0 {
-		common.WriteCrosfleetUIPromptStderr(args)
+		common.WriteCrosfleetUIPromptStderr()
 	}
 	return status
 }
