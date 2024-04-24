@@ -16,6 +16,29 @@
       "message": "I\u0027m going to make this a configurable field in a later CL. This CL was necessary for testing locally and in staging service. I made some change to the staging infra.",
       "revId": "4f8c47daa0e7d3684eed548e10a15e567c2af81d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc54041e_62ec57fd",
+        "filename": "go/src/infra/device_manager/internal/database/alloydb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T21:42:43Z",
+      "side": 1,
+      "message": "Assuming these are sections that you mentioned will become configurable later?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "4f8c47daa0e7d3684eed548e10a15e567c2af81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
