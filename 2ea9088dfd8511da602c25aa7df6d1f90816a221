@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893ab8d8_dc5f41bb",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T23:19:26Z",
+      "side": 1,
+      "message": "optional: break here (but needs to be removed later) if this is the only field to populate for now.",
+      "revId": "2ea9088dfd8511da602c25aa7df6d1f90816a221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
