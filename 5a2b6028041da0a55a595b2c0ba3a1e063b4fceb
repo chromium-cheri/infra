@@ -249,6 +249,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6271f89f_1b7cc6ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T19:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016c23bb_a414ea20",
+      "range": {
+        "startLine": 347,
+        "startChar": 47,
+        "endLine": 347,
+        "endChar": 59
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a9c477_abf6be19",
@@ -262,6 +286,30 @@
       "writtenOn": "2024-04-22T21:41:33Z",
       "side": 1,
       "message": "please receive timouts as params of exec for flexibility of exec",
+      "range": {
+        "startLine": 352,
+        "startChar": 46,
+        "endLine": 352,
+        "endChar": 60
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6421e7f3_3c9ae239",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T19:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a9c477_abf6be19",
       "range": {
         "startLine": 352,
         "startChar": 46,
