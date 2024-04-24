@@ -46,6 +46,30 @@
       },
       "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99de3c5_e8e25cee",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T23:22:40Z",
+      "side": 1,
+      "message": "`pt_bug_id` or `project_tracke_bug_id`?\n\nUpstream translation is preferred though adapter could map them if needed when upstream change is not practical.",
+      "parentUuid": "69e46d49_42fc2436",
+      "range": {
+        "startLine": 484,
+        "startChar": 32,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
