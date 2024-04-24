@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f5e9ec_438e8100",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-24T23:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a95d44c_882eb790",
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bea34d1_949a596a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-23T04:40:02Z",
       "side": 1,
       "message": "I see you have comments for remove duplicates but probably adding a if statement here is easier?\nE.g. \n```\nif sku !\u003d \"\" {\n    out \u003d append(out, getLocationFallbackSequence(typ, board, model, sku, location)...)\n}\n```\n\nSame applies to model and board.",
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936681ca_7db810e0",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-24T23:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bea34d1_949a596a",
       "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1069dca_376de9d0",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-24T23:01:35Z",
+      "side": 1,
+      "message": "I removed the helper function. I still have a function `NewIndicatorEntity` that takes in empty strings, but that is only used in tests. I don\u0027t know whether this comment is still relevant or not with the new changes.",
+      "parentUuid": "72fcd246_71a3f66e",
+      "range": {
+        "startLine": 97,
+        "startChar": 66,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f3a3b7a_3de42636",
         "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
         "patchSetId": 4
@@ -71,6 +131,30 @@
       "writtenOn": "2024-04-23T04:40:02Z",
       "side": 1,
       "message": "Do we need to pass in a slice of attributes? When `usefallbacks` set to `true` we should be able to generate fall backs from `GetIndicatorFallbacks()`.\n\nAlso consider move `GetIndicatorFallbacks` and its helper function to here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "1b7c7e058c651068faee62e9f2b78f5bea69c1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a01daf_c7d48a6d",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-24T23:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3a3b7a_3de42636",
       "range": {
         "startLine": 19,
         "startChar": 48,
