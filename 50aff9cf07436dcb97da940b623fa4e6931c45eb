@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e209f193_cff0034a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/deviceleasing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-04-24T21:23:33Z",
+      "side": 1,
+      "message": "Done. Reorganized most things among a couple different helper packages.",
+      "parentUuid": "d5549c04_853a7913",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "50aff9cf07436dcb97da940b623fa4e6931c45eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492a8eb9_e505dc99",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-24T20:33:13Z",
       "side": 1,
       "message": "always one?",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "50aff9cf07436dcb97da940b623fa4e6931c45eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b22f96_fd9ac952",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/deviceleasing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-04-24T21:23:33Z",
+      "side": 1,
+      "message": "yes, since we\u0027ll never lease more than one at a time. We just need a key since the request proto is keyed.",
+      "parentUuid": "492a8eb9_e505dc99",
       "range": {
         "startLine": 30,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e0ecbd_0cfe62dd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-04-24T21:23:33Z",
+      "side": 1,
+      "message": "added the bug to the TODO. Yeah, we need to do this after we make sure everything runs on dev.",
+      "parentUuid": "1402d608_4a5f7c93",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "50aff9cf07436dcb97da940b623fa4e6931c45eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90dbd631_d0a12d1d",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-24T20:33:13Z",
       "side": 1,
       "message": "this will strigify the status code; do we not use scheduke error code anymore upstream? if there is a chance that this will be used, consider creating a custom error type",
+      "range": {
+        "startLine": 217,
+        "startChar": 26,
+        "endLine": 217,
+        "endChar": 61
+      },
+      "revId": "50aff9cf07436dcb97da940b623fa4e6931c45eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5ea92e_974ebfd3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-04-24T21:23:33Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to expose the status code to parse anywhere upstream. Users should only expect 200s if they\u0027re formatting the req correctly.",
+      "parentUuid": "90dbd631_d0a12d1d",
       "range": {
         "startLine": 217,
         "startChar": 26,
