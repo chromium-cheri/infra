@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e71b41b2_edb53263",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T23:28:00Z",
+      "side": 1,
+      "message": "Consider use `go.chromium.org/luci/common/errors` for consistency? I see we have uses of both errors lib across this project, so probably worth a separate CL to update those still uses built-in `errors`.",
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f119ad_58f571a7",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T23:28:00Z",
+      "side": 1,
+      "message": "More of a question than a comment, is the reason to use a struct instead of `type LabelValues string[]` here because we foreseen LabelValues may contains more than a list of string?",
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c6b46e_370be56e",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T23:28:00Z",
+      "side": 1,
+      "message": "Not need to address it immediately, but we probably need to think about what kind of error handling mechanism we want to use? E.g. if an error happens on a single device, do we want to blocks all results, or just warning/alert but still serves other valid device records?",
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be740abb_ace11b75",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T23:28:00Z",
+      "side": 1,
+      "message": "nit: this can be consolidated into one line.",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 17
+      },
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
