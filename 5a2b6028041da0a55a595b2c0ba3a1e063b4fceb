@@ -297,6 +297,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3bfe7c_d0a94e14",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T19:38:35Z",
+      "side": 1,
+      "message": "Done (for real this time)",
+      "parentUuid": "9bb4291c_a2480540",
+      "range": {
+        "startLine": 347,
+        "startChar": 47,
+        "endLine": 347,
+        "endChar": 59
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a9c477_abf6be19",
@@ -382,6 +406,30 @@
       "side": 1,
       "message": "Oh I missed those my bad. Was mixing it up with the other ones. Will fix real quick.",
       "parentUuid": "c8ae9cb4_d1e1cfa9",
+      "range": {
+        "startLine": 352,
+        "startChar": 46,
+        "endLine": 352,
+        "endChar": 60
+      },
+      "revId": "5a2b6028041da0a55a595b2c0ba3a1e063b4fceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57febbb_004f4107",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-24T19:38:35Z",
+      "side": 1,
+      "message": "Done (for real this time)",
+      "parentUuid": "bdf1b8f9_bb627824",
       "range": {
         "startLine": 352,
         "startChar": 46,
