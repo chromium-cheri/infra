@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f859955_d4a0f777",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T23:17:27Z",
+      "side": 1,
+      "message": "put the `if` on separate line similar to the testCaseInfo one above?",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e8e6aa_bdd9a0ab",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T23:17:27Z",
+      "side": 1,
+      "message": "nit: just `testHarness`?",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0c0cd5_0aee5aea",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-24T23:17:27Z",
+      "side": 1,
+      "message": "Would there be a way to automate this so this does not need to be maintained?\nGranted test harness usually only added fairly rarely.",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
