@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8a33f46_38f6cb39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-24T21:44:36Z",
+      "side": 1,
+      "message": "Removed Ashish since he is on a long OOO and there is a -1, note that the CL has been entirely reorganized after the -1.",
+      "revId": "4f8c47daa0e7d3684eed548e10a15e567c2af81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc54041e_62ec57fd",
         "filename": "go/src/infra/device_manager/internal/database/alloydb.go",
         "patchSetId": 15
