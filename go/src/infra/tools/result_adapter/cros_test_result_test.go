@@ -46,6 +46,9 @@ const (
 
 	// Test result JSON file with warning test results and a long reason.
 	warnTestResultWithLongReasonFile = "test_data/cros_test_result/warn_test_result_with_long_reason.json"
+
+	// Test result JSON file with full information including partner info.
+	fullPartnerTestResultFile = "test_data/cros_test_result/full_test_result_with_partner_info.json"
 )
 
 func TestCrosTestResultConversions(t *testing.T) {
@@ -520,5 +523,78 @@ func TestCrosTestResultConversions(t *testing.T) {
 					ShouldHaveLength, 1024)
 			}
 		})
+		Convey(`Check the full list of tags with partner info`, func() {
+			testResultsJSON := ReadJSONFileToString(fullPartnerTestResultFile)
+			results := &CrosTestResult{}
+			err := results.ConvertFromJSON(strings.NewReader(testResultsJSON))
+			So(err, ShouldBeNil)
+			testResults, err := results.ToProtos(ctx)
+			So(err, ShouldBeNil)
+
+			expected := []*sinkpb.TestResult{
+				{
+					TestId:    "rlz_CheckPing",
+					Expected:  true,
+					Status:    pb.TestStatus_PASS,
+					StartTime: timestamppb.New(parseTime("2022-09-07T18:53:33.983328614Z")),
+					Duration:  &duration.Duration{Seconds: 60},
+					Tags: SortTags([]*pb.StringPair{
+						pbutil.StringPair("account_id", "4"),
+						pbutil.StringPair("analytics_name", "Bluetooth_Sa_Perbuild"),
+						pbutil.StringPair("ancestor_buildbucket_ids", "8814950840874708945,8814951792758733697"),
+						pbutil.StringPair("ash_version", "109.0.5391.0"),
+						pbutil.StringPair("board", "hatch"),
+						pbutil.StringPair("branch", "main"),
+						pbutil.StringPair("bug_component", "b:1234"),
+						pbutil.StringPair("build", "R106-15048.0.0"),
+						pbutil.StringPair("buildbucket_builder", "test_runner-dev"),
+						pbutil.StringPair("carrier", "CARRIER_ESIM"),
+						pbutil.StringPair("cbx", "true"),
+						pbutil.StringPair("chameleon_type", "V2,V3"),
+						pbutil.StringPair("channel", "DEV"),
+						pbutil.StringPair("contacts", "user@google.com"),
+						pbutil.StringPair("criteria", "Tauto wrapper for specified tast tests"),
+						pbutil.StringPair("ctp_fwd_task_name", "Bluetooth_Sa_Perbuild"),
+						pbutil.StringPair("declared_name", "hatch-cq/R102-14632.0.0-62834-8818718496810023809/wificell-cq/tast.wificell-cq"),
+						pbutil.StringPair("dlm_sku_id", "16968"),
+						pbutil.StringPair("suite", "arc-cts-vm"),
+						pbutil.StringPair("drone", "skylab-drone-deployment-prod-6dc79d4f9-czjlj"),
+						pbutil.StringPair("drone_server", "chromeos4-row4-rack1-drone8"),
+						pbutil.StringPair("hostname", "chromeos15-row4-rack5-host1"),
+						pbutil.StringPair("hwid_sku", "katsu_MT8183_0B"),
+						pbutil.StringPair("image", "hatch-cq/R106-15048.0.0"),
+						pbutil.StringPair("is_cft_run", "True"),
+						pbutil.StringPair("job_name", "bb-8818737803155059937-chromeos/general/Full"),
+						pbutil.StringPair("kernel_version", "5.4.151-16902-g93699f4e73de"),
+						pbutil.StringPair("lacros_version", "109.0.5391.0"),
+						pbutil.StringPair("logs_url", "gs://chromeos-test-logs/test-runner/prod/2022-09-07/98098abe-da4f-4bfa-bef5-9cbc4936da03"),
+						pbutil.StringPair("main_builder_name", "main-release"),
+						pbutil.StringPair("model", "nipperkin"),
+						pbutil.StringPair("modem_type", "MODEM_TYPE_FIBOCOMM_L850GL"),
+						pbutil.StringPair("multiduts", "False"),
+						pbutil.StringPair("owners", "owner1@test.com,owner2@test.com"),
+						pbutil.StringPair("pool", "ChromeOSSkylab"),
+						pbutil.StringPair("qs_account", "unmanaged_p2"),
+						pbutil.StringPair("queued_time", "2022-06-03 18:53:33.983328614 +0000 UTC"),
+						pbutil.StringPair("requirements", "requirement 1,requirement 2"),
+						pbutil.StringPair("ro_fwid", "Google_Voema.13672.224.0"),
+						pbutil.StringPair("rw_fwid", "Google_Voema.13672.224.0"),
+						pbutil.StringPair("suite_task_id", "59ef5e9532bbd611"),
+						pbutil.StringPair("task_id", "59f0e13fe7af0710"),
+						pbutil.StringPair("label_pool", "DUT_POOL_QUOTA"),
+						pbutil.StringPair("ufs_zone", "ZONE_SFO36_OS"),
+						pbutil.StringPair("wifi_chip", "marvell"),
+						pbutil.StringPair("wifi_router_models", "gale"),
+					}),
+				},
+			}
+			err = PopulateProperties(expected[0], results.TestResult.TestRuns[0])
+			So(err, ShouldBeNil)
+
+			So(testResults, ShouldHaveLength, 1)
+			So(testResults, ShouldResembleProto, expected)
+			So(testResults[0].GetProperties().GetFields(), ShouldNotBeEmpty)
+		})
+
 	})
 }
