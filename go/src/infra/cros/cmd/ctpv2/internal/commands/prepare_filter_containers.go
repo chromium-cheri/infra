@@ -193,7 +193,7 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 	for _, filter := range ctpFilters {
 		containerInfoList.PushBack(CtpFilterToContainerInfo(filter, build))
 	}
-	step.Log("Container Info queue").Write(common.ListToJson(containerInfoList))
+	step.Log("Container UFSDeviceInfo queue").Write(common.ListToJson(containerInfoList))
 
 	cmd.ContainerInfoQueue = containerInfoList
 

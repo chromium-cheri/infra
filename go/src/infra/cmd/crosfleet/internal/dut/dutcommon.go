@@ -7,17 +7,21 @@ package dut
 import (
 	"context"
 	"fmt"
+	"strings"
+
+	"infra/cmd/crosfleet/internal/common"
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
 	ufsutil "infra/unifiedfleet/app/util"
-
-	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
+	"google.golang.org/grpc/metadata"
 )
+
+const schedukePoolsURL = "https://chrome-internal.googlesource.com/chromeos/infra/config/+/refs/heads/main/testingconfig/ctp2_pools.txt?format=text"
 
 // newSwarmingBotClient returns a new bot client service to interact with.
 func newSwarmingBotsClient(ctx context.Context, swarmingHost string, authFlags *authcli.Flags) (swarmingapi.BotsClient, error) {
@@ -71,4 +75,13 @@ func countBotsWithDims(ctx context.Context, s swarmingapi.BotsClient, dimsMap ma
 func contextWithOSNamespace(ctx context.Context) context.Context {
 	osMetadata := metadata.Pairs(ufsutil.Namespace, ufsutil.OSNamespace)
 	return metadata.NewOutgoingContext(ctx, osMetadata)
+}
+
+// schedukePools retrieves the Swarming pools that Scheduke currently schedules.
+func schedukePools() ([]string, error) {
+	fileText, err := common.FetchFileFromURL(schedukePoolsURL)
+	if err != nil {
+		return nil, err
+	}
+	return strings.Split(string(fileText), ","), nil
 }
