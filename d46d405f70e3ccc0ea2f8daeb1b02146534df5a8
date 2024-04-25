@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e41f1f_f7403eda",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-04-25T16:37:05Z",
+      "side": 1,
+      "message": "I understand your point, and I appreciate the clarification.\nI will keep you all updated on any newer provisioning process, but a turn down would make things easier.",
+      "parentUuid": "00ecbc88_4b15439e",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 329,
+        "endChar": 18
+      },
+      "revId": "d46d405f70e3ccc0ea2f8daeb1b02146534df5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "427ecbab_4562cec3",
