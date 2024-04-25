@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20b1b50_39aade7e",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-25T17:02:39Z",
+      "side": 1,
+      "message": "i agree. i want to do so, but it requires figure out container logic and additional complicate the logic to work with containers. all of tghat just requires time which we do not have at this point. if something will come which force the migration then i will be happy to initiate it.",
+      "parentUuid": "99e41f1f_f7403eda",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 329,
+        "endChar": 18
+      },
+      "revId": "d46d405f70e3ccc0ea2f8daeb1b02146534df5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "427ecbab_4562cec3",
