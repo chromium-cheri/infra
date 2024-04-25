@@ -11,3 +11,6 @@ This file is a quasi-structured list of complaints.
 3) We need a function for creating dollar amounts as a money.Money from a float.
 
 4) We need a library of fake UFS data. Creating a new fake UFS entity is too annoying.
+
+5) For location and filter, we convert back and forth between strings and the enum like twice in the whole get-ci flow.
+Maybe don't do that.

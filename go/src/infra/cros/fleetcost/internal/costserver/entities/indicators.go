@@ -161,25 +161,19 @@ func ApplyFilter(query *datastore.Query, filter *fleetcostAPI.ListCostIndicators
 	if filter.GetSku() != "" {
 		query = query.Eq("sku", filter.GetSku())
 	}
-	// TODO(gregorynisbet): Put this is a location normalization helper function.
-	location, err := utils.ToLocation(filter.GetLocation())
-	switch {
-	case err != nil:
-		return nil, err
-	case location == fleetcostpb.Location_LOCATION_ALL:
-		// do nothing
-	default:
+	if filter.GetLocation() != "" {
+		location, err := utils.ToLocation(filter.GetLocation())
+		if err != nil {
+			return nil, err
+		}
 		query = query.Eq("location", location.String())
 	}
-	// TODO(gregorynisbet): Put this is a type normalization helper function.
-	typ, err := utils.ToIndicatorType(filter.GetType())
-	switch {
-	case err != nil:
-		return nil, err
-	case typ == fleetcostpb.IndicatorType_INDICATOR_TYPE_UNKNOWN:
-		// do nothing
-	default:
-		query = query.Eq("location", location.String())
+	if filter.GetType() != "" {
+		typ, err := utils.ToIndicatorType(filter.GetType())
+		if err != nil {
+			return nil, err
+		}
+		query = query.Eq("type", typ.String())
 	}
 	return query, nil
 }

@@ -76,7 +76,7 @@ func ToCostCadence(x string) (fleetcostpb.CostCadence, error) {
 // ToLocation converts a string to a location.
 func ToLocation(x string) (fleetcostpb.Location, error) {
 	if x == "" {
-		return fleetcostpb.Location_LOCATION_ALL, nil
+		return fleetcostpb.Location_LOCATION_UNKNOWN, nil
 	}
 	out, err := lookupValue(fleetcostpb.Location_value, x, "LOCATION")
 	return fleetcostpb.Location(out), err

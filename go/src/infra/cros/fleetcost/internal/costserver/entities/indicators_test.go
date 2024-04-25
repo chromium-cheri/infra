@@ -407,8 +407,8 @@ func TestApplyFilter(t *testing.T) {
 	})
 
 	query, err := entities.ApplyFilter(datastore.NewQuery(entities.CostIndicatorKind), &fleetcostAPI.ListCostIndicatorsFilter{
-		Location: fleetcostpb.Location_LOCATION_ALL.String(),
-		Type:     fleetcostpb.IndicatorType_INDICATOR_TYPE_UNKNOWN.String(),
+		Location: "",
+		Type:     "",
 	})
 	if err != nil {
 		panic(err)

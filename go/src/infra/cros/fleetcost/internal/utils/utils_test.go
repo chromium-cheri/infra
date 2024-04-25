@@ -204,13 +204,9 @@ func TestToLocation(t *testing.T) {
 		output fleetcostpb.Location
 	}{
 		{
-			// The absence of a location given on the command line indicates
-			// that the user intends *not* to restrict their search by location.
-			// That is the rationale that informs this behavior, even though
-			// Location_LOCATION_ALL is not actually the zero value of this proto.
 			name:   "empty",
 			input:  "",
-			output: fleetcostpb.Location_LOCATION_ALL,
+			output: fleetcostpb.Location_LOCATION_UNKNOWN,
 		},
 		{
 			name:   "all",
