@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1c4843_0e81f4f9",
+        "filename": "go/src/infra/build/siso/subcmd/query/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-25T08:36:18Z",
+      "side": 1,
+      "message": "Hmm.\nI thought `rule` is more narrow meaning in ninja, but ok.",
+      "parentUuid": "30764814_fc795fe4",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "ddec4f2ca45c92076f9aaa49014672569f4c482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6301e953_aab61cfb",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "ddec4f2ca45c92076f9aaa49014672569f4c482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1a5abc_d260bcca",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-25T08:36:18Z",
+      "side": 1,
+      "message": "added TODO",
+      "parentUuid": "6301e953_aab61cfb",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 20
+      },
       "revId": "ddec4f2ca45c92076f9aaa49014672569f4c482e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
