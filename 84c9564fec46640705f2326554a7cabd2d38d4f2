@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6430b38c_8a3fbd9e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-25T16:59:07Z",
+      "side": 1,
+      "message": "please move inside if block where it used to avoid extra initialization for else logic.",
+      "range": {
+        "startLine": 449,
+        "startChar": 1,
+        "endLine": 449,
+        "endChar": 30
+      },
+      "revId": "84c9564fec46640705f2326554a7cabd2d38d4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
