@@ -22,6 +22,30 @@
       },
       "revId": "6c314ee57aaef5db49a4c14bdf3abd015f9a995b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28be2799_b87c79ab",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-25T00:05:44Z",
+      "side": 1,
+      "message": "Done. Also checking for unknown type.",
+      "parentUuid": "e8552091_70c78b7f",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "6c314ee57aaef5db49a4c14bdf3abd015f9a995b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
