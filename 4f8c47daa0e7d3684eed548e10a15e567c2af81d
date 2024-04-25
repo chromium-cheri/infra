@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a56c559_4b33a11c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T18:06:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8a33f46_38f6cb39",
+      "revId": "4f8c47daa0e7d3684eed548e10a15e567c2af81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc54041e_62ec57fd",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-04-24T21:42:43Z",
       "side": 1,
       "message": "Assuming these are sections that you mentioned will become configurable later?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "4f8c47daa0e7d3684eed548e10a15e567c2af81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b175826c_a354bf4b",
+        "filename": "go/src/infra/device_manager/internal/database/alloydb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T18:06:52Z",
+      "side": 1,
+      "message": "Yes. That\u0027s correct.",
+      "parentUuid": "cc54041e_62ec57fd",
       "range": {
         "startLine": 21,
         "startChar": 1,
