@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f2b6e9_64daef78",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78bf182_0f77a106",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92545c1a_967b989d",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "super nit;\n\nbut this comment is useless. the code easily reads that your checking. The comment should say _why_ we are checking. EG:\n\n// checking to see if the TC was sharded; so that the UI representation can correctly track shards as\n\n\nor something like that 😊",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 34
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101624e8_bd075f48",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92545c1a_967b989d",
       "range": {
         "startLine": 230,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bffb044_20c5eeed",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "it is WAI. buildMap not empty \u0026 err not nil means there is at least one successful request generation. In this case we will mark the UI red so that users see that err(how many requests failed) but we will still go to next cmd to handle the successful reqs. added a comment on main return to make it clear.",
+      "parentUuid": "6ba6912a_b09f4e3f",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 91
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a805a25e_f677d799",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "is this redundant with L266?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 16
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a061f4_8a22a810",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "want the proto itself to eval to nil",
+      "parentUuid": "a805a25e_f677d799",
       "range": {
         "startLine": 267,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb186c2_61a26a1d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad65a00_19682863",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 140
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d86d4df_2618cb59",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "readability: make each proto flow its own method",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acbf582_60af23ab",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d86d4df_2618cb59",
       "range": {
         "startLine": 124,
         "startChar": 0,
@@ -163,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c5589f_766541d6",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7acf252f_af40b3d1",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43538e63_ed94a0a3",
@@ -176,6 +344,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "I think this is covered via \n\n`ExecutionMetadata: trHelper.suiteInfo.GetSuiteMetadata().GetExecutionMetadata(),` below",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 74
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabbac1f_9230b6e5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "this one doesn\u0027t really gets used anywhere. removed.",
+      "parentUuid": "43538e63_ed94a0a3",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -209,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dedcd67_8b12a3c1",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "96138b7c_cc564360",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 78
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4686d3e_f0d9e07f",
@@ -222,6 +438,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "there is no such thing as swarming labels for secondary targets",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 3
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e489ef_1a3c67c0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "e4686d3e_f0d9e07f",
       "range": {
         "startLine": 321,
         "startChar": 0,
@@ -255,6 +495,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce18e6c8_be06c8b8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "6684c30c_13778109",
+      "range": {
+        "startLine": 597,
+        "startChar": 48,
+        "endLine": 597,
+        "endChar": 52
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937d7280_d14425b8",
@@ -268,6 +532,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "is this fixed with the new shard/suite naming ?",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 74
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753226be_07987f23",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Yes, it\u0027s formatted properly now",
+      "parentUuid": "937d7280_d14425b8",
       "range": {
         "startLine": 599,
         "startChar": 0,
@@ -301,6 +589,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e7efda_64afb4b5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "it\u0027s still being used for old proto flow",
+      "parentUuid": "85279c03_e83b1c03",
+      "range": {
+        "startLine": 638,
+        "startChar": 5,
+        "endLine": 638,
+        "endChar": 32
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff909ac8_a45902cb",
@@ -314,6 +626,30 @@
       "writtenOn": "2024-04-25T00:43:09Z",
       "side": 1,
       "message": "Todo remove",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 20
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6a66d2_828c14fa",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff909ac8_a45902cb",
       "range": {
         "startLine": 671,
         "startChar": 0,
@@ -347,6 +683,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9a65ee_2f83e7b9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28619893_2caca659",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 89
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909ae097_339f2957",
@@ -370,6 +730,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aea202e_a6dcf180",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909ae097_339f2957",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 55
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68900def_bacdc94e",
@@ -383,6 +767,30 @@
       "writtenOn": "2024-04-25T00:51:42Z",
       "side": 1,
       "message": "I think we also need to be checking the `if critical` mark here as well. IIRC CTPv1 retries when a build is critical _and_ has retries specified?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 77
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ec4081_0c5c1d54",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-04-25T22:56:55Z",
+      "side": 1,
+      "message": "That criticality check is used by the orchestrator to retry the whole CTP run. CTP doesn\u0027t check criticality: http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go?l\u003d366",
+      "parentUuid": "68900def_bacdc94e",
       "range": {
         "startLine": 419,
         "startChar": 0,
