@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60419c1_b80ef622",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-25T01:26:26Z",
+      "side": 1,
+      "message": "optional: Generally I\u0027m more leaning towards functional style that returns the populated object vs modifying the input.(https://g3doc.corp.google.com/company/users/edand/gostyle.md#dont-modify-input-parameters).\n\nMain benefit is that it tends to be less error-prone as typically there\u0027d be only a few funcs that assembles them. \n\nHowever this doesn\u0027t seem to be the pattern in this file. I guess as the code in the file gets longer, we just have to be sure that the same fields are not inadvertently overwritten in some other funcs.",
+      "revId": "7c4e67f41ddc387f8a8e6eec4d6f55d328a35863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
