@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b4c8cb_e5e40698",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-04-25T20:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48d0827_6334a0c2",
+      "range": {
+        "startLine": 275,
+        "startChar": 34,
+        "endLine": 275,
+        "endChar": 35
+      },
+      "revId": "45a99212e77927da3ed7e97c123258dfbc0a19b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc22cd4_246a559a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-25T19:59:16Z",
       "side": 1,
       "message": "`%q`",
+      "range": {
+        "startLine": 281,
+        "startChar": 62,
+        "endLine": 281,
+        "endChar": 63
+      },
+      "revId": "45a99212e77927da3ed7e97c123258dfbc0a19b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b6e234_d25534ff",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-04-25T20:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc22cd4_246a559a",
       "range": {
         "startLine": 281,
         "startChar": 62,
