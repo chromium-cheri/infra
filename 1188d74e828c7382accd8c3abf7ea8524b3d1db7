@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbc525f_dc22b29e",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T22:49:37Z",
+      "side": 1,
+      "message": "I think this is probably the easiest to understand for this project since there are a few different type changes for the same \"object.\" So specifying which type to which type seems to make the most sense.",
+      "parentUuid": "74b32f60_fb373eb6",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "1188d74e828c7382accd8c3abf7ea8524b3d1db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e4dfc06_895419ea",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-23T22:33:26Z",
       "side": 1,
       "message": "nits: not need to repeat parent name as it will be added as pat of test report as that is convey in convey. (here and rest changes)",
+      "range": {
+        "startLine": 266,
+        "startChar": 10,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "1188d74e828c7382accd8c3abf7ea8524b3d1db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50145d36_918142a1",
+        "filename": "go/src/infra/device_manager/internal/controller/device_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T22:49:37Z",
+      "side": 1,
+      "message": "Acknowledged. I will clean up all the Convey tests in a different CL.",
+      "parentUuid": "6e4dfc06_895419ea",
       "range": {
         "startLine": 266,
         "startChar": 10,
