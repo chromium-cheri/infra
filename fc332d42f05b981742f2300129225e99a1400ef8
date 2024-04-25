@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbf528f_73aa2b87",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T22:45:39Z",
+      "side": 1,
+      "message": "Acknowledged. Opened b/337109277.",
+      "parentUuid": "e71b41b2_edb53263",
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2f119ad_58f571a7",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-24T23:28:00Z",
       "side": 1,
       "message": "More of a question than a comment, is the reason to use a struct instead of `type LabelValues string[]` here because we foreseen LabelValues may contains more than a list of string?",
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee22246_275fc82e",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T22:45:39Z",
+      "side": 1,
+      "message": "I don\u0027t quite remember the details, but I had problems with marshaling / value scanning when I tried `type SchedulableLabels map[string][]string` and what you mentioned. This worked fine and also gives us a bit more flexibility if needed in the future.",
+      "parentUuid": "e2f119ad_58f571a7",
       "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411a3bf8_82c01929",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T22:45:39Z",
+      "side": 1,
+      "message": "Acknowledged. Opened b/337109277.",
+      "parentUuid": "a8c6b46e_370be56e",
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be740abb_ace11b75",
@@ -65,6 +119,30 @@
       "writtenOn": "2024-04-24T23:28:00Z",
       "side": 1,
       "message": "nit: this can be consolidated into one line.",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 17
+      },
+      "revId": "fc332d42f05b981742f2300129225e99a1400ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415ae0dc_e4dd78a7",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-25T22:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be740abb_ace11b75",
       "range": {
         "startLine": 149,
         "startChar": 1,
