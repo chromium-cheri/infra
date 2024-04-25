@@ -40,7 +40,12 @@ WITH
     r.variant_hash,
     r.source_ref_hash,
     ANY_VALUE(COALESCE((SELECT value FROM UNNEST(r.tags) WHERE key = "test_name"), r.test_id)) AS test_name,
-    ANY_VALUE((SELECT value FROM UNNEST(r.tags) WHERE key = "step_name" limit 1)) as step_name,
+    ANY_VALUE((
+      SELECT value FROM UNNEST(r.tags)
+      WHERE key = "step_name"
+      -- Prefer the step_name for retry shards when exists.
+      ORDER BY CONTAINS_SUBSTR(value, " (retry shards)") DESC
+      LIMIT 1)) as step_name,
     -- we prefix 'rules' algorithms with 'a' and others with 'b' so that MIN chooses clusters in order of [rules, reason, testname].
     CONCAT(ANY_VALUE(project), '/', SUBSTR(MIN(CONCAT(
         IF
@@ -154,12 +159,22 @@ FROM
   latest_builds b,
   b.latest.steps s
 LEFT OUTER JOIN
+  b.latest.steps retry_step
+ON
+  CONTAINS_SUBSTR(retry_step.step_name, " (retry shards)")
+  AND s.step_name = REPLACE(retry_step.step_name, " (retry shards)", "")
+LEFT OUTER JOIN
   recent_tests_with_changepoint_analysis tr
 ON
   SAFE_CAST(tr.build_id AS int64) = b.latest.id
   AND (tr.step_name IS NULL OR tr.step_name = s.name)
 WHERE
-  (b.latest.status = 'FAILURE' AND s.status = 'FAILURE')
+  (
+    b.latest.status = 'FAILURE'
+    AND s.status = 'FAILURE'
+    -- Ignore the steps that had been retried.
+    AND retry_step.step_name IS NULL
+  )
   OR
   (
     b.latest.status = 'INFRA_FAILURE'
