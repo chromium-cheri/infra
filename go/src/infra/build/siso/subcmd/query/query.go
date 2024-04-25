@@ -24,6 +24,7 @@ func Cmd() *subcommands.Command {
 					Commands: []*subcommands.Command{
 						cmdDigraph(),
 						cmdIDEAnalysis(),
+						cmdStep(),
 						// TODO: add more subcommands (ninja's tool like commands, etc.
 						subcommands.CmdHelp,
 					},
