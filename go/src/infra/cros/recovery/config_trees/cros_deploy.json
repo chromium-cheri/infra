@@ -134336,6 +134336,34 @@
                   "run_control": "RERUN_AFTER_RECOVERY"
                 },
                 {
+                  "name": "Audit cellular composite labels",
+                  "exec_name": "cros_audit_cellular_composite_labels",
+                  "docs": [
+                    "Automatically populates/constructs additional cellular labels",
+                    "based on manually defined labels."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Is in cellular pool",
+                      "exec_name": "dut_is_in_pool_regex",
+                      "docs": [
+                        "Verify that DUT is not in a cellular pool."
+                      ],
+                      "exec_args": [
+                        "regex:(?i)^cellular"
+                      ],
+                      "run_control": "RUN_ONCE"
+                    },
+                    {
+                      "name": "has_cellular_info",
+                      "exec_name": "has_cellular_info",
+                      "run_control": "RERUN_AFTER_RECOVERY"
+                    }
+                  ],
+                  "allow_fail_after_recovery": true,
+                  "run_control": "RERUN_AFTER_RECOVERY"
+                },
+                {
                   "name": "Collect var/log/messages from DUT",
                   "exec_name": "cros_copy_to_logs",
                   "docs": [
