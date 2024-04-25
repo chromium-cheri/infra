@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78bf182_0f77a106",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "don\u0027t think you want this",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92545c1a_967b989d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "super nit;\n\nbut this comment is useless. the code easily reads that your checking. The comment should say _why_ we are checking. EG:\n\n// checking to see if the TC was sharded; so that the UI representation can correctly track shards as\n\n\nor something like that 😊",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 34
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba6912a_b09f4e3f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "what happens on the flow btwn this line, L258, and L204; when the build map is not empty; but there is an error?\n\nIt looks like we will make a UI red mark; but and format `err` but it wont be actually handled in L204--\u003eL212. Is this WAI?",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 91
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a805a25e_f677d799",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "is this redundant with L266?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 16
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad65a00_19682863",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "do not repeat yourself: w/ L125-129",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 140
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d86d4df_2618cb59",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "readability: make each proto flow its own method",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acf252f_af40b3d1",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "\u003e func `generateReqName` is unused\n\nPlease fix.",
+      "parentUuid": "26fd3b5b_d4c75fe4",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43538e63_ed94a0a3",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "I think this is covered via \n\n`ExecutionMetadata: trHelper.suiteInfo.GetSuiteMetadata().GetExecutionMetadata(),` below",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 74
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96138b7c_cc564360",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "only 3d will provide HWID; or a user custom request. I am 99% sure that HWID in multi-dut is only for the primary.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 78
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4686d3e_f0d9e07f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "there is no such thing as swarming labels for secondary targets",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 3
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6684c30c_13778109",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "lol. I think I wrote this comment `// suite name`.... remove it.",
+      "range": {
+        "startLine": 597,
+        "startChar": 48,
+        "endLine": 597,
+        "endChar": 52
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937d7280_d14425b8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "is this fixed with the new shard/suite naming ?",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 74
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85279c03_e83b1c03",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "Todo remove",
+      "range": {
+        "startLine": 638,
+        "startChar": 5,
+        "endLine": 638,
+        "endChar": 32
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff909ac8_a45902cb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:43:09Z",
+      "side": 1,
+      "message": "Todo remove",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 20
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
