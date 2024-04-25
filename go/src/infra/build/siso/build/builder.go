@@ -506,6 +506,7 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		b.stepSema,
 		b.localSema,
 		b.rewrapSema,
+		b.reproxySema,
 		b.remoteSema,
 		b.cacheSema,
 		b.cache.sema,
