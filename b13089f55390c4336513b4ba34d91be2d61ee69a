@@ -322,6 +322,75 @@
       },
       "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28619893_2caca659",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:51:42Z",
+      "side": 1,
+      "message": "Duration?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 89
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909ae097_339f2957",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:51:42Z",
+      "side": 1,
+      "message": "rm?",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 55
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68900def_bacdc94e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-04-25T00:51:42Z",
+      "side": 1,
+      "message": "I think we also need to be checking the `if critical` mark here as well. IIRC CTPv1 retries when a build is critical _and_ has retries specified?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 77
+      },
+      "revId": "b13089f55390c4336513b4ba34d91be2d61ee69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
