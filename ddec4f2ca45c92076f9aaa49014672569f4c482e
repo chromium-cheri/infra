@@ -1,6 +1,108 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "30764814_fc795fe4",
+        "filename": "go/src/infra/build/siso/subcmd/query/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-25T08:16:16Z",
+      "side": 1,
+      "message": "Does it make sense to call it `ninjarule` or `rule`?",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b8f92ba_7c58caa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/query/step.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": " $ siso query rule -C \u003cdir\u003e \u003ctargets\u003e\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/query/step.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "// cmdRule returns the Command for the `rule` subcommand provided by this package.\nfunc cmdRule() *subcommands.Command {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/query/step.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\t\tUsageLine: \"rule [-C \u003cdir\u003e] [\u003ctargets\u003e...]\",\n\t\tShortDesc: \"query build rule\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddec4f2ca45c92076f9aaa49014672569f4c482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6301e953_aab61cfb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-25T08:16:16Z",
+      "side": 1,
+      "message": "Is it possible to compare the printed ninja is actually correct?",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b540ae2_af72aecf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/271218091): Add tests for Print.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddec4f2ca45c92076f9aaa49014672569f4c482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c5624524_9645e2a0",
