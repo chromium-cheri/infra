@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dc0580_b0ed2aa7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-25T19:50:42Z",
+      "side": 1,
+      "message": "Please log something when you hit this code path in the first place.",
+      "revId": "a3296a365139829149861e7dc20f99cb735bfa41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aee4924_9b3f8bc2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-25T19:50:42Z",
+      "side": 1,
+      "message": "Consider logging on success too, CrOSSkylabAdmin can be tricky to debug.",
+      "revId": "a3296a365139829149861e7dc20f99cb735bfa41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
