@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63bf7028_266d7c8d",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/image/selection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-26T18:15:24Z",
+      "side": 1,
+      "message": "maybe also log that the next image was empty and we are falling back to current.",
+      "revId": "5d5adaa134895a0d1161fb39eb2fcc3648d48d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "856514fc_d2481adc",
         "filename": "go/src/infra/cros/recovery/internal/components/btpeer/image/selection.go",
         "patchSetId": 1
