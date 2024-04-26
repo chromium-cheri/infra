@@ -94,6 +94,30 @@
       },
       "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8f782d_67f4eafc",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-04-26T22:15:45Z",
+      "side": 1,
+      "message": "We just need a way to group the tags I think, can discuss more with Yasin also if we want to have a coordinate effort to group the growing dimensions in Testhaus along with the tags.",
+      "parentUuid": "f44bb309_2e08f0f0",
+      "range": {
+        "startLine": 484,
+        "startChar": 32,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
