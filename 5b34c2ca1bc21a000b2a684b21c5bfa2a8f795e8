@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cea605c_14fbac80",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-04-26T21:07:21Z",
+      "side": 1,
+      "message": "I think we need to make `Provision OS to expected image release` the toplevel action and change `OS image is up to date` to `OS image needs update` and make it a condition of `Provision OS to expected image release`.",
+      "parentUuid": "e1f960a8_b3f29d2f",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 6
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a87c5231_afb6eb04",
         "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
         "patchSetId": 1
