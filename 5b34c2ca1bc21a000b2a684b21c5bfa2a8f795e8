@@ -33,6 +33,132 @@
       "message": "will take a look after other cls are ready.",
       "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1683d3_25e5c01e",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:35:46Z",
+      "side": 1,
+      "message": "are we ok to block repair if we fail to fetch?",
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffec810d_17e53c91",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:35:46Z",
+      "side": 1,
+      "message": "please make it as exec of the action to reduce actions here and apply recovery actions here.",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 51
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf73c3a_197c7a09",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:35:46Z",
+      "side": 1,
+      "message": "please document what is avarge time to providion device and what to do if it fail (like where to file a bug)",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2becb0f7_5aa8ae66",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:35:46Z",
+      "side": 1,
+      "message": "nit: usually recovery actions always set to `RunControl: RunControl_ALWAYS_RUN,`",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 28
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f960a8_b3f29d2f",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:35:46Z",
+      "side": 1,
+      "message": "recovery action cannot have recovery actions! probably i need to add to config validation to flag it.",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 6
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87c5231_afb6eb04",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:35:46Z",
+      "side": 1,
+      "message": "that is validation, right? identify seems like read data from oS and not checks or fail if something does not matches.",
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
