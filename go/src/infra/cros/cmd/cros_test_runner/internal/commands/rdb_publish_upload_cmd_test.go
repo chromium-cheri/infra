@@ -296,6 +296,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						"branch-trigger":    "DEV",
 					},
 				},
+				ProjectTrackerMetadata: &artifactpb.ProjectTrackerMetadata{},
 			},
 			TestRuns: []*artifactpb.TestRun{
 				{
