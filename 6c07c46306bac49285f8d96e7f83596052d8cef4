@@ -46,6 +46,30 @@
       },
       "revId": "6c07c46306bac49285f8d96e7f83596052d8cef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958bc44c_1ff0a60a",
+        "filename": "go/src/infra/build/siso/toolsupport/ciderutil/proto/ide_query.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-04-26T07:27:56Z",
+      "side": 1,
+      "message": "fyi: go/piper-revisions-path-expressions#overview",
+      "parentUuid": "021f21f1_e3c38473",
+      "range": {
+        "startLine": 5,
+        "startChar": 76,
+        "endLine": 5,
+        "endChar": 78
+      },
+      "revId": "6c07c46306bac49285f8d96e7f83596052d8cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
