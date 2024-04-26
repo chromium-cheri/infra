@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29193ed_00b63c99",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:29:13Z",
+      "side": 1,
+      "message": "Make it a const?",
+      "range": {
+        "startLine": 42,
+        "startChar": 47,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37941bb4_c9999d2f",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:29:13Z",
+      "side": 1,
+      "message": "nit: consider make it only do compare and return a list of name, so we can handle `upsertDeviceData` in a single place.",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1ea2ed_9320c47b",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:29:13Z",
+      "side": 1,
+      "message": "Looks like we only publish event for active DUTs:\n1. How downstream(e.g. scheduke) knows a device is no longer available?\n2. If a device is inactive, should we just skip all dimension pulling logic, since it will fail anyway?",
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f7d1c5_10aeeb41",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:29:13Z",
+      "side": 1,
+      "message": "a fleet resource to present to scheduling layer.",
+      "range": {
+        "startLine": 20,
+        "startChar": 42,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722f03ca_6bdc2bd0",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:29:13Z",
+      "side": 1,
+      "message": "probably just name",
+      "range": {
+        "startLine": 21,
+        "startChar": 92,
+        "endLine": 21,
+        "endChar": 99
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea89947_31f41c25",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:29:13Z",
+      "side": 1,
+      "message": "Recommend to rename it to `GetOSResourceDims`, given it\u0027s a unit that we want to present to scheduling layer, not necessary a single device.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
