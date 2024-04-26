@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9393798f_5d54d58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-26T07:33:35Z",
+      "side": 1,
+      "message": "Let me submit this as it causes CQ failure, too.\nhttps://ci.chromium.org/ui/p/infra/builders/try/infra-try-jammy-64/b8749613037958519201/overview",
+      "revId": "e9ae7b0d33cfdf1a74c8eae456b710b0f17a1bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
