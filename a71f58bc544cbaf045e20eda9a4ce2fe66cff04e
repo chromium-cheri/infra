@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e6ebf3_d5e6b8cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-04-26T00:29:21Z",
+      "side": 1,
+      "message": "Hi Matthew and Erik, PTAL if this works for retry shards in CI and would it cause issue for other projects?",
+      "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
