@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8fd0b6_91bc5569",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-26T08:01:02Z",
+      "side": 1,
+      "message": "missing the expectation for `rule.Remote`. Is it better to separate assertions?",
+      "range": {
+        "startLine": 228,
+        "startChar": 49,
+        "endLine": 228,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98e3d6cc_ad007442",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_config_test.go",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "\t\tt.Errorf(\"Lookup(ctx, path, edge)\u003d%v, %v; want (rule.Remote, true)\", rule, ok)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa51203e8a2736cc3936a1403fb2857ec44c470a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
