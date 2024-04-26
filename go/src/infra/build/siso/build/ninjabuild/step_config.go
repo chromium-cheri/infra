@@ -348,6 +348,21 @@ func (sc StepConfig) Lookup(ctx context.Context, bpath *build.Path, edge *ninjau
 	}
 	actionName := edge.RuleName()
 	command := edge.RawBinding("command")
+	// we use RawBinding to avoid unnecessary evaluation, but
+	// need to unescape $ for ' ', ':', '$', but keep for ${var}.
+	// i.e. `C:` is `C$:`, and failed to match args0 below.
+	var sb strings.Builder
+	for i := 0; i < len(command); i++ {
+		if command[i] == '$' && i != len(command)-1 {
+			switch command[i+1] {
+			case ' ', ':', '$':
+				continue
+			}
+		}
+		sb.WriteByte(command[i])
+	}
+	command = sb.String()
+
 	args0, args, ok := strings.Cut(command, " ")
 	// ptyhon3.exe may be absolute path in depot_tools, but
 	// config uses "python3.exe"...
@@ -360,9 +375,9 @@ func (sc StepConfig) Lookup(ctx context.Context, bpath *build.Path, edge *ninjau
 			// TODO(b/277532415): preserve quote of args0?
 		}
 	}
-	if log.V(1) {
-		clog.Infof(ctx, "lookup action:%s out:%s args0:%s", actionName, out, args0)
-	}
+	// if log.V(1) {
+	clog.Infof(ctx, "lookup action:%s out:%s args0:%s", actionName, out, args0)
+	// }
 
 loop:
 	for _, c := range sc.Rules {
