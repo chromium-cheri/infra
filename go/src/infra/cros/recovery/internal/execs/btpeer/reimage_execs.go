@@ -11,8 +11,10 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/cros/recovery/internal/components/btpeer"
+	"infra/cros/recovery/internal/components/btpeer/image"
 	"infra/cros/recovery/internal/components/cache"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/wifirouter/ssh"
@@ -256,6 +258,11 @@ func createPartitionsExec(ctx context.Context, info *execs.ExecInfo) error {
 // extension.
 //
 // Image file must be stored in GCS under imageBaseGCSPath.
+//
+// If the image_path exec arg is unset and the expected image config is
+// specified in the exec scope, the expected image's path will be used. Will
+// fail if neither the image_path is set or expected image config is specified
+// in the exec scope.
 func downloadImageExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
 	runner := info.DefaultRunner()
@@ -265,7 +272,25 @@ func downloadImageExec(ctx context.Context, info *execs.ExecInfo) error {
 
 	// Validate/parse image URL.
 	if externalDownloadURL == "" {
-		return errors.Reason("download image: required image_path argument missing").Err()
+		btpeerScopeState, err := getBtpeerScopeState(ctx, info)
+		if err != nil {
+			return errors.Annotate(err, "download image: failed to get btpeer scope state").Err()
+		}
+		expectedImageConfig := btpeerScopeState.GetRaspiosCrosBtpeerImage().GetExpectedImageConfig()
+		if expectedImageConfig != nil {
+			if expectedImageConfig.GetUuid() == "" || expectedImageConfig.GetPath() == "" {
+				return errors.Reason("download image: expected image present in btpeer scope state, but is invalid: %s", expectedImageConfig).Err()
+			}
+			logging.Infof(
+				ctx,
+				"Download image exec arg image_path unset, downloading expected image from btpeer scope state with UUID %q and path %q",
+				expectedImageConfig.GetUuid(),
+				expectedImageConfig.GetPath(),
+			)
+			externalDownloadURL = expectedImageConfig.GetPath()
+		} else {
+			return errors.Reason("download image: required image_path argument missing and no expected image config specified in btpeer scope state").Err()
+		}
 	}
 	if !strings.HasPrefix(externalDownloadURL, imageBaseGCSPath) {
 		return errors.Reason("download image: image_path expected to be located in GCS under %q, got %q", imageBaseGCSPath, externalDownloadURL).Err()
@@ -447,6 +472,131 @@ func setPermanentBootPartitionExec(ctx context.Context, info *execs.ExecInfo) er
 	return nil
 }
 
+// fetchImageReleaseConfigExec downloads the current production btpeer image
+// release config from GCS through the btpeer host and stores it in the scope.
+func fetchImageReleaseConfigExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerScopeState, err := getBtpeerScopeState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "fetch image release config: failed to get btpeer scope state").Err()
+	}
+	if btpeerScopeState.GetRaspiosCrosBtpeerImage() == nil {
+		return errors.Reason("identify expected btpeer image: invalid btpeer scope state: RaspiosCrosBtpeerImage is nil").Err()
+	}
+	releaseConfig, err := image.FetchBtpeerImageReleaseConfig(ctx, info.DefaultRunner())
+	if err != nil {
+		return errors.Annotate(err, "fetch image release config").Err()
+	}
+	configJSON, err := image.MarshalBtpeerImageReleaseConfig(releaseConfig)
+	if err != nil {
+		return errors.Annotate(err, "fetch image release config").Err()
+	}
+	log.Infof(ctx, "Successfully retrieved btpeer image release config:\n%s", configJSON)
+	btpeerScopeState.GetRaspiosCrosBtpeerImage().ReleaseConfig = releaseConfig
+	return nil
+}
+
+// fetchInstalledBtpeerImageUUID reads the image UUID from the image
+// build info file present on all ChromeOS Raspberry Pi btpeer OS image
+// installations and stores it in the scope. Will fail if no build info file
+// is present unless the "allow_legacy_image" arg is true.
+func fetchInstalledBtpeerImageUUID(ctx context.Context, info *execs.ExecInfo) error {
+	const allowLegacyImageArg = "allow_legacy_image"
+	argsMap := info.GetActionArgs(ctx)
+	allowLegacyImage := argsMap.AsBool(ctx, allowLegacyImageArg, false)
+	btpeerScopeState, err := getBtpeerScopeState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "fetch installed btpeer image UUID: failed to get btpeer scope state").Err()
+	}
+	if btpeerScopeState.GetRaspiosCrosBtpeerImage() == nil {
+		return errors.Reason("fetch installed btpeer image UUID: invalid btpeer scope state: RaspiosCrosBtpeerImage is nil").Err()
+	}
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	hasImageBuildInfoFile, err := image.BtpeerHasImageBuildInfoFile(ctx, sshRunner)
+	if err != nil {
+		return errors.Annotate(err, "fetch installed btpeer image UUID").Err()
+	}
+	if !hasImageBuildInfoFile {
+		// No image file, assume that a legacy image is installed without an image UUID.
+		logging.Infof(ctx, "Btpeer resource %q identified as having a legacy OS image", info.GetActiveResource())
+		if allowLegacyImage {
+			return nil
+		}
+		return errors.Reason("fetch installed btpeer image UUID: no image build info file found on host and allow_no_image_uuid is false").Err()
+	}
+	buildInfo, err := image.FetchBtpeerImageBuildInfo(ctx, sshRunner)
+	if err != nil {
+		return errors.Annotate(err, "fetch installed btpeer image UUID: image build info file exists, but failed to read it").Err()
+	}
+	if buildInfo.GetImageUuid() == "" {
+		return errors.Reason("fetch installed btpeer image UUID: image build info file exists, but is missing its ImageUuid").Err()
+	}
+	logging.Infof(ctx, "Btpeer resource %q installed OS image UUID is %q", info.GetActiveResource(), buildInfo.GetImageUuid())
+	btpeerScopeState.GetRaspiosCrosBtpeerImage().InstalledImageUuid = buildInfo.GetImageUuid()
+	return nil
+}
+
+// identifyExpectedRaspiosCrosBtpeerImage identifies which btpeer image this
+// specific btpeer should have installed based on the release config and the
+// primary dut's hostname, and then stores it in the scope.
+func identifyExpectedBtpeerImageExec(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerScopeState, err := getBtpeerScopeState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "identify expected btpeer image: failed to get btpeer scope state").Err()
+	}
+	releaseConfig := btpeerScopeState.GetRaspiosCrosBtpeerImage().GetReleaseConfig()
+	if releaseConfig == nil {
+		return errors.Reason("identify expected btpeer image: invalid btpeer scope state: RaspiosCrosBtpeerImage.ReleaseConfig is nil").Err()
+	}
+	dut := info.GetDut()
+	if dut == nil {
+		return errors.Reason("identify expected btpeer image: dut is nil").Err()
+	}
+	expectedImageConfig, err := image.SelectBtpeerImageForDut(releaseConfig, dut.Name)
+	if err != nil {
+		return errors.Annotate(err, "identify expected btpeer image: failed to select image for btpeer with primary dut hostname %q", dut.Name).Err()
+	}
+	if expectedImageConfig.GetUuid() == "" || expectedImageConfig.GetPath() == "" {
+		return errors.Reason("identify expected btpeer image: image selected for btpeer with primary dut hostname %q, but is invalid: %s", dut.Name, expectedImageConfig).Err()
+	}
+	var expectedImageType string
+	if expectedImageConfig.GetUuid() == releaseConfig.GetCurrentImageUuid() {
+		expectedImageType = "current"
+	} else {
+		expectedImageType = "next"
+	}
+	log.Infof(
+		ctx,
+		"Selected %s image with UUID %q for btpeer resource %q with primary dut hostname %q",
+		expectedImageType,
+		expectedImageConfig.GetUuid(),
+		info.GetActiveResource(),
+		dut.Name,
+	)
+	btpeerScopeState.GetRaspiosCrosBtpeerImage().ExpectedImageConfig = expectedImageConfig
+	return nil
+}
+
+// assertBtpeerHasExpectedImageInstalled checks the btpeer scope state for
+// the expected image UUID and installed image UUID and fails if they differ.
+func assertBtpeerHasExpectedImageInstalled(ctx context.Context, info *execs.ExecInfo) error {
+	btpeerScopeState, err := getBtpeerScopeState(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "assert btpeer has expected image installed: failed to get btpeer scope state").Err()
+	}
+	actual := btpeerScopeState.GetRaspiosCrosBtpeerImage().GetInstalledImageUuid()
+	if actual == "" {
+		return errors.Reason("assert btpeer has expected image installed: invalid btpeer scope state: RaspiosCrosBtpeerImage.InstalledImageUuid is empty").Err()
+	}
+	expected := btpeerScopeState.GetRaspiosCrosBtpeerImage().GetExpectedImageConfig().GetUuid()
+	if expected == "" {
+		return errors.Reason("assert btpeer has expected image installed: invalid btpeer scope state: RaspiosCrosBtpeerImage.ExpectedImageConfig.Uuid is empty").Err()
+	}
+	if actual != expected {
+		return errors.Reason("assert btpeer has expected image installed: expected %q != actual %q", expected, actual).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("btpeer_enable_initrd", enableInitrdExec)
 	execs.Register("btpeer_disable_initrd", disableInitrdExec)
@@ -459,4 +609,8 @@ func init() {
 	execs.Register("btpeer_set_permanent_boot_partition", setPermanentBootPartitionExec)
 	execs.Register("btpeer_temp_boot_into_partition", setTempBootPartitionExec)
 	execs.Register("btpeer_provision_device", provisionExec)
+	execs.Register("btpeer_image_fetch_release_config", fetchImageReleaseConfigExec)
+	execs.Register("btpeer_image_fetch_installed_uuid", fetchInstalledBtpeerImageUUID)
+	execs.Register("btpeer_image_identify_expected", identifyExpectedBtpeerImageExec)
+	execs.Register("btpeer_image_assert_expected_installed", assertBtpeerHasExpectedImageInstalled)
 }
