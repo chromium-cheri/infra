@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b699ad_3928d7d2",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-26T21:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea42110b_af4eee9c",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 49
+      },
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b9156ac_e0f72653",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-26T01:40:26Z",
       "side": 1,
       "message": "I guess same comment apply to here, skip if it\u0027s empty string.",
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1adba9a_7d2dcf14",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-26T21:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9156ac_e0f72653",
       "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "935cb1ed_022251d7",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-26T21:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4af6b8e_cec43174",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd7e57a_4d0e35a7",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "869b6c6f_f9bccb51",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-26T21:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd7e57a_4d0e35a7",
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8388aae3_045aa32f",
@@ -94,6 +178,24 @@
       "writtenOn": "2024-04-26T01:40:26Z",
       "side": 1,
       "message": "This can easy to lead to unexpected behavior later, we can just error out when the string doesn\u0027t map to any location.",
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e450465_ee986fb8",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-26T21:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8388aae3_045aa32f",
       "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
