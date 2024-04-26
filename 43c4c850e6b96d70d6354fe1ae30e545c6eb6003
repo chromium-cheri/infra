@@ -16,6 +16,70 @@
       "message": "FYI https://crrev.com/c/5481378 in-flight also.",
       "revId": "43c4c850e6b96d70d6354fe1ae30e545c6eb6003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef28d15_810fcf92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-26T01:34:49Z",
+      "side": 1,
+      "message": "Thanks Jason for the reminder! Please wait for my refactoring CL to get in first in case there might be any change to adjust in this CL. Then we don\u0027t need to create a separate refactoring CL to adjust the code here.",
+      "parentUuid": "7e63fcc8_1c7ea6ed",
+      "revId": "43c4c850e6b96d70d6354fe1ae30e545c6eb6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cafb79_8fec96b2",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-26T01:34:49Z",
+      "side": 1,
+      "message": "Suggestion: prefer to use the following format in golang:\n\n```\nif partnerInfo :\u003d sk.CommonConfig.GetPartnerConfig(); partnerInfo !\u003d nil {\n   ...\n}\n```\n\nAdditionally, since we would probably add more info to the partnerInfo in the future, it\u0027s cleaner to separate the partnerInfo checking from each individual field checking.",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 51
+      },
+      "revId": "43c4c850e6b96d70d6354fe1ae30e545c6eb6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbca3739_0ca3e5bd",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-26T01:34:49Z",
+      "side": 1,
+      "message": "IIUC, `partnerInfo.GetAccountId()` could possibility return `nil`. We might change it to the below:\n```\nif accountId :\u003d partnerInfo.GetAccountId(); accountId !\u003d nil \u0026\u0026 account \u003e 0 {\n   ...\n}\n```",
+      "range": {
+        "startLine": 569,
+        "startChar": 27,
+        "endLine": 569,
+        "endChar": 58
+      },
+      "revId": "43c4c850e6b96d70d6354fe1ae30e545c6eb6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
