@@ -31,6 +31,7 @@ const (
 	LacrosGcsPath          = "lacros_gcs_path"
 	AndroidImageVersion    = "android_image_version"
 	GmsCorePackage         = "gms_core_package"
+	Public                 = "PUBLIC"
 )
 
 var (
@@ -38,10 +39,19 @@ var (
 	ExcludedChromeosBuildPostfixes = []string{"main"}
 )
 
-// GroupV2Requests reduces the list of v2 requests by grouping
-// by build and suite request.
+// GroupV2Requests groupes by manifest, then groups eligible requests bu build & suite.
 func GroupV2Requests(ctx context.Context, v2s []*testapi.CTPRequest) []*testapi.CTPRequest {
-	groups := map[string][]*testapi.CTPRequest{}
+	eligible, notGrouped := GroupV2RequestsBasedOnManifest(ctx, v2s)
+	groupedEligibleRequests := GroupEligibleV2Requests(ctx, eligible)
+	groupedEligibleRequests = append(groupedEligibleRequests, notGrouped...)
+	return groupedEligibleRequests
+}
+
+// GroupV2RequestsBasedOnManifest groups the ctp request based on the manifest from container image info
+// If the container image info is tagged as "PUBLIC", it should not be grouped.
+func GroupV2RequestsBasedOnManifest(ctx context.Context, v2s []*testapi.CTPRequest) ([]*testapi.CTPRequest, []*testapi.CTPRequest) {
+	requestsIneligbleForGrouping := []*testapi.CTPRequest{}
+	requestsEligbleForGrouping := []*testapi.CTPRequest{}
 	for _, v2 := range v2s {
 		// Safe guard against CTPRequests missing targets to schedule on.
 		if len(v2.GetScheduleTargets()) == 0 || len(v2.GetScheduleTargets()[0].GetTargets()) == 0 {
@@ -51,6 +61,34 @@ func GroupV2Requests(ctx context.Context, v2s []*testapi.CTPRequest) []*testapi.
 		// Translator only supplies singular length schedule targets,
 		// and only care about checking the primary target's gcspath when grouping.
 		gcsPath := v2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath()
+
+		// Fetch manifest info from containerImageInfo
+		manifest, err := getBuilderManifestFromContainer(ctx, gcsPath)
+		if err != nil {
+			// Instead of dropping, consider it ineligible for grouping
+			logging.Infof(ctx, "failed to fetch manifest info for %s, skip grouping: %v", gcsPath, v2)
+			requestsIneligbleForGrouping = append(requestsIneligbleForGrouping, v2)
+			continue
+		}
+		// If manifest is "PUBLIC" then skip grouping
+		if manifest == Public {
+			requestsIneligbleForGrouping = append(requestsIneligbleForGrouping, v2)
+		} else {
+			requestsEligbleForGrouping = append(requestsEligbleForGrouping, v2)
+		}
+	}
+	return requestsEligbleForGrouping, requestsIneligbleForGrouping
+}
+
+// GroupEligibleV2Requests reduces the list of v2 requests by grouping
+// by build and suite request.
+func GroupEligibleV2Requests(ctx context.Context, v2s []*testapi.CTPRequest) []*testapi.CTPRequest {
+	groups := map[string][]*testapi.CTPRequest{}
+	for _, v2 := range v2s {
+		// Translator only supplies singular length schedule targets,
+		// and only care about checking the primary target's gcspath when grouping.
+		gcsPath := v2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath()
+
 		build := common.GetMajorBuildFromGCSPath(gcsPath)
 		if build == "" || v2.SuiteRequest == nil {
 			continue
@@ -72,13 +110,27 @@ func GroupV2Requests(ctx context.Context, v2s []*testapi.CTPRequest) []*testapi.
 		}
 		groups[build] = append(groups[build], v2)
 	}
-
 	flatRequests := []*testapi.CTPRequest{}
 	for _, buildRequests := range groups {
 		flatRequests = append(flatRequests, buildRequests...)
 	}
 
 	return flatRequests
+}
+
+func getBuilderManifestFromContainer(ctx context.Context, gcsPath string) (string, error) {
+	containerImageInfo, err := common.FetchImageData(ctx, "", gcsPath)
+	if err != nil {
+		return "", err
+	}
+	for _, imageInfo := range containerImageInfo {
+		for _, tag := range imageInfo.GetTags() {
+			if tag == "PUBLIC" {
+				return "PUBLIC", nil
+			}
+		}
+	}
+	return "PRIVATE", nil
 }
 
 // buildCTPRequest converts a v1 ctp request into a v2 CTPRequest.
