@@ -120,8 +120,8 @@ type ninjaCmdRun struct {
 	fsopt             *hashfs.Option
 	reopt             *reapi.Option
 	reCacheEnableRead bool
-	// reCacheEnableWrite bool
-	reproxyAddr string
+	reExecEnable      bool
+	reproxyAddr       string
 
 	enableCloudLogging bool
 	// enableCPUProfiler bool
@@ -438,8 +438,11 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		return nil
 	})
 
-	if c.reopt.IsValid() {
+	if c.reopt.IsValid() && c.reExecEnable {
 		ui.Default.PrintLines(fmt.Sprintf("reapi instance: %s\n", c.reopt.Instance))
+	}
+	if !c.reExecEnable {
+		ui.Default.PrintLines(ui.SGR(ui.Yellow, "remote execution is disabled\n"))
 	}
 	ds, err := c.initDataSource(ctx, credential)
 	if err != nil {
@@ -753,7 +756,8 @@ func (c *ninjaCmdRun) init() {
 		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
 	}
 	c.reopt.RegisterFlags(&c.Flags, envs)
-	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
+	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "enable reading remote exection cache")
+	c.Flags.BoolVar(&c.reExecEnable, "re_exec_enable", true, "enable remote exection")
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
 	c.reproxyAddr = os.Getenv("RBE_server_address")
@@ -1081,6 +1085,7 @@ func (c *ninjaCmdRun) initBuildOpts(ctx context.Context, projectID, buildID stri
 		HashFS:               hashFS,
 		REAPIClient:          ds.client,
 		RECacheEnableRead:    c.reCacheEnableRead,
+		REExecEnable:         c.reExecEnable,
 		ReproxyAddr:          c.reproxyAddr,
 		ActionSalt:           actionSaltBytes,
 		OutputLocal:          build.OutputLocalFunc(c.fsopt.OutputLocal),
