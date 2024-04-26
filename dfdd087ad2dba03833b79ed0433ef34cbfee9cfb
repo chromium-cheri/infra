@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c216b2a1_5bcf9734",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-26T07:47:08Z",
+      "side": 1,
+      "message": "`!rule.Remote`?",
+      "range": {
+        "startLine": 227,
+        "startChar": 8,
+        "endLine": 227,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ba9b55d_36f69402",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_config_test.go",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "\tif !ok {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_config_test.go",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "\tif rule.Remote {\n\t\tt.Errorf(\"Lookup(ctx, path, edge)\u003d%v, %v; want false\", rule, ok)\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfdd087ad2dba03833b79ed0433ef34cbfee9cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
