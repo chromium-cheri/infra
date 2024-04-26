@@ -63,6 +63,30 @@
       },
       "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c3c1f6_e7c2bf0c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-04-26T18:13:41Z",
+      "side": 1,
+      "message": "In chromium_tests recipe[1][2], it\u0027s actually using the hardcoding suffix strings for retry steps. I have added such info in the code as well.\n\n[1] https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/chromium_tests/steps.py;l\u003d555;drc\u003d872a27e80ba82e68077ee4b04e7ae3fc104f7aef\n[2] https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/chromium_tests/steps.py;l\u003d265;drc\u003d872a27e80ba82e68077ee4b04e7ae3fc104f7aef",
+      "parentUuid": "fdc10b72_4cfdb4e6",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
