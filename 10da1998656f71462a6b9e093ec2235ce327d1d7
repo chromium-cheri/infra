@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea42110b_af4eee9c",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:40:26Z",
+      "side": 1,
+      "message": "Why do we need to convert the empty string to LOCATION_ALL and then ignore LOCATION_ALL? What if user intentionally want to search for indicators that has LOCATION_ALL.\n\nI think it can be something like: \n```\nif filter.GetLocation() !\u003d \"\" {\n    location, err :\u003d utils.ToLocation(filter.GetLocation())\n    if err !\u003d nil {\n        return nil, err\n    }\n    query \u003d query.Eq(\"location\", location.String())\n}\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 49
+      },
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9156ac_e0f72653",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:40:26Z",
+      "side": 1,
+      "message": "I guess same comment apply to here, skip if it\u0027s empty string.",
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4af6b8e_cec43174",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/entities/indicators.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:40:26Z",
+      "side": 1,
+      "message": "This should be type, not location.",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd7e57a_4d0e35a7",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:40:26Z",
+      "side": 1,
+      "message": "Same to another comment about `ToLocation`.",
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8388aae3_045aa32f",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-26T01:40:26Z",
+      "side": 1,
+      "message": "This can easy to lead to unexpected behavior later, we can just error out when the string doesn\u0027t map to any location.",
+      "revId": "10da1998656f71462a6b9e093ec2235ce327d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
