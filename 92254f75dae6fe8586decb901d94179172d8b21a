@@ -70,6 +70,30 @@
       },
       "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44bb309_2e08f0f0",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-04-26T06:59:30Z",
+      "side": 1,
+      "message": "Would the `project_tracke_` prefix confuse users? And are we potentially going to add more fields related to bug id?\n\nFor example, this new bug filing feature seems likely to introduce another type of bug_id. \n\nDo we want to reserve the `bug_id` name for the one from bug filing feature? Or should we add prefix to both?",
+      "parentUuid": "d99de3c5_e8e25cee",
+      "range": {
+        "startLine": 484,
+        "startChar": 32,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
