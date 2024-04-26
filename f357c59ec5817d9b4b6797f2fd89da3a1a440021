@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f79823b_8d17f626",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-26T03:01:11Z",
+      "side": 1,
+      "message": "I think we talked about naming this differently for clarity, preExpandFn or similar?",
+      "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70d9d07_0b004c8f",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-26T03:01:11Z",
+      "side": 1,
+      "message": "This seems like it\u0027s not really about ignoring the error (I don\u0027t see any code here that sets the status to success?) but is about adding the error detail to the step summary?",
+      "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1dcdec_8e45e941",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-04-26T03:01:11Z",
+      "side": 1,
+      "message": "-\u003e \"for the action id.\" ?",
+      "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
