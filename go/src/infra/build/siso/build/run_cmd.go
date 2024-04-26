@@ -10,16 +10,19 @@ import (
 
 func (b *Builder) runStrategy(ctx context.Context, step *Step) func(context.Context, *Step) error {
 	// Criteria for remote executable:
+	// - Remote execution is not disabled by -re_exec_enable=false.
 	// - Allow remote if available and command has platform container-image property.
 	// - Allow reproxy if available and command has reproxy config set.
 	// If the command doesn't meet either criteria, fallback to local.
 	// Any further validation should be done in the exec handler, not here.
+	// TODO: When -re_exec_enable=false with -re_cache_enable_read=true, Siso might want to read cache.
+	// However, this feature requires more consideration and the logic changes in runReproxy/runRemote.
 	allowRemote := b.remoteExec != nil && len(step.cmd.Platform) > 0 && step.cmd.Platform["container-image"] != ""
 	allowREProxy := b.reproxyExec.Enabled() && step.cmd.REProxyConfig != nil
 	switch {
-	case step.cmd.Pure && allowREProxy:
+	case step.cmd.Pure && allowREProxy && b.reExecEnable:
 		return b.runReproxy
-	case step.cmd.Pure && allowRemote:
+	case step.cmd.Pure && allowRemote && b.reExecEnable:
 		return b.runRemote
 	default:
 		return b.runLocal
