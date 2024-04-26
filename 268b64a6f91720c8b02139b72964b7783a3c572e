@@ -16,6 +16,24 @@
       "message": "Looks like this needs to actually be marked as an f-string; at the moment {_VERSION} is not actually getting substituted.",
       "revId": "268b64a6f91720c8b02139b72964b7783a3c572e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7226f01e_a8c19a5a",
+        "filename": "3pp/android_ndk_canary/fetch.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-04-26T18:06:20Z",
+      "side": 1,
+      "message": "...facepalm\n\nSorry about that, fixed!",
+      "parentUuid": "5d0b1963_952b5f9b",
+      "revId": "268b64a6f91720c8b02139b72964b7783a3c572e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
