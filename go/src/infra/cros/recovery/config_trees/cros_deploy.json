@@ -177316,10 +177316,251 @@
           "run_control": "ALWAYS_RUN"
         },
         {
+          "name": "Fetch btpeer image release config from GCS",
+          "exec_name": "btpeer_image_fetch_release_config",
+          "docs": [
+            "Retrieves the production btpeer image config from GCS and stores it in the exec state for later reference."
+          ],
+          "run_control": "RUN_ONCE"
+        },
+        {
+          "name": "OS image is up to date",
+          "exec_name": "btpeer_image_assert_expected_installed",
+          "docs": [
+            "Ensures the OS image installed on the btpeer is the expected OS image release.",
+            "Checks the btpeer scope state for the expected image UUID and installed image UUID and fails if they differ.",
+            "Recovers by installing the expected image release."
+          ],
+          "conditions": [
+            {
+              "name": "Btpeer release process should be image-based",
+              "exec_name": "btpeer_assert_release_process_matches",
+              "docs": [
+                "Passes if the release process this specific btpeer use is image-based.",
+                "The btpeer will be chosen to use the image-based process if it currently has a custom image installed (i.e. existence of an image UUID in scope) or the hostname of the primary dut in this testbed is present in the image release config's NextImageVerificationDutPool."
+              ],
+              "exec_args": [
+                "expected_release_process:image"
+              ],
+              "run_control": "RUN_ONCE"
+            }
+          ],
+          "dependencies": [
+            {
+              "name": "Identify expected image release",
+              "exec_name": "btpeer_image_identify_expected",
+              "docs": [
+                "Identifies which btpeer image this specific btpeer should have installed based on the release config and the primary dut's hostname, and then stores it in the scope."
+              ],
+              "run_control": "RUN_ONCE"
+            },
+            {
+              "name": "Identify installed image release",
+              "exec_name": "btpeer_image_fetch_installed_uuid",
+              "docs": [
+                "Reads the image UUID from the image build info file present on all ChromeOS Raspberry Pi btpeer OS image installations and stores it in the scope.",
+                "Still passes if the image build info file is not present (legacy image assumed), leaving the image UUID unset so that 'Btpeer has expected image release installed' fails and installs the expected image."
+              ],
+              "exec_args": [
+                "allow_legacy_image:true"
+              ],
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "recoveries": [
+            {
+              "name": "Provision OS to expected image release",
+              "exec_name": "sample_pass",
+              "docs": [
+                "Installs the expected OS image release onto the btpeer.",
+                "This process can take about 30 minutes and includes many device reboots.",
+                "If this fails, a manual recovery of flashing the SD card with a known good image is likely necessary."
+              ],
+              "dependencies": [
+                {
+                  "name": "AB Partition device",
+                  "exec_name": "sample_pass",
+                  "docs": [
+                    "Takes a device with the default partitioning scheme and re-partitions it.",
+                    "This action is skipped if the device is already AB partitioned."
+                  ],
+                  "conditions": [
+                    {
+                      "name": "Device is not AB partitioned",
+                      "exec_name": "btpeer_has_partitions_with_labels",
+                      "docs": [
+                        "Checks that the raspberry pi is not AB partitioned"
+                      ],
+                      "exec_args": [
+                        "labels:BOOT_A,ROOT_A,BOOT_B,ROOT_B",
+                        "expect_match:false"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "name": "Verify device has space for new B partitions",
+                      "exec_name": "btpeer_has_partition_room",
+                      "docs": [
+                        "Verifies that the device has space to add the new",
+                        "BOOT_B/ROOT_B partitions"
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Verify device has standard partition scheme",
+                      "exec_name": "btpeer_device_has_standard_partitions",
+                      "docs": [
+                        "Verifies that the device has the default raspberry PI partitioning scheme",
+                        "consisting of 1 FAT32 boot partition and 1 EXT4 rootfs partition."
+                      ],
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Enable initrd",
+                      "exec_name": "btpeer_enable_initrd",
+                      "docs": [
+                        "Enable initrd on the btpeers so we can add a pre-mount hook for rootfs."
+                      ],
+                      "timeout": "10m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Shrink rootfs",
+                      "exec_name": "btpeer_shrink_rootfs",
+                      "docs": [
+                        "Shrinks the device rootfs so it can be partitioned."
+                      ],
+                      "timeout": "16m40s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Disable initrd",
+                      "exec_name": "btpeer_disable_initrd",
+                      "docs": [
+                        "Disables use of initrd on the btpeer."
+                      ],
+                      "timeout": "10m0s",
+                      "run_control": "ALWAYS_RUN"
+                    },
+                    {
+                      "name": "Create new AB Partitions",
+                      "exec_name": "btpeer_partition_device",
+                      "docs": [
+                        "Takes a normal-partitioned raspberry PI partitions it for AB booting."
+                      ],
+                      "timeout": "16m40s",
+                      "run_control": "ALWAYS_RUN"
+                    }
+                  ],
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Temp Boot into A partition",
+                  "exec_name": "btpeer_temp_boot_into_partition",
+                  "docs": [
+                    "Temporarily boots into the A partition on the device so we can ",
+                    "verify it's ok before setting it as the permanent boot device."
+                  ],
+                  "exec_args": [
+                    "boot_partition_label:BOOT_A"
+                  ],
+                  "timeout": "10m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Set permanent boot partition as A",
+                  "exec_name": "btpeer_set_permanent_boot_partition",
+                  "docs": [
+                    "Sets boot partition A as the default boot partition to use on reboot."
+                  ],
+                  "exec_args": [
+                    "boot_partition_label:BOOT_A"
+                  ],
+                  "timeout": "10m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Download expected OS image release to device",
+                  "exec_name": "btpeer_download_image",
+                  "docs": [
+                    "Downloads and decompresses the expected OS image release to the device"
+                  ],
+                  "timeout": "16m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Flash B partitions with downloaded OS image",
+                  "exec_name": "btpeer_provision_device",
+                  "docs": [
+                    "Flashes a new OS onto the BOOT/ROOT_B partitions"
+                  ],
+                  "timeout": "40m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Temp Boot into B partition",
+                  "exec_name": "btpeer_temp_boot_into_partition",
+                  "docs": [
+                    "Temporarily boots into the B partition on the device so we can ",
+                    "verify it's ok before setting it as the permanent boot device."
+                  ],
+                  "exec_args": [
+                    "boot_partition_label:BOOT_B"
+                  ],
+                  "timeout": "10m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Set permanent boot partition as B",
+                  "exec_name": "btpeer_set_permanent_boot_partition",
+                  "docs": [
+                    "Sets boot partition B as the default boot partition to use on reboot."
+                  ],
+                  "exec_args": [
+                    "boot_partition_label:BOOT_B"
+                  ],
+                  "timeout": "10m0s",
+                  "run_control": "ALWAYS_RUN"
+                },
+                {
+                  "name": "Verify newly installed image has an image UUID",
+                  "exec_name": "btpeer_image_fetch_installed_uuid",
+                  "docs": [
+                    "Reads the image UUID from the image build info file present on all ChromeOS Raspberry Pi btpeer OS image installations and stores it in the scope.",
+                    "Fails if unable to get the image UUID from the newly installed image release, as all image releases are expected to have UUIDs."
+                  ],
+                  "exec_args": [
+                    "allow_legacy_image:false"
+                  ],
+                  "run_control": "ALWAYS_RUN"
+                }
+              ],
+              "run_control": "ALWAYS_RUN"
+            }
+          ],
+          "run_control": "RERUN_AFTER_RECOVERY"
+        },
+        {
           "name": "Chameleond version is up to date",
           "exec_name": "sample_pass",
           "docs": [
             "Checks if the chameleond version on the btpeer is outdated and updates it if it is."
+          ],
+          "conditions": [
+            {
+              "name": "Btpeer release process should be chameleond-based",
+              "exec_name": "btpeer_assert_release_process_matches",
+              "docs": [
+                "Passes if the release process this specific btpeer use is image-based.",
+                "The btpeer will be chosen to use the chameleond-based process if it is not chosen to use the new image-based release process."
+              ],
+              "exec_args": [
+                "expected_release_process:chameleond"
+              ],
+              "run_control": "RUN_ONCE"
+            }
           ],
           "dependencies": [
             {
