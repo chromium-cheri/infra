@@ -16,6 +16,29 @@
       "message": "Hi Matthew and Erik, PTAL if this works for retry shards in CI and would it cause issue for other projects?",
       "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9df393_894a30f1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-26T01:32:29Z",
+      "side": 1,
+      "message": "I don\u0027t generally like this kind of hardcoding of strings.  It is undocumented and can lead to surprising behavior in the future.\n\nHowever, since SOM is slated for turn-down and this solves an immediate problem (not to mention these queries are already way too complex) I\u0027m willing to accept it.",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
