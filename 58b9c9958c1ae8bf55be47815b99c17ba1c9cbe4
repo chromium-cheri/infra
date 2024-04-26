@@ -16,6 +16,207 @@
       "message": "Note: I plan to fully integration test these on Monday, but would like reviews prior to that if possible.",
       "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a1eb38_29ee32b7",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/chameleond.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "can we remove this dependency?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f98266_66de1630",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/chameleond.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "please pass timeout to the method.",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3073942_e2bb73ad",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "what is the reason of change?",
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9964bb58_b59f729b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "please return err when `expectedImageConfig \u003d\u003d nil` that will make more readable.",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 29
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1b455f_ed214a09",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "please specify that is exec.\n\nalso that is btpeer package so no need specify in the name, can be simplify to `fetchInstalledImageUUIDExec`",
+      "range": {
+        "startLine": 502,
+        "startChar": 5,
+        "endLine": 502,
+        "endChar": 34
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0fa5aa_b7c8f4bd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "please print that legacy is not allowed and process skipped.",
+      "range": {
+        "startLine": 522,
+        "startChar": 10,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da585507_23f4e5ed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "same /identifyExpectedBtpeerImageExec/identifyExpectedImageExec/",
+      "range": {
+        "startLine": 541,
+        "startChar": 5,
+        "endLine": 541,
+        "endChar": 36
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e54127_89e564e8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "nit: can we name it as `assertExpectedAndInstalledImageUUIDsExec`\n\nalso add `Exec` to end.",
+      "range": {
+        "startLine": 581,
+        "startChar": 5,
+        "endLine": 581,
+        "endChar": 42
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8f570c_8e8ab9ff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-26T18:24:26Z",
+      "side": 1,
+      "message": "please rename to `fetchInstalledBtpeerImageUUIDExec`",
+      "range": {
+        "startLine": 613,
+        "startChar": 53,
+        "endLine": 613,
+        "endChar": 82
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
