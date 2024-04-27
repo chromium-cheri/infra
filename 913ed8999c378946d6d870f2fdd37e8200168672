@@ -22,6 +22,30 @@
       },
       "revId": "913ed8999c378946d6d870f2fdd37e8200168672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3c8a27_a4bdd7fa",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_indicator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-27T18:19:01Z",
+      "side": 1,
+      "message": "I changed it to use the empty string consistently if the user didn\u0027t specify the location and type.\n\nI also added two tests to `testscenarios` to make sure that this flow continues to work as expected as I make changes to the internals of the service.",
+      "parentUuid": "b45aacd1_bcda86e6",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "913ed8999c378946d6d870f2fdd37e8200168672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
