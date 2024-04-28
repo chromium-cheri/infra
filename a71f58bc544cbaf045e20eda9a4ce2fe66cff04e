@@ -87,6 +87,30 @@
       },
       "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d18a4c_b7c60d4b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-04-28T22:02:15Z",
+      "side": 1,
+      "message": "you may want to mention at the definition of the suffix that this is also relied upon by SOM, not just the other recipe code.",
+      "parentUuid": "72c3c1f6_e7c2bf0c",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
