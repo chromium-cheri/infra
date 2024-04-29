@@ -14,18 +14,21 @@ import (
 	"time"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
-	"google.golang.org/protobuf/encoding/protojson"
-
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"google.golang.org/protobuf/encoding/protojson"
+	structbuilder "google.golang.org/protobuf/types/known/structpb"
 )
 
 const (
+	dmExperiment = "dm"
 	// Higher integer value means lower priority.
-	noAccountPriority      int64 = 10
-	deviceNameDimensionKey       = "dut_name"
-	poolDimensionKey             = "label-pool"
-	quotaAccountTagKey           = "qs_account"
+	noAccountPriority int64 = 10
+	// DefaultLeasesPool is the default Swarming pool for leasing devices.
+	DefaultLeasesPool      = "DUT_POOL_QUOTA"
+	deviceNameDimensionKey = "dut_name"
+	poolDimensionKey       = "label-pool"
+	quotaAccountTagKey     = "qs_account"
 	// SchedukeTaskRequestKey is the key all Scheduke tasks are launched with.
 	// Scheduke supports batch task creation, but we send individually for now, so
 	// we use this key.
@@ -65,6 +68,11 @@ var (
 		"unmanaged_p3":         5,
 		"unmanaged_p4":         10,
 		"wificell":             3,
+	}
+	dutLeaserBuilder = &buildbucketpb.BuilderID{
+		Project: "chromeos",
+		Bucket:  "test_runner",
+		Builder: "dut_leaser",
 	}
 )
 
@@ -129,8 +137,25 @@ func ScheduleBuildReqToSchedukeReq(bbReq *buildbucketpb.ScheduleBuildRequest) (*
 // leaseRequest constructs a keyed TaskRequestEvent to request a lease from
 // Scheduke with the given dimensions and lease length in minutes, for the given
 // user, at the given time.
-func leaseRequest(dims map[string][]string, mins int64, user string, t time.Time) *schedukepb.KeyedTaskRequestEvents {
-	schedukeDims, pool, deviceName := schedukeDimsPoolAndDeviceNameForLease(dims)
+func leaseRequest(schedukeDims *schedukepb.SwarmingDimensions, pool, deviceName, user string, mins int64, t time.Time, useDM bool) (*schedukepb.KeyedTaskRequestEvents, error) {
+	var (
+		scheduleBuildReqJSON string
+		experiments          []string
+	)
+	if useDM {
+		experiments = append(experiments, dmExperiment)
+	} else {
+		req, err := leaseBBReq(schedukeDims, mins)
+		if err != nil {
+			return nil, err
+		}
+		reqByes := []byte(protojson.Format(req))
+		scheduleBuildReqJSON, err = compressAndEncodeBBReq(reqByes)
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	return &schedukepb.KeyedTaskRequestEvents{
 		Events: map[int64]*schedukepb.TaskRequestEvent{
 			schedukeTaskKey: {
@@ -141,7 +166,7 @@ func leaseRequest(dims map[string][]string, mins int64, user string, t time.Time
 				RequestedDimensions:      schedukeDims,
 				RealExecutionMinutes:     mins,
 				MaxExecutionMinutes:      mins,
-				ScheduleBuildRequestJson: "",
+				ScheduleBuildRequestJson: scheduleBuildReqJSON,
 				QsAccount:                leasesSchedulingAccount,
 				Pool:                     pool,
 				Bbid:                     0,
@@ -149,9 +174,32 @@ func leaseRequest(dims map[string][]string, mins int64, user string, t time.Time
 				TaskStateId:              0,
 				DeviceName:               deviceName,
 				User:                     user,
+				Experiments:              experiments,
 			},
 		},
+	}, nil
+}
+
+// leaseBBReq returns a Buildbucket ScheduleBuildRequest for a dut_leaser build.
+func leaseBBReq(schedukeDims *schedukepb.SwarmingDimensions, mins int64) (*buildbucketpb.ScheduleBuildRequest, error) {
+	propsMap := map[string]interface{}{"lease_length_minutes": mins}
+	props, err := structbuilder.NewStruct(propsMap)
+	if err != nil {
+		return nil, err
 	}
+	var dims []*buildbucketpb.RequestedDimension
+	for key, vals := range schedukeDims.GetDimsMap() {
+		dims = append(dims, &buildbucketpb.RequestedDimension{
+			Key:   key,
+			Value: strings.Join(vals.GetValues(), "|"),
+		})
+	}
+	return &buildbucketpb.ScheduleBuildRequest{
+		Builder:    dutLeaserBuilder,
+		Properties: props,
+		Dimensions: dims,
+		Priority:   15,
+	}, nil
 }
 
 // getParentBBIDstr searches the bbReq for the parentBuildId field.
@@ -293,7 +341,7 @@ func schedukeDimsPoolAndDeviceNameForLease(dims map[string][]string) (schedukeDi
 	}
 
 	if pool == "" {
-		pool = defaultPool
+		pool = DefaultLeasesPool
 		schedukeDimsMap[poolDimensionKey] = &schedukepb.DimValues{Values: []string{pool}}
 	}
 	schedukeDims = &schedukepb.SwarmingDimensions{DimsMap: schedukeDimsMap}
