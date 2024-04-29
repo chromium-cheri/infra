@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8d47d5_7ea2789a",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/chameleond.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "No since it uses the util function TestFileExists, which in turn depends on parsing the return code nicely and they runner doesn\u0027t support that.\n\nSame reason it was used before, and I\u0027d expect to be refactored to a base util at some point. I would have done that myself, but I don\u0027t have time anymore.",
+      "parentUuid": "76a1eb38_29ee32b7",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f98266_66de1630",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-26T18:24:26Z",
       "side": 1,
       "message": "please pass timeout to the method.",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c5f7db_eca68a4f",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/chameleond.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to, as these timeouts should never change and are only the 30s minimum for ssh call lag. These cmd calls are pretty much instant.",
+      "parentUuid": "15f98266_66de1630",
       "range": {
         "startLine": 109,
         "startChar": 36,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb13e98d_825bc2ff",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Accident. Removed.",
+      "parentUuid": "f3073942_e2bb73ad",
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9964bb58_b59f729b",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-04-26T18:24:26Z",
       "side": 1,
       "message": "please return err when `expectedImageConfig \u003d\u003d nil` that will make more readable.",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 29
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c7da35_3ec8345f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "9964bb58_b59f729b",
       "range": {
         "startLine": 292,
         "startChar": 3,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e67494_1827b33b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1b455f_ed214a09",
+      "range": {
+        "startLine": 502,
+        "startChar": 5,
+        "endLine": 502,
+        "endChar": 34
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0fa5aa_b7c8f4bd",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-04-26T18:24:26Z",
       "side": 1,
       "message": "please print that legacy is not allowed and process skipped.",
+      "range": {
+        "startLine": 522,
+        "startChar": 10,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d696a0f9_e1c39b98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Done. Also added arg value to previous log line",
+      "parentUuid": "6f0fa5aa_b7c8f4bd",
       "range": {
         "startLine": 522,
         "startChar": 10,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130f5805_4182ddd9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da585507_23f4e5ed",
+      "range": {
+        "startLine": 541,
+        "startChar": 5,
+        "endLine": 541,
+        "endChar": 36
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8e54127_89e564e8",
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35db961_82062c4c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Went with\n`assertExpectedAndInstalledImageUUIDsMatchExec`",
+      "parentUuid": "d8e54127_89e564e8",
+      "range": {
+        "startLine": 581,
+        "startChar": 5,
+        "endLine": 581,
+        "endChar": 42
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a8f570c_8e8ab9ff",
@@ -209,6 +395,30 @@
       "writtenOn": "2024-04-26T18:24:26Z",
       "side": 1,
       "message": "please rename to `fetchInstalledBtpeerImageUUIDExec`",
+      "range": {
+        "startLine": 613,
+        "startChar": 53,
+        "endLine": 613,
+        "endChar": 82
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07cdeec6_6d804cb9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a8f570c_8e8ab9ff",
       "range": {
         "startLine": 613,
         "startChar": 53,
