@@ -39,6 +39,30 @@
       },
       "revId": "76c182d167281d609e2d9c48bc44a289b66c9a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffc7564_e1cdf073",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T22:55:46Z",
+      "side": 1,
+      "message": "This is to say, \n\n```\nif !isABPartitioned:\n  makeDeviceABPartitioned\n```\n\nEventually everything will be AB partitioned and this condition will usually fail in that case, skipping the partitioning. It\u0027s likely a btpeer would enter the lab without AB paritioning though, so it\u0027s good to keep this check forever.\n\n\nFWIW I just ran this locally and it did partition a device without AB partitioning.",
+      "parentUuid": "24ae83a7_9cbcde3c",
+      "range": {
+        "startLine": 260,
+        "startChar": 5,
+        "endLine": 260,
+        "endChar": 36
+      },
+      "revId": "76c182d167281d609e2d9c48bc44a289b66c9a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
