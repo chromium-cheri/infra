@@ -158,20 +158,23 @@ func ConstructCtpFilters(ctx context.Context, defaultFilterNames []string, contM
 	// Add default filters
 	logging.Infof(ctx, "Inside ConstructCtpFilters.")
 
-	for _, filter := range filtersToAdd {
-		// Only add non-default containers.
-		if !slices.Contains(defaultFilterNames, filter.GetContainerInfo().GetContainer().GetName()) {
-			defaultFilterNames = append(defaultFilterNames, filter.GetContainerInfo().GetContainer().GetName())
-		}
-	}
-
 	defFilters, err := GetDefaultFilters(ctx, defaultFilterNames, contMetadataMap, build)
 	if err != nil {
 		return filters, errors.Annotate(err, "failed to get default filters: ").Err()
 	}
 	logging.Infof(ctx, "After GetDefaultFilters. %s", defFilters)
 
-	filters = append(filters, defFilters...)
+	nonDefFilters := []*api.CTPFilter{}
+	for _, filter := range filtersToAdd {
+		filterName := filter.GetContainerInfo().GetContainer().GetName()
+		// Only add non-default containers.
+		if !slices.Contains(defaultFilterNames, filterName) {
+			nonDefFilters = append(nonDefFilters, filter)
+		}
+	}
+
+	// Default filters run first, then non default filters.
+	filters = append(defFilters, nonDefFilters...)
 
 	return filters, nil
 }
