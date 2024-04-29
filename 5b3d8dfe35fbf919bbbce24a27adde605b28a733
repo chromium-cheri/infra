@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "774accde_2a86fb35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-29T16:18:54Z",
+      "side": 1,
+      "message": "I have decided, several months later, that this change is harmless enough that we can proceed.\n\nIt doesn\u0027t alter the format of `shivas` output in any way, nor does it fix any of the longstanding weirdness involving writing everything to stdout or exiting 0 on failure.",
+      "revId": "5b3d8dfe35fbf919bbbce24a27adde605b28a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e36e4ef_2a4fc0d6",
