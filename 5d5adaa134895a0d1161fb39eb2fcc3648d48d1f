@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9f367f_1ddfe40b",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/image/selection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T19:49:34Z",
+      "side": 1,
+      "message": "Done. Idk why I did that lol.",
+      "parentUuid": "f86a6e57_8884a033",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "5d5adaa134895a0d1161fb39eb2fcc3648d48d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63bf7028_266d7c8d",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-04-26T18:15:24Z",
       "side": 1,
       "message": "maybe also log that the next image was empty and we are falling back to current.",
+      "revId": "5d5adaa134895a0d1161fb39eb2fcc3648d48d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6502fe4_3c2f3a84",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/image/selection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T19:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63bf7028_266d7c8d",
       "revId": "5d5adaa134895a0d1161fb39eb2fcc3648d48d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87414e8_8877bd4e",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/image/selection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T19:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "856514fc_d2481adc",
+      "revId": "5d5adaa134895a0d1161fb39eb2fcc3648d48d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df080d3_e72cd791",
@@ -105,6 +165,30 @@
       "writtenOn": "2024-04-26T17:39:16Z",
       "side": 1,
       "message": "not clear the use case!",
+      "range": {
+        "startLine": 171,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "5d5adaa134895a0d1161fb39eb2fcc3648d48d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8214f3_24e36533",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/image/selection_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T19:49:34Z",
+      "side": 1,
+      "message": "Reworded to make it more clear. Just an additional check to make sure we get an error if the current is UUID is defined but there isn\u0027t a matching image with that UUID",
+      "parentUuid": "2df080d3_e72cd791",
       "range": {
         "startLine": 171,
         "startChar": 3,
