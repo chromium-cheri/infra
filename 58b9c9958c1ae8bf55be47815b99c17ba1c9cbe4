@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34dc4d4d_c374f602",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/chameleond.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T21:59:53Z",
+      "side": 1,
+      "message": "please create local const and describe the reason why it is expected no longer 30 secs.",
+      "parentUuid": "d3c5f7db_eca68a4f",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3073942_e2bb73ad",
         "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/release.go",
         "patchSetId": 1

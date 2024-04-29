@@ -16,6 +16,69 @@
       "message": "Added an update to the image partition check to allow negation",
       "revId": "d1de9bf88e86325d185155d816135e9656f4742b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63c97ec_7b979fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T21:59:53Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d1de9bf88e86325d185155d816135e9656f4742b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a366f9_18e40ec5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T21:59:53Z",
+      "side": 1,
+      "message": "please annotate with detail that match is expected but not found.",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 12
+      },
+      "revId": "d1de9bf88e86325d185155d816135e9656f4742b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fb203f_d95706ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T21:59:53Z",
+      "side": 1,
+      "message": "`not expected to match but matches by all provided labels` or something like that to explain it for reader without looking to the code.",
+      "range": {
+        "startLine": 364,
+        "startChar": 52,
+        "endLine": 364,
+        "endChar": 120
+      },
+      "revId": "d1de9bf88e86325d185155d816135e9656f4742b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
