@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d58a8f_a435bf5a",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-29T00:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79823b_8d17f626",
+      "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c70d9d07_0b004c8f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4dcfb14_42637e9b",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/cipd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-29T00:00:58Z",
+      "side": 1,
+      "message": "err is set to nil after `step.Modify` set the error content to summary. Then `step.End(err)` will end the step with nil.",
+      "parentUuid": "c70d9d07_0b004c8f",
+      "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff1dcdec_8e45e941",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-04-26T03:01:11Z",
       "side": 1,
       "message": "-\u003e \"for the action id.\" ?",
+      "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77873a68_ad0d228f",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-29T00:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1dcdec_8e45e941",
       "revId": "f357c59ec5817d9b4b6797f2fd89da3a1a440021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
