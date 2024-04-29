@@ -111,6 +111,30 @@
       },
       "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3017f7_7a402cd5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-04-29T18:17:05Z",
+      "side": 1,
+      "message": "The code I mentioned are not actually the definition of the suffix, it\u0027s defined in test_uilts[1]. However you could find \u0027retry shards\u0027, as string, used everywhere in chromium_tests, as well as in many analysis SQLs[2].\n\nThat I believe it\u0027s a known issue that if we could redo the SOM backend, we should find some better solutions in general.\n\n[1] https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/test_utils/api.py;l\u003d22;drc\u003dbdf16557f7b8f5036330f3915fa98e20ddd9d05e\n[2] https://source.corp.google.com/search?q\u003d%22retry%20shards%22%20f:sql\u0026sq\u003d(g:chrome-internal%2Fcodesearch%2Fchrome%2Fsrc@main%20OR%20g:chrome-internal%2Finfra%2Finfra_internal%2Fcodesearch@main%20OR%20g:chromium%2Finfra%2Finfra_superproject@main)",
+      "parentUuid": "b5d18a4c_b7c60d4b",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "a71f58bc544cbaf045e20eda9a4ce2fe66cff04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
