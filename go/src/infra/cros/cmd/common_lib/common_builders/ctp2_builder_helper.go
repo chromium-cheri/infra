@@ -61,8 +61,14 @@ func GroupV2Requests(ctx context.Context, v2s []*testapi.CTPRequest) []*testapi.
 
 		foundMatch := false
 		for _, suiteGroup := range groups[build] {
-			if proto.Equal(suiteGroup.GetSuiteRequest(), v2.GetSuiteRequest()) {
+			if canBeGrouped(suiteGroup, v2) {
+				// Combine list of schedule targets.
 				suiteGroup.ScheduleTargets = append(suiteGroup.ScheduleTargets, v2.GetScheduleTargets()...)
+				// Take the longest maximum duration for grouped suites.
+				suiteGroup.SuiteRequest.MaximumDuration.Seconds = max(
+					suiteGroup.GetSuiteRequest().GetMaximumDuration().Seconds,
+					v2.GetSuiteRequest().GetMaximumDuration().Seconds,
+				)
 				foundMatch = true
 				break
 			}
@@ -81,6 +87,45 @@ func GroupV2Requests(ctx context.Context, v2s []*testapi.CTPRequest) []*testapi.
 	return flatRequests
 }
 
+// canBeGrouped checks whether two CTPRequests can be grouped
+// together based on factors such as suite equality and matching
+// filters.
+func canBeGrouped(r1, r2 *testapi.CTPRequest) bool {
+	if !proto.Equal(
+		copyOnlyGroupableSuiteFields(r1.GetSuiteRequest()),
+		copyOnlyGroupableSuiteFields(r2.GetSuiteRequest())) {
+		return false
+	}
+
+	if len(r1.GetKarbonFilters()) != len(r2.GetKarbonFilters()) {
+		return false
+	}
+
+	for i := range r1.GetKarbonFilters() {
+		if !proto.Equal(
+			r1.GetKarbonFilters()[i],
+			r2.GetKarbonFilters()[i]) {
+			return false
+		}
+	}
+
+	return true
+}
+
+// copyOnlyGroupableSuiteFields creates a temp SuiteRequest that contains items that should match
+// exactly between two grouped together SuiteRequests. The other fields should be combined/reduced
+// in some way after being grouped.
+func copyOnlyGroupableSuiteFields(suite *testapi.SuiteRequest) *testapi.SuiteRequest {
+	return &testapi.SuiteRequest{
+		SuiteRequest:  suite.GetSuiteRequest(),
+		TestArgs:      suite.GetTestArgs(),
+		AnalyticsName: suite.GetAnalyticsName(),
+		MaxInShard:    suite.GetMaxInShard(),
+		RetryCount:    suite.GetRetryCount(),
+		DddSuite:      suite.GetDddSuite(),
+	}
+}
+
 // buildCTPRequest converts a v1 ctp request into a v2 CTPRequest.
 func buildCTPRequest(v1 *test_platform.Request) *testapi.CTPRequest {
 	return &testapi.CTPRequest{
@@ -88,6 +133,7 @@ func buildCTPRequest(v1 *test_platform.Request) *testapi.CTPRequest {
 		ScheduleTargets: buildScheduleTargets(v1),
 		SchedulerInfo:   buildSchedulerInfo(v1),
 		Pool:            getSchedulingPool(v1),
+		KarbonFilters:   v1.GetParams().GetUserDefinedFilters(),
 		// Reuse translate flag from v1 to signal dynamic run in v2.
 		RunDynamic: v1.GetParams().GetTranslateTrv2Request(),
 	}
