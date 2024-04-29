@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26e40dd_193d7f26",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:38:27Z",
+      "side": 1,
+      "message": "Yes, it\u0027s an essential step. Technically it already does this with the chameleond config. It pulls directly from GCS so it should be pretty reliable.",
+      "parentUuid": "0a1683d3_25e5c01e",
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffec810d_17e53c91",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-04-26T18:35:46Z",
       "side": 1,
       "message": "please make it as exec of the action to reduce actions here and apply recovery actions here.",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 51
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e34a65_e4b8174a",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffec810d_17e53c91",
       "range": {
         "startLine": 209,
         "startChar": 5,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28614b5_2a4f30f0",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:38:27Z",
+      "side": 1,
+      "message": "Added a note on time and how to fix it manually.\n\nWe have bugs automatically created whenever these repairs fail (device left as BROKEN) so we don\u0027t need to note that, as no changes there.",
+      "parentUuid": "fbf73c3a_197c7a09",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2becb0f7_5aa8ae66",
@@ -111,6 +177,30 @@
       "writtenOn": "2024-04-26T18:35:46Z",
       "side": 1,
       "message": "nit: usually recovery actions always set to `RunControl: RunControl_ALWAYS_RUN,`",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 28
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14869cbb_feefa268",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2becb0f7_5aa8ae66",
       "range": {
         "startLine": 256,
         "startChar": 4,
@@ -168,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0629bde1_e3e490df",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:38:27Z",
+      "side": 1,
+      "message": "Solved this by putting a condition on \"AB Partition device\" and negating the AB partition check as the condition",
+      "parentUuid": "7cea605c_14fbac80",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 6
+      },
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87c5231_afb6eb04",
@@ -181,6 +295,24 @@
       "writtenOn": "2024-04-26T18:35:46Z",
       "side": 1,
       "message": "that is validation, right? identify seems like read data from oS and not checks or fail if something does not matches.",
+      "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6792791_b1eca425",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-29T21:38:27Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a check that a valid image was installed.\n\nRenamed it to \"Verify newly installed image has an image UUID\" for clarity.\n\nThis is to validate that the installed image is one of our custom image releases, not a legacy one.",
+      "parentUuid": "a87c5231_afb6eb04",
       "revId": "5b34c2ca1bc21a000b2a684b21c5bfa2a8f795e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
