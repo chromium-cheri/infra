@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93b727b_2b374faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-29T18:43:11Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19de49c8_0561d8f2",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-29T18:43:11Z",
+      "side": 1,
+      "message": "Trailing whitespace. Otherwise LGTM.",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d36649d_f9944e2d",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-29T18:43:11Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4695620_2ffa4031",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-29T18:43:11Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c0625f_f2c11881",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-04-29T18:43:11Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
