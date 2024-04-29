@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad041165_928c03e7",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-29T18:53:39Z",
+      "side": 1,
+      "message": "Thanks!\n\n\u003e I think maybe naming could be better. inactive is both if a DUT is decommed or if a DUT is part of an SU. So this means dimension pulling logic will still work for the SU DUTs. I will make a note of this to see what we need to optimize later.\n\nI think from DM perspective they\u0027re the same? In both case, the \"resource\" is no longer active for scheduling purpose. In SU the dimension pulling logic is already handled by SU itself, and you don\u0027t need to maintain dimension of the DUT itself right?",
+      "parentUuid": "39212bdc_6f5f8450",
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32f7d1c5_10aeeb41",
         "filename": "go/src/infra/libs/fleet/device/dimensions.go",
         "patchSetId": 4
