@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201584d8_c83dbb4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-29T17:50:15Z",
+      "side": 1,
+      "message": "LGTM with a minor comment.",
+      "revId": "1dcdde1ea7e3810abb98c39a0238689f3815a490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdb1f95_81bfac36",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-04-29T17:50:15Z",
+      "side": 1,
+      "message": "\u003e SA1006: printf-style function with dynamic format string and no further arguments should use print-style function instead\n\nCan you please make the change suggested by Tricium?",
+      "parentUuid": "b5221b25_e4a30817",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "1dcdde1ea7e3810abb98c39a0238689f3815a490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
