@@ -16,6 +16,24 @@
       "message": "I was thinking about this some more, as far as how more configuration could be shared between statically and dynamically linked cpython3 packages.\n\nIt\u0027s not quite as easy as I\u0027d hoped. The things that could be shared with minimal effort using a \"tool\" dependency are:\n* gnu_version_script.txt\n* python_mod_gen.py\n* ssl_suffix.py\n\nThe more interesting things to share though, probably are:\n* fetch.py: currently I don\u0027t think we install \"tool\" dependencies when running the fetch script, so it\u0027s not straightforward to just put the fetch logic there.\n* install.sh: there are actual behavior differences here, so it would need some thought. Possibly though, we can factor it out into a common shell function that both packages call into.\n* python_test.py: similar to fetch.py, I don\u0027t think build tools are made available to the test process.\n\n@fancl@chromium.org any thoughts on this?\n\nI think in any case we can land the changes to the various library dependencies to add -fPIC.",
       "revId": "67f736ca4c53c0543d6cc0abfac2d8d9542833ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19c197a_9ccf31bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-04-29T06:31:14Z",
+      "side": 1,
+      "message": "A single fetch.py can update multiple 3pp specs if we are moving towards that direction.\n\nFor python_test.py, tool dependencies are available to the test process in the pkgbuild.\n\nUsing tool dependency here sounds good to me especially if the alternative is symlink or duplication.",
+      "parentUuid": "68ae31ab_2434850b",
+      "revId": "67f736ca4c53c0543d6cc0abfac2d8d9542833ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
