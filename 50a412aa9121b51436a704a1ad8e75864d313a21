@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecb6586_b42546dc",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T19:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19de49c8_0561d8f2",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d36649d_f9944e2d",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-29T18:43:11Z",
       "side": 1,
       "message": "Trailing whitespace.",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d83f842_6fadebb9",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T19:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d36649d_f9944e2d",
       "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb177f9_f74c152e",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T19:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4695620_2ffa4031",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39c0625f_f2c11881",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-04-29T18:43:11Z",
       "side": 1,
       "message": "Trailing whitespace.",
+      "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0ad9cc_ea8c50ae",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-29T19:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c0625f_f2c11881",
       "revId": "50a412aa9121b51436a704a1ad8e75864d313a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
