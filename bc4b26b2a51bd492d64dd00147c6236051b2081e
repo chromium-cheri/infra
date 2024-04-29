@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ab1b1d_64f2343b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-04-29T19:23:22Z",
+      "side": 1,
+      "message": "Rename it to something like `metricsFwDst` or expand the comment to clarify that? Right now it\u0027s not obvious the field is used for metrics purpose only.",
+      "range": {
+        "startLine": 500,
+        "startChar": 1,
+        "endLine": 500,
+        "endChar": 14
+      },
+      "revId": "bc4b26b2a51bd492d64dd00147c6236051b2081e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
