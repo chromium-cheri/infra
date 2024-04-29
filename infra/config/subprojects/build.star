@@ -64,6 +64,13 @@ recipes.simulation_tester(
 
 # External testers (defined in another projects) for recipe rolls.
 luci.cq_tryjob_verifier(
+    builder = "chromium:try/linux-utr-tester",
+    cq_group = "build",
+    location_filters = [
+        cq.location_filter(path_regexp = "recipes/recipes/chromium/universal.+"),
+    ],
+)
+luci.cq_tryjob_verifier(
     builder = "infra-internal:try/build_limited Roll Tester (build)",
     cq_group = "build",
 )
