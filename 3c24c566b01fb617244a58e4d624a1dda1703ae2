@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a72fa3_36f69bb8",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-29T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29193ed_00b63c99",
+      "range": {
+        "startLine": 42,
+        "startChar": 47,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37941bb4_c9999d2f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-26T01:29:13Z",
       "side": 1,
       "message": "nit: consider make it only do compare and return a list of name, so we can handle `upsertDeviceData` in a single place.",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcdde18_ecf2f89a",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-29T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37941bb4_c9999d2f",
       "range": {
         "startLine": 86,
         "startChar": 7,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39212bdc_6f5f8450",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-29T18:45:17Z",
+      "side": 1,
+      "message": "1. Asking TSE team.\n2. I think maybe naming could be better. `inactive` is both if a DUT is decommed or if a DUT is part of an SU. So this means dimension pulling logic will still work for the SU DUTs. I will make a note of this to see what we need to optimize later.",
+      "parentUuid": "2c1ea2ed_9320c47b",
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32f7d1c5_10aeeb41",
         "filename": "go/src/infra/libs/fleet/device/dimensions.go",
         "patchSetId": 4
@@ -77,6 +143,30 @@
       "writtenOn": "2024-04-26T01:29:13Z",
       "side": 1,
       "message": "a fleet resource to present to scheduling layer.",
+      "range": {
+        "startLine": 20,
+        "startChar": 42,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf03470_a492e981",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-29T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f7d1c5_10aeeb41",
       "range": {
         "startLine": 20,
         "startChar": 42,
@@ -128,6 +218,54 @@
         "startChar": 5,
         "endLine": 21,
         "endChar": 20
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0972b05c_0fe700ea",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-29T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea89947_31f41c25",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ee1733_7cf3c304",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-04-29T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "722f03ca_6bdc2bd0",
+      "range": {
+        "startLine": 21,
+        "startChar": 92,
+        "endLine": 21,
+        "endChar": 99
       },
       "revId": "3c24c566b01fb617244a58e4d624a1dda1703ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
