@@ -22,13 +22,13 @@ import (
 
 // listLeasesFromScheduke sends a request to Scheduke to list all requested and
 // in-flight leases for the current user.
-func listLeasesFromScheduke(ctx context.Context, flags *authcli.Flags) ([]*schedukepb.TaskWithState, error) {
+func listLeasesFromScheduke(ctx context.Context, flags *authcli.Flags, dev bool) ([]*schedukepb.TaskWithState, error) {
 	user, err := getUserEmail(ctx, flags)
 	if err != nil {
 		return nil, err
 	}
 
-	sc, err := NewLocalSchedukeClient(ctx)
+	sc, err := NewLocalSchedukeClient(ctx, dev)
 	if err != nil {
 		return nil, err
 	}
@@ -42,19 +42,25 @@ func listLeasesFromScheduke(ctx context.Context, flags *authcli.Flags) ([]*sched
 
 // leaseDeviceFromScheduke sends a lease request to Scheduke and waits for the
 // request to be fulfilled before returning a device name.
-func leaseDeviceFromScheduke(ctx context.Context, flags *authcli.Flags, dims map[string][]string, mins int64) (string, error) {
+func leaseDeviceFromScheduke(ctx context.Context, flags *authcli.Flags, dims map[string][]string, mins int64, useDM bool) (string, error) {
 	user, err := getUserEmail(ctx, flags)
 	if err != nil {
 		return "", err
 	}
 
-	sc, err := NewLocalSchedukeClient(ctx)
+	schedukeDims, pool, deviceName := schedukeDimsPoolAndDeviceNameForLease(dims)
+	dev := pool == schedukeDevPool
+
+	sc, err := NewLocalSchedukeClient(ctx, dev)
 	if err != nil {
 		return "", err
 	}
 
 	t := time.Now()
-	req := leaseRequest(dims, mins, user, t)
+	req, err := leaseRequest(schedukeDims, pool, deviceName, user, mins, t, useDM)
+	if err != nil {
+		return "", err
+	}
 	scheduleResp, err := sc.ScheduleExecution(req)
 	if err != nil {
 		return "", err
