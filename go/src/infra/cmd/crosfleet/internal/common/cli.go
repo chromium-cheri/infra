@@ -6,11 +6,13 @@ package common
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"infra/cmd/crosfleet/internal/site"
@@ -132,11 +134,16 @@ func (f *EnvFlags) Register(fl *flag.FlagSet) {
 }
 
 // Env returns the environment, either dev or prod.
-func (f EnvFlags) Env() site.Environment {
+func (f *EnvFlags) Env() site.Environment {
 	if f.dev {
 		return site.Dev
 	}
 	return site.Prod
+}
+
+// UseDev returns a bool indicating whether to use downstream dev environments.
+func (f *EnvFlags) UseDev() bool {
+	return f.dev
 }
 
 // ToKeyvalSlice converts a key-val map to a slice of "key:val" strings.
@@ -179,4 +186,44 @@ func PrintCmdError(a subcommands.Application, err error) {
 		err = fmt.Errorf("%s: %s", err.Error(), "run `crosfleet login`")
 	}
 	cmdlib.PrintError(a, err)
+}
+
+// FetchFileFromURL retrieves text from the given URL, using LUCI auth.
+func FetchFileFromURL(url string) ([]byte, error) {
+	a := auth.NewAuthenticator(context.Background(), auth.SilentLogin, site.DefaultAuthOptions)
+	c, err := a.Client()
+	if err != nil {
+		return []byte{}, fmt.Errorf("error fetching file from %s: %w", url, err)
+	}
+
+	resp, err := c.Get(url)
+	if err != nil {
+		return []byte{}, fmt.Errorf("error reading data from %s: %w", url, err)
+	}
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return []byte{}, fmt.Errorf("error reading file body from %s: %w", url, err)
+	}
+	bytes, err := base64.StdEncoding.DecodeString(string(data))
+	if err != nil {
+		return []byte{}, fmt.Errorf("error decoding data from %s: %w", url, err)
+	}
+	return bytes, nil
+}
+
+// StringInGerritList checks to see if the given string s is included in the
+// list at the given Gerrit URL.
+func StringInGerritList(s, listURL string) (bool, error) {
+	fileText, err := FetchFileFromURL(listURL)
+	if err != nil {
+		return false, err
+	}
+	list := strings.Split(string(fileText), ",")
+	for _, l := range list {
+		if s == l {
+			return true, nil
+		}
+	}
+	return false, nil
 }

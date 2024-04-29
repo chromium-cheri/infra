@@ -42,9 +42,12 @@ type SchedukeClient struct {
 	local   bool
 }
 
-func NewLocalSchedukeClient(ctx context.Context) (*SchedukeClient, error) {
-	// TODO (b/332370221): send to prod
-	client := SchedukeClient{ctx: ctx, local: true, baseURL: schedukeDevURL}
+func NewLocalSchedukeClient(ctx context.Context, dev bool) (*SchedukeClient, error) {
+	baseURL := schedukeProdURL
+	if dev {
+		baseURL = schedukeDevURL
+	}
+	client := SchedukeClient{ctx: ctx, local: true, baseURL: baseURL}
 	err := client.setUpHTTPClient()
 	return &client, err
 }
