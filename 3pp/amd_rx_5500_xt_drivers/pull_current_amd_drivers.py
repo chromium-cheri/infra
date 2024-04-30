@@ -70,7 +70,7 @@ def _get_html(url: str) -> str:
   return r.text
 
 
-def _get_download_button(soup: bs4.BeautifulSoup, url: str) -> bs4.Tag:
+def _get_download_button(soup: bs4.BeautifulSoup, url: str) -> (bs4.Tag, bs4.Tag):
   """Finds the relevant download button for the driver.
 
   Specifically looks for Windows 10 consumer drivers.
@@ -82,10 +82,10 @@ def _get_download_button(soup: bs4.BeautifulSoup, url: str) -> bs4.Tag:
 
   Returns: A BeautifulSoup Tag object for the download button for the driver.
   """
-  os_groups = soup.find_all('details', attrs={'class': 'os-group'})
+  os_groups = soup.find_all('div', attrs={'class': 'accordion-item'})
   windows_10_group = None
   for group in os_groups:
-    summary = group.find('summary')
+    summary = group.find('button', attrs={'class': 'accordion-button collapsed'})
     if 'windows 10' in summary.string.lower():
       windows_10_group = group
       break
@@ -107,7 +107,7 @@ def _get_download_button(soup: bs4.BeautifulSoup, url: str) -> bs4.Tag:
   if len(matching_buttons) > 1:
     raise RuntimeError('Found multiple relevant download buttons on %s: %s' %
                        (url, ' '.join([b['href'] for b in matching_buttons])))
-  return matching_buttons[0]
+  return matching_buttons[0], windows_10_group
 
 
 def _get_driver_version(soup: bs4.BeautifulSoup, url: str) -> str:
@@ -125,20 +125,17 @@ def _get_driver_version(soup: bs4.BeautifulSoup, url: str) -> str:
   # for each OS. We look for the Windows 10 consumer drivers.
   # The revision is in an element close to the download button, so get the
   # correct button and work back from there.
-  download_button = _get_download_button(soup, url)
+  download_button, os_group = _get_download_button(soup, url)
   # Look for the "Revision Number" field__label, then grab the corresponding
   # field__item.
-  labels = download_button.parent.parent.find_all(
-      'div', attrs={'class': 'field__label'})
-  revision_label = None
+  labels = os_group.find_all('strong')
   for l in labels:
     if 'revision' in l.string.lower():
       revision_label = l
       break
   else:
     raise RuntimeError('Unable to find revision label from %s' % url)
-  revision_item = revision_label.parent.find(
-      'div', attrs={'class': 'field__item'})
+  revision_item = revision_label.parent.find('p')
   match = DRIVER_VERSION_REGEX.match(revision_item.string)
   if not match:
     raise RuntimeError('Unable to extract driver version from %s' % url)
@@ -156,7 +153,7 @@ def _get_driver_binary(soup: bs4.BeautifulSoup, url: str) -> bytes:
   Returns:
     Bytes containing the downloaded driver binary.
   """
-  download_button = _get_download_button(soup, url)
+  download_button, _ = _get_download_button(soup, url)
   download_url = download_button['href']
   r = requests.get(
       download_url,
