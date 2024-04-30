@@ -16,6 +16,24 @@
       "message": "At the very least, this should wait until internal support is added. Because that\u0027s going to entail air lifting most/all of the recipe code into a shared module. And allowing for some periods of brokenness will make that much easier, I suspect. I hope I get the time to work on that soon. Maybe 1-2 weeks.\n\nIn the meantime, you should be able to land this without the `location_filters` bit. That should let you manually require the bot on any tools/build.git CL via the `cq_includes_trybot` footer",
       "revId": "2900ca4cda23c456c12bc989c3dc463a4e97ebe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab94bd4f_55e9748f",
+        "filename": "infra/config/subprojects/build.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-04-30T20:23:39Z",
+      "side": 1,
+      "message": "Won\u0027t that make it run always? I was reading https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/lucicfg/doc/README.md#per_cl-opt_in-only-builders which suggests using `includable_only` to true but says \"Such builders will be triggered by CQ if and only if a CL opts in via CQ-Include-Trybots: \u003cbuilder\u003e in its description.\" but I\u0027m guessing that just wasn\u0027t thinking about the \"choose tryjobs\"",
+      "parentUuid": "19eb0786_1084331b",
+      "revId": "2900ca4cda23c456c12bc989c3dc463a4e97ebe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
