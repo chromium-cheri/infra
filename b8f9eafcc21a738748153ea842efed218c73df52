@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48daa85_3d59fa4e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-30T20:42:26Z",
+      "side": 1,
+      "message": "Let\u0027s keep this out of the parameters of this since there is something in ctpv2 that calls this function rn.\n\nLet\u0027s make a new func `NewCTPV2FromV1WithCustomManifestFetcher` inside the test file that only the Tests call",
+      "range": {
+        "startLine": 29,
+        "startChar": 78,
+        "endLine": 29,
+        "endChar": 110
+      },
+      "revId": "b8f9eafcc21a738748153ea842efed218c73df52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
