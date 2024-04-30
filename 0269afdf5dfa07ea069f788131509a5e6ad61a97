@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66776a9_1b831ccd",
+        "filename": "infra/config/subprojects/build.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-04-30T21:33:17Z",
+      "side": 1,
+      "message": "This trybot technically isn\u0027t a recipe roller. So I\u0027d:\n- move bot definition out from under this comment\n- give it its own comment explaining what its for",
+      "range": {
+        "startLine": 65,
+        "startChar": 53,
+        "endLine": 65,
+        "endChar": 65
+      },
+      "revId": "0269afdf5dfa07ea069f788131509a5e6ad61a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

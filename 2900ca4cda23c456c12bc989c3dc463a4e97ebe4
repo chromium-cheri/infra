@@ -34,6 +34,24 @@
       "parentUuid": "19eb0786_1084331b",
       "revId": "2900ca4cda23c456c12bc989c3dc463a4e97ebe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831e3c2b_1424cdd4",
+        "filename": "infra/config/subprojects/build.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-04-30T21:33:17Z",
+      "side": 1,
+      "message": "Ah yeah, the `includable_only \u003d True` bit is needed. lgtm",
+      "parentUuid": "ab94bd4f_55e9748f",
+      "revId": "2900ca4cda23c456c12bc989c3dc463a4e97ebe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
