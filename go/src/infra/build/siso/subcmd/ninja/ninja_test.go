@@ -205,6 +205,7 @@ func setupBuild(ctx context.Context, t *testing.T, dir string, fsopt hashfs.Opti
 		Cache:           cache,
 		FailuresAllowed: 1,
 		Limits:          build.UnitTestLimits(ctx),
+		REDisable:       false,
 	}
 	return opt, graph, func() {
 		for i := len(cleanups) - 1; i >= 0; i-- {
