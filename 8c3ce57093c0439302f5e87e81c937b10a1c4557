@@ -64,6 +64,30 @@
       },
       "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b081fac_ea8d70db",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-30T08:50:15Z",
+      "side": 1,
+      "message": "Yes, right now that\u0027s not implemented, but I think Siso can use RBE\u0027s CAS for other purposes than just execution and caching if we wanted to (think about the `siso report` uploading reports to the CAS, for example - even thought that might also not be implemented yet).\n\nI just think that if reapi is configured, then it\u0027s configured and we should print that message. Nothing prevents other pieces of Siso from using RBE, even when remote execution is disabled. So why mix up the two concepts?",
+      "parentUuid": "00d9689d_9c0acf4e",
+      "range": {
+        "startLine": 441,
+        "startChar": 21,
+        "endLine": 441,
+        "endChar": 40
+      },
+      "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
