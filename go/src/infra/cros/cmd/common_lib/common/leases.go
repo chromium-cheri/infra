@@ -17,7 +17,6 @@ import (
 )
 
 const (
-	defaultPool             = "DUT_POOL_QUOTA"
 	leasePriority           = 1
 	leasesSchedulingAccount = "leases"
 	leaseSchedulingWindow   = 2 * time.Hour
@@ -42,13 +41,13 @@ type LeaseInfo struct {
 // Abandon sends a cancellation request to Scheduke for the given device names,
 // releasing all leased devices for the current user if no devices are
 // specified.
-func Abandon(ctx context.Context, flags *authcli.Flags, deviceNames []string) error {
+func Abandon(ctx context.Context, flags *authcli.Flags, deviceNames []string, dev bool) error {
 	user, err := getUserEmail(ctx, flags)
 	if err != nil {
 		return err
 	}
 
-	sc, err := NewLocalSchedukeClient(ctx)
+	sc, err := NewLocalSchedukeClient(ctx, dev)
 	if err != nil {
 		return err
 	}
@@ -56,8 +55,9 @@ func Abandon(ctx context.Context, flags *authcli.Flags, deviceNames []string) er
 	return sc.CancelTasks(nil, []string{user}, deviceNames)
 }
 
-// Info returns device information for the device with the given name.
-func Info(ctx context.Context, deviceName string, flags *authcli.Flags, uc ufsapi.FleetClient) (*DeviceInfo, error) {
+// UFSDeviceInfo returns device information from UFS for the device with the
+// given name.
+func UFSDeviceInfo(ctx context.Context, deviceName string, uc ufsapi.FleetClient) (*DeviceInfo, error) {
 	info := &DeviceInfo{Name: deviceName}
 	err := addDeviceInfo(ctx, info, uc)
 	if err != nil {
@@ -68,8 +68,8 @@ func Info(ctx context.Context, deviceName string, flags *authcli.Flags, uc ufsap
 
 // Lease leases a device from Scheduke and returns information about the device,
 // and a bool indicating whether full device information was retrieved.
-func Lease(ctx context.Context, flags *authcli.Flags, dims map[string][]string, mins int64, uc ufsapi.FleetClient) (*LeaseInfo, bool, error) {
-	deviceName, err := leaseDeviceFromScheduke(ctx, flags, dims, mins)
+func Lease(ctx context.Context, flags *authcli.Flags, dims map[string][]string, mins int64, useDM bool, uc ufsapi.FleetClient) (*LeaseInfo, bool, error) {
+	deviceName, err := leaseDeviceFromScheduke(ctx, flags, dims, mins, useDM)
 	if err != nil {
 		return nil, false, err
 	}
@@ -82,8 +82,8 @@ func Lease(ctx context.Context, flags *authcli.Flags, dims map[string][]string, 
 
 // Leases retrieves device information for each in-flight lease for the current
 // user, and a bool indicating whether full device information was retrieved.
-func Leases(ctx context.Context, flags *authcli.Flags, uc ufsapi.FleetClient) ([]*LeaseInfo, bool, error) {
-	leaseStates, err := listLeasesFromScheduke(ctx, flags)
+func Leases(ctx context.Context, flags *authcli.Flags, uc ufsapi.FleetClient, dev bool) ([]*LeaseInfo, bool, error) {
+	leaseStates, err := listLeasesFromScheduke(ctx, flags, dev)
 	if err != nil {
 		return nil, false, err
 	}

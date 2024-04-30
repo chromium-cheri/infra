@@ -7,16 +7,17 @@ package dut
 import (
 	"context"
 	"fmt"
+
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
 	ufsutil "infra/unifiedfleet/app/util"
-
-	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
+	"google.golang.org/grpc/metadata"
 )
 
 // newSwarmingBotClient returns a new bot client service to interact with.
@@ -71,4 +72,19 @@ func countBotsWithDims(ctx context.Context, s swarmingapi.BotsClient, dimsMap ma
 func contextWithOSNamespace(ctx context.Context) context.Context {
 	osMetadata := metadata.Pairs(ufsutil.Namespace, ufsutil.OSNamespace)
 	return metadata.NewOutgoingContext(ctx, osMetadata)
+}
+
+// NewVanillaUFSClient returns a plain, non-interfaced UFS client (as opposed to
+// the client returned from the crosfleet/internal/ufs package, which is
+// implemented as an interface to play nicely with unit tests).
+func NewVanillaUFSClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufsapi.FleetClient, error) {
+	httpClient, err := cmdlib.NewHTTPClient(ctx, authFlags)
+	if err != nil {
+		return nil, err
+	}
+	return ufsapi.NewFleetPRPCClient(&prpc.Client{
+		C:       httpClient,
+		Host:    ufsService,
+		Options: site.DefaultPRPCOptions,
+	}), nil
 }
