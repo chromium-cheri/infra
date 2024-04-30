@@ -177485,16 +177485,18 @@
                   "name": "Download expected OS image release to device",
                   "exec_name": "btpeer_download_image",
                   "docs": [
-                    "Downloads and decompresses the expected OS image release to the device"
+                    "Downloads and decompresses the expected OS image release to the device.",
+                    "The overall timeout is set to 25m, with a 10m timeout for the download and a 10m timeout for decompression."
                   ],
-                  "timeout": "16m0s",
+                  "timeout": "25m0s",
                   "run_control": "ALWAYS_RUN"
                 },
                 {
                   "name": "Flash B partitions with downloaded OS image",
                   "exec_name": "btpeer_provision_device",
                   "docs": [
-                    "Flashes a new OS onto the BOOT/ROOT_B partitions"
+                    "Flashes a new OS onto the BOOT_B/ROOT_B partitions.",
+                    "The overall timeout is set to 40m, with a 5m timeout for the BOOT_B partition flash and a 30m timeout for the ROOT_B partition flash."
                   ],
                   "timeout": "40m0s",
                   "run_control": "ALWAYS_RUN"
