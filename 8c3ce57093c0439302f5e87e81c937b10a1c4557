@@ -136,6 +136,30 @@
       },
       "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80a2734_1dcf41b4",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-30T12:53:37Z",
+      "side": 1,
+      "message": "\u003e  Next week I might add some feature that uploads stuff to RBE CAS and Richard LGTM\u0027s it, and if I don\u0027t think to update this piece of our code again, then the user would use reapi without being notified about it.\n\nThat\u0027s something code review should catch, IMO. \n\n\u003e -reapi\u003dfalse\n\nWould you be fine with renaming the flag to this name? \n`-reapi\u003dfalse` would fit what this CL does.\n\nThis CL is required to complete Siso CI migration. \nSo I don\u0027t want to be blocked on this topic.",
+      "parentUuid": "e7ec9877_d4f5fb32",
+      "range": {
+        "startLine": 441,
+        "startChar": 21,
+        "endLine": 441,
+        "endChar": 40
+      },
+      "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
