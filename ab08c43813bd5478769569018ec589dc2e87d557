@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563f7fcf_f2fd187c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-30T14:12:09Z",
+      "side": 1,
+      "message": "s/enable/disable/?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4424af_a48dd187",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-30T14:12:09Z",
+      "side": 1,
+      "message": "s/exection/execution/?",
+      "range": {
+        "startLine": 762,
+        "startChar": 72,
+        "endLine": 762,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2de21a2_6a69a3db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 762,
+                "startChar": 0,
+                "endLine": 763,
+                "endChar": 0
+              },
+              "replacement": "\tc.Flags.BoolVar(\u0026c.reDisable, \"re_disable\", false, \"disable all remote execution APIs including ActionCache and CAS APIs\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
