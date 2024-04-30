@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86fd622_9c5a3798",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-04-30T20:56:43Z",
+      "side": 1,
+      "message": "Use the constants",
+      "range": {
+        "startLine": 137,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 22
+      },
+      "revId": "3169feeeb138a1a26db669e5ba553ce19f6ee74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
