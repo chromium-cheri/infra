@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afde09d_ddb21e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T21:18:04Z",
+      "side": 1,
+      "message": "Adding iannucci@ from go/src/infra/OWNERS\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/OWNERS\n\nThe owners-plugin show Xixuan and me because we are listed in https://chromium.googlesource.com/infra/infra/+/refs/heads/main/OWNERS, but it\u0027s better to add a reviewer from go/src/infra/OWNERS.\n\n\n2) Ideally, all the folders under go/src/infra/libs should have its owner OWNERS.\nI looked through the folders, and found that\n- most folders that get active commits already have OWNERS.\n- many of the folders that don\u0027t have OWNERS seem quite inactive.\n- the folders that don\u0027t have OWNERS but still actively receive commits are `infraenv` and `sshpool`.\n\nSo...I\u0027d recommend adding OWNERS into those two first, and then if you find that it\u0027s still necessary to add OWNERS so that you can create a new folder under go/src/infra/libs without an approval from go/src/infra/OWNERS, then yes, I\u0027d vote for this CL.",
+      "revId": "08a71ac2ae65403a59a4bdb89792186f1546b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
