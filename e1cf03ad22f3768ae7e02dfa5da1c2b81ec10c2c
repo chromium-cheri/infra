@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554ec385_d6611737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-30T19:00:19Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "e1cf03ad22f3768ae7e02dfa5da1c2b81ec10c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dce51a_32c68987",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-30T19:00:19Z",
+      "side": 1,
+      "message": "please add detail to the docs about what is expected time and max for users, as they can read it in the UI.",
+      "range": {
+        "startLine": 361,
+        "startChar": 47,
+        "endLine": 361,
+        "endChar": 60
+      },
+      "revId": "e1cf03ad22f3768ae7e02dfa5da1c2b81ec10c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb9a7fb_68d4b0bb",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-04-30T19:00:19Z",
+      "side": 1,
+      "message": "please add nots how 40 minutes splited by details if exist.\n\neg: download - 20 minutes, dd -10 minutes, e.t.c.",
+      "range": {
+        "startLine": 369,
+        "startChar": 47,
+        "endLine": 369,
+        "endChar": 60
+      },
+      "revId": "e1cf03ad22f3768ae7e02dfa5da1c2b81ec10c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
