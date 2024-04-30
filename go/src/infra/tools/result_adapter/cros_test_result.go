@@ -250,6 +250,12 @@ func genTestResultTags(testRun *artifactpb.TestRun, testInvocation *artifactpb.T
 				}
 			}
 		}
+
+		if partnerInfo := testInvocation.GetPartnerInfo(); partnerInfo != nil {
+			if accountID := partnerInfo.GetAccountId(); accountID > 0 {
+				tags = AppendTags(tags, "account_id", strconv.FormatInt(accountID, 10))
+			}
+		}
 	}
 
 	if testRun != nil {
