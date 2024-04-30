@@ -88,6 +88,30 @@
       },
       "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae13fc42_13f7c1fe",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-30T08:54:37Z",
+      "side": 1,
+      "message": "I think it\u0027s confusing to print `reapi instance: ...` when it\u0027s not used from users point of view. \n\nBtw, this is only for `siso ninja` subcommand. `siso report` is a different command.",
+      "parentUuid": "2b081fac_ea8d70db",
+      "range": {
+        "startLine": 441,
+        "startChar": 21,
+        "endLine": 441,
+        "endChar": 40
+      },
+      "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
