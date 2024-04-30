@@ -40,6 +40,30 @@
       ],
       "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d9689d_9c0acf4e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-04-30T08:43:22Z",
+      "side": 1,
+      "message": "\u003e reading from cache only, or uploading / downloading from RBE CAS\n\n`c.reCacheEnableRead` flag would be more appropriate flag for CAS read. \n(CAS upload isn\u0027t available yet.)\n\nBut at this moment, `c.reExecEnable \u003d false and c.reCacheEnableRead \u003d true` mode isn\u0027t implemented. \n(There is a TODO in `go/src/infra/build/siso/build/run_cmd.go` about this.)\n\nSo when `c.reExecEnable \u003d false`, CAS is also disabled.",
+      "parentUuid": "7294638c_f989826b",
+      "range": {
+        "startLine": 441,
+        "startChar": 21,
+        "endLine": 441,
+        "endChar": 40
+      },
+      "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
