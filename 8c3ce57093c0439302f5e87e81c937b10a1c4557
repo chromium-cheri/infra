@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7294638c_f989826b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-04-30T08:24:22Z",
+      "side": 1,
+      "message": "Mhm, should we continue to print this message even when remote exec is disabled? I think we might use RBE for other purposes as well (reading from cache only, or uploading / downloading from RBE CAS).",
+      "range": {
+        "startLine": 441,
+        "startChar": 21,
+        "endLine": 441,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bcadd2aa_2f48dee2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 442,
+                "endChar": 0
+              },
+              "replacement": "\tif c.reopt.IsValid() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c3ce57093c0439302f5e87e81c937b10a1c4557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
