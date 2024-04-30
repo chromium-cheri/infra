@@ -119,9 +119,9 @@ type ninjaCmdRun struct {
 
 	fsopt             *hashfs.Option
 	reopt             *reapi.Option
+	reDisable         bool
 	reCacheEnableRead bool
-	// reCacheEnableWrite bool
-	reproxyAddr string
+	reproxyAddr       string
 
 	enableCloudLogging bool
 	// enableCPUProfiler bool
@@ -318,6 +318,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		c.enableCloudTrace = false
 		c.reproxyAddr = ""
 	}
+	if c.reDisable {
+		ui.Default.PrintLines(ui.SGR(ui.Yellow, "remote execution APIs are disabled\n"))
+		clog.Warningf(ctx, "remote execution APIs are disabled")
+		c.reopt = new(reapi.Option)
+		c.reproxyAddr = ""
+	}
 
 	execRoot, err := c.initWorkdirs(ctx)
 	if err != nil {
@@ -416,8 +422,8 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	useRemoteexec := argsGN(config.Metadata.Get("args.gn"), "use_remoteexec")
 	clog.Infof(ctx, "args.gn=%q use_remoteexec=%q", config.Metadata.Get("args.gn"), useRemoteexec)
 	if useRemoteexec == "true" && c.reproxyAddr == "" {
-		if c.offline || (c.subtool == "cleandead") || c.dryRun {
-			clog.Warningf(ctx, "`use_remoteexec=true` but reproxy is not running. offline=%t cleandead=%t drynRun=%t", c.offline, c.cleandead, c.dryRun)
+		if c.offline || c.reDisable || (c.subtool == "cleandead") || c.dryRun {
+			clog.Warningf(ctx, "`use_remoteexec=true` but reproxy is not running. offline=%t reDisable=%t cleandead=%t drynRun=%t", c.offline, c.reDisable, c.cleandead, c.dryRun)
 		} else {
 			return stats, fmt.Errorf("`use_remoteexec=true` but reproxy is not running. use `autoninja` to use reclient, or drop `use_remoteexec=true` for `siso ninja`?")
 		}
@@ -753,7 +759,8 @@ func (c *ninjaCmdRun) init() {
 		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
 	}
 	c.reopt.RegisterFlags(&c.Flags, envs)
-	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
+	c.Flags.BoolVar(&c.reDisable, "re_disable", false, "disable all remote exection APIs including ActionCache and CAS APIs")
+	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "enable reading remote exection cache")
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
 	c.reproxyAddr = os.Getenv("RBE_server_address")
@@ -1080,6 +1087,7 @@ func (c *ninjaCmdRun) initBuildOpts(ctx context.Context, projectID, buildID stri
 		Path:                 buildPath,
 		HashFS:               hashFS,
 		REAPIClient:          ds.client,
+		REDisable:            c.reDisable,
 		RECacheEnableRead:    c.reCacheEnableRead,
 		ReproxyAddr:          c.reproxyAddr,
 		ActionSalt:           actionSaltBytes,

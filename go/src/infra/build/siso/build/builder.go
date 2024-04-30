@@ -71,11 +71,10 @@ type Options struct {
 	Path              *Path
 	HashFS            *hashfs.HashFS
 	REAPIClient       *reapi.Client
+	REDisable         bool
 	RECacheEnableRead bool
-	// TODO(b/266518906): enable RECacheEnableWrite option for read-only client.
-	// RECacheEnableWrite bool
-	ReproxyAddr string
-	ActionSalt  []byte
+	ReproxyAddr       string
+	ActionSalt        []byte
 
 	OutputLocal          OutputLocalFunc
 	Cache                *Cache
@@ -164,9 +163,8 @@ type Builder struct {
 	remoteSema        *semaphore.Semaphore
 	remoteExec        *remoteexec.RemoteExec
 	reCacheEnableRead bool
-	// TODO(b/266518906): enable reCacheEnableWrite option for read-only client.
-	// reCacheEnableWrite bool
-	reapiclient *reapi.Client
+	reDisable         bool
+	reapiclient       *reapi.Client
 
 	reproxySema *semaphore.Semaphore
 	reproxyExec *reproxyexec.REProxyExec
@@ -288,12 +286,12 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		fastLocalSema:     fastLocalSema,
 		remoteSema:        semaphore.New("remoteexec", opts.Limits.Remote),
 		remoteExec:        re,
+		reDisable:         opts.REDisable,
 		reCacheEnableRead: opts.RECacheEnableRead,
-		// reCacheEnableWrite: opts.RECacheEnableWrite,
-		reproxyExec: pe,
-		reproxySema: semaphore.New("reproxyexec", opts.Limits.Remote),
-		actionSalt:  opts.ActionSalt,
-		reapiclient: opts.REAPIClient,
+		reproxyExec:       pe,
+		reproxySema:       semaphore.New("reproxyexec", opts.Limits.Remote),
+		actionSalt:        opts.ActionSalt,
+		reapiclient:       opts.REAPIClient,
 
 		outputLocal:          opts.OutputLocal,
 		cacheSema:            semaphore.New("cache", opts.Limits.Cache),
