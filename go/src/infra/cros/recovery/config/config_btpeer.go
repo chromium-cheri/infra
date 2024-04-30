@@ -358,7 +358,7 @@ func btpeerRepairPlan() *Plan {
 				},
 				ExecName:    "btpeer_download_image",
 				RunControl:  RunControl_ALWAYS_RUN,
-				ExecTimeout: &durationpb.Duration{Seconds: 960},
+				ExecTimeout: &durationpb.Duration{Seconds: 1500}, // 25m
 			},
 			"Flash B partitions with downloaded OS image": {
 				Docs: []string{
@@ -366,7 +366,7 @@ func btpeerRepairPlan() *Plan {
 				},
 				ExecName:    "btpeer_provision_device",
 				RunControl:  RunControl_ALWAYS_RUN,
-				ExecTimeout: &durationpb.Duration{Seconds: 2400},
+				ExecTimeout: &durationpb.Duration{Seconds: 2400}, // 40m
 			},
 			"Temp Boot into B partition": {
 				Docs: []string{
