@@ -22,6 +22,30 @@
       },
       "revId": "8ef46bd68b1411d5dee369ace6812fd13e39df92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d701af4c_2822bf60",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-04-30T04:35:12Z",
+      "side": 1,
+      "message": "The reason for adding new full list with partner info is because, partner info will not be present in all cases. This way we will have separate unittests with and without partnerinfo.\nDo you see any issues with having full list of tags with partner info?",
+      "parentUuid": "005e628b_6f7063fb",
+      "range": {
+        "startLine": 526,
+        "startChar": 2,
+        "endLine": 526,
+        "endChar": 66
+      },
+      "revId": "8ef46bd68b1411d5dee369ace6812fd13e39df92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
