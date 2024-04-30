@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7663c961_13d2178b",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/chameleond/chameleond.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-30T00:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34dc4d4d_c374f602",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "58b9c9958c1ae8bf55be47815b99c17ba1c9cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3073942_e2bb73ad",

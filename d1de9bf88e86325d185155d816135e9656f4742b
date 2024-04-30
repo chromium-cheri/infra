@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad8040c_817f4038",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-30T00:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a366f9_18e40ec5",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 12
+      },
+      "revId": "d1de9bf88e86325d185155d816135e9656f4742b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0fb203f_d95706ae",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-29T21:59:53Z",
       "side": 1,
       "message": "`not expected to match but matches by all provided labels` or something like that to explain it for reader without looking to the code.",
+      "range": {
+        "startLine": 364,
+        "startChar": 52,
+        "endLine": 364,
+        "endChar": 120
+      },
+      "revId": "d1de9bf88e86325d185155d816135e9656f4742b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f23fd49_04c0b531",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-04-30T00:10:17Z",
+      "side": 1,
+      "message": "Went with \n```\nhas partitions with labels: device not expected to have partitions with all labels (expect_match\u003dfalse)\n```\n\nwhere it also shows the related exec arg",
+      "parentUuid": "a0fb203f_d95706ae",
       "range": {
         "startLine": 364,
         "startChar": 52,
