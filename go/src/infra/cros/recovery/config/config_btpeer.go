@@ -329,12 +329,31 @@ func btpeerRepairPlan() *Plan {
 				ExecTimeout: &durationpb.Duration{Seconds: 1000},
 				RunControl:  RunControl_ALWAYS_RUN,
 			},
+			"Enable temp booting": {
+				Docs: []string{
+					"Applies necessary configurations to ensure temp booting is",
+					"supported on the device.",
+				},
+				Conditions: []string{
+					"btpeer_is_raspi_4b_less_than_revision_14",
+				},
+				Dependencies: []string{
+					"btpeer_enable_debug_quirks",
+					"Reboot device",
+				},
+				ExecName:    "sample_pass",
+				RunControl:  RunControl_ALWAYS_RUN,
+				ExecTimeout: &durationpb.Duration{Seconds: 600},
+			},
 			"Temp Boot into A partition": {
 				Docs: []string{
 					"Temporarily boots into the A partition on the device so we can ",
 					"verify it's ok before setting it as the permanent boot device.",
 				},
 				ExecName: "btpeer_temp_boot_into_partition",
+				Dependencies: []string{
+					"Enable temp booting",
+				},
 				ExecExtraArgs: []string{
 					"boot_partition_label:BOOT_A",
 				},
@@ -374,6 +393,9 @@ func btpeerRepairPlan() *Plan {
 				Docs: []string{
 					"Temporarily boots into the B partition on the device so we can ",
 					"verify it's ok before setting it as the permanent boot device.",
+				},
+				Dependencies: []string{
+					"Enable temp booting",
 				},
 				ExecName: "btpeer_temp_boot_into_partition",
 				ExecExtraArgs: []string{
