@@ -10,6 +10,7 @@ import (
 	"flag"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
 	scron "go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
@@ -21,16 +22,20 @@ import (
 func main() {
 	mods := []module.Module{
 		scron.NewModuleFromFlags(),
+		// cfgmodule.NewModule(&cfgmodule.ModuleOptions{ServiceHost: "luci-config.appspot.com"}),
+		cfgmodule.NewModule(&cfgmodule.ModuleOptions{LocalDir: "./"}),
 	}
 
 	r := regulator.RegulatorOptions{}
 	r.RegisterFlags(flag.CommandLine)
 
 	server.Main(nil, mods, func(srv *server.Server) error {
-		logging.Infof(srv.Context, "Starting server.")
-
+		logging.Infof(srv.Context, "starting server")
 		scron.RegisterHandler("regulate-bots", func(ctx context.Context) error {
 			return cron.Regulate(ctx, &r)
+		})
+		scron.RegisterHandler("migrate-bots", func(ctx context.Context) error {
+			return cron.Migrate(ctx, &r)
 		})
 		return nil
 	})

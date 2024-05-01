@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package regulator defines the service main flow.
+// Package regulator defines the service main flows.
 package regulator
 
 import (
@@ -19,6 +19,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
+// TODO use ufsUtils.
 const (
 	// Common prefix for machineLSE keys.
 	MachineLSEPrefix string = "machineLSEs/"
@@ -34,7 +35,7 @@ type regulator struct {
 
 func NewRegulator(ctx context.Context, opts *RegulatorOptions) (*regulator, error) {
 	logging.Infof(ctx, "creating regulator with flags: %v\n", opts)
-	uc, err := clients.NewUFSClient(ctx, opts.UFS, opts.Namespace)
+	uc, err := clients.NewUFSClient(ctx, opts.UFS)
 	if err != nil {
 		return nil, err
 	}
