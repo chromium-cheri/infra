@@ -16,6 +16,46 @@
       "message": "LGTM % comment",
       "revId": "78881e67d1afef54e4d5e120819ad2c04000f5de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bd6b31_216ff87e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-05-01T18:31:34Z",
+      "side": 1,
+      "message": "LGTM with 1 nit",
+      "revId": "78881e67d1afef54e4d5e120819ad2c04000f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e175c3_ee6638b4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-05-01T18:31:34Z",
+      "side": 1,
+      "message": "Add `Exec` suffix to function name",
+      "range": {
+        "startLine": 693,
+        "startChar": 46,
+        "endLine": 693,
+        "endChar": 63
+      },
+      "revId": "78881e67d1afef54e4d5e120819ad2c04000f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
