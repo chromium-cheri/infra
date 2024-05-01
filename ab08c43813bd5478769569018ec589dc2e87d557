@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a682fc_cabcf057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T02:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563f7fcf_f2fd187c",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a590cf_28edb7b8",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9c19299_b7ea8533",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T02:09:59Z",
+      "side": 1,
+      "message": "developers or bots specify `-re_disable\u003dtrue` when they don\u0027t want to use RBE APIs.",
+      "parentUuid": "06a590cf_28edb7b8",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dfe2f17_fb45596f",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 10
@@ -54,6 +96,24 @@
       "writtenOn": "2024-05-01T01:44:54Z",
       "side": 1,
       "message": "if it clears c.reopt and c.reproxyAddr,\nneed to pass this to build.Builder ?",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbab1ca_9860c61b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T02:09:59Z",
+      "side": 1,
+      "message": "I mostly copied this code from `c.offline` above. What is the difference?",
+      "parentUuid": "5dfe2f17_fb45596f",
       "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +155,30 @@
           ]
         }
       ],
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0535e8_12199d12",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T02:09:59Z",
+      "side": 1,
+      "message": "\u003e You cannot apply this fix because it is from a previous patchset\n\nHmm, failed to apply the suggestion...\n\nWill update it manually.",
+      "parentUuid": "bf4424af_a48dd187",
+      "range": {
+        "startLine": 762,
+        "startChar": 72,
+        "endLine": 762,
+        "endChar": 80
+      },
       "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
