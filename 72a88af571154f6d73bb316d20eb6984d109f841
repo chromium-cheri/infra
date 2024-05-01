@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5a5444_3a4363dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-05-01T14:41:23Z",
+      "side": 1,
+      "message": "small nit: we usually put [golangbuild] in front and start with lower case. so:\n\n\"[golangbuild] install ...\"",
+      "revId": "72a88af571154f6d73bb316d20eb6984d109f841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b1d8789a_1c608473",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-05-01T14:37:24Z",
       "side": 1,
       "message": "We talked about doing this a while ago, to open the possibility of fixing (replacing) the ios builders.",
+      "revId": "72a88af571154f6d73bb316d20eb6984d109f841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f9d941_1303a34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-05-01T14:41:23Z",
+      "side": 1,
+      "message": "thank you! sorry for losing track of this. :(",
+      "parentUuid": "b1d8789a_1c608473",
       "revId": "72a88af571154f6d73bb316d20eb6984d109f841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
