@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5295834_0a45855b",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T22:55:15Z",
+      "side": 1,
+      "message": "For the scope I think `val` is fine. Golang actually leans toward shorter variable name (at the cost of clarity at times). Just `harness` could work also.",
+      "parentUuid": "c5303be7_c6ef0d5f",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f0c0cd5_0aee5aea",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 2
