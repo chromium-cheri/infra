@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b9bc5b_1a92bfad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-05-01T18:19:17Z",
+      "side": 1,
+      "message": "https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/cdelagarza_google.com/d4584ca718400804c8edca9ffd200f1c8648315ccbeae53e4179c7f0d3fb40e6/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nEvent time versus Deadline differed by 1 second with maximum_duration set to 1 second. Kind of expected it to cancel but I don\u0027t know the entire logic of scheduke and how it handles cancelling so let me know if there is anymore work needed in this area",
+      "revId": "06f6d0c164054e9aa976f1bcfaf61494cad49f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
