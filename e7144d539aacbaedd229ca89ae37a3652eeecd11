@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be0bb76_c396212f",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-01T16:44:48Z",
+      "side": 1,
+      "message": "do we know other models?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "e7144d539aacbaedd229ca89ae37a3652eeecd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7819291c_ab9cb76d",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-01T16:44:48Z",
+      "side": 1,
+      "message": "do we want to add type for revisions and specify known revisions? \ncan it be 3.5?",
+      "range": {
+        "startLine": 44,
+        "startChar": 70,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "e7144d539aacbaedd229ca89ae37a3652eeecd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9af4bcb_55554bf3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-01T16:44:48Z",
+      "side": 1,
+      "message": "can we include `Rasperry Pi 4B` to the name to be clear about name instead 14?",
+      "range": {
+        "startLine": 453,
+        "startChar": 5,
+        "endLine": 453,
+        "endChar": 29
+      },
+      "revId": "e7144d539aacbaedd229ca89ae37a3652eeecd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee004cd6_799983f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-01T16:44:48Z",
+      "side": 1,
+      "message": "please add detail of expected result to understand expected data",
+      "revId": "e7144d539aacbaedd229ca89ae37a3652eeecd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b148781_ab9909e9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-01T16:44:48Z",
+      "side": 1,
+      "message": "same",
+      "revId": "e7144d539aacbaedd229ca89ae37a3652eeecd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
