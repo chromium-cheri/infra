@@ -16,6 +16,24 @@
       "message": "we might want to Getenv once, rather than every createRequest call?",
       "revId": "be7564a78ecda89d0b54ab34467f9c908c88b9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d76286_e4763994",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T05:19:45Z",
+      "side": 1,
+      "message": "I see. Should they have done in `New()`? \nThere is also `os.Getenv(\"RBE_exec_strategy\")` at L238, too. \n\nTechnically, reclient allows us to set different env vars on different actions, though.",
+      "parentUuid": "44d394c2_efa0c38a",
+      "revId": "be7564a78ecda89d0b54ab34467f9c908c88b9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
