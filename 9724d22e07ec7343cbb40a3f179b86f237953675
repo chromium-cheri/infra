@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3442e790_5ccf131e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-05-01T06:29:28Z",
+      "side": 1,
+      "message": "Does this work if key is \u0027key1\u0027 while there is \"not_key1 \u003d 1\" in args.gn?",
+      "range": {
+        "startLine": 1567,
+        "startChar": 26,
+        "endLine": 1567,
+        "endChar": 29
+      },
+      "revId": "9724d22e07ec7343cbb40a3f179b86f237953675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
