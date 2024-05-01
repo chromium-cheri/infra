@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb08afbc_03c494e3",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T02:09:17Z",
+      "side": 1,
+      "message": "Usually it\u0027s idiomatic for `err` and `ok` but less common for other cases. \n\nNot too strong of a preference but other files under infra seems to also use the above style so leaning to keep them consistent.",
+      "parentUuid": "bb7031c0_a7865256",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1e8e6aa_bdd9a0ab",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The `testHarness` is already used for the test harness proto object above.\n\nChanged it to `testHarnessType`.",
       "parentUuid": "a1e8e6aa_bdd9a0ab",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896667ea_a1b352ea",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T02:09:17Z",
+      "side": 1,
+      "message": "I see. Just `val` then?",
+      "parentUuid": "bea4abc9_e0961b59",
       "revId": "68917186f481eb180039d10858d324c756657f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "It seems impossible to automate that because the `TestHarness` proto is using `oneof` for this field `test_harness_type`.\n\nhttps://crsrc.org/o/src/config/proto/chromiumos/test/api/test_harness.proto?q\u003dsrc%2Fconfig%2Fproto%2Fchromiumos%2Ftest%2Fapi%2Ftest_harness.proto\n\nI did optimize the logic of fetching the type by using `proto.MessageName` func so that we don\u0027t need to hard code the values. \n\nNote that the default value returned by the `proto.MessageName` set the first char as an uppercase, e.g. `Tast`. Let me know if you prefer to convert it to lowercase, e.g. `tast`.",
       "parentUuid": "2f0c0cd5_0aee5aea",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fe3f7d_b2cbfc30",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T02:09:17Z",
+      "side": 1,
+      "message": "Did they add the equivalent IFTHISTHEN functionality on gerrit?",
+      "parentUuid": "b1e18b3e_b849d8d9",
       "revId": "68917186f481eb180039d10858d324c756657f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
