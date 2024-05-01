@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fd45a2_4b471e63",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T02:22:15Z",
+      "side": 1,
+      "message": "init this with the length?",
+      "revId": "8e51cc0f274ac16a98baf1915c518e22789dc138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaad375d_6e8cd494",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T02:22:15Z",
+      "side": 1,
+      "message": "Is this needed to be called again?",
+      "revId": "8e51cc0f274ac16a98baf1915c518e22789dc138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99af1153_84659f26",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-01T02:22:15Z",
+      "side": 1,
+      "message": "is this used for anything?",
+      "revId": "8e51cc0f274ac16a98baf1915c518e22789dc138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
