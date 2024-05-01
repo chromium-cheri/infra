@@ -34,6 +34,24 @@
       "parentUuid": "40b9bc5b_1a92bfad",
       "revId": "06f6d0c164054e9aa976f1bcfaf61494cad49f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837da3d1_3cdb0dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-05-01T19:15:18Z",
+      "side": 1,
+      "message": "Oh I ran with more timeout variations than just this one second. But yeah, I did notice that trv2 doesn\u0027t respect it so I do plan on implementing a prelude step before the configs run that will check the deadline and short circuit the execution",
+      "parentUuid": "b960980d_c56351ff",
+      "revId": "06f6d0c164054e9aa976f1bcfaf61494cad49f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
