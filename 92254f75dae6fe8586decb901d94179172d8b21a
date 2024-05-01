@@ -118,6 +118,30 @@
       },
       "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddd75f6_725cf58a",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-01T01:45:58Z",
+      "side": 1,
+      "message": "Synced with Brett, and he confirmed that this bug_id is only used for AVL quals for now, but it would probably be used for other PVS quals in the future.\n\nThus, it makes sense to name it `project_tracker_bug_id` since it refers to a project tracker task.\n\nWill also update the name at other places in follow-up CLs.",
+      "parentUuid": "6e8f782d_67f4eafc",
+      "range": {
+        "startLine": 484,
+        "startChar": 32,
+        "endLine": 484,
+        "endChar": 38
+      },
+      "revId": "92254f75dae6fe8586decb901d94179172d8b21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
