@@ -246,3 +246,47 @@ func openDepsLog(ctx context.Context, t *testing.T, dir string) (*ninjautil.Deps
 		}
 	}
 }
+
+func TestArgsGN(t *testing.T) {
+	key := "use_remoteexec"
+	for _, tc := range []struct {
+		name string
+		args string
+		want string
+	}{
+		{
+			name: "empty",
+		},
+		{
+			name: "basic",
+			args: "use_remoteexec=true",
+			want: "true",
+		},
+		{
+			name: "space",
+			args: " use_remoteexec = true \n",
+			want: "true",
+		},
+		{
+			name: "multipline",
+			args: `
+is_debug=true
+use_remoteexec=true
+`,
+			want: "true",
+		},
+		{
+			name: "commentout",
+			args: `
+is_debug=true
+# use_remoteexec=true
+`,
+			want: "",
+		},
+	} {
+		got := argsGN(tc.args, key)
+		if got != tc.want {
+			t.Errorf("%s: argsGN(%q, %q)=%q; want %q", tc.name, tc.args, key, got, tc.want)
+		}
+	}
+}
