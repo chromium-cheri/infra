@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26e31e7_79578348",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-01T18:13:10Z",
+      "side": 1,
+      "message": "`Reboot device` here waits for the device to be sshable before exiting.",
+      "parentUuid": "781153d3_fa64597e",
+      "range": {
+        "startLine": 342,
+        "startChar": 5,
+        "endLine": 342,
+        "endChar": 20
+      },
+      "revId": "bcbe603ad31b32eeca3d11a18a804e5752c92d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3f55c8_f4118a20",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-01T17:45:53Z",
       "side": 1,
       "message": "that is seem as pass action so timeout not needed. do you mean timeout for dependency?",
+      "range": {
+        "startLine": 346,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 52
+      },
+      "revId": "bcbe603ad31b32eeca3d11a18a804e5752c92d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440453d5_2a971315",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-01T18:13:10Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "6a3f55c8_f4118a20",
       "range": {
         "startLine": 346,
         "startChar": 4,
