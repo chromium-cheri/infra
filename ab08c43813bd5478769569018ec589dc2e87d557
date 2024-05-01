@@ -26,6 +26,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06a590cf_28edb7b8",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-01T01:44:54Z",
+      "side": 1,
+      "message": "how this flag is used?",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfe2f17_fb45596f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-01T01:44:54Z",
+      "side": 1,
+      "message": "if it clears c.reopt and c.reproxyAddr,\nneed to pass this to build.Builder ?",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf4424af_a48dd187",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 10
