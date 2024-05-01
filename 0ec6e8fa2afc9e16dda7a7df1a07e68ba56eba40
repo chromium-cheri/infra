@@ -33,6 +33,42 @@
       "message": "You probably are aware but just fyi, this won\u0027t remove the existing packages, and won\u0027t cause any new packages to be built until a new version appears.",
       "revId": "0ec6e8fa2afc9e16dda7a7df1a07e68ba56eba40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fd6637_6d7cfc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-05-01T14:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fde9496_8153c912",
+      "revId": "0ec6e8fa2afc9e16dda7a7df1a07e68ba56eba40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81aea5a_f50d8246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-05-01T14:53:53Z",
+      "side": 1,
+      "message": "Thanks Brian. As you have access can you hide/delete the arm64 package from https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/puppet-agent/windows-arm64",
+      "parentUuid": "c27d9662_18d35b3c",
+      "revId": "0ec6e8fa2afc9e16dda7a7df1a07e68ba56eba40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
