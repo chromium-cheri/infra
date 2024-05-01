@@ -16,6 +16,23 @@
       "message": "Brian can you hide/delete the \"arm64\" packages that were created for puppet-agent in 3pp cipd?\n\nhttps://chrome-infra-packages.appspot.com/p/infra/3pp/tools/puppet-agent/windows-arm64",
       "revId": "0ec6e8fa2afc9e16dda7a7df1a07e68ba56eba40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27d9662_18d35b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-01T03:03:39Z",
+      "side": 1,
+      "message": "You probably are aware but just fyi, this won\u0027t remove the existing packages, and won\u0027t cause any new packages to be built until a new version appears.",
+      "revId": "0ec6e8fa2afc9e16dda7a7df1a07e68ba56eba40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
