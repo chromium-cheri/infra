@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "320e814f_c97f2601",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-01T04:06:04Z",
+      "side": 1,
+      "message": "Sounds good. Updated here.",
+      "parentUuid": "cb08afbc_03c494e3",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e8e6aa_bdd9a0ab",
@@ -107,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5303be7_c6ef0d5f",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-01T04:06:04Z",
+      "side": 1,
+      "message": "`val` seems too common. Keep it `testHarnessType` here, but let me know if you have a strong preference for `val` or `type`.",
+      "parentUuid": "896667ea_a1b352ea",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f0c0cd5_0aee5aea",
@@ -156,6 +192,24 @@
       "side": 1,
       "message": "Did they add the equivalent IFTHISTHEN functionality on gerrit?",
       "parentUuid": "b1e18b3e_b849d8d9",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a676a0_1b81ec52",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-01T04:06:04Z",
+      "side": 1,
+      "message": "I could find a few samples of `LINT.IfChange` in the `infra` repo: https://source.chromium.org/search?q\u003dLINT.IfChange\u0026sq\u003d\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2F\n\nI would create a follow-up CL to add this lint rule to the test_harness proto.",
+      "parentUuid": "e4fe3f7d_b2cbfc30",
       "revId": "68917186f481eb180039d10858d324c756657f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
