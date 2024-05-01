@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa30f841_2e35de0d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-05-01T21:11:07Z",
+      "side": 1,
+      "message": "this is just moved over from schduke_conversions.go",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 143
+      },
+      "revId": "fef2d4ef9cac887fd6a4fb97b0daa06db18a3c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
