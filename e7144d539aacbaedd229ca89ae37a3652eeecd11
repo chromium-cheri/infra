@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "676a055a_0f13ba72",
+        "filename": "go/src/infra/cros/recovery/internal/components/btpeer/file_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-01T17:40:12Z",
+      "side": 1,
+      "message": "i see. do you think we need track 1.4 as revision if they will change it to 2.X in future?",
+      "parentUuid": "2a9b1278_f4efd8da",
+      "range": {
+        "startLine": 44,
+        "startChar": 70,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "e7144d539aacbaedd229ca89ae37a3652eeecd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9af4bcb_55554bf3",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
         "patchSetId": 1
