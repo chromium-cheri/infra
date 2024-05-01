@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af22830a_45a8f8e6",
+        "filename": "go/src/infra/libs/infraenv/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T01:20:20Z",
+      "side": 1,
+      "message": "jfyi, I highly believe that it\u0027s no longer necessary to list both @chromium.org and @google.com. Gerrit should be able to link and treat them as the same account, as long as they are linked. That said, you may keep both as you prefer.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "0c8ca3a410221bc398b2a0aa0497a9cddc47aa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
