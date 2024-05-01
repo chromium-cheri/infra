@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "250d82a9_184b634b",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-01T02:12:37Z",
+      "side": 1,
+      "message": "yeah, but it just set, but never used?\nreally need this?",
+      "parentUuid": "d9c19299_b7ea8533",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dfe2f17_fb45596f",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 10
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "I mostly copied this code from `c.offline` above. What is the difference?",
       "parentUuid": "5dfe2f17_fb45596f",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec9454a_aed2174a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-01T02:12:37Z",
+      "side": 1,
+      "message": "offline doesn\u0027t pass to build.Options ?",
+      "parentUuid": "efbab1ca_9860c61b",
       "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
