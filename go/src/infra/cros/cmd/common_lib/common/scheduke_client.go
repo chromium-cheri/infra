@@ -166,38 +166,12 @@ func (s *SchedukeClient) makeRequest(method string, url string, body io.Reader) 
 		req.Header.Set("Content-Type", "application/json")
 	}
 
-	r, err := sendRequestWithRetries(s.client, req)
+	r, err := sendHTTPRequestWithRetries(s.client, req)
 	if err != nil {
 		return nil, errors.Annotate(err, "executing HTTP request").Err()
 	}
 	return r, nil
 
-}
-
-type clientThatSendsRequests interface {
-	Do(*http.Request) (resp *http.Response, err error)
-}
-
-// sendRequestWithRetries sends the given request with the given HTTP client,
-// retrying if any HTTP errors are returned. Retry count is controlled by
-// maxHTTPRetries.
-func sendRequestWithRetries(c clientThatSendsRequests, req *http.Request) (*http.Response, error) {
-	var (
-		retries int
-		resp    *http.Response
-		err     error
-	)
-	for retries < maxHTTPRetries {
-		resp, err = c.Do(req)
-		if err != nil {
-			return nil, err
-		}
-		if resp.StatusCode == http.StatusOK {
-			return resp, err
-		}
-		retries += 1
-	}
-	return resp, err
 }
 
 // ReadTaskStates calls Scheduke to read task states for the given task state
