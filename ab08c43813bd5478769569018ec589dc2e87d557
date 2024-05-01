@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a243393c_f48f42ed",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T04:35:08Z",
+      "side": 1,
+      "message": "This is for clang builders that don\u0027t use remote executions. \nSince they are still using Ninja, we want to support `-offline` mode like feature for Siso to not attempt remote executions.",
+      "parentUuid": "250d82a9_184b634b",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dfe2f17_fb45596f",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 10
@@ -150,6 +168,24 @@
       "side": 1,
       "message": "offline doesn\u0027t pass to build.Options ?",
       "parentUuid": "efbab1ca_9860c61b",
+      "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bab33c_041109dc",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T04:35:08Z",
+      "side": 1,
+      "message": "\u003e offline doesn\u0027t pass to build.Options ?\n\nNot sure if I understand this comment. Can you share specific coe",
+      "parentUuid": "4ec9454a_aed2174a",
       "revId": "ab08c43813bd5478769569018ec589dc2e87d557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

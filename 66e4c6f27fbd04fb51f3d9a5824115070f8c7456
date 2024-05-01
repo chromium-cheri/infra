@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d08d89_7cb35158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-01T04:35:08Z",
+      "side": 1,
+      "message": "I further discussed with Ukai-san that it\u0027s better to disable only remote compiles on the clang ToT builders for now, rather than introducing a new flag.",
+      "revId": "66e4c6f27fbd04fb51f3d9a5824115070f8c7456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
