@@ -34,6 +34,24 @@
       "parentUuid": "0afde09d_ddb21e6b",
       "revId": "08a71ac2ae65403a59a4bdb89792186f1546b3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0132d577_955bd154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-01T01:24:13Z",
+      "side": 1,
+      "message": "Speculatively marking resolved. We can refine the OWNERS as we go on. (Also the ownership situation will definitely improve if I can move stuff that isn\u0027t a library back into individual projects)",
+      "parentUuid": "fa0fb819_9a1ac6d6",
+      "revId": "08a71ac2ae65403a59a4bdb89792186f1546b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
