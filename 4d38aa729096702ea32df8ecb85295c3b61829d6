@@ -16,6 +16,24 @@
       "message": "Is harness populated elsewhere?",
       "revId": "4d38aa729096702ea32df8ecb85295c3b61829d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc72ecb9_b450da38",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-01T06:38:26Z",
+      "side": 0,
+      "message": "Yes, testHarness can be fetched from one of the infra proto, so we\u0027ve deprecated the testHarness field in our contract proto: https://crrev.com/c/5369404",
+      "parentUuid": "452bffe3_b86fc8ce",
+      "revId": "4d38aa729096702ea32df8ecb85295c3b61829d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
