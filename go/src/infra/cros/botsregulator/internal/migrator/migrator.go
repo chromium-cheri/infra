@@ -7,6 +7,7 @@ package migrator
 
 import (
 	"context"
+	"math"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -183,4 +184,57 @@ func (m *migrator) ComputeBoardToModelsToState(ctx context.Context, searchable *
 		}
 	}
 	return bms
+}
+
+// ComputeNextMigrationState returns 2 slices of machineLSEs to be migrated/rolled backed based on the config file provided.
+// This function does not filter out DUTs. The DUT exclusion happens earlier in the flow.
+func (m *migrator) ComputeNextMigrationState(ctx context.Context, bms boardToModelsToState, cs *configSearchable) *migrationState {
+	logging.Infof(ctx, "computing the next migration state")
+	// MachinesLSEs to be converted to CloudBots or Drone.
+	migrationNext := &migrationState{}
+	for board, models := range bms {
+		for model, state := range models {
+			// Check model override.
+			if _, ok := cs.overrideModels[board]; ok {
+				if amount, ok := cs.overrideModels[board][model]; ok {
+					computeNextModelState(ctx, model, amount, state, migrationNext)
+					continue
+				}
+			}
+			if amount, ok := cs.overrideBoards[board]; ok {
+				// Check low risk model override.
+				computeNextModelState(ctx, model, amount, state, migrationNext)
+			} else if _, ok := cs.overrideLowRisks[model]; ok {
+				// Check low risk model override.
+				computeNextModelState(ctx, model, cs.lowRiskAmount, state, migrationNext)
+			} else {
+				// No override.
+				computeNextModelState(ctx, model, cs.generalAmount, state, migrationNext)
+			}
+		}
+	}
+	return migrationNext
+}
+
+// computeNextModelState computes the DUTs to migrate/roll back
+// based on a target percentage of CloudBots DUTs and a current state.
+// This results in appending DUTs to nextState.
+// These DUTs will get their hive switched further down.
+func computeNextModelState(ctx context.Context, model string, target int32, currentState, nextState *migrationState) {
+	totalDUTs := float64(len(currentState.Cloudbots) + len(currentState.Drone))
+	targetPercentage := float64(target)
+	// Number of CloudBots DUTs for this model expected after this migration iteration.
+	cloudbotsAmount := math.Ceil((targetPercentage * totalDUTs) / 100)
+	diff := len(currentState.Cloudbots) - int(cloudbotsAmount)
+	if diff == 0 {
+		logging.Infof(ctx, "computeModelState: no change for model %s; skipping", model)
+	} else if diff < 0 {
+		ncb := currentState.Drone[:int(math.Abs(float64(diff)))]
+		nextState.Cloudbots = append(nextState.Cloudbots, ncb...)
+		logging.Infof(ctx, "computeModelState: adding %v to CloudBots", ncb)
+	} else {
+		nsf := currentState.Cloudbots[:int(math.Abs(float64(diff)))]
+		nextState.Drone = append(nextState.Drone, nsf...)
+		logging.Infof(ctx, "computeModelState: adding %v to SFO36", nsf)
+	}
 }
