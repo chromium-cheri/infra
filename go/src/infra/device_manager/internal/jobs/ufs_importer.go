@@ -174,21 +174,20 @@ func listSchedulingUnits(ctx context.Context, ic ufsAPI.FleetClient, pageSize in
 // getAllDMDevices gets all Devices in the Device Manager DB
 func getAllDMDevices(ctx context.Context, db *sql.DB) ([]model.Device, error) {
 	var (
-		pageNumber int = 0
-		pageSize   int = 1000
-		res        []model.Device
-		devices    []model.Device
-		err        error
+		pageToken model.PageToken
+		pageSize  = 1000
+		devices   []model.Device
+		res       []model.Device
+		err       error
 	)
-	for (pageNumber == 0) || (pageNumber != 0 && len(devices) != 0) {
-		devices, err = model.ListDevices(ctx, db, pageNumber, pageSize)
+	for (pageToken == "" && len(res) == 0) || (pageToken != "" && len(res) != 0) {
+		res, pageToken, err = model.ListDevices(ctx, db, pageToken, pageSize)
 		if err != nil {
 			return nil, err
 		}
-		res = append(res, devices...)
-		pageNumber += 1
+		devices = append(devices, res...)
 	}
-	return res, nil
+	return devices, nil
 }
 
 // upsertDeviceData upserts to db and publishes a device event with UFS device data
