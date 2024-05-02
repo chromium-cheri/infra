@@ -17,10 +17,20 @@ import (
 	"infra/cros/botsregulator/protos"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // migrationFile is the the name of the CloudBots migration file.
 const migrationFile = "migration.cfg"
+
+// mergedMachine represents a fusion between a machineLSE and its underlying machine.
+type mergedMachine struct {
+	board     string
+	model     string
+	machineID string
+	lseID     string
+	hive      string
+}
 
 type migrator struct {
 	ufsClient clients.UFSClient
@@ -91,4 +101,43 @@ func (m *migrator) fetchMachineLSEs(ctx context.Context, filter string) ([]*ufsp
 		return nil, err
 	}
 	return res.GetMachineLSEs(), nil
+}
+
+// ReconciliateMachines merges machines and machinesLSEs into mergedMachines.
+func (m *migrator) ReconciliateMachines(ctx context.Context, mcs []*ufspb.Machine, clses, sflses []*ufspb.MachineLSE) (map[string]*mergedMachine, error) {
+	logging.Infof(ctx, "reconciliating machines and machineLSEs")
+	mergedMachines := make(map[string]*mergedMachine, len(mcs))
+	for _, mc := range mcs {
+		sm := &mergedMachine{}
+		sm.board = mc.GetChromeosMachine().GetBuildTarget()
+		sm.model = mc.GetChromeosMachine().GetModel()
+		sm.machineID = ufsUtil.RemovePrefix(mc.GetName())
+		mergedMachines[sm.machineID] = sm
+	}
+	for _, clse := range clses {
+		for _, machine := range clse.GetMachines() {
+			sm, ok := mergedMachines[machine]
+			if !ok {
+				// Should not happen. These lses are filtered by sfo36 zone.
+				logging.Errorf(ctx, "reconcilateMachines: machine %s from lse %v is not present in sfo machine set", machine, clse.GetName())
+				continue
+			}
+			sm.lseID = ufsUtil.RemovePrefix(clse.GetName())
+			sm.hive = clse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive()
+		}
+	}
+	for _, sflse := range sflses {
+		for _, machine := range sflse.GetMachines() {
+			sm, ok := mergedMachines[machine]
+			if !ok {
+				// Should not happen. These lses are filtered by sfo36 zone.
+				logging.Errorf(ctx, "reconcilateMachines: machine %s from lse %v is not present in sfo machine set", machine, sflse.GetName())
+				continue
+			}
+			logging.Infof(ctx, "at least once...")
+			sm.lseID = ufsUtil.RemovePrefix(sflse.GetName())
+			sm.hive = sflse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive()
+		}
+	}
+	return mergedMachines, nil
 }
