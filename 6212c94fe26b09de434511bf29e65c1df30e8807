@@ -34,6 +34,24 @@
       "parentUuid": "20ca8d90_8868b495",
       "revId": "6212c94fe26b09de434511bf29e65c1df30e8807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7812ad87_abc08997",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec/build-support/setup-hook.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-02T04:13:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2d307d6c_a89a65f3",
+      "revId": "6212c94fe26b09de434511bf29e65c1df30e8807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
