@@ -216,13 +216,7 @@ func upsertDeviceData(ctx context.Context, wg *sync.WaitGroup, serviceClients fr
 		if err != nil {
 			return
 		}
-		schedLabels := make(model.SchedulableLabels)
-		for k, v := range dims {
-			schedLabels[k] = model.LabelValues{
-				Values: v,
-			}
-		}
-		deviceModel.SchedulableLabels = schedLabels
+		deviceModel.SchedulableLabels = controller.ConvertBotDimsToSchedulableLabels(ctx, dims)
 	}
 
 	// upsert deviceModel to DM db
