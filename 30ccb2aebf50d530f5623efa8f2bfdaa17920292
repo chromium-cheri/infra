@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50704b3_cd8bda5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-02T20:16:38Z",
+      "side": 1,
+      "message": "SGTM % a question or nit for potential improvement.",
+      "revId": "30ccb2aebf50d530f5623efa8f2bfdaa17920292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dbfe9c_95dcf4d7",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-02T20:16:38Z",
+      "side": 1,
+      "message": "Is there an enum or const we can refer somewhere?",
+      "range": {
+        "startLine": 207,
+        "startChar": 20,
+        "endLine": 207,
+        "endChar": 40
+      },
+      "revId": "30ccb2aebf50d530f5623efa8f2bfdaa17920292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
