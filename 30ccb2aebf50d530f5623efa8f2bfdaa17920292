@@ -39,6 +39,30 @@
       },
       "revId": "30ccb2aebf50d530f5623efa8f2bfdaa17920292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55252f2a_2bc6cdd6",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-02T22:03:54Z",
+      "side": 1,
+      "message": "Ack. I will change this to enum in a different CL.",
+      "parentUuid": "99dbfe9c_95dcf4d7",
+      "range": {
+        "startLine": 207,
+        "startChar": 20,
+        "endLine": 207,
+        "endChar": 40
+      },
+      "revId": "30ccb2aebf50d530f5623efa8f2bfdaa17920292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
