@@ -62,3 +62,33 @@ func (m *migrator) FetchSFOMachines(ctx context.Context) ([]*ufspb.Machine, erro
 	}
 	return res.GetMachines(), nil
 }
+
+// FetchSFOMachineLSEs only returns the non-cloudbots machineLSEs located in sfo36/em25.
+// Currently all non-satlab and non-cloudbots machineLSEs have an empty hive.
+// The filter: hive= & zone=ZONE_SFO36_OS should accurately represents drone-queen e hive.
+// However this is contingent on machinelse's hive staying empty.
+// TODO(b/338233053): Change to "hive=e" after we backfilled hive data,
+// this means relying on real datastore stored hive data instead of drone-queen processed hive data.
+func (m *migrator) FetchSFOMachineLSEs(ctx context.Context) ([]*ufspb.MachineLSE, error) {
+	return m.fetchMachineLSEs(ctx, "hive= & zone=ZONE_SFO36_OS")
+}
+
+// FetchSFOMachineLSEs only returns the machineLSEs with hive CloudBots in sfo36/em25.
+func (m *migrator) FetchCloudBotsMachineLSEs(ctx context.Context) ([]*ufspb.MachineLSE, error) {
+	return m.fetchMachineLSEs(ctx, "hive=cloudbots & zone=ZONE_SFO36_OS")
+}
+
+// fetchMachineLSEs returns machineLSEs based on a filter.
+func (m *migrator) fetchMachineLSEs(ctx context.Context, filter string) ([]*ufspb.MachineLSE, error) {
+	logging.Infof(ctx, "fetching machineLSEs with filter: %v", filter)
+	ctx = clients.SetUFSNamespace(ctx, "os")
+	// TODO(b/328443703): Handle pagination. Current max value: 1000.
+	res, err := m.ufsClient.ListMachineLSEs(ctx, &ufsAPI.ListMachineLSEsRequest{
+		PageSize: 1000,
+		Filter:   filter,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return res.GetMachineLSEs(), nil
+}
