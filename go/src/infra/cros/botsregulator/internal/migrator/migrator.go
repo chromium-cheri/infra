@@ -32,6 +32,17 @@ type mergedMachine struct {
 	hive      string
 }
 
+// migrationState represents a state of the migration where
+// Cloudbots shows the machineLSEs with a cloudbots hive.
+// Drone shows the machineLses with a non-cloudbots hive.
+type migrationState struct {
+	Cloudbots []string
+	Drone     []string
+}
+
+// boardToModelsToState represents the current migration state for a specific board/model.
+type boardToModelsToState map[string]map[string]*migrationState
+
 type migrator struct {
 	ufsClient clients.UFSClient
 }
@@ -140,4 +151,36 @@ func (m *migrator) ReconciliateMachines(ctx context.Context, mcs []*ufspb.Machin
 		}
 	}
 	return mergedMachines, nil
+}
+
+// ComputeBoardToModelsToState returns the current state of the LSEs in the form of boardToModelsToState.
+func (m *migrator) ComputeBoardToModelsToState(ctx context.Context, searchable *configSearchable, mms map[string]*mergedMachine) boardToModelsToState {
+	logging.Infof(ctx, "computing BoardToModelsToMachines")
+	bms := make(boardToModelsToState)
+	for _, sm := range mms {
+		if sm.lseID == "" {
+			logging.Infof(ctx, "no machineLSE found for machine: %s; skipping", sm.machineID)
+			continue
+		}
+		// Filtering out DUTs based on config file.
+		if _, ok := searchable.overrideDUTs[sm.lseID]; ok {
+			logging.Infof(ctx, "machineLSE: %s found in exclude_duts in %s; skipping", sm.lseID, migrationFile)
+			continue
+		}
+		// First time seeing this board.
+		if _, ok := bms[sm.board]; !ok {
+			bms[sm.board] = make(map[string]*migrationState)
+		}
+		// First time seeing this model.
+		if _, ok := bms[sm.board][sm.model]; !ok {
+			bms[sm.board][sm.model] = &migrationState{}
+		}
+		// Split based on hive for easy computation.
+		if sm.hive == "cloudbots" {
+			bms[sm.board][sm.model].Cloudbots = append(bms[sm.board][sm.model].Cloudbots, sm.lseID)
+		} else {
+			bms[sm.board][sm.model].Drone = append(bms[sm.board][sm.model].Drone, sm.lseID)
+		}
+	}
+	return bms
 }
