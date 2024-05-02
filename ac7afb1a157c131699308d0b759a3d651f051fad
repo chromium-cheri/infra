@@ -22,6 +22,52 @@
       },
       "revId": "ac7afb1a157c131699308d0b759a3d651f051fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afe6df2_6df6bcd7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-05-02T20:24:09Z",
+      "side": 1,
+      "message": "do we want to add retry logic for extend and release? coz if these fails most probably due to flakes (network issues etc)",
+      "range": {
+        "startLine": 311,
+        "startChar": 17,
+        "endLine": 311,
+        "endChar": 23
+      },
+      "revId": "ac7afb1a157c131699308d0b759a3d651f051fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690e8e2b_15d540ad",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-05-02T20:24:09Z",
+      "side": 1,
+      "message": "should we fail if lease release fails? I think we should first retry and then if it still fails, we put out a new step with red status for visibility but let the build run forward. wdyt?",
+      "range": {
+        "startLine": 328,
+        "startChar": 10,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "revId": "ac7afb1a157c131699308d0b759a3d651f051fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
