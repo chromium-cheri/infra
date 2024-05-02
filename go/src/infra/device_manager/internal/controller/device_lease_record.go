@@ -17,7 +17,10 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/logging"
 
+	"infra/device_manager/internal/external"
 	"infra/device_manager/internal/model"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // LeaseDevice leases a device specified by the request.
@@ -189,10 +192,26 @@ func ReleaseDevice(ctx context.Context, db *sql.DB, psClient *pubsub.Client, r *
 		return nil, err
 	}
 
-	// Update device lease state to available after release
+	// Pull device data from UFS
+	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
+	client, err := external.NewUFSClient(ctx, "ufs.api.cr.dev")
+	if err != nil {
+		return nil, err
+	}
+
+	deviceData, err := client.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{
+		Hostname: record.DeviceID,
+	})
+	if err != nil {
+		logging.Warningf(ctx, "ReleaseDevice: cannot get device data for %s: %s", record.DeviceID, err)
+	}
+	dims := external.GetBotDimensions(ctx, client, deviceData.GetChromeOsDeviceData())
+
+	// Update device and device lease state to available after release
 	updatedDevice := model.Device{
-		ID:          record.DeviceID,
-		DeviceState: "DEVICE_STATE_AVAILABLE",
+		ID:                record.DeviceID,
+		DeviceState:       "DEVICE_STATE_AVAILABLE",
+		SchedulableLabels: ConvertBotDimsToSchedulableLabels(ctx, dims),
 	}
 	err = UpdateDevice(ctx, tx, psClient, updatedDevice)
 	if err != nil {
