@@ -16,6 +16,24 @@
       "message": "Hi Justin, could you rebase to resolve merge conflict?",
       "revId": "b37105ae87543ba7e11d5e4a2cd7f11000e85678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b666ef68_283609e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-02T01:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe67dd59_38c14472",
+      "revId": "b37105ae87543ba7e11d5e4a2cd7f11000e85678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
