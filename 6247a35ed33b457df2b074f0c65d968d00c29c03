@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e800f8_5a5c5476",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-02T21:43:13Z",
+      "side": 1,
+      "message": "Make a const for default pageSize?",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 18
+      },
+      "revId": "6247a35ed33b457df2b074f0c65d968d00c29c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcb4392_8d2a4962",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-02T21:43:13Z",
+      "side": 1,
+      "message": "For condition is a bit confuse in here, IIUC essentially what you want is:\n```\npageToken model.PageToken\nfor (\n    res, token, err :\u003d model.ListDevices(ctx, db, pageToken, defaultPageSize)\n    // res and err handling goes here...\n    if token \u003d\u003d \"\" {\n        break\n    }\n    pageToken \u003d token\n}\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 79
+      },
+      "revId": "6247a35ed33b457df2b074f0c65d968d00c29c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04ef1e6_d75d2e4b",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-02T21:43:13Z",
+      "side": 1,
+      "message": "Have you consider use an auto incremental int field for page token purpose? The current implementation can potentially miss devices if they got added in middle of a list event.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "revId": "6247a35ed33b457df2b074f0c65d968d00c29c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09c036c_49f595f9",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-02T21:43:13Z",
+      "side": 1,
+      "message": "Seems you don\u0027t need error in here?",
+      "range": {
+        "startLine": 290,
+        "startChar": 65,
+        "endLine": 290,
+        "endChar": 70
+      },
+      "revId": "6247a35ed33b457df2b074f0c65d968d00c29c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
