@@ -21,10 +21,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kylelemons/godebug/pretty"
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/testing/typed"
 
 	"infra/qscheduler/qslib/scheduler"
 )
@@ -32,7 +32,7 @@ import (
 func assertAssignments(t *testing.T, description string,
 	got []Assignment, want []Assignment) {
 	t.Helper()
-	if diff := pretty.Compare(got, want); diff != "" {
+	if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 		t.Errorf(fmt.Sprintf("%s got unexpected assignment diff (-got +want): %s", description, diff))
 	}
 }

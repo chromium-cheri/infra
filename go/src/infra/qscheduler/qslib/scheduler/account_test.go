@@ -17,7 +17,7 @@ package scheduler
 import (
 	"testing"
 
-	"github.com/kylelemons/godebug/pretty"
+	"go.chromium.org/luci/common/testing/typed"
 
 	"infra/qscheduler/qslib/protos"
 )
@@ -55,7 +55,7 @@ func TestAccountAdvanceWithNoOverflow(t *testing.T) {
 	before := Balance{}
 	actual := nextBalance(before, config, 2, []int{1, 1, 1})
 
-	if diff := pretty.Compare(actual, expect); diff != "" {
+	if diff := typed.Got(actual).Want(expect).Diff(); diff != "" {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
 	}
 }
@@ -81,7 +81,7 @@ func TestAccountAdvanceWithOverflow(t *testing.T) {
 	before := Balance{9.5, 12, 10.5}
 	actual := nextBalance(before, config, 1, []int{0, 1, 1, 1})
 
-	if diff := pretty.Compare(actual, expect); diff != "" {
+	if diff := typed.Got(actual).Want(expect).Diff(); diff != "" {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
 	}
 }
@@ -103,7 +103,8 @@ func TestNewAccountConfigFromProto(t *testing.T) {
 		Description:        "foo",
 	}
 	got := NewAccountConfigFromProto(proto)
-	if diff := pretty.Compare(got, want); diff != "" {
+
+	if diff := typed.Got(got).Want(want).Diff(); diff != "" {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
 	}
 }

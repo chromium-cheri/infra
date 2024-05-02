@@ -19,10 +19,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kylelemons/godebug/pretty"
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/testing/typed"
 )
 
 func TestClone(t *testing.T) {
@@ -51,7 +51,7 @@ func TestClone(t *testing.T) {
 				}
 			}
 
-			diff := pretty.Compare(s.state, sClone)
+			diff := typed.Got(sClone).Want(s.state).Diff()
 			So(diff, ShouldBeBlank)
 		})
 	})
