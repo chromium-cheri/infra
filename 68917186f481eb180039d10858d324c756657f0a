@@ -161,6 +161,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f668ea99_75039bfe",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-02T01:27:49Z",
+      "side": 1,
+      "message": "`harness` sounds good. Updated.",
+      "parentUuid": "b5295834_0a45855b",
+      "revId": "68917186f481eb180039d10858d324c756657f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f0c0cd5_0aee5aea",
