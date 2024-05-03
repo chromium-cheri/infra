@@ -29,6 +29,16 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions) error {
 	if err != nil {
 		return err
 	}
+	clses, err := m.FetchCloudBotsMachineLSEs(ctx)
+	if err != nil {
+		return err
+	}
+	sflses, err := m.FetchSFOMachineLSEs(ctx)
+	if err != nil {
+		return err
+	}
 	logging.Infof(ctx, "machines: %v", mcs)
+	logging.Infof(ctx, "cloudbots lses: %v", clses)
+	logging.Infof(ctx, "sfo lses: %v", sflses)
 	return nil
 }
