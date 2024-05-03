@@ -141,6 +141,30 @@
       },
       "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aea66de_6a4a2e6e",
+        "filename": "go/src/infra/cros/botsregulator/protos/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-03T20:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b5db97_07a8ef1b",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
