@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c924971b_6b9641df",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/migrate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T15:54:31Z",
+      "side": 1,
+      "message": "s/file/config/\nI\u0027m wondering if it print out proto object or the contents?",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb508559_6e03a4f5",
+        "filename": "go/src/infra/cros/botsregulator/protos/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T15:54:31Z",
+      "side": 1,
+      "message": "`quantity` may be a better choice",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
