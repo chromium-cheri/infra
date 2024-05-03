@@ -165,7 +165,6 @@ func isSingleBool(bools []bool) bool {
 // validate reads the user given flags and ensures that no improper combinations
 // were given.
 func (c *configParserCommand) validate() error {
-
 	// If the user did not select a top-level filter then we will assume that
 	// they are trying to search from the set of all configs.
 	c.searchAllConfigs = !(c.newBuild || c.daily || c.weekly || c.fortnightly || (c.nextNHours != common.DefaultHoursAhead))
@@ -642,7 +641,6 @@ func buildTargetExpansion(configs CLIConfigList, configTargetOptions map[string]
 // formatOutput will strip or transform the configs according to the user given
 // flags.
 func (c *configParserCommand) formatOutput(configs CLIConfigList, configTargetOptions map[string]configparser.TargetOptions) ([]byte, error) {
-
 	// Only include the timestamp in the output if we search for configs in the
 	// next N hours.
 	includeTimestamp := c.nextNHours != common.DefaultHoursAhead

@@ -57,7 +57,6 @@ func getSwarmingDimensions(config *suschpb.SchedulerConfig) []string {
 
 // getSchedulingFields transforms SuSch SchedulerConfig_PoolOptions into ctp SchedulerConfig_LaunchCriteria_LaunchProfile.
 func getSchedulingFields(PoolOptions *suschpb.SchedulerConfig_PoolOptions, launchType suschpb.SchedulerConfig_LaunchCriteria_LaunchProfile) *requestpb.Request_Params_Scheduling {
-
 	schedParams := &requestpb.Request_Params_Scheduling{
 		QsAccount: PoolOptions.QsAccount,
 	}

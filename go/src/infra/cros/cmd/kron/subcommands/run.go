@@ -40,7 +40,6 @@ type runCommand struct {
 // setFlags adds also CLI flags to the subcommand.
 func (c *runCommand) setFlags() {
 	// TODO(b/319463660): Allow for execution time to be set for TIMED_EVENTS
-	// TODO(b/319273179): Allow a path to local configs to be passed in via CLI
 	// TODO(TBD): Allow for execution of only specified types of TIMED_EVENTS.
 	// E.g. (DAILY | WEEKLY), (DAILY), (FORTNIGHTLY | WEEKLY), etc.
 
