@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ce4acd3_64d54909",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/migrate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-03T19:42:39Z",
+      "side": 1,
+      "message": "example of log: \n```\nmigration file: config:{min_cloudbots_percentage:2 min_low_risk_models_percentage:3 low_risk_models:\"akali\" low_risk_models:\"beadrix\" low_risk_models:\"blacktip\" exclude_duts:\"chromeos1-row2-rack11-host6\" overrides: {board:\"octopus\" model:\"bloog\" amount:1} overrides:{board:\"octopus\" model:\"*\" amount:5}} \n```",
+      "parentUuid": "c924971b_6b9641df",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb508559_6e03a4f5",
         "filename": "go/src/infra/cros/botsregulator/protos/config.proto",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-03T15:54:31Z",
       "side": 1,
       "message": "`quantity` may be a better choice",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9adfee6_8438d03c",
+        "filename": "go/src/infra/cros/botsregulator/protos/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-03T19:42:39Z",
+      "side": 1,
+      "message": "I think I should have gone with percentage to be more consistent/precise?",
+      "parentUuid": "bb508559_6e03a4f5",
       "range": {
         "startLine": 26,
         "startChar": 10,
