@@ -5,10 +5,10 @@
 package run
 
 import (
+	"infra/cros/cmd/kron/common"
 	"testing"
 
 	"github.com/google/uuid"
-	"google.golang.org/protobuf/encoding/protojson"
 
 	suschpb "go.chromium.org/chromiumos/infra/proto/go/testplans"
 )
@@ -192,7 +192,7 @@ func TestIsAllowedSkipPartnersConfigs(t *testing.T) {
 	}`
 
 	configObject := &suschpb.SchedulerConfig{}
-	err := protojson.Unmarshal([]byte(config), configObject)
+	err := common.ProtoJsonUnmarshaller.Unmarshal([]byte(config), configObject)
 	if err != nil {
 		t.Error(err)
 	}
