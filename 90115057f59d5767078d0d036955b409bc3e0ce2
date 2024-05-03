@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05457287_a792da9a",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T16:59:10Z",
+      "side": 1,
+      "message": "Is this enough?  The drone hive could be either empty or \"e\"?",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "90115057f59d5767078d0d036955b409bc3e0ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
