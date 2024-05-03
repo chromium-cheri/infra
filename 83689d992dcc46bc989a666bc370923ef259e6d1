@@ -16,6 +16,24 @@
       "message": "I noticed this CL accidentally. \n\nI don\u0027t understand why you do all these contortions. LUCI auth library can be used to get ID tokens for google.com users, and the code will look identical to \"running on bot\" case. You just need to configure Cloud Run to accept your OAuth client ID by adding an annotation to Cloud Run YAML e.g. https://chrome-internal.googlesource.com/infradata/cloud-run/+/refs/heads/main/projects/device-manager/dev/generated/device-lease-service-dev-46690903.gen.yaml#11",
       "revId": "83689d992dcc46bc989a666bc370923ef259e6d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc407059_0575ef69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-05-03T21:50:42Z",
+      "side": 1,
+      "message": "ack, will look into this before submitting. definitely isnt a clean solution as-is.",
+      "parentUuid": "fb3227dd_820712c7",
+      "revId": "83689d992dcc46bc989a666bc370923ef259e6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
