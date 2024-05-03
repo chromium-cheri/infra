@@ -25,13 +25,16 @@ import (
 
 type runCommand struct {
 	subcommands.CommandRunBase
-	authFlags   authcli.Flags
-	runID       string
-	prod        bool
-	dryRun      bool
-	newBuilds   bool
-	timedEvents bool
-	newBuilds3d bool
+	authFlags          authcli.Flags
+	runID              string
+	configCFGInputPath string
+	labCFGInputPath    string
+	prod               bool
+	isTest             bool
+	dryRun             bool
+	newBuilds          bool
+	timedEvents        bool
+	newBuilds3d        bool
 }
 
 // setFlags adds also CLI flags to the subcommand.
@@ -42,7 +45,10 @@ func (c *runCommand) setFlags() {
 	// E.g. (DAILY | WEEKLY), (DAILY), (FORTNIGHTLY | WEEKLY), etc.
 
 	c.Flags.StringVar(&c.runID, "run-id", common.DefaultString, "Used to manually set the runID. Should only be used by the recipe builder.")
+	c.Flags.StringVar(&c.configCFGInputPath, "config-input-path", common.DefaultString, "Provide if a local version of the config .cfg is planned on being used. If omitted, the program will fetch the ToT config .cfg from gerrit.")
+	c.Flags.StringVar(&c.labCFGInputPath, "lab-input-path", common.DefaultString, "Provide if a local version of the lab .cfg is planned on being used. If omitted, the program will fetch the ToT lab .cfg from gerrit.")
 
+	c.Flags.BoolVar(&c.isTest, "test", false, "Run the binary as a test. This means that we will pull from the testing Pub/Sub, Nack all Messages, and run in the staging environment.")
 	c.Flags.BoolVar(&c.prod, "prod", false, "Run using prod environments.")
 	c.Flags.BoolVar(&c.dryRun, "dry-run", false, "Do not send the builds to BB.")
 
@@ -62,6 +68,10 @@ func (c *runCommand) validate() error {
 
 	if totmanager.GetTot() == 0 {
 		return fmt.Errorf("totmanager was not initialized")
+	}
+
+	if c.isTest && c.prod {
+		return fmt.Errorf("-test can only be run in the staging environment")
 	}
 
 	return nil
@@ -144,7 +154,7 @@ func (c *runCommand) Run(a subcommands.Application, args []string, env subcomman
 	// Launch execution path for NEW_BUILD type configs
 	if c.newBuilds {
 		common.Stdout.Println("Launching NEW_BUILDS")
-		err := run.NewBuilds(&c.authFlags, c.prod, c.dryRun)
+		err := run.NewBuilds(&c.authFlags, c.prod, c.dryRun, c.isTest, c.labCFGInputPath, c.configCFGInputPath)
 		if err != nil {
 			// Stop run timer and publish the message to pubsub
 			endRunErr := endRun(c.prod)
@@ -161,7 +171,7 @@ func (c *runCommand) Run(a subcommands.Application, args []string, env subcomman
 	// Launch execution path for all TIMED_EVENT configs
 	if c.timedEvents {
 		common.Stdout.Println("Launching TIMED_EVENTS")
-		err := run.TimedEvents(&c.authFlags, c.prod, c.dryRun)
+		err := run.TimedEvents(&c.authFlags, c.prod, c.dryRun, c.isTest, c.labCFGInputPath, c.configCFGInputPath)
 		if err != nil {
 			// Stop run timer and publish the message to pubsub
 			endRunErr := endRun(c.prod)

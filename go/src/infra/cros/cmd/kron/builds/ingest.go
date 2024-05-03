@@ -267,7 +267,7 @@ func publishBuild(build *BuildPackage, psClient pubsub.PublishClient, sqlClient 
 // IngestBuildsFromPubSub connects to pubsub ingests all new build information
 // from the releases Pub/Sub stream. Once read, all builds will be written into
 // long term storage.
-func IngestBuildsFromPubSub(projectID, subscriptionName string, isProd bool) ([]*BuildPackage, error) {
+func IngestBuildsFromPubSub(projectID, subscriptionName string, isProd, isTest bool) ([]*BuildPackage, error) {
 	ctx := context.Background()
 
 	psHandler := handler{
@@ -295,9 +295,18 @@ func IngestBuildsFromPubSub(projectID, subscriptionName string, isProd bool) ([]
 	// deadlock.
 	var wait sync.WaitGroup
 	wait.Add(1)
-	go func(builds *[]*BuildPackage, wg *sync.WaitGroup, buildsChan chan *BuildPackage, psClient pubsub.PublishClient, sqlClient cloudsql.Client) {
+	go func(builds *[]*BuildPackage, wg *sync.WaitGroup, buildsChan chan *BuildPackage, psClient pubsub.PublishClient, sqlClient cloudsql.Client, isTest bool) {
 		defer wg.Done()
 		for build := range buildsChan {
+			// If we are running in test mode then do not publish build
+			// information to the metrics pipeline and Nack all received messages.
+			if isTest {
+				*builds = append(*builds, build)
+				build.Message.Nack()
+				common.Stderr.Println("nacking because of test")
+				continue
+			}
+
 			//  We need to publish the messages here to pubsub.
 			if err := publishBuild(build, psClient, sqlClient); err != nil {
 				common.Stderr.Println(err)
@@ -314,7 +323,7 @@ func IngestBuildsFromPubSub(projectID, subscriptionName string, isProd bool) ([]
 			build.Message.Ack()
 
 		}
-	}(&builds, &wait, psHandler.buildsChan, psClient, sqlClient)
+	}(&builds, &wait, psHandler.buildsChan, psClient, sqlClient, isTest)
 
 	// Initialize the custom pubsub receiver. This custom handler implements a
 	// timeout feature which will stop the pubsub Receive() call once no more

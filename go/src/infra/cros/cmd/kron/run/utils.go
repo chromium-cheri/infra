@@ -29,7 +29,7 @@ import (
 
 // launchCTPRequests takes in build images, generates CTP requests, and launches
 // them via BuildBucket.
-func launchCTPRequests(fetchedBuilds []*builds.BuildPackage, suiteSchedulerConfigs *configparser.SuiteSchedulerConfigs, authOpts *authcli.Flags, projectID string, isProd, dryRun bool) error {
+func launchCTPRequests(fetchedBuilds []*builds.BuildPackage, suiteSchedulerConfigs *configparser.SuiteSchedulerConfigs, authOpts *authcli.Flags, projectID string, isProd, dryRun, isTest bool) error {
 	// Build CTP Requests for all triggered configs.
 	common.Stdout.Println("Generating CTP requests for all configs and builds")
 	err := buildCTPRequests(fetchedBuilds, suiteSchedulerConfigs)
@@ -68,7 +68,7 @@ func launchCTPRequests(fetchedBuilds []*builds.BuildPackage, suiteSchedulerConfi
 	common.Stdout.Println("Scheduling CTP request batches in parallel.")
 	for configName, requestList := range ctpRequests {
 		wg.Add(1)
-		go scheduleBatchViaBB(requestList, configName, schedulerClient, publishClient, &wg)
+		go scheduleBatchViaBB(requestList, configName, schedulerClient, publishClient, &wg, isTest)
 	}
 
 	common.Stdout.Println("Waiting for batched requests to finish scheduling...")
@@ -327,7 +327,7 @@ func combineCTPRequests(releaseBuilds []*builds.BuildPackage) map[string][]*buil
 // sendBatch sends the request batch to the BuildBucket client, attaches the
 // scheduling responses to the events, and finally publishes all events to
 // Pub/Sub.
-func sendBatch(configName string, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, requestBatch []*builds.EventWrapper) {
+func sendBatch(configName string, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, requestBatch []*builds.EventWrapper, isTest bool) {
 	// Schedule the builds.
 	// TODO(b/309683890): Add better support for failure/infra_failure/cancelled.
 	response, err := schedulerClient.Schedule(requestBatch, configName)
@@ -363,6 +363,11 @@ func sendBatch(configName string, schedulerClient buildbucket.Scheduler, publish
 			common.Stdout.Printf("Event %s failed to schedule for unknown reason", request.Event.EventUuid)
 		}
 
+		// If we are in test mode then skip the publishing step.
+		if isTest {
+			continue
+		}
+
 		// Publish the events that just got sent.
 		err = publishEvent(publishClient, request.Event)
 		if err != nil {
@@ -373,7 +378,7 @@ func sendBatch(configName string, schedulerClient buildbucket.Scheduler, publish
 
 // scheduleBatchViaBB batches the requests according to common.MultirequestSize
 // and sends it off to be scheduled via BuildBucket.
-func scheduleBatchViaBB(requests []*builds.EventWrapper, configName string, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, wg *sync.WaitGroup) {
+func scheduleBatchViaBB(requests []*builds.EventWrapper, configName string, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, wg *sync.WaitGroup, isTest bool) {
 	defer wg.Done()
 	if len(requests) == 0 {
 		common.Stdout.Println("No requests passed into scheduleBatchViaBB()")
@@ -384,7 +389,7 @@ func scheduleBatchViaBB(requests []*builds.EventWrapper, configName string, sche
 	for _, request := range requests {
 		if len(batchRequestList) == common.MultirequestSize {
 			// Schedule the builds.
-			sendBatch(configName, schedulerClient, publishClient, batchRequestList)
+			sendBatch(configName, schedulerClient, publishClient, batchRequestList, isTest)
 
 			//  Reset the running batch.
 			batchRequestList = []*builds.EventWrapper{}
@@ -395,7 +400,7 @@ func scheduleBatchViaBB(requests []*builds.EventWrapper, configName string, sche
 
 	// Send the remaining requests when
 	// len(batchRequestList) % common.MultirequestSize != 0
-	sendBatch(configName, schedulerClient, publishClient, batchRequestList)
+	sendBatch(configName, schedulerClient, publishClient, batchRequestList, isTest)
 
 }
 

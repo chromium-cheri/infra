@@ -278,21 +278,17 @@ func logStaleBuilds(fetchedBuilds []*builds.BuildPackage, requiredBuildsMap map[
 // subsequent CTP requests via BuildBucket.
 // TODO(b/315340446 | b/319463660): This function cannot be completed till we have some sort
 // of long term storage to fetch build image information from.
-func TimedEvents(authOpts *authcli.Flags, isProd, dryRun bool) error {
+func TimedEvents(authOpts *authcli.Flags, isProd, dryRun, isTest bool, labConfigPath, suSchConfigPath string) error {
 	// Ingest lab configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
 	common.Stdout.Println("Fetch lab configs")
-	labConfigs, err := configparser.FetchLabConfigs("")
+	labConfigs, err := configparser.FetchLabConfigs(labConfigPath)
 	if err != nil {
 		return err
 	}
 
 	// Ingest SuiteScheduler configs into memory.
-	// TODO(b/319273179): Implement option to pass in a local config as to bypass
-	// network reliance.
 	common.Stdout.Println("Fetch SuSch configs")
-	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs("", labConfigs)
+	suiteSchedulerConfigs, err := configparser.FetchSchedulerConfigs(suSchConfigPath, labConfigs)
 	if err != nil {
 		return err
 	}
@@ -352,5 +348,5 @@ func TimedEvents(authOpts *authcli.Flags, isProd, dryRun bool) error {
 	}
 
 	common.Stdout.Println("Sending all builds to be launched to CTP")
-	return launchCTPRequests(fetchedBuilds, suiteSchedulerConfigs, authOpts, projectID, isProd, dryRun)
+	return launchCTPRequests(fetchedBuilds, suiteSchedulerConfigs, authOpts, projectID, isProd, dryRun, isTest)
 }
