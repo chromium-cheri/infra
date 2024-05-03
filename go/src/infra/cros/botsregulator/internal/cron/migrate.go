@@ -37,8 +37,10 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions) error {
 	if err != nil {
 		return err
 	}
-	logging.Infof(ctx, "machines: %v", mcs)
-	logging.Infof(ctx, "cloudbots lses: %v", clses)
-	logging.Infof(ctx, "sfo lses: %v", sflses)
+	sms, err := m.ReconciliateMachines(ctx, mcs, clses, sflses)
+	if err != nil {
+		return err
+	}
+	logging.Infof(ctx, "sms: %v", sms)
 	return nil
 }
