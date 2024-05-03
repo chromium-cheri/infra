@@ -16,6 +16,24 @@
       "message": "Should we differentiate the err in here? e.g. if you get a NoSuchEntity from UFS then it means the DUT was deleted before release been called so the device should be changed to inactive.\n\nOr do you intended to ignore it in here and let \"inactive\" event been handled later in cron job?",
       "revId": "497172796493d029770ec70cf1be2d80633d0ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a565c14_52d697b6",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-03T22:54:00Z",
+      "side": 1,
+      "message": "I believe the error in the report func is handled differently from the other errors. This is specific to dimensions-related errors only. \n\nhttps://chromium.googlesource.com/infra/infra/+/efb29f5edf32e6464a4cff39008c3b80ef9f7259/go/src/infra/libs/skylab/inventory/swarming/sanitize.go?pli\u003d1#25",
+      "parentUuid": "db374f60_0d6721cb",
+      "revId": "497172796493d029770ec70cf1be2d80633d0ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
