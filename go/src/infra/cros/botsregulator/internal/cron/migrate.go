@@ -41,6 +41,10 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions) error {
 	if err != nil {
 		return err
 	}
-	logging.Infof(ctx, "sms: %v", sms)
+	bms := m.ComputeBoardToModelsToState(ctx, cs, sms)
+	if err != nil {
+		return err
+	}
+	logging.Infof(ctx, "bms: %v", bms)
 	return nil
 }
