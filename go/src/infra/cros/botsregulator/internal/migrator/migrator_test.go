@@ -6,6 +6,7 @@ package migrator
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -246,6 +247,268 @@ func TestComputeBoardToModelsToMachines(t *testing.T) {
 			},
 		}
 		if diff := cmp.Diff(want, got, trans, strans); diff != "" {
+			t.Errorf("mismatch (-want +got):\n%s", diff)
+		}
+	})
+}
+
+func TestComputeModelState(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		amount       int32
+		currentState *migrationState
+		want         *migrationState
+	}{
+		{
+			amount: 1,
+			currentState: &migrationState{
+				Cloudbots: []string{
+					"dut-1",
+					"dut-2",
+				},
+				Drone: []string{
+					"dut-3",
+					"dut-4",
+				},
+			},
+			want: &migrationState{
+				Drone: []string{
+					"dut-1",
+				},
+			},
+		},
+		{
+			amount: 100,
+			currentState: &migrationState{
+				Drone: []string{
+					"dut-1",
+					"dut-2",
+					"dut-3",
+					"dut-4",
+				},
+			},
+			want: &migrationState{
+				Cloudbots: []string{
+					"dut-1",
+					"dut-2",
+					"dut-3",
+					"dut-4",
+				},
+			},
+		},
+		{
+			amount: 0,
+			currentState: &migrationState{
+				Cloudbots: []string{
+					"dut-1",
+					"dut-2",
+				},
+				Drone: []string{
+					"dut-3",
+					"dut-4",
+				},
+			},
+			want: &migrationState{
+				Drone: []string{
+					"dut-1",
+					"dut-2",
+				},
+			},
+		},
+		{
+			amount: 70,
+			currentState: &migrationState{
+				Cloudbots: []string{
+					"dut-1",
+					"dut-2",
+					"dut-5",
+					"dut-6",
+				},
+				Drone: []string{
+					"dut-3",
+					"dut-4",
+					"dut-7",
+					"dut-8",
+					"dut-9",
+					"dut-10",
+				},
+			},
+			want: &migrationState{
+				Cloudbots: []string{
+					"dut-3",
+					"dut-4",
+					"dut-7",
+				},
+			},
+		},
+	}
+	for _, c := range cases {
+		// Loop closure.
+		c := c
+		t.Run(fmt.Sprintf("case: %d", c.amount), func(t *testing.T) {
+			t.Parallel()
+			got := &migrationState{}
+			computeNextModelState(context.Background(), "model for log only", c.amount, c.currentState, got)
+			if diff := cmp.Diff(c.want, got); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+func TestComputeNextMigrationSate(t *testing.T) {
+	t.Parallel()
+	m := &migrator{}
+	// Sort string slices before being compared.
+	trans := cmpopts.SortSlices(func(a, b string) bool {
+		return a < b
+	})
+
+	t.Run("Happy path", func(t *testing.T) {
+		bms := boardToModelsToState{
+			"board-1": map[string]*migrationState{
+				"model-1": {
+					Cloudbots: []string{
+						"dut-1",
+						"dut-2",
+					},
+					Drone: []string{
+						"dut-3",
+					},
+				},
+				"model-2": {
+					Cloudbots: []string{
+						"dut-41",
+						"dut-42",
+						"dut-43",
+						"dut-44",
+						"dut-45",
+						"dut-46",
+						"dut-47",
+						"dut-48",
+						"dut-49",
+						"dut-50",
+					},
+				},
+			},
+			"board-2": map[string]*migrationState{
+				"model-4": {
+					Cloudbots: []string{
+						"dut-61",
+						"dut-62",
+						"dut-63",
+						"dut-64",
+					},
+					Drone: []string{
+						"dut-65",
+					},
+				},
+				"model-5": {
+					Cloudbots: []string{
+						"dut-70",
+					},
+					Drone: []string{
+						"dut-71",
+						"dut-72",
+						"dut-73",
+						"dut-74",
+						"dut-75",
+						"dut-76",
+						"dut-77",
+						"dut-78",
+					},
+				},
+			},
+			"board-3": map[string]*migrationState{
+				"model-3": {
+					Cloudbots: []string{
+						"dut-51",
+						"dut-52",
+						"dut-53",
+						"dut-54",
+						"dut-55",
+						"dut-56",
+					},
+					Drone: []string{
+						"dut-57",
+						"dut-58",
+						"dut-59",
+						"dut-60",
+					},
+				},
+				"model-6": {
+					Cloudbots: []string{
+						"dut-81",
+						"dut-82",
+						"dut-83",
+						"dut-84",
+						"dut-85",
+						"dut-86",
+					},
+					Drone: []string{
+						"dut-87",
+						"dut-88",
+						"dut-89",
+						"dut-90",
+					},
+				},
+			},
+		}
+		cs := &configSearchable{
+			generalPercentage: 1,
+			lowRiskPercentage: 50,
+			overrideLowRisks: map[string]struct{}{
+				"model-1": {},
+				"model-2": {},
+			},
+			// computeNextMigrationSate does not filter out overrideDUTs.
+			// The filtering happens earlier.
+			overrideDUTs: map[string]struct{}{
+				"dut-74": {},
+				"dut-75": {},
+			},
+			overrideBoards: map[string]int32{
+				"board-2": 90,
+			},
+			overrideModels: boardToModelsToPercentage{
+				"board-1": map[string]int32{
+					"model-1": 0,
+				},
+				"board-3": map[string]int32{
+					"model-3": 58,
+				},
+			},
+		}
+		got := m.ComputeNextMigrationState(context.Background(), bms, cs)
+		want := &migrationState{
+			Cloudbots: []string{
+				"dut-65",
+				"dut-71",
+				"dut-72",
+				"dut-73",
+				"dut-74",
+				"dut-75",
+				"dut-76",
+				"dut-77",
+				"dut-78",
+			},
+			Drone: []string{
+				"dut-1",
+				"dut-2",
+				"dut-41",
+				"dut-42",
+				"dut-43",
+				"dut-44",
+				"dut-45",
+				"dut-81",
+				"dut-82",
+				"dut-83",
+				"dut-84",
+				"dut-85",
+			},
+		}
+		if diff := cmp.Diff(want, got, trans); diff != "" {
 			t.Errorf("mismatch (-want +got):\n%s", diff)
 		}
 	})
