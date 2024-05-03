@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c35bbef_a53ce28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-03T03:27:12Z",
+      "side": 1,
+      "message": "So, this change is interesting. Apparently, as of right now, you can\u0027t manually do a roll by updating a submodule and just committing the change.\n\nBUT making changes to a submodule without changing the corresponding deps file does not cause your CL to immediately be rejected for a reason that\u0027s related to what you did incorrectly.",
+      "revId": "fdb62a1928c1dd452954a570fe58e6683a7859e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
