@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3642d6dd_8f134b23",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T16:42:51Z",
+      "side": 1,
+      "message": "This nested map might be too much. boardModelQuantity map[string]int32 should be enough. Use \",\" or \"|\" as board model delimiter. But either way is fine.",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "53230520d9dfabcf004a0516a1ced87be29f80e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93188712_5ad2e7c4",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T16:42:51Z",
+      "side": 1,
+      "message": "Can you share how the struct is used?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "53230520d9dfabcf004a0516a1ced87be29f80e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5146426e_cb0fd450",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T16:42:51Z",
+      "side": 1,
+      "message": "I think using the flat map[string]int32 boardBmodelQuantity can make these logic a lot simpler. \n\nSay we have this config\n```\nglobalPercentage: 5\nlowRiskPercentage: 10\nlowRiskModels: [modelA, modelB, modelC]\noverride: {board: \"*\", model: \"modelA\", quantity: 3}\noverride: {board: \"boardB\", model: \"*\", quantity: 2}\noverride: {board: \"boardA\", model: \"modelA\", quantity: 5}\n```\n\nThe bmq searchable would be like this\n```\nbmq[\"*|modelA\"] \u003d 3\nbmq[\"boardB|*\"] \u003d 2\nbmq[\"boardA|modelA\"] \u003d 5\n```\n\nHere is the order when deciding the quantity of a board/model:\n1. Check if bmq[board|model] exists. Yes, use it.  No go step 2.\n2. Check if bmq[*|model] or bmq[board|*] exists. If only one of them exists use it. If both of them exists use the lower value. If none go step 3.\n3. Check if model is a lowRiskModels. if so use low risk percentages else use global percentage\n\n\n\nboardA|modelA -\u003e  5 quantity\nboardB|modelC -\u003e  2 quantity\nboardC|modelA -\u003e  3 quantity\nboardC|modelB -\u003e 10 percent\nboardA|modelB -\u003e  5 percent",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "53230520d9dfabcf004a0516a1ced87be29f80e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
