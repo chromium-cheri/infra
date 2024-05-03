@@ -39,6 +39,30 @@
       },
       "revId": "46b77d19c0846ac937fc74fda68530a159a3efce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29986f35_b3919fcc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs_openwrt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2024-05-03T22:30:29Z",
+      "side": 1,
+      "message": "This\u0027ll be my last CL for infra repair, I\u0027ll let Jason/team handle that.",
+      "parentUuid": "804f7b91_c83d1894",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "46b77d19c0846ac937fc74fda68530a159a3efce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
