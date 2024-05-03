@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3c1690_338cd50b",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/migrate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T20:10:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4ce4acd3_64d54909",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb508559_6e03a4f5",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think I should have gone with percentage to be more consistent/precise?",
       "parentUuid": "bb508559_6e03a4f5",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "335307e1f0597571dc6d19a06555f61201feaa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b5db97_07a8ef1b",
+        "filename": "go/src/infra/cros/botsregulator/protos/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-03T20:10:26Z",
+      "side": 1,
+      "message": "Yes, we can reduce it to just percentages only.",
+      "parentUuid": "c9adfee6_8438d03c",
       "range": {
         "startLine": 26,
         "startChar": 10,
