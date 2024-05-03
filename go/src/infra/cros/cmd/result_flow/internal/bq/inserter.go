@@ -56,7 +56,7 @@ type ramBufferedBQInserter struct {
 	//  * ratelimiting,
 	//  * retries,
 	// allowing ramBufferedBQInserter to focus on sending the data.
-	channel dispatcher.Channel
+	channel dispatcher.Channel[any]
 
 	// insertRPCMock is used by tests to mock actual BQ insert API call.
 	insertRPCMock func(context.Context, *bqapi.TableDataInsertAllRequest) (*bqapi.TableDataInsertAllResponse, error)
@@ -78,7 +78,7 @@ func NewInserter(ctx context.Context, op Options) (Inserter, error) {
 		TableID:    op.Target.Table,
 		httpClient: op.HTTPClient,
 	}
-	r.channel, err = dispatcher.NewChannel(
+	r.channel, err = dispatcher.NewChannel[any](
 		ctx,
 		&dispatcher.Options{
 			QPSLimit: rate.NewLimiter(qps, burst),
