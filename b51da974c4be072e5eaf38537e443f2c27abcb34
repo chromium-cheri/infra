@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd3ced0_f4d9a12a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-03T04:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be356e3d_6e4f705d",
+      "range": {
+        "startLine": 22,
+        "startChar": 47,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "b51da974c4be072e5eaf38537e443f2c27abcb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c868ae_eb9d8ea6",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-03T04:04:58Z",
       "side": 1,
       "message": "Does `force_override` overwrite the data in UFS?",
+      "range": {
+        "startLine": 25,
+        "startChar": 41,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "b51da974c4be072e5eaf38537e443f2c27abcb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e106819c_b491d3c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-03T04:15:33Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "58c868ae_eb9d8ea6",
       "range": {
         "startLine": 25,
         "startChar": 41,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdc8f9a_0140beff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-03T04:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9961f677_3e454a03",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 34,
+        "endChar": 72
+      },
+      "revId": "b51da974c4be072e5eaf38537e443f2c27abcb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cc1c43c_296968cb",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-05-03T04:04:58Z",
       "side": 1,
       "message": "Same.\n```suggestion\n\tlog.Debugf(ctx, \"Fw targets after update ec:%q, ap:%q\", fi.GetEcTarget(), fi.GetApTarget())\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 60,
+        "endLine": 46,
+        "endChar": 71
+      },
+      "revId": "b51da974c4be072e5eaf38537e443f2c27abcb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9462bb69_9534a361",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-03T04:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc1c43c_296968cb",
       "range": {
         "startLine": 46,
         "startChar": 60,
