@@ -51,6 +51,42 @@
       "parentUuid": "95e282fe_354e6035",
       "revId": "469c0a62842471f3ff948b6a0ff62585f0ce9998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf4bb09_3031439f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-03T22:29:28Z",
+      "side": 1,
+      "message": "Yeah in the validate function this will be caught and reported to the user.",
+      "parentUuid": "0d15292d_ce94a149",
+      "revId": "469c0a62842471f3ff948b6a0ff62585f0ce9998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08f97c0_0ee13cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-03T22:29:28Z",
+      "side": 1,
+      "message": "I haven\u0027t done that section yet. For now local testing should be good enough. The recipe is merely a wrapper for the CLI. I added the task in the bug though. Investigation is needed to see if what the current state of the art is for self-determination of a LED job because of the BB real builds change that was fully rolled out.",
+      "parentUuid": "4836667a_7a3a0f2c",
+      "revId": "469c0a62842471f3ff948b6a0ff62585f0ce9998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
