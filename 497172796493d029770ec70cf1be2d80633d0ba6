@@ -34,6 +34,24 @@
       "parentUuid": "db374f60_0d6721cb",
       "revId": "497172796493d029770ec70cf1be2d80633d0ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24796f1_5599b4e5",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-03T23:29:58Z",
+      "side": 1,
+      "message": "`GetOSResourceDims` will first call `GetDeviceData` and return right away upon an error in that case right? And in that case IIUC we want to set the device to inactive?",
+      "parentUuid": "4a565c14_52d697b6",
+      "revId": "497172796493d029770ec70cf1be2d80633d0ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
