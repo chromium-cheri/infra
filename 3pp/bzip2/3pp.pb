@@ -8,7 +8,9 @@ create {
     cpe_base_address: "cpe:/a:bzip:bzip2"
     patch_version: "chromium.1"
   }
-  build {}
+  build {
+    tool: "tools/sed"
+  }
 }
 
 create {
