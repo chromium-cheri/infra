@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f5296c_50eea862",
+        "filename": "go/src/infra/libs/bqwrapper/bqwrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T03:47:01Z",
+      "side": 1,
+      "message": "\u003e : # infra/libs/bqwrapper [infra/libs/bqwrapper.test]\n\u003e libs/bqwrapper/cloudbq.go:12:2: \"go.chromium.org/luci/gae/service/datastore\" imported and not used\n\nPlease fix.",
+      "parentUuid": "8f52b191_19782ccb",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "5edc83b84f772ae44142bdbb53069451d2a34ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
