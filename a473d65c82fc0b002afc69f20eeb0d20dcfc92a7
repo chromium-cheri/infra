@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "594c3fbc_9d65d652",
+        "filename": "go/src/infra/libs/bqwrapper/cloudbq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T04:19:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4b8f0e1_1a56eb62",
+      "range": {
+        "startLine": 31,
+        "startChar": 69,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bc340a1_68909409",
