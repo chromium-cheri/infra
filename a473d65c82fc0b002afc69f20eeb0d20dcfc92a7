@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73badd17_0fc55d07",
+        "filename": "go/src/infra/libs/bqwrapper/bqwrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f3d8f0_9fbe4419",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e0d4bae_3231f999",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5070990e_ed4371a1",
+        "filename": "go/src/infra/libs/bqwrapper/bqwrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0d4bae_3231f999",
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2f85536_92fcbbab",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-05-03T23:48:42Z",
       "side": 1,
       "message": "consider a BQTestingIf which the MemBQ implements but CloudBQ does not.",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7000eb_2ec04c62",
+        "filename": "go/src/infra/libs/bqwrapper/bqwrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "I\u0027m going to hold off on adding this interface for now. I think I get the same benefits just by thinking carefully about what I export from the MemBQ type directly.",
+      "parentUuid": "a2f85536_92fcbbab",
       "range": {
         "startLine": 36,
         "startChar": 40,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4b8f0e1_1a56eb62",
+        "filename": "go/src/infra/libs/bqwrapper/cloudbq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "Some internal type deep within the Go cloud API. I don\u0027t know exactly what it does, but it exposes some methods that you can use to insert rows into BigQuery, which is how I have used it in the past.\n\nBased on digging through the cloud code, I have concluded that it is cheap enough to just rebuild the inserter by traversing through the fluent interface every single time.",
+      "parentUuid": "ab053b61_1a75b607",
+      "range": {
+        "startLine": 31,
+        "startChar": 69,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bc340a1_68909409",
         "filename": "go/src/infra/libs/bqwrapper/cloudbq.go",
         "patchSetId": 1
@@ -100,6 +190,24 @@
       "writtenOn": "2024-05-03T23:48:42Z",
       "side": 1,
       "message": "(then this can be dropped)",
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922037a4_5368f93c",
+        "filename": "go/src/infra/libs/bqwrapper/cloudbq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc340a1_68909409",
       "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b92e1ec_87d0d8cf",
+        "filename": "go/src/infra/libs/bqwrapper/membq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f556d23f_3c9d0e9d",
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ba7c2c_3e63ddd0",
@@ -134,6 +260,24 @@
       "writtenOn": "2024-05-03T23:48:42Z",
       "side": 1,
       "message": "I would consider instead making this one `$extra`, and then namespacing the other properties (e.g. with \"__\" at the beginning or such). This would allow the universal query to pick out any columns it wants.",
+      "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51e2475_becd6c5e",
+        "filename": "go/src/infra/libs/bqwrapper/membq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T00:21:50Z",
+      "side": 1,
+      "message": "It is done.",
+      "parentUuid": "45ba7c2c_3e63ddd0",
       "revId": "a473d65c82fc0b002afc69f20eeb0d20dcfc92a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
