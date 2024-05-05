@@ -25,7 +25,7 @@ func TestGetMostRecentAction(t *testing.T) {
 	ctx = identifiers.Use(ctx, identifiers.NewNaive())
 
 	datastore.GetTestable(ctx).Consistent(true)
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 
 	_, err := k.CreateAction(
 		ctx,
@@ -75,7 +75,7 @@ func TestGetMostRecentActionInKind(t *testing.T) {
 	ctx = identifiers.Use(ctx, identifiers.NewNaive())
 
 	datastore.GetTestable(ctx).Consistent(true)
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 
 	_, err := k.CreateAction(
 		ctx,
