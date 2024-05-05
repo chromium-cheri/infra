@@ -34,7 +34,7 @@ func TestCreateAction(t *testing.T) {
 	testClock := testclock.New(time.Unix(3, 4))
 	ctx = clock.Set(ctx, testClock)
 	datastore.GetTestable(ctx).Consistent(true)
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 	resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 		Action: &kartepb.Action{
 			Name:       "",
@@ -80,7 +80,7 @@ func TestRejectActionWithUserDefinedName(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContext()
 	datastore.GetTestable(ctx).Consistent(true)
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 	resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 		Action: &kartepb.Action{
 			Name: "aaaaa",
@@ -106,7 +106,7 @@ func TestCreateActionWithNoTime(t *testing.T) {
 	ctx = clock.Set(ctx, testClock)
 	ctx = identifiers.Use(ctx, identifiers.NewDefault())
 
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 
 	resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 		Action: &kartepb.Action{
@@ -137,7 +137,7 @@ func TestCreateActionWithSwarmingAndBuildbucketID(t *testing.T) {
 	ctx = clock.Set(ctx, testClock)
 	ctx = identifiers.Use(ctx, identifiers.NewNaive())
 
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 
 	expected := []*kartepb.Action{
 		{
@@ -181,7 +181,7 @@ func TestCreateObservation(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContext()
 	datastore.GetTestable(ctx).Consistent(true)
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 	_, err := k.CreateObservation(ctx, &kartepb.CreateObservationRequest{})
 	if err == nil {
 		t.Error("expected Create Observation to fail")
@@ -193,7 +193,7 @@ func TestListActionsSmokeTest(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContext()
 	datastore.GetTestable(ctx).Consistent(true)
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 	resp, err := k.ListActions(ctx, &kartepb.ListActionsRequest{})
 	if resp == nil {
 		t.Errorf("expected resp to not be nil")
@@ -219,7 +219,7 @@ func TestListActions(t *testing.T) {
 	); err != nil {
 		t.Error(err)
 	}
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 	resp, err := k.ListActions(ctx, &kartepb.ListActionsRequest{})
 	if err != nil {
 		t.Errorf("expected error to be nil not %s", err)
@@ -238,7 +238,7 @@ func TestListActions(t *testing.T) {
 // TestListObservations tests that ListObservations errors.
 func TestListObservations(t *testing.T) {
 	t.Parallel()
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 	ctx := gaetesting.TestingContext()
 	datastore.GetTestable(ctx).Consistent(true)
 	resp, err := k.ListObservations(ctx, &kartepb.ListObservationsRequest{})
@@ -294,7 +294,7 @@ func (c *fakeClient) observationsSize() int {
 // returns a non-error response given an empty dataset
 func TestPersistActionRangeImpl_SmokeTest(t *testing.T) {
 	t.Parallel()
-	k := NewKarteFrontend().(*karteFrontend)
+	k := NewKarteFrontend("").(*karteFrontend)
 	ctx := gaetesting.TestingContext()
 	datastore.GetTestable(ctx).Consistent(true)
 	fake := &fakeClient{}

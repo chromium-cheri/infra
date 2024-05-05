@@ -29,7 +29,7 @@ func TestCreateActionWithClock(t *testing.T) {
 		testClock := testclock.New(time.Unix(10, 0).UTC())
 		ctx = clock.Set(ctx, testClock)
 		datastore.GetTestable(ctx).Consistent(true)
-		k := NewKarteFrontend()
+		k := NewKarteFrontend("")
 
 		action, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 			Action: &kartepb.Action{},
