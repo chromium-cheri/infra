@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b564643c_11ae9d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-05T23:47:10Z",
+      "side": 1,
+      "message": "For all of these packages, you will need to bump the patch_version to cause a new package to be built.",
+      "revId": "e9ed4f94d81e1f7ee12d3b38e02d7ca119a219c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4c2511_39f83099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-05T23:47:10Z",
+      "side": 1,
+      "message": "For all of these packages, you will need to bump the patch_version to cause a new package to be built.",
+      "revId": "e9ed4f94d81e1f7ee12d3b38e02d7ca119a219c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
