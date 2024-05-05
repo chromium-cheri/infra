@@ -1,4 +1,4 @@
-// Copyright 2022 The ChromiumOS Authors. All rights reserved.
+// Copyright 2022 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -88,7 +88,7 @@ func TestActionRangePersister(t *testing.T) {
 	datastore.GetTestable(ctx).Consistent(true)
 	fake := &fakeClient{}
 
-	k := NewKarteFrontend()
+	k := NewKarteFrontend("")
 
 	action1 := func() string {
 		resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{

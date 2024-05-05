@@ -1,4 +1,4 @@
-// Copyright 2022 The ChromiumOS Authors. All rights reserved.
+// Copyright 2022 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -34,7 +34,7 @@ func TestPersistObservations(t *testing.T) {
 		testClock := testclock.New(time.Unix(10, 0).UTC())
 		ctx = clock.Set(ctx, testClock)
 		datastore.GetTestable(ctx).Consistent(true)
-		k := NewKarteFrontend().(*karteFrontend)
+		k := NewKarteFrontend("").(*karteFrontend)
 		fake := &fakeClient{}
 		a, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 			Action: &kartepb.Action{
@@ -94,7 +94,7 @@ func TestPersistObservations(t *testing.T) {
 		testClock := testclock.New(time.Unix(10, 0).UTC())
 		ctx = clock.Set(ctx, testClock)
 		datastore.GetTestable(ctx).Consistent(true)
-		k := NewKarteFrontend().(*karteFrontend)
+		k := NewKarteFrontend("").(*karteFrontend)
 		const times = 10
 		fake := &fakeClient{}
 		a, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
