@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7d94ba_feafabdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-06T22:29:39Z",
+      "side": 1,
+      "message": "This should be `!cond`. Now it\u0027s wrong and in the git history forever.",
+      "revId": "c41a7c4eee6c0cd79df7334281a3ecace7b37a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
