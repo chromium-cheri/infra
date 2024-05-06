@@ -16,6 +16,24 @@
       "message": "Is there a more structured way we can do this. To me a list seems better",
       "revId": "ad0069e90ade16b5944a141f90b0c5ea66e1b08a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6066741d_1cc6d78a",
+        "filename": "go/src/infra/cros/cmd/suite_publisher/internal/suite/closures.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2024-05-06T20:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb090e3c_4b2b79f4",
+      "revId": "ad0069e90ade16b5944a141f90b0c5ea66e1b08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
