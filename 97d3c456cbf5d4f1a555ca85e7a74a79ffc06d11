@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8280b862_623ee219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-05-06T01:27:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "97d3c456cbf5d4f1a555ca85e7a74a79ffc06d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75e1b99_dfae37e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-05-06T01:27:38Z",
+      "side": 1,
+      "message": "Though this is existed before this CL, I noticed that this is a typing error. \n\n\"readlable\" should be \"readable\".",
+      "range": {
+        "startLine": 31,
+        "startChar": 71,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "97d3c456cbf5d4f1a555ca85e7a74a79ffc06d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
