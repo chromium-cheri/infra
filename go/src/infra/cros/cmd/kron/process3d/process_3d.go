@@ -20,7 +20,14 @@ import (
 	"infra/cros/cmd/kron/pubsub"
 )
 
+// noop is a generic function to pass in to validate arguments.
+// Deprecate: only used as a placeholder while this process type is updated.
+var noop = func() {}
+
 // Process3d is the struct for processing 3d configs
+//
+// Deprecate: The finalize feature is now implemented by the build ingestion
+// handler.
 type Process3d struct {
 	buildMessages []*cloudPubsub.Message
 	buildInfoMap  map[int64][]*string
@@ -32,6 +39,9 @@ type Process3d struct {
 }
 
 // NewProcess3d creates a new instance of Process3d struct
+//
+// Deprecate: The finalize feature is now implemented by the build ingestion
+// handler.
 func NewProcess3d(projectID string, subscription string, config configparser.ConfigList) *Process3d {
 	return &Process3d{
 		psClient:     nil,
@@ -43,6 +53,9 @@ func NewProcess3d(projectID string, subscription string, config configparser.Con
 }
 
 // AddToBuildInfoMap appends build target to buildId map
+//
+// Deprecate: The finalize feature is now implemented by the build ingestion
+// handler.
 func (p *Process3d) AddToBuildInfoMap(key int64, value string) {
 
 	if list, ok := p.buildInfoMap[key]; ok {
@@ -55,7 +68,11 @@ func (p *Process3d) AddToBuildInfoMap(key int64, value string) {
 }
 
 // ProcessMessage stores each messages in a map. It does not ack/Nack messages. It's acked accordingly in finalize.
-// Note: If messages are not acked in "finalize", receiver client will be blocking even if context is cancelled.
+// Note: If messages are not acked in "finalize", receiver client will be
+// blocking even if context is cancelled.
+//
+// Deprecate: The finalize feature is now implemented by the build ingestion
+// handler.
 func (p *Process3d) ProcessMessage(msg *cloudPubsub.Message) error {
 	p.mutex.Lock()
 	defer p.mutex.Unlock()
@@ -79,10 +96,13 @@ func (p *Process3d) ProcessMessage(msg *cloudPubsub.Message) error {
 // Process3d starts a pubsub client to receive messages. It collects it, checks if 3d is ready to be triggered.
 // If ready, it creates ctp request for configs and then makes bb request. It sends "finalize" method
 // to evaluate if 3d is ready and process accordingly.
+//
+// Deprecate: The finalize feature is now implemented by the build ingestion
+// handler.
 func (p *Process3d) Process3d() error {
 	common.Stdout.Println("Initializing Pub/Sub Receive Client")
 	ctx := context.Background()
-	psClient, err := pubsub.InitReceiveClientWithTimer(ctx, p.projectID, p.subscription, p.ProcessMessage)
+	psClient, err := pubsub.InitReceiveClientWithTimer(ctx, p.projectID, p.subscription, noop, p.ProcessMessage)
 	if err != nil {
 		common.Stdout.Println("error initializing pubsub receive client")
 		return err
@@ -97,6 +117,10 @@ func (p *Process3d) Process3d() error {
 	return nil
 }
 
+// finalize function.
+//
+// Deprecate: The finalize feature is now implemented by the build ingestion
+// handler.
 func (p *Process3d) finalize() {
 	fmt.Println(len(p.buildMessages))
 	for id, buildTargetList := range p.buildInfoMap {
