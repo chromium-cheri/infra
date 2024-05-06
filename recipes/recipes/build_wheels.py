@@ -270,6 +270,38 @@ def GenTests(api):
               }])))
 
   yield api.test(
+      'trybot wheels only CL win',
+      api.platform('win', 64) + api.properties(
+          dry_run=True, rebuild=True, platforms=['windows-x64-py3']) +
+      api.buildbucket.try_build('infra') +
+      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo') +
+      api.override_step_data(
+          'git diff to find changed files',
+          stdout=api.raw_io.output_text('infra/tools/dockerbuild/wheels.py\n' +
+                                        'infra/tools/dockerbuild/wheels.md')) +
+      api.override_step_data(
+          'compute old wheels.json',
+          stdout=api.json.output([{
+              "spec": {
+                  "name": "old-wheel",
+                  "patch_version": None,
+                  "pyversions": ["py3"],
+                  "version": "3.2.0",
+                  "version_suffix": None,
+              }
+          }])) + api.override_step_data(
+              'compute new wheels.json',
+              stdout=api.json.output([{
+                  "spec": {
+                      "name": "entirely-new",
+                      "patch_version": 'chromium.1',
+                      "pyversions": ["py3"],
+                      "version": "3.3.0",
+                      "version_suffix": ".chromium.1",
+                  }
+              }])))
+
+  yield api.test(
       'trybot wheels only CL with patches',
       api.properties(dry_run=True, rebuild=True) +
       api.buildbucket.try_build('infra') +
