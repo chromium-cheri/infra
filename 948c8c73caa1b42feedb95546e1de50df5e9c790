@@ -16,6 +16,24 @@
       "message": "Do we not want to update all duts before returning the error/errors? Maybe also consider logging succeed/failed updates.",
       "revId": "948c8c73caa1b42feedb95546e1de50df5e9c790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8171c00_ce595a14",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-07T18:57:52Z",
+      "side": 1,
+      "message": "Yes, ideally we want to catch all the errors and not break the loop. This will be done in the future, I left a TODO for this purpose.",
+      "parentUuid": "03e972ad_6627975b",
+      "revId": "948c8c73caa1b42feedb95546e1de50df5e9c790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
