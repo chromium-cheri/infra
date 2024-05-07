@@ -9,37 +9,53 @@ import (
 	"time"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
+	"infra/build/siso/reapi/retry"
 )
 
 func (b *Builder) execRemote(ctx context.Context, step *Step) error {
 	ctx, span := trace.NewSpan(ctx, "exec-remote")
 	defer span.Close(nil)
+	started := time.Now()
+	noFallback := experiments.Enabled("no-fallback", "no-fallback tries for reapi deadline exceeded at most 4*cmd's timeout")
+	var timeout time.Duration
+	if noFallback {
+		timeout = step.cmd.Timeout * 4
+	}
 	clog.Infof(ctx, "exec remote %s", step.cmd.Desc)
-	err := b.remoteSema.Do(ctx, func(ctx context.Context) error {
-		started := time.Now()
-		step.metrics.ActionStartTime = IntervalMetric(started.Sub(b.start))
-		ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
-			ActionId:                step.cmd.ID,
-			ToolInvocationId:        b.id,
-			CorrelatedInvocationsId: b.jobID,
-			ActionMnemonic:          step.def.ActionName(),
-			TargetId:                step.cmd.Outputs[0],
+	err := retry.Do(ctx, func() error {
+		err := b.remoteSema.Do(ctx, func(ctx context.Context) error {
+			started := time.Now()
+			step.metrics.ActionStartTime = IntervalMetric(started.Sub(b.start))
+			ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
+				ActionId:                step.cmd.ID,
+				ToolInvocationId:        b.id,
+				CorrelatedInvocationsId: b.jobID,
+				ActionMnemonic:          step.def.ActionName(),
+				TargetId:                step.cmd.Outputs[0],
+			})
+			clog.Infof(ctx, "step state: remote exec")
+			step.setPhase(stepRemoteRun)
+			err := b.remoteExec.Run(ctx, step.cmd)
+			step.setPhase(stepOutput)
+			step.metrics.IsRemote = true
+			_, cached := step.cmd.ActionResult()
+			if cached {
+				step.metrics.Cached = true
+			}
+			step.metrics.RunTime = IntervalMetric(time.Since(started))
+			step.metrics.done(ctx, step)
+			return err
 		})
-		clog.Infof(ctx, "step state: remote exec")
-		step.setPhase(stepRemoteRun)
-		err := b.remoteExec.Run(ctx, step.cmd)
-		step.setPhase(stepOutput)
-		step.metrics.IsRemote = true
-		_, cached := step.cmd.ActionResult()
-		if cached {
-			step.metrics.Cached = true
+		if code := status.Code(err); noFallback && code == codes.DeadlineExceeded && time.Since(started) < timeout {
+			clog.Warningf(ctx, "exec remote timedout %v", err)
+			err = status.Errorf(codes.Unavailable, "reapi timedout %v", err)
 		}
-		step.metrics.RunTime = IntervalMetric(time.Since(started))
-		step.metrics.done(ctx, step)
 		return err
 	})
 	if err != nil {
