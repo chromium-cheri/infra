@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef6ae04_43e624d1",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/migrate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-07T00:55:03Z",
+      "side": 1,
+      "message": "nit: `sfo machines` to be consistent.",
+      "revId": "dd45c6c2eb6c848064130af2e661caffe702164c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
