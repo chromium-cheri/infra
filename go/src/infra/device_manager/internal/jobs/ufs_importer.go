@@ -26,6 +26,8 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
+const defaultPageSize = 1000
+
 // ImportUFSDevices registers the cron to trigger import for all Device
 // information from UFS.
 func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClients) error {
@@ -111,9 +113,9 @@ func getAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb.Mac
 }
 
 // listMachineLSEs calls ListMachineLSEs in UFS to get a list of MachineLSEs
-func listMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly, full bool) ([]protoadapt.MessageV1, string, error) {
+func listMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, defaultPageSize int32, pageToken, filter string, keysOnly, full bool) ([]protoadapt.MessageV1, string, error) {
 	req := &ufsAPI.ListMachineLSEsRequest{
-		PageSize:  pageSize,
+		PageSize:  defaultPageSize,
 		PageToken: pageToken,
 		Filter:    filter,
 		KeysOnly:  keysOnly,
@@ -144,9 +146,9 @@ func getAllSchedulingUnits(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb
 }
 
 // listSchedulingUnits calls ListSchedulingUnits in UFS to get a list of SchedulingUnits
-func listSchedulingUnits(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly, full bool) ([]protoadapt.MessageV1, string, error) {
+func listSchedulingUnits(ctx context.Context, ic ufsAPI.FleetClient, defaultPageSize int32, pageToken, filter string, keysOnly, full bool) ([]protoadapt.MessageV1, string, error) {
 	req := &ufsAPI.ListSchedulingUnitsRequest{
-		PageSize:  pageSize,
+		PageSize:  defaultPageSize,
 		PageToken: pageToken,
 		Filter:    filter,
 		KeysOnly:  keysOnly,
@@ -165,21 +167,24 @@ func listSchedulingUnits(ctx context.Context, ic ufsAPI.FleetClient, pageSize in
 // getAllDMDevices gets all Devices in the Device Manager DB
 func getAllDMDevices(ctx context.Context, db *sql.DB) ([]model.Device, error) {
 	var (
-		pageNumber int = 0
-		pageSize   int = 1000
-		res        []model.Device
-		devices    []model.Device
-		err        error
+		pageToken model.PageToken
+		devices   []model.Device
 	)
-	for (pageNumber == 0) || (pageNumber != 0 && len(devices) != 0) {
-		devices, err = model.ListDevices(ctx, db, pageNumber, pageSize)
+
+	for {
+		res, token, err := model.ListDevices(ctx, db, pageToken, defaultPageSize)
 		if err != nil {
 			return nil, err
 		}
-		res = append(res, devices...)
-		pageNumber += 1
+		devices = append(devices, res...)
+
+		if token == "" {
+			break
+		}
+		pageToken = token
 	}
-	return res, nil
+
+	return devices, nil
 }
 
 // upsertDeviceData upserts to db and publishes a device event with UFS device data
