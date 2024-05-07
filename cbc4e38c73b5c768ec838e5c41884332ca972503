@@ -16,6 +16,24 @@
       "message": "Is this OK to submit? :)",
       "revId": "cbc4e38c73b5c768ec838e5c41884332ca972503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44464f5_3cd8b5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-07T08:01:14Z",
+      "side": 1,
+      "message": "We paused this CL because it was not clear how to calculate drag accurately.\nhttp://b/332448308#comment2\n\nAfter some more research, it\u0027s fine to calculate drag approximately without accurate build graph. \nhttp://b/332448308#comment4\n\nSo, I think it\u0027s fine to submit this CL.",
+      "parentUuid": "af65d5c1_986d8e0e",
+      "revId": "cbc4e38c73b5c768ec838e5c41884332ca972503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
