@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07006331_4cdaa0df",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-07T05:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47237112_4b054c09",
+      "range": {
+        "startLine": 25,
+        "startChar": 97,
+        "endLine": 25,
+        "endChar": 120
+      },
+      "revId": "7d7afec9dc6f96630a320fe3110ab256d23b3424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11728426_f76e7526",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "7d7afec9dc6f96630a320fe3110ab256d23b3424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3d911b_349e3910",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-07T05:40:48Z",
+      "side": 1,
+      "message": "I think most second retry still get timeout\ne.g.\nhttps://ci.chromium.org/ui/p/chromium/builders/build/android-build-perf-siso/459/overview\nhttps://ci.chromium.org/ui/p/chromium/builders/build/android-build-perf-siso/460/overview\n\nsince siso sets execution timeout twice than call timeout\n(expect we\u0027ll get cache hit by future call)\n\nso better to retry 3 or more, I think.",
+      "parentUuid": "11728426_f76e7526",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 32
+      },
       "revId": "7d7afec9dc6f96630a320fe3110ab256d23b3424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6b5245_4b588190",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-07T05:40:48Z",
+      "side": 1,
+      "message": "these are different started (execRemote func, and within remoteSema)",
+      "parentUuid": "874b77ff_a21447cf",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "7d7afec9dc6f96630a320fe3110ab256d23b3424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2f91b20_20252cd5",
@@ -129,6 +201,30 @@
       "writtenOn": "2024-05-07T04:07:12Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tclog.Warningf(ctx, \"exec remote timedout %v. retrying started\u003d%d, timeout\u003d%d\", err, time.Since(started), timeout)\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "7d7afec9dc6f96630a320fe3110ab256d23b3424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9cb256_16e55109",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-07T05:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2f91b20_20252cd5",
       "range": {
         "startLine": 56,
         "startChar": 0,
