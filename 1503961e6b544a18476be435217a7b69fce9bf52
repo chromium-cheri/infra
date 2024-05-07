@@ -33,6 +33,24 @@
       "message": "So IIUC, the CL is switch to use emulation bigquery API for testing purpose? And later we will switch back?",
       "revId": "1503961e6b544a18476be435217a7b69fce9bf52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85c14c5_4a37e454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-07T01:30:29Z",
+      "side": 1,
+      "message": "Not exactly.\n\nI started a library for writing to either BigQuery or emulating BigQuery using the LUCI datastore emulator. I\u0027m planning to use this library for everything and, when it gets mature enough, to migrate it into LUCI. \n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5516139",
+      "parentUuid": "af283a51_f4a343d7",
+      "revId": "1503961e6b544a18476be435217a7b69fce9bf52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
