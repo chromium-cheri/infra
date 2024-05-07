@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f312363_e9e29cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "I\u0027ll test the new buildReport/finalize mechanism locally. The other refactoring changes seems similar.",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336dfe36_ebbe1ad5",
+        "filename": "go/src/infra/cros/cmd/kron/buildbucket/schedule.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "takes in ScheduleBuildRequest",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a30d711_df899510",
+        "filename": "go/src/infra/cros/cmd/kron/process3d/process_3d.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "Remove this file with all deprecated code. It\u0027s not being used so it\u0027s safe to remove dead code.",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d01291e_3b1a7144",
+        "filename": "go/src/infra/cros/cmd/kron/pubsub/recieve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "rename the file to receive.go",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653899a5_272619de",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "I think the idea here was to have an interface for common functions. For example - `fetchBuilds` or `fetchTriggerredConfigs` which would help a common command struct to be used and decorate based on command type. Here we have individual interfaces for each command type(newbuild,timedevents), which aren\u0027t gonna be reused, could have just gone with a concrete type here. Correct me if I\u0027m wrong for implementing newbuilds3d, you\u0027d expect to define a new interface for it, right?",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33b83f9_f8d82962",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "`map[*kronpb.Build][]*suschpb.SchedulerConfig` is the form of input expected. For 3d we don\u0027t need to collect configs based on builds, we know based on launch profile which all configs need to be processed (ctp+bb). There will be some additional business logic or conversion required.",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ff5aa5_8b7493f4",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-07T21:20:40Z",
+      "side": 1,
+      "message": "struct and functions here expect a 1:1 event/ctpReq mapping which might not be the case for 3d. Are we still going to ignore event publish for 3d?",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
