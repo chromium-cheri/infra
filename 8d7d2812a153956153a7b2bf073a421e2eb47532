@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9665f746_c91175f6",
+        "filename": "go/src/infra/cros/cmd/kron/buildbucket/schedule.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-07T22:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336dfe36_ebbe1ad5",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a30d711_df899510",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdcef7be_26eb2068",
+        "filename": "go/src/infra/cros/cmd/kron/process3d/process_3d.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-07T22:13:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3a30d711_df899510",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d01291e_3b1a7144",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-05-07T21:20:40Z",
       "side": 1,
       "message": "rename the file to receive.go",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f6e347_cb7e4649",
+        "filename": "go/src/infra/cros/cmd/kron/pubsub/recieve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-07T22:13:58Z",
+      "side": 1,
+      "message": "I\u0027ll do this in a follow up as it clouds the git history with the removal/addition to achieve the rename.",
+      "parentUuid": "4d01291e_3b1a7144",
       "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c1f5156_834d1f86",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-07T22:13:58Z",
+      "side": 1,
+      "message": "Those commands should be generalized so that pre-processing is removed from the commands making them hard to use outside of my previous code. \n\nThese interfaces here are what all new commands should implement. For example, newbuilds3d should be a new client that implements the NewBuildCommand interface. Other additions that will work this way are multidut and firmware.",
+      "parentUuid": "653899a5_272619de",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e33b83f9_f8d82962",
         "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
         "patchSetId": 5
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90529050_608419cf",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-07T22:13:58Z",
+      "side": 1,
+      "message": "Let\u0027s talk offline about how we can make this command more friendly to 3d but you can probably just use one build for the config. Since this is just the interface the struct which will implement this for 3d will likely just need to special transformation as it breaks from any model we use for testing at the moment. In general though all new builds should follow this pattern.",
+      "parentUuid": "e33b83f9_f8d82962",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2ff5aa5_8b7493f4",
         "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
         "patchSetId": 5
@@ -116,6 +206,24 @@
       "writtenOn": "2024-05-07T21:20:40Z",
       "side": 1,
       "message": "struct and functions here expect a 1:1 event/ctpReq mapping which might not be the case for 3d. Are we still going to ignore event publish for 3d?",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8597572e_806fd428",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-07T22:13:58Z",
+      "side": 1,
+      "message": "Yeah so this is something I was keeping note of while making this and I think we should use this format and ignore publishing to the metrics pipeline for 3d events. The metrics model will need a bit of reworking to make sure 3d fits so we can resolve this as a follow up.",
+      "parentUuid": "d2ff5aa5_8b7493f4",
       "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
