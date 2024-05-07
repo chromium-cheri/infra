@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee1a943_54b1623f",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-07T07:44:26Z",
+      "side": 1,
+      "message": "Let\u0027s elaborate this meaning.\n\n```suggestion\n\t\t// In no-fallback mode, remote execution will be tried 4 times at most.\n\t\t// Since an execution sets cmd.Timeout * 2 as action timeout, the 2nd try might be deduplicated by RBE scheduler. 3rd or 4th try should successfully restart a new execution.\n\t\ttimeout \u003d step.cmd.Timeout * 4\n```\n\nAlternatively, Siso could avoid extending action timeout in no-fallback mode here.\nhttps://crsrc.org/i/go/src/infra/build/siso/execute/cmd.go;l\u003d348;drc\u003de3266fd655496f9f45038cf6cb72321d1099ad5c\n\nHowever, this will lose the opportunity to cache long actions.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "65c196e3160f6e3ae4748d20ec886a606c6ea100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

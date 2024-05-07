@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0af809_fdcc49b2",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-07T07:44:26Z",
+      "side": 1,
+      "message": "Chatted in offline: \n\n- RBE may keep running for cmd.Timeout * 2.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/build/siso/execute/cmd.go;l\u003d348;drc\u003de3266fd655496f9f45038cf6cb72321d1099ad5c\n- Just retrying once may be deduplicated with the previous remote execution. \n- Retrying twice would probably be fine, but retries 3 times to avoid edge cases.",
+      "parentUuid": "3646b8c6_22627bef",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "7d7afec9dc6f96630a320fe3110ab256d23b3424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874b77ff_a21447cf",
