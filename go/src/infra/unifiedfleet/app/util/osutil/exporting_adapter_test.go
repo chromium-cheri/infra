@@ -395,6 +395,7 @@ var data = ufspb.ChromeOSDeviceData{
 	HwidData: &ufspb.HwidData{
 		Sku:     "test_sku",
 		Variant: "test_variant",
+		Stylus:  true,
 	},
 	ManufacturingConfig: &manufacturing.ManufacturingConfig{
 		ManufacturingId: &manufacturing.ConfigID{
@@ -619,6 +620,7 @@ common {
 			working_bluetooth_btpeer: 3
 			hmr_state: UNKNOWN
 			audio_latency_toolkit_state: WORKING
+			stylus: true
 		}
 		phase: PHASE_DVT
 		platform: "coral"
