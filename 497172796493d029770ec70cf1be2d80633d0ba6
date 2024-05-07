@@ -52,6 +52,24 @@
       "parentUuid": "4a565c14_52d697b6",
       "revId": "497172796493d029770ec70cf1be2d80633d0ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6a073a_8b277aff",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-07T20:45:24Z",
+      "side": 1,
+      "message": "Ah sorry I misread where the original message was attached to. Yes I added an error check here so that we set devices to inactive when needed.",
+      "parentUuid": "e24796f1_5599b4e5",
+      "revId": "497172796493d029770ec70cf1be2d80633d0ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
