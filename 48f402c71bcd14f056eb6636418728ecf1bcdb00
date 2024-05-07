@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d6db3d_b68dad39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-05-07T22:07:48Z",
+      "side": 1,
+      "message": "LGTM + nit",
+      "revId": "48f402c71bcd14f056eb6636418728ecf1bcdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc8ee0b_5a8da35d",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-05-07T22:07:48Z",
+      "side": 1,
+      "message": "Missing doc string\n```suggestion\n// GetLatestGreenBuild returns the latest green build for the given builder\nfunc (c *client) GetLatestGreenBuild(ctx context.Context) (*bb.Build, error) {\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "48f402c71bcd14f056eb6636418728ecf1bcdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
