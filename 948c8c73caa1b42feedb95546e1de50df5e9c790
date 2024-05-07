@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e972ad_6627975b",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-07T18:51:19Z",
+      "side": 1,
+      "message": "Do we not want to update all duts before returning the error/errors? Maybe also consider logging succeed/failed updates.",
+      "revId": "948c8c73caa1b42feedb95546e1de50df5e9c790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
