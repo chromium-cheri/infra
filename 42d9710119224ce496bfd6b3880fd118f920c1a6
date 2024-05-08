@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488d09b7_731253d8",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-08T22:01:16Z",
+      "side": 1,
+      "message": "I want to keep this unexported for now.",
+      "parentUuid": "1185b9ff_1688cfdd",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2a7f14_b2482cfe",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a35533_e98f3497",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-08T22:01:16Z",
+      "side": 1,
+      "message": "Done. Good catch thanks!",
+      "parentUuid": "7f2a7f14_b2482cfe",
+      "range": {
+        "startLine": 116,
+        "startChar": 65,
+        "endLine": 116,
+        "endChar": 80
+      },
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49de85ac_fdbeb199",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-05-08T00:52:49Z",
       "side": 1,
       "message": "Same in here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 69,
+        "endLine": 149,
+        "endChar": 84
+      },
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740e8941_9dd370bd",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49de85ac_fdbeb199",
       "range": {
         "startLine": 149,
         "startChar": 69,
