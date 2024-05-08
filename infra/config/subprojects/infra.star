@@ -60,7 +60,7 @@ def try_builder(
         os = os,
         cpu = cpu,
         properties = properties,
-        caches = caches,
+        caches = (caches or []) + [swarming.cache("cpython")],
     )
     if in_cq:
         luci.cq_tryjob_verifier(
