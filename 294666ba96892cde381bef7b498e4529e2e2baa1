@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f77503_479222e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-08T23:09:10Z",
+      "side": 1,
+      "message": "sigh, maybe we should replace this with some scripted patching in install.sh so that it\u0027s less fragile.",
+      "revId": "294666ba96892cde381bef7b498e4529e2e2baa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
