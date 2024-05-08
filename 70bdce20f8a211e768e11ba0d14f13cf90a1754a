@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df0114eb_3e1a6e8b",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T23:08:14Z",
+      "side": 1,
+      "message": "that limit the lib to single service. i think it need to be passed to NewClient by client and clinet can have it form CLI or service configs",
+      "parentUuid": "edcd3e01_0f881412",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed0d3a56_31efd069",
         "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
         "patchSetId": 4
