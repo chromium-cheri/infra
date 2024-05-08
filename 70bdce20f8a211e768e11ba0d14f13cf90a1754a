@@ -141,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "070a7fa7_29a6aeb2",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T23:49:26Z",
+      "side": 1,
+      "message": "it is wrong. but due the flow can change again i will agree for now. to remove blockers for you.",
+      "parentUuid": "9bca02ac_14b66789",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0d3a56_31efd069",
