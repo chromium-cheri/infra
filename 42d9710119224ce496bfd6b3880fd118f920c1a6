@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9875c8e_6d5e0bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-08T00:52:49Z",
+      "side": 1,
+      "message": "SGTM % some style fix.",
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1185b9ff_1688cfdd",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-08T00:52:49Z",
+      "side": 1,
+      "message": "Use MixedCaps for const? go/go-style/decisions#constant-names",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2a7f14_b2482cfe",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-08T00:52:49Z",
+      "side": 1,
+      "message": "I guess you accidentally changed the args name here? This easy to confuse to the const we created.",
+      "range": {
+        "startLine": 116,
+        "startChar": 65,
+        "endLine": 116,
+        "endChar": 80
+      },
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49de85ac_fdbeb199",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-08T00:52:49Z",
+      "side": 1,
+      "message": "Same in here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 69,
+        "endLine": 149,
+        "endChar": 84
+      },
+      "revId": "42d9710119224ce496bfd6b3880fd118f920c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
