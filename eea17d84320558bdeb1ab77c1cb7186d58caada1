@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd1f3cf_8025430f",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-08T22:34:48Z",
+      "side": 1,
+      "message": "\u003e type `dddCommand` is unused\n\nDefines an interface which will be used soon. Ignoring for now.",
+      "parentUuid": "55f4bae0_12982c93",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "eea17d84320558bdeb1ab77c1cb7186d58caada1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
