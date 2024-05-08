@@ -11,6 +11,11 @@ load("//lib/recipes.star", "recipes")
 infra.console_view(name = "infra", title = "infra/infra repository console")
 infra.cq_group(name = "infra", tree_status_host = "infra-status.appspot.com")
 
+def _common_caches(caches = None):
+  return (caches or []) + [
+    swarming.cache("cpython")
+  ]
+
 def ci_builder(
         name,
         os,
@@ -35,6 +40,7 @@ def ci_builder(
         properties = properties,
         extra_dimensions = extra_dimensions,
         notifies = infra.tree_closing_notifiers() if tree_closing else None,
+        caches = _common_caches(),
         **kwargs
     )
     luci.console_view_entry(
@@ -60,7 +66,7 @@ def try_builder(
         os = os,
         cpu = cpu,
         properties = properties,
-        caches = caches,
+        caches = _common_caches(caches),
     )
     if in_cq:
         luci.cq_tryjob_verifier(
