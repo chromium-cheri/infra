@@ -16,6 +16,200 @@
       "message": "Defer to Otabek to review",
       "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4fcbf3_c5db2414",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T20:36:47Z",
+      "side": 1,
+      "message": "why do we keep it as a const and not provided to constructor?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ba633db_60dbab3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\tbbClient, err :\u003d newBuildsClient(ctx, \"cr-buildbucket.appspot.com\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0d3a56_31efd069",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T20:36:47Z",
+      "side": 1,
+      "message": "why do you store it? is there critical reason lease add description for the field. if not , please remove and pass it to the method where it needed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8de05c9b_0fef2911",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e3de25_b0104eb8",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T20:36:47Z",
+      "side": 1,
+      "message": "why do you need this field? doe sthe client can work only with one type of builder or server?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "636a7718_258cac2b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\tctx                context.Context\n\tbuildBucketClient  bb.BuildsClient\n\tctpBuilderID       bb.BuilderID\n\tctpBuilderIDStaging bb.BuilderID\n"
+            },
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx:                ctx,\n\t\tbuildBucketClient:  bbClient,\n\t\tctpBuilderID:       ctpBuilderIDProd,\n\t\tctpBuilderIDStaging: ctpBuilderIDStaging,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5cfccd_4943ef31",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T20:36:47Z",
+      "side": 1,
+      "message": "just call it `NewClient` as package is `buildbucket` and for client it will be `buildbucket.NewClient(...)`\n\nalso probably good to pass a host for connection.",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8aad37f7_e1811b55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "// NewClient creates a client to communicate with Buildbucket.\nfunc NewClient(ctx context.Context) (*client, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
