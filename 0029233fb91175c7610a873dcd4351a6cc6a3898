@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ca574f_d97167b6",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-08T23:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "716fdd25_d5a74410",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "0029233fb91175c7610a873dcd4351a6cc6a3898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca1c6b05_db3d1d52",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e ST1019: package \"go.chromium.org/luci/buildbucket/proto\" is being imported more than once\n\nPlease fix.",
       "parentUuid": "89be119e_7a0f66a3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "0029233fb91175c7610a873dcd4351a6cc6a3898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83e2871_037f0f10",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-08T23:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca1c6b05_db3d1d52",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -73,6 +121,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "590eca2c_42a79415",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-08T23:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ff102d_8da30176",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "0029233fb91175c7610a873dcd4351a6cc6a3898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c71003c_759bbc80",
@@ -97,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "593e2810_2fbc248c",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-08T23:36:46Z",
+      "side": 1,
+      "message": "Moved to the child Cl where it is used.",
+      "parentUuid": "0c71003c_759bbc80",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "0029233fb91175c7610a873dcd4351a6cc6a3898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e15248be_42858221",
@@ -111,6 +207,30 @@
       "side": 1,
       "message": "\u003e var `ctpBuilderIDStaging` is unused\n\nPlease fix.",
       "parentUuid": "5c7552df_d0db63ad",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "0029233fb91175c7610a873dcd4351a6cc6a3898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c4d665_34212197",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-08T23:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e15248be_42858221",
       "range": {
         "startLine": 26,
         "startChar": 0,

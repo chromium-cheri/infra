@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bca02ac_14b66789",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-08T23:36:46Z",
+      "side": 1,
+      "message": "Agreed, but for now there seems to be only one build bucket host(I tried the dev host but it did not work) so I don\u0027t want to keep the responsibility of passing the host on the client side. As we start using the library we can decide on what is the best place to maintain the buildbucket host url.",
+      "parentUuid": "df0114eb_3e1a6e8b",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "70bdce20f8a211e768e11ba0d14f13cf90a1754a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0d3a56_31efd069",
