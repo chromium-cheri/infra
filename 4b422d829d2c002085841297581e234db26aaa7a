@@ -70,6 +70,24 @@
       "parentUuid": "3039200f_4b672781",
       "revId": "4b422d829d2c002085841297581e234db26aaa7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bd4f07_a095dc9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-09T07:36:32Z",
+      "side": 1,
+      "message": "Probably not that complicated. I drafted https://crrev.com/c/5528599, which is blocked on another CL.",
+      "parentUuid": "104bba19_2ca05534",
+      "revId": "4b422d829d2c002085841297581e234db26aaa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
