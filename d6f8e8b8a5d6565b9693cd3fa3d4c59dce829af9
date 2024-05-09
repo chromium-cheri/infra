@@ -40,6 +40,30 @@
       ],
       "revId": "d6f8e8b8a5d6565b9693cd3fa3d4c59dce829af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5f2842_1d15899e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-09T02:52:41Z",
+      "side": 1,
+      "message": "cleandead would modify out dir, but these two are just queries.",
+      "parentUuid": "a73da241_b1887702",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 0
+      },
+      "revId": "d6f8e8b8a5d6565b9693cd3fa3d4c59dce829af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
