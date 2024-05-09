@@ -57,7 +57,7 @@ func (c *commandsRun) Run(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		switch {
 		case errors.Is(err, flag.ErrHelp):
-			fmt.Fprintf(os.Stderr, "%v\n%s\n", err, digraphUsage)
+			fmt.Fprintf(os.Stderr, "%v\n%s\n", err, commandsUsage)
 		default:
 			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		}
