@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbd4185_cbb1e65b",
+        "filename": "go/src/infra/build/siso/auth/cred/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-09T02:38:43Z",
+      "side": 1,
+      "message": "Can you remove this line and align Exp/Email with Error/ErrorDescription?",
+      "fixSuggestions": [
+        {
+          "fixId": "950314af_3f37a0c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/token.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "434cd999bf745161b9470b0b1b98580c81224259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
