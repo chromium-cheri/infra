@@ -94,7 +94,7 @@ def RunSteps(api, platforms, dry_run, rebuild):
       wheel_only_change = True
       for p in files:
         dirname, basename = api.path.split(p)
-        if (basename not in {'wheels.py', 'wheels.md'} and
+        if (basename not in {'wheels.py', 'wheels.md', 'source.py', 'build_wheels.py'} and
             # Patch changes will be accompanied by changes to the affected
             # wheel version, so we don't need to force a full rebuild.
             dirname != 'infra/tools/dockerbuild/patches'):
@@ -150,6 +150,7 @@ def RunSteps(api, platforms, dry_run, rebuild):
     }):
       temp_path = api.path.mkdtemp('.dockerbuild')
       args = [
+          '--logs-debug',
           '--root',
           temp_path,
       ]
