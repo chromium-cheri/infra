@@ -34,6 +34,24 @@
       "parentUuid": "f8f19654_5b27e553",
       "revId": "4b422d829d2c002085841297581e234db26aaa7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3039200f_4b672781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-09T02:01:02Z",
+      "side": 1,
+      "message": "At least, this stdout doesn\u0027t look redundant. \nhttps://logs.chromium.org/logs/chrome/buildbucket/cr-buildbucket/8748484388344186993/+/u/compile/stdout\n\nSince this is for before `initBuildOpts`, I assume there won\u0027t be too much info in stdout.",
+      "parentUuid": "07121798_e68aa4ef",
+      "revId": "4b422d829d2c002085841297581e234db26aaa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
