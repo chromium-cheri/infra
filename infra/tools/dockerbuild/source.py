@@ -263,6 +263,7 @@ class Repository(object):
         fd = open(path, 'wb')
       with fd:  # Release the lock so that the download can spawn a process.
         filename = self._DOWNLOAD_MAP[src.download_type](fd, src.download_meta)
+      fd.close()
       # Move the downloaded "file" into the package under its download name
       # and package it.
       os.rename(path, os.path.join(package_dir, filename))
