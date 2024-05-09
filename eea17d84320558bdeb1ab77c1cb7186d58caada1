@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8793fb0b_125634fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-05-09T01:28:41Z",
+      "side": 1,
+      "message": "Consider putting all the interfaces in a separate folder for ease of reading; there can be multiple files for them depending on how they should be grouped.\n\nI would also encourage to have abstract struct implementing the very common func behavior of each interface. Even if they aren\u0027t used for all; as long as they are used for more than 50%, it pays off.",
+      "revId": "eea17d84320558bdeb1ab77c1cb7186d58caada1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31479d33_8c93771e",
+        "filename": "go/src/infra/cros/cmd/kron/pubsub/recieve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-05-09T01:28:41Z",
+      "side": 1,
+      "message": "should the interfaces be in a separate file for ease of reading?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "eea17d84320558bdeb1ab77c1cb7186d58caada1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1bd1f3cf_8025430f",
