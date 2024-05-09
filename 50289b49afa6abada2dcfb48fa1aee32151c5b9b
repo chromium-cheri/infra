@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8670c50_799fc2a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2024-05-09T03:03:28Z",
+      "side": 1,
+      "message": "Varun, could you take a look? I\u0027d like to increase the stateful partition to run storage-consuming tests (eg. running large application on crostini). Please let me know if you have a concern and/or suggestion. Thanks!",
+      "revId": "50289b49afa6abada2dcfb48fa1aee32151c5b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
