@@ -17,7 +17,7 @@ import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/wifi_rou
 
 // This proto defines setup labels in lab config of a DUT.
 
-// Peripherals of device. Next Tag: 22
+// Peripherals of device. Next Tag: 23
 message Peripherals {
   Servo servo = 1;
   Chameleon chameleon = 2;
@@ -57,6 +57,8 @@ message Peripherals {
   AudioLatencyToolkit audio_latency_toolkit = 19;
   // Indicate if the DUT uses Dolos as a battery replacement
   Dolos dolos = 20;
+  // Indicate if the DUT is equipped with Intel AMT.
+  AMTManagement amt_management = 22;
 }
 
 
@@ -230,4 +232,10 @@ message HumanMotionRobot {
 // Next Tag: 1
 message AudioLatencyToolkit {
   string version = 1; // default: "4.1"
+}
+
+// AMTManagement enables remote, out-of-band management.
+message AMTManagement {
+  // Hostname for the AMT management port.
+  string hostname = 1;
 }
