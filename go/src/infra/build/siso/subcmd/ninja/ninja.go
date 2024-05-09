@@ -285,6 +285,21 @@ const (
 	failedTargetsFile = ".siso_failed_targets"
 )
 
+func (c *ninjaCmdRun) logFailureSummary(ctx context.Context, format string, args ...any) {
+	if c.failureSummaryFile == "" {
+		return
+	}
+	fname := c.failureSummaryFile
+	if !filepath.IsAbs(fname) {
+		fname = filepath.Join(c.logDir, fname)
+	}
+	msg := fmt.Sprintf(format, args...)
+	err := os.WriteFile(fname, []byte(msg), 0644)
+	if err != nil {
+		clog.Warningf(ctx, "failed to write failure summary: %v", err)
+	}
+}
+
 func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	ctx, cancel := context.WithCancelCause(ctx)
 	defer signals.HandleInterrupt(func() {
@@ -345,6 +360,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 
 	execRoot, err := c.initWorkdirs(ctx)
 	if err != nil {
+		c.logFailureSummary(ctx, "failed to init workdir: %v", err)
 		return stats, err
 	}
 	if !c.dryRun {
@@ -353,10 +369,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		case errors.Is(err, errors.ErrUnsupported):
 			clog.Warningf(ctx, "lockfile is not supported")
 		case err != nil:
+			c.logFailureSummary(ctx, "failed to create lock file: %v", err)
 			return stats, err
 		case err == nil:
 			err = lock.Lock()
 			if err != nil {
+				c.logFailureSummary(ctx, "failed to lock: %v", err)
 				return stats, err
 			}
 			defer func() {
@@ -384,6 +402,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		credential, err = cred.New(ctx, c.authOpts)
 		if err != nil {
 			spin.Stop(errors.New(""))
+			c.logFailureSummary(ctx, "failed to init credentials: %v", err)
 			return stats, err
 		}
 		spin.Stop(nil)
@@ -429,12 +448,14 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 
 	err = c.initLogDir(ctx)
 	if err != nil {
+		c.logFailureSummary(ctx, "failed to init log dir: %v", err)
 		return stats, err
 	}
 
 	targets := c.Flags.Args()
 	config, err := c.initConfig(ctx, execRoot, targets)
 	if err != nil {
+		c.logFailureSummary(ctx, "failed to init config: %v", err)
 		return stats, err
 	}
 	useRemoteexec := argsGN(config.Metadata.Get("args.gn"), "use_remoteexec")
@@ -467,6 +488,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	}
 	ds, err := c.initDataSource(ctx, credential)
 	if err != nil {
+		c.logFailureSummary(ctx, "failed to init datasource: %v", err)
 		return stats, err
 	}
 	defer func() {
@@ -478,6 +500,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	c.fsopt.DataSource = ds
 	c.fsopt.OutputLocal, err = c.initOutputLocal()
 	if err != nil {
+		c.logFailureSummary(ctx, "failed to init output local: %v", err)
 		return stats, err
 	}
 	if c.logDir == "." || c.logDir == filepath.Join(execRoot, c.dir) {
@@ -529,6 +552,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	hashFS, err := hashfs.New(ctx, *c.fsopt)
 	spin.Stop(err)
 	if err != nil {
+		c.logFailureSummary(ctx, "failed to init hashfs: %v", err)
 		return stats, err
 	}
 	defer func() {
@@ -595,6 +619,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	}
 	os.Remove(lastTargetsFile)
 
+	// initBuildOpts init failure summary writer in bopts.
 	bopts, done, err := c.initBuildOpts(ctx, projectID, buildID, buildPath, config, ds, hashFS, limits, traceExporter)
 	if err != nil {
 		return stats, err
