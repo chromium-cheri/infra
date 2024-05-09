@@ -8,10 +8,8 @@ create {
     git {
       repo: "https://chromium.googlesource.com/external/github.com/ninja-build/ninja"
       tag_pattern: "v%s"
-      # Temporarily pinned due to https://issues.chromium.org/334693405
-      version_restriction: { op: LT val: "1.12.0" }
+      version_restriction: { op: EQ val: "1.11.1" }
     }
-    patch_version: "chromium.7"
   }
   build {
     tool: "tools/cpython38"
@@ -45,4 +43,4 @@ create {
   }
 }
 
-upload { pkg_prefix: "tools" }
+upload { pkg_prefix: "build_support" }
