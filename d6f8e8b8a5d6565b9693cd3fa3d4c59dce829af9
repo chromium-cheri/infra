@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73da241_b1887702",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-09T02:50:14Z",
+      "side": 1,
+      "message": "Btw, why can\u0027t it support `siso ninja -t {commands,inputs}` like `cleandead`?",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46dcf579_790d3b32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "  commands   Use \"siso ninja -t commands\" instead\n  inputs     Use \"siso ninja -t inputs\" instead\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6f8e8b8a5d6565b9693cd3fa3d4c59dce829af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
