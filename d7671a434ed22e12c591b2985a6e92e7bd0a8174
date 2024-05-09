@@ -16,6 +16,24 @@
       "message": "gnarly... I assume that if we have `commit` then paygen will track the correct branch instead of snapshot?",
       "revId": "d7671a434ed22e12c591b2985a6e92e7bd0a8174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145bb729_7ca41ffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2024-05-09T22:07:37Z",
+      "side": 1,
+      "message": "that\u0027s the claim from the LUCI team",
+      "parentUuid": "33fcf46c_4ea0675a",
+      "revId": "d7671a434ed22e12c591b2985a6e92e7bd0a8174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
