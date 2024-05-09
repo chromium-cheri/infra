@@ -16,6 +16,23 @@
       "message": "Varun, could you take a look? I\u0027d like to increase the stateful partition to run storage-consuming tests (eg. running large application on crostini). Please let me know if you have a concern and/or suggestion. Thanks!",
       "revId": "50289b49afa6abada2dcfb48fa1aee32151c5b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa63953_7e57678f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-09T03:05:37Z",
+      "side": 1,
+      "message": "This might enable running crostini test which are know to fail on VM. Please keep an eye for that.",
+      "revId": "50289b49afa6abada2dcfb48fa1aee32151c5b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
