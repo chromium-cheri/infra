@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/savaki/jq"
+	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -64,7 +65,7 @@ func parseBuild(buildJSON string) (*bbpb.Build, error) {
 	}
 	build.CreateTime = timestamppb.New(createTime)
 
-	if err := json.Unmarshal([]byte(buildJSON), &build); err != nil {
+	if err := protojson.Unmarshal([]byte(buildJSON), &build); err != nil {
 		// `bb get` returns proto enum fields as strings instead of ints,
 		// like buildbucket.bbagent_args.infra.experiment_reasons.
 		// json.Unmarshal considers that to be an inappropriate type, returns an
