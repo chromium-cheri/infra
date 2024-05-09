@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
 import zipfile
 
 from . import cipd
@@ -142,7 +143,10 @@ class Repository(object):
     # Lock around accesses to the shared self._root directory, which is a
     # central cache for source packages which may be used between different
     # wheel builds.
-    with self.lock.get(src.tag):
+    l = self.lock.get(src.tag)
+    util.LOGGER.debug('trying to acquire lock %r for %s' % (l, src.tag))
+    with l:
+      util.LOGGER.debug('acquired lock %r for %s' % (l, src.tag))
       package_dest = os.path.join(self._root, src.tag)
       if src.tag in self._deployed_packages:
         return package_dest
@@ -263,6 +267,7 @@ class Repository(object):
         fd = open(path, 'wb')
       with fd:  # Release the lock so that the download can spawn a process.
         filename = self._DOWNLOAD_MAP[src.download_type](fd, src.download_meta)
+      time.sleep(1)
       # Move the downloaded "file" into the package under its download name
       # and package it.
       os.rename(path, os.path.join(package_dir, filename))
