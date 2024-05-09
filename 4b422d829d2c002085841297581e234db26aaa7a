@@ -16,6 +16,24 @@
       "message": "Isn\u0027t this more like a recipe issue? \nIt could display stdout on the summary markdown when failure_summary isn\u0027t available.",
       "revId": "4b422d829d2c002085841297581e234db26aaa7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07121798_e68aa4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-09T01:19:37Z",
+      "side": 1,
+      "message": "hmm, but stdout may contain non-error info?",
+      "parentUuid": "f8f19654_5b27e553",
+      "revId": "4b422d829d2c002085841297581e234db26aaa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
