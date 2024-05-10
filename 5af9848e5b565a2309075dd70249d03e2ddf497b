@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6411d5c3_941848fd",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-10T23:33:15Z",
+      "side": 1,
+      "message": "update?",
+      "fixSuggestions": [
+        {
+          "fixId": "e4e3ee91_75bf6de4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 650,
+                "startChar": 0,
+                "endLine": 651,
+                "endChar": 0
+              },
+              "replacement": "// populateExecutionMetadata populates execution metadata per test run.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5af9848e5b565a2309075dd70249d03e2ddf497b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
