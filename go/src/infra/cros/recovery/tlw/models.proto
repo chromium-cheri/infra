@@ -637,6 +637,9 @@ message Cellular {
 
   // Information on all carrier dependencies that can be satisfied by this DUT.
   repeated string supported_carriers = 6;
+
+  // State of the starfish connected to the device.
+  HardwareState starfish_state = 7;
 }
 
 // Battery holds info about battery of the DUT.
