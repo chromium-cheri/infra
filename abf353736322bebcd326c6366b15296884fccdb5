@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0ca16c_a8266cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-10T23:56:05Z",
+      "side": 1,
+      "message": "Put it on hold since I have a question in another CL that if we can leverage https://dev.mysql.com/doc/refman/8.0/en/timestamp-initialization.html to handle created_time and last_update_time we have in here.",
+      "revId": "abf353736322bebcd326c6366b15296884fccdb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
