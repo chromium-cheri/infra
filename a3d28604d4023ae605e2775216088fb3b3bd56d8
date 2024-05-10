@@ -16,6 +16,24 @@
       "message": "is it problematic with siso native too?",
       "revId": "a3d28604d4023ae605e2775216088fb3b3bd56d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0200f62f_6cec3580",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-10T08:25:35Z",
+      "side": 1,
+      "message": "Although Siso native wasn\u0027t slow, I didn\u0027t see any improvement after 800 or so.",
+      "parentUuid": "d15b0ab2_ec39b3f6",
+      "revId": "a3d28604d4023ae605e2775216088fb3b3bd56d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
