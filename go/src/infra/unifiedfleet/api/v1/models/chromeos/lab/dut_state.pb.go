@@ -414,7 +414,7 @@ func (DutState_RepairRequest) EnumDescriptor() ([]byte, []int) {
 }
 
 // This proto defines status labels in lab config of a DUT.
-// Next Tag: 28
+// Next Tag: 29
 type DutState struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -444,10 +444,11 @@ type DutState struct {
 	ServoUsbState HardwareState `protobuf:"varint,9,opt,name=servo_usb_state,json=servoUsbState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"servo_usb_state,omitempty"`
 	BatteryState  HardwareState `protobuf:"varint,13,opt,name=battery_state,json=batteryState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"battery_state,omitempty"`
 	// wifi_state represent state for DUT's internal wifi component.
-	WifiState          HardwareState   `protobuf:"varint,14,opt,name=wifi_state,json=wifiState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"wifi_state,omitempty"`
-	BluetoothState     HardwareState   `protobuf:"varint,15,opt,name=bluetooth_state,json=bluetoothState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"bluetooth_state,omitempty"`
-	CellularModemState HardwareState   `protobuf:"varint,17,opt,name=cellular_modem_state,json=cellularModemState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"cellular_modem_state,omitempty"`
-	RpmState           PeripheralState `protobuf:"varint,12,opt,name=rpm_state,json=rpmState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.PeripheralState" json:"rpm_state,omitempty"`
+	WifiState             HardwareState   `protobuf:"varint,14,opt,name=wifi_state,json=wifiState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"wifi_state,omitempty"`
+	BluetoothState        HardwareState   `protobuf:"varint,15,opt,name=bluetooth_state,json=bluetoothState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"bluetooth_state,omitempty"`
+	CellularModemState    HardwareState   `protobuf:"varint,17,opt,name=cellular_modem_state,json=cellularModemState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"cellular_modem_state,omitempty"`
+	CellularStarfishState HardwareState   `protobuf:"varint,28,opt,name=cellular_starfish_state,json=cellularStarfishState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.HardwareState" json:"cellular_starfish_state,omitempty"`
+	RpmState              PeripheralState `protobuf:"varint,12,opt,name=rpm_state,json=rpmState,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.PeripheralState" json:"rpm_state,omitempty"`
 	// Record the last update timestamp of this MachineLSE (In UTC timezone)
 	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
 	// Record the hostname at that time for further analysis.
@@ -620,6 +621,13 @@ func (x *DutState) GetCellularModemState() HardwareState {
 	return HardwareState_HARDWARE_UNKNOWN
 }
 
+func (x *DutState) GetCellularStarfishState() HardwareState {
+	if x != nil {
+		return x.CellularStarfishState
+	}
+	return HardwareState_HARDWARE_UNKNOWN
+}
+
 func (x *DutState) GetRpmState() PeripheralState {
 	if x != nil {
 		return x.RpmState
@@ -773,7 +781,7 @@ var file_infra_unifiedfleet_api_v1_models_chromeos_lab_dut_state_proto_rawDesc =
 	0x70, 0x69, 0x2f, 0x76, 0x31, 0x2f, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2f, 0x63, 0x68, 0x72,
 	0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x2f, 0x6c, 0x61, 0x62, 0x2f, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65,
 	0x6f, 0x73, 0x5f, 0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x69, 0x64, 0x2e, 0x70, 0x72, 0x6f,
-	0x74, 0x6f, 0x22, 0xe5, 0x13, 0x0a, 0x08, 0x44, 0x75, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12,
+	0x74, 0x6f, 0x22, 0xd5, 0x14, 0x0a, 0x08, 0x44, 0x75, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12,
 	0x49, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x39, 0x2e, 0x75, 0x6e,
 	0x69, 0x66, 0x69, 0x65, 0x64, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x76,
 	0x31, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f,
@@ -874,6 +882,13 @@ var file_infra_unifiedfleet_api_v1_models_chromeos_lab_dut_state_proto_rawDesc =
 	0x65, 0x6c, 0x73, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x2e, 0x6c, 0x61, 0x62,
 	0x2e, 0x48, 0x61, 0x72, 0x64, 0x77, 0x61, 0x72, 0x65, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x12,
 	0x63, 0x65, 0x6c, 0x6c, 0x75, 0x6c, 0x61, 0x72, 0x4d, 0x6f, 0x64, 0x65, 0x6d, 0x53, 0x74, 0x61,
+	0x74, 0x65, 0x12, 0x6e, 0x0a, 0x17, 0x63, 0x65, 0x6c, 0x6c, 0x75, 0x6c, 0x61, 0x72, 0x5f, 0x73,
+	0x74, 0x61, 0x72, 0x66, 0x69, 0x73, 0x68, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x65, 0x18, 0x1c, 0x20,
+	0x01, 0x28, 0x0e, 0x32, 0x36, 0x2e, 0x75, 0x6e, 0x69, 0x66, 0x69, 0x65, 0x64, 0x66, 0x6c, 0x65,
+	0x65, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73,
+	0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x2e, 0x6c, 0x61, 0x62, 0x2e, 0x48, 0x61,
+	0x72, 0x64, 0x77, 0x61, 0x72, 0x65, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x15, 0x63, 0x65, 0x6c,
+	0x6c, 0x75, 0x6c, 0x61, 0x72, 0x53, 0x74, 0x61, 0x72, 0x66, 0x69, 0x73, 0x68, 0x53, 0x74, 0x61,
 	0x74, 0x65, 0x12, 0x55, 0x0a, 0x09, 0x72, 0x70, 0x6d, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x65, 0x18,
 	0x0c, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x38, 0x2e, 0x75, 0x6e, 0x69, 0x66, 0x69, 0x65, 0x64, 0x66,
 	0x6c, 0x65, 0x65, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x6d, 0x6f, 0x64, 0x65,
@@ -1034,16 +1049,17 @@ var file_infra_unifiedfleet_api_v1_models_chromeos_lab_dut_state_proto_depIdxs =
 	1,  // 13: unifiedfleet.api.v1.models.chromeos.lab.DutState.wifi_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.HardwareState
 	1,  // 14: unifiedfleet.api.v1.models.chromeos.lab.DutState.bluetooth_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.HardwareState
 	1,  // 15: unifiedfleet.api.v1.models.chromeos.lab.DutState.cellular_modem_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.HardwareState
-	0,  // 16: unifiedfleet.api.v1.models.chromeos.lab.DutState.rpm_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
-	8,  // 17: unifiedfleet.api.v1.models.chromeos.lab.DutState.update_time:type_name -> google.protobuf.Timestamp
-	4,  // 18: unifiedfleet.api.v1.models.chromeos.lab.DutState.repair_requests:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState.RepairRequest
-	6,  // 19: unifiedfleet.api.v1.models.chromeos.lab.DutState.version_info:type_name -> unifiedfleet.api.v1.models.chromeos.lab.VersionInfo
-	0,  // 20: unifiedfleet.api.v1.models.chromeos.lab.DutState.dolos_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	1,  // 16: unifiedfleet.api.v1.models.chromeos.lab.DutState.cellular_starfish_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.HardwareState
+	0,  // 17: unifiedfleet.api.v1.models.chromeos.lab.DutState.rpm_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
+	8,  // 18: unifiedfleet.api.v1.models.chromeos.lab.DutState.update_time:type_name -> google.protobuf.Timestamp
+	4,  // 19: unifiedfleet.api.v1.models.chromeos.lab.DutState.repair_requests:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState.RepairRequest
+	6,  // 20: unifiedfleet.api.v1.models.chromeos.lab.DutState.version_info:type_name -> unifiedfleet.api.v1.models.chromeos.lab.VersionInfo
+	0,  // 21: unifiedfleet.api.v1.models.chromeos.lab.DutState.dolos_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_infra_unifiedfleet_api_v1_models_chromeos_lab_dut_state_proto_init() }
