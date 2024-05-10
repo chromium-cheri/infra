@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77aa09f_fc5944e7",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-10T23:13:52Z",
+      "side": 1,
+      "message": "Not fully understand the change here, are we no longer need to specific positional variables like `$2`?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 57
+      },
+      "revId": "0363bbf3fdea7f634af271fdaee9d9f4fc609ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
