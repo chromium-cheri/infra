@@ -258,6 +258,7 @@ var devUFSState = chromeosLab.DutState{
 	WifiState:                chromeosLab.HardwareState_HARDWARE_ACCEPTABLE,
 	BluetoothState:           chromeosLab.HardwareState_HARDWARE_NORMAL,
 	CellularModemState:       chromeosLab.HardwareState_HARDWARE_NORMAL,
+	CellularStarfishState:    chromeosLab.HardwareState_HARDWARE_NORMAL,
 	RpmState:                 chromeosLab.PeripheralState_WORKING,
 	WifiPeripheralState:      chromeosLab.PeripheralState_WORKING,
 	PeripheralBtpeerState:    chromeosLab.PeripheralState_WORKING,
@@ -614,6 +615,7 @@ common {
 			wifi_state: HARDWARE_ACCEPTABLE,
 			bluetooth_state: HARDWARE_NORMAL,
 			cellular_modem_state: HARDWARE_NORMAL
+			cellular_starfish_state: HARDWARE_NORMAL
 			wificell: true
 			router_802_11ax: true
 			working_bluetooth_btpeer: 3
@@ -719,6 +721,7 @@ common {
 			wifi_state: HARDWARE_ACCEPTABLE
 			bluetooth_state: HARDWARE_NORMAL
 			cellular_modem_state: HARDWARE_NORMAL
+			cellular_starfish_state: HARDWARE_NORMAL
 			rpm_state: WORKING
 			peripheral_btpeer_state: WORKING
 			peripheral_wifi_state: WORKING
