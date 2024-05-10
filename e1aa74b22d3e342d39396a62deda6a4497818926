@@ -16,6 +16,23 @@
       "message": "I was hoping this would just work automatically - I am probably not the best person to resolve the conflicts, but this CL is no longer needed.",
       "revId": "e1aa74b22d3e342d39396a62deda6a4497818926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be21f604_a6506543",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_deploy.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-10T00:13:37Z",
+      "side": 1,
+      "message": "please rebase as we switched to yaml for readability",
+      "revId": "e1aa74b22d3e342d39396a62deda6a4497818926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
