@@ -80335,7 +80335,7 @@ plans:
                   exec_name: cros_restore_serial_number
                   docs:
                     - Restore serial number from inventory to the host
-        - name: Collect firmware target (ALWAYS_RUN)
+        - name: Collect firmware target (Allow to fail) (ALWAYS_RUN)
           exec_name: cros_collect_firmware_target
           exec_args:
             - force_override:false
