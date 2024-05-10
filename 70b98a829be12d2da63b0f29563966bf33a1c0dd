@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ea1600_a1e889f3",
+        "filename": "go/src/infra/cros/stableversion/stable_version_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-10T17:43:17Z",
+      "side": 1,
+      "message": "hm... this should still be should.Equal - I\u0027m guessing the rewriter did a bad thing :/",
+      "range": {
+        "startLine": 314,
+        "startChar": 37,
+        "endLine": 314,
+        "endChar": 45
+      },
+      "revId": "70b98a829be12d2da63b0f29563966bf33a1c0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
