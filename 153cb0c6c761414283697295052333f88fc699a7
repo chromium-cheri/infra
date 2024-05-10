@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4984870e_e906ed24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2024-05-10T18:17:59Z",
+      "side": 1,
+      "message": "I\u0027ve removed all the bespoke parsing logic and now the existing set of tests covers the case you\u0027re asking about",
+      "parentUuid": "25db6ce2_bf2d66e9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "153cb0c6c761414283697295052333f88fc699a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "583f3651_f6353631",
