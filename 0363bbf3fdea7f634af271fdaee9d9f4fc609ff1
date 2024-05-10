@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b80657d_49d3d4b3",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-10T23:52:50Z",
+      "side": 1,
+      "message": "Do we need to handle it ourselves, can we let sql do that at insert and update, the same probably apply to last_updated_time. E.g. https://dev.mysql.com/doc/refman/8.0/en/timestamp-initialization.html\n```\ncreated_time datetime DEFAULT CURRENT_TIMESTAMP\nlast_updated_time datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n```",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c608b15e_bb48cc7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/model/device.go",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0363bbf3fdea7f634af271fdaee9d9f4fc609ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b77aa09f_fc5944e7",
         "filename": "go/src/infra/device_manager/internal/model/device.go",
         "patchSetId": 1
