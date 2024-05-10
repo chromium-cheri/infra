@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db58539_2fc22a44",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/rack_lse_prototype_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-10T17:39:39Z",
+      "side": 1,
+      "message": "as discussed IRL: these tests don\u0027t work with Parallel because the setup code is not inside the suite, meaning that all the state is shared between tests (:()\n\nw/ assert you can also drop ALL of the ftt usage here - the outer one isn\u0027t doing anything, and the inner ones can just change to `t.Run(name, func(t *testing.T) {...})`",
+      "revId": "45672599ae0d71a7cbe33c89be88d83fb58f6bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
