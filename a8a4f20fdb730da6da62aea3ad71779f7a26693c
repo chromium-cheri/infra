@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d8a0e0_58f5b1d7",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-10T17:40:55Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/karte/internal/frontend` to fix this.\n\nPlease fix.",
+      "parentUuid": "993b8ec2_7fe85687",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "a8a4f20fdb730da6da62aea3ad71779f7a26693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ca8c2d_dda59ba8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-10T17:40:55Z",
+      "side": 1,
+      "message": "there is a prefix string comparison in should now btw",
+      "revId": "a8a4f20fdb730da6da62aea3ad71779f7a26693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
