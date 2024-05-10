@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039cefa0_2087d69a",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-10T08:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecce5c9b_bae349b9",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "8b93ecbeb863e72c7dcbc131b9fc67bce21d6dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ced9d0_a55d2f94",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-10T08:19:39Z",
       "side": 1,
       "message": "It would be helpful to have a comment.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 0
+      },
+      "revId": "8b93ecbeb863e72c7dcbc131b9fc67bce21d6dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fc7027_92b7d00d",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-10T08:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ced9d0_a55d2f94",
       "range": {
         "startLine": 211,
         "startChar": 0,
