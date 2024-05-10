@@ -27,6 +27,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ccc33b6c_8d4679d5",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-10T17:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d8a0e0_58f5b1d7",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "a8a4f20fdb730da6da62aea3ad71779f7a26693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b5ca8c2d_dda59ba8",
         "filename": "go/src/infra/cros/karte/internal/frontend/create_test.go",
         "patchSetId": 1
