@@ -64,7 +64,18 @@ func depsFastStep(ctx context.Context, b *Builder, step *Step) (*Step, error) {
 	err := b.scanDepsSema.Do(ctx, func(ctx context.Context) error {
 		depsIns, err := step.def.DepInputs(ctx)
 		if err != nil {
-			return fmt.Errorf("failed to get fast deps log (deps=%q): %w", step.cmd.Deps, err)
+			if b.depsCache == nil {
+				return fmt.Errorf("failed to get fast deps log (deps=%q): %w", step.cmd.Deps, err)
+			}
+			ins, err2 := b.depsCache.Get(ctx, depsCacheKey(step))
+			if err2 != nil {
+				return fmt.Errorf("failed to get fast deps log (deps=%q): %w, %v", step.cmd.Deps, err, err2)
+			}
+			depsIns = make([]string, 0, len(ins))
+			for _, in := range ins {
+				depsIns = append(depsIns, b.path.MaybeFromWD(ctx, in))
+			}
+			clog.Infof(ctx, "depscache get %d", len(depsIns))
 		}
 		newCmd, err = ds.DepsFastCmd(ctx, b, step.cmd)
 		if err != nil {
@@ -215,6 +226,12 @@ func depsAfterRun(ctx context.Context, b *Builder, step *Step) ([]string, error)
 	if err != nil {
 		return nil, err
 	}
+	if b.depsCache != nil {
+		err := b.depsCache.Put(ctx, depsCacheKey(step), deps)
+		if err != nil {
+			clog.Warningf(ctx, "failed to store deps cache: %v", err)
+		}
+	}
 	return deps, nil
 }
 
@@ -286,4 +303,8 @@ func checkDeps(ctx context.Context, b *Builder, step *Step, deps []string) error
 		// TODO: if dep is generated, check the dep is in ancestor inputs (direct or indirect inputs) to make sure no missing deps in build graph.
 	}
 	return nil
+}
+
+func depsCacheKey(step *Step) []byte {
+	return step.cmd.CmdHash
 }
