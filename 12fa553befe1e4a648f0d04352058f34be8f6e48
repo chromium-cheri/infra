@@ -22,6 +22,30 @@
       },
       "revId": "12fa553befe1e4a648f0d04352058f34be8f6e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f1e97c_76527c2a",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-10T23:44:48Z",
+      "side": 1,
+      "message": "Oh I see you handled it inside of `UpsertDevice`, so probably just collect time now in `UpsertDevice` instead of specify it here to avoid confusion?",
+      "parentUuid": "849d72dc_8f706812",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 29
+      },
+      "revId": "12fa553befe1e4a648f0d04352058f34be8f6e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
