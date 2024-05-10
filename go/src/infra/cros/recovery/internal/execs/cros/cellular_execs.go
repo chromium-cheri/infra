@@ -21,12 +21,14 @@ import (
 
 func init() {
 	execs.Register("carrier_not_in", carrierNotInExec)
+	execs.Register("carrier_is_in", carrierIsInExec)
 	execs.Register("cros_audit_cellular_modem", auditCellularModemExec)
 	execs.Register("cros_collect_supported_carriers", collectSupportedCarriersExec)
 	execs.Register("cros_update_cellular_modem_labels", updateCellularModemLabelsExec)
 	execs.Register("cros_update_cellular_sim_labels", updateCellularSIMLabelsExec)
 	execs.Register("cros_has_only_one_sim_profile", hasOnlyOneSIMProfileExec)
 	execs.Register("cros_audit_cellular_connection", auditCellularConnectionExec)
+	execs.Register("cros_audit_cellular_starfish", auditStarfishExec)
 	execs.Register("cros_has_mmcli", hasModemManagerCLIExec)
 	execs.Register("cros_has_modemmanager_job", hasModemManagerJobExec)
 	execs.Register("cros_modemmanager_running", modemManagerRunningExec)
@@ -117,6 +119,28 @@ func setCellularModemStateExec(ctx context.Context, info *execs.ExecInfo) error 
 
 	c.ModemState = tlw.HardwareState(s)
 	return nil
+}
+
+// carrierIsInExec validates that the DUT carier is in the provided list.
+func carrierIsInExec(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("carrier is in: cellular data is not present in dut info").Err()
+	}
+
+	if c.GetCarrier() == "" {
+		return errors.Reason("carrier is in: DUT carrier label is empty").Err()
+	}
+
+	argsMap := info.GetActionArgs(ctx)
+	carriers := argsMap.AsStringSlice(ctx, "carriers", []string{})
+	for _, carrier := range carriers {
+		if strings.EqualFold(carrier, c.GetCarrier()) {
+			return nil
+		}
+	}
+
+	return errors.Reason("carrier nis in: carrier %q is not the provided list", c.GetCarrier()).Err()
 }
 
 // carrierNotInExec validates that the DUT cellular network carrier is not in a provided list.
@@ -225,6 +249,42 @@ func auditCellularConnectionExec(ctx context.Context, info *execs.ExecInfo) erro
 	if err := cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err != nil {
 		return errors.Annotate(err, "audit cellular connection").Err()
 	}
+	return nil
+}
+
+// auditStarfishExec ensures that we are able to probe the SIMs in the starfish slots
+// and that every slot in the dut conifg can be found.
+func auditStarfishExec(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("audit starfish: cellular data is not present in dut info").Err()
+	}
+
+	runner := info.DefaultRunner()
+	slots, err := cellular.GetOccupiedStarfishSlots(ctx, runner)
+	if err != nil {
+		c.StarfishState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+		return errors.Reason("audit starfish: failed to get occupied starfish slots").Err()
+	}
+
+	occupiedSlots := make(map[int]bool)
+	for _, slot := range slots {
+		// Starfish slots are 0 indexed while SimInfo SlotIds are 1 indexed.
+		occupiedSlots[slot+1] = true
+	}
+
+	// Verify, that for each SIM info declared in the DUT config, we find a corresponding
+	// SIM in the starfish slot. We do not need to check the reverse condition since there
+	// may be additional SIMs in the starfish that are not included in the DUT config.
+	for _, s := range c.GetSimInfos() {
+		if len(s.GetProfileInfos()) > 0 && !occupiedSlots[int(s.GetSlotId())] {
+			c.StarfishState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+			return errors.Reason("audit starfish: unable to find SIM in starfish slot %d", s.GetSlotId()).Err()
+		}
+		occupiedSlots[int(s.GetSlotId())] = false
+	}
+
+	c.StarfishState = tlw.HardwareState_HARDWARE_NORMAL
 	return nil
 }
 
