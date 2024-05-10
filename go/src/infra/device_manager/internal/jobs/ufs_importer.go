@@ -202,6 +202,7 @@ func upsertDeviceData(ctx context.Context, wg *sync.WaitGroup, serviceClients fr
 	deviceModel := model.Device{
 		ID:              ufsUtil.RemovePrefix(name),
 		DeviceType:      "DEVICE_TYPE_PHYSICAL",
+		CreatedTime:     time.Now(),
 		LastUpdatedTime: time.Now(),
 		IsActive:        active,
 	}
