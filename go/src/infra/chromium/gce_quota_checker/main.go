@@ -22,6 +22,7 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/types/known/timestamppb"
+	//"google.golang.org/genproto/googleapis/type/dayofweek"
 
 	gceproviderpb "go.chromium.org/luci/gce/api/config/v1"
 )
@@ -49,18 +50,106 @@ Hints:
 NOTE: need to run 'gcloud auth application-default login' locally first.
 `
 
+type scheduledChanges struct {
+	// multiplier == how much quota is consumed by a single instance. eg:
+	// For per-instance quotas this will be "1".
+	// For CPU quotas, this will be the number of CPUs in the prefix's
+	//  machine-type.
+	multiplier int64
+	changes    []*gceproviderpb.Schedule
+	prefix     string
+}
+
 type quotaVals struct {
 	max  int64
 	used int64
 	desc string
+	// New stuff
+	constantUse      int64
+	prefixToSchedule map[string]*scheduledChanges
+	cachedMax        int64
+}
+
+func newQuotaVals(max int64, desc string) *quotaVals {
+	return &quotaVals{
+		max:              max,
+		desc:             desc,
+		prefixToSchedule: make(map[string]*scheduledChanges),
+	}
 }
 
 func (q quotaVals) GetUsagePercent() float64 {
+	q.FindMax()
 	return 100 * float64(q.used) / float64(q.max)
 }
 
 func (q quotaVals) GetDescPretty() string {
 	return fmt.Sprintf("%s at %.2f%% (%d of %d)", q.desc, q.GetUsagePercent(), q.used, q.max)
+}
+
+func (q quotaVals) AddSchedule(prefix string, multiplier int64, changes []*gceproviderpb.Schedule) {
+	if len(changes) == 0 {
+		return
+	}
+	q.prefixToSchedule[prefix] = &scheduledChanges{
+		multiplier: multiplier,
+		changes:    changes,
+		prefix:     prefix,
+	}
+}
+
+func toTime(s *gceproviderpb.Schedule) time.Time {
+	timeParts := strings.SplitN(s.Start.Time, ":", 2)
+	hr, _ := strconv.Atoi(timeParts[0])
+	min, _ := strconv.Atoi(timeParts[1])
+	loc, _ := time.LoadLocation(s.Start.GetLocation())
+	// Bit of a hack, but re-use the Weekday's enum val as the day of the month.
+	return time.Date(2000, 1, int(s.Start.Day.Number()), hr, min, 0, 0, loc)
+
+}
+func compareTimes(a *gceproviderpb.Schedule, b *gceproviderpb.Schedule) int {
+	// t<u == -1
+	// t=u == 0
+	// t>u == +1
+	return toTime(a).Compare(toTime(b))
+}
+
+func (q quotaVals) FindMax() int64 {
+	if q.cachedMax != 0 {
+		return q.cachedMax
+	}
+	if len(q.prefixToSchedule) == 0 {
+		return q.constantUse
+	}
+	// Step through the scheduled changes for this quota one change at a
+	// time, starting from the earliest change in the week. At each new
+	// change, push it onto the currentSchedules set and remove old elements
+	// as needed so that it represents the set of all scheduled changes
+	// for that moment in time. And at each step, record what the max
+	// deployment is.
+	currentSchedules := make(map[*gceproviderpb.Schedule]bool)
+	for true {
+		var earliestChange *gceproviderpb.Schedule
+		var earliestPrefix string
+		for prefix, sched := range q.prefixToSchedule {
+			if len(sched.changes) == 0 {
+				continue
+			}
+			if earliestChange == nil {
+				earliestChange = sched.changes[0]
+				earliestPrefix = prefix
+				continue
+			}
+			if compareTimes(earliestChange, sched.changes[0]) < 0 {
+				earliestChange = sched.changes[0]
+				earliestPrefix = prefix
+			}
+		}
+		log.Println("for quota ", q.desc, earliestPrefix, earliestChange)
+		currentSchedules[earliestChange] = true
+		break
+	}
+	return 1
 }
 
 type regionQuotas struct {
@@ -218,17 +307,17 @@ func getRegionQuotas(ctx context.Context, project string) (map[string]*regionQuo
 		for _, quota := range resp.Quotas {
 			switch *quota.Metric {
 			case "N2_CPUS":
-				quotas.n2CpusQuota = quotaVals{max: int64(*quota.Limit), desc: "N2 CPUs in " + region}
+				quotas.n2CpusQuota = *newQuotaVals(int64(*quota.Limit), "N2 CPUs in "+region)
 			case "CPUS":
-				quotas.cpusQuota = quotaVals{max: int64(*quota.Limit), desc: "CPUs in " + region}
+				quotas.cpusQuota = *newQuotaVals(int64(*quota.Limit), "CPUs in "+region)
 			case "IN_USE_ADDRESSES":
-				quotas.ipsQuota = quotaVals{max: int64(*quota.Limit), desc: "IPs in " + region}
+				quotas.ipsQuota = *newQuotaVals(int64(*quota.Limit), "IPs in "+region)
 			case "INSTANCES":
-				quotas.instancesQuota = quotaVals{max: int64(*quota.Limit), desc: "Instances in " + region}
+				quotas.instancesQuota = *newQuotaVals(int64(*quota.Limit), "Instances in "+region)
 			case "DISKS_TOTAL_GB":
-				quotas.hddQuota = quotaVals{max: int64(*quota.Limit), desc: "HDD in " + region}
+				quotas.hddQuota = *newQuotaVals(int64(*quota.Limit), "HDD in "+region)
 			case "SSD_TOTAL_GB":
-				quotas.remoteSSDQuota = quotaVals{max: int64(*quota.Limit), desc: "Remote SSDs in " + region}
+				quotas.remoteSSDQuota = *newQuotaVals(int64(*quota.Limit), "Remote SSDs in "+region)
 			}
 		}
 		quotasPerRegion[region] = &quotas
@@ -273,7 +362,7 @@ func getLocalSSDQuotas(ctx context.Context, project string, quotasPerRegion map[
 		// Points[0] should correspond to the most recent value for the
 		// quota, useful in case the quota limit gets bumped for the
 		// project.
-		regionQuota.localSSDPerFamilyQuota[machineFamily] = &quotaVals{max: timeSeriesResp.Points[0].Value.GetInt64Value(), desc: "Local SSDs for " + machineFamily + " in " + region}
+		regionQuota.localSSDPerFamilyQuota[machineFamily] = newQuotaVals(timeSeriesResp.Points[0].Value.GetInt64Value(), "Local SSDs for "+machineFamily+" in "+region)
 	}
 }
 
@@ -321,7 +410,7 @@ func getNetworkQuotas(ctx context.Context, project string) map[string]*quotaVals
 				break
 			}
 		}
-		quotasPerNetwork[networkName] = &quotaVals{max: timeSeriesResp.Points[0].Value.GetInt64Value(), desc: "Instances in network " + networkName}
+		quotasPerNetwork[networkName] = newQuotaVals(timeSeriesResp.Points[0].Value.GetInt64Value(), "Instances in network "+networkName)
 	}
 	return quotasPerNetwork
 }
@@ -342,6 +431,24 @@ func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quot
 		}
 		region := zoneToRegion(config.Attributes.Zone, regionNames)
 
+		// TESTING
+		if len(config.Amount.Change) > 0 {
+			var prevStart *time.Time
+			for _, s := range config.Amount.Change {
+				now := time.Time{}
+				timeParts := strings.SplitN(s.Start.Time, ":", 2)
+				hr, _ := strconv.Atoi(timeParts[0])
+				min, _ := strconv.Atoi(timeParts[1])
+				loc, _ := time.LoadLocation(s.Start.GetLocation())
+				// Bit of a hack, but re-use the Weekday's enum val as the day of the month.
+				start := time.Date(now.Year(), now.Month(), int(s.Start.Day.Number()), hr, min, 0, 0, loc)
+				if prevStart != nil && prevStart.Compare(start) > 0 {
+					log.Fatalln("Schedule of changes for the following prefix is out of order: ", config.Prefix)
+				}
+				prevStart = &start
+			}
+		}
+
 		// Get max num instances
 		maxInstances := config.Amount.Max
 		for _, scheduledChange := range config.Amount.Change {
@@ -350,6 +457,7 @@ func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quot
 			}
 		}
 		quotasPerRegion[region].instancesQuota.used += int64(maxInstances)
+		quotasPerRegion[region].instancesQuota.AddSchedule(config.Prefix, 1, config.Amount.Change)
 
 		// Get network
 		if len(config.Attributes.NetworkInterface) != 1 || config.Attributes.NetworkInterface[0].Network == "" {
@@ -358,12 +466,14 @@ func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quot
 		network := config.Attributes.NetworkInterface[0].Network
 		network, _ = strings.CutPrefix(network, "global/networks/")
 		quotasPerNetwork[network].used += int64(maxInstances)
+		quotasPerNetwork[network].AddSchedule(config.Prefix, 1, config.Amount.Change)
 
 		// Get IP address
 		if len(config.Attributes.NetworkInterface[0].AccessConfig) > 1 {
 			log.Fatalln("Unknown access config on ", config.Prefix)
 		} else if len(config.Attributes.NetworkInterface[0].AccessConfig) == 1 {
 			quotasPerRegion[region].ipsQuota.used += int64(maxInstances)
+			quotasPerRegion[region].ipsQuota.AddSchedule(config.Prefix, 1, config.Amount.Change)
 		}
 
 		// Get core count
@@ -373,8 +483,10 @@ func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quot
 		maxCores := int64(maxInstances) * cores
 		if family == "n2" {
 			quotasPerRegion[region].n2CpusQuota.used += maxCores
+			quotasPerRegion[region].n2CpusQuota.AddSchedule(config.Prefix, cores, config.Amount.Change)
 		} else {
 			quotasPerRegion[region].cpusQuota.used += maxCores
+			quotasPerRegion[region].cpusQuota.AddSchedule(config.Prefix, cores, config.Amount.Change)
 		}
 
 		// Get disk info
@@ -386,13 +498,16 @@ func parseCfgFiles(project string, cfgPaths []string, regionNames []string, quot
 			totalLocalSSD += localSSD
 		}
 		quotasPerRegion[region].hddQuota.used += int64(maxInstances) * totalHDD
+		quotasPerRegion[region].hddQuota.AddSchedule(config.Prefix, totalHDD, config.Amount.Change)
 		quotasPerRegion[region].remoteSSDQuota.used += int64(maxInstances) * totalRemoteSSD
+		quotasPerRegion[region].remoteSSDQuota.AddSchedule(config.Prefix, totalRemoteSSD, config.Amount.Change)
 		// Not all regions/machine types have local SSD quota. So
 		// quotasPerRegion[region].localSSDPerFamilyQuota[family] might
 		// not have an entry initialized if there's no deployment of
 		// local SSDs for that region + family combo.
 		if totalLocalSSD > 0 {
 			quotasPerRegion[region].localSSDPerFamilyQuota[family].used += int64(maxInstances) * totalLocalSSD
+			quotasPerRegion[region].localSSDPerFamilyQuota[family].AddSchedule(config.Prefix, totalLocalSSD, config.Amount.Change)
 		}
 	}
 }
