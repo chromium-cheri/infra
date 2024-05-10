@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25db6ce2_bf2d66e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-05-10T17:00:30Z",
+      "side": 1,
+      "message": "Can we add a test that would cause this parsing failure? Seems like an edge case that could be reintroduced.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "153cb0c6c761414283697295052333f88fc699a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583f3651_f6353631",
+        "filename": "go/src/infra/cros/lib/buildbucket/properties.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-05-10T17:00:30Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "153cb0c6c761414283697295052333f88fc699a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
