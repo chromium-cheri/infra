@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c37f9c_cf291f68",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-11T22:41:41Z",
+      "side": 1,
+      "message": "is starfish can be present not for cellular? if not, then simplify to `starfish_state` to avoid confusion.\n\nMy first thought: we have some special driver in the DUT and we check it agains cellular abilities only.",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a78975d6_de885d50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  HardwareState starfish_state \u003d 28;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c0c12bbc857287940de2813b65e7a779bbf4d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
