@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b938f1_87722b8b",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-11T22:44:01Z",
+      "side": 1,
+      "message": "is starfish can be present not for cellular? if not, then simplify to starfish_state to avoid confusion.",
+      "revId": "d417b097421c2b3d05218cb287220e4af3949781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b9ae1b_41d2dac9",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-11T22:44:01Z",
+      "side": 1,
+      "message": "nits: try use another states for flexibility of states.",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "d417b097421c2b3d05218cb287220e4af3949781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
