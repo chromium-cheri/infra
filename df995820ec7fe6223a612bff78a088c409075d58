@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee6497e_84aa997d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-12T22:50:41Z",
+      "side": 1,
+      "message": "Note also that 256 character limit applies to tag values, so if you have too many keys+values ResultDB will reject the result.",
+      "revId": "df995820ec7fe6223a612bff78a088c409075d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a49c05_b3294be9",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-12T22:50:41Z",
+      "side": 1,
+      "message": "Are you sure you want this? A concatenation of keys and values is feeling not very tag like.\n\nMore elegant might be if TestHaus moves towards interpreting the properties JSON directly -- any plans for that?",
+      "range": {
+        "startLine": 418,
+        "startChar": 6,
+        "endLine": 418,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a3a7c51_788f5c1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 418,
+                "startChar": 0,
+                "endLine": 419,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"test_args\", \"bug_id:12345 qual_run_id:1712172839652\"),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "df995820ec7fe6223a612bff78a088c409075d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
