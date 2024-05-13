@@ -356,6 +356,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88baec5f_3b356e38",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T20:31:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb2e15aa_ae09fdc5",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af7b1455_196d450a",
@@ -476,6 +500,30 @@
       "side": 1,
       "message": "The issue here isn\u0027t just that we need to wait 5 seconds before reading. It\u0027s that the device doesn\u0027t put out an EOF signal to its stdout since the device is always open for reading/writing. this causes the `cat` command will get stuck waiting for the device to close but it never does. \n\nWhat we\u0027re really doing is reading all lines output for the next 5 seconds and then force terminating the read command.\n\nI tried some other methods to read line by line e.g. `head` and `read` but they behave poorly with the device output and end up truncating and missing data.",
       "parentUuid": "2d03caea_fcdda337",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d707b75_c5d75069",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T20:31:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0821523c_f12e7d53",
       "range": {
         "startLine": 120,
         "startChar": 25,
@@ -712,6 +760,30 @@
       "side": 1,
       "message": "Not sure if we need that distinction here, we only run the exec on devices that are explicitly noted as starfish devices so if it can\u0027t be detected then we do need the lab team to TAL at it.\n\nWe may want to add additional sub-states though later for if it\u0027s detected but we can\u0027t find the right SIMs or something.",
       "parentUuid": "5dbcb3bd_dcd4562e",
+      "range": {
+        "startLine": 266,
+        "startChar": 24,
+        "endLine": 266,
+        "endChar": 63
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c6f3a3_5906a227",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T20:31:14Z",
+      "side": 1,
+      "message": "it is possible we want set state not_detected/not_applicable when DUT does not have cellular then?",
+      "parentUuid": "54c52ac2_69acb1ef",
       "range": {
         "startLine": 266,
         "startChar": 24,
