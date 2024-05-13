@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a315bbde_36f6b497",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-13T00:06:47Z",
+      "side": 1,
+      "message": "Good catch. Truncated the value string before returning the value.",
+      "parentUuid": "8ee6497e_84aa997d",
+      "revId": "df995820ec7fe6223a612bff78a088c409075d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95a49c05_b3294be9",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "df995820ec7fe6223a612bff78a088c409075d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628e0638_68b0c906",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-13T00:06:47Z",
+      "side": 1,
+      "message": "This is intended and the `test_args` tag here is for the legacy TRv1 only. We do store test args in the properties JSON in TRv2: https://crrev.com/c/5528686. We need to maintain both before the legacy TRv1 is deprecated by TSE team.\n\nIn addition, a concatenation of keys and values is the actual format for the `testArgs` field in test plans used by Satlab. Example: https://screenshot.googleplex.com/8BPsv5dZmWb99fR.png",
+      "parentUuid": "95a49c05_b3294be9",
+      "range": {
+        "startLine": 418,
+        "startChar": 6,
+        "endLine": 418,
+        "endChar": 79
+      },
       "revId": "df995820ec7fe6223a612bff78a088c409075d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
