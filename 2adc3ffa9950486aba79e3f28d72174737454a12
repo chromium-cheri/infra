@@ -34,6 +34,24 @@
       ],
       "revId": "2adc3ffa9950486aba79e3f28d72174737454a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5bb242_860b34da",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-13T23:36:12Z",
+      "side": 1,
+      "message": "This is a little bit hacky but I planned on running this query to make the `created_time` slightly different:\n\n```\nWITH calc_time AS (\n  SELECT\n    id,\n    created_time,\n    created_time + (row_number() OVER() * interval \u00271  ms\u0027) AS new_time\n  FROM \"Devices\"\n)\nUPDATE \"Devices\" d\nSET created_time \u003d calc_time.new_time\nFROM calc_time\nWHERE d.id \u003d calc_time.id;\n```",
+      "parentUuid": "da7ad1a2_fe3bf816",
+      "revId": "2adc3ffa9950486aba79e3f28d72174737454a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
