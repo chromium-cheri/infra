@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053acaf0_6267229b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T21:45:31Z",
+      "side": 1,
+      "message": "Added NOT_APPLICABLE also.",
+      "parentUuid": "e4c70244_9f6e1011",
+      "revId": "b667e1f492c71f2a071c6d325847e71983401659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ff95ab_6f76caa1",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-05-13T20:25:22Z",
       "side": 1,
       "message": "probably just `StarfishState` for simplicity",
+      "range": {
+        "startLine": 645,
+        "startChar": 7,
+        "endLine": 645,
+        "endChar": 30
+      },
+      "revId": "b667e1f492c71f2a071c6d325847e71983401659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ec5e20_996bce92",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T21:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ff95ab_6f76caa1",
       "range": {
         "startLine": 645,
         "startChar": 7,
