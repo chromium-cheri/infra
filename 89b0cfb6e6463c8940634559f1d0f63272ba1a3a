@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33507269_d8c74c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T22:32:01Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "89b0cfb6e6463c8940634559f1d0f63272ba1a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac59aeb9_37dda585",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T22:32:01Z",
+      "side": 1,
+      "message": "please keep value from 0 and up. as that is a new enum for proto.",
+      "range": {
+        "startLine": 646,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "395a01b5_5b2d9148",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/tlw/models.proto",
+              "range": {
+                "startLine": 648,
+                "startChar": 0,
+                "endLine": 649,
+                "endChar": 0
+              },
+              "replacement": "    STARFISH_STATE_WORKING \u003d 1;\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/tlw/models.proto",
+              "range": {
+                "startLine": 650,
+                "startChar": 0,
+                "endLine": 651,
+                "endChar": 0
+              },
+              "replacement": "    STARFISH_STATE_BROKEN \u003d 2;\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/tlw/models.proto",
+              "range": {
+                "startLine": 652,
+                "startChar": 0,
+                "endLine": 653,
+                "endChar": 0
+              },
+              "replacement": "    STARFISH_STATE_NOT_APPLICABLE \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89b0cfb6e6463c8940634559f1d0f63272ba1a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
