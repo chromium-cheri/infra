@@ -41,7 +41,7 @@ const (
 
 	// Tools and commands used for flashing EC.
 	ecProgrammerToolName     = "flash_ec"
-	ecProgrammerCmdGlob      = "flash_ec --chip=%s --image=%s --port=%d --verify --verbose"
+	ecProgrammerCmdGlob      = "flash_ec --chip=%s --image=%s --port=%d --verify --verbose --nouse_i2c_pseudo"
 	ecProgrammerStm32CmdGlob = "flash_ec --chip=%s --image=%s --port=%d --bitbang_rate=57600 --verify --verbose"
 
 	// Tools and commands used for flashing AP.
@@ -62,10 +62,6 @@ func (p *v3Programmer) ProgramEC(ctx context.Context, fwBoard, imagePath string)
 // programEC programs EC firmware to devices by servo.
 // Extracted for test purpose to avoid file present check.
 func (p *v3Programmer) programEC(ctx context.Context, fwBoard, imagePath string) error {
-	servoType, err := p.servoType(ctx)
-	if err != nil {
-		return errors.Annotate(err, "program ec").Err()
-	}
 	ecChip, err := p.ecChip(ctx)
 	if err != nil {
 		return errors.Annotate(err, "program ec").Err()
@@ -73,11 +69,6 @@ func (p *v3Programmer) programEC(ctx context.Context, fwBoard, imagePath string)
 	var cmd string
 	if ecChip == "stm32" {
 		cmd = fmt.Sprintf(ecProgrammerStm32CmdGlob, ecChip, imagePath, p.servod.Port())
-	} else if strings.HasPrefix(ecChip, "it8") && !servoType.IsMicro() {
-		// TODO(b:270170790): Flashing blocked by b/268108518
-		log.Infof(ctx, "Flash for `ite` chips is blocked by b/268108518.")
-		log.Infof(ctx, "Hint: Try deploying with servo_micro!")
-		return nil
 	} else {
 		cmd = fmt.Sprintf(ecProgrammerCmdGlob, ecChip, imagePath, p.servod.Port())
 	}
