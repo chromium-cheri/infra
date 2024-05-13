@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4422de_8e508b7c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "Moved to a separate `cellular/starfish` directory",
+      "parentUuid": "689d6d7e_39c7e84a",
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c63699_72aeb401",
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cceeed57_ea450895",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "It\u0027s not possible to have more than one. There is a check in L30 and we raise an error if more than one is detected.",
+      "parentUuid": "99c63699_72aeb401",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 22
+      },
       "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9dee97_93c34de0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "We always have 7 slots but only expect 2-4 of them to actually have SIMs in them. Added a log message to print out occupied slots. Other than that there\u0027s no real benefit to knowing the unused slots unless we expect it to be occupied.",
+      "parentUuid": "fc869ff3_61b87505",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac419d52_81fc786d",
@@ -143,6 +209,24 @@
       "writtenOn": "2024-05-13T16:34:19Z",
       "side": 1,
       "message": "please add description of usage and example of data on which it will be used.",
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce32e7c_2788f0ef",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac419d52_81fc786d",
       "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -250,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb2e15aa_ae09fdc5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "I prefer to keep it separate as we will need to run different commands in the future to, for example, to detect the individual carriers on the SIMs.\n\nUpdated text to be more descriptive.",
+      "parentUuid": "9377be6a_25ee0e99",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af7b1455_196d450a",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
         "patchSetId": 5
@@ -285,6 +393,30 @@
           ]
         }
       ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35afe3f2_dc6d94bc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "IIUC this doesn\u0027t open a tty session with the device. It just configures the input/output settings the kernel uses to communicate with the device so there\u0027s nothing to close.",
+      "parentUuid": "af7b1455_196d450a",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 10
+      },
       "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -332,6 +464,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0821523c_f12e7d53",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "The issue here isn\u0027t just that we need to wait 5 seconds before reading. It\u0027s that the device doesn\u0027t put out an EOF signal to its stdout since the device is always open for reading/writing. this causes the `cat` command will get stuck waiting for the device to close but it never does. \n\nWhat we\u0027re really doing is reading all lines output for the next 5 seconds and then force terminating the read command.\n\nI tried some other methods to read line by line e.g. `head` and `read` but they behave poorly with the device output and end up truncating and missing data.",
+      "parentUuid": "2d03caea_fcdda337",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7368fe98_c0eb3989",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 5
@@ -343,6 +499,30 @@
       "writtenOn": "2024-05-13T16:34:19Z",
       "side": 1,
       "message": "nits: if possible also extract to separate file for readbiliyty.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d42990_7423a6a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7368fe98_c0eb3989",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -394,6 +574,24 @@
           ]
         }
       ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1cdf16_1f7cb203",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31afdf22_f9522a1d",
       "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -500,6 +698,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c52ac2_69acb1ef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "Not sure if we need that distinction here, we only run the exec on devices that are explicitly noted as starfish devices so if it can\u0027t be detected then we do need the lab team to TAL at it.\n\nWe may want to add additional sub-states though later for if it\u0027s detected but we can\u0027t find the right SIMs or something.",
+      "parentUuid": "5dbcb3bd_dcd4562e",
+      "range": {
+        "startLine": 266,
+        "startChar": 24,
+        "endLine": 266,
+        "endChar": 63
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c419ba4d_52e92940",
@@ -513,6 +735,30 @@
       "writtenOn": "2024-05-13T16:34:19Z",
       "side": 1,
       "message": "maybe just broken? how do we need knoa that device required replacement or it just broken? or there is no option to repair it? maybe just power-cycle can help)",
+      "range": {
+        "startLine": 281,
+        "startChar": 20,
+        "endLine": 281,
+        "endChar": 64
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcaa4b6_431b3637",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-13T20:19:52Z",
+      "side": 1,
+      "message": "Changed to `Cellular_PERIPHERAL_STARFISH_STATE_BROKEN`. The starfish is powered from the DUT power so we can reboot as a recovery action.",
+      "parentUuid": "c419ba4d_52e92940",
       "range": {
         "startLine": 281,
         "startChar": 20,
