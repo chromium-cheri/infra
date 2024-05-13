@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb122574_696b23f8",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T04:46:02Z",
+      "side": 0,
+      "message": "ignore \u003d\u003d sched.prepare\nisFinalTarget \u003d\u003d (next \u003d\u003d nil)\n\nBut there is no longer a check for `ignore \u0026\u0026 (next \u003d\u003d nil)`?\n\nIntended?",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "227dda9e3db6843fb550dd76fe67129f8b6c7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
