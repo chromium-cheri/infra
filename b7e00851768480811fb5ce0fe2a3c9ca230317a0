@@ -796,6 +796,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dacc2d9_ed9eafa2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T20:32:40Z",
+      "side": 1,
+      "message": "the goal do not end-up with whole lab with broken state as it will confuse the lab-ops. maybe focus only for special pools, but for some DUTs moved from one pool we need reset state to not-detected/not_applicable",
+      "parentUuid": "39c6f3a3_5906a227",
+      "range": {
+        "startLine": 266,
+        "startChar": 24,
+        "endLine": 266,
+        "endChar": 63
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c419ba4d_52e92940",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
         "patchSetId": 5
