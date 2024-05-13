@@ -16,6 +16,64 @@
       "message": "Moved from using hardware state to peripheral state, PTAL",
       "revId": "b667e1f492c71f2a071c6d325847e71983401659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c70244_9f6e1011",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T20:25:22Z",
+      "side": 1,
+      "message": "probably also `not_detected` or `NOT_APPLICABLE` for cases where no component on the DUT?",
+      "fixSuggestions": [
+        {
+          "fixId": "85718d3e_f2d5c62a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 487,
+                "endChar": 0
+              },
+              "replacement": "\tufslab.PeripheralState_NOT_DETECTED: tlw.Cellular_PERIPHERAL_STARFISH_STATE_NOT_DETECTED,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b667e1f492c71f2a071c6d325847e71983401659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ff95ab_6f76caa1",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T20:25:22Z",
+      "side": 1,
+      "message": "probably just `StarfishState` for simplicity",
+      "range": {
+        "startLine": 645,
+        "startChar": 7,
+        "endLine": 645,
+        "endChar": 30
+      },
+      "revId": "b667e1f492c71f2a071c6d325847e71983401659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
