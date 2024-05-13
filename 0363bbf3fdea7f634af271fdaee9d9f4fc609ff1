@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f42c98_31412f35",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-13T20:08:27Z",
+      "side": 1,
+      "message": "Done. I will update the `last_updated_time` in a different CL.",
+      "parentUuid": "3b80657d_49d3d4b3",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "0363bbf3fdea7f634af271fdaee9d9f4fc609ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b77aa09f_fc5944e7",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-05-10T23:13:52Z",
       "side": 1,
       "message": "Not fully understand the change here, are we no longer need to specific positional variables like `$2`?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 57
+      },
+      "revId": "0363bbf3fdea7f634af271fdaee9d9f4fc609ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294dfdbe_615fb0a3",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-13T20:08:27Z",
+      "side": 1,
+      "message": "`d.is_active` is the current value in the table. `EXCLUDED.is_active` is the new value from the updated Device. So COALESCE will take the first value that is not NULL in that order.",
+      "parentUuid": "b77aa09f_fc5944e7",
       "range": {
         "startLine": 268,
         "startChar": 0,
