@@ -1,0 +1,526 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "689d6d7e_39c7e84a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "let\u0027s keep outside of cellular package as that is separate device.",
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c63699_72aeb401",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "sound like `findDevPathToDevice` as we already in starfish package and we can fail to find it.\n\nIs it possible to have 2 starfish connected to the DUT? what will we do at this point?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ed6cf31_c6ecc54d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "// getDevPathToDevice gets the starfish device path.\nfunc getDevPathToDevice(ctx context.Context, runner components.Runner) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\tdevice, err :\u003d getDevPathToDevice(ctx, runner)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc869ff3_61b87505",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "if the slot is not used then it will not be reported here?",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29aadb74_6ab6f7af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "// GetStarfishSIMSlots returns a list of the SIM slots on the starfish.\nfunc GetStarfishSIMSlots(ctx context.Context, runner components.Runner) ([]int, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tslots, err :\u003d parseSIMSlots(out)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "// parseSIMSlots parses the output of the starfish \"sim status\" command.\nfunc parseSIMSlots(out string) ([]int, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac419d52_81fc786d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "please add description of usage and example of data on which it will be used.",
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9377be6a_25ee0e99",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "probably just `readSimmsStatus(ctx, runner, device)` and bake the cmd inside as without that it is confusing the reading.\n\nalso good to explain why we read thane we wait a few seconds before read it back.\n\nplease add example of output to description or merge with parseActiveSIMSlots to give final data as part of the function call. (it is still good to know the output from devices itself for readers.)",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "391762fc_a20370da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\tout, err :\u003d readStarfishStatus(ctx, runner, device)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "// readStarfishStatus reads the status of the starfish device.\nfunc readStarfishStatus(ctx context.Context, runner components.Runner, device string) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"read starfish status: failed to configure starfish tty\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\t// Send command to the device to read the status.\n\tsendCmd :\u003d fmt.Sprintf(\"echo -ne %q \u003e %q\", \"\\rsim status\\r\", device)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"read starfish status: failed to run starfish command\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\t// Read all lines from the device, use timeout and never fail as there will never be an EOF\n\t// returned by the device so we should technically always timeout.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"read starfish status: failed to get starfish output\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7b1455_196d450a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "q: do you need close stty by the end of the call?",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "56bb7875_745c2ef3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\tdefer func() {\n\t\tif _, err :\u003d runner(ctx, 5*time.Second, \"stty -F %q sane\", device); err !\u003d nil {\n\t\t\tfmt.Println(err)\n\t\t}\n\t}()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d03caea_fcdda337",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "please extract it as simple sleep of 5 seconds. to avoid complexity in the command.",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3541802_ffe81c92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\t// Read all lines from the device.\n\tout, err :\u003d runner(ctx, 5*time.Second, fmt.Sprintf(\"cat %q\", device))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7368fe98_c0eb3989",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "nits: if possible also extract to separate file for readbiliyty.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31afdf22_f9522a1d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "please extract to separate file as this became too big.",
+      "fixSuggestions": [
+        {
+          "fixId": "30be5b84_db931de8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\n\t// Starfish specific execs.\n\texecs.Register(\"cros_audit_cellular_starfish\", auditStarfishExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3decfb8e_c5e20315",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "note: in practice i usually add param like `reverse:true` (default: false) to apply revers condition to the exec. it reduce having 2 exec for in or out. I am ok with both options.",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c9d12b5_7b2aeb79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"carrier_in\", carrierInExec)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "// carrierInExec validates that the DUT carier is in the provided list.\nfunc carrierInExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbcb3bd_dcd4562e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "how to distinguish between not_detected and replacement?",
+      "range": {
+        "startLine": 266,
+        "startChar": 24,
+        "endLine": 266,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "feacecbc_c9bc700b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.StarfishState \u003d tlw.HardwareState_HARDWARE_NOT_DETECTED\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c419ba4d_52e92940",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:34:19Z",
+      "side": 1,
+      "message": "maybe just broken? how do we need knoa that device required replacement or it just broken? or there is no option to repair it? maybe just power-cycle can help)",
+      "range": {
+        "startLine": 281,
+        "startChar": 20,
+        "endLine": 281,
+        "endChar": 64
+      },
+      "revId": "b7e00851768480811fb5ce0fe2a3c9ca230317a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
