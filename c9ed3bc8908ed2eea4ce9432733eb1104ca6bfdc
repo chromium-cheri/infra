@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cde969e8_a96d95fd",
+        "filename": "go/src/infra/build/siso/subcmd/query/targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T08:03:20Z",
+      "side": 1,
+      "message": "Oh, it\u0027s not and. \n\nShould it return an error or a warning if both are set?",
+      "parentUuid": "58457e34_a1df45c3",
+      "range": {
+        "startLine": 23,
+        "startChar": 49,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "c9ed3bc8908ed2eea4ce9432733eb1104ca6bfdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46b18a7f_d38e8811",
         "filename": "go/src/infra/build/siso/subcmd/query/targets.go",
         "patchSetId": 2
