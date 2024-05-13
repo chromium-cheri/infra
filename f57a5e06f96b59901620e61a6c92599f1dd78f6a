@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a265b9d_25355109",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/writefile_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-13T04:45:15Z",
+      "side": 1,
+      "message": "maxrss of local command?",
+      "parentUuid": "6aca6d4e_82cdbdfb",
+      "range": {
+        "startLine": 28,
+        "startChar": 48,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a54f4a3_177e0b52",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "000c4a79_13ba9382",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/writefile_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-13T04:45:15Z",
+      "side": 1,
+      "message": "I think we don\u0027t need it for non-executable file.",
+      "parentUuid": "0a54f4a3_177e0b52",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
       "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
