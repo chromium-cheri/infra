@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d0a9bb_fed472b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-13T18:15:06Z",
+      "side": 1,
+      "message": "Hi Otabek and Curt,\n\nPlease take a look of this CL. This CL adds a gpu_id field in dut_state.proto\n\nBest,\nEugene",
+      "revId": "d4565445d71790e03d908e15078b825a281f7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
