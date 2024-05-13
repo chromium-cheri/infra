@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aca6d4e_82cdbdfb",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/writefile_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T04:39:14Z",
+      "side": 1,
+      "message": "Btw, have we observed any other issues without using localexec-server?",
+      "range": {
+        "startLine": 28,
+        "startChar": 48,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a54f4a3_177e0b52",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/writefile_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T04:39:14Z",
+      "side": 1,
+      "message": "Do we want to use this workaround when creating non executable files?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf88513d_aa7cb2a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/osfs/writefile_unix.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\t//\n\t// TODO: we may want to do the same for non-executable files.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
