@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6c19d2_94bf727c",
+        "filename": "go/src/infra/cros/lib/buildbucket/properties.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2024-05-13T15:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c64ee92_60f7d769",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "042adb6912ba3dc48241e3e5926345fbc74d8b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1885764f_eb69d0a5",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-05-13T15:05:53Z",
       "side": 1,
       "message": "We should use the `DiscardUnknown` option (https://pkg.go.dev/google.golang.org/protobuf/encoding/protojson#UnmarshalOptions) b/c the build might have a new / misspecified property. And maybe add a test case for unknown values?",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "042adb6912ba3dc48241e3e5926345fbc74d8b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f235cbae_f7c4ec30",
+        "filename": "go/src/infra/cros/lib/buildbucket/properties.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2024-05-13T15:29:35Z",
+      "side": 1,
+      "message": "I think it does this by default. added a test.",
+      "parentUuid": "1885764f_eb69d0a5",
       "range": {
         "startLine": 26,
         "startChar": 21,
