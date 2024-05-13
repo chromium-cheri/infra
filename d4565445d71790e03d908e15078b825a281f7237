@@ -16,6 +16,64 @@
       "message": "Hi Otabek and Curt,\n\nPlease take a look of this CL. This CL adds a gpu_id field in dut_state.proto\n\nBest,\nEugene",
       "revId": "d4565445d71790e03d908e15078b825a281f7237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5cd248_5e846026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T18:26:02Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "d4565445d71790e03d908e15078b825a281f7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70ecb75_be1c4c2f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T18:26:02Z",
+      "side": 1,
+      "message": "please add description to explain what it is and why it i string. Also how this data will be collected.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7782775d_92047011",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  // GPU device ID.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d4565445d71790e03d908e15078b825a281f7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
