@@ -52,6 +52,24 @@
       "parentUuid": "da7ad1a2_fe3bf816",
       "revId": "2adc3ffa9950486aba79e3f28d72174737454a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193ade1e_a912297a",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-13T23:52:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3d5bb242_860b34da",
+      "revId": "2adc3ffa9950486aba79e3f28d72174737454a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
