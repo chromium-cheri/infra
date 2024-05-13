@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4247a6e0_eb68b99c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-05-13T21:57:18Z",
+      "side": 1,
+      "message": "does model matter?\n\nEG a brya_redrix \u0026\u0026 pixel6 VS a brya_anahara \u0026\u0026 pixel6\n\nYour code looks like it could mix these up? for normal provision this doesn\u0027t matter; but for UDFs it could?",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "6e7bb5977282d4e56470815402e3d7c0e88533c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
