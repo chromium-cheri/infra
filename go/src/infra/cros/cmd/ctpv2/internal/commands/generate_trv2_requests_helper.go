@@ -147,23 +147,78 @@ func populateHelperNewProto(ctx context.Context, trHelper *TrV2ReqHelper) error 
 	if err != nil {
 		return err
 	}
-	target.provisionInfo, trHelper.lookupTable = getProvisionInfoFromSuiteInfo(target.board, target.variant, trHelper.suiteInfo)
-	trHelper.primaryTarget = target
-
-	trHelper.secondaryTargets = []*HwTarget{}
-	for _, secondary := range trHelper.schedUnit.GetCompanionTargets() {
-		target, err := populateHwTarget(ctx, secondary, trHelper.suiteInfo)
+	companionTargets := []*HwTarget{}
+	for _, companion := range trHelper.schedUnit.GetCompanionTargets() {
+		target, err := populateHwTarget(ctx, companion, trHelper.suiteInfo)
 		if err != nil {
 			return err
 		}
-		// Ignore lookup table, already set by primary.
-		target.provisionInfo, _ = getProvisionInfoFromSuiteInfo(target.board, target.variant, trHelper.suiteInfo)
-
-		trHelper.secondaryTargets = append(trHelper.secondaryTargets, target)
+		companionTargets = append(companionTargets, target)
 	}
-	trHelper.lookupTable = trHelper.schedUnit.GetDynamicUpdateLookupTable()
+
+	schedUnit := findSchedulingUnit(target, companionTargets, trHelper.suiteInfo)
+	trHelper.lookupTable = schedUnit.GetDynamicUpdateLookupTable()
+	target.provisionInfo = schedUnit.GetPrimaryTarget().GetSwarmingDef().GetProvisionInfo()
+	trHelper.primaryTarget = target
+	// Assign provision information to each companion
+	for _, companion := range companionTargets {
+		// O(n^2), but like, max(n) is around 3-4, so its all good.
+		for _, companionTarget := range schedUnit.GetCompanionTargets() {
+			board, variant := targetToBoardVariant(companionTarget)
+			if companion.board == board && companion.variant == variant {
+				companion.provisionInfo = companionTarget.GetSwarmingDef().GetProvisionInfo()
+				break
+			}
+		}
+	}
+	trHelper.secondaryTargets = companionTargets
 
 	return nil
+}
+
+func findSchedulingUnit(primary *HwTarget, companions []*HwTarget, suiteInfo *api.SuiteInfo) *api.SchedulingUnit {
+	for _, schedUnit := range suiteInfo.GetSuiteMetadata().GetSchedulingUnits() {
+		// check primary
+		board, variant := targetToBoardVariant(schedUnit.PrimaryTarget)
+		if primary.board != board || primary.variant != variant {
+			continue
+		}
+		// check secondary
+		companionAvailability := buildCompanionAvailabilityMap(companions)
+		isMatch := true
+		for _, secondary := range schedUnit.GetCompanionTargets() {
+			board, variant := targetToBoardVariant(secondary)
+			key := board + "-" + variant
+			if available, ok := companionAvailability[key]; !ok || available < 1 {
+				isMatch = false
+				break
+			}
+			companionAvailability[key] -= 1
+		}
+
+		if !isMatch {
+			continue
+		}
+
+		return schedUnit
+	}
+	return nil
+}
+
+func buildCompanionAvailabilityMap(companions []*HwTarget) map[string]int {
+	companionAvailability := map[string]int{}
+	for _, companion := range companions {
+		key := companion.board + "-" + companion.variant
+		if _, ok := companionAvailability[key]; !ok {
+			companionAvailability[key] = 0
+		}
+		companionAvailability[key] += 1
+	}
+	return companionAvailability
+}
+
+func targetToBoardVariant(target *api.Target) (string, string) {
+	return strings.ToLower(getBuildTargetFromSchedulingTarget(target)), strings.ToLower(target.GetSwarmingDef().GetVariant())
 }
 
 func populateHelper(ctx context.Context, trHelper *TrV2ReqHelper) error {
@@ -448,26 +503,6 @@ func findProvisionInfo(ctx context.Context, trHelper *TrV2ReqHelper) ([]*testapi
 		}
 	}
 	return nil, map[string]string{}
-}
-
-// only works for new proto
-// this will return the first one that matches provided board/variant
-// if there are multiple targets with same board/variant, assumption here is that
-// they all have same provision info
-func getProvisionInfoFromSuiteInfo(board string, variant string, suiteInfo *api.SuiteInfo) ([]*testapi.ProvisionInfo, map[string]string) {
-	for _, schedUnit := range suiteInfo.GetSuiteMetadata().GetSchedulingUnits() {
-		// check primary
-		if provInfo := getProvisionInfoFromTarget(schedUnit.GetPrimaryTarget(), board, variant); provInfo != nil {
-			return provInfo, schedUnit.GetDynamicUpdateLookupTable()
-		}
-		// check secondary
-		for _, secondary := range schedUnit.GetCompanionTargets() {
-			if provInfo := getProvisionInfoFromTarget(secondary, board, variant); provInfo != nil {
-				return provInfo, schedUnit.GetDynamicUpdateLookupTable()
-			}
-		}
-	}
-	return nil, nil
 }
 
 // ----- TODO (oldProt-azrahman): remove oldProto func defs -----
