@@ -57,6 +57,47 @@
       ],
       "revId": "9c0c12bbc857287940de2813b65e7a779bbf4d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54434867_e0f8bb00",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-13T16:35:09Z",
+      "side": 1,
+      "message": "wonder if you need to use PeripheralState as the states probably: not_applicable, working, not_detected, broken, needs_repalcement. I am ok with just normal. not_detected and needs_replacement but it is not going to be extended and that seems a peripheral so better to use peripheral state for that.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5679476f_0530220b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  PeripheralState cellular_starfish_state \u003d 28;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c0c12bbc857287940de2813b65e7a779bbf4d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
