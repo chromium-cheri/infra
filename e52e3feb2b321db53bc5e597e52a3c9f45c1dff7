@@ -133,6 +133,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16647aa7_894b3b86",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-14T17:27:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e59c1a95_799fef51",
+      "range": {
+        "startLine": 67,
+        "startChar": 57,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a466ecb5_aa81b6de",
@@ -218,6 +242,30 @@
       "side": 1,
       "message": "non explicit same hive is a drone/drone-queen concept and unfortunately we do not have a simple way to support that at scale. This specific function is used for `cloudbots` and `satlab` so there should be no non explicit hive in this context.\n\nFor migration, we query *all* the machineLSEs in SFO36 and manually sort them by hive (explicit and non explicit).",
       "parentUuid": "a466ecb5_aa81b6de",
+      "range": {
+        "startLine": 51,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8f3cf0_43c25f68",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-14T17:27:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76a858d9_ad2f964e",
       "range": {
         "startLine": 51,
         "startChar": 20,
