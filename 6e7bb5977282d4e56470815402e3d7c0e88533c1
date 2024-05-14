@@ -22,6 +22,30 @@
       },
       "revId": "6e7bb5977282d4e56470815402e3d7c0e88533c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7c4cf8_4f01a961",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-05-14T15:32:16Z",
+      "side": 1,
+      "message": "Not a huge amount. I suppose that a UDF could want models to be correct, so I\u0027ve updated the matching to include model.",
+      "parentUuid": "4247a6e0_eb68b99c",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "6e7bb5977282d4e56470815402e3d7c0e88533c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
