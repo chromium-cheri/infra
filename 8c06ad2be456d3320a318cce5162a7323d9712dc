@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b763f21c_14ce85d8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T00:21:27Z",
+      "side": 1,
+      "message": "probably we want to add action for not cellular pool to set state not_applicable. (also possible separate cl)",
+      "revId": "8c06ad2be456d3320a318cce5162a7323d9712dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
