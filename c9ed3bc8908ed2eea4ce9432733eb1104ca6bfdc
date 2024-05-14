@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2922525c_da37dedd",
+        "filename": "go/src/infra/build/siso/subcmd/query/targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-14T04:47:09Z",
+      "side": 1,
+      "message": "What is b/271351936? It was auto suggested...",
+      "parentUuid": "582865dd_a4f93fe8",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 89
+      },
+      "revId": "c9ed3bc8908ed2eea4ce9432733eb1104ca6bfdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f4620e8_d59e6e00",
         "filename": "go/src/infra/build/siso/subcmd/query/targets.go",
         "patchSetId": 2
