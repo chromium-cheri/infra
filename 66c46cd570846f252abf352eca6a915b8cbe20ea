@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca910ca1_ecbeba66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T20:48:59Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "40cce987_2ad47280",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "66c46cd570846f252abf352eca6a915b8cbe20ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652777f3_e9344ed7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-14T19:03:30Z",
       "side": 1,
       "message": "the position of `version` and `model` need to swap here.",
+      "range": {
+        "startLine": 200,
+        "startChar": 16,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "66c46cd570846f252abf352eca6a915b8cbe20ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8c9082_2bd4ac29",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T20:48:59Z",
+      "side": 1,
+      "message": "Great catch - Fixed. Thank you for noticing this!",
+      "parentUuid": "652777f3_e9344ed7",
       "range": {
         "startLine": 200,
         "startChar": 16,
