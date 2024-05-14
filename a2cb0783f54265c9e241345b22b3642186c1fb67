@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f23c1f5_b399230a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-14T23:04:57Z",
+      "side": 1,
+      "message": "SGTM % comment, and thanks for adding README!",
+      "revId": "a2cb0783f54265c9e241345b22b3642186c1fb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5650d7c_b61c87df",
+        "filename": "go/src/infra/cmd/stable_version2/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-14T23:04:57Z",
+      "side": 1,
+      "message": "\"is a script to validate ChromeOS lab stable_version [config]($LINK_TO_CONFIG_REPO)\"",
+      "range": {
+        "startLine": 5,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e4f2bd0_4f525ccd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/stable_version2/README.md",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "`stable_version2` is a script to validate ChromeOS lab\n[stable_version config](https://chrome-internal.googlesource.com/chromeos/infra/config/+/main/lab_platform/stable_versions/stable_versions.cfg).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a2cb0783f54265c9e241345b22b3642186c1fb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
