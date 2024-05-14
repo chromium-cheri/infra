@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79310e90_decea4b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T20:07:50Z",
+      "side": 1,
+      "message": "LGTM % i advice to intriduce config change instead of core. revert as it will give ability to keep improvements and enable it if required.",
+      "revId": "0a41bf3776ff325890cc6bcd666303640e46c062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
