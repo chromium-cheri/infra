@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e20dbd0_bb44c261",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4581,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T18:24:32Z",
+      "side": 1,
+      "message": "Thanks, I added more description not sure if this is alright?",
+      "parentUuid": "95a1339d_6eba7125",
+      "range": {
+        "startLine": 4581,
+        "startChar": 4,
+        "endLine": 4581,
+        "endChar": 44
+      },
+      "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be5b3bf6_8ce9598d",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-14T16:17:41Z",
       "side": 1,
       "message": "why do you need this?",
+      "range": {
+        "startLine": 4583,
+        "startChar": 3,
+        "endLine": 4585,
+        "endChar": 5
+      },
+      "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581e0ff9_2ca626e7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4585,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T18:24:32Z",
+      "side": 1,
+      "message": "I simply follow the thing before, seems I don\u0027t need this... Will remove this",
+      "parentUuid": "be5b3bf6_8ce9598d",
       "range": {
         "startLine": 4583,
         "startChar": 3,
@@ -88,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5507eab2_a421ac38",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_gpu_id_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T18:24:32Z",
+      "side": 1,
+      "message": "Sure, this is fixed in patchset2",
+      "parentUuid": "3616e8fe_5794eb3e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1200da79_58b5c856",
@@ -102,6 +174,30 @@
       "side": 1,
       "message": "\u003e ST1003: func collectGpuIdExec should be collectGpuIDExec\n\nPlease fix.",
       "parentUuid": "a01888c5_c753769f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6346db_4ce886ca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_gpu_id_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T18:24:32Z",
+      "side": 1,
+      "message": "Sure, this is fixed in patchset2",
+      "parentUuid": "1200da79_58b5c856",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -136,6 +232,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af295d4_e14f46c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_gpu_id_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T18:24:32Z",
+      "side": 1,
+      "message": "Sure, this is fixed in patchset2",
+      "parentUuid": "9344334c_d2b6fad8",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5bdb80a_6d0888a2",
@@ -149,6 +269,24 @@
       "writtenOn": "2024-05-14T16:17:41Z",
       "side": 1,
       "message": "remove empty line",
+      "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccf57de_e77af87c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_gpu_id_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T18:24:32Z",
+      "side": 1,
+      "message": "Sure, the line is removed.",
+      "parentUuid": "e5bdb80a_6d0888a2",
       "revId": "cd95f2a7cfa0d7d6f9b91a747ccec315d5c5b0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
