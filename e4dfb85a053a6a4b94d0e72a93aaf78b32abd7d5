@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ae4a47_8313fcf1",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T16:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7236e649_303ce1ac",
+      "range": {
+        "startLine": 196,
+        "startChar": 51,
+        "endLine": 196,
+        "endChar": 59
+      },
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4ad858_65b400db",
@@ -56,6 +80,30 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "8867971d_9c74110e",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545603d8_b51ec27b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T16:45:27Z",
+      "side": 1,
+      "message": "Done - fixed this in a few other places as well since this was the same across the entire file.",
+      "parentUuid": "fa4ad858_65b400db",
       "range": {
         "startLine": 201,
         "startChar": 0,
@@ -97,6 +145,24 @@
       "side": 1,
       "message": "yes, if not used.",
       "parentUuid": "5de38700_2f9a7515",
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322929ca_d94d34b9",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T16:45:27Z",
+      "side": 1,
+      "message": "Removed - looks like the tests still pass without it, so I think it might be okay. Garry or anyone else, please LMK if you know any reason I might be missing on whether this function is safe to delete.",
+      "parentUuid": "b07650b7_6468406b",
       "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +216,24 @@
       "side": 1,
       "message": "LGTM",
       "parentUuid": "88c84c2a_ff897d4e",
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922ec0b3_0974bd99",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T16:45:27Z",
+      "side": 1,
+      "message": "Thank you for taking a look!",
+      "parentUuid": "3d7c11e1_ca309292",
       "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
