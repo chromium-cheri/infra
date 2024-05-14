@@ -20,6 +20,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7236e649_303ce1ac",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T15:59:50Z",
+      "side": 1,
+      "message": "\u003e \"fimrware\" is a possible misspelling of \"firmware\".\n\nPlease fix.",
+      "parentUuid": "047293a0_4897f6b7",
+      "range": {
+        "startLine": 196,
+        "startChar": 51,
+        "endLine": 196,
+        "endChar": 59
+      },
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4ad858_65b400db",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T15:59:50Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "8867971d_9c74110e",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5de38700_2f9a7515",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
         "patchSetId": 1
@@ -31,6 +79,24 @@
       "writtenOn": "2024-05-14T15:27:37Z",
       "side": 1,
       "message": "I saw that `getFirmwareVersion()` seemed to be unused except for in the tests - can this function be deleted?",
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07650b7_6468406b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T15:59:50Z",
+      "side": 1,
+      "message": "yes, if not used.",
+      "parentUuid": "5de38700_2f9a7515",
       "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +132,24 @@
           ]
         }
       ],
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7c11e1_ca309292",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T15:59:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "88c84c2a_ff897d4e",
       "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
