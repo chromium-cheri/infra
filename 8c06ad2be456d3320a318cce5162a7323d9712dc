@@ -16,6 +16,24 @@
       "message": "probably we want to add action for not cellular pool to set state not_applicable. (also possible separate cl)",
       "revId": "8c06ad2be456d3320a318cce5162a7323d9712dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78989353_984426be",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-14T18:29:47Z",
+      "side": 1,
+      "message": "Sounds good, will follow up with a reset for non-cellular devices.",
+      "parentUuid": "b763f21c_14ce85d8",
+      "revId": "8c06ad2be456d3320a318cce5162a7323d9712dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
