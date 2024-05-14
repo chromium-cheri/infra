@@ -1,0 +1,27 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chromeos.karte;
+
+option go_package = "infra/cros/karte/api;kartepb";
+
+// StoragePolicy controls where and how the Karte records will be stored.
+// For example, will we skip BigQuery.
+message StoragePolicy {
+  // If custom policy is false (the default), then just use whatever
+  // the current default is for Karte. It basically says that the current record is not special.
+  //
+  // The vast majority of records are not special and should do what the default is.
+  bool custom_policy = 1;
+
+  // DatastorePolicy controls whether the record is written to datastore.
+  enum DatastorePolicy {
+    INVALID = 0;
+    STORE = 1;
+    SKIP = 2;
+  }
+  DatastorePolicy datastore_policy = 2;
+}
