@@ -46,6 +46,30 @@
       },
       "revId": "12fa553befe1e4a648f0d04352058f34be8f6e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf01f98_e3dba8f0",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-14T17:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f1e97c_76527c2a",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 29
+      },
+      "revId": "12fa553befe1e4a648f0d04352058f34be8f6e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
