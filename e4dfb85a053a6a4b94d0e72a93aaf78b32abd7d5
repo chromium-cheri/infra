@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c43158eb_26fad7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T15:31:33Z",
+      "side": 1,
+      "message": "Hey Garry! Thanks for this starter bug - I think I have a draft of a possible fix - I\u0027d love feedback on:\n\n1. My Go style - is it idiomatic? Are there any places where I should be using different patterns, features, etc? \n2. Does the error message I authored look good? ie: any wordsmithing changes? Was it correct to simply delete the \"no firmware versions for board\" logs?\n3. There are a few specific places I left comments as well with specific questions\n\nIn addition, I was wondering:\n\n- How do I test this change? I found the tests for stable_version2 by running `make test`. However, the tests do not test logging changes - do you have any recommendations on how to test logging?",
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5de38700_2f9a7515",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
         "patchSetId": 1
