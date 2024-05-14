@@ -74,6 +74,30 @@
       ],
       "revId": "a2cb0783f54265c9e241345b22b3642186c1fb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40c9f53_a50afd47",
+        "filename": "go/src/infra/cmd/stable_version2/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T23:21:26Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "a5650d7c_b61c87df",
+      "range": {
+        "startLine": 5,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 49
+      },
+      "revId": "a2cb0783f54265c9e241345b22b3642186c1fb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
