@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ffb83a_37c185ab",
+        "filename": "go/src/infra/cros/botsregulator/internal/clients/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-14T16:16:33Z",
+      "side": 1,
+      "message": "Add function descriptions",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43d68fca_88567b78",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/clients/ufs.go",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "// listMachineLSEs is a helper function to list MachineLSEs from UFS.\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/clients/ufs.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "// listMachines is a helper function to list Machines from UFS.\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/clients/ufs.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "// listSchedulingUnits is a helper function to list SchedulingUnits from UFS.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa04706a_245c0ca5",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-14T16:16:33Z",
+      "side": 1,
+      "message": "What does page size 0 mean?",
+      "range": {
+        "startLine": 67,
+        "startChar": 57,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a466ecb5_aa81b6de",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-14T16:16:33Z",
+      "side": 1,
+      "message": "I understand this gets machineLSE from the same hives. But I want to make sure we are also accounting for the non explicit same hive LSE.",
+      "range": {
+        "startLine": 51,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9a546fb_cb9fb606",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "// ListAllMachineLSEsByHive fetches machineLSEs from UFS by hive. This includes\n// all LSEs that are not part of a scheduling unit.\nfunc (r *regulator) ListAllMachineLSEsByHive(ctx context.Context) ([]*ufspb.MachineLSE, []*ufspb.MachineLSE, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, nil, err\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\tlses :\u003d make([]*ufspb.MachineLSE, 0, len(res))\n\tsus :\u003d make([]*ufspb.MachineLSE, 0, len(res))\n\tfor _, p :\u003d range res {\n\t\tlse :\u003d p.(*ufspb.MachineLSE)\n\t\tif lse.GetSchedulingUnit() !\u003d \"\" {\n\t\t\tsus \u003d append(sus, lse)\n\t\t} else {\n\t\t\tlses \u003d append(lses, lse)\n\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\treturn lses, sus, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
