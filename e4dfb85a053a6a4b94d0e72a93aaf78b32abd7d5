@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc1abff2_3c6b7754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-14T18:48:55Z",
+      "side": 1,
+      "message": "Thanks Tiffany for come up a fix so quickly! Overall the change looks good to me as it gives much more clear information than before, one thing we also need to fix here is the summary.\n\nYou can test this by built a `stable_version2` binary and then run it against a generated stable_version config, e.g. `./stable_version2 validate-config $CONFIG_PATH`, you can find config in https://chrome-internal.googlesource.com/chromeos/infra/config/+/main/lab_platform/generated/stable_versions.cfg, and for example of a broken config you can the commit before my fix landed https://chrome-internal.googlesource.com/chromeos/infra/config/+/9877afea54223e15a5f15719850b464b4aba82da/lab_platform/generated/stable_versions.cfg",
+      "parentUuid": "c43158eb_26fad7ae",
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7236e649_303ce1ac",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
         "patchSetId": 1
