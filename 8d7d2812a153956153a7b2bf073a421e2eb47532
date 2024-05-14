@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9b7f2b_426fd4d9",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-14T00:15:42Z",
+      "side": 1,
+      "message": "Resolved in an offline CL breakdown.",
+      "parentUuid": "3c1f5156_834d1f86",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e33b83f9_f8d82962",
@@ -193,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa533777_e6129959",
+        "filename": "go/src/infra/cros/cmd/kron/run/commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-14T00:15:42Z",
+      "side": 1,
+      "message": "So I opted to go for just separating 3d out as a new command. I was restructuring the current NB and TE commands to be less strict to allow for 3d to easily fit in but two issues arose:\n\n* For NB, 3d needed a different function sequence meaning that 3d new build wouldn\u0027t be able to share the generic run handler anyway.\n\n* Loosening up the interface function signatures and moving the items to be stored in the struct type removed nearly all the protections the interface was looking to  implement. Since there may be outside TSE involvement in Kron I think in the long term we\u0027ll want the protections over the code sharing we\u0027d gain here.",
+      "parentUuid": "90529050_608419cf",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2ff5aa5_8b7493f4",
@@ -224,6 +260,24 @@
       "side": 1,
       "message": "Yeah so this is something I was keeping note of while making this and I think we should use this format and ignore publishing to the metrics pipeline for 3d events. The metrics model will need a bit of reworking to make sure 3d fits so we can resolve this as a follow up.",
       "parentUuid": "d2ff5aa5_8b7493f4",
+      "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabccbfa_d3af79ad",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-14T00:15:42Z",
+      "side": 1,
+      "message": "We resolved this offline and essentially will try to keep 3d metrics as verbose as possible so I believe the current structures still apply. As 3d code is reintroduced we\u0027ll make sure that the metrics model still makes sense.",
+      "parentUuid": "8597572e_806fd428",
       "revId": "8d7d2812a153956153a7b2bf073a421e2eb47532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

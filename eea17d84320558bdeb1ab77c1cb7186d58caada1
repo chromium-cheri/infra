@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59551d23_0415861e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-14T00:15:42Z",
+      "side": 1,
+      "message": "Replied in the other but I am going to leave the interfaces where they live currently. Golang recommended styling suggests to leave definitions and implementations as close to each other as possible. I\u0027ve diverged a bit here with the common module but with the interfaces being fairly niche, them staying in module flows better IMO.",
+      "parentUuid": "8793fb0b_125634fc",
+      "revId": "eea17d84320558bdeb1ab77c1cb7186d58caada1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31479d33_8c93771e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-05-09T01:28:41Z",
       "side": 1,
       "message": "should the interfaces be in a separate file for ease of reading?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "eea17d84320558bdeb1ab77c1cb7186d58caada1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fedb52d_9390c2cc",
+        "filename": "go/src/infra/cros/cmd/kron/pubsub/recieve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-14T00:15:42Z",
+      "side": 1,
+      "message": "In terms of the clients I think keeping them as close to the implementation source as possible is going to be the easiest to read.",
+      "parentUuid": "31479d33_8c93771e",
       "range": {
         "startLine": 27,
         "startChar": 0,
