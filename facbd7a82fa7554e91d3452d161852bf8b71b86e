@@ -16,6 +16,24 @@
       "message": "Why wouldn\u0027t we want to do this in all cases? A middleware repo `recipes.py` might be behind the recipe engine `recipes.py` but still ahead of a leaf repo `recipes.py`. (Though I\u0027m not sure how much this recipe is used outside of recipe engine CQ.)",
       "revId": "facbd7a82fa7554e91d3452d161852bf8b71b86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e2876e_d3185ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-14T00:31:13Z",
+      "side": 1,
+      "message": "The recipes.py for a given repo only affects that repo entrypoint - it\u0027s intrinsically tied to the recipe_engine version that\u0027s pinned. If this tryjob is testing a new depot_tools against infra (for example) the recipe_engine version is invariant there (it will use the version pinned in infra).\n\nThe recipe autoroller already copies the recipes.py file to the target repo when rolling the engine in a given repo.",
+      "parentUuid": "3646ff9c_5ea6bf12",
+      "revId": "facbd7a82fa7554e91d3452d161852bf8b71b86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
