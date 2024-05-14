@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de38700_2f9a7515",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T15:27:37Z",
+      "side": 1,
+      "message": "I saw that `getFirmwareVersion()` seemed to be unused except for in the tests - can this function be deleted?",
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c84c2a_ff897d4e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-14T15:27:37Z",
+      "side": 1,
+      "message": "Let me know if splitting this string off into a helper function makes sense (ie: is there a better pattern to use?) and/or if this naming convention makes sense for this helper - I\u0027m still learning how to write idiomatic Go, so I appreciate any feedback on my style!",
+      "fixSuggestions": [
+        {
+          "fixId": "81168f6d_20a3c779",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 267,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "// crosImagePath generates the GCS path for a ChromeOS image.\nfunc crosImagePath(buildTarget, crosVersion string) string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4dfb85a053a6a4b94d0e72a93aaf78b32abd7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
