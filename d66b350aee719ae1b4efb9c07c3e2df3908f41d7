@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b1e518_c4ea6422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-05-14T08:13:00Z",
+      "side": 1,
+      "message": "Hi Otabek and Curt,\n\nThis CL is on the recovery side, where data will be translated between UFS and Recovery.\n\nBest,\nEugene",
+      "revId": "d66b350aee719ae1b4efb9c07c3e2df3908f41d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
