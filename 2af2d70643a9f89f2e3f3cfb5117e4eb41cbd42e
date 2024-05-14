@@ -22,6 +22,30 @@
       },
       "revId": "2af2d70643a9f89f2e3f3cfb5117e4eb41cbd42e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ba6fbb_ce3b9309",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/install_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-14T04:45:43Z",
+      "side": 1,
+      "message": "it\u0027s not subcmd for user, but internal implementation of osfs, so I think here is fine.",
+      "parentUuid": "c6d1d11a_6c5419ba",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "2af2d70643a9f89f2e3f3cfb5117e4eb41cbd42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
