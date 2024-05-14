@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "057a71f0_834d8dbe",
+        "filename": "go/src/infra/cros/botsregulator/internal/clients/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-14T17:08:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "30ffb83a_37c185ab",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa04706a_245c0ca5",
@@ -75,6 +99,30 @@
       "writtenOn": "2024-05-14T16:16:33Z",
       "side": 1,
       "message": "What does page size 0 mean?",
+      "range": {
+        "startLine": 67,
+        "startChar": 57,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59c1a95_799fef51",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-14T17:08:35Z",
+      "side": 1,
+      "message": "0 here is the page size limit. 0 is equivalent to the maximum page size allowed by UFS.\n\nsee http://shortn/_ccKttBNzDb",
+      "parentUuid": "fa04706a_245c0ca5",
       "range": {
         "startLine": 67,
         "startChar": 57,
@@ -152,6 +200,30 @@
           ]
         }
       ],
+      "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a858d9_ad2f964e",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-14T17:08:35Z",
+      "side": 1,
+      "message": "non explicit same hive is a drone/drone-queen concept and unfortunately we do not have a simple way to support that at scale. This specific function is used for `cloudbots` and `satlab` so there should be no non explicit hive in this context.\n\nFor migration, we query *all* the machineLSEs in SFO36 and manually sort them by hive (explicit and non explicit).",
+      "parentUuid": "a466ecb5_aa81b6de",
+      "range": {
+        "startLine": 51,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 44
+      },
       "revId": "e52e3feb2b321db53bc5e597e52a3c9f45c1dff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
