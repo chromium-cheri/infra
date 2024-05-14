@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cce987_2ad47280",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-14T18:54:47Z",
+      "side": 1,
+      "message": "nit: we use format like below in infra repo:\n```\nBUG\u003db:337957267\nTEST\u003d${TEST_EFFORTS}\n```\n\nSome examples of what we use in `TEST` field:\n```\nTEST\u003dunittest\nTEST\u003dgo test ./...\nTEST\u003dbuild binary and run against config locally\nTEST\u003dpresubmit\nTEST\u003dNone\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "66c46cd570846f252abf352eca6a915b8cbe20ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
