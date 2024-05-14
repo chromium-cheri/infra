@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d1d11a_6c5419ba",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/install_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-14T04:40:49Z",
+      "side": 1,
+      "message": "It makes sense to move this to `subcmd`.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "2af2d70643a9f89f2e3f3cfb5117e4eb41cbd42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

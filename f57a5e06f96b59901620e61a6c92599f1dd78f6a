@@ -111,6 +111,30 @@
       },
       "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17116f4e_2906590e",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/writefile_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-14T04:40:49Z",
+      "side": 1,
+      "message": "Ah, I missed the perm check at the beginning of this function. NVM.",
+      "parentUuid": "000c4a79_13ba9382",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "f57a5e06f96b59901620e61a6c92599f1dd78f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
