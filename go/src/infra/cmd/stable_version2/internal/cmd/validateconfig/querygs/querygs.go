@@ -176,7 +176,7 @@ func (r *Reader) ValidateConfig(ctx context.Context, sv *labPlatform.StableVersi
 			out.NonLowercaseEntries = append(out.NonLowercaseEntries, model)
 			continue
 		}
-		if _, err := r.getAllModelsForBuildTarget(ctx, bt, version); err != nil {
+		if _, err := r.getAllModelsForBuildTarget(ctx, bt, model, version); err != nil {
 			out.MissingBoards = append(out.MissingBoards, bt)
 			continue
 		}
@@ -194,9 +194,10 @@ func (r *Reader) ValidateConfig(ctx context.Context, sv *labPlatform.StableVersi
 }
 
 // allModels returns a mapping from model names to fimrware versions given a buildTaret and CrOS version.
-func (r *Reader) getAllModelsForBuildTarget(ctx context.Context, buildTarget string, version string) (map[string]string, error) {
+func (r *Reader) getAllModelsForBuildTarget(ctx context.Context, buildTarget string, model string, version string) (map[string]string, error) {
 	if err := r.maybeDownloadFile(ctx, buildTarget, version); err != nil {
-		logging.Infof(ctx, "failed to get contents for %q %q", buildTarget, version)
+		logging.Errorf(ctx, "failed to get CrOS image from GCS for board=%q, model=%q, os=%q from path: %q",
+			buildTarget, version, model, crosImagePath(buildTarget, version))
 		return nil, fmt.Errorf("all models: downloading: %s", err)
 	}
 	m, err := getAllModels(r, buildTarget, version)
@@ -209,7 +210,8 @@ func (r *Reader) getAllModelsForBuildTarget(ctx context.Context, buildTarget str
 // getFirmwareVersion returns the firmware version for a specific model given the buildTarget and CrOS version.
 func (r *Reader) getFirmwareVersion(ctx context.Context, buildTarget string, model string, version string) (string, error) {
 	if err := r.maybeDownloadFile(ctx, buildTarget, version); err != nil {
-		logging.Infof(ctx, "failed to get contents for %q %q %q", buildTarget, version, model)
+		logging.Errorf(ctx, "failed to get CrOS image from GCS for board=%q, model=%q, os=%q from path: %q",
+			buildTarget, version, model, crosImagePath(buildTarget, version))
 		return "", fmt.Errorf("FirmwareVersion: %s", err)
 	}
 	if r.cache == nil {
@@ -236,7 +238,7 @@ func (r *Reader) maybeDownloadFile(ctx context.Context, buildTarget string, cros
 	if m, _ := getAllModels(r, buildTarget, crosVersion); m != nil {
 		return nil
 	}
-	rawRemotePath := fmt.Sprintf("gs://chromeos-image-archive/%s-release/%s/metadata.json", buildTarget, crosVersion)
+	rawRemotePath := crosImagePath(buildTarget, crosVersion)
 	remotePath := gs.Path(rawRemotePath)
 	contents, err := (r.dld)(remotePath)
 	if err != nil {
@@ -248,7 +250,6 @@ func (r *Reader) maybeDownloadFile(ctx context.Context, buildTarget string, cros
 	}
 	switch len(fws.FirmwareVersions) {
 	case 0:
-		logging.Infof(ctx, "no firmware versions for board %q at %q, creating special board entry", buildTarget, rawRemotePath)
 		r.specialBoards = append(r.specialBoards, specialBoardEntry{buildTarget, crosVersion})
 	default:
 		// TODO(gregorynisbet): Consider throwing an error or panicking if we encounter
@@ -261,6 +262,11 @@ func (r *Reader) maybeDownloadFile(ctx context.Context, buildTarget string, cros
 		}
 	}
 	return nil
+}
+
+// Generates the GCS path for a ChromeOS image.
+func crosImagePath(buildTarget string, crosVersion string) string {
+	return fmt.Sprintf("gs://chromeos-image-archive/%s-release/%s/metadata.json", buildTarget, crosVersion)
 }
 
 // check if string has entirely lowercase letters
