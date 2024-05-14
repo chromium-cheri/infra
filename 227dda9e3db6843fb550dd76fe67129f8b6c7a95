@@ -22,6 +22,30 @@
       },
       "revId": "227dda9e3db6843fb550dd76fe67129f8b6c7a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed00ff5_6134e1d7",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-14T00:37:36Z",
+      "side": 0,
+      "message": "yes. we\u0027ll ignore step even if it is not final target, but if it is not target to generate header files.",
+      "parentUuid": "fb122574_696b23f8",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "227dda9e3db6843fb550dd76fe67129f8b6c7a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
