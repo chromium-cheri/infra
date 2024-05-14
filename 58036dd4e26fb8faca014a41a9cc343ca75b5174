@@ -16,6 +16,47 @@
       "message": "block for now till we fully rollout r124 labstation b/335769305",
       "revId": "58036dd4e26fb8faca014a41a9cc343ca75b5174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465144b5_6b836360",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-14T00:34:23Z",
+      "side": 1,
+      "message": "Assuming this will be unknown option in R122, will it cause `flash_ec` fail?\n\nContext, guado labstations are still in R122, http://go/guado-labstation-sunset",
+      "range": {
+        "startLine": 44,
+        "startChar": 88,
+        "endLine": 44,
+        "endChar": 106
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c1fd25f_0261e43d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tecProgrammerCmdGlob      \u003d \"flash_ec --chip\u003d%s --image\u003d%s --port\u003d%d --verify --verbose\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "58036dd4e26fb8faca014a41a9cc343ca75b5174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
