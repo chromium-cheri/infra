@@ -4,7 +4,7 @@
 
 //go:build linux
 
-package cred
+package auth
 
 import (
 	"errors"

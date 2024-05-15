@@ -18,11 +18,11 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/auth"
+	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
 
-	"infra/build/siso/auth/cred"
+	"infra/build/siso/auth"
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree/exporter"
@@ -46,7 +46,7 @@ Print contents to stdout, or extract in <dir> for -type dir-extract.
 `
 
 // Cmd returns the Command for the `fetch` subcommand provided by this package.
-func Cmd(authOpts cred.Options) *subcommands.Command {
+func Cmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "fetch <args>...",
 		ShortDesc: "fetch contents",
@@ -64,7 +64,7 @@ func Cmd(authOpts cred.Options) *subcommands.Command {
 type run struct {
 	subcommands.CommandRunBase
 
-	authOpts  cred.Options
+	authOpts  auth.Options
 	projectID string
 	reopt     *reapi.Option
 	dataType  string
@@ -86,7 +86,7 @@ func (c *run) Run(a subcommands.Application, args []string, env subcommands.Env)
 	err := c.run(ctx)
 	if err != nil {
 		switch {
-		case errors.Is(err, auth.ErrLoginRequired):
+		case errors.Is(err, luciauth.ErrLoginRequired):
 			fmt.Fprintf(os.Stderr, "need to login: run `siso login`\n")
 		case errors.Is(err, flag.ErrHelp):
 			fmt.Fprintf(os.Stderr, "%v\n%s\n", err, usage)
@@ -103,12 +103,12 @@ func (c *run) run(ctx context.Context) error {
 	defer signals.HandleInterrupt(cancel)()
 
 	projectID := c.reopt.UpdateProjectID(c.projectID)
-	var credential cred.Cred
+	var credential auth.Cred
 	var err error
 	if projectID == "" {
 		return errors.New("project ID is not specified")
 	}
-	credential, err = cred.New(ctx, c.authOpts)
+	credential, err = auth.New(ctx, c.authOpts)
 	if err != nil {
 		return err
 	}

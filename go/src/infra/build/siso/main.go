@@ -23,7 +23,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
 
-	"infra/build/siso/auth/cred"
+	"infra/build/siso/auth"
 	"infra/build/siso/hashfs/osfs"
 	"infra/build/siso/subcmd/authcheck"
 	"infra/build/siso/subcmd/fetch"
@@ -51,7 +51,7 @@ var (
 const versionID = "v0.2.1"
 const versionStr = "siso " + versionID
 
-func getApplication(authOpts cred.Options) *cli.Application {
+func getApplication(authOpts auth.Options) *cli.Application {
 	return &cli.Application{
 		Name:  "siso",
 		Title: "Ninja-compatible build system optimized for remote execution",
@@ -121,7 +121,7 @@ Use "siso help -advanced" to display all commands.
 	flag.IntVar(&mutexprofFrac, "mutexprof_frac", 0, "mutex profile fraction")
 	flag.StringVar(&traceFile, "trace", "", "go trace output for `go tool trace`")
 
-	credHelper := cred.DefaultCredentialHelper()
+	credHelper := auth.DefaultCredentialHelper()
 	if h, ok := os.LookupEnv("SISO_CREDENTIAL_HELPER"); ok {
 		credHelper = h
 	}
@@ -144,7 +144,7 @@ Use "siso help -advanced" to display all commands.
 		}
 	}()
 
-	authOpts := cred.AuthOpts(credHelper)
+	authOpts := auth.AuthOpts(credHelper)
 	if printVersion {
 		a := getApplication(authOpts)
 		c := version.Cmd(versionStr)

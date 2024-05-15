@@ -13,11 +13,11 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"infra/build/siso/auth/cred"
+	"infra/build/siso/auth"
 	"infra/build/siso/reapi"
 )
 
-func Cmd(authOpts cred.Options) *subcommands.Command {
+func Cmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "auth-check",
 		ShortDesc: "prints current auth status.",
@@ -32,7 +32,7 @@ func Cmd(authOpts cred.Options) *subcommands.Command {
 
 type authCheckRun struct {
 	subcommands.CommandRunBase
-	authOpts  cred.Options
+	authOpts  auth.Options
 	projectID string
 	reopt     *reapi.Option
 }
@@ -54,7 +54,7 @@ func (r *authCheckRun) Run(a subcommands.Application, args []string, env subcomm
 		fmt.Fprintf(a.GetErr(), "%s: position arguments not expected\n", a.GetName())
 		return 1
 	}
-	credential, err := cred.New(ctx, r.authOpts)
+	credential, err := auth.New(ctx, r.authOpts)
 	if err != nil {
 		fmt.Printf("auth error: %v\n", err)
 		return 1
