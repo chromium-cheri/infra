@@ -28,7 +28,7 @@ deps = {
 
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "fa575e9f2aa77bc11338dd815ca0d3e7bde79356",
+     "ccf603be21494762a3d504528ee9147f37c34c5c",
 
   # TODO(crbug.com/1415507): remove this once infra_superproject is in
   # OSS codesearch. In the meantime, no need to add a gitlink for this.
@@ -42,15 +42,15 @@ deps = {
 
   "go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "8e4c745d2e42d18e1cfe06d07f1d8007e67cbd58",
+     "b6eee06cdcf329bbce422dfdaa856b0bbc403135",
 
   "go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
-     "5140a72eb8f057f797d79c3932c59679b8e21e07",
+     "16e15f1d2e2db13d5505c5bf86fcad26f63e4fda",
 
   "go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "44f3b8fb05a75d90a0d607d171f732f84e3ad4b8",
+     "a7a5fd53a4ffe186a0b62955ccda06560b31b6ac",
 
   # Appengine third_party DEPS
   "appengine/third_party/bootstrap":

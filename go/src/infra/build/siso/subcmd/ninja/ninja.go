@@ -302,6 +302,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			err: errors.New(`ninja subtools:
   commands   Use "siso query commands" instead
   inputs     Use "siso query inputs" instead
+  targets    Use "siso query targets" instead
   cleandead  clean built files that are no longer produced by the manifest`),
 		}
 	case "commands":
@@ -311,6 +312,10 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	case "inputs":
 		return stats, flagError{
 			err: errors.New("use `siso query inputs` instead"),
+		}
+	case "targets":
+		return stats, flagError{
+			err: errors.New("use `siso query targets` instead"),
 		}
 
 	case "cleandead":
@@ -543,6 +548,9 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		}
 		if c.subtool != "" {
 			// don't modify .siso_failed_targets, .siso_last_targets by subtool.
+			return
+		}
+		if c.prepare {
 			return
 		}
 		if err != nil {
@@ -1196,6 +1204,7 @@ func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, 
 	clog.Infof(ctx, "rebuild manifest")
 	mfbopts := bopts
 	mfbopts.Clobber = false
+	mfbopts.Prepare = false
 	mfbopts.RebuildManifest = graph.Filename()
 	mfb, err := build.New(ctx, graph, mfbopts)
 	if err != nil {

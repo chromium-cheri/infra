@@ -258,10 +258,12 @@ var devUFSState = chromeosLab.DutState{
 	WifiState:                chromeosLab.HardwareState_HARDWARE_ACCEPTABLE,
 	BluetoothState:           chromeosLab.HardwareState_HARDWARE_NORMAL,
 	CellularModemState:       chromeosLab.HardwareState_HARDWARE_NORMAL,
+	StarfishState:            chromeosLab.PeripheralState_BROKEN,
 	RpmState:                 chromeosLab.PeripheralState_WORKING,
 	WifiPeripheralState:      chromeosLab.PeripheralState_WORKING,
 	PeripheralBtpeerState:    chromeosLab.PeripheralState_WORKING,
 	AudioLatencyToolkitState: chromeosLab.PeripheralState_WORKING,
+	GpuId:                    "test_gpu_id",
 }
 
 var labstationMachine = ufspb.Machine{
@@ -472,6 +474,7 @@ common {
 			fingerprint: true
 			form_factor: FORM_FACTOR_CHROMEBASE
 			gpu_family: "test_gpu"
+			gpu_id: "test_gpu_id"
 			graphics: "gles"
 			power: "AC_only"
 			starfish_slot_mapping: "test-map-key:test-value"
@@ -614,6 +617,7 @@ common {
 			wifi_state: HARDWARE_ACCEPTABLE,
 			bluetooth_state: HARDWARE_NORMAL,
 			cellular_modem_state: HARDWARE_NORMAL
+			starfish_state: BROKEN
 			wificell: true
 			router_802_11ax: true
 			working_bluetooth_btpeer: 3
@@ -676,6 +680,7 @@ common {
 			fingerprint: false
 			flashrom: false
 			gpu_family: ""
+			gpu_id: "test_gpu_id"
 			graphics: ""
 			hotwording: false
 			internal_display: false
@@ -719,6 +724,7 @@ common {
 			wifi_state: HARDWARE_ACCEPTABLE
 			bluetooth_state: HARDWARE_NORMAL
 			cellular_modem_state: HARDWARE_NORMAL
+			starfish_state: BROKEN
 			rpm_state: WORKING
 			peripheral_btpeer_state: WORKING
 			peripheral_wifi_state: WORKING

@@ -51,6 +51,7 @@ peripherals: {
   wifi_state: 2
   bluetooth_state: 3
   cellular_modem_state: 3
+  starfish_state: 3
   smart_usbhub: false
   mimo: true
   huddly: true
@@ -112,6 +113,7 @@ capabilities {
   internal_display: true
   graphics: "graphicsval"
   gpu_family: "gpufamilyval"
+  gpu_id: "gpuidval"
   flashrom: true
   fingerprint: true
   detachablebase: true
@@ -217,6 +219,7 @@ peripherals: {
   wifi_state: 2
   bluetooth_state: 3
   cellular_modem_state: 3
+  starfish_state: 3
   smart_usbhub: false
   mimo: true
   huddly: true
@@ -278,6 +281,7 @@ capabilities {
   internal_display: true
   graphics: "graphicsval"
   gpu_family: "gpufamilyval"
+  gpu_id: "gpuidval"
   flashrom: true
   fingerprint: true
   detachablebase: true
@@ -384,6 +388,7 @@ var fullDimensions = Dimensions{
 	"label-flashrom":                {"True"},
 	"label-form_factor":             {"FORM_FACTOR_CLAMSHELL"},
 	"label-gpu_family":              {"gpufamilyval"},
+	"label-gpu_id":                  {"gpuidval"},
 	"label-graphics":                {"graphicsval"},
 	"label-hangout_app":             {"True"},
 	"label-hwid_sku":                {"eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"},
@@ -419,6 +424,7 @@ var fullDimensions = Dimensions{
 	"label-wifi_state":              {"ACCEPTABLE"},
 	"label-bluetooth_state":         {"NEED_REPLACEMENT"},
 	"label-cellular_modem_state":    {"NEED_REPLACEMENT"},
+	"label-starfish_state":          {"BROKEN"},
 	"label-servo_state":             {"WORKING"},
 	"label-servo_component":         {"servo_v4", "ccd_cr50"},
 	"label-servo_usb_state":         {"NEED_REPLACEMENT"},
