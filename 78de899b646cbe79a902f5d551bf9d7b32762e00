@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f899728_90f9925d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/device_manager_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-15T21:14:01Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/common_lib/common` to fix this.\n\nPlease fix.",
+      "parentUuid": "9e4e9354_2ba41de4",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "78de899b646cbe79a902f5d551bf9d7b32762e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
