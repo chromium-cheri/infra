@@ -24,8 +24,8 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/cipd/version"
+	"infra/build/siso/auth"
 
-	"infra/build/siso/auth/cred"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/reapi/digest"
@@ -184,7 +184,7 @@ func dialOptions(keepAliveParams keepalive.ClientParameters) []grpc.DialOption {
 }
 
 // New creates new remote exec API client.
-func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
+func New(ctx context.Context, cred auth.Cred, opt Option) (*Client, error) {
 	if opt.Address == "" {
 		return nil, errors.New("no reapi address")
 	}

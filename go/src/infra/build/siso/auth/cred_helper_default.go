@@ -4,7 +4,7 @@
 
 //go:build !linux
 
-package cred
+package auth
 
 // DefaultCredentialHelper returns default credential helper's path.
 func DefaultCredentialHelper() string {

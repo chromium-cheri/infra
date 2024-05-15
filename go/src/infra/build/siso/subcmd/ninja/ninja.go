@@ -34,12 +34,12 @@ import (
 	mrpb "google.golang.org/genproto/googleapis/api/monitoredres"
 	"google.golang.org/grpc/grpclog"
 
-	"go.chromium.org/luci/auth"
+	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
+	"infra/build/siso/auth"
 
-	"infra/build/siso/auth/cred"
 	"infra/build/siso/build"
 	"infra/build/siso/build/buildconfig"
 	"infra/build/siso/build/ninjabuild"
@@ -60,7 +60,7 @@ const ninjaUsage = `build the requested targets as ninja.
 `
 
 // Cmd returns the Command for the `ninja` subcommand provided by this package.
-func Cmd(authOpts cred.Options, version string) *subcommands.Command {
+func Cmd(authOpts auth.Options, version string) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "ninja <args>...",
 		ShortDesc: "build the requests targets as ninja",
@@ -78,7 +78,7 @@ func Cmd(authOpts cred.Options, version string) *subcommands.Command {
 
 type ninjaCmdRun struct {
 	subcommands.CommandRunBase
-	authOpts cred.Options
+	authOpts auth.Options
 	version  string
 	started  time.Time
 
@@ -166,7 +166,7 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 		var errFlag flagError
 		var errBuild buildError
 		switch {
-		case errors.Is(err, auth.ErrLoginRequired):
+		case errors.Is(err, luciauth.ErrLoginRequired):
 			fmt.Fprintf(os.Stderr, "need to login: run `siso login`\n")
 		case errors.Is(err, errNothingToDo):
 			msgPrefix := "Everything is up-to-date"
@@ -387,12 +387,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	buildID := uuid.New().String()
 	projectID := c.reopt.UpdateProjectID(c.projectID)
 
-	var credential cred.Cred
+	var credential auth.Cred
 	if projectID != "" {
 		// TODO: can be async until cred is needed?
 		spin := ui.Default.NewSpinner()
 		spin.Start("init credentials")
-		credential, err = cred.New(ctx, c.authOpts)
+		credential, err = auth.New(ctx, c.authOpts)
 		if err != nil {
 			spin.Stop(errors.New(""))
 			return stats, err
@@ -858,7 +858,7 @@ func (c *ninjaCmdRun) initWorkdirs(ctx context.Context) (string, error) {
 	return execRoot, nil
 }
 
-func (c *ninjaCmdRun) initCloudLogging(ctx context.Context, projectID, buildID, execRoot string, credential cred.Cred) (context.Context, string, func(), error) {
+func (c *ninjaCmdRun) initCloudLogging(ctx context.Context, projectID, buildID, execRoot string, credential auth.Cred) (context.Context, string, func(), error) {
 	log.Infof("enable cloud logging project=%s id=%s", projectID, buildID)
 
 	// log_id: "siso.log" and "siso.step"
@@ -902,7 +902,7 @@ func (c *ninjaCmdRun) initCloudLogging(ctx context.Context, projectID, buildID, 
 	}, nil
 }
 
-func (c *ninjaCmdRun) initCloudProfiler(ctx context.Context, projectID string, credential cred.Cred) {
+func (c *ninjaCmdRun) initCloudProfiler(ctx context.Context, projectID string, credential auth.Cred) {
 	clog.Infof(ctx, "enable cloud profiler %q in %s", c.cloudProfilerServiceName, projectID)
 	err := profiler.Start(profiler.Config{
 		Service:        c.cloudProfilerServiceName,
@@ -915,7 +915,7 @@ func (c *ninjaCmdRun) initCloudProfiler(ctx context.Context, projectID string, c
 	}
 }
 
-func (c *ninjaCmdRun) initCloudTrace(ctx context.Context, projectID string, credential cred.Cred) *trace.Exporter {
+func (c *ninjaCmdRun) initCloudTrace(ctx context.Context, projectID string, credential auth.Cred) *trace.Exporter {
 	clog.Infof(ctx, "enable trace in %s [trace > %s]", projectID, c.traceThreshold)
 	traceExporter, err := trace.NewExporter(ctx, trace.Options{
 		ProjectID:     projectID,
@@ -1433,7 +1433,7 @@ type dataSource struct {
 	client *reapi.Client
 }
 
-func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential cred.Cred) (dataSource, error) {
+func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential auth.Cred) (dataSource, error) {
 	if !c.localCacheEnable {
 		c.cacheDir = ""
 	}

@@ -10,13 +10,13 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"infra/build/siso/auth/cred"
+	"infra/build/siso/auth"
 )
 
 const stateFile = ".siso_fs_state"
 
 // Cmd returns the Command for the `fs` subcommand provided by this package.
-func Cmd(authOpts cred.Options) *subcommands.Command {
+func Cmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "fs <subcommand>",
 		ShortDesc: "access siso hashfs data",
@@ -47,7 +47,7 @@ func Cmd(authOpts cred.Options) *subcommands.Command {
 
 type fsRun struct {
 	subcommands.CommandRunBase
-	authOpts cred.Options
+	authOpts auth.Options
 	app      *subcommands.DefaultApplication
 }
 
