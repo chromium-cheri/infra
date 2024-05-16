@@ -217,6 +217,7 @@ func (inv *Inventory) makeChromeOsDutProto(di *deviceInfo) (*labapi.Dut, error) 
 				SimInfos:       getSimInfo(d.GetSiminfo()),
 				ModemInfo:      getModemInfo(d.GetModeminfo()),
 				Cellular:       getCellular(p),
+				PasitHost:      GetPasitHost(p.GetPasitHost()),
 			},
 		},
 		CacheServer: &labapi.CacheServer{
@@ -562,6 +563,38 @@ func getCellular(src *lab.Peripherals) *labapi.Cellular {
 	return &labapi.Cellular{
 		Carrier: src.GetCarrier(),
 	}
+}
+
+func GetPasitHost(src *lab.PasitHost) *labapi.PasitHost {
+	r := &labapi.PasitHost{
+		Hostname:    src.GetHostname(),
+		Devices:     make([]*labapi.PasitHost_Device, len(src.GetDevices())),
+		Connections: make([]*labapi.PasitHost_Connection, len(src.GetConnections())),
+	}
+	for i, d := range src.GetDevices() {
+		r.Devices[i] = &labapi.PasitHost_Device{
+			Id:    d.GetId(),
+			Model: d.GetModel(),
+			Type:  labapi.PasitHost_Device_Type(d.GetType()),
+		}
+		if d.GetPowerSupply() != nil {
+			r.Devices[i].PowerSupply = &labapi.PasitHost_Device_PowerSupply{
+				Current: d.GetPowerSupply().GetCurrent(),
+				Voltage: d.GetPowerSupply().GetVoltage(),
+				Power:   d.GetPowerSupply().GetPower(),
+			}
+		}
+	}
+	for i, c := range src.GetConnections() {
+		r.Connections[i] = &labapi.PasitHost_Connection{
+			ParentPort: c.ParentPort,
+			ParentId:   c.ParentId,
+			ChildId:    c.ChildId,
+			Speed:      c.Speed,
+			Type:       c.Type,
+		}
+	}
+	return r
 }
 
 func getModemInfo(src *lab.ModemInfo) *labapi.ModemInfo {
