@@ -44,8 +44,8 @@ type VersionMismatch struct {
 type ValidationResult struct {
 	// Non-Lowercase entries
 	NonLowercaseEntries []string `json:"non_lowercase_entries"`
-	// MissingBoards are the boards that don't have a metadata file in Google Storage.
-	MissingBoards []string `json:"missing_boards"`
+	// MissingBoardModels are the board+models that don't have a metadata file in Google Storage.
+	MissingBoardModels []*BoardModel `json:"missing_board_models"`
 	// FailedToLookup are board/model pairs that aren't present in the descriptions fetched from Google Storage.
 	FailedToLookup []*BoardModel `json:"failed_to_lookup"`
 	// InvalidVersions is the list of entries where the version in the config file does not match Google Storage.
@@ -57,13 +57,13 @@ type ValidationResult struct {
 // RemoveAllowedDUTs removes DUTs that are exempted from the validation error summary.
 // examples include labstations
 func (r *ValidationResult) RemoveAllowedDUTs() {
-	var newMissingBoards []string
+	var newMissingBoardModels []*BoardModel
 	var newFailedToLookup []*BoardModel
 	var newInvalidVersions []*VersionMismatch
-	if len(r.MissingBoards) != 0 {
-		for _, item := range r.MissingBoards {
-			if !missingBoardAllowList[item] {
-				newMissingBoards = append(newMissingBoards, item)
+	if len(r.MissingBoardModels) != 0 {
+		for _, item := range r.MissingBoardModels {
+			if !missingBoardAllowList[item.BuildTarget] {
+				newMissingBoardModels = append(newMissingBoardModels, item)
 			}
 		}
 	}
@@ -81,14 +81,14 @@ func (r *ValidationResult) RemoveAllowedDUTs() {
 			}
 		}
 	}
-	r.MissingBoards = newMissingBoards
+	r.MissingBoardModels = newMissingBoardModels
 	r.FailedToLookup = newFailedToLookup
 	r.InvalidVersions = newInvalidVersions
 }
 
 // AnomalyCount counts the total number of issues found in the results summary.
 func (r *ValidationResult) AnomalyCount() int {
-	return len(r.MissingBoards) + len(r.FailedToLookup) + len(r.InvalidVersions) + len(r.NonLowercaseEntries) + len(r.InvalidFaftVersions)
+	return len(r.MissingBoardModels) + len(r.FailedToLookup) + len(r.InvalidVersions) + len(r.NonLowercaseEntries) + len(r.InvalidFaftVersions)
 }
 
 type downloader func(gsPath gs.Path) ([]byte, error)
@@ -177,7 +177,7 @@ func (r *Reader) ValidateConfig(ctx context.Context, sv *labPlatform.StableVersi
 			continue
 		}
 		if _, err := r.getAllModelsForBuildTarget(ctx, bt, model, version); err != nil {
-			out.MissingBoards = append(out.MissingBoards, bt)
+			out.MissingBoardModels = append(out.MissingBoardModels, &BoardModel{bt, model})
 			continue
 		}
 		cfgCrosVersions[combined] = version
@@ -196,7 +196,7 @@ func (r *Reader) ValidateConfig(ctx context.Context, sv *labPlatform.StableVersi
 // allModels returns a mapping from model names to firmware versions given a buildTaret and CrOS version.
 func (r *Reader) getAllModelsForBuildTarget(ctx context.Context, buildTarget string, model string, version string) (map[string]string, error) {
 	if err := r.maybeDownloadFile(ctx, buildTarget, version); err != nil {
-		logging.Errorf(ctx, "failed to get CrOS image from GCS for board=%q, model=%q, os=%q from path: %q",
+		logging.Errorf(ctx, "failed to get stable version metadata from GCS for board=%q, model=%q, os=%q from path: %q",
 			buildTarget, model, version, crosImagePath(buildTarget, version))
 		return nil, fmt.Errorf("all models: downloading: %w", err)
 	}
@@ -259,6 +259,7 @@ func isLowercase(s string) bool {
 	return true
 }
 
+// Caches a known firmware version for a given board, OS version, and model.
 func set(m *map[string]map[string]map[string]string, board string, version string, model string, fwversion string) {
 	if m == nil {
 		v := make(map[string]map[string]map[string]string)
@@ -276,6 +277,7 @@ func set(m *map[string]map[string]map[string]string, board string, version strin
 	(*m)[board][version][model] = fwversion
 }
 
+// Gets the cached firmware version for a given board, OS version, and model.
 func get(m *map[string]map[string]map[string]string, board string, version string, model string) string {
 	if m == nil {
 		v := make(map[string]map[string]map[string]string)
