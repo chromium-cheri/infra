@@ -85,6 +85,9 @@ const (
 	RdbPublishStartCmdType  interfaces.CommandType = "RdbPublishStart"
 	RdbPublishUploadCmdType interfaces.CommandType = "RdbPublishUpload"
 
+	PostProcessStartCmdType         interfaces.CommandType = "PostProcessStart"
+	PostProcessRunActivitiesCmdType interfaces.CommandType = "PostProcessRunActivities"
+
 	// Ufs related commands
 	UpdateDutStateCmdType interfaces.CommandType = "UpdateDutState"
 

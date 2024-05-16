@@ -122,6 +122,13 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 		}
 		exec = executors.NewCrosTestExecutor(container)
 
+	case executors.PostProcessExecutorType:
+		container, err := cfg.ContainerConfig.GetContainer(containers.PostProcessTemplatedContainerType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+		}
+		exec = executors.NewPostProcessExecutor(container)
+
 	case executors.CrosGcsPublishExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosGcsPublishTemplatedContainerType)
 		if err != nil {
