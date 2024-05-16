@@ -38,6 +38,7 @@ case $_3PP_PLATFORM in
     # Move /usr/bin to the end of PATH because otherwise nmake will use
     # /usr/bin/link, which doesn't work, instead of the MSVC linker.
     PATH=$(echo $PATH | sed 's/:\/usr\/bin//g'):/usr/bin
+    unset perl # Unset ${perl} from pkgbuild. This will confuse Configure.
     ;;
   *)
     PTHREAD="-lpthread"
