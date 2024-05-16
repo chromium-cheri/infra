@@ -23,6 +23,30 @@
       },
       "revId": "78de899b646cbe79a902f5d551bf9d7b32762e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca60a5b_6f3c77ea",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/device_manager_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-05-16T15:49:13Z",
+      "side": 1,
+      "message": "haven\u0027t figured out how to disable or fulfill this check, this is the order that i get when running `go fmt` and `golangci-lint` returns `command not found`. :(",
+      "parentUuid": "8f899728_90f9925d",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "78de899b646cbe79a902f5d551bf9d7b32762e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
