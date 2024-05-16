@@ -254,6 +254,9 @@ type QueryResult struct {
 // MetricSaver a function to provide contextless saver of metrics.
 type MetricSaver func(action *Action) error
 
+// AsyncMetricSaver saves a metrics action asynchronously.
+type AsyncMetricSaver func(action *Action)
+
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
