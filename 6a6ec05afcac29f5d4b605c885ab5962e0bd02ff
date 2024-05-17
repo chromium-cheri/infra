@@ -3,6 +3,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "801dda61_085d4284",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-17T19:45:04Z",
+      "side": 1,
+      "message": "Do you know if there\u0027s a use case for internal satlab users setting up a separate satlab account that needs to be reported in their own account?\n\nFor moblab there were such uses in the past and wonder if there\u0027s also that need for satlab. Perhaps we just treat them as \"partner\" account?",
+      "fixSuggestions": [
+        {
+          "fixId": "1ea39880_ffa3ec97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Set default account ID as Google ID from Testhaus.\n\t\t// Account ID in PartnerInfo is set only for Partner accounts.\n\t\t// TODO(b/254161111): Set account ID for internal Satlab users.\n\t\taccountIDTag :\u003d \"0\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6a6ec05afcac29f5d4b605c885ab5962e0bd02ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b6e919a_8c6f0cd0",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
         "patchSetId": 3
