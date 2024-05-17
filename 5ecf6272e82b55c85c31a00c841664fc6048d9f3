@@ -16,6 +16,24 @@
       "message": "@chok@google.com we have an experiment builder catched an error: https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8747742583684496369/+/u/experimental_pkgbuild/build_packages/u/step/170/log/1\n\n```\n/b/s/w/ir/x/w/_pkgbuild/store/temp/cpython3_dyn-ov9rv4osa0claf6d85bhkfuvh4-3937555232/src/tmpzrdlk393test_python/install/bin/python3: error while loading shared libraries: libpython3.11.so.1.0: cannot open shared object file: No such file or directory\n```\n\nIIUC we don\u0027t set rpath and the .so isn\u0027t in the default lib search path, elf loader (assuming ld.so) isn\u0027t able to find the .so file we bundled.\n\nMaybe we can try use -rpath in LDFLAGS with $ORIGIN.",
       "revId": "5ecf6272e82b55c85c31a00c841664fc6048d9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb809e4_d1c95e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333190
+      },
+      "writtenOn": "2024-05-17T01:37:27Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this experimental builder and the existing CQ builders that passed before?\n\nI had to add `LD_LIBRARY_PATH` in `python_test.py` for get the existing CQ tests (see [diff](https://diff.googleplex.com/#key\u003d3Q1aUY0QAeEk) for reference). Perhaps the new experimental builder doesn\u0027t like the hardcoded \"/work/checkout\" path that we expect the built dynamic libraries to be in?",
+      "parentUuid": "80de197c_671d2704",
+      "revId": "5ecf6272e82b55c85c31a00c841664fc6048d9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
