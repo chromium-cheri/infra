@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6531bb_b2fa0467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-17T23:38:34Z",
+      "side": 1,
+      "message": "let chat first to understand it.",
+      "revId": "943b798842b42032314277e1040fd41ec1be4191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77cef0ce_0423f5a3",
@@ -73,6 +90,30 @@
       "side": 1,
       "message": "It\u0027s used to extract additional schedulable labels from the pasit_host topology. E.g. we want to be able to schedule against DUTs with specific monitor or dock models.\n\nI left it outside of the `PasitHost` since it\u0027s only used for scheduling so it\u0027s not really part of the topology, it\u0027s just derived from it.",
       "parentUuid": "77cef0ce_0423f5a3",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "943b798842b42032314277e1040fd41ec1be4191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6079b20_3a76feeb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-17T23:38:34Z",
+      "side": 1,
+      "message": "can we use unum for that or something predefined to avoid incorrect usage if that?\n\nprobably we need understand how often or uniq values will be there.",
+      "parentUuid": "b8072223_6d616fef",
       "range": {
         "startLine": 61,
         "startChar": 3,
