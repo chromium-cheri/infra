@@ -34,6 +34,24 @@
       "parentUuid": "80de197c_671d2704",
       "revId": "5ecf6272e82b55c85c31a00c841664fc6048d9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bbd49d_15a21660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-05-17T06:12:29Z",
+      "side": 1,
+      "message": "We use a random tmp dir for running tests in the experimental builder (it\u0027s a different implementation).\nI realized maybe for your use case olny .so is needed? So the broken python3 (without LD_LIBRARY_PATH) may not be a issue.\n\nAnyway, I have updated the script to add `$ORIGIN/../lib` as rpath. Could you verify whether this works for you? Thanks.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5546861",
+      "parentUuid": "9eb809e4_d1c95e48",
+      "revId": "5ecf6272e82b55c85c31a00c841664fc6048d9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
