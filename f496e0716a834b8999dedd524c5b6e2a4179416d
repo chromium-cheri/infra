@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a844d65_3ff8e42a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-17T04:15:31Z",
+      "side": 1,
+      "message": "LGTM with some comments.",
+      "revId": "f496e0716a834b8999dedd524c5b6e2a4179416d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13378925_1b851750",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-17T04:15:31Z",
+      "side": 1,
+      "message": "Trimming the space before checking for empty is better here.",
+      "fixSuggestions": [
+        {
+          "fixId": "af37e8b3_39e6b1c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/machine.go",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif strings.TrimSpace(machine.SerialNumber) \u003d\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f496e0716a834b8999dedd524c5b6e2a4179416d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dced880a_22dc210f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-17T04:15:31Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "f496e0716a834b8999dedd524c5b6e2a4179416d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd12785_57ee5a72",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-05-17T04:15:31Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "f496e0716a834b8999dedd524c5b6e2a4179416d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
