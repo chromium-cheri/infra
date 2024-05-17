@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988a2d5b_fcd203c6",
+        "filename": "go/src/infra/cros/karte/api/storage_policy.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-17T18:03:14Z",
+      "side": 1,
+      "message": "honestly it feels like overkill. \n\nI think the `StoragePolicy` can be enum with options (undefined, store, skip)\n\ni do not understand combinations with custom and datastore policy? are we goin to introduce bigquery policy? in short: why do we need object?",
+      "fixSuggestions": [
+        {
+          "fixId": "055bbd36_9044cf60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/karte/api/storage_policy.proto",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "// StoragePolicy controls where and how the Karte records will be stored. For\n// example, will we skip BigQuery.\n"
+            },
+            {
+              "path": "go/src/infra/cros/karte/api/storage_policy.proto",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  // StoragePolicy controls whether the record is written to datastore.\n  enum StoragePolicy {\n    STORAGE_POLICY_UNSPECIFIED \u003d 0;\n    STORAGE_POLICY_STORE \u003d 1;\n    STORAGE_POLICY_SKIP \u003d 2;\n"
+            },
+            {
+              "path": "go/src/infra/cros/karte/api/storage_policy.proto",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  StoragePolicy storage_policy \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "084098d8b8f1f9101b86a0646ac2d6bdad10a24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0b0761_a2b0c609",
+        "filename": "go/src/infra/cros/karte/api/storage_policy.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-17T18:03:14Z",
+      "side": 1,
+      "message": "please update default value based on policy recomendation http://go/aip/126 and add description for each value.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "160c012d_66c9c4ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/karte/api/storage_policy.proto",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    DEFAULT \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "084098d8b8f1f9101b86a0646ac2d6bdad10a24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
