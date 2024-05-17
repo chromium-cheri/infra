@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fc812d_f8b55851",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-17T00:29:47Z",
+      "side": 1,
+      "message": "These two fields seems no longer in use, can delete them.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98e93c1d_22dca997",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\t// AfterLookup are board/model pairs that aren\u0027t present in the descriptions fetched from Google Storage.\n\tAfterLookup []*BoardModel `json:\"after_lookup\"`\n"
+            },
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\tvar newAfterLookup []*BoardModel\n"
+            },
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\tif len(r.AfterLookup) !\u003d 0 {\n\t\tfor _, item :\u003d range r.AfterLookup {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tnewAfterLookup \u003d append(newAfterLookup, item)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\tr.AfterLookup \u003d newAfterLookup\n"
+            },
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\treturn len(r.MissingBoardModels) + len(r.AfterLookup) + len(r.InvalidVersions) + len(r.NonLowercaseEntries) + len(r.InvalidFaftVersions)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bdf0c621aa1a90aa829822a85923a3626bfe04cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367f47bc_6bebba2c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-17T00:29:47Z",
+      "side": 1,
+      "message": "I think we can remove this function entirely, as looks like we don\u0027t need allowlist anymore(in the light of entries causing a failure should be fixed or deleted from stable_version config).",
+      "fixSuggestions": [
+        {
+          "fixId": "1a5b748a_c18cdf87",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bdf0c621aa1a90aa829822a85923a3626bfe04cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
