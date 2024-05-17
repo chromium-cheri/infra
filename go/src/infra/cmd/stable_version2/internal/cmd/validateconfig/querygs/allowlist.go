@@ -8,6 +8,7 @@
 
 package querygs
 
+// List of boards that are exempt from validation errors. ie: labstations
 var missingBoardAllowList map[string]bool = stringSliceToStringSet([]string{
 	// The boards atlas_arm64 through x86_zgb_he are legacy allowlist exceptions.
 	// Remove them when possible.

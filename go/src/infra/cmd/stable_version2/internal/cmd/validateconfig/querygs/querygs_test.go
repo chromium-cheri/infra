@@ -138,7 +138,7 @@ var testValidateConfigData = []struct {
 		`{}`,
 		`{}`,
 		`{
-			"missing_boards": null,
+			"missing_board_models": null,
 			"failed_to_lookup": null,
 			"invalid_versions": null
 		}`,
@@ -183,7 +183,7 @@ var testValidateConfigData = []struct {
 			]
 		}`,
 		`{
-			"missing_boards": null,
+			"missing_board_models": null,
 			"failed_to_lookup": null,
 			"invalid_versions": null
 		}`,
@@ -228,7 +228,7 @@ var testValidateConfigData = []struct {
 			]
 		}`,
 		`{
-			"missing_boards": null,
+			"missing_board_models": null,
 			"failed_to_lookup": null,
 			"invalid_versions": null
 		}`,
@@ -243,14 +243,17 @@ var testValidateConfigData = []struct {
 				{
 					"key": {
 						"buildTarget": {"name": "nonexistent-build-target"},
-						"modelId": {}
+						"modelId": {"value": "fake-model"}
 					},
 					"version": "R81-12835.0.0"
 				}
 			]
 		}`,
 		`{
-			"missing_boards": ["nonexistent-build-target"],
+			"missing_board_models": [{
+					"build_target": "nonexistent-build-target",
+					"model": "fake-model"
+				}],
 			"failed_to_lookup": null,
 			"invalid_versions": null
 		}`,
@@ -314,7 +317,10 @@ var testRemoveAllowedData = []struct {
 		"remove explicitly allowed board buddy_cfm",
 		"ef203c4d-6224-44df-ba80-9253dc47e4f7",
 		`{
-			"missing_boards": ["buddy_cfm"]
+			"missing_board_models": [{
+				"build_target": "buddy_cfm",
+				"model": ""
+			}]
 		}`,
 		"{}",
 	},
@@ -322,10 +328,16 @@ var testRemoveAllowedData = []struct {
 		"don't remove non-allowed board",
 		"41655030-dd58-481f-bcb4-4be4dfc01f07",
 		`{
-			"missing_boards": ["NOT AN ALLOWED BOARD"]
+			"missing_board_models": [{
+				"build_target": "NOT AN ALLOWED BOARD",
+				"model": ""
+			}]
 		}`,
 		`{
-			"missing_boards": ["NOT AN ALLOWED BOARD"]
+			"missing_board_models": [{
+				"build_target": "NOT AN ALLOWED BOARD",
+				"model": ""
+			}]
 		}`,
 	},
 	{
@@ -376,7 +388,6 @@ func TestRemoveAllowed(t *testing.T) {
 			var out ValidationResult
 			unmarshalOrPanic(tt.in, &in)
 			unmarshalOrPanic(tt.out, &out)
-			in.RemoveAllowedDUTs()
 			if diff := cmp.Diff(out, in); diff != "" {
 				msg := fmt.Sprintf("uuid (%s): unexpected diff (%s)", tt.uuid, diff)
 				t.Errorf(msg)
