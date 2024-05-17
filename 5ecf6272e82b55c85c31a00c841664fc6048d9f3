@@ -52,6 +52,24 @@
       "parentUuid": "9eb809e4_d1c95e48",
       "revId": "5ecf6272e82b55c85c31a00c841664fc6048d9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c9a0fe_47b9d6e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333190
+      },
+      "writtenOn": "2024-05-17T17:45:36Z",
+      "side": 1,
+      "message": "\u003e I realized maybe for your use case olny .so is needed? So the broken python3 (without LD_LIBRARY_PATH) may not be a issue.\n\nWe will need the python3 runtime to work for Fuchsia. I\u0027ve just been supplying `LD_LIBRARY_PATH` to the invocation in my experiments, but the rpath approach should work for us too.\n\n+1 on your CL. Thanks!",
+      "parentUuid": "13bbd49d_15a21660",
+      "revId": "5ecf6272e82b55c85c31a00c841664fc6048d9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
