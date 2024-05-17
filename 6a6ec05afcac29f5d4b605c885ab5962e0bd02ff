@@ -40,6 +40,30 @@
       ],
       "revId": "6a6ec05afcac29f5d4b605c885ab5962e0bd02ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370ae6bf_c3d20032",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-05-17T04:26:31Z",
+      "side": 1,
+      "message": "When accountID is unset, by default it is 0.",
+      "parentUuid": "1b6e919a_8c6f0cd0",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 262,
+        "endChar": 21
+      },
+      "revId": "6a6ec05afcac29f5d4b605c885ab5962e0bd02ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
