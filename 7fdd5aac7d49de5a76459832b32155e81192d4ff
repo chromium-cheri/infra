@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbd128fe_e539b0b6",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-17T00:23:43Z",
+      "side": 1,
+      "message": "At this call site, this thing is pretty much the vanilla context populated by `buildbucket.Main`. It either has no timeout or it has a generous one.\n\nI\u0027m tempted to do the Simplest Thing That Could Possibly Work™ in this case.\n\nHowever, just as a bit of warning, we have had problems with contexts becoming canceled and firing at the wrong time in this project, so we might need to take a look at the context use after this.",
+      "parentUuid": "6212e8ed_e657e895",
+      "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61f2678b_74da47d2",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-16T23:39:44Z",
       "side": 1,
       "message": "you need to specify max number of leasable batches to get concurrency",
+      "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20006015_cde12c8d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-17T00:23:43Z",
+      "side": 1,
+      "message": "Interesting. I thought default was unlimited goroutines at the same time.\n\nIs that a reasonable default? Can we default `BatchItemsMax` to `8` or `4` or `10` or something in the library?",
+      "parentUuid": "61f2678b_74da47d2",
       "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
