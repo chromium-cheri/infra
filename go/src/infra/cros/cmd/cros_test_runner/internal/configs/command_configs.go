@@ -226,6 +226,20 @@ func (cfg *CommandConfig) GetCommand(
 		}
 		cmd = commands.NewCpconPublishUploadCmd(exec)
 
+	case commands.PostProcessStartCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = commands.NewPostProcessServiceStartCmd(exec)
+
+	case commands.PostProcessRunActivitiesCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = commands.NewPostProcessRunActivitiesCmd(exec)
+
 	case commands.ProcessResultsCmdType:
 		cmd = commands.NewProcessResultsCmd()
 

@@ -29,6 +29,7 @@ const (
 	GenericTestsExecutorType     interfaces.ExecutorType = "GenericTestsExecutor"
 	GenericPublishExecutorType   interfaces.ExecutorType = "GenericPublishExecutor"
 	GenericServiceExecutorType   interfaces.ExecutorType = "GenericServiceExecutor"
+	PostProcessExecutorType      interfaces.ExecutorType = "PostProcessExecutor"
 
 	// For testing purpose only
 	NoExecutorType interfaces.ExecutorType = "NoExecutor"
