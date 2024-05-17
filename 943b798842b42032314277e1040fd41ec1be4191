@@ -16,6 +16,47 @@
       "message": "Ok, ready for review. Moved to using PasitHost in `config/api` directly to limit the number of proto \u0026 adapter changes.",
       "revId": "943b798842b42032314277e1040fd41ec1be4191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cef0ce_0423f5a3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-17T23:07:59Z",
+      "side": 1,
+      "message": "how it will be used, and why that is not part of the host?",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db8028dd_fe9c4294",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  // The features supported by the pasit testbed. This is generally a list of\n  // all of the device models in the testbed, eg. docks, monitors, cameras, etc.\n  // This is used to determine the testbed\u0027s capabilities, and is not\n  // necessarily a comprehensive list of all devices in the testbed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "943b798842b42032314277e1040fd41ec1be4191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
