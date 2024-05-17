@@ -122,6 +122,30 @@
       },
       "revId": "943b798842b42032314277e1040fd41ec1be4191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c7c5a9_44fb1046",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-17T23:49:17Z",
+      "side": 1,
+      "message": "enums wouldn\u0027t be possible to maintain. The goal is for partners to be able to create their own setups locally so any time they wanted to deploy a new monitor, dock, storage device, etc we would require an infra change to support it. Ideally we would need at most a test-side change via `TestbedDeps`.\n\nRealistically this value won\u0027t be more than about 5 or so entries long at max. We could add additional checks as part of the shivas command to prevent misuse.",
+      "parentUuid": "a6079b20_3a76feeb",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "943b798842b42032314277e1040fd41ec1be4191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
