@@ -146,6 +146,30 @@
       },
       "revId": "943b798842b42032314277e1040fd41ec1be4191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d16d24_0944b52f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-18T00:14:52Z",
+      "side": 1,
+      "message": "i think we miss understand - labels with usages. if partner has setup with custom component then it is setup to used for that.\n\nLet think: if we have 2 setup with different storages. \n- does all of them will be in the same pool?\n- does tests will be targeting for each combination of feature?\n- does the test will be scheduled for each setup?\n\nI can be incorrect in understanding the field. please give an example you see of usages.",
+      "parentUuid": "38c7c5a9_44fb1046",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "943b798842b42032314277e1040fd41ec1be4191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
