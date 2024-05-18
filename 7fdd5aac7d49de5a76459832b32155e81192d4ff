@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f33d3a0_786bcf62",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-18T00:21:40Z",
+      "side": 1,
+      "message": "nits: i think we can reuse previous type as it is without changes and only change implementation. implementation can never return error.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d57969dd_ff7ca5bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "// MetricSaver saves a metrics action.\ntype MetricSaver func(ctx context.Context, action *Action) error\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6212e8ed_e657e895",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 2
@@ -31,6 +72,24 @@
       "writtenOn": "2024-05-17T00:23:43Z",
       "side": 1,
       "message": "At this call site, this thing is pretty much the vanilla context populated by `buildbucket.Main`. It either has no timeout or it has a generous one.\n\nI\u0027m tempted to do the Simplest Thing That Could Possibly Work™ in this case.\n\nHowever, just as a bit of warning, we have had problems with contexts becoming canceled and firing at the wrong time in this project, so we might need to take a look at the context use after this.",
+      "parentUuid": "6212e8ed_e657e895",
+      "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6846e1e_4898dc00",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-18T00:21:40Z",
+      "side": 1,
+      "message": "i think it can be canceled at this point and if that happened then we need 5 seconds to store data. (if canceled by child actions or we ended actions too fast)",
       "parentUuid": "6212e8ed_e657e895",
       "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -67,6 +126,47 @@
       "side": 1,
       "message": "Interesting. I thought default was unlimited goroutines at the same time.\n\nIs that a reasonable default? Can we default `BatchItemsMax` to `8` or `4` or `10` or something in the library?",
       "parentUuid": "61f2678b_74da47d2",
+      "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c3996a_da1d66ba",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-18T00:21:40Z",
+      "side": 1,
+      "message": "please log errors by using provided context.",
+      "range": {
+        "startLine": 714,
+        "startChar": 4,
+        "endLine": 714,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f054b4d_07aa70db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/recovery.go",
+              "range": {
+                "startLine": 714,
+                "startChar": 0,
+                "endLine": 714,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlog.Errorf(ctx, \"Failed to save metric: %s\", err)\n"
+            }
+          ]
+        }
+      ],
       "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
