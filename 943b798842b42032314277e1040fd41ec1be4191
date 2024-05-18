@@ -170,6 +170,30 @@
       },
       "revId": "943b798842b42032314277e1040fd41ec1be4191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a26a14_a437950e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-18T00:34:36Z",
+      "side": 1,
+      "message": "Tagged you in a doc explaining our use case, but ultimately:\n```\ndoes all of them will be in the same pool?\n```\nYes they should all be in the same pool.\n\n```\ndoes tests will be targeting for each combination of feature?\n```\nYes, we will want to target each individual model. E.g. we want to run the same test against 2 brands of storage devices, this could be in one or more testbeds.\n\n```\ndoes the test will be scheduled for each setup?\n```\nYes we want to schedule the test against each component, even if they are in the same testbed. Our equivalence class in this case includes the storage devices model.",
+      "parentUuid": "07d16d24_0944b52f",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "943b798842b42032314277e1040fd41ec1be4191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
