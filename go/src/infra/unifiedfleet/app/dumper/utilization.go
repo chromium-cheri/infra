@@ -10,6 +10,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 
@@ -41,6 +42,9 @@ var suMetric = metric.NewInt(
 // reportUFSInventoryCronHandler push the ufs duts metrics to tsmon
 func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 	logging.Infof(ctx, "Reporting UFS inventory DUT metrics")
+	// Reset the metric to stop reporting no-longer-existing devices and states.
+	tsmon.GetState(ctx).Store().Reset(ctx, suMetric)
+
 	env := config.Get(ctx).SelfStorageBucket
 	// Set namespace to OS to get only MachineLSEs for chromeOS.
 	ctx, err = util.SetupDatastoreNamespace(ctx, util.OSNamespace)
