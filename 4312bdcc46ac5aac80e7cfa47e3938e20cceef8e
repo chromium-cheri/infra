@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8eca549_67ed4c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-20T23:01:16Z",
+      "side": 1,
+      "message": "This will not work reliably. When using the default server-managed tsmon state, metric flushing happens in background asynchronously. It means, for example, that flushing may happen right after Reset, before metrics are populated (resulting in the gap in the data). Other race conditions are possible too (e.g. only half of metrics reported if the flush happens in the middle of reportUFSInventoryCronHandler execution).",
+      "revId": "4312bdcc46ac5aac80e7cfa47e3938e20cceef8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
