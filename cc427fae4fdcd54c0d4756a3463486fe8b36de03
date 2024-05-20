@@ -16,6 +16,46 @@
       "message": "Thanks for the feedback and guidance, Garry! I ended up making a bunch of changes now that I realize that all metadata.json parsing logic can be removed. \n\nPTAL again - this CL is very different now.",
       "revId": "cc427fae4fdcd54c0d4756a3463486fe8b36de03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68994c9f_6fb4c4ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T17:28:08Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "cc427fae4fdcd54c0d4756a3463486fe8b36de03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901294db_3ead3dea",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T17:28:08Z",
+      "side": 1,
+      "message": "This `+` is not needed.",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "cc427fae4fdcd54c0d4756a3463486fe8b36de03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
