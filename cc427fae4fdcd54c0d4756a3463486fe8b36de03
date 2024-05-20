@@ -56,6 +56,30 @@
       },
       "revId": "cc427fae4fdcd54c0d4756a3463486fe8b36de03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0755730_7da3259f",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-20T17:46:43Z",
+      "side": 1,
+      "message": "Oh wow, I\u0027m surprised that was allowed - great catch, thank you!",
+      "parentUuid": "901294db_3ead3dea",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "cc427fae4fdcd54c0d4756a3463486fe8b36de03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
