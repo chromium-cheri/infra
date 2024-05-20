@@ -8,6 +8,7 @@ package main
 import (
 	"context"
 	"flag"
+	"time"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
@@ -15,9 +16,14 @@ import (
 	scron "go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
 
+	"infra/cros/botsregulator/internal/cache"
 	"infra/cros/botsregulator/internal/cron"
 	"infra/cros/botsregulator/internal/regulator"
 )
+
+// TTL is the time to live for BotsRegulator cache entries.
+// This is used to avoid unnecessary cron runs.
+const TTL = time.Hour
 
 func main() {
 	mods := []module.Module{
@@ -30,6 +36,10 @@ func main() {
 
 	server.Main(nil, mods, func(srv *server.Server) error {
 		logging.Infof(srv.Context, "starting server")
+		// simpleCache keeps track of the previous migration file.
+		// The cache is stored in the server's context.
+		simpleCache := cache.NewCache[string, [64]byte](TTL)
+		srv.Context = cache.WithCache(srv.Context, simpleCache)
 
 		scron.RegisterHandler("regulate-bots", func(ctx context.Context) error {
 			ctx = logging.SetField(ctx, "activity", "regulate-bots")
