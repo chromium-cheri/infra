@@ -9,6 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
+	"infra/cros/botsregulator/internal/cache"
 	"infra/cros/botsregulator/internal/migrator"
 	"infra/cros/botsregulator/internal/regulator"
 )
@@ -24,6 +25,11 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions) error {
 		return err
 	}
 	logging.Infof(ctx, "migration config: %v \n", cfg)
+	// Cache is optional.
+	if isStale := cache.IsCacheStale(ctx, cfg.Config); !isStale {
+		logging.Infof(ctx, "cached config is up to date; exiting migration")
+		return nil
+	}
 	cs := migrator.NewConfigSearchable(ctx, cfg.Config)
 	logging.Infof(ctx, "config searchable: %v \n", cs)
 	mcs, err := m.FetchSFOMachines(ctx)
