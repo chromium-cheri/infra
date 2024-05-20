@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d036eb_690d2a4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-20T21:13:59Z",
+      "side": 1,
+      "message": "\u003e \"dependancy\" is a possible misspelling of \"dependency\".\n\nDone",
+      "parentUuid": "d731de59_98a4f8d8",
+      "range": {
+        "startLine": 10,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "78aa705bf65717045d0751fdaea7e41bbc0b06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1373046a_c28206cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-20T21:13:59Z",
+      "side": 1,
+      "message": "\u003e \"incase\" is a possible misspelling of \"in case\".\n\nDone",
+      "parentUuid": "6afb5ed7_b298936e",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "78aa705bf65717045d0751fdaea7e41bbc0b06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
