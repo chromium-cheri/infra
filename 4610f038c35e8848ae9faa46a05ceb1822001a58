@@ -46,6 +46,30 @@
       },
       "revId": "4610f038c35e8848ae9faa46a05ceb1822001a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c680eeee_8b29beb0",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-05-20T19:40:03Z",
+      "side": 1,
+      "message": "This should be done in a follow on CL because this technique is used across this package as a whole and requires a larger change/cleanup.",
+      "parentUuid": "b4b9aa49_525ee750",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "4610f038c35e8848ae9faa46a05ceb1822001a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
