@@ -120,10 +120,9 @@ func FindUSBDrivePathOnDut(ctx context.Context, run components.Runner, s compone
 			log.Debugf(ctx, "The path %q lead to not USB devices!", p)
 			continue
 		}
-		_, fErr := run(ctx, time.Minute, fmt.Sprintf("fdisk -l %s", p))
-		if fErr != nil {
+		if _, err := run(ctx, time.Minute, fmt.Sprintf("fdisk -l %s", p)); err != nil {
 			log.Debugf(ctx, "Failed to device by path %q, error: %s", p, dtErr)
-			return p, nil
+			continue
 		}
 		log.Debugf(ctx, "The path %q is good to assume is USB-drive.", p)
 		return p, nil
