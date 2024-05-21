@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2e502c_c5ca3d41",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-21T16:41:18Z",
+      "side": 0,
+      "message": "do you want to add this also for testing that field is poulated?",
+      "range": {
+        "startLine": 482,
+        "startChar": 3,
+        "endLine": 482,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89166a4a_8e0b569c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstorage: \"SSD\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da55ce256cf28be34d43669f9b59d1f9f67c1ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
