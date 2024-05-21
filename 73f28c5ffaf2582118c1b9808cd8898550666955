@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8de90d_2e47b583",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-05-21T21:48:48Z",
+      "side": 0,
+      "message": "Was going to ask if this was still the case then saw crrev.com/c/5514732 has not yet been submitted. Leaving unresolved since it looks like you may have forgotten that change, but nothing to do here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 76
+      },
+      "revId": "73f28c5ffaf2582118c1b9808cd8898550666955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
