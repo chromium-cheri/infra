@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b35c3ac_c0b8b30c",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-05-21T16:50:25Z",
+      "side": 1,
+      "message": "drive-by nit: might want a check for `len(values) \u003e 0` after the previous block that returns a more descriptive error to clients in case neither `dut_id` or `device_id` was found; otherwise this will 500 with Index Out Of Range",
+      "range": {
+        "startLine": 128,
+        "startChar": 82,
+        "endLine": 128,
+        "endChar": 91
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60e8b826_a5659427",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/frontend/frontend.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n\t\treturn nil, status.Errorf(codes.NotFound, \"LeaseDevice: no dut_id or device_id label found\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f4cb0b7a1cd9b544cc919ef6cf882a67e1e3715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
