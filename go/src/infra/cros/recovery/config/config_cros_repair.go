@@ -10,7 +10,7 @@ import (
 
 func crosRepairPlan() *Plan {
 	return &Plan{
-		CriticalActions: crosRepairCriticalActions(false),
+		CriticalActions: []string{"Power cycle DUT by RPM and wait"},
 		Actions:         crosRepairActions(),
 	}
 }

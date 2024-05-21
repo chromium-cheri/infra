@@ -8,11 +8,15 @@ package xmlrpc
 import (
 	"bytes"
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/xml"
 	"fmt"
 	"io/ioutil"
 	"math"
+	"net"
 	"net/http"
+	"os"
 	"reflect"
 	"strconv"
 	"strings"
@@ -20,6 +24,8 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/internal/env"
 )
 
 const (
@@ -506,11 +512,52 @@ func (r *XMLRpc) Run(ctx context.Context, cl Call, out ...interface{}) error {
 		return err
 	}
 
+	// type connectMethod struct {
+	// 	_            incomparable
+	// 	proxyURL     *url.URL // nil for no proxy, else full proxy URL
+	// 	targetScheme string   // "http" or "https"
+	// 	// If proxyURL specifies an http or https proxy, and targetScheme is http (not https),
+	// 	// then targetAddr is not included in the connect method key, because the socket can
+	// 	// be reused for different targetAddr values.
+	// 	targetAddr string
+	// 	onlyH1     bool // whether to disable HTTP/2 and force HTTP/1
+	// }
+
 	// Get RPC timeout duration from context or use default.
 	timeout := getTimeout(ctx, cl)
-	serverURL := fmt.Sprintf("http://%s:%d", r.host, r.port)
-	httpClient := &http.Client{Timeout: timeout}
+	var serverURL string
+	var httpClient *http.Client
+	if env.IsCloudBot() {
+		serverURL = "https://rpm-service.cr.sfo36.cr.dev"
+		tlsconfig, err := cloudBotsTLSConfig()
+		if err != nil {
+			return errors.Annotate(err, "tls config error:").Err()
+		}
+		dialer := &tls.Dialer{
+			Config: tlsconfig,
+		}
+		tlsContextFunc := func(ctx context.Context, network, addr string) (net.Conn, error) {
+			fmt.Println("address original =", addr)
+			if addr == "rpm-service.cr.sfo36.cr.dev:443" {
+				addr = "70.32.141.129:443"
+				fmt.Println("address modified =", addr)
+			}
+			return dialer.DialContext(ctx, network, addr)
+		}
+		tp := &http.Transport{
+			TLSClientConfig:     tlsconfig,
+			TLSHandshakeTimeout: timeout,
+			DialTLSContext:      tlsContextFunc,
+		}
+		httpClient = &http.Client{Timeout: timeout, Transport: tp}
+	} else {
+		serverURL = fmt.Sprintf("http://%s:%d", r.host, r.port)
+		httpClient = &http.Client{Timeout: timeout}
+	}
+	fmt.Printf("body=%q\n", body)
 	resp, err := httpClient.Post(serverURL, "text/xml", bytes.NewBuffer(body))
+	fmt.Println("resp=%q", resp)
+	fmt.Println("err=%q", err)
 	if err != nil {
 		return errors.Annotate(err, "timeout = %v", timeout).Err()
 	}
@@ -536,4 +583,30 @@ func (r *XMLRpc) Run(ctx context.Context, cl Call, out ...interface{}) error {
 		}
 	}
 	return nil
+}
+
+// cloudBotsTLSConfig parses cloudbots env var and returns tls config.
+func cloudBotsTLSConfig() (*tls.Config, error) {
+	var certPath string
+	var ok bool
+	// if certPath, ok = os.LookupEnv("CLOUDBOTS_CA_CERTIFICATE"); !ok {
+	// 	return nil, errors.New("CLOUDBOTS_CA_CERTIFICATE env variable not found")
+	// }
+	certPath = "/etc/ssl/certs/cloudbots_root_ca.crt"
+	pem, err := os.ReadFile(certPath)
+	if err != nil {
+		return nil, err
+	}
+	rootCAs := x509.NewCertPool()
+	if ok = rootCAs.AppendCertsFromPEM(pem); !ok {
+		return nil, fmt.Errorf("error appending root certificate %q", certPath)
+	}
+	tlsConfig := &tls.Config{
+		RootCAs:    rootCAs,
+		ServerName: "rpm-service.cr.sfo36.cr.dev",
+		//ServerName: "openssh-server.cr.sfo36.cr.dev",
+		// ServerName:         "chromeos8-row13-rack2-labstation8.cr.sfo36.cr.dev",
+		InsecureSkipVerify: true,
+	}
+	return tlsConfig, nil
 }
