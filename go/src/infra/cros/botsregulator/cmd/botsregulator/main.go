@@ -43,11 +43,25 @@ func main() {
 
 		scron.RegisterHandler("regulate-bots", func(ctx context.Context) error {
 			ctx = logging.SetField(ctx, "activity", "regulate-bots")
-			return cron.Regulate(ctx, &r)
+			err := cron.Regulate(ctx, &r)
+			if err != nil {
+				// cron failed. Clear the cache to start fresh.
+				if c := cache.FromContext[string, [64]byte](ctx); c != nil {
+					c.Clear()
+				}
+			}
+			return err
 		})
 		scron.RegisterHandler("migrate-bots", func(ctx context.Context) error {
 			ctx = logging.SetField(ctx, "activity", "migrate-bots")
-			return cron.Migrate(ctx, &r)
+			err := cron.Migrate(ctx, &r)
+			if err != nil {
+				// cron failed. Clear the cache to start fresh.
+				if c := cache.FromContext[string, [64]byte](ctx); c != nil {
+					c.Clear()
+				}
+			}
+			return err
 		})
 		return nil
 	})

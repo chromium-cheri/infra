@@ -14,6 +14,9 @@ import (
 	"infra/cros/botsregulator/internal/regulator"
 )
 
+// migrationKey is the key used to cache the config file hash.
+const migrationKey = "migration"
+
 func Migrate(ctx context.Context, r *regulator.RegulatorOptions) error {
 	logging.Infof(ctx, "starting migrate-bots")
 	m, err := migrator.NewMigrator(ctx, r)
@@ -26,7 +29,7 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions) error {
 	}
 	logging.Infof(ctx, "migration config: %v \n", cfg)
 	// Cache is optional.
-	if isStale := cache.IsCacheStale(ctx, cfg.Config); !isStale {
+	if isStale := cache.IsCacheStale(ctx, migrationKey, cfg.Config); !isStale {
 		logging.Infof(ctx, "cached config is up to date; exiting migration")
 		return nil
 	}

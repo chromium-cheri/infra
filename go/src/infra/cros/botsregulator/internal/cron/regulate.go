@@ -10,8 +10,15 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
+	"infra/cros/botsregulator/internal/cache"
 	"infra/cros/botsregulator/internal/regulator"
 )
+
+// machineLSEsKey is the key used to cache the MachineLSEs.
+const machineLSEsKey = "machineLSEs"
+
+// schedulingUnitsKey is the key used to cache the Scheduling Units.
+const schedulingUnitsKey = "schedulingUnits"
 
 // Regulate is BotsRegulator main flow.
 // It fetches available DUTs from UFS based on specific filters
@@ -27,13 +34,21 @@ func Regulate(ctx context.Context, opts *regulator.RegulatorOptions) error {
 		return err
 	}
 	if len(lses) == 0 {
-		logging.Infof(ctx, "no lse found, exiting early")
+		logging.Infof(ctx, "no lse found; exiting early")
 		return nil
 	}
 	logging.Infof(ctx, "lses: %v\n", lses)
 	sus, err := r.ListAllSchedulingUnits(ctx)
 	if err != nil {
 		return err
+	}
+	isLSEsStale := cache.IsCacheStale(ctx, machineLSEsKey, lses...)
+	isSUSStale := cache.IsCacheStale(ctx, schedulingUnitsKey, sus...)
+	// Exciting early only if both MachineLSEs and Scheduling Units
+	//  are similar to their corresponding cache entries.
+	if !isLSEsStale && !isSUSStale {
+		logging.Infof(ctx, "MachineLSEs and Scheduling Units are up to date; exiting early")
+		return nil
 	}
 	dbs, err := r.ListAllDroneBots(ctx)
 	if err != nil {
