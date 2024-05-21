@@ -94,6 +94,7 @@ func WithCache[K comparable, V any](ctx context.Context, cache *cache[K, V]) con
 
 // FromContext returns the cache associated with the given context.
 // If the context does not contain a cache, the function returns nil.
-func FromContext[K comparable, V any](ctx context.Context) *cache[K, V] {
-	return ctx.Value(cacheKey).(*cache[K, V])
+func FromContext[K comparable, V any](ctx context.Context) (*cache[K, V], bool) {
+	cache, ok := ctx.Value(cacheKey).(*cache[K, V])
+	return cache, ok
 }
