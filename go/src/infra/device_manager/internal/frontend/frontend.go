@@ -19,6 +19,7 @@ import (
 	"infra/device_manager/internal/controller"
 	"infra/device_manager/internal/database"
 	"infra/device_manager/internal/external"
+	"infra/device_manager/internal/model"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
@@ -98,18 +99,40 @@ func (s *Server) LeaseDevice(ctx context.Context, r *api.LeaseDeviceRequest) (*a
 		return rsp, nil
 	}
 
-	// Parse hardware requirements. Initial iteration will take a deviceID and
-	// search for the device to lease.
+	// Parse hardware requirements. Initial iteration will take an ID and search
+	// for the device to lease.
 	deviceLabels := r.GetHardwareDeviceReqs().GetSchedulableLabels()
-	deviceID := deviceLabels["device_id"].GetValues()[0] // assumes only leasing one device
-	device, err := controller.GetDevice(ctx, s.ServiceClients.DBClient.Conn, deviceID)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "LeaseDevice: failed to find Device %s: %s", deviceID, err)
+
+	var (
+		idType model.DeviceIDType
+		values []string
+	)
+
+	// Query Device using dut_id or device_id.
+	if val, ok := deviceLabels["dut_id"]; ok {
+		values = val.GetValues()
+		if len(values) > 0 {
+			idType = model.IDTypeDutID
+		} else {
+			return nil, status.Errorf(codes.NotFound, "LeaseDevice: dut_id label exists, but has no values")
+		}
+	} else if val, ok := deviceLabels["device_id"]; ok {
+		values = val.GetValues()
+		if len(values) > 0 {
+			idType = model.IDTypeHostname
+		} else {
+			return nil, status.Errorf(codes.NotFound, "LeaseDevice: device_id label exists, but has no values")
+		}
 	}
-	logging.Debugf(ctx, "LeaseDevice: found Device %s: %v", deviceID, device)
+
+	device, err := controller.GetDevice(ctx, s.ServiceClients.DBClient.Conn, idType, values[0])
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "LeaseDevice: failed to find Device %s: %s", values[0], err)
+	}
+	logging.Debugf(ctx, "LeaseDevice: found Device %s: %v", values[0], device)
 
 	if !controller.IsDeviceAvailable(ctx, device.GetState()) {
-		return nil, status.Errorf(codes.Unavailable, "LeaseDevice: device %s is unavailable for lease", deviceID)
+		return nil, status.Errorf(codes.Unavailable, "LeaseDevice: device %s is unavailable for lease", values[0])
 	}
 	return controller.LeaseDevice(ctx, s.ServiceClients.DBClient.Conn, s.ServiceClients.PubSubClient, r, device)
 }
@@ -143,7 +166,8 @@ func (s *Server) GetDevice(ctx context.Context, r *api.GetDeviceRequest) (*api.D
 		return nil, status.Errorf(codes.Internal, "GetDevice: request has no device name")
 	}
 
-	device, err := controller.GetDevice(ctx, s.ServiceClients.DBClient.Conn, r.Name)
+	// Default to using hostname as the query ID type.
+	device, err := controller.GetDevice(ctx, s.ServiceClients.DBClient.Conn, model.IDTypeHostname, r.Name)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "GetDevice: failed to get Device %s: %s", r.Name, err)
 	}
