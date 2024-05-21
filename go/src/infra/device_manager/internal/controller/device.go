@@ -26,9 +26,9 @@ import (
 
 const DeviceEventsPubSubTopic string = "device-events-v1"
 
-// GetDevice gets a Device from the database based on deviceName.
-func GetDevice(ctx context.Context, db *sql.DB, deviceName string) (*api.Device, error) {
-	device, err := model.GetDeviceByName(ctx, db, deviceName)
+// GetDevice gets a Device from the database based on a deviceID.
+func GetDevice(ctx context.Context, db *sql.DB, idType model.DeviceIDType, deviceID string) (*api.Device, error) {
+	device, err := model.GetDeviceByID(ctx, db, idType, deviceID)
 	if err != nil {
 		return &api.Device{}, err
 	}
