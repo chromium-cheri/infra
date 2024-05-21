@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9acab50_ea63c4c4",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-21T19:56:18Z",
+      "side": 1,
+      "message": "Consider have a similar help like https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/appengine/crosskylabadmin/internal/app/frontend/util/swarming.go#40 in DM for this purpose? So it\u0027s much clear and less error prone than handling directly with index(like values[0]).\n\nAlso use const like `DutIdLabelKey` and `DeviceIdLabelKey` instead of string directly.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73ecc6b5_682be301",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/frontend/frontend.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO (b/337086313): Add a helper function to parse device labels.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d376c9343dd294625ef22cefaa87a98eb0de0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
