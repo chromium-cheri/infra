@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de514312_3ff9dd40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-05-21T16:02:08Z",
+      "side": 1,
+      "message": "hey Patrick, PTAL. we\u0027ve been trying to figure out why the test output appears the way it does in certain cases so we can refine the JSON produced by the toolchain. this flag will also be useful for debugging integration with `go build -json` in the future. let me know what you think!",
+      "revId": "5629927ecf3fd193c459f0db607e3e75462ae01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
