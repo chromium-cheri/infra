@@ -16,6 +16,30 @@
       "message": "Extra reviewers needed for file ownership due to go.mod updating the call into go.chromium.org/chromiumos/ctp",
       "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7185003_7f9c0139",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-05-21T15:42:43Z",
+      "side": 1,
+      "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
+      "parentUuid": "97521bca_00ec55d0",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 0
+      },
+      "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
