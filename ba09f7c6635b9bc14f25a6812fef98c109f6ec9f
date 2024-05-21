@@ -40,6 +40,30 @@
       ],
       "revId": "ba09f7c6635b9bc14f25a6812fef98c109f6ec9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302b8479_0ead8c0a",
+        "filename": "go/src/infra/cros/fleetcost/api/rpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-21T00:09:21Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5faf9c39_08d2e41d",
+      "range": {
+        "startLine": 76,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 69
+      },
+      "revId": "ba09f7c6635b9bc14f25a6812fef98c109f6ec9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
