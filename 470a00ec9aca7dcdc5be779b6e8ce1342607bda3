@@ -16,6 +16,23 @@
       "message": "I\u0027m not familiar with caching in go. Adding Vadim to take a look.",
       "revId": "470a00ec9aca7dcdc5be779b6e8ce1342607bda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16993ee6_863438a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-21T23:29:27Z",
+      "side": 1,
+      "message": "Unless I misunderstand some future applications, this is way more complicated than necessary:\n\n1. No need to do indirection through context. There are only two functions. Just pass things directly via arguments. Context is useful if a thing is consumed way way deep in the call stack (when passing it explicitly becomes cumbersome).\n\n2. There\u0027s no need for maps or generics. IIUC you\u0027ll have two items only (with keys hardcoded as constants). Just introduce \n\n```\ntype LastSeenConfig struct {\n  Digest []byte\n  Exp time.Time\n}\n\nfunc (c *LastSeenConfig) WasSeen(digest []byte) bool {\n ...\n}\n\nfunc (c *LastSeenConfig) MarkAsSeen(digest []byte) {\n  ...\n}\n```\n\nmake two copies of it in server.Main and pass them to corresponding functions:\n\n```\nvar regulateSeenInfo LastSeenConfig\nvar migrateSeenInfo LastSeenConfig\n\nscron.RegisterHandler(.... {\n  ...\n  return cron.Regulate(ctx, \u0026r, \u0026regulateSeenInfo)\n})\n```\n\nAlternatively, cron.Regulate can be methods of some struct instead of global functions. Then this struct can carry the persistent state\n\n```\ntype Regulator struct {\n  Options RegulatorOptions\n  lastSeenCfg LastSeenConfig\n}\n\nfunc (r *Regulator) Regulate(ctx context.Context) {\n  ...\n}\n```\n\n\nThere are also few concerns regarding the original implementation unrelated to whether it is warranted or not:\n1. IsCacheStale looks like a read-only function, but it mutates state. This is unexpected. A more readable name would be some action verb e.g. \"CheckStaleness\" or something. But...\n2. I think this cache should be updated only after the function succeeds, not before. Because if the function fails due to some transient error (e.g. timeout of some sort), the retry would do nothing.\n\nFinally, if such cache would have been indeed needed (e.g. there are large number of items to be cached) I\u0027d recommend to use https://source.chromium.org/search?q\u003d%22layered.RegisterCache%22%20lang:go\u0026sq\u003d\u0026ss\u003dchromium instead of writing your own.",
+      "revId": "470a00ec9aca7dcdc5be779b6e8ce1342607bda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
