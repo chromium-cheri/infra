@@ -176,6 +176,10 @@ var Jobs = []*cron.CronTab{
 
 // InitServer initializes a cron server.
 func InitServer(srv *server.Server) {
+	// Perform any initialization for the cron jobs
+	initializeUFSInventoryTsmonState(srv)
+
+	// Schedule the cron jobs
 	for _, job := range Jobs {
 		// make a copy of the job to avoid race condition.
 		t := job
