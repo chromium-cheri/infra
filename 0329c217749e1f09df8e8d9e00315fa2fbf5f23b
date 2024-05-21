@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5c253a_72d943f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-05-21T14:35:10Z",
+      "side": 1,
+      "message": "Extra reviewers needed for file ownership due to go.mod updating the call into go.chromium.org/chromiumos/ctp",
+      "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
