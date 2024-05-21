@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d6e78fbb_3d2db408",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-05-21T17:15:38Z",
+      "side": 1,
+      "message": "*resolved*",
+      "parentUuid": "7f00625d_022dcf8d",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "cc66db3e63755101931bd8cea4e5ea1e24b97d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "312e1256_3e673366",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-05-21T17:08:31Z",
       "side": 1,
       "message": "majority of the stable versions are uses version 120, let keep this call and add comments from which version it decom so we can remove when lab updated to that version. till that time this call should be save, as we ignore error.",
+      "revId": "cc66db3e63755101931bd8cea4e5ea1e24b97d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f012bc44_9c39b359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-05-21T17:15:38Z",
+      "side": 1,
+      "message": "ok, I\u0027ve changed this to just update the TODO.\n\nso it\u0027s highly unlikely I\u0027ll take care of the TODO, but at least it\u0027ll be more obvious to the next person.",
+      "parentUuid": "312e1256_3e673366",
       "revId": "cc66db3e63755101931bd8cea4e5ea1e24b97d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
