@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0ccdf9_55f2b316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-21T02:21:31Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with caching in go. Adding Vadim to take a look.",
+      "revId": "470a00ec9aca7dcdc5be779b6e8ce1342607bda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
