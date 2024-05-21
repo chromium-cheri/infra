@@ -22,6 +22,30 @@
       },
       "revId": "f92d503168f05f3545018f96e96fe89ed6433d5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a659a1_2f0706af",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb/usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-21T19:51:47Z",
+      "side": 1,
+      "message": "updated messages and includes skip word.\n\nreplace device by path to device.",
+      "parentUuid": "04d02cf3_0fb5e262",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "f92d503168f05f3545018f96e96fe89ed6433d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
