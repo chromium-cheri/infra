@@ -40,6 +40,29 @@
       },
       "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79313180_9f2eb6be",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-21T17:55:22Z",
+      "side": 1,
+      "message": "This is weird... I\u0027m surprised it works (we are asking Go to fetch module `go.chromium.org/chromiumos/platform/dev-util/src/go.chromium.org/chromiumos/ctp`, but its go.mod says it is `go.chromium.org/chromiumos/ctp` https://chromium.googlesource.com/chromiumos/platform/dev-util/+/fa0c67297a8a/src/go.chromium.org/chromiumos/ctp/go.mod). \n\nI think the proper solution would be to add `go.chromium.org/chromiumos/ctp` to https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/third_party/govanityurls/vanity.yaml and consume it as a real `go.chromium.org/chromiumos/ctp` module without any \"replace\" hacks.\n\nIf you prefer to keep this hack, please move it into a separate `replace` line, since this is not a module included via gclient DEPS",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 149
+      },
+      "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
