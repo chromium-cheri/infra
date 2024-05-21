@@ -40,6 +40,30 @@
       ],
       "revId": "da55ce256cf28be34d43669f9b59d1f9f67c1ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad751a4_e479dbb4",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-05-21T16:46:47Z",
+      "side": 0,
+      "message": "ah, I intend to remove this to verify that this field is not populated, touchpad can prove that the field can be populated.",
+      "parentUuid": "0b2e502c_c5ca3d41",
+      "range": {
+        "startLine": 482,
+        "startChar": 3,
+        "endLine": 482,
+        "endChar": 14
+      },
+      "revId": "da55ce256cf28be34d43669f9b59d1f9f67c1ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
