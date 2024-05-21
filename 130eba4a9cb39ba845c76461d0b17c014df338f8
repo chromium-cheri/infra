@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ba0b7b_7267c8ea",
+        "filename": "go/src/go.chromium.org/chromiumos/config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-05-21T13:25:16Z",
+      "side": 1,
+      "message": "`b7bb87` appears to be crrev.com/c/5551918 from yesterday and `769c18` is crrev.com/c/5403701 from March 28. I suspect you have stale submodules and just need to run `git submodule update`. Did not check the other submodules.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "130eba4a9cb39ba845c76461d0b17c014df338f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
