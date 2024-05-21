@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "556bba5a_73a4fa38",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-05-21T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7185003_7f9c0139",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 0
+      },
+      "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79313180_9f2eb6be",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-05-21T17:55:22Z",
       "side": 1,
       "message": "This is weird... I\u0027m surprised it works (we are asking Go to fetch module `go.chromium.org/chromiumos/platform/dev-util/src/go.chromium.org/chromiumos/ctp`, but its go.mod says it is `go.chromium.org/chromiumos/ctp` https://chromium.googlesource.com/chromiumos/platform/dev-util/+/fa0c67297a8a/src/go.chromium.org/chromiumos/ctp/go.mod). \n\nI think the proper solution would be to add `go.chromium.org/chromiumos/ctp` to https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/third_party/govanityurls/vanity.yaml and consume it as a real `go.chromium.org/chromiumos/ctp` module without any \"replace\" hacks.\n\nIf you prefer to keep this hack, please move it into a separate `replace` line, since this is not a module included via gclient DEPS",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 149
+      },
+      "revId": "0329c217749e1f09df8e8d9e00315fa2fbf5f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf33cc9_722b0639",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-05-21T18:31:19Z",
+      "side": 1,
+      "message": "I agree, but I already attempted the proper solution with vanity urls by running it locally. What I found was that because the module is deep within the repository, the module name doesn\u0027t properly match its path within the repository. This blocks attempts at referencing with just the proper module name since vanity urls point to the top of the repository.\n\nUnless I\u0027m wrong with how I implemented it locally, or if they move the modules closer to the repository\u0027s top folder, this workaround seems to be the best solution that we can work with currently.",
+      "parentUuid": "79313180_9f2eb6be",
       "range": {
         "startLine": 254,
         "startChar": 1,
