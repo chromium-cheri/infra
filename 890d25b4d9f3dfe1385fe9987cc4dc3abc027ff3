@@ -56,6 +56,30 @@
       },
       "revId": "890d25b4d9f3dfe1385fe9987cc4dc3abc027ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94681490_0e72eab7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T18:07:40Z",
+      "side": 1,
+      "message": "I moved (by accident to https://chromium-review.googlesource.com/c/infra/infra/+/5558250) I decided to go down the path of just having its own Enum.",
+      "parentUuid": "13082649_2499891e",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "890d25b4d9f3dfe1385fe9987cc4dc3abc027ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
