@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0503606a_bfc48c0d",
+        "filename": "3pp/nvidia_rtx_4060_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-05-22T17:11:01Z",
+      "side": 1,
+      "message": "This should be for the 4060 Ti. I believe in practice they\u0027ll be the same driver, but might as well fix this in a follow-up.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "add5174c69ea1c713e5c3a59f43b99adbd449586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
