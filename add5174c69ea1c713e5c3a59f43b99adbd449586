@@ -22,6 +22,30 @@
       },
       "revId": "add5174c69ea1c713e5c3a59f43b99adbd449586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6411c6_21277d2c",
+        "filename": "3pp/nvidia_rtx_4060_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-05-22T17:11:43Z",
+      "side": 1,
+      "message": "Thanks, will send one shortly",
+      "parentUuid": "0503606a_bfc48c0d",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "add5174c69ea1c713e5c3a59f43b99adbd449586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
