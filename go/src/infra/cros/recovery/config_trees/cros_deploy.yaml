@@ -55227,6 +55227,15 @@ plans:
                     - invert_result:true
                   docs:
                     - Check that DUT is a Chromebook by checking for non-Chromebook boards
+              dependencies:
+                - name: Battery temperature below threshold (Allow to fail)
+                  exec_name: servo_check_servod_control
+                  exec_args:
+                    - command:battery_tempc
+                    - expected_float_value_greater:45.0
+                  docs:
+                    - Read and print battery_tempc control value to logs.
+                    - Part of analysis of b/267384675
             - name: Audit storage (SMART only) (Allow to fail)
               exec_name: cros_audit_storage_smart
               docs:
