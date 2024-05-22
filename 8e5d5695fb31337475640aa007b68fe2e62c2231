@@ -39,6 +39,30 @@
       },
       "revId": "8e5d5695fb31337475640aa007b68fe2e62c2231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9165b115_ff4b2a2b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T21:05:24Z",
+      "side": 1,
+      "message": "updated to `Battery temperature below threshold`",
+      "parentUuid": "b12c83d6_48479a35",
+      "range": {
+        "startLine": 1314,
+        "startChar": 3,
+        "endLine": 1314,
+        "endChar": 36
+      },
+      "revId": "8e5d5695fb31337475640aa007b68fe2e62c2231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
