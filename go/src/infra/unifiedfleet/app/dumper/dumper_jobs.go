@@ -175,7 +175,13 @@ var Jobs = []*cron.CronTab{
 }
 
 // InitServer initializes a cron server.
-func InitServer(srv *server.Server) {
+func InitServer(srv *server.Server) error {
+	// Perform any initialization for the cron jobs
+	if err := initializeUFSInventoryTsmonState(srv); err != nil {
+		return err
+	}
+
+	// Schedule the cron jobs
 	for _, job := range Jobs {
 		// make a copy of the job to avoid race condition.
 		t := job
@@ -184,6 +190,7 @@ func InitServer(srv *server.Server) {
 			cron.Run(ctx, t)
 		})
 	}
+	return nil
 }
 
 // TriggerJob triggers a job by name. Returns error if the job is not found.
