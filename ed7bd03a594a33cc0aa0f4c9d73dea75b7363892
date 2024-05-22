@@ -67,6 +67,30 @@
       ],
       "revId": "ed7bd03a594a33cc0aa0f4c9d73dea75b7363892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dda39f2_801eea48",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T20:37:22Z",
+      "side": 1,
+      "message": "I reverted to not creating a new Enum and reusing UNKNOWN.  I am not super comfortable that the message has multiple meanings, but I also see Dolos/Servo as a labstation peripheral not a DUT peripheral ( or possible not even a peripheral just infrastructure hardware that has a topology )",
+      "parentUuid": "870cbdbd_59889dd6",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "ed7bd03a594a33cc0aa0f4c9d73dea75b7363892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
