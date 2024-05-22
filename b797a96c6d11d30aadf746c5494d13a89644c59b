@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d5651d_2a28b1fa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1515677
+      },
+      "writtenOn": "2024-05-22T05:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7691a246_4258f2b9",
+      "revId": "b797a96c6d11d30aadf746c5494d13a89644c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927fcddd_e2c607e3",
@@ -50,6 +68,30 @@
       "side": 1,
       "message": "\u003e ST1003: var botId should be botID\n\nPlease fix.\n\nGolang prefers to have the same case for the variable name of initialisms or acronyms.\n\ngo/go-style/decisions#initialisms",
       "parentUuid": "de5f35c3_5fcb5031",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 0
+      },
+      "revId": "b797a96c6d11d30aadf746c5494d13a89644c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f4b9d0_0d7af67a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1515677
+      },
+      "writtenOn": "2024-05-22T05:57:45Z",
+      "side": 1,
+      "message": "I was conforming to the naming convention from line 385 onwards. But since it\u0027s not the most ideal way for naming, I\u0027ll propose another CL in the future to change them too.",
+      "parentUuid": "927fcddd_e2c607e3",
       "range": {
         "startLine": 407,
         "startChar": 0,
