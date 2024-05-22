@@ -102,7 +102,7 @@ message DutState {
   VersionInfo version_info = 24;
 
   // State for Dolos device.
-  PeripheralState dolos_state = 25;
+  DolosState dolos_state = 25;
 
   // FW targets name for EC/AP used for FW flash.
   string fw_ec_target = 26;
@@ -202,3 +202,30 @@ message VersionInfo {
   string ro_firmware = 2;
   string rw_firmware = 3;
 }
+
+// Dolos related states.
+// See platform/dolos/tools/doloscmd/proto/doloscmd.proto for the
+// definative list.
+// Next Tag: 5
+enum DolosState {
+  // Unknown error in Dolos.
+  DOLOS_UNKNOWN = 0;
+  // No power from charger detected.
+  DOLOS_NO_POWER_SUPPLIED = 1;
+  // No power is being delivered to the DUT.
+  DOLOS_OUTPUT_POWER_FAILED = 2;
+  // Internal battery management state fail.
+  DOLOS_BMS_STATE_INVALID = 3;
+  // SMBus failure.
+  DOLOS_SMBUS_COMM_NOT_DETECTED = 4;
+  // Unable to communicate with the eeprom on the battery cable.
+  DOLOS_EEPROM_FAILURE = 5;
+  // Dolos is working as expected.
+  DOLOS_OK = 6;
+  // UART device is present but unable to communicate with it.
+  DOLOS_NO_COMMUNICATION = 7;
+  // UART device is missing from the host.
+  DOLOS_NOT_PRESENT = 8;
+}
+
+
