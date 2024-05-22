@@ -64,6 +64,30 @@
       },
       "revId": "813bc0148574c5b9624e41bd35d3fd81780e32e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47a40d0_efcc92a2",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-05-22T14:58:45Z",
+      "side": 1,
+      "message": "whoops. not done.",
+      "parentUuid": "cc786523_ac93ca0a",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 68
+      },
+      "revId": "813bc0148574c5b9624e41bd35d3fd81780e32e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
