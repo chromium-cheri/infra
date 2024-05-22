@@ -16,6 +16,773 @@
       "message": "Hi Otabek, LMK how this looks. I would like to get the exec changes in so we can start running the unit tests and also so that I can start testing recoveries remotely using mallet. I have the config changes done (for now, at least), but will keep testing and will put them up in a separate CL after this one lands.",
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85417b64_37db180f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "i am sorry for a lot of comments we can talk offline regarding unclear details.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c215129_f28ab6f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "i see many of function related to AMT and the package if flex so we need or specify that in the name of the function or create internal package atm for that.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a293b447_c2f7d821",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "each struct need to have short description of usage.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307bf051_1690987e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "all public function need to have description to explain usage and purpose.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f2a029_ae9e6eec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "that is probably private as all function which call it will be in the same package.\n\nalso please add description",
+      "fixSuggestions": [
+        {
+          "fixId": "2eecd075_297dc7ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "func (c AMTClient) post(request string) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\tbody, err :\u003d c.post(GetPowerStateRequest(c.uri))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\tbody, err :\u003d c.post(SetPowerStateRequest(c.uri, PowerStates[\"on\"]))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\tbody, err :\u003d c.post(SetPowerStateRequest(c.uri, PowerStates[\"off\"]))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753ad6ba_e4fdff46",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "nits: better return err, so client can print it if needed and not present of it can be triated as AMT is present.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 18
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba7a65a_6d860c6e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "if request body is the same then we can keep it at the method to avoid i will advice to keep it at the method as const",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9abc319_bb9ba619",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "func (c AMTClient) Post(body string) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\tr, err :\u003d http.NewRequest(\"POST\", c.uri, strings.NewReader(body))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\tbody, err :\u003d c.Post(GetPowerStateRequest)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\tbody, err :\u003d c.Post(SetPowerStateRequest(PowerStates[\"on\"]))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\tbody, err :\u003d c.Post(SetPowerStateRequest(PowerStates[\"off\"]))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0528106_b51d7255",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "probably better convert function to const with details what needed to use for them and Sprintf in target function.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8996384_0d95cd61",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "please add description for each const to explain usage of it.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c1e527_05928fbe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "do you need it public? maybe call it `powerStateMap \u003d ..`",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a192adc_6db6744a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "var powerStates \u003d map[string]int{\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78b8c84_758f7471",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "is it default for all requests? \n\nmaybe call it `createAMTRequestForXXX()`?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beceb164_f2bd14a9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "do we need it public?\n\nalso probably that is `create` not `get`.",
+      "fixSuggestions": [
+        {
+          "fixId": "ccdd2fc8_9ec253c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "func createRequest(uri string, resource string) string {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "func createPowerStateRequest(uri string) string {\n\treturn createRequest(uri, \"CIM_AssociatedPowerManagementService\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "func createPowerStateRequest(uri string, powerState int) string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1fbf9a_aa7a72e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "probably `createAMTRequestToReadPowerState`",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c36fae09_b49d07fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "func createAMTRequestToUpdatePowerState(uri string) string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8ec623_42ce3cbb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "probably `createAMTRequestToUpdatePowerState`",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7614973_a479daaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "func createAMTRequestToUpdatePowerState(uri string, powerState int) string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7840af6_0207f283",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "nits: before each action we print the name of action. so probably that is extra. here and other place.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b42b03_3db6ede0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "erro r code should represent place to trigger and message. eg\n`flex AMT present: not found`, but i recomment to return error from AMTPresent and pass it down as it can cintain detail like no ssh access to DUT or permission denied.",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60a6f13c_e898bd87",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"flex AMT present: not found\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"flex AMT power off: failed\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"flex AMT power on: failed\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405f42cd_240b5425",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "probably better to write to improve readability and keep error info\n```\nerr :\u003d client.PowerOff()\nreturn errors.Annotate(err, \"flex AMT power-off\").Err()\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f911605_2b74b0da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"flex amt power-off\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"flex amt power-on\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc28766_6d5660b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "probably better to write to improve readability and keep error info\n```\nerr :\u003d client.PowerOn()\nreturn errors.Annotate(err, \"flex AMT power-on\").Err()\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8fb90e8_c08b8034",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.Annotate(client.PowerOff(), \"flex AMT power-off\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.Annotate(client.PowerOn(), \"flex AMT power-on\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68829a3_4ec3296a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "why do we need thos, cannot we connect to it as part  of exec?\n\nif you need something in the context then you can use `scopes` examples you can find in the code.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "693a28f3_61d3d15b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\tclient, err :\u003d flex.NewAMTClient(ctx, info.GetChromeos().GetDut().GetServo().GetServodAddress(), info.GetChromeos().GetDut().GetServo().GetServodPort())\n\tif err !\u003d nil {\n\t\treturn errors.Reason(\"Failed to create AMT client\").Err()\n\t}\n\terr \u003d client.PowerOff()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tclient, err :\u003d flex.NewAMTClient(ctx, info.GetChromeos().GetDut().GetServo().GetServodAddress(), info.GetChromeos().GetDut().GetServo().GetServodPort())\n\tif err !\u003d nil {\n\t\treturn errors.Reason(\"Failed to create AMT client\").Err()\n\t}\n\terr \u003d client.PowerOn()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dd2c2e_603c0fda",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "split to separate cl as ownership is different",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839e0b1d_a4532232",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T16:44:49Z",
+      "side": 1,
+      "message": "split to separate cl as ownership is different",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
