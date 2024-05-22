@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e07c4d_f5f1a388",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-22T02:53:36Z",
+      "side": 1,
+      "message": "simplify this comment a bit?\n\ni.e. For scheduke .... so falls back to use ...",
+      "fixSuggestions": [
+        {
+          "fixId": "4eef24f9_4243cfc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "\t\t// For tests coming from Scheduke, falls back to use buildbucket tag\n\t\t// `parent_buildbucket_id` because they don\u0027t have ancestors because\n\t\t// they\u0027re not scheduled via a parent BBID call.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1c20b957605165b1fec947028c14bb82fae0f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
