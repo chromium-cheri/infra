@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203bbbc7_da480dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T18:08:40Z",
+      "side": 1,
+      "message": "Sorry for the move to another CL - I think I forgot the Change-Id on the first one.\n\nI moved Dolos to its own Enum, working on the generated code at the moment.",
+      "revId": "ed7bd03a594a33cc0aa0f4c9d73dea75b7363892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
