@@ -16,6 +16,57 @@
       "message": "Sorry for the move to another CL - I think I forgot the Change-Id on the first one.\n\nI moved Dolos to its own Enum, working on the generated code at the moment.",
       "revId": "ed7bd03a594a33cc0aa0f4c9d73dea75b7363892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870cbdbd_59889dd6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T18:12:20Z",
+      "side": 1,
+      "message": "that is not goin to work, we need new field for that and new index as it is already used in paris and shivas and DB.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79949c0d_95d4328f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "// Next Tag: 31\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "  DolosState dolos_state \u003d 30;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed7bd03a594a33cc0aa0f4c9d73dea75b7363892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
