@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7677d291_66a34264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-22T16:27:31Z",
+      "side": 1,
+      "message": "Why would this be needed here but not in https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/archive/resources/extract.py which is used in the old recipe?",
+      "revId": "07e26ec8564c2c9c9c541f8cff0780acd886b791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
