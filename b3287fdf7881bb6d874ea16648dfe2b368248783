@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428967bf_8c96c37a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-05-22T16:48:47Z",
+      "side": 1,
+      "message": "you\u0027ll want to make these changes to CTRv2 templates, this code is nearly deprecated\n\n\nHere is the template for test:\n\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_testexec.go;l\u003d55\n\nIf there are other containers you need these in (but I don\u0027t think you will) add those as well",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 14
+      },
+      "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
