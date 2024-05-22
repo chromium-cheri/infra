@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9bdf6c_2167a094",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T22:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ae3c85_6298977a",
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a54da369_bb7cb9b0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0be1d2b_e17bcaa7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T22:01:51Z",
+      "side": 1,
+      "message": "It is in code review so it will be a real file. https://chromium-review.googlesource.com/c/chromiumos/platform/dolos/+/5543371/5/tools/doloscmd/proto/doloscmd.proto for now.",
+      "parentUuid": "a54da369_bb7cb9b0",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 59
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe70f220_0255db70",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-05-22T20:56:27Z",
       "side": 1,
       "message": "can we use WORKING state for that?",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6761ec2d_cd360233",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T22:01:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe70f220_0255db70",
       "range": {
         "startLine": 194,
         "startChar": 1,
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ae5c00_44f74268",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T22:01:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2a37be77_6fd7e321",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8704a536_07621896",
@@ -124,6 +214,30 @@
       "writtenOn": "2024-05-22T20:56:27Z",
       "side": 1,
       "message": "that seems like a `NOT_CONNECTED` state? I try to reuse common known state if possible and only create special state if required.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 25
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20dbf48_7c7da19d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-05-22T22:01:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8704a536_07621896",
       "range": {
         "startLine": 197,
         "startChar": 0,
