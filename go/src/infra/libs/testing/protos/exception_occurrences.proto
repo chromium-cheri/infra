@@ -1,0 +1,30 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package libs.testing.protos;
+
+import "google/protobuf/timestamp.proto";
+
+// Required by protoc-gen-go
+option go_package = "infra/libs/testing/protos";
+
+// Stored under the field ExtendedProperties with key "exception_occurrences"
+// in luci.resultdb.v1.Invocation message
+// As a repeated message cannot fit directly into a google.protobuf.Struct,
+// Use "ExceptionOccurrences" message as a wrap.
+message ExceptionOccurrences {
+  repeated ExceptionOccurrence datapoints = 1;
+}
+
+// Next Tag: 4
+message ExceptionOccurrence {
+  // The name of the exception.
+  string name = 1;
+  // The stacktrace associated with the exception.
+  repeated string stacktrace = 2;
+  // The time when this exception occurred.
+  google.protobuf.Timestamp occurred_time = 3;
+}
