@@ -1,0 +1,63 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7691a246_4258f2b9",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-22T05:47:50Z",
+      "side": 1,
+      "message": "nit: remove the line?",
+      "fixSuggestions": [
+        {
+          "fixId": "b714d258_035e4486",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b797a96c6d11d30aadf746c5494d13a89644c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927fcddd_e2c607e3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-22T05:47:50Z",
+      "side": 1,
+      "message": "\u003e ST1003: var botId should be botID\n\nPlease fix.\n\nGolang prefers to have the same case for the variable name of initialisms or acronyms.\n\ngo/go-style/decisions#initialisms",
+      "parentUuid": "de5f35c3_5fcb5031",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 0
+      },
+      "revId": "b797a96c6d11d30aadf746c5494d13a89644c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
