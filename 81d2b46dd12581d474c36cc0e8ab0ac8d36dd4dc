@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bf19dd_313aeb01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-22T06:54:14Z",
+      "side": 1,
+      "message": "Please add `BUG` and `TEST` field.",
+      "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5d3149_3d579403",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-22T06:54:14Z",
+      "side": 1,
+      "message": "Yes, we want force update here, since the purpose for this function is re-calculate cost data based on current UFS state.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dcfb7099_f52aab53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tForceUpdate: true,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164d46cc_14cf69ab",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-22T06:54:14Z",
+      "side": 1,
+      "message": "I mentioned it in the previous CL, is there a reason we don\u0027t want to use [GetAllMachineLSEs](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/fleetcost/internal/costserver/inventory/ufs/fetcher.go#21) in here? I think you can even modify the it a bit to take a `keysOnly` bool and in this case we can use `keysOnly\u003dtrue` since all you want is hostnames.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8354532f_7f89719a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\tresp, err :\u003d f.fleetClient.GetAllMachineLSEs(ctx, \u0026ufspb.GetAllMachineLSEsRequest{})\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"listing machines\").Err()\n\t}\n\tfor _, machine :\u003d range resp.GetMachineLSEs() {\n\t\tcacheUpdater.C \u003c- machine.GetHostname()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
