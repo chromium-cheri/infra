@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f9b0ac_8d993c03",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-22T22:37:18Z",
+      "side": 1,
+      "message": "This is fine with me but just to make sure, a `nil` channel won\u0027t change current expected outputs, right?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 92
+      },
+      "revId": "0143b331f5fbeb7d85b6dc86d561d5afda240fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
