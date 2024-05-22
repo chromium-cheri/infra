@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ae3c85_6298977a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T20:56:27Z",
+      "side": 1,
+      "message": "please add space between servo and Dolos special states.",
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54da369_bb7cb9b0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T20:56:27Z",
+      "side": 1,
+      "message": "is it real file? could not find in code-search.",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 59
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe70f220_0255db70",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T20:56:27Z",
+      "side": 1,
+      "message": "can we use WORKING state for that?",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeaf59e2_776b563c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T20:56:27Z",
+      "side": 1,
+      "message": "is it `BROKEN` state? I try to reuse common known state if possible and only create special state if required.",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8704a536_07621896",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T20:56:27Z",
+      "side": 1,
+      "message": "that seems like a `NOT_CONNECTED` state? I try to reuse common known state if possible and only create special state if required.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 25
+      },
+      "revId": "7c61bb29904125aa129deed4ddeb991d8f78ef65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
