@@ -553,6 +553,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5160d2ed_3191a989",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T21:11:57Z",
+      "side": 1,
+      "message": "it is still too abstract as that is not a default request for all flex communications.",
+      "parentUuid": "a98792da_5fb49d16",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a8ec623_42ce3cbb",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
         "patchSetId": 3
