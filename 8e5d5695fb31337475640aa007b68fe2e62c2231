@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd4ff3_debef0bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-22T19:44:05Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "8e5d5695fb31337475640aa007b68fe2e62c2231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12c83d6_48479a35",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-22T19:44:05Z",
+      "side": 1,
+      "message": "Should it\u0027s called something like \"Check battery temperature less than threshold\" since this action will fail in the case \"we can read but the temperature is too high\".",
+      "range": {
+        "startLine": 1314,
+        "startChar": 3,
+        "endLine": 1314,
+        "endChar": 36
+      },
+      "revId": "8e5d5695fb31337475640aa007b68fe2e62c2231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
