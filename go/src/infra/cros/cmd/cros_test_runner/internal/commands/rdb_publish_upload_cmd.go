@@ -404,6 +404,10 @@ func populateEnvInfo(
 		swarmingInfo.LabelPool = labelPool
 	}
 
+	if botId := getSingleTagValue(botDims, "id"); botId != "" {
+		swarmingInfo.BotId = botId
+	}
+
 	// - BuildBucket info
 	bbInfo := &artifactpb.BuildbucketInfo{Id: buildID}
 
