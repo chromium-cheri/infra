@@ -37,6 +37,11 @@ func (l *logSpinner) Done(format string, args ...any) {
 	fmt.Printf(" %s %s\n", fmt.Sprintf(format, args...), time.Since(l.started))
 }
 
+// IsActive returns whether the spinner is active.
+func (l logSpinner) IsActive() bool {
+	return !l.started.IsZero()
+}
+
 // LogUI is a log-based UI.
 type LogUI struct{}
 
