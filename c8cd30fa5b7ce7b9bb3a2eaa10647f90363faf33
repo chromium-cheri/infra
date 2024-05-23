@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf64af9_50d857ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T19:29:42Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "c8cd30fa5b7ce7b9bb3a2eaa10647f90363faf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9da100c_b721b3da",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T19:29:42Z",
+      "side": 1,
+      "message": "The error should be used here. If the error is non blocking then it should just be printed to std err with some identifying info about the request. If it is a blocking issues(as in it should end the run) then return the error.\n\nSince it\u0027s not getting logged here we could be running into network, or API, issues we wouldn\u0027t be able to diagnose easily.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce3c65b2_edab009e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\tcommon.Stderr.Printf(\"Failed to fetch build status for parent build id :%d. This build will be tried in next run to trigger new build 3d configs\", buildID)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8cd30fa5b7ce7b9bb3a2eaa10647f90363faf33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
