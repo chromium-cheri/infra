@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad52026_24c8cfc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-23T06:31:02Z",
+      "side": 1,
+      "message": "nit: clean up the CL description which contains your previous CL info.\n\nAs discussed in chat, feel free to clean up the deprecated chameleon field in the test result contract prot later.",
+      "revId": "b413e115a3ed8c4e3349255e532f5c286c18c6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
