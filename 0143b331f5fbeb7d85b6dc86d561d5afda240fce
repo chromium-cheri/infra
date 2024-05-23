@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e4eef4_7f2220cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-23T06:14:18Z",
+      "side": 1,
+      "message": "I tried it earlier today with `shivas get dut`.",
+      "parentUuid": "3200ed93_63201cd5",
+      "revId": "0143b331f5fbeb7d85b6dc86d561d5afda240fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08f9b0ac_8d993c03",
