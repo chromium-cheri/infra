@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8ca394_cf57ca9b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-23T19:14:05Z",
+      "side": 1,
+      "message": "nit: as a general comment, we should add context to the returned error, e.g.\n\n    return fmt.Errorf(\"context of the error, e.g. the name of the function around: %w\", err)\n    \nThe benefit is that it\u0027s much easier to tell where error is raised (because different parts of code may raise the same error)",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "a73b6fd50c547c7504c3d7a3ce938e6cfd1bc415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
