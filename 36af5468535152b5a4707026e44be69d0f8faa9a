@@ -202,6 +202,24 @@
       ],
       "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da5e306_187bd3de",
+        "filename": "go/src/infra/cros/cmd/kron/totmanager/totmanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T18:03:12Z",
+      "side": 1,
+      "message": "resolved offline, no issue",
+      "parentUuid": "a7ccfbfb_b601c07a",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
