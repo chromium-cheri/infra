@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ca6789_3469f05a",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-05-23T21:02:02Z",
+      "side": 1,
+      "message": "Left as a string in the inventory side to keep the label converter/reverter simpler since we still end up needing to store the same amount of information.",
+      "fixSuggestions": [
+        {
+          "fixId": "a859b697_f21d029f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/inventory/device.proto",
+              "range": {
+                "startLine": 638,
+                "startChar": 0,
+                "endLine": 638,
+                "endChar": 0
+              },
+              "replacement": "  // This is a string in the inventory proto to allow for easier parsing in the\n  // inventory service.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a8c84351d9562d990ea7692580191cc4d6e3128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
