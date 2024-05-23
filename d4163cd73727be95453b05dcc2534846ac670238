@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e26ef0_7fe44842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-23T23:17:03Z",
+      "side": 1,
+      "message": "SGTM % comment.",
+      "revId": "d4163cd73727be95453b05dcc2534846ac670238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e5f290_693fc704",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-23T23:17:03Z",
+      "side": 1,
+      "message": "Update `GetAllMachineLSEs` to take a bool `keysOnly` and pass that to `BatchList` since we only need name here. then you should be able to get hostname from `lse.GetName()` for each `lse`. This will save a lot of internal transaction in UFS.",
+      "fixSuggestions": [
+        {
+          "fixId": "ec674b23_aa54c17b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\tmachines, err :\u003d ufs.GetAllMachineLSEs(ctx, f.fleetClient, true)\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\thostname :\u003d machineLSE.GetName()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d4163cd73727be95453b05dcc2534846ac670238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
