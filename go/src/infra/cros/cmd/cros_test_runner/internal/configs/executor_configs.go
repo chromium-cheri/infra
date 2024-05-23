@@ -68,6 +68,9 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 	case executors.GenericTestsExecutorType:
 		exec = executors.NewGenericTestsExecutor()
 
+	case executors.GenericPostProcessExecutorType:
+		exec = executors.NewGenericPostProcessExecutor()
+
 	case executors.GenericPublishExecutorType:
 		exec = executors.NewGenericPublishExecutor()
 
@@ -121,6 +124,13 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
 		}
 		exec = executors.NewCrosTestExecutor(container)
+
+	case executors.PostProcessExecutorType:
+		container, err := cfg.ContainerConfig.GetContainer(containers.PostProcessTemplatedContainerType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+		}
+		exec = executors.NewPostProcessExecutor(container)
 
 	case executors.CrosGcsPublishExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosGcsPublishTemplatedContainerType)

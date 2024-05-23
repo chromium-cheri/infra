@@ -69,6 +69,11 @@ const (
 	// Generic Service related commands
 	GenericServiceCmdType interfaces.CommandType = "GenericService"
 
+	// Post process service related commands
+	PostProcessStartCmdType         interfaces.CommandType = "PostProcessStart"
+	PostProcessRunActivitiesCmdType interfaces.CommandType = "PostProcessRunActivities"
+	GenericPostProcessCmdType       interfaces.CommandType = "GenericPostProcess"
+
 	// Publish service related commands
 	GenericPublishCmdType interfaces.CommandType = "GenericPublish"
 
