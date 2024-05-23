@@ -39,6 +39,8 @@ var TestServerStart_CrosTestExecutor = &common_configs.CommandExecutorPairedConf
 var TestsExecution_CrosTestExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.TestsExecutionCmdType, ExecutorType: executors.CrosTestExecutorType}
 var TestFinderServerStart_CrosTestFinderExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.TestFinderServiceStartCmdType, ExecutorType: executors.CrosTestFinderExecutorType}
 var TestFinderExecution_CrosTestFinderExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.TestFinderExecutionCmdType, ExecutorType: executors.CrosTestFinderExecutorType}
+var PostProcessStart_PostProcessExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.PostProcessStartCmdType, ExecutorType: executors.PostProcessExecutorType}
+var PostProcessRunActivities_PostProcessExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.PostProcessRunActivitiesCmdType, ExecutorType: executors.CrosPublishExecutorType}
 var GcsPublishStart_CrosGcsPublishExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GcsPublishStartCmdType, ExecutorType: executors.CrosGcsPublishExecutorType}
 var GcsPublishUpload_CrosGcsPublishExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GcsPublishUploadCmdType, ExecutorType: executors.CrosGcsPublishExecutorType}
 var RdbPublishStart_CrosRdbPublishExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.RdbPublishStartCmdType, ExecutorType: executors.CrosRdbPublishExecutorType}
@@ -68,6 +70,7 @@ var ContainerCloseLogs_ContainerExecutor = &common_configs.CommandExecutorPaired
 var ContainerReadLogs_ContainerExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.ContainerReadLogsCmdType, ExecutorType: common_executors.ContainerExecutorType}
 var GenericProvision_GenericProvisionExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GenericProvisionCmdType, ExecutorType: executors.GenericProvisionExecutorType}
 var GenericTests_GenericTestsExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GenericTestsCmdType, ExecutorType: executors.GenericTestsExecutorType}
+var GenericPostProcess_GenericPostProcessExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GenericPostProcessCmdType, ExecutorType: executors.GenericPostProcessExecutorType}
 var GenericPublish_GenericPublishExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GenericPublishCmdType, ExecutorType: executors.GenericPublishExecutorType}
 var GenericService_GenericServiceExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GenericServiceCmdType, ExecutorType: executors.GenericServiceExecutorType}
 var ParseDutTopology_NoExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.ParseDutTopologyCmdType, ExecutorType: common_executors.NoExecutorType}
@@ -161,6 +164,13 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, platform comm
 	if !cftHwStepsConfig.GetSkipAllResultPublish() {
 		// Re-auth as long test execution can expire previous auth
 		mainConfigs = append(mainConfigs, GcloudAuth_CtrExecutor)
+
+		// Post-process commands
+		if !cftHwStepsConfig.GetSkipPostProcess() {
+			mainConfigs = append(mainConfigs,
+				PostProcessStart_PostProcessExecutor,
+				PostProcessRunActivities_PostProcessExecutor)
+		}
 
 		// Rdb publish commands
 		if !cftHwStepsConfig.GetSkipRdbPublish() {
@@ -301,6 +311,11 @@ func GenerateLocalConfigs(ctx context.Context, sk *data.LocalTestStateKeeper) *c
 			TestServerStart_CrosTestExecutor,
 			TestsExecution_CrosTestExecutor)
 	}
+	if !sk.Args.SkipPostProcess {
+		mainConfigs = append(mainConfigs,
+			PostProcessStart_PostProcessExecutor,
+			PostProcessRunActivities_PostProcessExecutor)
+	}
 
 	// Cpcon publish commands
 	if sk.Args.RunCpconPublish {
@@ -343,6 +358,9 @@ func generateTaskConfigs(inputV2 *api.CrosTestRunnerDynamicRequest) *common_conf
 			mainConfigs = append(mainConfigs,
 				GenericTests_GenericTestsExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_PostTest:
+			mainConfigs = append(mainConfigs,
+				GcloudAuth_CtrExecutor.WithRequired(task.Required),
+				GenericPostProcess_GenericPostProcessExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_Publish:
 			mainConfigs = append(mainConfigs,
 				GcloudAuth_CtrExecutor.WithRequired(task.Required),
