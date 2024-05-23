@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1a7936_09728193",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-23T21:36:07Z",
+      "side": 1,
+      "message": "I will add another CL to take care of this on a DB level.",
+      "revId": "f77fb439a05dbea594c70d0e1e4a255c41c99508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
