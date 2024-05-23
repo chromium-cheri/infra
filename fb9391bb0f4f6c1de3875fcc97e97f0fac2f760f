@@ -1376,6 +1376,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fff3db2_345c9f14",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T22:16:09Z",
+      "side": 1,
+      "message": "oh you need go/gerrit-chain-cl",
+      "parentUuid": "9729a35a_9f93f271",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "839e0b1d_a4532232",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 3
