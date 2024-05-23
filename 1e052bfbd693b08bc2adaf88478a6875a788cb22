@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12343ce_1e124619",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-05-23T10:36:54Z",
+      "side": 1,
+      "message": "Could we keep the state of whether the spinner is active or not locally here?\n\nThis would avoid having to add a new interface method to the spinner. It also feels a bit wrong to me to use `if spin.IsActive() { ... }` below to remember whether we were waiting for a lock or not. UI elements should only be used to show state to the user, but not be the source of truth for state.\n\nRough idea:\n- Remove the spin.IsActive() method again.\n- Keep the original lines 369 - 370, then create the `owner` and `spin` inside the error handling block.\n- Move the `for { ... }` loop there, too.\n- We can move the `err \u003d lock.Lock()` that\u0027s currently at the beginning of the loop to the end instead.\n- That let\u0027s us use the loop already for the error handling of the initial `err` from line 369 without any code duplication.",
+      "range": {
+        "startLine": 398,
+        "startChar": 9,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
