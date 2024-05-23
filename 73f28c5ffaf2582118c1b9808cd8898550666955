@@ -22,6 +22,30 @@
       },
       "revId": "73f28c5ffaf2582118c1b9808cd8898550666955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c1b03f_c6406edf",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-23T19:53:08Z",
+      "side": 0,
+      "message": "ACK - I\u0027ll poke at that other one again",
+      "parentUuid": "ac8de90d_2e47b583",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 76
+      },
+      "revId": "73f28c5ffaf2582118c1b9808cd8898550666955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
