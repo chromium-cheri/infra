@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b25500e_ae8aba0f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T15:24:45Z",
+      "side": 1,
+      "message": "I think if we can make it private if not using for const or casting. Then it is just holder for connection data.",
+      "parentUuid": "bfb17d5a_8c825c07",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "307bf051_1690987e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
         "patchSetId": 3
@@ -365,6 +383,30 @@
       "side": 1,
       "message": "When you say \"keep it at the method\", do you mean make the request bodies part of the `AMTClient` type (e.g. `c.get_pstate_request`) so we only call `createGetAMTPowerStateRequest` once when creating a new `AMTClient` instance using `NewAMTClient`?\n\nIt will not let me make the define the return values of functions as consts but I could also make them global variables.",
       "parentUuid": "8ba7a65a_6d860c6e",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c000443_6722ec9d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T15:24:45Z",
+      "side": 1,
+      "message": "No extra creation as part of new amtclinet. I think the change is too small to spend time for that. Let skip this one.",
+      "parentUuid": "1bbc7fef_d2be8e33",
       "range": {
         "startLine": 86,
         "startChar": 1,
@@ -1185,6 +1227,30 @@
       "side": 1,
       "message": "Before I make any changes let me see if I understand this correctly: in order to avoid the use of a global variable I can:\n1. Add the `AMTClient` instance to the config scope using `scopes.PutConfigParam` in a new action, e.g. `cros_flex_init_amt_client`.\n2. Make `cros_flex_amt_power_off` and `cros_flex_amt_power_on` depend on `cros_flex_init_amt_client`, by making config changes.\n3. Use `scopes.ReadConfigParam` in `cros_flex_amt_power_off` and `cros_flex_amt_power_on` to get the client.\n\nDoes that make sense? Alternately I could do away with `AMTClient` and store the uri,username and password as individual scopes config params. Do you think that is better?",
       "parentUuid": "f68829a3_4ec3296a",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74971a95_c88a2d03",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T15:24:45Z",
+      "side": 1,
+      "message": "Honestly I will make method which return new client always and just call it in each action. In this way we do not need use scopes and anything blobal.\n\nIn future when any of that details will be set then we can create action to populate scopes data and use it with that method.",
+      "parentUuid": "f8648745_78823241",
       "range": {
         "startLine": 46,
         "startChar": 0,
