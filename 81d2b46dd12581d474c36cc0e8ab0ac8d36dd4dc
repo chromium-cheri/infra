@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4ca16f_7b10e76d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-23T22:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60bf19dd_313aeb01",
+      "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f5d3149_3d579403",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d5c4df_4d6773f6",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-23T22:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5d3149_3d579403",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 24
+      },
       "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +148,30 @@
           ]
         }
       ],
+      "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7bbd9cb_cc0e85c8",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-23T22:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "164d46cc_14cf69ab",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
       "revId": "81d2b46dd12581d474c36cc0e8ab0ac8d36dd4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
