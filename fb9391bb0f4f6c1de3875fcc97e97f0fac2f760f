@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eff28c83_7afc84c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "I will move the AMT execs to a package called `amt`.",
+      "parentUuid": "8c215129_f28ab6f8",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a293b447_c2f7d821",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2024-05-22T16:44:49Z",
       "side": 1,
       "message": "each struct need to have short description of usage.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb17d5a_8c825c07",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "I will add one if we end up keeping this struct after refactoring to use `scopes`.",
+      "parentUuid": "a293b447_c2f7d821",
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -317,6 +353,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bbc7fef_d2be8e33",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "When you say \"keep it at the method\", do you mean make the request bodies part of the `AMTClient` type (e.g. `c.get_pstate_request`) so we only call `createGetAMTPowerStateRequest` once when creating a new `AMTClient` instance using `NewAMTClient`?\n\nIt will not let me make the define the return values of functions as consts but I could also make them global variables.",
+      "parentUuid": "8ba7a65a_6d860c6e",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0528106_b51d7255",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
         "patchSetId": 3
@@ -328,6 +388,24 @@
       "writtenOn": "2024-05-22T16:44:49Z",
       "side": 1,
       "message": "probably better convert function to const with details what needed to use for them and Sprintf in target function.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a4bdbf_14ebd55e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0528106_b51d7255",
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +423,24 @@
       "writtenOn": "2024-05-22T16:44:49Z",
       "side": 1,
       "message": "please add description for each const to explain usage of it.",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed02e04_f7eca0c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8996384_0d95cd61",
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -414,6 +510,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c14fae_9850216e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Moved to amt_client.go and renamed `powerStateMap`.",
+      "parentUuid": "e609bc82_37d137ce",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78b8c84_758f7471",
@@ -427,6 +547,30 @@
       "writtenOn": "2024-05-22T16:44:49Z",
       "side": 1,
       "message": "is it default for all requests? \n\nmaybe call it `createAMTRequestForXXX()`?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b640a2_b9750178",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "I refactored to have two functions, eliminating this one.",
+      "parentUuid": "d78b8c84_758f7471",
       "range": {
         "startLine": 22,
         "startChar": 5,
@@ -569,6 +713,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c202f67a_d95ae53b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Apologies I accidentally submitted an in-progress comment. I refactored into two functions `createGetAMTPowerStateRequest` and `createSetAMTPowerStateRequest`.",
+      "parentUuid": "5160d2ed_3191a989",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc67524e_f743d7ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1fbf9a_aa7a72e7",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8ec623_42ce3cbb",
@@ -606,6 +792,30 @@
           ]
         }
       ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c43f974_55d92e0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_wsman.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec623_42ce3cbb",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 25
+      },
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -957,6 +1167,30 @@
           ]
         }
       ],
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8648745_78823241",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T13:51:42Z",
+      "side": 1,
+      "message": "Before I make any changes let me see if I understand this correctly: in order to avoid the use of a global variable I can:\n1. Add the `AMTClient` instance to the config scope using `scopes.PutConfigParam` in a new action, e.g. `cros_flex_init_amt_client`.\n2. Make `cros_flex_amt_power_off` and `cros_flex_amt_power_on` depend on `cros_flex_init_amt_client`, by making config changes.\n3. Use `scopes.ReadConfigParam` in `cros_flex_amt_power_off` and `cros_flex_amt_power_on` to get the client.\n\nDoes that make sense? Alternately I could do away with `AMTClient` and store the uri,username and password as individual scopes config params. Do you think that is better?",
+      "parentUuid": "f68829a3_4ec3296a",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
