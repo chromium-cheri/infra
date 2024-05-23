@@ -5,6 +5,8 @@
 package state
 
 import (
+	"sync"
+
 	"go.chromium.org/chromiumos/config/go/test/api"
 )
 
@@ -22,19 +24,27 @@ type TemplateRequestRecorder interface {
 // templateRequestState is the implementation of TemplateRequestRecorder. It
 // uses a map to track the state.
 type templateRequestState struct {
-	state map[string]*api.StartTemplatedContainerRequest
+	state     map[string]*api.StartTemplatedContainerRequest
+	stateLock *sync.RWMutex
 }
 
 // newTemplateRequestState returns an instance of templateRequestState
 func newTemplateRequestState() TemplateRequestRecorder {
-	return &templateRequestState{state: make(map[string]*api.StartTemplatedContainerRequest)}
+	return &templateRequestState{
+		state:     make(map[string]*api.StartTemplatedContainerRequest),
+		stateLock: &sync.RWMutex{},
+	}
 }
 
 func (t *templateRequestState) Add(containerId string, request *api.StartTemplatedContainerRequest) {
+	t.stateLock.Lock()
+	defer func() { t.stateLock.Unlock() }()
 	t.state[containerId] = request
 }
 
 func (t *templateRequestState) Exist(containerId string) bool {
+	t.stateLock.RLock()
+	defer func() { t.stateLock.RUnlock() }()
 	if _, ok := t.state[containerId]; ok {
 		return true
 	}
@@ -42,5 +52,7 @@ func (t *templateRequestState) Exist(containerId string) bool {
 }
 
 func (t *templateRequestState) Get(containerId string) *api.StartTemplatedContainerRequest {
+	t.stateLock.RLock()
+	defer func() { t.stateLock.RUnlock() }()
 	return t.state[containerId]
 }
