@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdca119_e2d8efb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-05-23T23:28:30Z",
+      "side": 1,
+      "message": "Should be safe now that https://crrev.com/i/7321857 has landed.",
+      "revId": "b7f5f916ad6ad8d95a56f94319cf7960eb231220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
