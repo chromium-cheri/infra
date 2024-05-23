@@ -61,5 +61,6 @@ type LocalArgs struct {
 	SkipCacheServer      bool
 	SkipSshTunnel        bool
 	SkipSshReverseTunnel bool
+	SkipPostProcess      bool
 	RunCpconPublish      bool
 }
