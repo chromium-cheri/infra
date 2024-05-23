@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fbf261_aec18893",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T17:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff28c83_7afc84c1",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a293b447_c2f7d821",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I think if we can make it private if not using for const or casting. Then it is just holder for connection data.",
       "parentUuid": "bfb17d5a_8c825c07",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9309da1_998f146d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex/amt_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T17:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b25500e_ae8aba0f",
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1261,6 +1297,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50ccf0d_1a6ced70",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T17:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74971a95_c88a2d03",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7dd2c2e_603c0fda",
@@ -1278,6 +1338,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5675cc_5b1e5159",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T17:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7dd2c2e_603c0fda",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839e0b1d_a4532232",
@@ -1291,6 +1369,24 @@
       "writtenOn": "2024-05-22T16:44:49Z",
       "side": 1,
       "message": "split to separate cl as ownership is different",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0115ff4_5ad7c04b",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-23T17:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839e0b1d_a4532232",
       "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
