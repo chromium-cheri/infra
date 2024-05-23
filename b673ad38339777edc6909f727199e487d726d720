@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c314491a_0948f210",
+        "filename": "go/src/infra/experimental/golangbuild/steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-05-23T14:36:43Z",
+      "side": 1,
+      "message": "This seems to be catching a real problem here, and on the next line.\n\nerr was renamed to cmdErr on the left side of assignment, but not on the right.",
+      "parentUuid": "a413b9b5_a5fdbbac",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "b673ad38339777edc6909f727199e487d726d720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78fc556_36904137",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-05-23T14:36:43Z",
+      "side": 1,
+      "message": "We should try to avoid writing anything extra to the module root since that can cause behavior that doesn\u0027t reproduce outside the build environment.\n\nCan this path be changed to a something temporary, likely inside spec.workdir so it gets cleaned up? Since these modules are tested sequentially, it can probably be a fixed path (like in the runGoTests case).",
+      "range": {
+        "startLine": 290,
+        "startChar": 32,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2c7cc8d_45c53dac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/experimental/golangbuild/testmode.go",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 291,
+                "endChar": 0
+              },
+              "replacement": "\t\tjsonDumpFile :\u003d filepath.Join(spec.workdir, \"go.testjson\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b673ad38339777edc6909f727199e487d726d720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
