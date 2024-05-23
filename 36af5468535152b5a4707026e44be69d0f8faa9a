@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0308ab49_0ae89d2a",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-23T19:23:36Z",
+      "side": 1,
+      "message": "Updated Scheduler interface to have GetBuildStatus() function. Also, I refactored and separated the BB client creation into it\u0027s own unit function. Using schedulerClient to call GetBuildStatus. Still keeping the business logic to determine complete or nay in command itself.",
+      "parentUuid": "a4624f56_bb4288b3",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430577c7_4fb03586",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-05-23T16:25:04Z",
       "side": 1,
       "message": "nit. extra line",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c9d54f_1bccd8e0",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-23T19:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430577c7_4fb03586",
       "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0114087_4599dd17",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-23T19:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0253466f_795326ef",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38ace86_482f4bf1",
@@ -100,6 +154,24 @@
       "writtenOn": "2024-05-23T16:25:04Z",
       "side": 1,
       "message": "super nit. add a small comment like the above to explain the commands.",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc2915b_c9a6649f",
+        "filename": "go/src/infra/cros/cmd/kron/subcommands/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-23T19:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38ace86_482f4bf1",
       "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -159,6 +231,30 @@
       "side": 1,
       "message": "*so just adding",
       "parentUuid": "79e853ed_f2823802",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37476279_8e3cd5d6",
+        "filename": "go/src/infra/cros/cmd/kron/subcommands/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-23T19:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57235376_4a630fe8",
       "range": {
         "startLine": 237,
         "startChar": 12,
