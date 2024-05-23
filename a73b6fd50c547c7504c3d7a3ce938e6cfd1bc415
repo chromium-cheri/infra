@@ -22,6 +22,29 @@
       },
       "revId": "a73b6fd50c547c7504c3d7a3ce938e6cfd1bc415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a90126_44118a74",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-23T19:26:38Z",
+      "side": 1,
+      "message": "This state is not actually referenced by anything. The state to report metrics to is propagated though context.Context. Use https://pkg.go.dev/go.chromium.org/luci/common/tsmon#WithState to put the state into the context, and eventually pass this context to all `metric.Set(ctx, ...)` calls.\n\nNote that ideally it should be done carefully: use the original context for all fetches, and use the new context (with a different state) just for reporting fetched metrics. The reason is that fetching (and other calls) may end up setting some other metrics internally (e.g. gRPC client metrics). Reporting the same metrics from two different states (with the same target.Task fields) will confuse Monarch.\n\nIn particular, `suMetricState.ParallelFlush` itself reports gRPC client metrics. They should be reported to the server default state (i.e. use the original unmodified `ctx` when calling ParallelFlush).",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "a73b6fd50c547c7504c3d7a3ce938e6cfd1bc415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
