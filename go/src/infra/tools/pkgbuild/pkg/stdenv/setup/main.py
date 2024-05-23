@@ -18,6 +18,10 @@ def _stdenv_path() -> str:
 # Insert the path to stdenv for python searching setup module.
 sys.path.insert(0, _stdenv_path())
 
+# On windows stdout/stderr may not be utf-8 by default.
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
 import setup
 
 setup.main()
