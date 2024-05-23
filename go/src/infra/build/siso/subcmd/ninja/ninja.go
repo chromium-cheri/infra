@@ -275,6 +275,24 @@ func (f flagError) Error() string {
 
 var errNothingToDo = errors.New("nothing to do")
 
+type errAlreadyLocked struct {
+	err       error
+	fname     string
+	pidfile   string
+	bufFailed bool
+	buf       []byte
+}
+
+func (l errAlreadyLocked) Error() string {
+	if l.bufFailed && len(l.pidfile) > 0 {
+		return fmt.Sprintf("%s is locked, and failed to read %s: %v", l.fname, l.pidfile, l.err)
+	} else if l.bufFailed {
+		return fmt.Sprintf("%s is locked, and failed to read: %v", l.fname, l.err)
+	}
+	return fmt.Sprintf("%s is locked by %s: %v", l.fname, string(l.buf), l.err)
+}
+func (l errAlreadyLocked) Unwrap() error { return l.err }
+
 type errInterrupted struct{}
 
 func (errInterrupted) Error() string        { return "interrupt by signal" }
@@ -366,9 +384,32 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		case err != nil:
 			return stats, err
 		case err == nil:
-			err = lock.Lock()
-			if err != nil {
-				return stats, err
+			var owner string
+			spin := ui.Default.NewSpinner()
+		waitLoop:
+			for {
+				err = lock.Lock()
+				alreadyLocked := &errAlreadyLocked{}
+				switch {
+				case errors.As(err, &alreadyLocked):
+					if owner != string(alreadyLocked.buf) {
+						// Each time we learn a new lock owner, print it out.
+						owner = string(alreadyLocked.buf)
+						if spin.IsActive() {
+							spin.Stop(nil)
+						}
+						fmt.Fprintf(os.Stderr, "%v\n", err.Error())
+						spin.Start("waiting for lock holder to complete")
+					}
+					time.Sleep(500 * time.Millisecond)
+				case err != nil:
+					return stats, err
+				default:
+					if spin.IsActive() {
+						spin.Done("successfully acquired lock")
+					}
+					break waitLoop
+				}
 			}
 			defer func() {
 				err := lock.Unlock()
