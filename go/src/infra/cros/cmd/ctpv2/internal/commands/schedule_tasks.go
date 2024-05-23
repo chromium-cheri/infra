@@ -28,6 +28,8 @@ import (
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/schedulers"
 	"infra/cros/cmd/ctpv2/data"
+
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 )
 
 const (
@@ -68,6 +70,7 @@ type ScheduleTasksCmd struct {
 	StartCmdTime          time.Time
 	StartTrSchedulingTime time.Time
 	StartTrBuildTime      time.Time
+	Config                *config.Config
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -125,6 +128,10 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
 	}
 
+	if sk.Config == nil {
+		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
+	}
+
 	if sk.Scheduler == api.SchedulerInfo_UNSPECIFIED {
 		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
 	}
@@ -141,6 +148,7 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	cmd.DynamicRun = sk.CtpReq.RunDynamic
 	cmd.BuildsMap = sk.BuildsMap
 	cmd.BuildState = sk.BuildState
+	cmd.Config = sk.Config
 	// Assign scheduler
 	cmd.Scheduler = schedulers.NewLocalScheduler() // Default
 	if sk.Scheduler == api.SchedulerInfo_QSCHEDULER {
@@ -248,7 +256,8 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	// Spit out requested dims since scheduke doesn't pass this info to swarming
 	common.WriteAnyObjectToStepLog(ctx, step, req.GetDimensions(), "requested dimensions")
 
-	builderId := common.TestRunnerBuilderID()
+	trConfig := cmd.Config.GetTestRunner()
+	builderId := common.TestRunnerBuilderID(trConfig)
 
 	bbClient, err := newBBClient(ctx)
 	if err != nil {

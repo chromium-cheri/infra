@@ -15,6 +15,8 @@ import (
 
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
+
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 )
 
 // FilterStateKeeper represents all the data pre local test execution flow requires.
@@ -45,4 +47,5 @@ type FilterStateKeeper struct {
 
 	// BQ Client for writing CTP level task info to.
 	BQClient *bigquery.Client
+	Config   *config.Config
 }

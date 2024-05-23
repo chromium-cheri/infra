@@ -23,6 +23,8 @@ import (
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
+
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 )
 
 // GenerateTrv2RequestsCmd represents scheduling task(s) cmd.
@@ -35,6 +37,7 @@ type GenerateTrv2RequestsCmd struct {
 	Scheduler        interfaces.SchedulerInterface
 	DynamicRun       bool
 	InternalTestPlan *api.InternalTestplan
+	Config           *config.Config
 
 	// Updates
 	BuildsMap   map[string]*data.BuildRequest
@@ -97,6 +100,10 @@ func (cmd *GenerateTrv2RequestsCmd) extractDepsFromFilterStateKeeper(
 		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
 	}
 
+	if sk.Config == nil {
+		return fmt.Errorf("Cmd %q missing dependency: Scheduler", cmd.GetCommandType())
+	}
+
 	if sk.BQClient != nil {
 		cmd.BQClient = sk.BQClient
 	}
@@ -109,6 +116,7 @@ func (cmd *GenerateTrv2RequestsCmd) extractDepsFromFilterStateKeeper(
 	cmd.DynamicRun = sk.CtpReq.RunDynamic
 	cmd.MiddledOutResp = sk.MiddledOutResp
 	cmd.BuildState = sk.BuildState
+	cmd.Config = sk.Config
 
 	return nil
 }
@@ -247,6 +255,7 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateReq(ctx context.Context, trReq *data
 		suiteInfo:  cmd.InternalTestPlan.SuiteInfo,
 		shardNum:   shardNum,
 		dynamicRun: cmd.DynamicRun,
+		config:     cmd.Config,
 	}
 
 	req, err := GenerateTrv2Req(ctx, true, helper)

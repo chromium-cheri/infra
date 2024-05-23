@@ -23,6 +23,14 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/common_lib/common_builders"
+	"infra/cros/cmd/common_lib/dynamic_updates"
+	"infra/cros/cmd/ctpv2/data"
+	"infra/libs/skylab/inventory"
+	"infra/libs/skylab/request"
+	"infra/libs/skylab/worker"
+
 	goconfig "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
@@ -34,14 +42,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/common_lib/common_builders"
-	"infra/cros/cmd/common_lib/dynamic_updates"
-	"infra/cros/cmd/ctpv2/data"
-	"infra/libs/skylab/inventory"
-	"infra/libs/skylab/request"
-	"infra/libs/skylab/worker"
 )
 
 const (
@@ -68,6 +68,7 @@ type TrV2ReqHelper struct {
 	suiteInfo  *testapi.SuiteInfo
 	shardNum   int
 	build      *build.State
+	config     *config.Config
 
 	// Other fields often used several times throughout.
 	suiteName        string
@@ -107,7 +108,8 @@ func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2R
 	if err != nil {
 		return nil, errors.Annotate(err, "error while creating req: ").Err()
 	}
-	req, err := reqArgs.NewBBRequest(common.TestRunnerBuilderID())
+	trConfig := trHelper.config.GetTestRunner()
+	req, err := reqArgs.NewBBRequest(common.TestRunnerBuilderID(trConfig))
 	if err != nil {
 		return nil, err
 	}

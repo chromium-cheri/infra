@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
@@ -41,11 +42,12 @@ func HttpClient(ctx context.Context) (*http.Client, error) {
 }
 
 // TestRunnerBuilderID returns builderid for test_runner.
-func TestRunnerBuilderID() *buildbucketpb.BuilderID {
+func TestRunnerBuilderID(trConfig *config.Config_TestRunner) *buildbucketpb.BuilderID {
+	bbConfig := trConfig.GetBuildbucket()
 	return &buildbucketpb.BuilderID{
-		Project: "chromeos",
-		Bucket:  "test_runner",
-		Builder: "test_runner",
+		Project: bbConfig.GetProject(),
+		Bucket:  bbConfig.GetBucket(),
+		Builder: bbConfig.GetBuilder(),
 	}
 }
 
