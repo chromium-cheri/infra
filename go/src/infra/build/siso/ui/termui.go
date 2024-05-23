@@ -72,6 +72,11 @@ func (s *termSpinner) Done(format string, args ...any) {
 	fmt.Printf("\r\033[K%6s %s %s\n", FormatDuration(d), s.msg, msg)
 }
 
+// IsActive returns whether the spinner is active.
+func (s termSpinner) IsActive() bool {
+	return !s.started.IsZero()
+}
+
 // TermUI is a terminal-based UI.
 type TermUI struct {
 	width  int

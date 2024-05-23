@@ -21,6 +21,8 @@ type spinner interface {
 	Stop(err error)
 	// Done finishes the spinner with message.
 	Done(format string, args ...any)
+	// IsActive returns whether the spinner is active.
+	IsActive() bool
 }
 
 // UI is a user interface.
