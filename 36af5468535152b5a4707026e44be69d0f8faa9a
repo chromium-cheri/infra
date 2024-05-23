@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5fafa0_ad02d1c1",
+        "filename": "go/src/infra/cros/cmd/kron/builds/ingest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "thank you for this! Apologies on the delays from my end!",
+      "fixSuggestions": [
+        {
+          "fixId": "4ae57bf1_8524f4fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/kron/builds/ingest.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\tReleaseOrchBbid: report.GetParent().GetBuildbucketId(),\n\t}, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4624f56_bb4288b3",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "can you swap this to just using this fucntion in the buildbucket module, InitScheduler()? You\u0027d need to change your type signature a tad but it would share the type with the other commands.\n\nedit: i see why this was added (to use the GetBuildStatus function). I still think this should be in the BB module so you\u0027ll just need to update the interface define there. The crosfleet code has a good example of this:\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go#64",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430577c7_4fb03586",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "nit. extra line",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0253466f_795326ef",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "nit. extra line",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38ace86_482f4bf1",
+        "filename": "go/src/infra/cros/cmd/kron/subcommands/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "super nit. add a small comment like the above to explain the commands.",
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e853ed_f2823802",
+        "filename": "go/src/infra/cros/cmd/kron/subcommands/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "nit. the 3d commands type should cover all NB and TE 3d types o just adding something like \"Run all 3D type commands requested...\"",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bc0824b_7034d41c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/kron/subcommands/run.go",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "\t// Run all 3D type command types requested. Each run is hermetic and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ccfbfb_b601c07a",
+        "filename": "go/src/infra/cros/cmd/kron/totmanager/totmanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-23T16:25:04Z",
+      "side": 1,
+      "message": "Can you update the other locations which are setting finding suschpb.branch in their functions? i know buildCTPRequests() in run/utils does this.",
+      "fixSuggestions": [
+        {
+          "fixId": "62011c26_7a1317c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/kron/totmanager/totmanager.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "// BranchesToMilestones returns the milestones which the given branches map to based on the current ToT.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36af5468535152b5a4707026e44be69d0f8faa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
