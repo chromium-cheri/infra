@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38177b03_19673a6c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/lock_unix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:29:23Z",
+      "side": 1,
+      "message": "or truncate before write?",
+      "parentUuid": "838b2549_31853665",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb5af774_296c36bd",
         "filename": "go/src/infra/build/siso/subcmd/ninja/lock_windows.go",
         "patchSetId": 6
