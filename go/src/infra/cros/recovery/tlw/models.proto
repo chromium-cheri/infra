@@ -704,13 +704,15 @@ message Dolos {
 
   // State describes the state of Dolos.
   enum State {
-    STATE_UNSPECIFIED = 0;
-    // Device and software on it is working as expected.
-    WORKING = 1;
-    // Device is broken or not working as expected.
-    BROKEN = 2;
-    // Device State is not applicable.
-    NOT_APPLICABLE = 3;
+    DOLOS_UNKNOWN = 0;
+    DOLOS_NO_POWER_SUPPLIED = 1;
+    DOLOS_OUTPUT_POWER_FAILED = 2;
+    DOLOS_BMS_STATE_INVALID = 3;
+    DOLOS_SMBUS_COMM_NOT_DETECTED = 4;
+    DOLOS_EEPROM_FAILURE = 5;
+    DOLOS_OK = 6;
+    DOLOS_NO_COMMUNICATION = 7;
+    DOLOS_NOT_PRESENT = 8;
   }
 
   // State of the device.
