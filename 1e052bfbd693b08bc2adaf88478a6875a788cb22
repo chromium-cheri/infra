@@ -3,6 +3,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63586dea_e1970f25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "why two pid\u003d* ?",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2845b7_ad7d7ad4",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/lock_unix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "better to keep err as lock\u0027s error?",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838b2549_31853665",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/lock_unix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "better to seek to start before write?\n(or in newLockFile?)",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5af774_296c36bd",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/lock_windows.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "better to keep err as lock\u0027s error?",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc63852_857a926a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "bufErr error ?",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5023970_c8df2230",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "can be string?\nowner ?",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc843cb_f7168fcb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "l.pidfile !\u003d \"\"",
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f12343ce_1e124619",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 6
@@ -20,6 +139,47 @@
         "endLine": 398,
         "endChar": 22
       },
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9114a36a_4e8e6a16",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "yeah, no need spin.IsActive?\n\nfor {\n  err \u003d lock.Lock()\n  if errors.As(err, \u0026alreadyLocked) {\n     if owner !\u003d alreadyLocked.owner {\n        if owner !\u003d \"\" {\n          spin.Done(\"lock holder %s completed\", owner)\n        }\n        owner \u003d alreadyLocked.owner\n        spin.Start(\"waiting for lock holder %s..\", owner)\n     }\n     select { .. case \u003c-time.After(500 * time.Millisecond)\n     continue\n  } else err !\u003d nil {\n     spin.Stop(err)\n     return stats, err\n  }\n  if owner !\u003d \"\" {\n     spin.Done(\"lock holder %s completed\", owner)\n  }\n  break\n}\n\n?",
+      "parentUuid": "f12343ce_1e124619",
+      "range": {
+        "startLine": 398,
+        "startChar": 9,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295c240c_59e5ee16",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-05-24T00:01:03Z",
+      "side": 1,
+      "message": "select {\ncase \u003c-ctx.Done():\n   ..\ncase \u003c-time.After(500 * time.Millisecond):\n}",
       "revId": "1e052bfbd693b08bc2adaf88478a6875a788cb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
