@@ -1,12 +1,14 @@
 // Copyright 2024 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 package dolos
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -15,6 +17,18 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
+const (
+	// Number of seconds for program EC/BIOS to time out.
+	dolosQueryTimeout = 30 * time.Minute
+	// User the doloscmd to query the Dolos status.
+	dolosGetStatusCmd = "/usr/bin/doloscmd get-status --serial %s"
+)
+
+// Eventually use the files generated from doloscmt.proto.
+type dolosStatusResponse struct {
+	Status string `json:"status"`
+}
+
 // setDolosStateExec sets the dolos state of the from the actionArgs argument.
 //
 // @actionArgs: the list of the string that contains the dolos state information.
@@ -22,12 +36,28 @@ import (
 // x must be one of the keys from Dolos_State_value
 func setDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	args := info.GetActionArgs(ctx)
-	newState := strings.ToUpper(args.AsString(ctx, "state", ""))
+	dolos := info.GetChromeos().GetDolos()
+	if dolos == nil || dolos.GetHostname() == "" || dolos.GetSerialCable() == "" {
+		return errors.Reason("Dolos is not deployed on this device.").Err()
+	}
+	if dolos.GetSerialCable() == "" {
+		return errors.Reason("Dolos serial number is empty.").Err()
+	}
+	resource := dolos.GetHostname()
+	run := info.NewRunner(resource)
+	output, err := run(ctx, dolosQueryTimeout, fmt.Sprintf(dolosGetStatusCmd, dolos.GetSerialCable()))
+        if err != nil {
+		return errors.Annotate(err, "set dolos state").Err()
+	}
+	var decoded dolosStatusResponse
+	err = json.Unmarshal([]byte(output), &decoded)
+        if err != nil {
+		return errors.Annotate(err, "set dolos state").Err()
+	}
+
+	newState := strings.ToUpper(args.AsString(ctx, "state", decoded.Status))
 	if newState == "" {
 		return errors.Reason("set dolos state: state is not provided").Err()
-	}
-	if dolos := info.GetChromeos().GetDolos(); dolos == nil || dolos.GetHostname() == "" {
-		return errors.Reason("set dolos state: dolos is not supported").Err()
 	}
 	log.Debugf(ctx, "Previous dolos state: %s", info.GetChromeos().GetDolos().GetState())
 	if v, ok := tlw.Dolos_State_value[newState]; ok {
@@ -41,3 +71,4 @@ func setDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
 func init() {
 	execs.Register("set_dolos_state", setDolosStateExec)
 }
+
