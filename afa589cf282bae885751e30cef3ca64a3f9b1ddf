@@ -22,6 +22,30 @@
       },
       "revId": "afa589cf282bae885751e30cef3ca64a3f9b1ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb02094_adb55cdc",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-05-24T18:27:36Z",
+      "side": 1,
+      "message": "After crrev.com/c/5570186 is submitted I\u0027ll update this CL to do so.",
+      "parentUuid": "6ec1af46_6de9d522",
+      "range": {
+        "startLine": 484,
+        "startChar": 24,
+        "endLine": 484,
+        "endChar": 41
+      },
+      "revId": "afa589cf282bae885751e30cef3ca64a3f9b1ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
