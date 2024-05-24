@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9618eb89_05011129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2024-05-24T13:03:37Z",
+      "side": 1,
+      "message": "Cool!",
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84590f26_9c5cf6bd",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2024-05-24T13:03:37Z",
+      "side": 1,
+      "message": "Maybe add a TODO to stop uploading to GCS?",
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cb8409_b39dcba0",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2024-05-24T13:03:37Z",
+      "side": 1,
+      "message": "Nit: I think this arg is unused now",
+      "range": {
+        "startLine": 465,
+        "startChar": 57,
+        "endLine": 465,
+        "endChar": 70
+      },
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d7f402_85118df3",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2024-05-24T13:03:37Z",
+      "side": 1,
+      "message": "Could we further restrict this to CLs that are definitely recipe rolls, maybe by adding a `recipe-dep-roll` hashtag or a commit message footer and filtering by that as well?\n\nFuchsia (ab)uses the same service account for rolling recipe deps and many other rollers, including several rollers in the recipes repo (e.g. recipe-tools-roller), so for correctness it\u0027s important to filter out non-recipe dep rolls.",
+      "fixSuggestions": [
+        {
+          "fixId": "f644dcfc_c62546da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipe_modules/recipe_autoroller/api.py",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "            (\u0027hashtag\u0027, \u0027recipe-dep-roll\u0027),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
