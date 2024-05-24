@@ -16,6 +16,23 @@
       "message": "Will add code owners from TSE team once ready for a stamp",
       "revId": "a851a6921b0558de91a4ddf33fbef06850661ece",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcb2944_1d690971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-24T19:44:44Z",
+      "side": 1,
+      "message": "Adding a TSE member for OWNERS approval. After this CL goes in jonathan will be on the owners list",
+      "revId": "a851a6921b0558de91a4ddf33fbef06850661ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
