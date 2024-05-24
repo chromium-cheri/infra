@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5bf601_748d21ff",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-24T02:28:40Z",
+      "side": 1,
+      "message": "nit: pre-init with the connection types length?",
+      "fixSuggestions": [
+        {
+          "fixId": "937a054f_10b331bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "\t\tchameleonTypes :\u003d make([]string, 0, len(chameleonInfo.GetChameleonType()))\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 380,
+                "startChar": 0,
+                "endLine": 381,
+                "endChar": 0
+              },
+              "replacement": "\t\tchameleonConnectionTypes :\u003d make([]string, 0, len(chameleonInfo.GetChameleonConnectionTypes()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4d4cf9a0afed3bfb7bf47e4099bee90ee415d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
