@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4a8dbd_19397f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-24T16:36:47Z",
+      "side": 1,
+      "message": "Can you elaborate on what is happening currently? Is vpython root being created under cwd? If so, why is that -- I thought it would be created under $HOME?",
+      "revId": "39c17bf4e469fdb6e930b51122c584d5a6fd5302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
