@@ -1,0 +1,237 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f471fab_5db3ee5e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-24T22:38:46Z",
+      "side": 1,
+      "message": "Probably worth to split them into different line for better readability and differentiate different error info, e.g.: \n```\ndolos :\u003d info.GetChromeos().GetDolos()\nif dolos \u003d\u003d nil || dolos.GetHostname() \u003d\u003d \"\" {\n    error for dolos is not supported....\n}\nif dolos.GetSerialCable() \u003d\u003d \"\" {\n    error for dolos serial cable is empty.\n}\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 117
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f665532e_b13d2020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\tdolos :\u003d info.GetChromeos().GetDolos()\n\tif dolos \u003d\u003d nil || dolos.GetHostname() \u003d\u003d \"\" || dolos.GetSerialCable() \u003d\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bef3c80_35f18f98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-24T22:38:46Z",
+      "side": 1,
+      "message": "This should be `GetHostname()`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "765a89d6_acf8fabc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "        resource :\u003d info.GetChromeos().GetDolos().GetName()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172d8bc2_25499194",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-24T22:38:46Z",
+      "side": 1,
+      "message": "Common practice in PARIS is use a const for this string, [example](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go#44)",
+      "range": {
+        "startLine": 30,
+        "startChar": 53,
+        "endLine": 30,
+        "endChar": 95
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9fa82b6d_b2cec1d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "\t\"encoding/json\"\n\t\"fmt\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "\t\"time\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\tresource :\u003d dolos.GetName()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Debugf(ctx, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\tvar decoded \u003d DolosGetStatusResponse\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tif decoded.status \u003d\u003d \"DOLOS_OK\" {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t} else if decoded.status \u003d\u003d \"DOLOS_UNKNOWN\" {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69156c4c_02b986da",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-24T22:38:46Z",
+      "side": 1,
+      "message": "Guess we\u0027ll need to handle error here? Assume the return code is 0 as long as we can get a state read from here, so error(non-zero exit code) should be handled like below:\n```\nif err !\u003d nil {\n    return errors.Annotate(err, \"set dolos state\").Err()\n}\n```\nIn order to use `errors.Annotate` make sure that `go.chromium.org/luci/common/errors` is imported.",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8122b2_2a6d07f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-24T22:38:46Z",
+      "side": 1,
+      "message": "Same as above, need error handling.",
+      "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
