@@ -34,6 +34,24 @@
       "parentUuid": "131ef93a_2c14555f",
       "revId": "2c910d07a049049756fdf541e1c276b8fb5cca11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5e7fc6_0b6a7548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-24T19:25:01Z",
+      "side": 1,
+      "message": "After getting my credentials updated and a bit more debugging, I\u0027m now able to successfully test this - thank you @echoyang!:\n\n```\n$ ./shivas add machine -f ~/sample-data/machine.json\n{\n        \"name\": \"machine-OSLAB-example-2\",\n        \"serialNumber\": \"XXX\",\n        \"location\": {\n                \"aisle\": \"1\",\n                \"row\": \"2\",\n                \"rack\": \"rack-42\",\n                \"rackNumber\": \"42\",\n                \"shelf\": \"3\",\n                \"position\": \"5\",\n                \"barcodeName\": \"\",\n                \"zone\": \"ZONE_ATLANTA\",\n                \"rackId\": 0,\n                \"labId\": 0,\n                \"fullLocationName\": \"\"\n        },\n        \"updateTime\": \"2024-05-24T19:17:33.851863Z\",\n        \"realm\": \"@internal:ufs/browser\",\n        \"tags\": [],\n        \"resourceState\": \"STATE_REGISTERED\",\n        \"assetTag\": \"\",\n        \"ownership\": null\n}\nSuccessfully added the machine:  machine-OSLAB-example-2\n```",
+      "parentUuid": "04b95186_b244227f",
+      "revId": "2c910d07a049049756fdf541e1c276b8fb5cca11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
