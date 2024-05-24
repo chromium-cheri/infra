@@ -699,8 +699,7 @@ This file must contain required machine field and optional nics/drac field.
 
 Example Browser machine creation request:
 {
-  "machine": {
-    "name": "cr254-32-3930",
+	"name": "cr254-32-3930",
     "serialNumber": "92YL673",
     "location": {
       "rack": "cr254",
@@ -729,7 +728,6 @@ Example Browser machine creation request:
         }
       ]
     }
-  }
 }
 
 
