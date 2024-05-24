@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec1af46_6de9d522",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2024-05-24T18:04:20Z",
+      "side": 1,
+      "message": "Maybe extract this as a constant now that it\u0027s used in two places?",
+      "range": {
+        "startLine": 484,
+        "startChar": 24,
+        "endLine": 484,
+        "endChar": 41
+      },
+      "revId": "afa589cf282bae885751e30cef3ca64a3f9b1ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
