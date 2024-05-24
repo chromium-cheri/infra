@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d296d98_f2b49f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-24T18:29:24Z",
+      "side": 1,
+      "message": "Hi Robbie, when you get the chance could you PTAL and review the changes to go.mod and go.sum? No need to look at the rest of the CL. I tried making a chain but CQ kept failing saying go.mod was not tidy. Thanks and sorry for the clutter!",
+      "revId": "ae66f3169d7840cbc0fe295b952a3dc458a78e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
