@@ -30,7 +30,7 @@ var setDolosStateExecTestCases = []struct {
 		tlw.Dolos_WORKING,
 		&tlw.Dolos{
 			Hostname: "fake-dolos-host",
-			State:    tlw.Dolos_STATE_UNSPECIFIED,
+			State:    tlw.Dolos_DOLOS_UNKNOWN,
 		},
 		nil,
 	},
@@ -39,10 +39,10 @@ var setDolosStateExecTestCases = []struct {
 		[]string{
 			"test:WORKING",
 		},
-		tlw.Dolos_STATE_UNSPECIFIED,
+		tlw.Dolos_DOLOS_UNKNOWN,
 		&tlw.Dolos{
 			Hostname: "fake-dolos-host",
-			State:    tlw.Dolos_STATE_UNSPECIFIED,
+			State:    tlw.Dolos_DOLOS_UNKNOWN,
 		},
 		errors.Reason("set dolos state: state is not provided").Err(),
 	},
@@ -51,10 +51,10 @@ var setDolosStateExecTestCases = []struct {
 		[]string{
 			"state:",
 		},
-		tlw.Dolos_STATE_UNSPECIFIED,
+		tlw.Dolos_DOLOS_UNKNOWN,
 		&tlw.Dolos{
 			Hostname: "fake-dolos-host",
-			State:    tlw.Dolos_STATE_UNSPECIFIED,
+			State:    tlw.Dolos_DOLOS_UNKNOWN,
 		},
 		errors.Reason("set dolos state: state is not provided").Err(),
 	},
@@ -63,10 +63,10 @@ var setDolosStateExecTestCases = []struct {
 		[]string{
 			"state:wrong_state",
 		},
-		tlw.Dolos_STATE_UNSPECIFIED,
+		tlw.Dolos_DOLOS_UNKNOWN,
 		&tlw.Dolos{
 			Hostname: "fake-dolos-host",
-			State:    tlw.Dolos_STATE_UNSPECIFIED,
+			State:    tlw.Dolos_DOLOS_UNKNOWN,
 		},
 		errors.Reason("set dolos state: state is \"WRONG_STATE\" not found").Err(),
 	},
@@ -80,14 +80,14 @@ var setDolosStateExecTestCases = []struct {
 		errors.Reason("set dolos state: dolos is not supported").Err(),
 	},
 	{
-		"success: set dolos state to BROKEN",
+		"success: set dolos state to DOLOS_EEPROM_FAILURE",
 		[]string{
-			"state:BROKEN",
+			"state:DOLOS_EEPROM_FAILURE",
 		},
-		tlw.Dolos_BROKEN,
+		tlw.Dolos_DOLOS_EEPROM_FAILURE,
 		&tlw.Dolos{
 			Hostname: "fake-dolos-host",
-			State:    tlw.Dolos_BROKEN,
+			State:    tlw.Dolos_DOLOS_EEPROM_FAILURE,
 		},
 		nil,
 	},

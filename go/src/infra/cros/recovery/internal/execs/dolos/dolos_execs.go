@@ -6,7 +6,9 @@ package dolos
 
 import (
 	"context"
-	"strings"
+	"encoding/json"
+	"fmt"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -15,20 +17,41 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
-// setDolosStateExec sets the dolos state of the from the actionArgs argument.
-//
-// @actionArgs: the list of the string that contains the dolos state information.
-// It should only contain one string in the format of: "state:x"
-// x must be one of the keys from Dolos_State_value
+const (
+	// Number of seconds for doloscmd on the host to timeout.
+	dolosQueryTimeout = 30 * time.Second
+	// User the doloscmd to query the Dolos status.
+	dolosGetStatusCmd = "/usr/bin/doloscmd get-status --serial %s"
+)
+
+// Eventually use the files generated from doloscmt.proto.
+type dolosStatusResponse struct {
+	Status string `json:"status"`
+}
+
+// setDolosStateExec calculate the current Dolos state and update UFS.
 func setDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
-	args := info.GetActionArgs(ctx)
-	newState := strings.ToUpper(args.AsString(ctx, "state", ""))
-	if newState == "" {
-		return errors.Reason("set dolos state: state is not provided").Err()
+
+	dolos := info.GetChromeos().GetDolos()
+	if dolos == nil || dolos.GetHostname() == "" || dolos.GetSerialCable() == "" {
+		return errors.Reason("Dolos is not deployed on this device.").Err()
 	}
-	if dolos := info.GetChromeos().GetDolos(); dolos == nil || dolos.GetHostname() == "" {
-		return errors.Reason("set dolos state: dolos is not supported").Err()
+	if dolos.GetSerialCable() == "" {
+		return errors.Reason("Dolos serial number is empty.").Err()
 	}
+	resource := dolos.GetHostname()
+	run := info.NewRunner(resource)
+	output, err := run(ctx, dolosQueryTimeout, fmt.Sprintf(dolosGetStatusCmd, dolos.GetSerialCable()))
+	if err != nil {
+		return errors.Annotate(err, "set dolos state").Err()
+	}
+	var decoded dolosStatusResponse
+	err = json.Unmarshal([]byte(output), &decoded)
+	if err != nil {
+		return errors.Annotate(err, "set dolos state").Err()
+	}
+
+	newState := decoded.Status
 	log.Debugf(ctx, "Previous dolos state: %s", info.GetChromeos().GetDolos().GetState())
 	if v, ok := tlw.Dolos_State_value[newState]; ok {
 		info.GetChromeos().GetDolos().State = tlw.Dolos_State(v)
