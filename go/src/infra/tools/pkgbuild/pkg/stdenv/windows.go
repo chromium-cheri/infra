@@ -48,6 +48,14 @@ func importWindows(cfg *Config) (gs []generators.Generator, err error) {
 		"fc",
 		"where",
 	)
+	for k, v := range g.Targets {
+		if k == "cmd.exe" {
+			v.MinGWSymlink = true
+		} else {
+			v.GenerateBatShim = true
+		}
+		g.Targets[k] = v
+	}
 	gs = append(gs, g)
 
 	return
