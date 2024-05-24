@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebba372_ed6c6317",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-05-24T13:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84590f26_9c5cf6bd",
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6cb8409_b39dcba0",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-05-24T13:03:37Z",
       "side": 1,
       "message": "Nit: I think this arg is unused now",
+      "range": {
+        "startLine": 465,
+        "startChar": 57,
+        "endLine": 465,
+        "endChar": 70
+      },
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa1b968_73ea016d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-05-24T13:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6cb8409_b39dcba0",
       "range": {
         "startLine": 465,
         "startChar": 57,
@@ -89,6 +131,24 @@
           ]
         }
       ],
+      "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd6cc44_000534e1",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-05-24T13:55:52Z",
+      "side": 1,
+      "message": "Done (with http://crrev.com/c/5570186)",
+      "parentUuid": "62d7f402_85118df3",
       "revId": "8c7226bfae6b565cc909d15b0efdb93502a68a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
