@@ -1412,6 +1412,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94e0e108_45ed3df4",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-24T16:35:18Z",
+      "side": 1,
+      "message": "I followed the \"Split one CL into 2 CLs\" procedure in http://go/gerrit-chain-cl a second time and it worked the way I was hoping except...it created two new CLs:\n* http://crrev/c/5568376\n* http://crrev/c/5568377\n\nI am going to abandon this one since I got the branch from this CL into a messed-up state and it is going to require re-review anyway. Apologies, and thanks for bearing with me. This is my first time working with go outside of tast-tests and is also my first time splitting a CL in this fashion!",
+      "parentUuid": "99002da1_8b960d24",
+      "revId": "fb9391bb0f4f6c1de3875fcc97e97f0fac2f760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "839e0b1d_a4532232",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 3
