@@ -4615,11 +4615,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Device is SSHable",
 			},
-			ExecName: "cros_collect_firmware_target",
-			ExecExtraArgs: []string{
-				// TODO(b/333895984): Disable force before enable for production usage.
-				"force_override:true",
-			},
+			ExecName:               "cros_collect_firmware_target",
 			AllowFailAfterRecovery: true,
 			RunControl:             RunControl_ALWAYS_RUN,
 		},

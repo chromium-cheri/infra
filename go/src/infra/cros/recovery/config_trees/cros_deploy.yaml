@@ -7427,8 +7427,6 @@ plans:
                         - Remove REIMAGE_BY_USBKEY and PROVISION repair-requests.
         - name: Collect firmware target (Allow to fail) (ALWAYS_RUN)
           exec_name: cros_collect_firmware_target
-          exec_args:
-            - force_override:true
           docs:
             - Collect firmware target from DUT to inventory.
           conditions:
@@ -89670,8 +89668,6 @@ plans:
                         - Restore serial number from inventory to the host
             - name: Collect firmware target (Allow to fail) (ALWAYS_RUN)
               exec_name: cros_collect_firmware_target
-              exec_args:
-                - force_override:true
               docs:
                 - Collect firmware target from DUT to inventory.
               conditions:
