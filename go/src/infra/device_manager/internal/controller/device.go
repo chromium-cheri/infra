@@ -79,10 +79,14 @@ func PublishDeviceEvent(ctx context.Context, psClient *pubsub.Client, device mod
 		return fmt.Errorf("PublishDeviceEvent: topic %s not found", DeviceEventsPubSubTopic)
 	}
 
+	dutID, err := device.DUTID()
+	if err != nil {
+		return errors.Annotate(err, "PublishDeviceEvent").Err()
+	}
 	var msg []byte
 	msg, err = proto.Marshal(&schedulingAPI.DeviceEvent{
 		EventTime:        time.Now().Unix(),
-		DeviceId:         device.ID,
+		DeviceId:         dutID,
 		DeviceReady:      device.IsActive && IsDeviceAvailable(ctx, stringToDeviceState(ctx, device.DeviceState)),
 		DeviceDimensions: labelsToSwarmingDims(ctx, device.SchedulableLabels),
 	})
