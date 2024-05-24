@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0132c14_93004f3d",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/repopulate_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-24T18:58:40Z",
+      "side": 1,
+      "message": "!\u003d?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0083aac3_7f088bf7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/repopulate_cache.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\tif err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6e4dbb3f7955fa5d23ebd004d06bc501857bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fac29f3_cefaabe9",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/repopulate_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-24T18:58:40Z",
+      "side": 1,
+      "message": "This always confuses me. I thought it always returns error but it does not return error if err is nil.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a5d3cae_bdbc3916",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/repopulate_cache.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\tif err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6e4dbb3f7955fa5d23ebd004d06bc501857bcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
