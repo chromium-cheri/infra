@@ -16,7 +16,7 @@ import (
 
 const (
 	// command to grab the gpu_id from dut
-	gpuIDCmd = `/usr/local/graphics/hardware_probe --labels-reporting | jq -r .gpu_id`
+	gpuIDCmd = `/usr/local/graphics/hardware_probe --labels-reporting | jq -r '.gpu_id + .GPUID'`
 )
 
 // collectGpuIDExec read gpu_id from dut to inventory.
@@ -35,6 +35,10 @@ func collectGpuIDExec(ctx context.Context, info *execs.ExecInfo) error {
 	gpuID, err := r(ctx, time.Minute, gpuIDCmd)
 	if err != nil {
 		return errors.Annotate(err, "collect gpu_id").Err()
+	}
+
+	if gpuID == "null" {
+		gpuID = ""
 	}
 
 	log.Debugf(ctx, "gpu_id to set: %s", gpuID)
