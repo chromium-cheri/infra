@@ -25121,10 +25121,7 @@ plans:
                 - name: Restore serial-number ('cros_restore_serial_number')
         - name: Collect firmware target (Allow to fail) ('cros_collect_firmware_target') (ALWAYS_RUN)
           conditions:
-            - name: Is crosid readable ('cros_run_command')
-              conditions:
-                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                - name: Is crosid present ('cros_run_command')
+            - name: Is a Chromebook ('dut_check_board')
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
               recoveries:
@@ -25512,6 +25509,8 @@ plans:
                               conditions:
                                 - name: Setup has servo info ('dut_servo_host_present')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+          recoveries:
+            - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
         - name: Collect gpu_id (Allow to fail) ('cros_collect_gpu_id') (ALWAYS_RUN)
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
