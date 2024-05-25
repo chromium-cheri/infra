@@ -4610,15 +4610,15 @@ func crosRepairActions() map[string]*Action {
 				"Collect firmware target from DUT to inventory.",
 			},
 			Conditions: []string{
-				"Is crosid readable",
+				"Is a Chromebook",
 			},
 			Dependencies: []string{
 				"Device is SSHable",
 			},
 			ExecName: "cros_collect_firmware_target",
-			ExecExtraArgs: []string{
-				// TODO(b/333895984): Disable force before enable for production usage.
-				"force_override:true",
+			RecoveryActions: []string{
+				// Just try again as we are awaiting health data.
+				"Sleep 1s",
 			},
 			AllowFailAfterRecovery: true,
 			RunControl:             RunControl_ALWAYS_RUN,
