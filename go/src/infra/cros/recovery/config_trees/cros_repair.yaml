@@ -6899,6 +6899,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -6958,6 +6959,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -8164,6 +8166,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -8223,6 +8226,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -9429,6 +9433,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -9488,6 +9493,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -10694,6 +10700,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -10753,6 +10760,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -12092,6 +12100,7 @@ plans:
                     - update_ec_attempt_count:5
                     - download_timeout:600
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -12151,6 +12160,7 @@ plans:
                     - download_timeout:600
                     - gbb_flags:0x18
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -13590,6 +13600,7 @@ plans:
                     - update_ec_attempt_count:5
                     - download_timeout:600
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -13649,6 +13660,7 @@ plans:
                     - download_timeout:600
                     - gbb_flags:0x18
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -14934,6 +14946,7 @@ plans:
                     - update_ec_attempt_count:5
                     - download_timeout:600
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -14993,6 +15006,7 @@ plans:
                     - download_timeout:600
                     - gbb_flags:0x18
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -16231,6 +16245,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -16290,6 +16305,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -17992,6 +18008,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -18051,6 +18068,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -21131,6 +21149,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -21190,6 +21209,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -22493,6 +22513,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -22552,6 +22573,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -24240,6 +24262,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -24299,6 +24322,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -26068,6 +26092,7 @@ plans:
                     - update_ec_attempt_count:5
                     - download_timeout:600
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -26127,6 +26152,7 @@ plans:
                     - download_timeout:600
                     - gbb_flags:0x18
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -27232,6 +27258,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -27291,6 +27318,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -28999,6 +29027,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -29058,6 +29087,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -31301,6 +31331,7 @@ plans:
                     - update_ec_attempt_count:5
                     - download_timeout:600
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -31360,6 +31391,7 @@ plans:
                     - download_timeout:600
                     - gbb_flags:0x18
                     - use_cache_extractor:true
+                    - use_fw_targets_from_inventory:true
                   docs:
                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -32465,6 +32497,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -32524,6 +32557,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -34232,6 +34266,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -34291,6 +34326,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -36922,6 +36958,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -36981,6 +37018,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -40359,6 +40397,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -40418,6 +40457,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -42591,6 +42631,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -42650,6 +42691,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -44736,6 +44778,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -44795,6 +44838,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -47525,6 +47569,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -47584,6 +47629,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -48839,6 +48885,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -48898,6 +48945,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -50183,6 +50231,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -50242,6 +50291,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -51540,6 +51590,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -51599,6 +51650,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -52895,6 +52947,7 @@ plans:
                                     - update_ec_attempt_count:5
                                     - download_timeout:600
                                     - use_cache_extractor:true
+                                    - use_fw_targets_from_inventory:true
                                   docs:
                                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -52954,6 +53007,7 @@ plans:
                                     - download_timeout:600
                                     - gbb_flags:0x18
                                     - use_cache_extractor:true
+                                    - use_fw_targets_from_inventory:true
                                   docs:
                                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -54239,6 +54293,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -54298,6 +54353,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -55579,6 +55635,7 @@ plans:
                                     - update_ec_attempt_count:5
                                     - download_timeout:600
                                     - use_cache_extractor:true
+                                    - use_fw_targets_from_inventory:true
                                   docs:
                                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -55638,6 +55695,7 @@ plans:
                                     - download_timeout:600
                                     - gbb_flags:0x18
                                     - use_cache_extractor:true
+                                    - use_fw_targets_from_inventory:true
                                   docs:
                                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -56919,6 +56977,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -56978,6 +57037,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -58196,6 +58256,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -58255,6 +58316,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -59523,6 +59585,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -59582,6 +59645,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -60800,6 +60864,7 @@ plans:
                                     - update_ec_attempt_count:5
                                     - download_timeout:600
                                     - use_cache_extractor:true
+                                    - use_fw_targets_from_inventory:true
                                   docs:
                                     - Download fw-image specified in stable version and flash EC to the DUT by servo
                                     - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -60859,6 +60924,7 @@ plans:
                                     - download_timeout:600
                                     - gbb_flags:0x18
                                     - use_cache_extractor:true
+                                    - use_fw_targets_from_inventory:true
                                   docs:
                                     - Download fw-image specified in stable version and flash AP to the DUT by servo
                                     - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -62134,6 +62200,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -62193,6 +62260,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -63418,6 +63486,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -63477,6 +63546,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -64688,6 +64758,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -64747,6 +64818,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -65968,6 +66040,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -66027,6 +66100,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -67272,6 +67346,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -67331,6 +67406,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -68725,6 +68801,7 @@ plans:
                         - update_ap_attempt_count:1
                         - updater_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download firmware image based on stable_version and install via firmware updater from DUT
                         - Update FW required the DUT to be run on stable-version OS.
@@ -68872,6 +68949,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -68931,6 +69009,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -69336,6 +69415,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -69395,6 +69475,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -70789,6 +70870,7 @@ plans:
                         - update_ap_attempt_count:1
                         - updater_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download firmware image based on stable_version and install via firmware updater from DUT
                         - Update FW required the DUT to be run on stable-version OS.
@@ -70936,6 +71018,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -70995,6 +71078,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -71515,6 +71599,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -71574,6 +71659,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -73282,6 +73368,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -73341,6 +73428,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -76566,6 +76654,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -76625,6 +76714,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -77866,6 +77956,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -77925,6 +78016,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -79785,6 +79877,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -79844,6 +79937,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -81631,6 +81725,8 @@ plans:
                     - Restore serial number from inventory to the host
         - name: Collect firmware target (Allow to fail) (ALWAYS_RUN)
           exec_name: cros_collect_firmware_target
+          exec_args:
+            - force_override:false
           docs:
             - Collect firmware target from DUT to inventory.
           conditions:
@@ -81959,6 +82055,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -82018,6 +82115,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -83058,6 +83156,48 @@ plans:
               exec_name: sample_sleep
               exec_args:
                 - sleep:1
+            - name: Quick provision OS
+              exec_name: sample_pass
+              docs:
+                - Install stable OS on the device.
+              conditions:
+                - name: Recovery version has OS image path
+                  exec_name: has_stable_version_cros_image
+                  docs:
+                    - Verify that recovery version has OS image path.
+                  dependencies:
+                    - name: Has a stable-version service (RUN_ONCE)
+                      exec_name: has_stable_version_service_path
+                      docs:
+                        - Verify if we have access to the service provided access to the stable version
+                - name: Device is SSHable (ALWAYS_RUN) (time:'15s')
+                  exec_name: cros_ssh
+                  docs:
+                    - Verify that device is reachable by SSH.
+                    - Limited to 15 seconds.
+                - name: Internal storage is responsive
+                  exec_name: cros_is_file_system_writable
+                  exec_args:
+                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                  docs:
+                    - Verify that internal storage is responsive
+                  dependencies:
+                    - name: Device is SSHable (ALWAYS_RUN) (time:'15s')
+                      exec_name: cros_ssh
+                      docs:
+                        - Verify that device is reachable by SSH.
+                        - Limited to 15 seconds.
+              dependencies:
+                - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
+                  exec_name: cros_provision
+                  docs:
+                    - Call provision OS of the DUT.
+                - name: Remove PROVISION repair-request (ALWAYS_RUN)
+                  exec_name: dut_remove_repair_requests
+                  exec_args:
+                    - requests:PROVISION
+                  docs:
+                    - Remove a PROVISION repair-request.
         - name: Collect gpu_id (Allow to fail) (ALWAYS_RUN)
           exec_name: cros_collect_gpu_id
           docs:
@@ -83380,6 +83520,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -83439,6 +83580,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -85056,6 +85198,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -85115,6 +85258,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -86339,6 +86483,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -86398,6 +86543,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -87604,6 +87750,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -87663,6 +87810,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -88869,6 +89017,7 @@ plans:
                             - update_ec_attempt_count:5
                             - download_timeout:600
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash EC to the DUT by servo
                             - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -88928,6 +89077,7 @@ plans:
                             - download_timeout:600
                             - gbb_flags:0x18
                             - use_cache_extractor:true
+                            - use_fw_targets_from_inventory:true
                           docs:
                             - Download fw-image specified in stable version and flash AP to the DUT by servo
                             - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -90134,6 +90284,7 @@ plans:
                                 - update_ec_attempt_count:5
                                 - download_timeout:600
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash EC to the DUT by servo
                                 - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -90193,6 +90344,7 @@ plans:
                                 - download_timeout:600
                                 - gbb_flags:0x18
                                 - use_cache_extractor:true
+                                - use_fw_targets_from_inventory:true
                               docs:
                                 - Download fw-image specified in stable version and flash AP to the DUT by servo
                                 - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
@@ -91892,6 +92044,7 @@ plans:
                         - update_ec_attempt_count:5
                         - download_timeout:600
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash EC to the DUT by servo
                         - Set timeout for 110 minutes for now as = 10m(download)+4*20m(find/extract file)+20m(ec-update with retry).
@@ -91951,6 +92104,7 @@ plans:
                         - download_timeout:600
                         - gbb_flags:0x18
                         - use_cache_extractor:true
+                        - use_fw_targets_from_inventory:true
                       docs:
                         - Download fw-image specified in stable version and flash AP to the DUT by servo
                         - Set timeout for 90 minutes for now as = 10m(download)+2*20m(find/extract file)+40m(ap-update with retry).
