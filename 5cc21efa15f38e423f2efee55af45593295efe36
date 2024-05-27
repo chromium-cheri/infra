@@ -16,6 +16,24 @@
       "message": "Can you elaborate on the difference between cmd.exe and the other tools?",
       "revId": "5cc21efa15f38e423f2efee55af45593295efe36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835951be_9a50f609",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-05-27T00:38:06Z",
+      "side": 1,
+      "message": "From what I tested COMSPEC can\u0027t be a bash script so we resolve its realpath: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/pkgbuild/pkg/stdenv/resources/windows/build-support/setup-hook.py;l\u003d63 we can do the same thing for cmd.bat but the content of a bash script is less predictable.\n\nfor anything invoking cmd from bash there is no difference.",
+      "parentUuid": "6a337476_aada4798",
+      "revId": "5cc21efa15f38e423f2efee55af45593295efe36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
