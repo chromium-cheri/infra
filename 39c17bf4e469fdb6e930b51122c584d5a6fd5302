@@ -16,6 +16,24 @@
       "message": "Can you elaborate on what is happening currently? Is vpython root being created under cwd? If so, why is that -- I thought it would be created under $HOME?",
       "revId": "39c17bf4e469fdb6e930b51122c584d5a6fd5302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d97118_ac69523d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-05-27T00:48:15Z",
+      "side": 1,
+      "message": "We set cwd to HOME because a lot of linux tools expecting HOME environment available: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/pkgbuild/pkg/stdenv/resources/linux/build-support/setup-hook.py;l\u003d47",
+      "parentUuid": "fa4a8dbd_19397f5a",
+      "revId": "39c17bf4e469fdb6e930b51122c584d5a6fd5302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
