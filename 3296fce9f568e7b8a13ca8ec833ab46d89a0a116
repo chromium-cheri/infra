@@ -232,6 +232,117 @@
       "message": "Same as above, need error handling.",
       "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac6e342_62572fbe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-05-27T06:10:01Z",
+      "side": 1,
+      "message": "You can take advantage of existing state mapping logic instead of write it here, so:\n1. Add enum in TLW dolos state in [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/tlw/models.proto#706), which can exact match to dolos cmd output.\n2. Change the mapping [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go#507), how TLW dolos state should map to UFS dolos state.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3759519_1c3e363c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "\t\"encoding/json\"\n\t\"fmt\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "\t\"time\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\tresource :\u003d dolos.GetName()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Debugf(ctx, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\tvar decoded \u003d DolosGetStatusResponse\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tif decoded.status \u003d\u003d \"DOLOS_OK\" {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t} else if decoded.status \u003d\u003d \"DOLOS_UNKNOWN\" {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3296fce9f568e7b8a13ca8ec833ab46d89a0a116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
