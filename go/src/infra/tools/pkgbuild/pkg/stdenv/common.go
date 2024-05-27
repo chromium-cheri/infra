@@ -241,6 +241,9 @@ func (g *Generator) Generate(ctx context.Context, plats generators.Platforms) (*
 		})
 	}
 
+	env.Set("PYTHONUNBUFFERED", "1")
+	env.Set("PYTHONIOENCODING", "UTF-8")
+
 	env.Set("buildFlags", "")
 	env.Set("installFlags", "")
 	tmpl := &workflow.Generator{
