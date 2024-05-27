@@ -32,6 +32,8 @@ func (g *Generator) fetchSource(plats generators.Platforms) (generators.Generato
 	case *SourceGit:
 		env := environ.New(nil)
 		env.Set("PATH", filepath.Join("{{.stdenv_git}}", "bin"))
+		env.Set("PYTHONUNBUFFERED", "1")
+		env.Set("PYTHONIOENCODING", "UTF-8")
 		return &workflow.Generator{
 			Name: name,
 			Metadata: &core.Action_Metadata{
