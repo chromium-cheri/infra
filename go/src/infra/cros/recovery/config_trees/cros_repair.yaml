@@ -15890,6 +15890,17 @@ plans:
               docs:
                 - Verify that device is reachable by SSH.
                 - Limited to 15 seconds.
+            - name: Not Satlab device
+              exec_name: sample_fail
+              docs:
+                - Verify that DUT name is not belong Satlab.
+              conditions:
+                - name: Is Satlab device
+                  exec_name: dut_regex_name_match
+                  exec_args:
+                    - regex:^satlab
+                  docs:
+                    - Verify that DUT name is belong Satlab.
         - name: Read bootId
           exec_name: cros_read_bootid
           exec_args:
