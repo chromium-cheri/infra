@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f438f0_b2987d1b",
+        "filename": "go/src/infra/device_manager/internal/model/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-28T17:42:07Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix device_manager/internal/model` to fix this.\n\nPlease fix.",
+      "parentUuid": "be76c0be_7a9b11ec",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "cc64c37c63308db2dd8e9caf624ce30c71832b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
