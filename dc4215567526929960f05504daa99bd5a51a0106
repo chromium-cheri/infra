@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a015c2_4646ee9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-28T21:32:38Z",
+      "side": 1,
+      "message": "go.mod lgtm",
+      "revId": "dc4215567526929960f05504daa99bd5a51a0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cea74b_9861c130",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-28T21:32:38Z",
+      "side": 1,
+      "message": "How did figure this out out?",
+      "range": {
+        "startLine": 259,
+        "startChar": 122,
+        "endLine": 259,
+        "endChar": 156
+      },
+      "revId": "dc4215567526929960f05504daa99bd5a51a0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
