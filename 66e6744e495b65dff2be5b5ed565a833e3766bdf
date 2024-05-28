@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e7a5b1_a09c5ec3",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-28T17:45:01Z",
+      "side": 1,
+      "message": "If there are a lot of leases this will start a very large number of goroutines which could be bad. Let\u0027s limit the number of workers here.",
+      "revId": "66e6744e495b65dff2be5b5ed565a833e3766bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8fd03c_fc63b50c",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-28T17:45:01Z",
+      "side": 1,
+      "message": "\u003e S1023: redundant `return` statement\n\nPlease fix.",
+      "parentUuid": "967c0a22_5daa541b",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "66e6744e495b65dff2be5b5ed565a833e3766bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
