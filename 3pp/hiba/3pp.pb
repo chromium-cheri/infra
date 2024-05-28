@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 create {
-  platform_re: "linux-.*|mac-.*"
+  platform_re: "linux-.*|mac-.*|windows-.*"
   source {
     git {
       repo: "https://github.com/google/hiba.git"
@@ -19,6 +19,20 @@ create {
     dep: "static_libs/opensshlibs"
     dep: "static_libs/openssl"
     dep: "static_libs/zlib"
+  }
+}
+
+create {
+  platform_re: "windows-.*"
+  source {
+    git {
+      repo: "https://github.com/google/hiba.git"
+      tag_pattern: "v%s"
+    }
+    patch_version: "chromium.1"
+  }
+  build {
+    dep: "static_libs/openssl"
   }
 }
 
