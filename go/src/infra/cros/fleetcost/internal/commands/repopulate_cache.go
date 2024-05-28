@@ -31,14 +31,16 @@ var RepopulateCacheCommand *subcommands.Command = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.authFlags.RegisterIDTokenFlags(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
+		c.Flags.BoolVar(&c.forgiveMissingEntries, "forgive", false, "forgive missing entries")
 		return c
 	},
 }
 
 type repopulateCacheCommand struct {
 	subcommands.CommandRunBase
-	authFlags   authcli.Flags
-	commonFlags site.CommonFlags
+	authFlags             authcli.Flags
+	commonFlags           site.CommonFlags
+	forgiveMissingEntries bool
 }
 
 // Run is the main entrypoint for calling the RepopulateCache RPC.
@@ -73,7 +75,9 @@ func (c *repopulateCacheCommand) innerRun(ctx context.Context, a subcommands.App
 		},
 	}
 	fleetCostClient := fleetcostAPI.NewFleetCostPRPCClient(prpcClient)
-	request := &fleetcostAPI.RepopulateCacheRequest{}
+	request := &fleetcostAPI.RepopulateCacheRequest{
+		ForgiveMissingEntries: c.forgiveMissingEntries,
+	}
 	resp, err := fleetCostClient.RepopulateCache(ctx, request)
 	if err != nil {
 		return errors.Annotate(err, "repopulate cache").Err()
