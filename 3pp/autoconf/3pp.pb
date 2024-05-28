@@ -1,5 +1,5 @@
 create {
-  platform_re: "linux-amd64|mac-.*"
+  platform_re: "linux-amd64|mac-.*|windows-.*"
   source {
     url {
       download_url: "https://ftp.gnu.org/gnu/autoconf/autoconf-2.71.tar.gz"
