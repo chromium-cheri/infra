@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 create {
-  platform_re: "linux-.*|mac-.*"
+  platform_re: "linux-.*|mac-.*|windows-.*"
   source {
     git {
       repo: "https://github.com/google/hiba.git"
