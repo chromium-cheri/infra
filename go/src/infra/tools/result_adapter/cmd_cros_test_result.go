@@ -36,6 +36,16 @@ func cmdCrosTestResult() *subcommands.Command {
 
 type crosTestResultRun struct {
 	baseRun
+
+	// Flags.
+	testhausBaseURL string
+}
+
+func (r *crosTestResultRun) registerTastFlags() {
+	r.Flags.StringVar(&r.testhausBaseURL, "testhaus-base-url", "", text.Doc(`
+				Base URL to the logs of this invocation in Testhaus.  This will be used to emit a per-test link artifact
+				that is a deep link to the logs of each specific test in Testhaus.
+			`))
 }
 
 func (r *crosTestResultRun) validate() (err error) {
@@ -64,7 +74,7 @@ func (r *crosTestResultRun) generateTestResults(ctx context.Context, _ []byte) (
 	if err = crosTestResultFormat.ConvertFromJSON(f); err != nil {
 		return nil, errors.Annotate(err, "failed to recognize as cros_test_result result").Err()
 	}
-	trs, err := crosTestResultFormat.ToProtos(ctx)
+	trs, err := crosTestResultFormat.ToProtos(ctx, r.testhausBaseURL)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to convert cros_test_result result to ResultSink result").Err()
 	}
