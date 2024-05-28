@@ -23,6 +23,30 @@
       },
       "revId": "cc64c37c63308db2dd8e9caf624ce30c71832b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be6a405_c5dd890a",
+        "filename": "go/src/infra/device_manager/internal/model/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-28T21:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f438f0_b2987d1b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "cc64c37c63308db2dd8e9caf624ce30c71832b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
