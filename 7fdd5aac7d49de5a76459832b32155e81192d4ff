@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c9e25c2_2e19b7df",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-28T15:14:21Z",
+      "side": 1,
+      "message": "I think that returning an `error` strongly implies that this API is synchronous.\n\nAfter my change this will no longer be true.\n\nI think we should remove the old type.",
+      "parentUuid": "2f33d3a0_786bcf62",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 42
+      },
+      "revId": "7fdd5aac7d49de5a76459832b32155e81192d4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6212e8ed_e657e895",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 2
