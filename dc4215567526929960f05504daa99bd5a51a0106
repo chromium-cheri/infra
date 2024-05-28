@@ -39,6 +39,30 @@
       },
       "revId": "dc4215567526929960f05504daa99bd5a51a0106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac75305_1c0c1160",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1551423
+      },
+      "writtenOn": "2024-05-28T21:40:42Z",
+      "side": 1,
+      "message": "I ran go get with the latest tag",
+      "parentUuid": "e7cea74b_9861c130",
+      "range": {
+        "startLine": 259,
+        "startChar": 122,
+        "endLine": 259,
+        "endChar": 156
+      },
+      "revId": "dc4215567526929960f05504daa99bd5a51a0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
