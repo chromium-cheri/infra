@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc2864c_73e166b8",
+        "filename": "go/src/infra/device_manager/internal/database/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-28T17:39:39Z",
+      "side": 1,
+      "message": "\u003e ST1022: comment on exported const DefaultPageSize should be of the form \"DefaultPageSize ...\"\n\nPlease fix.",
+      "parentUuid": "dc6c96b7_f97bb78e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "23d871ca29411af0e296d3cddb20a498cbcee3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
