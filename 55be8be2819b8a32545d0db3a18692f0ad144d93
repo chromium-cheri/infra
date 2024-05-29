@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd816661_3046503b",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-29T17:26:19Z",
+      "side": 1,
+      "message": "Why are you updating the Device labels with what you\u0027re passing in for a LeaseDevice request?",
+      "fixSuggestions": [
+        {
+          "fixId": "be9c4e3d_0c4e4216",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "55be8be2819b8a32545d0db3a18692f0ad144d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
