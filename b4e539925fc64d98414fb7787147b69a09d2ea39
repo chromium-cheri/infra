@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba02e39_c9b7549b",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T14:57:20Z",
+      "side": 1,
+      "message": "Done.\n\nOut of curiosity did you update the AI-suggestion fix to include the right example?",
+      "parentUuid": "5eb2cd56_60436b68",
+      "range": {
+        "startLine": 562,
+        "startChar": 25,
+        "endLine": 562,
+        "endChar": 40
+      },
+      "revId": "b4e539925fc64d98414fb7787147b69a09d2ea39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56497b10_3715df91",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "b4e539925fc64d98414fb7787147b69a09d2ea39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53a930a_ca5480a0",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T14:57:20Z",
+      "side": 1,
+      "message": "Looking at the proto examples it seems like it. We can drop this later if testharness name is removed from the name.",
+      "parentUuid": "56497b10_3715df91",
+      "range": {
+        "startLine": 577,
+        "startChar": 4,
+        "endLine": 577,
+        "endChar": 155
+      },
       "revId": "b4e539925fc64d98414fb7787147b69a09d2ea39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
