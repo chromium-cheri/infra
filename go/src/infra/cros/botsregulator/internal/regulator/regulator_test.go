@@ -78,13 +78,19 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					},
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, sus)
+			got, got2 := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, sus)
 			want := []string{
 				"su-1",
 				"su-2",
 				"dut-4",
 			}
+			want2 := []string{
+				"dut-5",
+			}
 			if diff := cmp.Diff(want, got, trans); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(want2, got2, trans); diff != "" {
 				t.Errorf("mismatch (-want +got):\n%s", diff)
 			}
 		})
@@ -101,11 +107,15 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					Name: "machineLSEs/dut-1",
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), nil, lses, sus)
+			got, got2 := r.ConsolidateAvailableDUTs(context.Background(), nil, lses, sus)
 			want := []string{
 				"su-1",
 			}
+			var want2 []string
 			if diff := cmp.Diff(want, got, trans); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(want2, got2, trans); diff != "" {
 				t.Errorf("mismatch (-want +got):\n%s", diff)
 			}
 		})
@@ -116,11 +126,15 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					Name: "machineLSEs/dut-1",
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), nil, lses, nil)
+			got, got2 := r.ConsolidateAvailableDUTs(context.Background(), nil, lses, nil)
 			want := []string{
 				"dut-1",
 			}
+			var want2 []string
 			if diff := cmp.Diff(want, got, trans); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(want2, got2, trans); diff != "" {
 				t.Errorf("mismatch (-want +got):\n%s", diff)
 			}
 		})
@@ -152,11 +166,17 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					},
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, nil)
+			got, got2 := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, nil)
 			want := []string{
 				"dut-3",
 			}
+			want2 := []string{
+				"dut-1",
+			}
 			if diff := cmp.Diff(want, got, trans); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(want2, got2, trans); diff != "" {
 				t.Errorf("mismatch (-want +got):\n%s", diff)
 			}
 		})
@@ -189,11 +209,17 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					MachineLSEs: []string{"dut-1", "dut-2"},
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, sus)
+			got, got2 := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, sus)
 			want := []string{
 				"dut-3",
 			}
+			want2 := []string{
+				"su-1",
+			}
 			if diff := cmp.Diff(want, got, trans); diff != "" {
+				t.Errorf("mismatch (-want +got):\n%s", diff)
+			}
+			if diff := cmp.Diff(want2, got2, trans); diff != "" {
 				t.Errorf("mismatch (-want +got):\n%s", diff)
 			}
 		})

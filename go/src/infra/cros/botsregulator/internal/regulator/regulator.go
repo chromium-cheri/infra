@@ -113,9 +113,12 @@ func (r *regulator) ListAllDroneBots(ctx context.Context) ([]*apipb.BotInfo, err
 // This list includes Scheduling Units and single DUTs, all sharing the same hive.
 // The assumption is that all LSEs in a Scheduling Unit should share the same hive.
 // This is enforced on UFS side.
-func (r *regulator) ConsolidateAvailableDUTs(ctx context.Context, dbs []*apipb.BotInfo, lses []*ufspb.MachineLSE, sus []*ufspb.SchedulingUnit) []string {
+func (r *regulator) ConsolidateAvailableDUTs(ctx context.Context, dbs []*apipb.BotInfo, lses []*ufspb.MachineLSE, sus []*ufspb.SchedulingUnit) ([]string, []string) {
 	// List of available DUTs requiring a Swarming bot.
+	// Excluding DUTs still assigned to a Drone Swarming bot.
 	var ad []string
+	// List of DUTs still assigned to a Drone Swarming bot.
+	var dd []string
 	// Map of Drone DUTs for easy search.
 	droneDUTs := dutMapFromBots(dbs)
 	// Map of all lses sharing the same hive (e.g. cloudbots).
@@ -139,6 +142,7 @@ func (r *regulator) ConsolidateAvailableDUTs(ctx context.Context, dbs []*apipb.B
 			// The SU is still running on Drone.
 			if _, ok := droneDUTs[s]; ok {
 				logging.Infof(ctx, "Scheduling Unit %s is still running on Drone; skipping")
+				dd = append(dd, s)
 				continue
 			}
 			ad = append(ad, s)
@@ -152,11 +156,12 @@ func (r *regulator) ConsolidateAvailableDUTs(ctx context.Context, dbs []*apipb.B
 		// The DUT is still running on Drone.
 		if _, ok := droneDUTs[lse]; ok {
 			logging.Infof(ctx, "DUT %s is still running on Drone; skipping")
+			dd = append(dd, lse)
 			continue
 		}
 		ad = append(ad, lse)
 	}
-	return ad
+	return ad, dd
 }
 
 // UpdateConfig is a wrapper around the current provider UpdateConfig method.

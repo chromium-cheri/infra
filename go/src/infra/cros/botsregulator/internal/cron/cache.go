@@ -12,21 +12,21 @@ import (
 // TTL is the time before a config expires.
 const TTL = time.Hour
 
-// LastSeenConfig is a simple cache to avoid unnecessary cron runs.
-type LastSeenConfig struct {
+// LastSeenInfo is a simple cache to avoid unnecessary cron runs.
+type LastSeenInfo struct {
 	Digest []byte
 	Exp    time.Time
 }
 
-func (l *LastSeenConfig) WasSeen(digest []byte) bool {
+func (l *LastSeenInfo) WasSeen(digest []byte) bool {
 	return bytes.Equal(l.Digest, digest)
 }
 
-func (l *LastSeenConfig) MarkAsSeen(digest []byte) {
+func (l *LastSeenInfo) MarkAsSeen(digest []byte) {
 	l.Digest = digest
 	l.Exp = time.Now().Add(TTL)
 }
 
-func (l *LastSeenConfig) IsExpired() bool {
+func (l *LastSeenInfo) IsExpired() bool {
 	return time.Now().After(l.Exp)
 }

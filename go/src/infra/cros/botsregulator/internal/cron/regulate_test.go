@@ -89,7 +89,7 @@ func TestRegulate(t *testing.T) {
 	// Fake Cloud Run environment.
 	t.Setenv("K_SERVICE", "bots-regulator-test")
 
-	err := Regulate(ctx, opts)
+	err := Regulate(ctx, opts, &LastSeenInfo{})
 	if err != nil {
 		t.Fatalf("should not error: %v", err)
 	}
