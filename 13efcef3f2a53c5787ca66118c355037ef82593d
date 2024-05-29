@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe1af46_e2097c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-29T00:15:27Z",
+      "side": 1,
+      "message": "What about batch expiring?",
+      "revId": "13efcef3f2a53c5787ca66118c355037ef82593d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90336000_0e77f25e",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-29T00:15:27Z",
+      "side": 1,
+      "message": "This is fine but another option is to do the following (as the AI suggests).",
+      "fixSuggestions": [
+        {
+          "fixId": "a0969bad_077b2c0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\tvar wg sync.WaitGroup\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13efcef3f2a53c5787ca66118c355037ef82593d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
