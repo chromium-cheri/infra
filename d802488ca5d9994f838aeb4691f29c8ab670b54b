@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640b05fa_cf0250c1",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-29T19:41:02Z",
+      "side": 1,
+      "message": "Since you are not going to be sending on this, better to have a `\u003c-chan`.",
+      "fixSuggestions": [
+        {
+          "fixId": "c8da2398_aa09a782",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "func upsertDeviceData(ctx context.Context, queue \u003c-chan struct{}, wg *sync.WaitGroup, serviceClients frontend.ServiceClients, name string, active bool) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d802488ca5d9994f838aeb4691f29c8ab670b54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
