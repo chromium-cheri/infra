@@ -2128,6 +2128,12 @@ func TestListConnectedAndEnrolledDutsShouldSuccessWithBotInfo(t *testing.T) {
 					BotState:    pb.BotInfo_BUSY,
 					CurrentTask: "https://chromeos-swarming.appspot.com/task?id=abcd",
 					TaskName:    "Running",
+					Dimensions: []*pb.StringListPair{
+						{
+							Key:    "drone",
+							Values: []string{"satlab-satlab-id"},
+						},
+					},
 				},
 				CcdStatus: "Unknown",
 			},
