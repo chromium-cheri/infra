@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956ccaa9_0505e349",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "should this be called after the baserun globals on the next line?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846af7c0_292b3b6b",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "If open source generally avoid mention of testhaus",
+      "fixSuggestions": [
+        {
+          "fixId": "6554bd50_5fe021dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\ttesthausBaseURL string // TODO(b/271181111): Remove this flag once we have a better way to link to logs.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f180f6_ac5a4498",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "add doc?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d285998a_32c5f564",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "Is there a way to get the baseUrl into the CrosTestResult beforehand without passing it directly here?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732a961f_90ec6428",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "is the latency also monitored by the dashboard for this?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d567a8e_9703b8a5",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "Explain what the the key for the returned map is",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc5641e_6ac3ad64",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "annotate what `\tnormPathToFullPath` is. Is it a slice also? So should it be paths?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38af360_36620050",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "is this pattern used elsewhere? Seems like this is a special `log link` artifact?",
+      "fixSuggestions": [
+        {
+          "fixId": "6f6ab968_3b2eb950",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 577,
+                "startChar": 0,
+                "endLine": 577,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(b/251357069): Move the invocation-level info and\n\t\t// result-level info to the new JSON type columns accordingly when\n\t\t// the new JSON type columns are ready in place.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0435ffa6_373a15aa",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-29T19:28:14Z",
+      "side": 1,
+      "message": "the logs link artifact not included?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
