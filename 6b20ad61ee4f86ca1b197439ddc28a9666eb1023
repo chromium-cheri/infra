@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb57d653_79f38ffd",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956ccaa9_0505e349",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846af7c0_292b3b6b",
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55645989_b3943ce3",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "this one is tied to testhaus logs format so a generic name like logsBaseURL might be misleading, should we use `crosTestConsole` or another name for this?",
+      "parentUuid": "846af7c0_292b3b6b",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54f180f6_ac5a4498",
         "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
         "patchSetId": 5
@@ -66,6 +102,24 @@
       "writtenOn": "2024-05-29T19:28:14Z",
       "side": 1,
       "message": "add doc?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037c2d76_2bbb0b99",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f180f6_ac5a4498",
       "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695000d1_aa1e0250",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "Added it to the CrosTestResult struct instead.",
+      "parentUuid": "d285998a_32c5f564",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "732a961f_90ec6428",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-05-29T19:28:14Z",
       "side": 1,
       "message": "is the latency also monitored by the dashboard for this?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552b0c7d_82265cec",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "It is using a different step, I will build a similar dashboard.",
+      "parentUuid": "732a961f_90ec6428",
       "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e312cbd_5086a4c4",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d567a8e_9703b8a5",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc5641e_6ac3ad64",
@@ -134,6 +242,24 @@
       "writtenOn": "2024-05-29T19:28:14Z",
       "side": 1,
       "message": "annotate what `\tnormPathToFullPath` is. Is it a slice also? So should it be paths?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68219ea0_f79e1a9e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc5641e_6ac3ad64",
       "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c68623_dbc11119",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "Yes, i am following this code snippet in the same codebase: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/tools/result_adapter/tast.go;l\u003d197-204\n\nThats how we are linking to testhaus for individual test results, e.g.:\n\nhttps://screenshot.googleplex.com/3RHW9KKr2TYrdEH",
+      "parentUuid": "e38af360_36620050",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0435ffa6_373a15aa",
@@ -186,6 +330,24 @@
       "writtenOn": "2024-05-29T19:28:14Z",
       "side": 1,
       "message": "the logs link artifact not included?",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6a0ec9_766a3801",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T21:33:47Z",
+      "side": 1,
+      "message": "It is, this is the size of the tests since its a slice of the map, we have 2 tests where each of them have 3 artifacts including the logs link.",
+      "parentUuid": "0435ffa6_373a15aa",
       "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
