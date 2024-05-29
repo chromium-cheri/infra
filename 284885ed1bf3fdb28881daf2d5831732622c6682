@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8c1c1d_5d38cf09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-29T20:47:02Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "284885ed1bf3fdb28881daf2d5831732622c6682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea226026_52634c3c",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-29T20:47:02Z",
+      "side": 1,
+      "message": "Nit: comment should be `defaultTestTypeTag is ...`",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3aec666_cc19f994",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t// defaultTestTypeTag is the default type of build bucket test\n"
+            }
+          ]
+        }
+      ],
+      "revId": "284885ed1bf3fdb28881daf2d5831732622c6682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00cb215_5141dd03",
+        "filename": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-29T20:47:02Z",
+      "side": 1,
+      "message": "Nit: comment should be `defaultCTPTimeout is ...`",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0880370b_87f6ed70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/buildbucket/buildbucket.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t// defaultCTPTimeout is the default timeout for CTP builder build.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "284885ed1bf3fdb28881daf2d5831732622c6682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
