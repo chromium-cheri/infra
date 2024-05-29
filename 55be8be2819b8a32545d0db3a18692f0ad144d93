@@ -34,6 +34,24 @@
       ],
       "revId": "55be8be2819b8a32545d0db3a18692f0ad144d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bb8c4e_0034d48d",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-05-29T18:05:13Z",
+      "side": 1,
+      "message": "oh, you mean these are what are being passed in from the caller? Didn\u0027t realize that.\n\nWe just need the SchedulabeLabels field to be populated with the device\u0027s labels, or else we get an error later on from device.DUTID(). How can we do that?",
+      "parentUuid": "cd816661_3046503b",
+      "revId": "55be8be2819b8a32545d0db3a18692f0ad144d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
