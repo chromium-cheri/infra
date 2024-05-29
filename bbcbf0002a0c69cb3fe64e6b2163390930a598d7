@@ -101,6 +101,30 @@
       },
       "revId": "bbcbf0002a0c69cb3fe64e6b2163390930a598d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60220e04_81b604cd",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-29T18:38:15Z",
+      "side": 1,
+      "message": "Can we add more test cases? It seems fine but I\u0027m not too convinced that caching it will not create false positive. \n\nSynced offline with JB. We need a better caching, maybe dut name, hive, and associated bot state(drone/cloudbots, dead/alive).",
+      "parentUuid": "520f8c28_7ade8aa6",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "bbcbf0002a0c69cb3fe64e6b2163390930a598d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
