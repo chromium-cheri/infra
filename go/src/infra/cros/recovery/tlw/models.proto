@@ -747,6 +747,23 @@ message FirmwareInfo {
   string ap_target = 2;
 }
 
+// AMTManagement holds info about AMT management on the DUT
+message AMTManagement {
+  // The AMT management IP.
+  string address = 1;
+
+  // State describes the state of AMT on the device.
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    // The WS-Management endpoint is up.
+    WORKING = 1;
+    // Unable to connect to the WS-Management endpoint.
+    BROKEN = 2;
+  }
+
+  State state = 2;
+}
+
 // Chrome OS specific DUT details
 // NEXT TAG: 34
 message ChromeOS {
@@ -871,6 +888,9 @@ message ChromeOS {
   Dolos dolos = 30;
 
   string gpu_id = 33;
+
+  // AMT Management info.
+  AMTManagement amt_management = 34;
 }
 
 // TestbedCapability specifies whether the testbed can execute certain tests.
