@@ -60,6 +60,30 @@
       ],
       "revId": "bbcbf0002a0c69cb3fe64e6b2163390930a598d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520f8c28_7ade8aa6",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-29T17:52:59Z",
+      "side": 1,
+      "message": "We need to cache the list of cloudbots lse (name only) and the list of su (full entity). We could try to be smarter and cache the available DUTs pre Drone assignment check but this would necessitate some refactoring.",
+      "parentUuid": "f1a5044b_bb834e28",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "bbcbf0002a0c69cb3fe64e6b2163390930a598d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
