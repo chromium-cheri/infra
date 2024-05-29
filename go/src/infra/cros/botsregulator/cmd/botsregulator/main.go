@@ -20,7 +20,10 @@ import (
 )
 
 // migrateSeenInfo caches the last successful migrate-bots run.
-var migrateSeenInfo cron.LastSeenConfig
+var migrateSeenInfo cron.LastSeenInfo
+
+// regulateSeenInfo caches the last successful regulate-bots run.
+var regulateSeenInfo cron.LastSeenInfo
 
 func main() {
 	mods := []module.Module{
@@ -36,7 +39,7 @@ func main() {
 
 		scron.RegisterHandler("regulate-bots", func(ctx context.Context) error {
 			ctx = logging.SetField(ctx, "activity", "regulate-bots")
-			return cron.Regulate(ctx, &r)
+			return cron.Regulate(ctx, &r, &regulateSeenInfo)
 		})
 		scron.RegisterHandler("migrate-bots", func(ctx context.Context) error {
 			ctx = logging.SetField(ctx, "activity", "migrate-bots")

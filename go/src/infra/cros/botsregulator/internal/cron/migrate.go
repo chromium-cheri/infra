@@ -13,7 +13,7 @@ import (
 	"infra/cros/botsregulator/internal/regulator"
 )
 
-func Migrate(ctx context.Context, r *regulator.RegulatorOptions, l *LastSeenConfig) error {
+func Migrate(ctx context.Context, r *regulator.RegulatorOptions, l *LastSeenInfo) error {
 	logging.Infof(ctx, "starting migrate-bots")
 	m, err := migrator.NewMigrator(ctx, r)
 	if err != nil {
@@ -29,6 +29,7 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions, l *LastSeenConf
 		logging.Infof(ctx, "cached config is up to date; exiting migration \n", l)
 		return nil
 	}
+	logging.Infof(ctx, "cache is stale; running fully \n")
 	cs := migrator.NewConfigSearchable(ctx, cfg.Config)
 	logging.Infof(ctx, "config searchable: %v \n", cs)
 	mcs, err := m.FetchSFOMachines(ctx)
