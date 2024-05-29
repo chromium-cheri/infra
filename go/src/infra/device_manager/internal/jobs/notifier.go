@@ -1,0 +1,135 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package jobs
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"strings"
+	"sync"
+	"time"
+
+	"cloud.google.com/go/pubsub"
+	"go.chromium.org/luci/common/logging"
+
+	"infra/device_manager/internal/controller"
+	"infra/device_manager/internal/model"
+)
+
+const (
+	publishWorkersN = 50
+	updateBatchSize = 1000
+)
+
+// TODO: b/343293714 - Write unit tests and manually test this. Create a job that calls SendNotifications.
+// TODO: b/328662436 - Collect metrics.
+
+var wg sync.WaitGroup
+
+func SendNotifications(ctx context.Context, db *sql.DB, psClient *pubsub.Client) error {
+	var (
+		// queryTime is what will be used as notification time. It is important
+		// to get this before sending the query to avoid missing notifications
+		// in case devices do get updated by while we are sending notifications.
+		queryTime = time.Now()
+		query     = `
+			SELECT
+				id,
+				device_address,
+				device_type,
+				device_state,
+				schedulable_labels
+				is_active
+			WHERE last_updated_time > last_notification_time`
+	)
+	rows, err := db.QueryContext(ctx, query)
+	if err != nil {
+		return fmt.Errorf("jobs/notifier: failed to get devices to notify on: [%w]", err)
+	}
+	defer rows.Close()
+
+	var (
+		publishDevice = make(chan *model.Device, publishWorkersN)
+		updateDevice  = make(chan *model.Device, publishWorkersN)
+	)
+	for range publishWorkersN {
+		go publishDeviceWorker(ctx, psClient, publishDevice, updateDevice)
+	}
+	go updateWorker(ctx, db, queryTime, updateDevice)
+
+	for rows.Next() {
+		var device model.Device
+		err = rows.Scan(
+			&device.ID,
+			&device.DeviceAddress,
+			&device.DeviceType,
+			&device.DeviceState,
+			&device.SchedulableLabels,
+			&device.IsActive,
+		)
+		if err != nil {
+			return fmt.Errorf("jobs/notifier: failed to get scan row of devices to notify on: [%w]", err)
+		}
+		wg.Add(1)
+		publishDevice <- &device
+	}
+
+	wg.Done()
+	return nil
+}
+
+func publishDeviceWorker(
+	ctx context.Context,
+	psClient *pubsub.Client,
+	devices <-chan *model.Device,
+	successes chan<- *model.Device,
+) {
+	for device := range devices {
+		err := controller.PublishDeviceEvent(ctx, psClient, device)
+		if err == nil {
+			successes <- device
+		}
+		// On success updateWorker will handle then change.
+		wg.Done()
+		logging.Errorf(ctx, "failed to publish notification for device: %v", device)
+	}
+}
+
+func updateWorker(ctx context.Context, db *sql.DB, updateTime time.Time, devices <-chan *model.Device) {
+	var (
+		pendingUpdates = make([]string, 0, updateBatchSize)
+		timer          = time.NewTimer(500 * time.Millisecond)
+	)
+
+	updateDevices := func() {
+		// TODO: update query
+		query := `
+			UPDATE "Devices"
+			SET
+				last_notification_time = $1
+			WHERE
+				id IN (%s)`
+		query = fmt.Sprintf(query, strings.Join(pendingUpdates, ", "))
+		_, err := db.QueryContext(ctx, query, updateTime)
+		if err != nil {
+			logging.Errorf(ctx, "Failed to update notification time for devices with query %s: %v", query, err)
+		}
+		wg.Add(-len(pendingUpdates))
+		pendingUpdates = pendingUpdates[:0]
+	}
+
+	for {
+		select {
+		case device := <-devices:
+			if len(pendingUpdates) == updateBatchSize {
+				updateDevices()
+			}
+			pendingUpdates = append(pendingUpdates, device.ID)
+		case <-timer.C:
+			updateDevices()
+		}
+	}
+}

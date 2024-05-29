@@ -221,7 +221,7 @@ func upsertDeviceData(ctx context.Context, wg *sync.WaitGroup, serviceClients fr
 		return
 	}
 
-	err = controller.PublishDeviceEvent(ctx, serviceClients.PubSubClient, deviceModel)
+	err = controller.PublishDeviceEvent(ctx, serviceClients.PubSubClient, &deviceModel)
 	if err != nil {
 		return
 	}
