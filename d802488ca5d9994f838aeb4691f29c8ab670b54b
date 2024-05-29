@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f2d0e7_b965e370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-29T20:42:29Z",
+      "side": 1,
+      "message": "Go has a pattern for this: https://pkg.go.dev/golang.org/x/sync/errgroup + SetLimit\n\n(if you don\u0027t want to cancel the context on the first error, just collect errors in a separate list and return nil from callbacks)",
+      "revId": "d802488ca5d9994f838aeb4691f29c8ab670b54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640b05fa_cf0250c1",
