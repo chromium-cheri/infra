@@ -1,5 +1,5 @@
 create {
-  platform_re: "linux-.*|mac-.*"
+  platform_re: "linux-.*|mac-.*|windows-.*"
   source {
     url {
       download_url: "https://ftp.gnu.org/gnu/sed/sed-4.2.2.tar.gz"
