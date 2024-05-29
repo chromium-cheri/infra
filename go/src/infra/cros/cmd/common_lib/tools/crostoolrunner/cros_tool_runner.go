@@ -13,6 +13,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/cenkalti/backoff/v4"
 	"google.golang.org/grpc"
 
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
@@ -354,7 +355,19 @@ func (ctr *CrosToolRunner) GcloudAuth(
 	common.WriteProtoToStepLog(ctx, step, &loginReq, "LoginRegistryRequest")
 
 	// Login
-	resp, err := ctr.CtrClient.LoginRegistry(ctx, &loginReq, grpc.EmptyCallOption{})
+	retryFunc := func() (*testapi.LoginRegistryResponse, error) {
+		return ctr.CtrClient.LoginRegistry(ctx, &loginReq, grpc.EmptyCallOption{})
+	}
+	notifyFunc := func(e error, t time.Duration) {
+		logging.Infof(ctx, "Gcloud Auth failed after %s with error: %s", t, e)
+	}
+	exponentialRetry := backoff.NewExponentialBackOff(
+		backoff.WithInitialInterval(time.Second*2),
+		backoff.WithMaxInterval(time.Second*16),
+		backoff.WithMaxElapsedTime(time.Minute),
+	)
+	resp, err := backoff.RetryNotifyWithData(retryFunc, exponentialRetry, notifyFunc)
+
 	if err != nil {
 		return nil, errors.Annotate(err, "error in gcloud auth: ").Err()
 	}
