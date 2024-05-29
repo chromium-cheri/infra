@@ -25,6 +25,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	. "go.chromium.org/luci/common/testing/assertions"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
@@ -2128,6 +2129,12 @@ func TestListConnectedAndEnrolledDutsShouldSuccessWithBotInfo(t *testing.T) {
 					BotState:    pb.BotInfo_BUSY,
 					CurrentTask: "https://chromeos-swarming.appspot.com/task?id=abcd",
 					TaskName:    "Running",
+					Dimensions: []*satlabrpcserver.StringListPair{
+						{
+							Key:    "drone",
+							Values: []string{"satlab-satlab-id"},
+						},
+					},
 				},
 				CcdStatus: "Unknown",
 			},

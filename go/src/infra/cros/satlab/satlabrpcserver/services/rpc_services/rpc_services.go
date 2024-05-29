@@ -22,6 +22,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
 
+	"go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
@@ -1636,6 +1637,14 @@ func generateBotInfo(bot *swarmingapi.BotInfo) *pb.BotInfo {
 		botInfo.BotState = pb.BotInfo_IDLE
 	} else {
 		botInfo.BotState = pb.BotInfo_NO_STATE_SET
+	}
+
+	for _, dim := range bot.GetDimensions() {
+		stringListPair := &satlabrpcserver.StringListPair{
+			Key:    dim.GetKey(),
+			Values: dim.GetValue(),
+		}
+		botInfo.Dimensions = append(botInfo.Dimensions, stringListPair)
 	}
 
 	return botInfo
