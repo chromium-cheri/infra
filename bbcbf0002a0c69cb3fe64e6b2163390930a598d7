@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a5044b_bb834e28",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-29T17:35:46Z",
+      "side": 1,
+      "message": "Do we want to cache everything or just the hive state?",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e23d777a_d3b2befe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tdigest :\u003d buildDigest(lses)\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "func buildDigest(lses []*ufspb.MachineLSE) []byte {\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bbcbf0002a0c69cb3fe64e6b2163390930a598d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
