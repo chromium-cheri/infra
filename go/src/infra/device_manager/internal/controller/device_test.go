@@ -786,6 +786,39 @@ func Test_labelsToHardwareReqs(t *testing.T) {
 	})
 }
 
+func TestHardwareReqsToLabels(t *testing.T) {
+	t.Parallel()
+
+	Convey("hardwareReqsToLabels", t, func() {
+		Convey("hardwareReqsToLabels: valid hardware reqs", func() {
+			reqs := &api.HardwareRequirements{
+				SchedulableLabels: map[string]*api.HardwareRequirements_LabelValues{
+					"label-test": {
+						Values: []string{
+							"test-value-1",
+							"test-value-2",
+						},
+					},
+				},
+			}
+			dims := hardwareReqsToLabels(reqs)
+			So(dims, ShouldResembleProto, model.SchedulableLabels{
+				"label-test": model.LabelValues{
+					Values: []string{
+						"test-value-1",
+						"test-value-2",
+					},
+				},
+			})
+		})
+		Convey("labelsToHardwareReqs: empty labels", func() {
+			reqs := &api.HardwareRequirements{}
+			dims := hardwareReqsToLabels(reqs)
+			So(dims, ShouldEqual, model.SchedulableLabels{})
+		})
+	})
+}
+
 func Test_labelsToSwarmingDims(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()

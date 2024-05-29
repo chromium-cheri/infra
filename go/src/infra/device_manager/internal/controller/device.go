@@ -168,6 +168,15 @@ func labelsToHardwareReqs(ctx context.Context, labels model.SchedulableLabels) *
 	return hardwareReqs
 }
 
+// hardwareReqsToLabels formats HardwareRequirements to be SchedulableLabels.
+func hardwareReqsToLabels(hardwareReqs *api.HardwareRequirements) model.SchedulableLabels {
+	labels := model.SchedulableLabels{}
+	for k, v := range hardwareReqs.GetSchedulableLabels() {
+		labels[k] = model.LabelValues{Values: v.GetValues()}
+	}
+	return labels
+}
+
 // labelsToSwarmingDims formats the labels to SwarmingDimensions for publishing.
 func labelsToSwarmingDims(ctx context.Context, labels model.SchedulableLabels) *schedulingAPI.SwarmingDimensions {
 	swarmingDims := &schedulingAPI.SwarmingDimensions{
