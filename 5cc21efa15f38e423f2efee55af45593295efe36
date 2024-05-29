@@ -52,6 +52,24 @@
       "parentUuid": "835951be_9a50f609",
       "revId": "5cc21efa15f38e423f2efee55af45593295efe36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52164a81_85024e1f",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/windows.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-29T15:40:31Z",
+      "side": 1,
+      "message": "This sort of answers my question, but not completely. Is a bat shim _preferable_ over a mingw symlink for some reason, if it does not need to be used in COMSPEC?",
+      "parentUuid": "5d011e61_1a5b6a71",
+      "revId": "5cc21efa15f38e423f2efee55af45593295efe36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
