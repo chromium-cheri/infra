@@ -16,6 +16,23 @@
       "message": "Hi Robbie, when you get the chance could you PTAL and review the changes to go.mod and go.sum? No need to look at the rest of the CL. I tried making a chain but CQ kept failing saying go.mod was not tidy. Thanks and sorry for the clutter!",
       "revId": "ae66f3169d7840cbc0fe295b952a3dc458a78e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62be896_1fb05f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-05-29T15:29:17Z",
+      "side": 1,
+      "message": "Hi Robbie or Yiwei, would one of you mind reviewing the changes to go.mod/go.sum in this CL? Thanks!",
+      "revId": "ae66f3169d7840cbc0fe295b952a3dc458a78e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
