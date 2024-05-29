@@ -354,7 +354,10 @@ func (ctr *CrosToolRunner) GcloudAuth(
 	common.WriteProtoToStepLog(ctx, step, &loginReq, "LoginRegistryRequest")
 
 	// Login
-	resp, err := ctr.CtrClient.LoginRegistry(ctx, &loginReq, grpc.EmptyCallOption{})
+	resp, err := common.Retry(ctx, "Gcloud Auth", 4, common.NewDoubleUpDelay(4*time.Second), func() (*testapi.LoginRegistryResponse, error) {
+		return ctr.CtrClient.LoginRegistry(ctx, &loginReq, grpc.EmptyCallOption{})
+	})
+	// resp, err := ctr.CtrClient.LoginRegistry(ctx, &loginReq, grpc.EmptyCallOption{})
 	if err != nil {
 		return nil, errors.Annotate(err, "error in gcloud auth: ").Err()
 	}
