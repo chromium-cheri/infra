@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb2cd56_60436b68",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-29T06:38:40Z",
+      "side": 1,
+      "message": "nit: add an example value of `testhausBaseURL` to the comment to illustrate its format?",
+      "range": {
+        "startLine": 562,
+        "startChar": 25,
+        "endLine": 562,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "690e40d5_f5467d33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 562,
+                "startChar": 0,
+                "endLine": 562,
+                "endChar": 0
+              },
+              "replacement": "// testhausBaseURL is the base URL of the testhaus logs link.\n// e.g. https://cros-test-analytics.appspot.com/p/chromeos/logs/browse\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4e539925fc64d98414fb7787147b69a09d2ea39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56497b10_3715df91",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-05-29T06:38:40Z",
+      "side": 1,
+      "message": "Is this format consistent for Tauto and Tast in CFT flow?",
+      "range": {
+        "startLine": 577,
+        "startChar": 4,
+        "endLine": 577,
+        "endChar": 155
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "545130db_463b933b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 577,
+                "startChar": 0,
+                "endLine": 578,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tContents: []byte(fmt.Sprintf(\"%s?treeQuery\u003d%s\u0026test\u003d%s\", strings.TrimSuffix(testhausBaseURL, \"/\"), url.QueryEscape(testID), url.QueryEscape(testName))),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4e539925fc64d98414fb7787147b69a09d2ea39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
