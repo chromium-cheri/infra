@@ -882,6 +882,7 @@ func (c *ninjaCmdRun) initWorkdirs(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", err
 	}
+
 	// recalculate dir as relative to exec_root.
 	// recipe may use absolute path for -C.
 	rdir, err := filepath.Rel(execRoot, cwd)

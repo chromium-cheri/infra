@@ -62,11 +62,11 @@ func UpdateDevice(ctx context.Context, tx *sql.Tx, psClient *pubsub.Client, devi
 		logging.Errorf(ctx, "UpdateDevice: failed to update Device %s: %s", device.ID, err)
 		return err
 	}
-	return PublishDeviceEvent(ctx, psClient, device)
+	return PublishDeviceEvent(ctx, psClient, &device)
 }
 
 // PublishDeviceEvent takes a Device and publishes an event to PubSub.
-func PublishDeviceEvent(ctx context.Context, psClient *pubsub.Client, device model.Device) error {
+func PublishDeviceEvent(ctx context.Context, psClient *pubsub.Client, device *model.Device) error {
 	// Send message to PubSub Device events stream
 	topic := psClient.Topic(DeviceEventsPubSubTopic)
 	defer topic.Stop()
