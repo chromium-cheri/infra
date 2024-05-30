@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8525c040_f178687c",
+        "filename": "go/src/infra/device_manager/internal/jobs/notifier.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-30T02:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8621861_bb59857b",
+      "revId": "30d5496a59797c2995d6a035d059506a2dfc1c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5439ec8e_5c7096df",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-30T01:45:01Z",
       "side": 1,
       "message": "@justinsuen@google.com This never gets set, just declared. What\u0027s the goal here?",
+      "revId": "30d5496a59797c2995d6a035d059506a2dfc1c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060948ff_4c69e4c8",
+        "filename": "go/src/infra/device_manager/internal/jobs/notifier.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-30T02:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5439ec8e_5c7096df",
       "revId": "30d5496a59797c2995d6a035d059506a2dfc1c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
