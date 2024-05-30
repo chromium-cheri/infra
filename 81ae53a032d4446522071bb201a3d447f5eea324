@@ -34,6 +34,24 @@
       "parentUuid": "7f7118c3_8c0d77ac",
       "revId": "81ae53a032d4446522071bb201a3d447f5eea324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25e670a_17c42efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-30T02:42:32Z",
+      "side": 1,
+      "message": "i agree, let rollback first. please add b:333395886 to pasit bug to keep track for that.",
+      "parentUuid": "0e54ec96_d60ecee4",
+      "revId": "81ae53a032d4446522071bb201a3d447f5eea324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
