@@ -16,6 +16,24 @@
       "message": "Oh the field and proto was not pushed to prod yet. So probably that is the reason for that, if that works with dev then we can just push ufs to prod to sync chnages",
       "revId": "81ae53a032d4446522071bb201a3d447f5eea324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e54ec96_d60ecee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-30T02:30:39Z",
+      "side": 1,
+      "message": "It\u0027s more complicated than that. Right now, ToT shivas can\u0027t read the prod data, so there is some proto schema skew.\n\nAlso, I just want to reiterate, we shouldn\u0027t think about this change in isolation.\n\nWe will need to follow it up with more changes to add back the pasit_host functionality and come up with a strategy to add back the currently-unreadable data that already exists in UFS.",
+      "parentUuid": "7f7118c3_8c0d77ac",
+      "revId": "81ae53a032d4446522071bb201a3d447f5eea324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
