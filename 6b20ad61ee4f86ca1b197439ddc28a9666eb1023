@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b222feb4_c64b47b4",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-30T18:59:36Z",
+      "side": 1,
+      "message": "testResultsConsole or something along those lines work. Though if it\u0027s already used in other public places it\u0027s moot.",
+      "parentUuid": "55645989_b3943ce3",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54f180f6_ac5a4498",
         "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
         "patchSetId": 5
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "It is using a different step, I will build a similar dashboard.",
       "parentUuid": "732a961f_90ec6428",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffdc4b5_273c0802",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-30T18:59:36Z",
+      "side": 1,
+      "message": "Or add a table in the existing one?",
+      "parentUuid": "552b0c7d_82265cec",
       "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -348,6 +384,24 @@
       "side": 1,
       "message": "It is, this is the size of the tests since its a slice of the map, we have 2 tests where each of them have 3 artifacts including the logs link.",
       "parentUuid": "0435ffa6_373a15aa",
+      "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085b4964_077482da",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-30T18:59:36Z",
+      "side": 1,
+      "message": "I see, could you add annotation or put 2 in lenTests or something along those lines to make it clearer? Or rename `gotArtifacts` to something else?",
+      "parentUuid": "fa6a0ec9_766a3801",
       "revId": "6b20ad61ee4f86ca1b197439ddc28a9666eb1023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
