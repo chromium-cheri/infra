@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8621861_bb59857b",
+        "filename": "go/src/infra/device_manager/internal/jobs/notifier.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-30T01:45:01Z",
+      "side": 1,
+      "message": "@justinsuen@google.com Why this change?",
+      "revId": "30d5496a59797c2995d6a035d059506a2dfc1c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5439ec8e_5c7096df",
+        "filename": "go/src/infra/device_manager/internal/jobs/notifier.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-30T01:45:01Z",
+      "side": 1,
+      "message": "@justinsuen@google.com This never gets set, just declared. What\u0027s the goal here?",
+      "revId": "30d5496a59797c2995d6a035d059506a2dfc1c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
