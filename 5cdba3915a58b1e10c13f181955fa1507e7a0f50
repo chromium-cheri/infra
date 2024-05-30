@@ -22,6 +22,30 @@
       },
       "revId": "5cdba3915a58b1e10c13f181955fa1507e7a0f50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e60a1a_1daee393",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-30T16:24:27Z",
+      "side": 1,
+      "message": "Ignoring the field won\u0027t help. If we attempt to marshal the field we run into problems. This change is just needed to get the code to compile.",
+      "parentUuid": "6433f3cd_05472a3b",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 40
+      },
+      "revId": "5cdba3915a58b1e10c13f181955fa1507e7a0f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
