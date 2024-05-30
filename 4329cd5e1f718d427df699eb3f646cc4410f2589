@@ -16,6 +16,24 @@
       "message": "Let\u0027s move the query into its own variable.",
       "revId": "4329cd5e1f718d427df699eb3f646cc4410f2589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c454555d_5f57c588",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-30T21:13:14Z",
+      "side": 1,
+      "message": "Done. Any specific reason?",
+      "parentUuid": "2f08159f_51f92f28",
+      "revId": "4329cd5e1f718d427df699eb3f646cc4410f2589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
