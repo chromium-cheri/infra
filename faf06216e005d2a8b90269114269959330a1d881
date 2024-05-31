@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbff38c_970b5147",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-05-31T16:26:17Z",
+      "side": 1,
+      "message": "It\u0027ll likely need to applied here too. Done in PS 2.",
+      "range": {
+        "startLine": 281,
+        "startChar": 40,
+        "endLine": 281,
+        "endChar": 47
+      },
+      "revId": "faf06216e005d2a8b90269114269959330a1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
