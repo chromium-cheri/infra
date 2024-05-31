@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0724551_7b61a10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-31T17:33:50Z",
+      "side": 1,
+      "message": "LGTM with the caveat that I\u0027m still learning how to write idiomatic Go code, so it\u0027s possible others might be more thorough reviewers.",
+      "revId": "780c68845b0566f5543efd075debb384f38a4908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a17a62_928729b5",
+        "filename": "go/src/infra/cros/fleetcost/FleetCostMakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-31T17:33:50Z",
+      "side": 1,
+      "message": "Optional nit: It may be helpful to also include in this comment when someone would want to do this, so someone looking at this can figure out when it makes sense to run this command.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "780c68845b0566f5543efd075debb384f38a4908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc57198c_551f5050",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-05-31T17:33:50Z",
+      "side": 1,
+      "message": "Optional nit: (feel free to disregard if it doesn\u0027t feel helpful) Per go/todo-style, it\u0027s often recommended to have TODOs link to tracking bugs instead of individual teammates",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0ef0ba7_241c0587",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(b/271151111): Certain errors, such as\n"
+            }
+          ]
+        }
+      ],
+      "revId": "780c68845b0566f5543efd075debb384f38a4908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
