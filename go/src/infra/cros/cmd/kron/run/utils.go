@@ -225,7 +225,7 @@ func buildCTPRequests(buildToConfigsMap map[*kronpb.Build][]*suschpb.SchedulerCo
 // generateBuilderTags generates a list of BuildBucket String pairs which will
 // be used for a builders tags. These tags contain metadata about the CTP
 // request which can be used in PLX analysis later on.
-func generateBuilderTags(suiteName, configName string, requests []*ctpEvent) ([]*buildbucketpb.StringPair, error) {
+func generateBuilderTags(suiteName, configName string, requests []*ctpEvent, skipTag bool) ([]*buildbucketpb.StringPair, error) {
 	tags := []*buildbucketpb.StringPair{
 		{
 			Key:   "kron-run",
@@ -266,17 +266,18 @@ func generateBuilderTags(suiteName, configName string, requests []*ctpEvent) ([]
 		if image == "" {
 			return nil, fmt.Errorf("no ChromeOS build found")
 		}
-
-		tags = append(tags,
-			&buildbucketpb.StringPair{
-				Key:   "build-id",
-				Value: request.event.BuildUuid,
-			})
-		tags = append(tags,
-			&buildbucketpb.StringPair{
-				Key:   "event-id",
-				Value: request.event.EventUuid,
-			})
+		if !skipTag {
+			tags = append(tags,
+				&buildbucketpb.StringPair{
+					Key:   "build-id",
+					Value: request.event.BuildUuid,
+				})
+			tags = append(tags,
+				&buildbucketpb.StringPair{
+					Key:   "event-id",
+					Value: request.event.EventUuid,
+				})
+		}
 		tags = append(tags,
 			&buildbucketpb.StringPair{
 				Key:   "label-image",
@@ -330,8 +331,68 @@ func generateGenericBBProperties(requests []*ctpEvent) (*structpb.Struct, error)
 	return properties, nil
 }
 
+// buildCTPRequestsFor3dConfigs creates list of ctp requests for each config per branch.
+func buildCTPRequestsFor3dConfigs(buildPackagesMap map[int64]*BuildPackage3d, all3dConfigs configparser.ConfigList) (map[*suschpb.SchedulerConfig]map[suschpb.Branch][]*ctpEvent, error) {
+	ctpMapByConfig := map[*suschpb.SchedulerConfig]map[suschpb.Branch][]*ctpEvent{}
+	// processing each config
+	for _, config := range all3dConfigs {
+		ctpEventsPerBranch := map[suschpb.Branch][]*ctpEvent{}
+		// processing for each release orch. If the milestone for release orch is targetted branch for config, then ctpEvents is created else skipped
+		for _, buildPackage3d := range buildPackagesMap {
+			// skip if no builds
+			if len(buildPackage3d.Builds) == 0 {
+				continue
+			}
+			// if the branch corresponding to this release orchestrator is found in the targeted branch configuration,
+			// generate CTP requests for all child builds.
+			targeted, _, err := totmanager.IsTargetedBranch(int(buildPackage3d.Builds[0].GetMilestone()), config.Branches)
+			if err != nil {
+				return nil, err
+			}
+			if targeted {
+				allCtpEvents := []*ctpEvent{}
+				// create ctpRequest for each build in release orchestrator
+				for _, kronBuild := range buildPackage3d.Builds {
+					ctpRequests, err := buildPerModelConfigs(nil, config, kronBuild, suschpb.Branch_name[int32(buildPackage3d.Branch)])
+					if err != nil {
+						return nil, err
+					}
+					allCtpEvents = append(allCtpEvents, ctpRequests...)
+				}
+				ctpEventsPerBranch[buildPackage3d.Branch] = allCtpEvents
+			}
+		}
+		ctpMapByConfig[config] = ctpEventsPerBranch
+	}
+	return ctpMapByConfig, nil
+}
+
+// limitStagingRequests3d limits the number of CTP requests to 5 per branch for a given config.
+func limitStagingRequests3d(ctpMapByConfig map[*suschpb.SchedulerConfig]map[suschpb.Branch][]*ctpEvent) map[*suschpb.SchedulerConfig]map[suschpb.Branch][]*ctpEvent {
+	// Create a new map to hold the result
+	resultCtpMapByConfig := make(map[*suschpb.SchedulerConfig]map[suschpb.Branch][]*ctpEvent)
+
+	// Iterate over the input map to get one key-value pair
+	for config, ctpMapByBranch := range ctpMapByConfig {
+		resultCtpMapByBranch := make(map[suschpb.Branch][]*ctpEvent)
+		for branch, events := range ctpMapByBranch {
+			if len(events) == 0 {
+				continue
+			}
+			// Take only the first 5 events if there are more
+			if len(events) > 5 {
+				resultCtpMapByBranch[branch] = events[:5]
+			} else {
+				resultCtpMapByBranch[branch] = events
+			}
+		}
+		resultCtpMapByConfig[config] = ctpMapByBranch
+	}
+	return ctpMapByConfig
+}
+
 // mergeRequests merge all CTP requests into one CTP recipe input properties object.
-func mergeRequests(requests []*ctpEvent, suiteName, configName string, isProd, dryRun bool) (*ctpEventBatch, error) {
+func mergeRequests(requests []*ctpEvent, suiteName, configName string, isProd, dryRun bool, skipTag bool) (*ctpEventBatch, error) {
 	properties, err := generateGenericBBProperties(requests)
 	if err != nil {
 		return nil, err
@@ -343,7 +404,7 @@ func mergeRequests(requests []*ctpEvent, suiteName, configName string, isProd, d
 		builder = &buildbucket.CtpBuilderIDProd
 	}
 
-	tags, err := generateBuilderTags(suiteName, configName, requests)
+	tags, err := generateBuilderTags(suiteName, configName, requests, skipTag)
 	if err != nil {
 		return nil, err
 	}
@@ -378,7 +439,7 @@ func batchCTPRequests(ctpRequests map[*suschpb.SchedulerConfig][]*ctpEvent, isPr
 			// If we have reached the max length, merge the current batch list
 			// into a batch event and start a new batch.
 			if len(currentBatch) == common.MultirequestSize {
-				batch, err := mergeRequests(currentBatch, config.Suite, config.Name, isProd, dryRun)
+				batch, err := mergeRequests(currentBatch, config.Suite, config.Name, isProd, dryRun, false)
 				if err != nil {
 					return nil, err
 				}
@@ -392,11 +453,31 @@ func batchCTPRequests(ctpRequests map[*suschpb.SchedulerConfig][]*ctpEvent, isPr
 		}
 
 		if len(currentBatch) != 0 {
-			batch, err := mergeRequests(currentBatch, config.Suite, config.Name, isProd, dryRun)
+			batch, err := mergeRequests(currentBatch, config.Suite, config.Name, isProd, dryRun, false)
 			if err != nil {
 				return nil, err
 			}
 
+			batches = append(batches, batch)
+		}
+	}
+	return batches, nil
+}
+
+// batchCTPRequests3d groups all events per config per branch in one batch.
+//
+// NOTE: Requests in these batches will all share the same SuiteScheduler
+// Config.
+func batchCTPRequests3d(ctpRequestsByConfig map[*suschpb.SchedulerConfig]map[suschpb.Branch][]*ctpEvent, isProd, dryRun bool) ([]*ctpEventBatch, error) {
+	batches := []*ctpEventBatch{}
+
+	// Create batches for each config per branch
+	for config, ctpReqsByBranch := range ctpRequestsByConfig {
+		for _, ctpEvents := range ctpReqsByBranch {
+			batch, err := mergeRequests(ctpEvents, config.Suite, config.Name, isProd, dryRun, true)
+			if err != nil {
+				return nil, err
+			}
 			batches = append(batches, batch)
 		}
 	}
