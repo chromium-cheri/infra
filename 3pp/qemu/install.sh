@@ -39,7 +39,7 @@ PKG_CONFIG_PATH="${PKG_CONFIG_PATH}:${DEPS}/lib/pkgconfig"
   --enable-attr \
   --enable-virtfs \
   --disable-pie \
-  --target-list=x86_64-softmmu,arm-softmmu,aarch64-softmmu \
+  --target-list=x86_64-softmmu,arm-softmmu,aarch64-softmmu,riscv64-linux-user \
   --extra-ldflags="${EXTRA_LDFLAGS}" \
   --extra-cflags="${EXTRA_CFLAGS}"
 
