@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30ef974_d34d4184",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-31T04:54:44Z",
+      "side": 1,
+      "message": "Since this information is all relevant to the test case rather than the test result, can you add it to the test_metadata.properties field: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto;l\u003d82\n\nEven if you specifically need it in tags, please add it to the test metadata properties as well.\n\nYou can probably just add the testCaseMetadata proto in verbatim.",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
