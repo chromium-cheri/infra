@@ -16,6 +16,58 @@
       "message": "@vadimsh@chromium.org PTAL at the go.mod changes",
       "revId": "e9472504e39191d8d3b37b6ceb21f3a3b3562525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56eeb25_9596b563",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-31T23:23:57Z",
+      "side": 1,
+      "message": "There\u0027s a new style guide for how to write these: go/todo-style.",
+      "revId": "e9472504e39191d8d3b37b6ceb21f3a3b3562525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06de2b22_76cdf24c",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-31T23:23:57Z",
+      "side": 1,
+      "message": "Don\u0027t need this.",
+      "fixSuggestions": [
+        {
+          "fixId": "d39ec88a_38a404e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e9472504e39191d8d3b37b6ceb21f3a3b3562525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
