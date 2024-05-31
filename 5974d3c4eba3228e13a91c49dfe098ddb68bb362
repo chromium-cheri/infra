@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf95444_e5630a85",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T21:53:14Z",
+      "side": 1,
+      "message": "set also `PropertiesSchema`? seems to be mostly informational but according to the proto docs required?",
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5625188_da661248",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T21:53:14Z",
+      "side": 1,
+      "message": "typo: \", e.g.\" ditto below",
+      "range": {
+        "startLine": 299,
+        "startChar": 23,
+        "endLine": 299,
+        "endChar": 27
+      },
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
