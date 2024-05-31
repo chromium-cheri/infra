@@ -51,6 +51,24 @@
       ],
       "revId": "d802488ca5d9994f838aeb4691f29c8ab670b54b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bf6512_3e5651e7",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-31T23:25:01Z",
+      "side": 1,
+      "message": "Done. Added to https://chromium-review.googlesource.com/c/infra/infra/+/5577739",
+      "parentUuid": "640b05fa_cf0250c1",
+      "revId": "d802488ca5d9994f838aeb4691f29c8ab670b54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
