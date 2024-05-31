@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03761f7f_8720eb62",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-31T00:01:59Z",
+      "side": 1,
+      "message": "\u003e ST1023: should omit type string from declaration; it will be inferred from the right-hand side\n\nPlease fix.",
+      "parentUuid": "e09b1a34_9dea4466",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08d47f4_2a4549eb",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-31T00:01:59Z",
+      "side": 1,
+      "message": "\u003e ST1023: should omit type time.Time from declaration; it will be inferred from the right-hand side\n\nPlease fix.",
+      "parentUuid": "381b4c85_d0fe5ba2",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9c553e_ddd05624",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-31T00:01:59Z",
+      "side": 1,
+      "message": "This `switch` and the subsequent flow is unnecssarily complex and can be simplified.",
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
