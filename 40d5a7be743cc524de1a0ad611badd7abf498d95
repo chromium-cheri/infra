@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ab205b_e8d23f58",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-31T22:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9241a1_89332832",
+      "range": {
+        "startLine": 173,
+        "startChar": 36,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf14d61_dc07323c",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ec47cd_ec9c288d",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-31T22:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a70dd2_0e2af2cb",
+      "range": {
+        "startLine": 339,
+        "startChar": 80,
+        "endLine": 339,
+        "endChar": 89
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287ecba2_e0bd5f13",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-31T22:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf14d61_dc07323c",
+      "range": {
+        "startLine": 339,
+        "startChar": 70,
+        "endLine": 339,
+        "endChar": 79
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "443dc0e5_9fbb79b3",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-05-31T21:04:15Z",
       "side": 1,
       "message": "function docstring",
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe7d986_596ff16a",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-31T22:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443dc0e5_9fbb79b3",
       "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34fc62f_8c40a0b3",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-31T22:42:29Z",
+      "side": 1,
+      "message": "That check is already happening before this fucntion is called.",
+      "parentUuid": "6cf7c4fe_7937d47a",
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "449d4f2b_64975ae7",
@@ -117,6 +225,30 @@
       "writtenOn": "2024-05-31T21:04:15Z",
       "side": 1,
       "message": "You should use a counter based approach here. Or at the very least protect against events being a 0 length which could cause unexpected results later on.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 2
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8597f90_b2b6315b",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-05-31T22:42:29Z",
+      "side": 1,
+      "message": "Not required, but added an extra layer to check for zero length of events",
+      "parentUuid": "449d4f2b_64975ae7",
       "range": {
         "startLine": 366,
         "startChar": 0,
