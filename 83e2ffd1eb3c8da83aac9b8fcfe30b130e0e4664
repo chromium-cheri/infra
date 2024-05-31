@@ -130,6 +130,24 @@
       "parentUuid": "8a9c553e_ddd05624",
       "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5586ef_90fe20a9",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-05-31T18:34:31Z",
+      "side": 1,
+      "message": "I took a stab at it: https://chromium-review.googlesource.com/c/infra/infra/+/5586250/comment/599a83d4_c4ba8fbd/.",
+      "parentUuid": "88b58918_276f26cf",
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
