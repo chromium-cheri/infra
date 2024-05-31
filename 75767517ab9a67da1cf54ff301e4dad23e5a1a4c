@@ -1,0 +1,132 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c4ce89_00da29b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-31T18:25:49Z",
+      "side": 1,
+      "message": "Not fully understand the business logic, just focus on the readability, etc.",
+      "revId": "75767517ab9a67da1cf54ff301e4dad23e5a1a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e60ab35_bfae471d",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-31T18:25:49Z",
+      "side": 1,
+      "message": "Is this mutex needed?",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "75767517ab9a67da1cf54ff301e4dad23e5a1a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dafb96_8aa4ce3f",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-31T18:25:49Z",
+      "side": 1,
+      "message": "Use erors.Annotate(...)?",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "75767517ab9a67da1cf54ff301e4dad23e5a1a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5f254d_b4dc0a4f",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-31T18:25:49Z",
+      "side": 1,
+      "message": "Use sync.WaitGroup?",
+      "fixSuggestions": [
+        {
+          "fixId": "694f28e0_22e2b4c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "\tvar wg sync.WaitGroup\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "\t\twg.Done()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "\t\twg.Add(1)\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "\twg.Wait()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75767517ab9a67da1cf54ff301e4dad23e5a1a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
