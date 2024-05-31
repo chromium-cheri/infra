@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "903ed12d_47836a42",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-31T01:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03761f7f_8720eb62",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08d47f4_2a4549eb",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8ead56_94b04c0c",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-31T01:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08d47f4_2a4549eb",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9c553e_ddd05624",
@@ -62,6 +110,24 @@
       "writtenOn": "2024-05-31T00:01:59Z",
       "side": 1,
       "message": "This `switch` and the subsequent flow is unnecssarily complex and can be simplified.",
+      "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b58918_276f26cf",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-05-31T01:27:23Z",
+      "side": 1,
+      "message": "I removed the `switch` but not sure if I understand what else I can simplify...",
+      "parentUuid": "8a9c553e_ddd05624",
       "revId": "83e2ffd1eb3c8da83aac9b8fcfe30b130e0e4664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
