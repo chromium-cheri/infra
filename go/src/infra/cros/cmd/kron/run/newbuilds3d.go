@@ -32,6 +32,7 @@ type CrOSNewBuild3dCommand struct {
 
 	labConfigs            *configparser.LabConfigs
 	suiteSchedulerConfigs *configparser.SuiteSchedulerConfigs
+	all3dConfigs          configparser.ConfigList
 
 	projectID string
 
@@ -168,11 +169,29 @@ func (c *CrOSNewBuild3dCommand) FetchBuilds() error {
 // SuiteScheduler Configs they trigger. This is then organized into a map to be
 // used by the next stage in the pipeline.
 func (c *CrOSNewBuild3dCommand) FetchTriggeredConfigs() error {
+	c.all3dConfigs = c.suiteSchedulerConfigs.FetchAllNewBuild3dConfigs()
+	common.Stdout.Printf("Length of configlist is %d\n", len(c.all3dConfigs))
 	return nil
 }
 
 // ScheduleRequests generates CTP Requests, batches them into BuildBucket
 // requests, and Schedules them via the BuildBucket API.
 func (c *CrOSNewBuild3dCommand) ScheduleRequests() error {
-	return nil
+	// Build CTP Requests for all triggered configs.
+	ctpMapByConfig, err := buildCTPRequestsFor3dConfigs(c.buildPackagesMap, c.all3dConfigs)
+	if err != nil {
+		return err
+	}
+
+	if !c.isProd {
+		ctpMapByConfig = limitStagingRequests3d(ctpMapByConfig)
+	}
+
+	// Pre-batch the requests according to the max batch size.
+	batches, err := batchCTPRequests(ctpMapByConfig, c.isProd, c.dryRun)
+	if err != nil {
+		return err
+	}
+
+	return scheduleBatches(batches, c.isProd, c.dryRun, c.projectID, c.authOpts)
 }
