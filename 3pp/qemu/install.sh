@@ -11,7 +11,7 @@ PREFIX="$1"
 DEPS="$2"
 
 # Include the headers for dependencies.
-EXTRA_CFLAGS="-I${DEPS}/include -I${DEPS}/include/pixman-1"
+EXTRA_CFLAGS="-I${DEPS}/include -I${DEPS}/include/pixman-1 -DMAP_FIXED_NOREPLACE=0x100000"
 
 # Linker Flags to link pixman statically
 EXTRA_LDFLAGS="-L${DEPS}/lib -Wl,-Bstatic,-lpixman-1,-Bdynamic -pthread"
@@ -26,7 +26,7 @@ PKG_CONFIG_PATH="${PKG_CONFIG_PATH}:${DEPS}/lib/pkgconfig"
 # * Enable VNC to help in debugging
 # * Enable tools to build qemu-img
 # * Disable pie as pixman doesn't link statically otherwise
-# * Targets are X86_64, arm and aarch64
+# * Targets are X86_64, arm, aarch64 and riscv64
 # * Include compiler and linker flags
 ./configure \
   --prefix="${PREFIX}" \
@@ -39,7 +39,7 @@ PKG_CONFIG_PATH="${PKG_CONFIG_PATH}:${DEPS}/lib/pkgconfig"
   --enable-attr \
   --enable-virtfs \
   --disable-pie \
-  --target-list=x86_64-softmmu,arm-softmmu,aarch64-softmmu \
+  --target-list=x86_64-softmmu,arm-softmmu,aarch64-softmmu,riscv64-linux-user \
   --extra-ldflags="${EXTRA_LDFLAGS}" \
   --extra-cflags="${EXTRA_CFLAGS}"
 
