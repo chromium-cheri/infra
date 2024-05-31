@@ -16,6 +16,24 @@
       "message": "Should we do this globally at the start of pkgbuild? See https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_engine/internal/commands/run/cmd.py;l\u003d50;drc\u003dcca50642d6527bf206810683f2ba0e3d0a613b72",
       "revId": "a75fbf253197b7ae46705153e539dfc867a7ad65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f5372e_28380ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-05-31T02:10:52Z",
+      "side": 1,
+      "message": "We can\u0027t use env to change python\u0027s behaviour because we set -I to isolate it from env. But we can still use `-X utf8` and `-u` instead.",
+      "parentUuid": "5b55ced3_c13691c2",
+      "revId": "a75fbf253197b7ae46705153e539dfc867a7ad65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
