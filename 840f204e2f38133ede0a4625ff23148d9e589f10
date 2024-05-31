@@ -34,6 +34,24 @@
       ],
       "revId": "840f204e2f38133ede0a4625ff23148d9e589f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac4a9f0_ad3c3689",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1549298
+      },
+      "writtenOn": "2024-05-31T18:26:19Z",
+      "side": 1,
+      "message": "the RankByOccurrence function returns X items sorted by its occurrence. I think we should return all file paths for the given frame and don\u0027t need to care about the occurrence.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/predator/analysis/occurrence.py;l\u003d82-104?q\u003dRankByOccurrence\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fpredator%2F",
+      "parentUuid": "0b88321e_5f627e64",
+      "revId": "840f204e2f38133ede0a4625ff23148d9e589f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
