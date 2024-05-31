@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9241a1_89332832",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-31T21:04:15Z",
+      "side": 1,
+      "message": "nit. s/configlist/config list or s/configlist/configList",
+      "range": {
+        "startLine": 173,
+        "startChar": 36,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf14d61_dc07323c",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-31T21:04:15Z",
+      "side": 1,
+      "message": "out of bounds exception risk",
+      "range": {
+        "startLine": 339,
+        "startChar": 70,
+        "endLine": 339,
+        "endChar": 79
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a70dd2_0e2af2cb",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-31T21:04:15Z",
+      "side": 1,
+      "message": "use proto get accessor function here and in other locations below.",
+      "range": {
+        "startLine": 339,
+        "startChar": 80,
+        "endLine": 339,
+        "endChar": 89
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443dc0e5_9fbb79b3",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-31T21:04:15Z",
+      "side": 1,
+      "message": "function docstring",
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf7c4fe_7937d47a",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-31T21:04:15Z",
+      "side": 1,
+      "message": "nit. IMO readability is improved if you return nil at the start of the function if the passed in arguments are empty rather than silently skipping over the noop for each loop.",
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449d4f2b_64975ae7",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-05-31T21:04:15Z",
+      "side": 1,
+      "message": "You should use a counter based approach here. Or at the very least protect against events being a 0 length which could cause unexpected results later on.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 2
+      },
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
