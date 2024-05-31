@@ -330,6 +330,53 @@ func generateGenericBBProperties(requests []*ctpEvent) (*structpb.Struct, error)
 	return properties, nil
 }
 
+// buildCTPRequestsFor3dConfigs creates list of ctp requests for each config per branch.
+func buildCTPRequestsFor3dConfigs(buildPackagesMap map[int64]*BuildPackage3d, all3dConfigs configparser.ConfigList) (map[*suschpb.SchedulerConfig][]*ctpEvent, error) {
+	configToEventsMap := map[*suschpb.SchedulerConfig][]*ctpEvent{}
+	for _, config := range all3dConfigs {
+		allCtpEvents := []*ctpEvent{}
+		for _, buildPackage3d := range buildPackagesMap {
+			targeted, _, err := totmanager.IsTargetedBranch(int(buildPackage3d.Builds[0].Milestone), config.Branches)
+			if err != nil {
+				return nil, err
+			}
+
+			// if the branch corresponding to this release orchestrator is found in the targeted branch configuration,
+			// generate CTP requests for all child builds.
+			if targeted {
+				for _, kronBuild := range buildPackage3d.Builds {
+					ctpRequests, err := buildPerModelConfigs(nil, config, kronBuild, suschpb.Branch_name[int32(buildPackage3d.Branch)])
+					if err != nil {
+						return nil, err
+					}
+					allCtpEvents = append(allCtpEvents, ctpRequests...)
+				}
+			}
+		}
+		configToEventsMap[config] = allCtpEvents
+	}
+	return configToEventsMap, nil
+}
+
+func limitStagingRequests3d(ctpMapByConfig map[*suschpb.SchedulerConfig][]*ctpEvent) map[*suschpb.SchedulerConfig][]*ctpEvent {
+	// Create a new map to hold the result
+	result := make(map[*suschpb.SchedulerConfig][]*ctpEvent)
+
+	// Iterate over the input map to get one key-value pair
+	for config, events := range ctpMapByConfig {
+		// Take only the first 5 events if there are more
+		if len(events) > 5 {
+			result[config] = events[:5]
+		} else {
+			result[config] = events
+		}
+		// Since we only need one entry, we can break after the first iteration
+		break
+	}
+
+	return result
+}
+
 // mergeRequests merge all CTP requests into one CTP recipe input properties object.
 func mergeRequests(requests []*ctpEvent, suiteName, configName string, isProd, dryRun bool) (*ctpEventBatch, error) {
 	properties, err := generateGenericBBProperties(requests)
