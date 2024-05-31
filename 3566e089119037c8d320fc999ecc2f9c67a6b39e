@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1202d880_a8333dec",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-31T05:11:22Z",
+      "side": 1,
+      "message": "i think you do not need these params, then are not going to be used for test schedulng.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "3566e089119037c8d320fc999ecc2f9c67a6b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
