@@ -34,6 +34,24 @@
       ],
       "revId": "9573245ceb83e87d141cc991c3c6ada2f0327070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d7dd84_83026241",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-31T17:42:36Z",
+      "side": 1,
+      "message": "Fix applied. Good catch thanks.",
+      "parentUuid": "323a4154_c81498b9",
+      "revId": "9573245ceb83e87d141cc991c3c6ada2f0327070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
