@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b88321e_5f627e64",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1533962
+      },
+      "writtenOn": "2024-05-31T18:16:50Z",
+      "side": 1,
+      "message": "I wonder if it would be worth ranking by occurrence here similar to what the previous function is doing.",
+      "fixSuggestions": [
+        {
+          "fixId": "f8f25ebe_c5fbfc9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/predator/analysis/component_classifier.py",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "        file_path \u003d os.path.join(dep_path, frame.file_path)\n        if file_path not in file_paths:\n          file_paths.append(file_path)\n    return RankByOccurrence(file_paths, 1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "840f204e2f38133ede0a4625ff23148d9e589f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
