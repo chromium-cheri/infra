@@ -24,6 +24,7 @@ import (
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/experimental/golangbuild/golangbuildpb"
@@ -287,6 +288,16 @@ func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec, ports []*gola
 	}
 	var testErrors []error
 	for _, m := range modules {
+		ctx := ctx
+		if m.Path == "golang.org/x/tools/gopls" {
+			env := environ.FromCtx(ctx)
+			// golangbuild currently overrides GOTOOLCHAIN to local to catch and report
+			// what happens with the exact local toolchain it selected. Experiment with
+			// not doing that in one module for reasons motivated in go.dev/issue/67749.
+			env.Remove("GOTOOLCHAIN")
+			ctx = env.SetInCtx(ctx)
+		}
+
 		jsonDumpFile := filepath.Join(spec.workdir, "go.testjson")
 		testCmd := spec.wrapTestCmd(ctx, spec.goCmd(ctx, m.RootDir, spec.goTestArgs("./...")...), jsonDumpFile)
 		if err := cmdStepRun(ctx, fmt.Sprintf("test %s module", m.Path), testCmd, false, jsonDumpFile); err != nil {
