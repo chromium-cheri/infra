@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e28b33b_4371a113",
+        "filename": "go/src/infra/cros/fleetcost/FleetCostMakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-31T21:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a17a62_928729b5",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "780c68845b0566f5543efd075debb384f38a4908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc57198c_551f5050",
@@ -95,6 +119,30 @@
           ]
         }
       ],
+      "revId": "780c68845b0566f5543efd075debb384f38a4908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0080fc11_081ae160",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-31T21:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc57198c_551f5050",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 26
+      },
       "revId": "780c68845b0566f5543efd075debb384f38a4908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
