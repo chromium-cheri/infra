@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779a7d6f_46b2a80b",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30ef974_d34d4184",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e21f13_6a64de12",
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040ab577_73af6b12",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e21f13_6a64de12",
       "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be88e6fc_3409ed8b",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97655f16_a8e21c1e",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41605ef_2700d888",
@@ -163,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5845d8cc_244b95c4",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41605ef_2700d888",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61b3ef5_71b6b780",
@@ -176,6 +248,24 @@
       "writtenOn": "2024-05-31T18:48:19Z",
       "side": 1,
       "message": "nit: comment what these tags refer to since they could be confused with RDB tags",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e850ce_53c82b27",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "yeah. Its slightly confusing as these are called tags in tests and in metadata. Renamed this to metadataTags instead.",
+      "parentUuid": "d61b3ef5_71b6b780",
       "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -215,6 +305,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3039894c_18251172",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ed8a06_8e8d9754",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a35184bb_2520b047",
@@ -228,6 +336,30 @@
       "writtenOn": "2024-05-31T18:48:19Z",
       "side": 1,
       "message": "\"tags\" seems a bit too generic, is there a more descriptive name for them?",
+      "range": {
+        "startLine": 315,
+        "startChar": 28,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5111feeb_7a0c6497",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-05-31T21:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35184bb_2520b047",
       "range": {
         "startLine": 315,
         "startChar": 28,
