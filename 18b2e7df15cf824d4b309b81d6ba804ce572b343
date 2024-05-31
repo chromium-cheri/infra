@@ -16,6 +16,226 @@
       "message": "Since this information is all relevant to the test case rather than the test result, can you add it to the test_metadata.properties field: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto;l\u003d82\n\nEven if you specifically need it in tags, please add it to the test metadata properties as well.\n\nYou can probably just add the testCaseMetadata proto in verbatim.",
       "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e21f13_6a64de12",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T18:48:19Z",
+      "side": 1,
+      "message": "nit: init with expected capacity\n\nditto below",
+      "fixSuggestions": [
+        {
+          "fixId": "3a0145ce_8ee15041",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\t\towners :\u003d make([]string, 0, len(tcInfo.Owners))\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "\t\trequirements :\u003d make([]string, 0, len(tcInfo.Requirements))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97655f16_a8e21c1e",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T18:48:19Z",
+      "side": 1,
+      "message": "include the empty string check here and below as well?",
+      "fixSuggestions": [
+        {
+          "fixId": "26ae99eb_3c0d2022",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 270,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "\tif tcInfo.Criteria !\u003d nil \u0026\u0026 strings.TrimSpace(tcInfo.Criteria.Value) !\u003d \"\" {\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "\tif tcInfo.HwAgnostic !\u003d nil \u0026\u0026 strings.TrimSpace(tcInfo.HwAgnostic.Value) !\u003d \"\" {\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "\tif tcInfo.LifeCycleStage !\u003d nil \u0026\u0026 strings.TrimSpace(tcInfo.LifeCycleStage.Value) !\u003d \"\" {\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "\tif tcInfo.VariantCategory !\u003d nil \u0026\u0026 strings.TrimSpace(tcInfo.VariantCategory.Value) !\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41605ef_2700d888",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T18:48:19Z",
+      "side": 1,
+      "message": "update docs",
+      "fixSuggestions": [
+        {
+          "fixId": "10f58b90_f257aaa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "//   - life_cycle_stage, e.g. \"CANARY\"\n//   - variant_category, e.g. \"wifi_perf\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61b3ef5_71b6b780",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T18:48:19Z",
+      "side": 1,
+      "message": "nit: comment what these tags refer to since they could be confused with RDB tags",
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ed8a06_8e8d9754",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T18:48:19Z",
+      "side": 1,
+      "message": "ditto, init with expected capacity",
+      "fixSuggestions": [
+        {
+          "fixId": "5c3c195a_658390d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 311,
+                "startChar": 0,
+                "endLine": 312,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tt :\u003d make([]string, 0, len(testTags))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35184bb_2520b047",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-05-31T18:48:19Z",
+      "side": 1,
+      "message": "\"tags\" seems a bit too generic, is there a more descriptive name for them?",
+      "range": {
+        "startLine": 315,
+        "startChar": 28,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
