@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323a4154_c81498b9",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-05-31T16:57:11Z",
+      "side": 1,
+      "message": "continue to next lse if the current lse is in excludeDUTs.",
+      "fixSuggestions": [
+        {
+          "fixId": "dfa650a1_be6be2df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcontinue\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9573245ceb83e87d141cc991c3c6ada2f0327070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
