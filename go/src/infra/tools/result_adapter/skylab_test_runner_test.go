@@ -1,6 +1,6 @@
-// Copyright 2021 The LUCI Authors. All rights reserved.
-// Use of this source code is governed under the Apache License, Version 2.0
-// that can be found in the LICENSE file.
+// Copyright 2024 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 package main
 
@@ -221,6 +221,8 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 						pbutil.StringPair("bug_component", "b:1234"),
 						pbutil.StringPair("criteria", "criteria 1"),
 						pbutil.StringPair("hw_agnostic", "true"),
+						pbutil.StringPair("life_cycle_stage", "LIFE_CYCLE_OWNER_MONITORED"),
+						pbutil.StringPair("tags", "group:mainline,wificell-qa"),
 						pbutil.StringPair("test_harness", "Tauto"),
 					},
 					TestMetadata: &pb.TestMetadata{
