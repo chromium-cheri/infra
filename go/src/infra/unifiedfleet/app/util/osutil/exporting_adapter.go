@@ -549,6 +549,14 @@ func setPeripheralState(s chromeosLab.PeripheralState) *inventory.PeripheralStat
 	return &target
 }
 
+func setCellularConnectionState(s chromeosLab.CellularConnectionState) *inventory.CellularConnectionState {
+	target := inventory.CellularConnectionState_UNSPECIFIED
+	if s != chromeosLab.CellularConnectionState_UNSPECIFIED {
+		target = inventory.CellularConnectionState(s)
+	}
+	return &target
+}
+
 func setCr50Configs(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	switch s.GetCr50Phase() {
 	case chromeosLab.DutState_CR50_PHASE_PVT:
@@ -598,6 +606,7 @@ func setDutState(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	p.BluetoothState = setHardwareState(s.GetBluetoothState())
 	p.CellularModemState = setHardwareState(s.GetCellularModemState())
 	p.StarfishState = setPeripheralState(s.GetStarfishState())
+	p.CellularConnectionState = setCellularConnectionState(s.GetCellularConnectionState())
 	p.RpmState = setPeripheralState(s.GetRpmState())
 	p.PeripheralWifiState = setPeripheralState(s.GetWifiPeripheralState())
 	p.PeripheralBtpeerState = setPeripheralState(s.GetPeripheralBtpeerState())
