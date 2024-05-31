@@ -480,7 +480,7 @@ func convertSIMProviderToUFS(s tlw.Cellular_NetworkProvider) ufslab.NetworkProvi
 	return ufslab.NetworkProvider_NETWORK_OTHER
 }
 
-// starfishSTates maps the ufs peripheral states to tlw starfish states.
+// starfishStates maps the ufs peripheral states to tlw starfish states.
 var starfishStates = map[ufslab.PeripheralState]tlw.Cellular_StarfishState{
 	ufslab.PeripheralState_WORKING: tlw.Cellular_STARFISH_STATE_WORKING,
 	ufslab.PeripheralState_BROKEN:  tlw.Cellular_STARFISH_STATE_BROKEN,
@@ -502,6 +502,42 @@ func convertStarfishStateToUFS(s tlw.Cellular_StarfishState) ufslab.PeripheralSt
 		}
 	}
 	return ufslab.PeripheralState_UNKNOWN
+}
+
+// cellularConnectionStates maps the ufs connection states to tlw connection states.
+var cellularConnectionStates = map[ufslab.CellularConnectionState]tlw.Cellular_ConnectionState{
+	ufslab.CellularConnectionState_UNSUPPORTED:   tlw.Cellular_CONNECTION_STATE_UNSUPPORTED,
+	ufslab.CellularConnectionState_FAILED:        tlw.Cellular_CONNECTION_STATE_FAILED,
+	ufslab.CellularConnectionState_INITIALIZING:  tlw.Cellular_CONNECTION_STATE_INITIALIZING,
+	ufslab.CellularConnectionState_LOCKED:        tlw.Cellular_CONNECTION_STATE_LOCKED,
+	ufslab.CellularConnectionState_DISABLED:      tlw.Cellular_CONNECTION_STATE_DISABLED,
+	ufslab.CellularConnectionState_DISABLING:     tlw.Cellular_CONNECTION_STATE_DISABLING,
+	ufslab.CellularConnectionState_ENABLING:      tlw.Cellular_CONNECTION_STATE_ENABLING,
+	ufslab.CellularConnectionState_ENABLED:       tlw.Cellular_CONNECTION_STATE_ENABLED,
+	ufslab.CellularConnectionState_SEARCHING:     tlw.Cellular_CONNECTION_STATE_SEARCHING,
+	ufslab.CellularConnectionState_REGISTERED:    tlw.Cellular_CONNECTION_STATE_REGISTERED,
+	ufslab.CellularConnectionState_DISCONNECTING: tlw.Cellular_CONNECTION_STATE_DISCONNECTING,
+	ufslab.CellularConnectionState_CONNECTING:    tlw.Cellular_CONNECTION_STATE_CONNECTING,
+	ufslab.CellularConnectionState_CONNECTED:     tlw.Cellular_CONNECTION_STATE_CONNECTED,
+}
+
+// convertStarfishState converts UFS state to TLW starfish states.
+func convertCellularConnectionState(s ufslab.CellularConnectionState) tlw.Cellular_ConnectionState {
+	if ns, ok := cellularConnectionStates[s]; ok {
+		return ns
+	}
+	return tlw.Cellular_CONNECTION_STATE_UNSPECIFIED
+
+}
+
+// convertCellularConnectionStateToUFS TLW modem types to UFS starfish states.
+func convertCellularConnectionStateToUFS(s tlw.Cellular_ConnectionState) ufslab.CellularConnectionState {
+	for us, ls := range cellularConnectionStates {
+		if ls == s {
+			return us
+		}
+	}
+	return ufslab.CellularConnectionState_UNSPECIFIED
 }
 
 var dolosStates = map[ufslab.PeripheralState]tlw.Dolos_State{
