@@ -45,9 +45,9 @@ var AddHostCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.nicName, "nic", "", "name of the nic to associate the ip to")
 		c.Flags.StringVar(&c.ip, "ip", "", "the ip to assign the host to")
 
-		c.Flags.StringVar(&c.hostName, "name", "", "name of the host")
-		c.Flags.StringVar(&c.machineName, "machine", "", "name of the machine to associate the host")
-		c.Flags.StringVar(&c.prototype, "prototype", "", "name of the prototype to be used to deploy this host")
+		c.Flags.StringVar(&c.hostName, "name", "", "Required. Name of the host")
+		c.Flags.StringVar(&c.machineName, "machine", "", "Required. Name of the machine to associate the host")
+		c.Flags.StringVar(&c.prototype, "prototype", "", "Required. Name of the prototype to be used to deploy this host")
 		c.Flags.StringVar(&c.osVersion, "os", "", "name of the os version of the machine (browser lab only)")
 		c.Flags.IntVar(&c.vmCapacity, "vm-capacity", 0, "the number of the vms that this machine supports (browser lab only)")
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Name(s) of tag(s). Can be specified multiple times. "+cmdhelp.ClearFieldHelpText)
@@ -256,7 +256,7 @@ func (c *addHost) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-machine' is required, no mode ('-f' or '-i') is specified.")
 		}
 		if c.prototype == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-prototype' is required, no mode ('-f' or '-i') is specified. Please run `shivas list machine-prototype` to check valid prototypes for your host")
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-prototype' is required, no mode ('-f' or '-i') is specified. Please run `shivas get machine-prototype` to check valid prototypes for your host")
 		}
 	}
 	return nil
