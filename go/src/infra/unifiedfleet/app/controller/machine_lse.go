@@ -113,7 +113,7 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *
 		return createBrowserServer(ctx, machinelse, nwOpt)
 	case nil:
 		logging.Errorf(ctx, "CreateMachineLSE[%T]: Expected Lse to be set", x)
-		return nil, errors.Reason("Unexpcted Lse type. Lse is nil").Err()
+		return nil, status.Error(codes.InvalidArgument, "Unexpected Lse type. Lse is nil")
 	default:
 		// The remaining types of machine lse.
 		logging.Debugf(ctx, "CreateMachineLSE[%T]: Calling createBrowserServer", x)
