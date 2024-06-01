@@ -16,6 +16,24 @@
       "message": "Seems like accidental removal?",
       "revId": "92d288a939215c50ec8aa233c78f89f44f8ba968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c99fbc3_a1efa266",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-01T00:11:40Z",
+      "side": 0,
+      "message": "I removed it because the same log statement is already in the model layer. This is redundant and confusing imo.",
+      "parentUuid": "21256769_734dba69",
+      "revId": "92d288a939215c50ec8aa233c78f89f44f8ba968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
