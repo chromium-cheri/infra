@@ -80,6 +80,30 @@
       },
       "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5dcd8d5_821c53f1",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-03T04:57:54Z",
+      "side": 1,
+      "message": "+1 since this method could be commonly used alongside metadata.",
+      "parentUuid": "733aff69_95f16c8a",
+      "range": {
+        "startLine": 409,
+        "startChar": 5,
+        "endLine": 409,
+        "endChar": 24
+      },
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
