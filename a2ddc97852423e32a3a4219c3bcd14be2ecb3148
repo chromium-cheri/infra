@@ -16,6 +16,24 @@
       "message": "I\u0027ll wait to review until you have fixed the presubmit, but let me know if you need help.",
       "revId": "a2ddc97852423e32a3a4219c3bcd14be2ecb3148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20246b1_73fc5e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-06-03T21:16:18Z",
+      "side": 1,
+      "message": "Thanks! This looks like a problem with outdated libraries and OS on the builder machines. I\u0027ve got an email fired off with more details.",
+      "parentUuid": "0d262b03_e80cb845",
+      "revId": "a2ddc97852423e32a3a4219c3bcd14be2ecb3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
