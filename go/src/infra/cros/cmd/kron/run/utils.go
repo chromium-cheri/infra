@@ -153,14 +153,14 @@ func limitStagingRequests(ctpRequests []*ctpEvent) []*ctpEvent {
 
 // buildPerModelConfigs builds a CTP request per model (if it exists) for the
 // given config.
-func buildPerModelConfigs(models []string, config *suschpb.SchedulerConfig, build *kronpb.Build, branch string) ([]*ctpEvent, error) {
+func buildPerModelConfigs(models []string, config *suschpb.SchedulerConfig, build *kronpb.Build, branch string, isdddConfig bool) ([]*ctpEvent, error) {
 	ctpRequests := []*ctpEvent{}
 	// If provided, build a CTP request per model, otherwise leave the model
 	// field absent.
 	if len(models) > 0 {
 		// Generate a CTP Request for each model.
 		for _, model := range models {
-			ctpRequest := ctprequest.BuildCTPRequest(config, build.GetBoard(), model, build.GetBuildTarget(), strconv.FormatInt(build.GetMilestone(), 10), build.GetVersion(), branch)
+			ctpRequest := ctprequest.BuildCTPRequest(config, build.GetBoard(), model, build.GetBuildTarget(), strconv.FormatInt(build.GetMilestone(), 10), build.GetVersion(), branch, isdddConfig)
 
 			event, err := metrics.GenerateEventMessage(config, nil, 0, build.GetBuildUuid(), build.GetBoard(), model)
 			if err != nil {
@@ -175,7 +175,7 @@ func buildPerModelConfigs(models []string, config *suschpb.SchedulerConfig, buil
 			ctpRequests = append(ctpRequests, request)
 		}
 	} else {
-		ctpRequest := ctprequest.BuildCTPRequest(config, build.GetBoard(), "", build.GetBuildTarget(), strconv.FormatInt(build.GetMilestone(), 10), build.GetVersion(), branch)
+		ctpRequest := ctprequest.BuildCTPRequest(config, build.GetBoard(), "", build.GetBuildTarget(), strconv.FormatInt(build.GetMilestone(), 10), build.GetVersion(), branch, isdddConfig)
 
 		event, err := metrics.GenerateEventMessage(config, nil, 0, build.GetBuildUuid(), build.GetBoard(), "")
 		if err != nil {
@@ -216,7 +216,7 @@ func buildCTPRequests(buildToConfigsMap map[*kronpb.Build][]*suschpb.SchedulerCo
 				return nil, err
 			}
 
-			ctpRequests, err := buildPerModelConfigs(boardTargetOption.Models, triggeredConfig, kronBuild, suschpb.Branch_name[int32(branch)])
+			ctpRequests, err := buildPerModelConfigs(boardTargetOption.Models, triggeredConfig, kronBuild, suschpb.Branch_name[int32(branch)], false)
 			if err != nil {
 				return nil, err
 			}
@@ -358,7 +358,7 @@ func buildCTPRequestsFor3dConfigs(buildPackagesMap map[int64]*BuildPackage3d, al
 				allCtpEvents := []*ctpEvent{}
 				// create ctpRequest for each build in release orchestrator
 				for _, kronBuild := range buildPackage3d.Builds {
-					ctpRequests, err := buildPerModelConfigs(nil, config, kronBuild, suschpb.Branch_name[int32(buildPackage3d.Branch)])
+					ctpRequests, err := buildPerModelConfigs(nil, config, kronBuild, suschpb.Branch_name[int32(buildPackage3d.Branch)], true)
 					if err != nil {
 						return nil, err
 					}
