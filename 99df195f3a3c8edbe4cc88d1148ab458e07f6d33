@@ -34,6 +34,24 @@
       "parentUuid": "ef3efce4_0a17e954",
       "revId": "99df195f3a3c8edbe4cc88d1148ab458e07f6d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2edd653_1228f247",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/device/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-06-03T22:45:14Z",
+      "side": 1,
+      "message": "I\u0027m aware of removing the blank lines at EOF. Not adding them\n\nhttps://source.corp.google.com/piper///depot/google3/devtools/editors/vim/glugins/whitespace/doc/whitespace.txt;l\u003d22",
+      "parentUuid": "0b9cd3a1_12d11bae",
+      "revId": "99df195f3a3c8edbe4cc88d1148ab458e07f6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
