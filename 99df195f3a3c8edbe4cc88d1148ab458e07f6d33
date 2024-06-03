@@ -52,6 +52,24 @@
       "parentUuid": "0b9cd3a1_12d11bae",
       "revId": "99df195f3a3c8edbe4cc88d1148ab458e07f6d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f8ab53_39331d11",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/device/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-06-03T22:46:30Z",
+      "side": 1,
+      "message": "Sure, up to you what you want to do for UFS?",
+      "parentUuid": "c2edd653_1228f247",
+      "revId": "99df195f3a3c8edbe4cc88d1148ab458e07f6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
