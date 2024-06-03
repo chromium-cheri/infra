@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da7f7db9_e623f6a6",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-06-03T16:06:10Z",
+      "side": 1,
+      "message": "Although this seems to set a `map[string]any` and not the data as structured in the proto definition. Could we set it directly as suggested by Matthew in another comment so it it compliant with the `PropertiesSchema`?",
+      "parentUuid": "b5e7bb67_68d0e964",
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5625188_da661248",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 4
@@ -102,6 +120,41 @@
         "endLine": 409,
         "endChar": 24
       },
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916d6148_541edfb4",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-06-03T16:06:10Z",
+      "side": 1,
+      "message": "prefer `any` per go/go-style/decisions#use-any",
+      "fixSuggestions": [
+        {
+          "fixId": "47116f4c_ea2534bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": "func addFieldsToMetadata(tags []*pb.StringPair) map[string]any {\n\tfields :\u003d make(map[string]any, len(tags))\n"
+            }
+          ]
+        }
+      ],
       "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
