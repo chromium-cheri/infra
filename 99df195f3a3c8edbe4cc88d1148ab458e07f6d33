@@ -16,6 +16,24 @@
       "message": "Is the newline intentional?",
       "revId": "99df195f3a3c8edbe4cc88d1148ab458e07f6d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9cd3a1_12d11bae",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/device/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-06-03T22:32:35Z",
+      "side": 1,
+      "message": "autoformatter, typical for files to end with newline? (aka all lines end with newline character, including last line with text)",
+      "parentUuid": "ef3efce4_0a17e954",
+      "revId": "99df195f3a3c8edbe4cc88d1148ab458e07f6d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
