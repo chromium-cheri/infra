@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364d67c9_97f95ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-03T16:35:08Z",
+      "side": 1,
+      "message": "Reverted previous one because Run method is also used by servod. Created a separate RunOnCloudbots method for rpm call.",
+      "revId": "709693e7e5eed3db1f05b15a6c7c988e7d176be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
