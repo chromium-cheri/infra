@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5e7bb67_68d0e964",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-03T03:44:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0bf95444_e5630a85",
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5625188_da661248",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 4
@@ -36,6 +54,29 @@
         "startChar": 23,
         "endLine": 299,
         "endChar": 27
+      },
+      "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733aff69_95f16c8a",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-03T03:44:59Z",
+      "side": 1,
+      "message": "tagsToMap might be a better name?",
+      "range": {
+        "startLine": 409,
+        "startChar": 5,
+        "endLine": 409,
+        "endChar": 24
       },
       "revId": "5974d3c4eba3228e13a91c49dfe098ddb68bb362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
