@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "649f5895_eb5e641d",
+        "filename": "go/src/infra/cros/cmd/kron/run/newbuilds3d.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-06-03T17:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c745bce_6a8c498e",
+      "revId": "40d5a7be743cc524de1a0ad611badd7abf498d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed9241a1_89332832",
