@@ -26,6 +26,7 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"infra/build/siso/hashfs/osfs"
+	pb "infra/build/siso/hashfs/proto"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi/digest"
@@ -72,6 +73,8 @@ type HashFS struct {
 	previouslyGeneratedFiles *sync.Map
 
 	executables map[string]bool
+
+	journal io.WriteCloser
 }
 
 // New creates a HashFS.
@@ -102,11 +105,21 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 		fstate, err := Load(ctx, opt.StateFile)
 		if err != nil {
 			clog.Warningf(ctx, "Failed to load fs state from %s: %v", opt.StateFile, err)
+			fstate = &pb.State{}
 		} else {
 			clog.Infof(ctx, "Load fs state from %s: %s", opt.StateFile, time.Since(start))
-			if err := fsys.SetState(ctx, fstate); err != nil {
-				return nil, err
-			}
+		}
+		// if previous build didn't finish properly, journal file
+		// is not removed, so recover last build updates from the journal.
+		loadJournal(ctx, opt.StateFile+".journal", fstate)
+		if err := fsys.SetState(ctx, fstate); err != nil {
+			return nil, err
+		}
+		f, err := os.Create(opt.StateFile + ".journal")
+		if err != nil {
+			clog.Warningf(ctx, "Failed to create fs state journal: %v", err)
+		} else {
+			fsys.journal = f
 		}
 	}
 	go fsys.digester.start()
@@ -131,6 +144,13 @@ func (hfs *HashFS) Close(ctx context.Context) error {
 	hfs.digester.stop(ctx)
 	if hfs.opt.StateFile == "" {
 		return nil
+	}
+	if hfs.journal != nil {
+		err := hfs.journal.Close()
+		if err != nil {
+			clog.Warningf(ctx, "Failed to close journal %v", err)
+		}
+		hfs.journal = nil
 	}
 	if hfs.clean {
 		return nil
@@ -958,6 +978,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			if err != nil {
 				return err
 			}
+			hfs.journalEntry(ctx, fname, e)
 			if ent.IsLocal && e.isChanged && e.target == "" {
 				// Update mtime for the local entry if it has changed.
 				// Don't update mtime for symlink,
@@ -1003,6 +1024,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			if err != nil {
 				return err
 			}
+			hfs.journalEntry(ctx, fname, e)
 			if ent.IsLocal && e.isChanged {
 				err = hfs.OS.Chtimes(ctx, fname, time.Now(), e.getMtime())
 				if errors.Is(err, fs.ErrNotExist) {
@@ -1037,6 +1059,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			if err != nil {
 				return err
 			}
+			hfs.journalEntry(ctx, fname, e)
 		default: // directory
 			lready := make(chan bool, 1)
 			if ent.IsLocal {
@@ -1061,6 +1084,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			if err != nil {
 				return err
 			}
+			hfs.journalEntry(ctx, fname, e)
 			err = hfs.OS.Chtimes(ctx, fname, time.Now(), ent.ModTime)
 			if err != nil {
 				clog.Warningf(ctx, "failed to update dir mtime %s: %v", fname, err)
