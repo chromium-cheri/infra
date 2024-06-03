@@ -392,6 +392,30 @@
       },
       "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e243d8dd_a3922fb4",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-06-03T20:33:39Z",
+      "side": 1,
+      "message": "I would prefer to keep this consistent with the metadata BQ table which calls this tags.",
+      "parentUuid": "6308f5c7_7df52b7e",
+      "range": {
+        "startLine": 315,
+        "startChar": 28,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "18b2e7df15cf824d4b309b81d6ba804ce572b343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
