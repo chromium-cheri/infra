@@ -22,6 +22,30 @@
       },
       "revId": "3566e089119037c8d320fc999ecc2f9c67a6b39e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c9818c_eefa7e38",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-04T21:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1202d880_a8333dec",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "3566e089119037c8d320fc999ecc2f9c67a6b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
