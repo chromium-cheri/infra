@@ -19,6 +19,7 @@ import (
 	"infra/cros/fleetcost/internal/costserver"
 	"infra/cros/fleetcost/internal/costserver/entities"
 	"infra/cros/fleetcost/internal/utils"
+	ufsModels "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	mockufs "infra/unifiedfleet/api/v1/rpc/mock"
 )
@@ -51,6 +52,11 @@ func (tf *Fixture) RegisterGetDeviceDataFailure(reqMatcher gomock.Matcher, failu
 // RegisterListMachineLSEs registers a listMachineLSEs request.
 func (tf *Fixture) RegisterListMachineLSEs(reqMatcher gomock.Matcher, resp *ufsAPI.ListMachineLSEsResponse) {
 	tf.MockUFS.EXPECT().ListMachineLSEs(gomock.Any(), reqMatcher).Return(resp, nil)
+}
+
+// RegisterGetMachineLSE registers a GetMachineLSE request.
+func (tf *Fixture) RegisterGetMachineLSE(reqMatcher gomock.Matcher, resp *ufsModels.MachineLSE) {
+	tf.MockUFS.EXPECT().GetMachineLSE(gomock.Any(), reqMatcher).Return(resp, nil)
 }
 
 // NewFixture creates a basic fixture with fake versions of datastore and UFS with properties

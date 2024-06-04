@@ -29,6 +29,13 @@ func GetAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, keysOnly bool
 	return lses, nil
 }
 
+// GetMachineLSE gets a machine LSE given a name.
+func GetMachineLSE(ctx context.Context, ic ufsAPI.FleetClient, machineName string) (*ufspb.MachineLSE, error) {
+	return ic.GetMachineLSE(ctx, &ufsAPI.GetMachineLSERequest{
+		Name: machineName,
+	})
+}
+
 // GetChromeosDeviceData gets a single ChromeosDeviceData based on hostname.
 func GetChromeosDeviceData(ctx context.Context, ic ufsAPI.FleetClient, name string) (*ufspb.ChromeOSDeviceData, error) {
 	res, err := ic.GetChromeOSDeviceData(ctx, &ufsAPI.GetChromeOSDeviceDataRequest{Hostname: name})
