@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b986c08_c73b03b0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-04T18:24:43Z",
+      "side": 1,
+      "message": "Yes it\u0027s meant to be, though right now we only support auditing testbeds with 1 SIM.\n\nDo you think it\u0027s better to make this as an array with 1 state for each SIM rather than combining them?",
+      "parentUuid": "c0e96793_175d1ecd",
+      "revId": "cec634418124868213f8cdea43f1a442cd7df452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d9d572c_69335b6e",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-04T17:42:20Z",
       "side": 1,
       "message": "i see several states i the progress. how long this transition for the states? wonder if they are short then probably that is internal states and we do not need them in inventory as we can wait for completions.\n\n\n\nI think we only need:\n```\n  // Connection state not defined.\n  UNSPECIFIED \u003d 0;\n  // The device is unusable.\n  Broken \u003d 2;\n  // The device needs to be unlocked.\n  LOCKED \u003d 4;\n  // The device is not enabled and is powered down.\n  DISABLED \u003d 5;\n  // The device is enabled and powered on but not registered with a network provider and not available for data connections.\n  NO_NETWORK \u003d 8;\n  // The device is registered with a network provider, and data connections and messaging may be available for use.\n  WORKING \u003d 10;\n ```",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "cec634418124868213f8cdea43f1a442cd7df452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5c671b_c51979a3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-04T18:24:43Z",
+      "side": 1,
+      "message": "Transition states `should` be pretty short, but it\u0027s possible the device gets stuck in one. It might be too granular for the lab team though so it\u0027s fine with me to merge these to make them easier to manage.\n\nWe probably need to just differentiate between broken states (failed, locked), not-connectable, and connectable.\n```\n  // Connection state not defined.\n  UNSPECIFIED \u003d 0;\n  // Unknown connection state.\n  UNSUPPORTED \u003d 1;\n  // The device is unusable.\n  BROKEN \u003d 2;\n  // The device needs to be unlocked.\n  LOCKED \u003d 4;\n  // No data connection available and not in an other failed state.\n  // including:\n  //   INITIALIZING\n  //   DISABLED\n  //   DISABLING\n  //   ENABLING\n  //   ENABLED\n  //   SEARCHING\n  //   REGISTERED\n  //   DISCONNECTING\n  //   CONNECTING\n  NOT_CONNECTED \u003d 5;\n  // The device is registered with a network provider, and data connections and messaging may be available for use.\n  CONNECTED \u003d 6;\n```",
+      "parentUuid": "2d9d572c_69335b6e",
       "range": {
         "startLine": 141,
         "startChar": 2,
