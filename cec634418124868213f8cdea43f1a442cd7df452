@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9d572c_69335b6e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T17:42:20Z",
+      "side": 1,
+      "message": "i see several states i the progress. how long this transition for the states? wonder if they are short then probably that is internal states and we do not need them in inventory as we can wait for completions.\n\n\n\nI think we only need:\n```\n  // Connection state not defined.\n  UNSPECIFIED \u003d 0;\n  // The device is unusable.\n  Broken \u003d 2;\n  // The device needs to be unlocked.\n  LOCKED \u003d 4;\n  // The device is not enabled and is powered down.\n  DISABLED \u003d 5;\n  // The device is enabled and powered on but not registered with a network provider and not available for data connections.\n  NO_NETWORK \u003d 8;\n  // The device is registered with a network provider, and data connections and messaging may be available for use.\n  WORKING \u003d 10;\n ```",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "cec634418124868213f8cdea43f1a442cd7df452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
