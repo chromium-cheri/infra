@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b660ae_8d72cfed",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-04T04:25:40Z",
+      "side": 1,
+      "message": "what do you mean?\nat this point, old journal was deleted.",
+      "parentUuid": "7c3d3e18_b0be86d0",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "revId": "2b9f0ef1219207d314ccff141fa6ebe246d5f28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a60d3fa0_0067750e",
@@ -170,6 +194,30 @@
       "writtenOn": "2024-06-04T04:12:08Z",
       "side": 1,
       "message": "Do we need a lock for writing?",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 36
+      },
+      "revId": "2b9f0ef1219207d314ccff141fa6ebe246d5f28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9ef319_dbac358d",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-04T04:25:40Z",
+      "side": 1,
+      "message": "seems no?",
+      "parentUuid": "4356e691_a43e707e",
       "range": {
         "startLine": 574,
         "startChar": 0,
