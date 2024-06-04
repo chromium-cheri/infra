@@ -29720,6 +29720,10 @@ plans:
           conditions:
             - name: Is not in cellular pool ('dut_not_in_pool_regex')
             - name: has_cellular_info
+        - name: Update cellular connection state for non-cellular pools (Allow to fail) ('set_cellular_connection_state')
+          conditions:
+            - name: Is not in cellular pool ('dut_not_in_pool_regex')
+            - name: has_cellular_info
         - name: Close Servo-host (Allow to fail) ('sample_pass')
           conditions:
             - name: Servo-host known ('dut_servo_host_present')

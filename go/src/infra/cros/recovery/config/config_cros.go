@@ -101,6 +101,7 @@ func crosClosePlan() *Plan {
 			"Update DUT state based on servo state",
 			"Update DUT state for failures more than threshold",
 			"Update cellular modem state for non-cellular pools",
+			"Update cellular connection state for non-cellular pools",
 			"Close Servo-host",
 		},
 		Actions: crosRepairClosingActions(),

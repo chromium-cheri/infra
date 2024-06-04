@@ -93280,6 +93280,21 @@ plans:
                 - Verify that DUT is not in a pool that runs cellular tests
             - name: has_cellular_info
               exec_name: has_cellular_info
+        - name: Update cellular connection state for non-cellular pools (Allow to fail)
+          exec_name: set_cellular_connection_state
+          exec_args:
+            - state:connection_state_unspecified
+          docs:
+            - Set cellular connection state for DUTs in non-cellular pools.
+          conditions:
+            - name: Is not in cellular pool
+              exec_name: dut_not_in_pool_regex
+              exec_args:
+                - regex:(?i)^cellular|dut_pool_quota
+              docs:
+                - Verify that DUT is not in a pool that runs cellular tests
+            - name: has_cellular_info
+              exec_name: has_cellular_info
         - name: Close Servo-host (Allow to fail)
           exec_name: sample_pass
           conditions:

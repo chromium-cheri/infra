@@ -167,6 +167,21 @@ func crosRepairClosingActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
 		},
+		"Update cellular connection state for non-cellular pools": {
+			Docs: []string{
+				"Set cellular connection state for DUTs in non-cellular pools.",
+			},
+			Conditions: []string{
+				"Is not in cellular pool",
+				"has_cellular_info",
+			},
+			ExecName: "set_cellular_connection_state",
+			ExecExtraArgs: []string{
+				"state:connection_state_unspecified",
+			},
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
 		"Update peripheral wifi state": {
 			Docs: []string{
 				"Update peripheral wifi state based on wifi router states",
