@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0e4e23_28a283aa",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-04T15:49:11Z",
+      "side": 1,
+      "message": "I\u0027d love to know if this pattern of adding \"Required\" annotations to help docs for fields that are required LGTY.\n\nIf we like it, then I can also make this change for all other places in the code where we have required flags: https://source.chromium.org/search?q\u003d%22is%20required%22\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Finfra%2Fcmd%2Fshivas%2F\u0026start\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3d27abe0_0e6aa39a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.hostName, \"name\", \"\", \"name of the host\")\n\t\tc.Flags.StringVar(\u0026c.machineName, \"machine\", \"\", \"name of the machine to associate the host\")\n\t\tc.Flags.StringVar(\u0026c.prototype, \"prototype\", \"\", \"name of the prototype to be used to deploy this host\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
