@@ -16,6 +16,24 @@
       "message": "I don\u0027t think it\u0027s a good idea to have no timeouts at all. Even if it\u0027s a long one, it\u0027s probably better to have one set instead of none at all. This will probably give you more insight into how your services are interacting. Handling retries may be more straightforward too.\n\nAlso, why are some of these so long? 10 minutes for an RPC seems very long. What kind of RPCs and DB interactions take that long? Seems like a data model issue if the RPC is going to take that long to fully respond. Possible to run as a background task or something instead of blocking?",
       "revId": "e60a0f42b33fc074f9d77abafd9a8567b1310c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f9c0bf_44d944d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-04T22:35:21Z",
+      "side": 1,
+      "message": "So, there is a global timeout. The global timeout as of right now is ten minutes. This CL is actually a stricter timeout relative to the status quo.\n\nThere\u0027s an offline discussion between Vadim and me about the right mechanism in Cloud Run for the background tasks that offload data to BigQuery\n\nSo far, this is the least bad option because it\u0027s reliably under the global timeout.",
+      "parentUuid": "6ffa977e_74a26426",
+      "revId": "e60a0f42b33fc074f9d77abafd9a8567b1310c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
