@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7d6064_c1109f57",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-04T04:32:24Z",
+      "side": 1,
+      "message": "I meant recreating the journal in close places.\n\ne.g.\n```\n# In loadJournal, passing fsys\nerr \u003d os.Remove(fname)\n...\n\nf, err :\u003d os.Create(fname)\n...\nfsys.journal \u003d f\n```",
+      "parentUuid": "97b660ae_8d72cfed",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "revId": "2b9f0ef1219207d314ccff141fa6ebe246d5f28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a60d3fa0_0067750e",
