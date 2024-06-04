@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62b9bf04_562e3754",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T20:35:24Z",
+      "side": 1,
+      "message": "`setUSBForNextFlexBoot` -\u003e `set USB as next boot`\n\nin this case that is `set USB as next boot: fail to read efibootmgr`",
+      "parentUuid": "95085e15_4cc51543",
+      "range": {
+        "startLine": 71,
+        "startChar": 32,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "6f351ab39a7b7f70c39bc1f4b3a432bc35f6cedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a719a696_37eaf451",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
         "patchSetId": 5
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "Same: what should the updated annotation say?",
       "parentUuid": "a719a696_37eaf451",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "6f351ab39a7b7f70c39bc1f4b3a432bc35f6cedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3cb28d_324d885d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T20:35:24Z",
+      "side": 1,
+      "message": "`setUSBForNextFlexBoot` -\u003e `set USB as next boot`",
+      "parentUuid": "985d9d6b_2dbaa17a",
       "range": {
         "startLine": 78,
         "startChar": 30,
