@@ -48,6 +48,10 @@ func TestRepopulateCache(t *testing.T) {
 
 	tf.RegisterGetDeviceDataCall(gomock.Any(), fakeufsdata.FakeOctopusDUTDeviceDataResponse)
 
+	tf.RegisterGetMachineLSE(gomock.Any(), &models.MachineLSE{
+		Hostname: "fake-octopus-dut-1",
+	})
+
 	_, err := tf.Frontend.RepopulateCache(tf.Ctx, &fleetcostAPI.RepopulateCacheRequest{})
 
 	if err != nil {
