@@ -217,7 +217,7 @@ func ConsumeChannel[T any](ctx context.Context, source <-chan T, callback func(c
 		cErr = append(cErr, e)
 	}
 
-	consumers := 8
+	consumers := 10000
 	var wg sync.WaitGroup
 	consumer := func() {
 		defer wg.Done()
