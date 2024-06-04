@@ -34,6 +34,7 @@ func init() {
 	execs.Register("cros_imei_empty", modemIMEImptyExec)
 	execs.Register("cros_restart_modemmanager", restartModemManagerExec)
 	execs.Register("set_cellular_modem_state", setCellularModemStateExec)
+	execs.Register("set_cellular_connection_state", setCellularConnectionStateExec)
 	execs.Register("has_cellular_info", hasCellularInfoExec)
 }
 
@@ -111,14 +112,35 @@ func setCellularModemStateExec(ctx context.Context, info *execs.ExecInfo) error 
 	}
 	s, ok := tlw.HardwareState_value[state]
 	if !ok {
-		return errors.Reason("set cellular modem state state: state %q is invalid", state).Err()
+		return errors.Reason("set cellular modem state: state %q is invalid", state).Err()
 	}
 
 	c.ModemState = tlw.HardwareState(s)
 	return nil
 }
 
-// modemStateNotInExec verifies that the modem state exported by ModemManager is not in the provided list.
+// setCellularConnectionExec sets the DUT's connection state to the requested value.
+func setCellularConnectionStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("set cellular connection state: cellular data is not present in dut info").Err()
+	}
+
+	actionMap := info.GetActionArgs(ctx)
+	state := strings.ToUpper(actionMap.AsString(ctx, "state", ""))
+	if state == "" {
+		return errors.Reason("set cellular connection state: state is not provided").Err()
+	}
+	s, ok := tlw.Cellular_ConnectionState_value[state]
+	if !ok {
+		return errors.Reason("set cellular connection state: state %q is invalid", state).Err()
+	}
+
+	c.ConnectionState = tlw.Cellular_ConnectionState(s)
+	return nil
+}
+
+// modemStateNotInExec verifies that the modem connection state exported by ModemManager is not in the provided list.
 func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 	c := info.GetChromeos().GetCellular()
 	if c == nil {
@@ -132,14 +154,14 @@ func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 		return errors.Reason("modem state not in: no modem exported by ModemManager").Err()
 	}
 
-	if modemInfo.GetState() == "" {
+	if modemInfo.GetState() == cellular.ConnectionStateUnspecified {
 		return errors.Reason("modem state not in: modem state is empty").Err()
 	}
 
-	modemState := modemInfo.GetState()
+	modemState := modemInfo.GetState().String()
 	states := argsMap.AsStringSlice(ctx, "states", []string{})
 	for _, state := range states {
-		if strings.EqualFold(state, modemState) {
+		if strings.EqualFold("CONNECTION_STATE_"+state, modemState) {
 			return errors.Reason("modem state not in: modem state %q is in the provided list", modemState).Err()
 		}
 	}
@@ -147,8 +169,16 @@ func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
-// reportCellularObservations reports relevant observations for monitoring cellular DUT states during an action.
-func reportCellularObservations(ctx context.Context, info *execs.ExecInfo, timeout time.Duration) {
+// reportCellularConnectionInfo reports relevant connection info after an action.
+func reportCellularConnectionInfo(ctx context.Context, info *execs.ExecInfo, timeout time.Duration) {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		// This is a dependency for the calling exec, but still check to avoid any panics.
+		log.Errorf(ctx, "cellular data is not present in dut info")
+		return
+	}
+	c.ConnectionState = cellular.ConnectionStateUnspecified
+
 	runner := info.DefaultRunner()
 	modemInfo, err := cellular.WaitForModemInfo(ctx, runner, timeout)
 	if err != nil {
@@ -160,12 +190,9 @@ func reportCellularObservations(ctx context.Context, info *execs.ExecInfo, timeo
 		return
 	}
 
-	connectionState := "UNKNOWN"
-	if modemInfo.GetState() != "" {
-		connectionState = strings.ToUpper(modemInfo.GetState())
-	}
+	c.ConnectionState = modemInfo.GetState()
 	info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "AVAILABLE"))
-	info.AddObservation(metrics.NewStringObservation("cellularConnectionState", connectionState))
+	info.AddObservation(metrics.NewStringObservation("cellularConnectionState", c.ConnectionState.String()))
 
 	// Signal strength may not always be available by the modem so only report if there's no error.
 	if signalStrength, err := cellular.GetSignalStrength(ctx, runner, timeout); err == nil {
@@ -197,7 +224,7 @@ func auditCellularConnectionExec(ctx context.Context, info *execs.ExecInfo) erro
 
 	// Report cellular state observations after connection attempt, don't perform this as a dedicated
 	// action since we want the observations to be linked to the audit connection action.
-	defer reportCellularObservations(ctx, info, 15*time.Second)
+	defer reportCellularConnectionInfo(ctx, info, 15*time.Second)
 
 	if err := cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err != nil {
 		return errors.Annotate(err, "audit cellular connection").Err()
