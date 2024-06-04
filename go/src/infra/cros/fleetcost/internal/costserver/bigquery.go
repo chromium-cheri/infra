@@ -64,7 +64,7 @@ func (f *FleetCostFrontend) RepopulateCache(ctx context.Context, request *fleetc
 		return processCostResult(ctx, item, f, request.ForgiveMissingEntries, &tally)
 	}
 	// utils.ConsumeChannel will block until machineChannel is closed. MachineChannel
-	err := utils.ConsumeChannel(ctx, machineChannel, consumer)
+	err := utils.ConsumeChannel(ctx, nil, machineChannel, consumer)
 	if err != nil {
 		// Here we swallow up rErr if it is non-nil.
 		// I know, I know.
