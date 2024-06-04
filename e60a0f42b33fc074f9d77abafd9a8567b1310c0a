@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffa977e_74a26426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-04T22:09:35Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea to have no timeouts at all. Even if it\u0027s a long one, it\u0027s probably better to have one set instead of none at all. This will probably give you more insight into how your services are interacting. Handling retries may be more straightforward too.\n\nAlso, why are some of these so long? 10 minutes for an RPC seems very long. What kind of RPCs and DB interactions take that long? Seems like a data model issue if the RPC is going to take that long to fully respond. Possible to run as a background task or something instead of blocking?",
+      "revId": "e60a0f42b33fc074f9d77abafd9a8567b1310c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
