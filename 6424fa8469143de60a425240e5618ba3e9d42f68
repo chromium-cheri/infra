@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5340ebcd_490335b2",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T16:06:12Z",
+      "side": 1,
+      "message": "this description is shared between add and update.\nFor add that is required field.\nFor update that is search/identify field, also required but can be provided by json data, so param can be empty in that time.\n\ni would not put it here.",
+      "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a0e4e23_28a283aa",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
         "patchSetId": 1
@@ -32,6 +49,24 @@
           ]
         }
       ],
+      "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd9c23e_a1c1044f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T16:06:12Z",
+      "side": 1,
+      "message": "usually validation of required field reported later as part of `validateArgs` function.\n\nprobably list of required field in the description of the tool can help.",
+      "parentUuid": "2a0e4e23_28a283aa",
       "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
