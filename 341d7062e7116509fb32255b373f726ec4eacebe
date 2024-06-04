@@ -1,0 +1,110 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657220f7_7b448993",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-04T22:44:22Z",
+      "side": 1,
+      "message": "Should we use location from DUT instead of hardcoded location all given we have fallback.",
+      "range": {
+        "startLine": 191,
+        "startChar": 17,
+        "endLine": 191,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "56b51eb6_2aa609e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\tLocation:      location,\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\t\tLocation:      location,\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "\t\tLocation:      location,\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "\t\tLocation:      location,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "341d7062e7116509fb32255b373f726ec4eacebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9851a4ba_305dffea",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-04T22:44:22Z",
+      "side": 1,
+      "message": "usbhub is shared across multiple DUTs(same as number of DUTs on that particular labstation), so probably convenience to calculate it as part of `getLabstationHardwareCost`?",
+      "fixSuggestions": [
+        {
+          "fixId": "40293ea2_e30504c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: add a map that convert UFS location to cost indicator location. Hardcode to all for now.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "341d7062e7116509fb32255b373f726ec4eacebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
