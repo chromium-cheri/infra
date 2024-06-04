@@ -34,6 +34,24 @@
       "parentUuid": "6ffa977e_74a26426",
       "revId": "e60a0f42b33fc074f9d77abafd9a8567b1310c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8065b010_b0b00c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-04T22:36:30Z",
+      "side": 1,
+      "message": "Blocking here doesn\u0027t actually hold anyone else up. These RPCs are basically cron jobs and they would only ever be triggered on a regular schedule or by the command line tool.",
+      "parentUuid": "83f9c0bf_44d944d0",
+      "revId": "e60a0f42b33fc074f9d77abafd9a8567b1310c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
