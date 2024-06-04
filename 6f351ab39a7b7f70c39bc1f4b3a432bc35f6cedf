@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5b6f6f_5ab23dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T19:37:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "6f351ab39a7b7f70c39bc1f4b3a432bc35f6cedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1eaee9_4d836e00",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T19:37:38Z",
+      "side": 1,
+      "message": "probably `setUSBForNextFlexBoot set USB-drive as next boot device for the DUT`",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4229ee4d_b8389cdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "// setUSBForNextFlexBoot sets USB-drive as next boot device for the DUT.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f351ab39a7b7f70c39bc1f4b3a432bc35f6cedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f09b65_0ef86d2f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T19:37:38Z",
+      "side": 1,
+      "message": "also here.",
+      "range": {
+        "startLine": 71,
+        "startChar": 32,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "6f351ab39a7b7f70c39bc1f4b3a432bc35f6cedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a719a696_37eaf451",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T19:37:38Z",
+      "side": 1,
+      "message": "please update annotation.",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "6f351ab39a7b7f70c39bc1f4b3a432bc35f6cedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
