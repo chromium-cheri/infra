@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a60d3fa0_0067750e",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-04T04:05:12Z",
+      "side": 1,
+      "message": "Not sure when is the best timing to delete. \n- Should it be removed in defer? \n- Is there any cases when it should be retained for next build to retry reconciling?",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11dfcc39_3cada6a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 517,
+                "startChar": 0,
+                "endLine": 521,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 549,
+                "startChar": 0,
+                "endLine": 549,
+                "endChar": 0
+              },
+              "replacement": "\terr \u003d os.Remove(fname)\n\tif err !\u003d nil {\n\t\tclog.Warningf(ctx, \"Failed to remove journal: %v\", err)\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b9f0ef1219207d314ccff141fa6ebe246d5f28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3b7b27f_7ddd7343",
         "filename": "go/src/infra/build/siso/hashfs/state.go",
         "patchSetId": 8
