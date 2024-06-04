@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0a611f_d18a888f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T17:47:28Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "7638f209146951909ca3c401cf928c2c8e38e3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8b1cdd_e2270955",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T17:47:28Z",
+      "side": 1,
+      "message": "maybe we need set reverse condition like `has_no_cellular_info`?",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1f90e19_17cb9f40",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"has_no_cellular_info\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"has_no_cellular_info\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7638f209146951909ca3c401cf928c2c8e38e3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
