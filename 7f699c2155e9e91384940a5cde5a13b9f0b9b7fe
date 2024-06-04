@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8641cdee_86b0b6ad",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-04T21:25:40Z",
+      "side": 1,
+      "message": "nit: do we foreseen in the future we\u0027d need non-normalized value? I\u0027d leaning to have leave `GetCostIndicatorValue` untouched and create a wrapper like`GetCostIndicatorNormalizedValue`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04ca52d3_d3868f14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "// GetCostIndicatorValue gets the value of a cost indicator, potentially falling back, and normalizes the value to hourly.\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "// GetCostIndicatorValue does not normalize the value to hourly.\nfunc GetCostIndicatorValue(ctx context.Context, attribute *IndicatorAttribute, usefallbacks bool) (float64, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn v, nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn result, nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\treturn math.NaN(), datastore.ErrNoSuchEntity\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "// GetCostIndicatorValueNormalized gets the value of a cost indicator, potentially falling back, and normalizes the value to hourly.\n//\n// GetCostIndicatorValueNormalized does not normalize the value to hourly.\nfunc GetCostIndicatorValueNormalized(ctx context.Context, attribute *IndicatorAttribute, usefallbacks bool, forgiveMissingEntries bool) (float64, error) {\n\tv, err :\u003d GetCostIndicatorValue(ctx, attribute, usefallbacks)\n\tif err !\u003d nil {\n\t\treturn math.NaN(), err\n\t}\n\tif math.IsNaN(v) \u0026\u0026 forgiveMissingEntries {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\treturn normalizeToHourlyCost(v, attribute.AsEntity().CostIndicator.GetCostCadence())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7f699c2155e9e91384940a5cde5a13b9f0b9b7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
