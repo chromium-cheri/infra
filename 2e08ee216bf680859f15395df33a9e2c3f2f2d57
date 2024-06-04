@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9b1708_29f6c8f2",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-04T18:10:44Z",
+      "side": 1,
+      "message": "I feel we don\u0027t need hour here at all? should this just be:\n```\nday :\u003d float64(24)\nmonth :\u003d 30 * day\nyear :\u003d 365 * day\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae890ca6_2b3a3040",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\tday :\u003d float64(24)\n\tmonth :\u003d 30 * day\n\tyear :\u003d 365 * day\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn rawCost / year, nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn rawCost / month, nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn rawCost / day, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e08ee216bf680859f15395df33a9e2c3f2f2d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242a0e14_2570dc15",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-04T18:10:44Z",
+      "side": 1,
+      "message": "Should we have a default case that return error instead of panic it here?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecd82f37_8d2ba4c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\treturn math.NaN(), fmt.Errorf(\"tag not handled yet: %s\", cadence.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e08ee216bf680859f15395df33a9e2c3f2f2d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
