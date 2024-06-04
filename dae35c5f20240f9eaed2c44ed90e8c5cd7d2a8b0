@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d1f838_b1648d48",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 4665,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T16:17:04Z",
+      "side": 1,
+      "message": "q: is it dependency or condition to apply the action? if the does should not to run if UEFI is not present then it i scondition.",
+      "range": {
+        "startLine": 4663,
+        "startChar": 3,
+        "endLine": 4665,
+        "endChar": 5
+      },
+      "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6905da6_183ee63e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T16:17:04Z",
+      "side": 1,
+      "message": "probably that is `setUSBForNextFlexBoot` as it methods need to be start from verb to explain what they do.\n\nplease update annotation of error when change method name.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe0cc951_c289be2d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "// setUSBForNextFlexBoot boots the DUT from USB on the next boot.\nfunc setUSBForNextFlexBoot(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"cros_flex_usb_nextboot\", setUSBForNextFlexBoot)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84db22cf_e68fa8d8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-04T16:17:04Z",
+      "side": 1,
+      "message": "nits: seems comment need to be on the next line. (before the call)",
+      "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
