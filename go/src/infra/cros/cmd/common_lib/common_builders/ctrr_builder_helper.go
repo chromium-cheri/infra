@@ -331,6 +331,19 @@ func ContainsFwProvisionState(state *api.ProvisionState) bool {
 	return state != nil && state.Firmware != nil
 }
 
+// BuildPostProcessContainerRequest constructs a ContainerRequest for
+// post-process.
+func BuildPostProcessContainerRequest(identifier string, deps []*api.DynamicDep) *api.ContainerRequest {
+	return &api.ContainerRequest{
+		DynamicIdentifier: identifier,
+		Container: &api.Template{
+			Container: &api.Template_PostProcess{},
+		},
+		ContainerImageKey: common.PostProcess,
+		DynamicDeps:       deps,
+	}
+}
+
 // BuildPublishContainerRequest constructs a ContainerRequest for cros-publish
 // using parameters marking the publish type.
 func BuildPublishContainerRequest(identifier string, publishType api.CrosPublishTemplate_PublishType, deps []*api.DynamicDep) *api.ContainerRequest {
@@ -600,10 +613,12 @@ func DefaultDynamicRdbPublishTaskWrapper(gsPath string, isDeploymentDirty bool) 
 				builder.PrimaryDut.GetModelName(),
 				builder.ContainerMetadataKey,
 			),
+			PostProcessMetadata: &testapi_metadata.PublishRdbMetadata_PostProcessMetadata{},
 		})
 		return []*api.CrosTestRunnerDynamicRequest_Task{
 			{
 				OrderedContainerRequests: []*api.ContainerRequest{
+					BuildPostProcessContainerRequest(common.PostProcess, nil),
 					BuildPublishContainerRequest(common.RdbPublish, api.CrosPublishTemplate_PUBLISH_RDB, nil),
 				},
 				Task: &api.CrosTestRunnerDynamicRequest_Task_Publish{
@@ -623,6 +638,14 @@ func DefaultDynamicRdbPublishTaskWrapper(gsPath string, isDeploymentDirty bool) 
 						{
 							Key:   "publishRequest.metadata.testResult",
 							Value: common.NewTaskIdentifier(common.CrosTest).GetRpcResponse("rdbTestResult"),
+						},
+						{
+							Key:   "publishRequest.metadata.postProcessMetadata.serviceAddress",
+							Value: common.PostProcess,
+						},
+						{
+							Key:   "publishRequest.metadata.postProcessMetadata.startUpRequest.dutServer",
+							Value: common.NewPrimaryDeviceIdentifier().GetDevice("dutServer"),
 						},
 					}),
 				},
