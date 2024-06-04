@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4405e58_0deb8533",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 4665,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-04T18:46:45Z",
+      "side": 1,
+      "message": "Changed to a condition.",
+      "parentUuid": "22d1f838_b1648d48",
+      "range": {
+        "startLine": 4663,
+        "startChar": 3,
+        "endLine": 4665,
+        "endChar": 5
+      },
+      "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6905da6_183ee63e",
@@ -75,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7476093_b21fca0e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-04T18:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6905da6_183ee63e",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84db22cf_e68fa8d8",
@@ -88,6 +136,24 @@
       "writtenOn": "2024-06-04T16:17:04Z",
       "side": 1,
       "message": "nits: seems comment need to be on the next line. (before the call)",
+      "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1a36c5_a1fd04a3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-04T18:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84db22cf_e68fa8d8",
       "revId": "dae35c5f20240f9eaed2c44ed90e8c5cd7d2a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
