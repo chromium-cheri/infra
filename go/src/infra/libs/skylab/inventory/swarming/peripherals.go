@@ -172,6 +172,11 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 			appendDim(dims, "label-cellular_modem_state", state[hardwareStatePrefixLength:])
 		}
 	}
+	if connectionState := p.GetCellularConnectionState(); connectionState != inventory.CellularConnectionState_UNSPECIFIED {
+		if state, ok := inventory.CellularConnectionState_name[int32(connectionState)]; ok {
+			appendDim(dims, "label-cellular_connection_state", state)
+		}
+	}
 	if starfishState := p.GetStarfishState(); starfishState != inventory.PeripheralState_UNKNOWN {
 		if state, ok := lab.PeripheralState_name[int32(starfishState)]; ok {
 			appendDim(dims, "label-starfish_state", state)
@@ -334,6 +339,13 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 			p.CellularModemState = &state
 		}
 		delete(d, "label-cellular_modem_state")
+	}
+	if connectionState, ok := getLastStringValue(d, "label-cellular_connection_state"); ok {
+		if sIndex, ok := inventory.CellularConnectionState_value[strings.ToUpper(connectionState)]; ok {
+			state := inventory.CellularConnectionState(sIndex)
+			p.CellularConnectionState = &state
+		}
+		delete(d, "label-cellular_connection_state")
 	}
 	if starfishState, ok := getLastStringValue(d, "label-starfish_state"); ok {
 		if sIndex, ok := lab.PeripheralState_value[strings.ToUpper(starfishState)]; ok {
