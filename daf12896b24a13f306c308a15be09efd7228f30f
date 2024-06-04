@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4aedd9_4d11441f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-06-04T23:55:28Z",
+      "side": 1,
+      "message": "just one nit.",
+      "revId": "daf12896b24a13f306c308a15be09efd7228f30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff2a2ae_56b3fbf3",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/fw_targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-06-04T23:55:28Z",
+      "side": 1,
+      "message": "Just `set-fw-target [options] dut-name` should be fine, otherwise you\u0027d better to keep sync w/ the flags defined below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecf78f25_1f12a2b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/fw_targets.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\tUsageLine: \"set-fw-target [options] dut-name\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daf12896b24a13f306c308a15be09efd7228f30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
