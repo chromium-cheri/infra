@@ -18,6 +18,7 @@ import (
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
+	"infra/cros/recovery/tlw"
 )
 
 const (
@@ -32,6 +33,15 @@ const (
 	getCellularServiceCmd     = "gdbus call --system --dest=org.chromium.flimflam" +
 		" -o / -m org.chromium.flimflam.Manager.FindMatchingService" +
 		" \"{'Type': 'cellular'}\" | cut -d\"'\" -f2"
+)
+
+// Connection state aliases.
+const (
+	ConnectionStateUnspecified = tlw.Cellular_SIM_CONNECTION_STATE_UNSPECIFIED
+	ConnectionStateBroken      = tlw.Cellular_SIM_CONNECTION_STATE_BROKEN
+	ConnectionStateLocked      = tlw.Cellular_SIM_CONNECTION_STATE_LOCKED
+	ConnectionStateNoNetwork   = tlw.Cellular_SIM_CONNECTION_STATE_NO_NETWORK
+	ConnectionStateWorking     = tlw.Cellular_SIM_CONNECTION_STATE_WORKING
 )
 
 // HasModemManagerCLI returns true if mmcli is present on the DUT.
@@ -74,13 +84,13 @@ func ConnectToDefaultService(ctx context.Context, runner components.Runner, time
 	}
 
 	// skip if already in connected state
-	if strings.EqualFold(info.GetState(), string(ModemStateConnected)) {
+	if info.GetState() == ConnectionStateWorking {
 		log.Infof(ctx, "connect to default service: modem is already connected to service")
 		return nil
 	}
 
 	// don't attempt to connect if in "connecting" state
-	if !strings.EqualFold(info.GetState(), string(ModemStateConnecting)) {
+	if !info.isConnecting() {
 		serviceName, err := runner(ctx, 5*time.Second, getCellularServiceCmd)
 		if err != nil {
 			return errors.Annotate(err, "connect to default service: get service name").Err()
@@ -92,7 +102,7 @@ func ConnectToDefaultService(ctx context.Context, runner components.Runner, time
 		}
 	}
 
-	if err := WaitForModemState(ctx, runner, timeout, ModemStateConnected); err != nil {
+	if err := WaitForModemState(ctx, runner, timeout, ConnectionStateWorking); err != nil {
 		return errors.Annotate(err, "connect to default service: modem never entered connected state").Err()
 	}
 	return nil
@@ -112,13 +122,9 @@ func WaitForModemManager(ctx context.Context, runner components.Runner, timeout 
 }
 
 // WaitForModemState polls for the modem to enter a specific state.
-func WaitForModemState(ctx context.Context, runner components.Runner, timeout time.Duration, state ModemState) error {
+func WaitForModemState(ctx context.Context, runner components.Runner, timeout time.Duration, state tlw.Cellular_SIMConnectionState) error {
 	predicate := func(m *ModemInfo) error {
-		if m.GetState() == "" {
-			return errors.Reason("modem state is empty").Err()
-		}
-
-		if !strings.EqualFold(m.GetState(), string(state)) {
+		if m.GetState() != state {
 			return errors.Reason("modem state not equal to %s", state).Err()
 		}
 		return nil
@@ -147,20 +153,16 @@ type ModemInfo struct {
 	} `json:"modem,omitempty"`
 }
 
-// ModemState represents a valid cellular modem state.
-type ModemState string
-
-const (
-	// ModemStateConnected represents a modem connected to a cellular network.
-	ModemStateConnected ModemState = "CONNECTED"
-	// ModemStateConnecting represents a modem in the process of connecting to a cellular network.
-	ModemStateConnecting ModemState = "CONNECTING"
-)
-
 // ActiveSIMSlot returns the currently active modem SIM slot.
 func (m *ModemInfo) ActiveSIMSlot() int32 {
 	if m == nil || m.Modem == nil || m.Modem.Generic == nil {
 		return 0
+	}
+
+	// If the device only has 1 SIM slot, then "primary-sim-slot" will be "--" but
+	// the SIM will not be, so we should return 1 as it's the only SIM slot.
+	if m.Modem.Generic.ActiveSIMSlot == "--" && m.Modem.Generic.SIM != "" {
+		return 1
 	}
 
 	if m.Modem.Generic.ActiveSIMSlot == "" || m.Modem.Generic.ActiveSIMSlot == "--" {
@@ -214,12 +216,42 @@ func (m *ModemInfo) SIMSlotCount() int32 {
 	return int32(len(m.Modem.Generic.SIMSlots))
 }
 
-// GetState returns the modems state as reported by ModemManager.
-func (m *ModemInfo) GetState() string {
+func (m *ModemInfo) isConnecting() bool {
 	if m == nil || m.Modem == nil || m.Modem.Generic == nil {
-		return ""
+		return false
 	}
-	return m.Modem.Generic.State
+	return strings.EqualFold(m.Modem.Generic.State, "CONNECTING")
+}
+
+// GetState returns the modems state as reported by ModemManager.
+//
+// This is reported as the "ConnectionState" in repair.
+func (m *ModemInfo) GetState() tlw.Cellular_SIMConnectionState {
+	if m == nil || m.Modem == nil || m.Modem.Generic == nil {
+		return ConnectionStateUnspecified
+	}
+
+	state := m.Modem.Generic.State
+	switch {
+	case strings.EqualFold(state, "LOCKED"):
+		return ConnectionStateLocked
+	// Non-failed states but not connected.
+	case strings.EqualFold(state, "INITIALIZING"),
+		strings.EqualFold(state, "DISABLED"),
+		strings.EqualFold(state, "DISABLING"),
+		strings.EqualFold(state, "ENABLING"),
+		strings.EqualFold(state, "ENABLED"),
+		strings.EqualFold(state, "SEARCHING"),
+		strings.EqualFold(state, "REGISTERED"),
+		strings.EqualFold(state, "DISCONNECTING"),
+		strings.EqualFold(state, "CONNECTING"):
+		return ConnectionStateNoNetwork
+	case strings.EqualFold(state, "CONNECTED"):
+		return ConnectionStateWorking
+	// Any other state is failed e.g. FAILED.
+	default:
+		return ConnectionStateBroken
+	}
 }
 
 func (m *ModemInfo) GetImei() string {
