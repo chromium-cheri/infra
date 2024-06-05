@@ -51,6 +51,24 @@
       ],
       "revId": "13efcef3f2a53c5787ca66118c355037ef82593d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0850257f_da7f205c",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-05T23:55:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "90336000_0e77f25e",
+      "revId": "13efcef3f2a53c5787ca66118c355037ef82593d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

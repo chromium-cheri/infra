@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906b3c57_32c1671a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-05T23:55:30Z",
+      "side": 1,
+      "message": "@ashishgandhi@google.com This is a first pass at bulk updating and releasing. It is a bit more complicated because I have to pull UFS labels on release every time.",
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d465b8fb_bb94ee26",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-05T23:55:30Z",
+      "side": 1,
+      "message": "I still need to parallelize this as well. Are WaitGroups inside WaitGroups ok?",
+      "fixSuggestions": [
+        {
+          "fixId": "b090e885_903c8c41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "\t\"runtime\"\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\tvar wg sync.WaitGroup\n\twg.Add(runtime.NumCPU())\n\tfor i :\u003d 0; i \u003c runtime.NumCPU(); i++ {\n\t\tgo func(i int) {\n\t\t\tdefer wg.Done()\n\t\t\tfor j :\u003d i; j \u003c len(deviceIDs); j +\u003d runtime.NumCPU() {\n\t\t\t\tid :\u003d deviceIDs[j]\n\t\t\t\td :\u003d model.Device{\n\t\t\t\t\tID:              id,\n\t\t\t\t\tDeviceState:     \"DEVICE_STATE_AVAILABLE\",\n\t\t\t\t\tIsActive:        true,\n\t\t\t\t\tLastUpdatedTime: timeNow,\n\t\t\t\t}\n\t\t\t\tdims, err :\u003d device.GetOSResourceDims(ctx, client, reportFunc, id)\n\t\t\t\tif err !\u003d nil {\n\t\t\t\t\tswitch status.Code(err) {\n\t\t\t\t\tcase codes.NotFound:\n\t\t\t\t\t\td.IsActive \u003d false\n\t\t\t\t\tdefault:\n\t\t\t\t\t\tlogging.Errorf(ctx, \"failed to get dims for %s: %s\", id, err)\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\tif dims !\u003d nil {\n\t\t\t\t\td.SchedulableLabels \u003d controller.SwarmingDimsToLabels(ctx, dims)\n\t\t\t\t}\n\t\t\t\tupdatedDevices[j] \u003d d\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "\t\t}(i)\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\twg.Wait()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
