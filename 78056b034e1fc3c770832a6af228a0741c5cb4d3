@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b99130d_7ad9aac5",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf8f5df_df72952a",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7b60043_41d5c36c",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "can be io.Writer?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e7551d_8a30db68",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b60043_41d5c36c",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87944327_970a2760",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8990d54_76cf9c06",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77b98fe2_581791ac",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4f3350_aa587008",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b98fe2_581791ac",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808826a3_55b8a10f",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d39ec0d_db1d0b03",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f81ce107_ee7d047d",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea995c0e_d40dfbbe",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81ce107_ee7d047d",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6158d6_43c7d72b",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df99fcd_e99a597b",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b0003c3_4432f561",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf53fc65_8985bc41",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b0003c3_4432f561",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d9bacb_057d92b2",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db196a22_e79f8852",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c26eb9c4_3e48f2db",
@@ -167,6 +329,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8980e3bd_3ec9f4c7",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26eb9c4_3e48f2db",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d090cd5_945cf357",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Oh, good catch. Thank you!",
+      "parentUuid": "c8475b67_3e9a0063",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7405a17f_c772927c",
@@ -201,6 +399,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "better to use os.ExpandEnv ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c9153_72c941fb",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7405a17f_c772927c",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b581b4d_65d63d44",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbb4d2b_292472f5",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a4eb03c_a6a77b15",
@@ -235,6 +469,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22102d7_0ebf72db",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4eb03c_a6a77b15",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +508,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1eab26a_05c78307",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8549b31e_cfde9a39",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e31753e_ce4b3bab",
@@ -269,6 +539,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72098b4b_a9cffbc7",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e31753e_ce4b3bab",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -290,6 +578,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "945e4cec_a17605dd",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5cad7e0_7eb926d6",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b42ecec_36afbb54",
@@ -303,6 +609,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943b5118_c313769b",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b42ecec_36afbb54",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -324,6 +648,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6ecd7b_657e5803",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b8b25a_a5e51b6e",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074ba104_86f9104b",
@@ -337,6 +679,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "there is no .git in cog workspace?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e9a9d8_2d1e22fb",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Yeah.. I will add a TODO to add support for non-git workspaces asap, so that we can also benchmark in cog.",
+      "parentUuid": "074ba104_86f9104b",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -358,6 +718,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c9416a_5cb972dc",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e883d679_c9e407f2",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9529a8b0_41f055d9",
@@ -371,6 +749,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err?\n\nuse %q instead of \u0027%s\u0027\n\nerror strings should not be capitalized",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfbcd6d_a4ead1cf",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9529a8b0_41f055d9",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -392,6 +788,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b78bc2_945428c5",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Thinking more about this, I found a better way of just using `cmd.StdoutPipe()` to accumulate \u0026 filter commits from git log\u0027s output, until we found as many as we need.\n\nI realized that its also faster to not use `--reverse` and instead do the reversing ourselves, because then Git can start streaming lines to stdout as it goes through the revision history, instead of having to buffer them all into memory first.",
+      "parentUuid": "5408b557_00473af1",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2868f8ac_77e026ce",
@@ -405,6 +819,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78211f4_6c6593ed",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2868f8ac_77e026ce",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -426,6 +858,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7951361_cd172fce",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1498877a_701a84e1",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67acd50b_ad317f07",
@@ -439,6 +889,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b450c8ea_6359c910",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67acd50b_ad317f07",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -460,6 +928,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05febc42_73c1929f",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f749f1_e40d3eff",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9fc41f8_4837e9dd",
@@ -477,6 +963,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bc6a7f_1f8f238c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9fc41f8_4837e9dd",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff44bb1_d361d10c",
@@ -490,6 +994,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err ?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7f7de5_4f7dc33f",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff44bb1_d361d10c",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -518,6 +1040,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e766b842_e0d64f3d",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d010d18a_2b7fbef0",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f8dcb24_4ef1d2bd",
@@ -531,6 +1077,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "var sisoExperiments, sisoLimits []string",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdabac2d_c6b1236c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8dcb24_4ef1d2bd",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -554,6 +1118,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48f5271a_b4f7d14d",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Yeah, I noticed that while benchmarking on my Mac: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/limits.go;l\u003d190-196;drc\u003de4e59957b561911e97a57b32f8f39d6ccb57c16a\n\nIf numCPU is \u003c 48, then the limit for fastlocal is always 0. But basically no Mac has that amount of cores or threads. The highest count for Apple Silicon is \"M2 Ultra\" with 24 cores (it has no hyper-threading).\n\nI think only the two most expensive Intel Mac Pro (2019) with 24-core or 28-core Cascade Lake CPU would have enough numCPU thanks to hyper-threading to enable fastlocal with a limit of 1.",
+      "parentUuid": "c64cb0e4_1caa3921",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795a72e8_403d0a68",
         "filename": "go/src/infra/build/bench/main.go",
         "patchSetId": 1
@@ -565,6 +1147,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635a7464_2c25b79e",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795a72e8_403d0a68",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -586,6 +1186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c9a779_ca3ed0e4",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3d84f3d_2636985e",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c68a8f6_cab683b7",
@@ -599,6 +1217,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f243c6_418dbac6",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c68a8f6_cab683b7",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -620,6 +1256,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefd1529_87e9b027",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "I can no longer reproduce this and I saw that there were many fixes to fsmonitor between the last Git version were it was reported, and the current release.\n\nI\u0027ll remove it here for now and will follow-up with Josip whether we can remove that limitation in gclient.py now. :)",
+      "parentUuid": "5f55bb61_f201db3c",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d0f7ca_fa3237fa",
@@ -633,6 +1287,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err ?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ad1383_d7ac7eb2",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d0f7ca_fa3237fa",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -654,6 +1326,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e44caf7_a0804b95",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf134ee7_b5e720a1",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5b18aa6_6be9f62a",
@@ -667,6 +1357,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab7c085_333f7e59",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b18aa6_6be9f62a",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -688,6 +1396,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9056797b_74548f10",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "276fe864_088d5404",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4f93d8_a37cdf26",
@@ -701,6 +1427,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ece30b_180d6797",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4f93d8_a37cdf26",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -722,6 +1466,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b40b2a_9e9799c9",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8f5e22_4ffe891c",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5de2667_f1afe9a7",
@@ -735,6 +1497,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "time.Since(start)\n?\n\nmight be better to use seconds, or milliseconds, rather than duration string?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5fcd1e_ba94e4d2",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5de2667_f1afe9a7",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -756,6 +1536,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f23343_5cef618b",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ab8033_809f492c",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37e9649_4f2766df",
@@ -769,6 +1567,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "need \" for the env value?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8593085f_89dfc5e8",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Ah, true. That was only required when setting it from the shell... I removed it.",
+      "parentUuid": "e37e9649_4f2766df",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -790,6 +1606,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "534bae55_22ba8acc",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5dfbbdb_707c3b23",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9061605b_65eff200",
@@ -803,6 +1637,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c39d6f4_926f371b",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9061605b_65eff200",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -824,6 +1676,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "405f58da_9fbcadc8",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c301e9_dc042615",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26e7485d_fd791c56",
@@ -837,6 +1707,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "wrong condition for ErrNotExist?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cae65e_85c9d725",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e7485d_fd791c56",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -858,6 +1746,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d882e7e_8f05a3c0",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f9a146_d615dc6c",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "139cee22_6d57a17a",
@@ -871,6 +1777,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "error strings should not be capitalized",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc7c53d_c241f312",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "139cee22_6d57a17a",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -892,6 +1816,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caf7f80_99046ee2",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf529271_e1ad81c0",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7be26a3_f51a527d",
@@ -905,6 +1847,24 @@
       "writtenOn": "2024-06-05T01:37:00Z",
       "side": 1,
       "message": "MiB ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04c27e9_b61d0166",
+        "filename": "go/src/infra/build/bench/sysinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-05T14:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7be26a3_f51a527d",
       "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
