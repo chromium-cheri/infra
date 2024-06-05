@@ -19,13 +19,31 @@ message SIMInfo {
   repeated SIMProfileInfo profile_info = 5;
 }
 
-// Next Tag: 6
+// Possible states of the cellular connection as reported by the modem for a single SIM provile.
+enum SIMConnectionState {
+  // Connection state not defined.
+  UNSPECIFIED = 0;
+  // Unknown connection state.
+  UNSUPPORTED = 1;
+  // The device is unusable.
+  FAILED = 2;
+  // The device needs to be unlocked.
+  LOCKED = 3;
+  // No data connection available and not in a failed state.
+  NO_NETWORK = 4;
+  // The device is registered with a network provider, and data connections and messaging may be available for use.
+  NETWORK_WORKING = 5;
+}
+
+// Next Tag: 7
 message SIMProfileInfo {
   string iccid = 1;
   string sim_pin = 2;
   string sim_puk = 3;
   NetworkProvider carrier_name = 4;
   string own_number = 5;
+  // The SIM connection states as reported by the cellular modem.
+  SIMConnectionState connection_state = 6;
 }
 
 // Next Tag: 18
