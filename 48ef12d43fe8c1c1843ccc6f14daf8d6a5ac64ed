@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0b0de3_55aa3a8b",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/costserver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-05T20:29:05Z",
+      "side": 1,
+      "message": "I think you need to call this in `main.go`.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "48ef12d43fe8c1c1843ccc6f14daf8d6a5ac64ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
