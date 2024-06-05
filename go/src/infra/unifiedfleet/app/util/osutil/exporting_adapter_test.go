@@ -216,32 +216,36 @@ var lse = ufspb.MachineLSE{
 									TestEsim: true,
 									ProfileInfo: []*chromeosLab.SIMProfileInfo{
 										{
-											Iccid:       "iccid1",
-											SimPin:      "pin1",
-											SimPuk:      "puk1",
-											CarrierName: chromeosLab.NetworkProvider_NETWORK_ATT,
-											OwnNumber:   "123456789",
+											Iccid:           "iccid1",
+											SimPin:          "pin1",
+											SimPuk:          "puk1",
+											CarrierName:     chromeosLab.NetworkProvider_NETWORK_ATT,
+											OwnNumber:       "123456789",
+											ConnectionState: chromeosLab.SIMProfileInfo_UNSPECIFIED,
 										},
 										{
-											Iccid:       "iccid2",
-											SimPin:      "pin2",
-											SimPuk:      "puk2",
-											CarrierName: chromeosLab.NetworkProvider_NETWORK_TEST,
-											OwnNumber:   "234567890",
+											Iccid:           "iccid2",
+											SimPin:          "pin2",
+											SimPuk:          "puk2",
+											CarrierName:     chromeosLab.NetworkProvider_NETWORK_TEST,
+											OwnNumber:       "234567890",
+											ConnectionState: chromeosLab.SIMProfileInfo_BROKEN,
 										},
 										{
-											Iccid:       "iccid3",
-											SimPin:      "pin3",
-											SimPuk:      "puk3",
-											CarrierName: chromeosLab.NetworkProvider_NETWORK_SPRINT,
-											OwnNumber:   "345678912",
+											Iccid:           "iccid3",
+											SimPin:          "pin3",
+											SimPuk:          "puk3",
+											CarrierName:     chromeosLab.NetworkProvider_NETWORK_SPRINT,
+											OwnNumber:       "345678912",
+											ConnectionState: chromeosLab.SIMProfileInfo_NO_NETWORK,
 										},
 										{
-											Iccid:       "iccid4",
-											SimPin:      "pin4",
-											SimPuk:      "puk4",
-											CarrierName: chromeosLab.NetworkProvider_NETWORK_FI,
-											OwnNumber:   "456789123",
+											Iccid:           "iccid4",
+											SimPin:          "pin4",
+											SimPuk:          "puk4",
+											CarrierName:     chromeosLab.NetworkProvider_NETWORK_FI,
+											OwnNumber:       "456789123",
+											ConnectionState: chromeosLab.SIMProfileInfo_UNSPECIFIED,
 										},
 									},
 								},
@@ -250,11 +254,12 @@ var lse = ufspb.MachineLSE{
 									SlotId: 2,
 									ProfileInfo: []*chromeosLab.SIMProfileInfo{
 										{
-											Iccid:       "iccid1",
-											SimPin:      "pin1",
-											SimPuk:      "puk1",
-											CarrierName: chromeosLab.NetworkProvider_NETWORK_ATT,
-											OwnNumber:   "123456789",
+											Iccid:           "iccid1",
+											SimPin:          "pin1",
+											SimPuk:          "puk1",
+											CarrierName:     chromeosLab.NetworkProvider_NETWORK_ATT,
+											OwnNumber:       "123456789",
+											ConnectionState: chromeosLab.SIMProfileInfo_WORKING,
 										},
 									},
 								},
@@ -643,6 +648,8 @@ common {
 			wifi_state: HARDWARE_ACCEPTABLE,
 			bluetooth_state: HARDWARE_NORMAL,
 			cellular_modem_state: HARDWARE_NORMAL
+			working_sims: 1
+			peripheral_sim_state: BROKEN
 			starfish_state: BROKEN
 			wificell: true
 			router_802_11ax: true
