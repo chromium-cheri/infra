@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "868734d5_1f818c8b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T22:14:26Z",
+      "side": 1,
+      "message": "Changed to `UNKNOWN`. Missing SIM cards will show as `BROKEN`.\n\n`UNKNOWN` is only for situations where the SIM card exists but we don\u0027t know what the state is. E.g. if the modem returns an empty string as the state.",
+      "parentUuid": "2bad831e_04df7df2",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fb36435_71f39da3",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
         "patchSetId": 6
