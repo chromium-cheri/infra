@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177988b3_0d355bc7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T18:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db973ad9_19b5e16a",
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1d797f4_deb5e201",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0b06365_0896b94d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T18:06:09Z",
+      "side": 1,
+      "message": "Unsupported just means that the the state reported by the modem isn\u0027t a known state. We should record it separately so we know if we have an unknown state.",
+      "parentUuid": "f1d797f4_deb5e201",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fb36435_71f39da3",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
         "patchSetId": 6
@@ -71,6 +113,30 @@
       "writtenOn": "2024-06-05T17:34:44Z",
       "side": 1,
       "message": "do you mean device is `broken`? can we call the value also as broken?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f44ffb8_e0a1ecd0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T18:06:09Z",
+      "side": 1,
+      "message": "`failed` is the terminology used by the modem, but `broken` works also.",
+      "parentUuid": "0fb36435_71f39da3",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -118,6 +184,30 @@
           ]
         }
       ],
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "000f7b6a_968a8990",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T18:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c8c6ec_0a74b1b1",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 17
+      },
       "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
