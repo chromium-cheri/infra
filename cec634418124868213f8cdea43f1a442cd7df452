@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8acf8a11_a2968284",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T16:43:46Z",
+      "side": 1,
+      "message": "OK PTAL and lmk what you think. Added the individual connection states to the `SIMProfileInfo` in UFS but added it into swarming as the combined state as:\n```\nperipheral_sim_state\nworking_sims\n```\n\nWe can expose the individual SIM states later if we need to.",
+      "parentUuid": "42de20a0_e40e7ce2",
+      "revId": "cec634418124868213f8cdea43f1a442cd7df452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d9d572c_69335b6e",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
         "patchSetId": 4
