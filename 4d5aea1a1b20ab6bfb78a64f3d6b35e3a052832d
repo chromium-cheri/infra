@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f7a43c_95a2baba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-05T23:42:26Z",
+      "side": 1,
+      "message": "neat!",
+      "revId": "4d5aea1a1b20ab6bfb78a64f3d6b35e3a052832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810a88b0_677a71f7",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-05T23:42:26Z",
+      "side": 1,
+      "message": "I do wonder if it\u0027s possible that the very latest change is merged but for some reason, an old CL is in a bad state but still keep open. I think this CL should not be considered as pending CL but instead being abandoned.",
+      "revId": "4d5aea1a1b20ab6bfb78a64f3d6b35e3a052832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
