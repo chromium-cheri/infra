@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c77736_fed06a29",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-05T01:56:15Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to call UFS once more to get hostname, `hostname :\u003d ufsUtil.RemovePrefix(machineLSE.(*ufspb.MachineLSE).GetName())` should get what you want.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81cb4792_8c13265f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\thostname :\u003d machineLSE.(*ufspb.MachineLSE).GetHostname()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/bigquery.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Debugf(ctx, \"machine %q has empty hostname, skipping. Full record %v\", machineLSE.GetName(), machineLSE)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa147c1a09ff64a85b6be123dcc70496b20042af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
