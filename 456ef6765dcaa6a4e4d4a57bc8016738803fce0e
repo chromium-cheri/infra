@@ -1,0 +1,338 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf589d6_c83e1f34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "i think that is extra as you have it below.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5ed0cd_35375888",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "that path is not always the same. i would not recommend it.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c921447_26209330",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "please add usage of them as not clear from the names.\n\nfor example: `boardRegex` seems like extract board from the path for firmware image path?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215bf1e9_2ea50dc5",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "i think it need apply type inventoryServerEnv for each line to make sure they build like a type\n\nif you need keep them as string then probably update name to express that it is types of servers.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "75028a48_069471fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tlocal   inventoryServerEnv \u003d \"local\"\n\tstaging inventoryServerEnv \u003d \"staging\"\n\tprod    inventoryServerEnv \u003d \"prod\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87ed20a_f9528fe5",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "i would use strings with switch for each value or map for value conversation.\n\nanother option i would remove this type and just add validation to the values for simplicity on line 129.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70625c4b_d29e9fd8",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "do we need pools if we target hosts?",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0452b91b_7df2daea",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "probably set default value on line 69 and here keep error that type is not expected.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd450f9d_9283e427",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "nits: i would read data from UFS to get board/model and other data if required.",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115c7396_f92dceee",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "if we print each step then probably good print host name before start process.",
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ae58cb_f0a5819b",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "nits: i do not think you need it after local debug",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1213c016_78401df0",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "seems you do not need it till line 189.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4482fec_4b0a7a7d",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "this data can be empty. do we plan to force only record with fw-path?",
+      "range": {
+        "startLine": 179,
+        "startChar": 42,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c139f8a_5181437e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "i would read it from UFS for stability.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 30
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbe3864_9de5f565",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T01:16:20Z",
+      "side": 1,
+      "message": "note: this path can provide part or full path",
+      "range": {
+        "startLine": 209,
+        "startChar": 15,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
