@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b870021_974c2c3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T15:47:54Z",
+      "side": 1,
+      "message": "Optional nit: Would it be possible to add a bug with more context on why we want to make this change?",
+      "revId": "75989ca34ddc2c6498d615fa32ef54b4ead46c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522187db_b789370e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T15:47:54Z",
+      "side": 1,
+      "message": "I think this CL seems like a pretty low risk monitoring change, so I\u0027m happy to LGTM it with one minor nit - but please LMK if there\u0027s anything else I should be considering when reviewing this.",
+      "revId": "75989ca34ddc2c6498d615fa32ef54b4ead46c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
