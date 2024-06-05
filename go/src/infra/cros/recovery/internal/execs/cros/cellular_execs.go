@@ -111,14 +111,14 @@ func setCellularModemStateExec(ctx context.Context, info *execs.ExecInfo) error 
 	}
 	s, ok := tlw.HardwareState_value[state]
 	if !ok {
-		return errors.Reason("set cellular modem state state: state %q is invalid", state).Err()
+		return errors.Reason("set cellular modem state: state %q is invalid", state).Err()
 	}
 
 	c.ModemState = tlw.HardwareState(s)
 	return nil
 }
 
-// modemStateNotInExec verifies that the modem state exported by ModemManager is not in the provided list.
+// modemStateNotInExec verifies that the modem connection state exported by ModemManager is not in the provided list.
 func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 	c := info.GetChromeos().GetCellular()
 	if c == nil {
@@ -132,14 +132,14 @@ func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 		return errors.Reason("modem state not in: no modem exported by ModemManager").Err()
 	}
 
-	if modemInfo.GetState() == "" {
+	if modemInfo.GetState() == cellular.ConnectionStateUnspecified {
 		return errors.Reason("modem state not in: modem state is empty").Err()
 	}
 
-	modemState := modemInfo.GetState()
+	modemState := modemInfo.GetState().String()
 	states := argsMap.AsStringSlice(ctx, "states", []string{})
 	for _, state := range states {
-		if strings.EqualFold(state, modemState) {
+		if strings.EqualFold("CONNECTION_STATE_"+state, modemState) {
 			return errors.Reason("modem state not in: modem state %q is in the provided list", modemState).Err()
 		}
 	}
@@ -147,45 +147,44 @@ func modemStateNotInExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
-// reportCellularObservations reports relevant observations for monitoring cellular DUT states during an action.
-func reportCellularObservations(ctx context.Context, info *execs.ExecInfo, timeout time.Duration) {
+// reportCellularConnectionInfo reports relevant connection info after an action.
+func reportCellularConnectionInfo(ctx context.Context, info *execs.ExecInfo, timeout time.Duration, pi *tlw.Cellular_SIMProfileInfo) error {
 	runner := info.DefaultRunner()
-	modemInfo, err := cellular.WaitForModemInfo(ctx, runner, timeout)
+	modemInfo, err := cellular.WaitForModemInfo(ctx, info.DefaultRunner(), timeout)
 	if err != nil {
-		// Execs that call this function should have a dependency on the modem being
-		// in a good state, if some how the modem crashed in the middle of an exec
-		// we should just report it and quit rather than erroring out.
-		info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "MISSING"))
-		log.Errorf(ctx, err.Error())
-		return
+		info.AddObservation(metrics.NewStringObservation("cellularModemHWState_"+pi.GetIccid(), "MISSING"))
+		return err
 	}
 
-	connectionState := "UNKNOWN"
-	if modemInfo.GetState() != "" {
-		connectionState = strings.ToUpper(modemInfo.GetState())
-	}
-	info.AddObservation(metrics.NewStringObservation("cellularModemHWState", "AVAILABLE"))
-	info.AddObservation(metrics.NewStringObservation("cellularConnectionState", connectionState))
+	pi.ConnectionState = modemInfo.GetState()
+	info.AddObservation(metrics.NewStringObservation("cellularModemHWState_"+pi.GetIccid(), "AVAILABLE"))
+	info.AddObservation(metrics.NewStringObservation("cellularConnectionState_"+pi.GetIccid(), pi.GetConnectionState().String()))
 
 	// Signal strength may not always be available by the modem so only report if there's no error.
 	if signalStrength, err := cellular.GetSignalStrength(ctx, runner, timeout); err == nil {
 		for _, strength := range signalStrength {
 			prefix := fmt.Sprintf("cellular%vSignal", strength.Technology)
 			if strength.RSRP != nil {
-				info.AddObservation(metrics.NewFloat64Observation(prefix+"RSRP", *strength.RSRP))
+				info.AddObservation(metrics.NewFloat64Observation(prefix+"RSRP+_"+pi.GetIccid(), *strength.RSRP))
 			}
 			if strength.RSSI != nil {
-				info.AddObservation(metrics.NewFloat64Observation(prefix+"RSSI", *strength.RSSI))
+				info.AddObservation(metrics.NewFloat64Observation(prefix+"RSSI_"+pi.GetIccid(), *strength.RSSI))
 			}
 			if strength.SNR != nil {
-				info.AddObservation(metrics.NewFloat64Observation(prefix+"SNR", *strength.SNR))
+				info.AddObservation(metrics.NewFloat64Observation(prefix+"SNR_"+pi.GetIccid(), *strength.SNR))
 			}
 		}
 	}
+	return nil
 }
 
 // auditCellularConnectionExec verifies that the device is able to connect to the provided cellular network.
 func auditCellularConnectionExec(ctx context.Context, info *execs.ExecInfo) error {
+	c := info.GetChromeos().GetCellular()
+	if c == nil {
+		return errors.Reason("imei empty: cellular data is not present in dut info").Err()
+	}
+
 	runner := info.DefaultRunner()
 	argsMap := info.GetActionArgs(ctx)
 	waitTimeout := argsMap.AsDuration(ctx, "wait_connected_timeout", 120, time.Second)
@@ -195,13 +194,34 @@ func auditCellularConnectionExec(ctx context.Context, info *execs.ExecInfo) erro
 		return errors.Reason("audit cellular connection: exec timeout must be >= wait_connected_timeout + 60s").Err()
 	}
 
-	// Report cellular state observations after connection attempt, don't perform this as a dedicated
-	// action since we want the observations to be linked to the audit connection action.
-	defer reportCellularObservations(ctx, info, 15*time.Second)
+	for _, si := range c.GetSimInfos() {
+		if len(si.GetProfileInfos()) != 1 {
+			// Only support SIMs with 1 profile for now since we don't support profile installation.
+			log.Debugf(ctx, "Skipping slot: %d, more than 1 profile detected", si.GetSlotId())
+			continue
+		}
 
-	if err := cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err != nil {
-		return errors.Annotate(err, "audit cellular connection").Err()
+		pi := si.GetProfileInfos()[0]
+		if pi.GetIccid() == "" {
+			// Don't try to connect to any profiles with empty ICCIDs since they may be
+			// stale data.
+			log.Debugf(ctx, "Skipping profile: empty ICCID")
+			continue
+		}
+
+		if err := cellular.SwitchSIMSlot(ctx, runner, si.GetSlotId()); err != nil {
+			return errors.Annotate(err, "audit cellular connection").Err()
+		}
+
+		if err := cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err != nil {
+			log.Debugf(ctx, "Failed to connect to SIM profile", pi.GetIccid())
+		}
+
+		if err := reportCellularConnectionInfo(ctx, info, 15*time.Second, pi); err != nil {
+			return errors.Annotate(err, "audit cellular connection").Err()
+		}
 	}
+
 	return nil
 }
 
