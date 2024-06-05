@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e2d49f_8c9d61e8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-06-05T13:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "428967bf_8c96c37a",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 14
+      },
+      "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126c93eb_2d2298b2",
@@ -55,6 +79,30 @@
       "side": 1,
       "message": "\u003e ST1003: func satlabTlsDockerArgs should be satlabTLSDockerArgs\n\nPlease fix.",
       "parentUuid": "9cd7d418_ce7b37c4",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 0
+      },
+      "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddefd79d_f2586e2a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-06-05T13:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126c93eb_2d2298b2",
       "range": {
         "startLine": 341,
         "startChar": 0,
@@ -89,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3cf53e_30e805b3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-06-05T13:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e9b3a0_4849d11d",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d22a83_06c65069",
@@ -102,6 +174,24 @@
       "writtenOn": "2024-05-22T16:58:41Z",
       "side": 1,
       "message": "just wonder about testing of that as previous we had issues and added custom transportation for that. do we no longer need it? i am happy if yes.",
+      "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8a091c_19da5543",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-06-05T13:53:34Z",
+      "side": 1,
+      "message": "TCP socket is still in use. With this change it is just more secure with TLS dockerd.",
+      "parentUuid": "d3d22a83_06c65069",
       "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,30 @@
       "side": 1,
       "message": "\u003e ST1003: var dockerTcpPath should be dockerTCPPath\n\nPlease fix.",
       "parentUuid": "c18d570e_8b473e03",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "b3287fdf7881bb6d874ea16648dfe2b368248783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153d6e75_b39840af",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-06-05T13:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9711a26f_d1a0918e",
       "range": {
         "startLine": 96,
         "startChar": 0,
