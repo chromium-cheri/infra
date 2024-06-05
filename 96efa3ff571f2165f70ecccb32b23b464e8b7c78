@@ -22,6 +22,30 @@
       },
       "revId": "96efa3ff571f2165f70ecccb32b23b464e8b7c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5029f6e5_7b1dfcc0",
+        "filename": "3pp/openssl/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-05T01:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6ad46d_cf7b7911",
+      "range": {
+        "startLine": 91,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 63
+      },
+      "revId": "96efa3ff571f2165f70ecccb32b23b464e8b7c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
