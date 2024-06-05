@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "874ac2c8_a62d53fe",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T20:36:32Z",
+      "side": 1,
+      "message": "These are to be used to match against user input to the environment flag, so if I change their type here I will have to cast user input into the same type.",
+      "parentUuid": "215bf1e9_2ea50dc5",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87ed20a_f9528fe5",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
         "patchSetId": 2
@@ -124,6 +148,30 @@
       "writtenOn": "2024-06-05T01:16:20Z",
       "side": 1,
       "message": "i would use strings with switch for each value or map for value conversation.\n\nanother option i would remove this type and just add validation to the values for simplicity on line 129.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4387d95d_945495b4",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T20:36:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your ask here; these are string constants and I am switching against them. I do need the special type so I can assign type methods to satisfy the Flag interface and use the type to store the result of a command line flag.",
+      "parentUuid": "d87ed20a_f9528fe5",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -157,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dedb945_5cd56b27",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T20:36:32Z",
+      "side": 1,
+      "message": "The buildbucket library does require a pool be assigned, even if a host is also given.",
+      "parentUuid": "70625c4b_d29e9fd8",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0452b91b_7df2daea",
@@ -170,6 +242,30 @@
       "writtenOn": "2024-06-05T01:16:20Z",
       "side": 1,
       "message": "probably set default value on line 69 and here keep error that type is not expected.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d44aed_b7c76cfb",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T20:36:32Z",
+      "side": 1,
+      "message": "The goal here is to allow for the flag to be unset and default to the prod environment; any value errors are caught by the flag validation in the Set method.",
+      "parentUuid": "0452b91b_7df2daea",
       "range": {
         "startLine": 121,
         "startChar": 2,
@@ -291,6 +387,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8956d35_ea9aaddd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T20:36:32Z",
+      "side": 1,
+      "message": "In what cases is the FAFT firmware version not set?",
+      "parentUuid": "c4482fec_4b0a7a7d",
+      "range": {
+        "startLine": 179,
+        "startChar": 42,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c139f8a_5181437e",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
         "patchSetId": 2
@@ -325,6 +445,30 @@
       "writtenOn": "2024-06-05T01:16:20Z",
       "side": 1,
       "message": "note: this path can provide part or full path",
+      "range": {
+        "startLine": 209,
+        "startChar": 15,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e3b72b_0ecd9267",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T20:36:32Z",
+      "side": 1,
+      "message": "What does a partial path look like compared to a full path? Gregory mentioned updating the tests to accept something like a partial path.",
+      "parentUuid": "ebbe3864_9de5f565",
       "range": {
         "startLine": 209,
         "startChar": 15,
