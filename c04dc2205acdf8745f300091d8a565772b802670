@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9aa9b0_b9a11096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T03:02:11Z",
+      "side": 1,
+      "message": "Looking at the usage for this function, it looks like `ConsumeChannel()` is used to call GetCostResultRequest, which IIUC eventually calls UFS:  https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/fleetcost/internal/costserver/bigquery.go#63 \n\nBased on my understanding of this change, it sounds like we previously capped the number of parallel workers to 8 but after this change there could be up to 10,000 calls happening at once - that seems like a pretty big increase - \n\nHave we done nay load testing to verify that the increased load on the respective APIs is safe? ie: Can the `GetCostResult` API endpoint handle having 10k calls sent by this code at once?",
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0af8a6_476f76bf",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T03:02:11Z",
+      "side": 1,
+      "message": "Optional consideration: With the limit of errors being 100 and the number of consumers now being 10k, is there a concern that that there might be way more errors than that limit after the change?  (ie: should the limit of errors be increased as well?)",
+      "range": {
+        "startLine": 199,
+        "startChar": 53,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c4324fc_9bc99c55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "// then it hands back all the errors it encountered, up to a limit of 1000.\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "\t\tif len(cErr) \u003e\u003d 1000 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fc0627_61d7f595",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T03:02:11Z",
+      "side": 1,
+      "message": "Optional suggestion: It seems like `ConsumeChannel` is a pretty generic function as written (though I\u0027m only able to find one caller for it at the moment: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/fleetcost/internal/costserver/bigquery.go;l\u003d67)\n\nIs it a safe assumption that the all users of ConsumeChannel might want this new default of 10k consumers or is this number of workers more specific to only the existing use case? \n\nI\u0027m wondering if it could make sense to make the number of consumers a customizable parameter to account for ways the usage for this function might evolve over time.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 113
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "975d1bd5_bd3d3a1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "//\n// TODO(gregorynisbet): Consider moving this function to a more generic location.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
