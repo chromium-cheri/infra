@@ -22,6 +22,30 @@
       },
       "revId": "48ef12d43fe8c1c1843ccc6f14daf8d6a5ac64ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8735039_67cac63f",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/costserver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-05T20:55:10Z",
+      "side": 1,
+      "message": "Justin my friend you are 100% correct.",
+      "parentUuid": "1e0b0de3_55aa3a8b",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "48ef12d43fe8c1c1843ccc6f14daf8d6a5ac64ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
