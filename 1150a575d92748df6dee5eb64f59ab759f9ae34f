@@ -70,6 +70,30 @@
       },
       "revId": "1150a575d92748df6dee5eb64f59ab759f9ae34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331a53cf_edfe7e1d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-05T21:28:47Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/5598451",
+      "parentUuid": "8fe161fa_fce71530",
+      "range": {
+        "startLine": 4776,
+        "startChar": 2,
+        "endLine": 4795,
+        "endChar": 4
+      },
+      "revId": "1150a575d92748df6dee5eb64f59ab759f9ae34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
