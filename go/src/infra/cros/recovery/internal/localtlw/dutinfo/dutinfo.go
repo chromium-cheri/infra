@@ -474,11 +474,12 @@ func createDUTCellular(ds *ufslab.DutState, p *ufslab.Peripherals, m *ufslab.Mod
 		}
 		for j, pi := range si.GetProfileInfo() {
 			simInfo.ProfileInfos[j] = &tlw.Cellular_SIMProfileInfo{
-				Iccid:       pi.GetIccid(),
-				OwnNumber:   pi.GetOwnNumber(),
-				SimPin:      pi.GetSimPin(),
-				SimPuk:      pi.GetSimPuk(),
-				CarrierName: convertSIMProviders(pi.GetCarrierName()),
+				Iccid:           pi.GetIccid(),
+				OwnNumber:       pi.GetOwnNumber(),
+				SimPin:          pi.GetSimPin(),
+				SimPuk:          pi.GetSimPuk(),
+				CarrierName:     convertSIMProviders(pi.GetCarrierName()),
+				ConnectionState: convertSIMConnectionState(pi.GetConnectionState()),
 			}
 		}
 		cellular.SimInfos[i] = simInfo
@@ -580,11 +581,12 @@ func getUFSLabDataFromSpecs(dut *tlw.Dut) *ufsAPI.ChromeOsRecoveryData_LabData {
 				for _, pi := range si.GetProfileInfos() {
 					simInfo.ProfileInfo = append(simInfo.ProfileInfo,
 						&ufslab.SIMProfileInfo{
-							Iccid:       pi.GetIccid(),
-							OwnNumber:   pi.GetOwnNumber(),
-							SimPin:      pi.GetSimPin(),
-							SimPuk:      pi.GetSimPuk(),
-							CarrierName: convertSIMProviderToUFS(pi.GetCarrierName()),
+							Iccid:           pi.GetIccid(),
+							OwnNumber:       pi.GetOwnNumber(),
+							SimPin:          pi.GetSimPin(),
+							SimPuk:          pi.GetSimPuk(),
+							CarrierName:     convertSIMProviderToUFS(pi.GetCarrierName()),
+							ConnectionState: convertSIMConnectionStateToUFS(pi.GetConnectionState()),
 						})
 				}
 				labData.SimInfos = append(labData.SimInfos, simInfo)

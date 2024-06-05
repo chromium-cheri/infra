@@ -480,7 +480,7 @@ func convertSIMProviderToUFS(s tlw.Cellular_NetworkProvider) ufslab.NetworkProvi
 	return ufslab.NetworkProvider_NETWORK_OTHER
 }
 
-// starfishSTates maps the ufs peripheral states to tlw starfish states.
+// starfishStates maps the ufs peripheral states to tlw starfish states.
 var starfishStates = map[ufslab.PeripheralState]tlw.Cellular_StarfishState{
 	ufslab.PeripheralState_WORKING: tlw.Cellular_STARFISH_STATE_WORKING,
 	ufslab.PeripheralState_BROKEN:  tlw.Cellular_STARFISH_STATE_BROKEN,
@@ -502,6 +502,34 @@ func convertStarfishStateToUFS(s tlw.Cellular_StarfishState) ufslab.PeripheralSt
 		}
 	}
 	return ufslab.PeripheralState_UNKNOWN
+}
+
+// simonnectionStates maps the ufs connection states to tlw connection states.
+var simConnectionStates = map[ufslab.SIMConnectionState]tlw.Cellular_SIMConnectionState{
+	ufslab.SIMConnectionState_UNSUPPORTED:     tlw.Cellular_SIM_CONNECTION_STATE_UNSUPPORTED,
+	ufslab.SIMConnectionState_FAILED:          tlw.Cellular_SIM_CONNECTION_STATE_FAILED,
+	ufslab.SIMConnectionState_LOCKED:          tlw.Cellular_SIM_CONNECTION_STATE_LOCKED,
+	ufslab.SIMConnectionState_NO_NETWORK:      tlw.Cellular_SIM_CONNECTION_STATE_NO_NETWORK,
+	ufslab.SIMConnectionState_NETWORK_WORKING: tlw.Cellular_SIM_CONNECTION_STATE_NETWORK_WORKING,
+}
+
+// convertSIMConnectionState converts UFS connection states to TLW connection states.
+func convertSIMConnectionState(s ufslab.SIMConnectionState) tlw.Cellular_SIMConnectionState {
+	if ns, ok := simConnectionStates[s]; ok {
+		return ns
+	}
+	return tlw.Cellular_SIM_CONNECTION_STATE_UNSPECIFIED
+
+}
+
+// convertSIMConnectionStateToUFS TLW connection states types to UFS connection states.
+func convertSIMConnectionStateToUFS(s tlw.Cellular_SIMConnectionState) ufslab.SIMConnectionState {
+	for us, ls := range simConnectionStates {
+		if ls == s {
+			return us
+		}
+	}
+	return ufslab.SIMConnectionState_UNSPECIFIED
 }
 
 var dolosStates = map[ufslab.PeripheralState]tlw.Dolos_State{
