@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e25adc8_cfb66da7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T22:34:41Z",
+      "side": 1,
+      "message": "Old habit from Critique to make finding the bug associated to a commit easy. I\u0027ll drop it in the future.",
+      "parentUuid": "8bf589d6_c83e1f34",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5ed0cd_35375888",
@@ -565,6 +589,30 @@
       "side": 1,
       "message": "go/stable-version can provide path like \n1) `firmware-nissa-15217.B-branch-firmware/R109-15217.506.0/nissa/firmware_from_source.tar.bz2`\n2) `firmware-nissa-15217.B-branch-firmware/R109-15217.506.0/nissa`\n\nis it ok to pass option 1?",
       "parentUuid": "c2e3b72b_0ecd9267",
+      "range": {
+        "startLine": 209,
+        "startChar": 15,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a955ef_d54f82eb",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-05T22:34:41Z",
+      "side": 1,
+      "message": "From what I have been told either option should work with the recent upgrade to the test.",
+      "parentUuid": "94fd2e6b_730b886c",
       "range": {
         "startLine": 209,
         "startChar": 15,
