@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bad831e_04df7df2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T18:27:23Z",
+      "side": 1,
+      "message": "is the seem is expected but is unknown then it is broken. if we idencity that sim card is not present then we can say that missing or empty. unsupported is strange as it can mean that sim card is unsupported. please use something more clear as a state.",
+      "parentUuid": "c0b06365_0896b94d",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fb36435_71f39da3",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
         "patchSetId": 6
