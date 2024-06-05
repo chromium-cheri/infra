@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a81ae56_bd0146d1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T20:42:55Z",
+      "side": 1,
+      "message": "then just keep them as string and validate on fly on line 112, no need of creationg a new type.",
+      "parentUuid": "874ac2c8_a62d53fe",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87ed20a_f9528fe5",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
         "patchSetId": 2
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "I\u0027m not sure I understand your ask here; these are string constants and I am switching against them. I do need the special type so I can assign type methods to satisfy the Flag interface and use the type to store the result of a command line flag.",
       "parentUuid": "d87ed20a_f9528fe5",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9862fd42_3e16665f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T20:42:55Z",
+      "side": 1,
+      "message": "probably shorter: i do not think we need this type and logic to validate it here. probably it is easier to use as simple string s on line 112 and convert line 69  to a string param.",
+      "parentUuid": "4387d95d_945495b4",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -266,6 +314,30 @@
       "side": 1,
       "message": "The goal here is to allow for the flag to be unset and default to the prod environment; any value errors are caught by the flag validation in the Set method.",
       "parentUuid": "0452b91b_7df2daea",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5982b31_512eddbd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T20:42:55Z",
+      "side": 1,
+      "message": "it can be achived by using \n```c.Flags.StringVar(\u0026c.serverEnv, \"env\", \"prod\", \"Inventory service environment to connect to (local, staging, prod)\")``` on line 69",
+      "parentUuid": "74d44aed_b7c76cfb",
       "range": {
         "startLine": 121,
         "startChar": 2,
@@ -469,6 +541,30 @@
       "side": 1,
       "message": "What does a partial path look like compared to a full path? Gregory mentioned updating the tests to accept something like a partial path.",
       "parentUuid": "ebbe3864_9de5f565",
+      "range": {
+        "startLine": 209,
+        "startChar": 15,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fd2e6b_730b886c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T20:42:55Z",
+      "side": 1,
+      "message": "go/stable-version can provide path like \n1) `firmware-nissa-15217.B-branch-firmware/R109-15217.506.0/nissa/firmware_from_source.tar.bz2`\n2) `firmware-nissa-15217.B-branch-firmware/R109-15217.506.0/nissa`\n\nis it ok to pass option 1?",
+      "parentUuid": "c2e3b72b_0ecd9267",
       "range": {
         "startLine": 209,
         "startChar": 15,
