@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f803080_f6fc607c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T16:18:59Z",
+      "side": 1,
+      "message": "LGTM % asks",
+      "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0e8462_fccac3d2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T16:18:59Z",
+      "side": 1,
+      "message": "q: just wonder if that is time to convert it to a bigger execs to avoid creating actions for wih ATM and w/o. try first and then extract after that also is ok.",
+      "range": {
+        "startLine": 2838,
+        "startChar": 4,
+        "endLine": 2854,
+        "endChar": 46
+      },
+      "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ff103e_a0cb5a16",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T16:18:59Z",
+      "side": 1,
+      "message": "if possible please apply `MetricsConfig: \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},` for following actions to reduce metrics and reduce lost time between them.",
+      "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
