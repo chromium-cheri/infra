@@ -116,6 +116,24 @@
       "parentUuid": "169cd183_f00fe2a5",
       "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cdc400_fb5b6f0b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-05T18:45:46Z",
+      "side": 1,
+      "message": "I added the line you mentioned to the three actions: is that okay? Thanks for the links to the dashboard: we will look into adding metrics for our own actions.",
+      "parentUuid": "d2d2137b_c123e859",
+      "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
