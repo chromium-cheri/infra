@@ -36,6 +36,7 @@ var fromSpecGen = generators.InitEmbeddedFS(
 type SpecLoader struct {
 	cipdPackagePrefix     string
 	cipdSourceCachePrefix string
+	cipdTargetPlatform    string
 	sourceResolver        SourceResolver
 
 	supportFiles generators.Generator
@@ -48,13 +49,15 @@ type SpecLoader struct {
 type SpecLoaderConfig struct {
 	CIPDPackagePrefix     string
 	CIPDSourceCachePrefix string
+	CIPDTargetPlatform    string
 	SourceResolver        SourceResolver
 }
 
-func DefaultSpecLoaderConfig(vpythonSpecPath string) *SpecLoaderConfig {
+func DefaultSpecLoaderConfig(vpythonSpecPath, target string) *SpecLoaderConfig {
 	return &SpecLoaderConfig{
 		CIPDPackagePrefix:     "",
 		CIPDSourceCachePrefix: "sources",
+		CIPDTargetPlatform:    target,
 		SourceResolver: &DefaultSourceResolver{
 			VPythonSpecPath: vpythonSpecPath,
 		},
@@ -75,6 +78,7 @@ func NewSpecLoader(root string, cfg *SpecLoaderConfig) (*SpecLoader, error) {
 	return &SpecLoader{
 		cipdPackagePrefix:     cfg.CIPDPackagePrefix,
 		cipdSourceCachePrefix: cfg.CIPDSourceCachePrefix,
+		cipdTargetPlatform:    cfg.CIPDTargetPlatform,
 		sourceResolver:        cfg.SourceResolver,
 
 		supportFiles: fromSpecGen,
@@ -188,13 +192,19 @@ func (l *SpecLoader) FromSpec(fullName, buildCipdPlatform, hostCipdPlatform stri
 		})
 	}
 
+	version := create.Version
+	if hostCipdPlatform != l.cipdTargetPlatform {
+		// Avoid uploading package for platform not matching the target.
+		version += ";noupload"
+	}
+
 	g := &stdenv.Generator{
 		Name:         def.DerivationName(),
 		Source:       create.Source,
 		Dependencies: append(baseDeps, create.Dependencies...),
 		Env:          env,
 		CIPDName:     def.CIPDPath(l.cipdPackagePrefix, hostCipdPlatform),
-		Version:      create.Version,
+		Version:      version,
 	}
 
 	switch hostCipdPlatform {
