@@ -57,6 +57,30 @@
       ],
       "revId": "daf12896b24a13f306c308a15be09efd7228f30f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09137bcb_51b27c7e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/fw_targets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T00:49:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bff2a2ae_56b3fbf3",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 64
+      },
+      "revId": "daf12896b24a13f306c308a15be09efd7228f30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
