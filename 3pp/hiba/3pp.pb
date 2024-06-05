@@ -22,4 +22,19 @@ create {
   }
 }
 
+create {
+  platform_re: "windows-.*"
+  source {
+    git {
+      repo: "https://github.com/google/hiba.git"
+      tag_pattern: "v%s"
+    }
+    patch_version: "chromium.1"
+  }
+  build {
+    dep: "static_libs/openssl"
+    tool: "tools/autoconf"
+  }
+}
+
 upload { pkg_prefix: "tools" }

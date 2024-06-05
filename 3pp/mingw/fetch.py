@@ -9,38 +9,126 @@ import os
 
 
 def do_latest():
-  print('11.2.0-6')
+  print('11.2.0-7')
+
+
+pkgs = [
+    # These were found following the dependency chain in
+    # https://packages.msys2.org/package/mingw-w64-x86_64-gcc?repo=mingw64.
+    # Similarly, these could be found by running pacman -S mingw-w64-x86_64-gcc
+    # and reading the list of packages being installed.
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-binutils-2.37-4-any.pkg.tar.zst",
+        'name':
+            "binutils-2.37-4-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-crt-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+        'name':
+            "crt-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-gcc-11.2.0-6-any.pkg.tar.zst",
+        'name':
+            "gcc-11.2.0-6-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-gcc-libs-11.2.0-6-any.pkg.tar.zst",
+        'name':
+            "gcc-libs-11.2.0-6-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-gmp-6.2.1-3-any.pkg.tar.zst",
+        'name':
+            "gmp-6.2.1-3-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-headers-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+        'name':
+            "headers-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-isl-0.24-1-any.pkg.tar.zst",
+        'name':
+            "isl-0.24-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libwinpthread-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+        'name':
+            "libwinpthread-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libiconv-1.16-2-any.pkg.tar.zst",
+        'name':
+            "libiconv-1.16-2-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-mpc-1.2.1-1-any.pkg.tar.zst",
+        'name':
+            "mpc-1.2.1-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-mpfr-4.1.0.p13-1-any.pkg.tar.zst",
+        'name':
+            "mpfr-4.1.0.p13-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-zlib-1.2.11-9-any.pkg.tar.zst",
+        'name':
+            "zlib-1.2.11-9-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-zstd-1.5.1-1-any.pkg.tar.zst",
+        'name':
+            "zstd-1.5.1-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-windows-default-manifest-6.4-3-any.pkg.tar.xz",
+        'name':
+            "windows-default-manifest-6.4-3-any.pkg.tar.xz",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-winpthreads-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+        'name':
+            "winpthreads-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-autotools-2023.09.28-2-any.pkg.tar.zst",
+        'name':
+            "autotools-2023.09.28-2-any.pkg.tar.zst",
+    },
+    {
+        'url':
+            "https://repo.msys2.org/msys/x86_64/make-4.4.1-2-x86_64.pkg.tar.zst",
+        'name':
+            "make-4.4.1-2-x86_64.pkg.tar.zst",
+    },
+]
 
 
 def get_download_url():
-  # These were found following the dependency chain in
-  # https://packages.msys2.org/package/mingw-w64-x86_64-gcc?repo=mingw64.
-  # Similarly, these could be found by running pacman -S mingw-w64-x86_64-gcc
-  # and reading the list of packages being installed.
-  packages = [
-      "binutils-2.37-4-any.pkg.tar.zst",
-      "crt-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
-      "gcc-11.2.0-6-any.pkg.tar.zst",
-      "gcc-libs-11.2.0-6-any.pkg.tar.zst",
-      "gmp-6.2.1-3-any.pkg.tar.zst",
-      "headers-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
-      "isl-0.24-1-any.pkg.tar.zst",
-      "libwinpthread-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
-      "libiconv-1.16-2-any.pkg.tar.zst",
-      "mpc-1.2.1-1-any.pkg.tar.zst",
-      "mpfr-4.1.0.p13-1-any.pkg.tar.zst",
-      "zlib-1.2.11-9-any.pkg.tar.zst",
-      "zstd-1.5.1-1-any.pkg.tar.zst",
-      "windows-default-manifest-6.4-3-any.pkg.tar.xz",
-      "winpthreads-git-9.0.0.6373.5be8fcd83-1-any.pkg.tar.zst",
-  ]
-  # Note: windows-arm64 will package the windows-amd64 build.
-  url_prefix = "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-"
-  urls = [url_prefix + p for p in packages]
+  urls = [p['url'] for p in pkgs]
+  names = [p['name'] for p in pkgs]
 
   partial_manifest = {
       'url': urls,
-      'name': packages,
+      'name': names,
       'ext': '.tar.zst',
   }
   print(json.dumps(partial_manifest))
