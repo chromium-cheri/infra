@@ -1,0 +1,912 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf8f5df_df72952a",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "target could be string list?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b60043_41d5c36c",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "can be io.Writer?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8990d54_76cf9c06",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b98fe2_581791ac",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d39ec0d_db1d0b03",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81ce107_ee7d047d",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df99fcd_e99a597b",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0003c3_4432f561",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db196a22_e79f8852",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26eb9c4_3e48f2db",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8475b67_3e9a0063",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "should be after ensureChromiumWorkspace ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7405a17f_c772927c",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "better to use os.ExpandEnv ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbb4d2b_292472f5",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4eb03c_a6a77b15",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8549b31e_cfde9a39",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e31753e_ce4b3bab",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cad7e0_7eb926d6",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "filepath.Dir ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b42ecec_36afbb54",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b8b25a_a5e51b6e",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074ba104_86f9104b",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "there is no .git in cog workspace?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e883d679_c9e407f2",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9529a8b0_41f055d9",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nuse %q instead of \u0027%s\u0027\n\nerror strings should not be capitalized",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5408b557_00473af1",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "comment why *10 ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2868f8ac_77e026ce",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1498877a_701a84e1",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "strings.Cut ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67acd50b_ad317f07",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f749f1_e40d3eff",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "need to use output parameter?\n\nfunc run() error {",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fc41f8_4837e9dd",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "can\u0027t use io.Discard ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff44bb1_d361d10c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err ?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d010d18a_2b7fbef0",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "\u003e Error return value of `results.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "0162b5b2_41feebcd",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8dcb24_4ef1d2bd",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "var sisoExperiments, sisoLimits []string",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64cb0e4_1caa3921",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "no such logic in siso?\n\nmaybe, mac doesn\u0027t have enough cpu to enable fastlocal?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795a72e8_403d0a68",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d84f3d_2636985e",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "time.Since(start)\n?\n\nmight be better to use seconds, or milliseconds, rather than duration string?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c68a8f6_cab683b7",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f55bb61_f201db3c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "need or safe to set this?\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/refs/heads/main/gclient.py#4464",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d0f7ca_fa3237fa",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err ?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf134ee7_b5e720a1",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "time.Since(start)\n?\n\nmight be better to use seconds, or milliseconds, rather than duration string?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b18aa6_6be9f62a",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276fe864_088d5404",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4f93d8_a37cdf26",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8f5e22_4ffe891c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5de2667_f1afe9a7",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "time.Since(start)\n?\n\nmight be better to use seconds, or milliseconds, rather than duration string?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ab8033_809f492c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "use %q instead of \u0027%s\u0027 ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37e9649_4f2766df",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "need \" for the env value?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5dfbbdb_707c3b23",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "filepath.Join ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9061605b_65eff200",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "include or wrap err?\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c301e9_dc042615",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "time.Since(start)\n?\n\nmight be better to use seconds, or milliseconds, rather than duration string?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e7485d_fd791c56",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "wrong condition for ErrNotExist?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f9a146_d615dc6c",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "hmm, don\u0027t panic...\n\nerror strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139cee22_6d57a17a",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf529271_e1ad81c0",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "error strings should not be capitalized.",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7be26a3_f51a527d",
+        "filename": "go/src/infra/build/bench/sysinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-05T01:37:00Z",
+      "side": 1,
+      "message": "MiB ?",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
