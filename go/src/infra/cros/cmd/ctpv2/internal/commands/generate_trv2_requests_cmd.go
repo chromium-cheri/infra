@@ -149,26 +149,22 @@ func (cmd *GenerateTrv2RequestsCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Generate Trv2 Requests")
 	defer func() { step.End(err) }()
 
-	cmd.ObserveCmdStart(ctx)
 	cmd.ObserveEnumerationStart(ctx)
 
 	// Generate trv2 requests
 	if len(cmd.MiddledOutResp.TrReqs) == 0 {
-		cmd.ObserveCmdEndFailure(ctx)
 		err = cmd.ProcessEnumError(ctx, step)
 		return err
 	}
 
 	buildMap, err := cmd.GenerateRequests(ctx, step)
 	if len(buildMap) == 0 {
-		cmd.ObserveCmdEndFailure(ctx)
 		err = cmd.ProcessEnumError(ctx, step)
 		return err
 	}
 
 	cmd.BuildsMap = buildMap
 	cmd.ObserveEnumerationSuccess(ctx)
-	cmd.ObserveCmdEndSuccess(ctx)
 	// returning nil coz if there is at least one successful request generation,
 	// we should go to next cmd for handling it.
 	return nil
