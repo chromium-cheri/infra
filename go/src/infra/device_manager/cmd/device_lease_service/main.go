@@ -105,6 +105,9 @@ func main() {
 				deviceLeaseServer.ServiceClients.PubSubClient,
 			)
 		})
+		cron.RegisterHandler("expire-leases", func(ctx context.Context) error {
+			return jobs.ExpireLeases(ctx, deviceLeaseServer.ServiceClients)
+		})
 
 		logging.Debugf(srv.Context, "main: initialization finished")
 

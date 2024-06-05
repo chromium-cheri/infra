@@ -29,7 +29,7 @@ const (
 // TODO: b/343293714 - Write unit tests and manually test this. Create a job that calls SendNotifications.
 // TODO: b/328662436 - Collect metrics.
 
-var wg sync.WaitGroup
+var notifierWg sync.WaitGroup
 
 // SendNotifications selects Devices for which no notifications have been sent
 // since last_updated_time. It then sets up a worker pool to start publishing a
@@ -95,12 +95,12 @@ func SendNotifications(ctx context.Context, db *sql.DB, psClient *pubsub.Client)
 			device.LastUpdatedTime = lastUpdatedTime.Time
 		}
 
-		wg.Add(1)
+		notifierWg.Add(1)
 		publishDevice <- &device
 		logging.Debugf(ctx, "Queued Device %s for publishing event to Pub/Sub", device.ID)
 	}
 
-	wg.Done()
+	notifierWg.Done()
 	return nil
 }
 
@@ -116,8 +116,8 @@ func publishDeviceWorker(
 			successes <- device
 			continue
 		}
-		// On success updateWorker will handle updating wg.
-		wg.Done()
+		// On success updateWorker will handle updating notifierWg.
+		notifierWg.Done()
 		logging.Errorf(ctx, "Failed to publish notification for device %s: %v", device.ID, err)
 	}
 }
@@ -141,7 +141,7 @@ func updateWorker(ctx context.Context, db *sql.DB, updateTime time.Time, devices
 		if err != nil {
 			logging.Errorf(ctx, "Failed to update notification time for devices with query %s: %v", query, err)
 		}
-		wg.Add(-len(pendingUpdates))
+		notifierWg.Add(-len(pendingUpdates))
 		pendingUpdates = pendingUpdates[:0]
 	}
 
