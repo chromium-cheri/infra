@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e35f16c_d03e5344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T17:34:44Z",
+      "side": 1,
+      "message": "i would recomend to sign up to office hours go/peeps-fleet-infra-sw-office-hour to discuss this changes before apply them to clear up the details first as it will safe time on re-create cls.",
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db973ad9_19b5e16a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T17:34:44Z",
+      "side": 1,
+      "message": "please move it inside SIMProfileInfo to present usage outside and it will prevent duplicate values.",
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d797f4_deb5e201",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T17:34:44Z",
+      "side": 1,
+      "message": "why do you ned unsupported? you will have the state only when sim is exist.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb36435_71f39da3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T17:34:44Z",
+      "side": 1,
+      "message": "do you mean device is `broken`? can we call the value also as broken?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c8c6ec_0a74b1b1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T17:34:44Z",
+      "side": 1,
+      "message": "can we keep just WORKING to keep it consistence across other enums?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "abb2ed3c_359f6a0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  WORKING \u003d 5;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
