@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b978ed_2029b94b",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T03:32:58Z",
+      "side": 1,
+      "message": "Good point - removed this",
+      "parentUuid": "5340ebcd_490335b2",
+      "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0e4e23_28a283aa",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "usually validation of required field reported later as part of `validateArgs` function.\n\nprobably list of required field in the description of the tool can help.",
       "parentUuid": "2a0e4e23_28a283aa",
+      "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857cf94e_dff669aa",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T03:32:58Z",
+      "side": 1,
+      "message": "Thank you for the feedback! Per a discussion in chat, we thought it that, instead of adding \"Required.\" annotations to the docs, it might make sense to adjust the CLI logic to duplicate the check that there exists an LSE field. \n\nI\u0027ve made updated the CL to reflect this changed approach - PTAL again and LMK if this LGTY now or if further changes are needed",
+      "parentUuid": "acd9c23e_a1c1044f",
       "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
