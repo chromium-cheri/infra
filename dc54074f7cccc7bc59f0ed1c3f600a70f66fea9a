@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6b723f_de01add7",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-05T04:45:06Z",
+      "side": 0,
+      "message": "I don\u0027t think at this stage we need to cross build on Mac?",
+      "revId": "dc54074f7cccc7bc59f0ed1c3f600a70f66fea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
