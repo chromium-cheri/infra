@@ -105,6 +105,24 @@
       "parentUuid": "acd9c23e_a1c1044f",
       "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e5799b_419a9641",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T17:29:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "857cf94e_dff669aa",
+      "revId": "6424fa8469143de60a425240e5618ba3e9d42f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
