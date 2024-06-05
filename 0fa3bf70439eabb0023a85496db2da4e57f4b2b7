@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0260028a_f26d57db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T17:54:05Z",
+      "side": 1,
+      "message": "Nit: Maybe include a bit about manual parallelism testing here as well?",
+      "revId": "0fa3bf70439eabb0023a85496db2da4e57f4b2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7297a2af_855566e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T17:54:05Z",
+      "side": 1,
+      "message": "Thanks for the detailed responses to my comments - LGTM\u0027ed with some final nits",
+      "revId": "0fa3bf70439eabb0023a85496db2da4e57f4b2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

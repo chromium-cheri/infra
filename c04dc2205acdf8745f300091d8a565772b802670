@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dda001_9549d680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T17:54:05Z",
+      "side": 1,
+      "message": "SGTM, thanks for explaining how you tested this.",
+      "parentUuid": "dcf23a1b_cd95b25a",
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0af8a6_476f76bf",
@@ -166,6 +184,30 @@
       "side": 1,
       "message": "Right now `ConsumeChannel` only has a single user by design. Once this function gets some real-world use and we\u0027re satisfied with it, I plan to move it into LUCI or a more generic area.\n\nI have some vague plans to make a collection of parallel programming utilities, but nothing concrete yet.\n\nI am comfortable with this function remaining as a local utility for the immediate future.",
       "parentUuid": "a2fc0627_61d7f595",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 113
+      },
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bc36e0_ead4df7b",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-06-05T17:54:05Z",
+      "side": 1,
+      "message": "SGTM - One optional idea nit suggestion here could be to add a TODO describing rough future plans for this function so others looking at this code understand it\u0027s intended to be generic one day but isn\u0027t right now - but nbd either way from my perspective.",
+      "parentUuid": "fa0399ed_9524265f",
       "range": {
         "startLine": 205,
         "startChar": 0,
