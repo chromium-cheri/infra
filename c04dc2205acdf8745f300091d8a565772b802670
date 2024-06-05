@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcf23a1b_cd95b25a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-05T17:50:00Z",
+      "side": 1,
+      "message": "Yes. I have run the binary locally and confirmed that running it with 10000 goroutines concurrently is safe now.\n\nIncidentally, running it with parallelism limits that high uncovered a race condition in a dependency: https://github.com/open-telemetry/opentelemetry-go-contrib/pull/5700.\n\nHowever, we have temporarily dropped that dependency, so this issue is no longer affecting us.\n\nRunning the application locally with the race detector enabled did not reveal any additional problems, so I think we\u0027re good.",
+      "parentUuid": "af9aa9b0_b9a11096",
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f0af8a6_476f76bf",
         "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
         "patchSetId": 1
@@ -69,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "996d6065_4d322811",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-05T17:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0af8a6_476f76bf",
+      "range": {
+        "startLine": 199,
+        "startChar": 53,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2fc0627_61d7f595",
@@ -106,6 +148,30 @@
           ]
         }
       ],
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0399ed_9524265f",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-05T17:50:00Z",
+      "side": 1,
+      "message": "Right now `ConsumeChannel` only has a single user by design. Once this function gets some real-world use and we\u0027re satisfied with it, I plan to move it into LUCI or a more generic area.\n\nI have some vague plans to make a collection of parallel programming utilities, but nothing concrete yet.\n\nI am comfortable with this function remaining as a local utility for the immediate future.",
+      "parentUuid": "a2fc0627_61d7f595",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 113
+      },
       "revId": "c04dc2205acdf8745f300091d8a565772b802670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
