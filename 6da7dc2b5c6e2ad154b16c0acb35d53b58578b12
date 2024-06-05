@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "547b5af9_a1d74fd3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-05T18:26:10Z",
+      "side": 1,
+      "message": "I agree that there is too much duplication at the moment. I created b/345251302 to handle the difference between AMT/non-AMT from an exec at runtime.\n\nI am not actually sure we will keep the non-AMT case indefinitely, and we _could_ still roll back the AMT case, so having it this way over the medium term is probably preferable.",
+      "parentUuid": "1f0e8462_fccac3d2",
+      "range": {
+        "startLine": 2838,
+        "startChar": 4,
+        "endLine": 2854,
+        "endChar": 46
+      },
+      "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ff103e_a0cb5a16",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-06-05T16:18:59Z",
       "side": 1,
       "message": "if possible please apply `MetricsConfig: \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},` for following actions to reduce metrics and reduce lost time between them.",
+      "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169cd183_f00fe2a5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-05T18:26:10Z",
+      "side": 1,
+      "message": "Yes I will add it. While you are here my team and I would like to know if it is possible to emit our own metric, say, when we do an AMT repair?",
+      "parentUuid": "00ff103e_a0cb5a16",
       "revId": "6da7dc2b5c6e2ad154b16c0acb35d53b58578b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
