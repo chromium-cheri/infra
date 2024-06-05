@@ -216,6 +216,30 @@
       },
       "revId": "c04dc2205acdf8745f300091d8a565772b802670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bcd8533_a644da3a",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-05T18:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18bc36e0_ead4df7b",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 113
+      },
+      "revId": "c04dc2205acdf8745f300091d8a565772b802670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
