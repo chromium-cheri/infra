@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb181733_b0df54e6",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-05T20:12:16Z",
+      "side": 1,
+      "message": "missed MetricsConfig for this actions also. i think you will monitor by actios `\"Install OS in recovery mode by booting from servo USB-drive (Flex with AMT)\"` and `\"Install OS in recovery mode by booting from servo USB-drive (Flex)\"`",
+      "range": {
+        "startLine": 4776,
+        "startChar": 2,
+        "endLine": 4795,
+        "endChar": 4
+      },
+      "revId": "1150a575d92748df6dee5eb64f59ab759f9ae34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
