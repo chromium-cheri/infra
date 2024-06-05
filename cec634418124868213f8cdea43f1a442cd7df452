@@ -135,6 +135,30 @@
       },
       "revId": "cec634418124868213f8cdea43f1a442cd7df452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c2d20c_b583d44e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T22:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5c671b_c51979a3",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "cec634418124868213f8cdea43f1a442cd7df452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

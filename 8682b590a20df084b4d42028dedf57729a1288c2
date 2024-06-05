@@ -172,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3721adf_dde05d38",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-05T22:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9392ffd9_921c86e7",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "8682b590a20df084b4d42028dedf57729a1288c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fb36435_71f39da3",
