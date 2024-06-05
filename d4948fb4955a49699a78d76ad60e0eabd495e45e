@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "accaff77_2deaef62",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-06-05T19:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233a18e7_f87b088d",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "d4948fb4955a49699a78d76ad60e0eabd495e45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240abdd4_d14d9f36",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-05T00:46:20Z",
       "side": 1,
       "message": "This should be the original `ctx` (with the default tsmon state). This context here is used only for RPCs to the backend that accepts metrics. The actual data to flush comes from `suMetricState`.\n\nThe flushing process sends RPCs. These RPCs report metrics about their performance into the state set in the context. By using `mctx` here, these metrics will end up in the \"custom\" tsmon state `suMetricState`.\n\nThese metrics also exist in the default tsmon state (because the server likely makes other RPCs).\n\nThe custom and default tsmon states use the same \u0026target.Task{...} fields.\n\nWe end up with two identical targets that send the same metrics at the same time. This will confuse Monarch, resulting in missing data and errors.\n\nThe solution is to pass the original `ctx` to the ParallelFlush here (and everywhere else really other than `suMetric.Set(...)`). That way `suMetricState` will contain only `suMetric` and nothing else.\n\n(And this is also why putting all the stuff ever into context.Context is a bad idea...)\n\nTo avoid passing two contexts to a function (which will look very weird) I recommend to move ParallelFlush call directly into reportUFSInventoryCronHandler.",
+      "range": {
+        "startLine": 160,
+        "startChar": 39,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "d4948fb4955a49699a78d76ad60e0eabd495e45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e0086d_a901c3c9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-06-05T19:09:04Z",
+      "side": 1,
+      "message": "Gah, you mentioned this earlier. I don\u0027t know how I missed this. Fixed.",
+      "parentUuid": "240abdd4_d14d9f36",
       "range": {
         "startLine": 160,
         "startChar": 39,
