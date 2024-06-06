@@ -7,7 +7,6 @@ package controller
 import (
 	"context"
 	"fmt"
-	"math"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -18,15 +17,23 @@ import (
 	"infra/cros/fleetcost/internal/utils"
 )
 
-func normalizeToHourlyCost(rawCost float64, cadence fleetcostpb.CostCadence) (float64, error) {
+func normalizeToHourlyCost(ent *entities.CostIndicatorEntity, forgiveMissingEntries bool) (float64, error) {
+	if ent == nil {
+		if forgiveMissingEntries {
+			return 0, nil
+		}
+		return 0, errors.New("entity cannot be nil")
+	}
 	const dayToHour = 1.0 / 24.0
 	const monthToHour = 1.0 / float64(30*24)
 	const yearToHour = 1.0 / float64(365*24)
+	cadence := ent.CostIndicator.GetCostCadence()
+	rawCost := utils.MoneyToFloat(ent.CostIndicator.GetCost())
 	switch cadence {
 	case fleetcostpb.CostCadence_COST_CADENCE_UNKNOWN:
-		return math.NaN(), errors.New("unkown cost cadence")
+		return 0, errors.New("unkown cost cadence")
 	case fleetcostpb.CostCadence_COST_CADENCE_ONE_TIME:
-		return math.NaN(), errors.New("conversion from one-time cost to time-bound cost not yet supported")
+		return utils.SafeDivide(rawCost, ent.AmortizationInYears*24*365)
 	case fleetcostpb.CostCadence_COST_CADENCE_ANNUALLY:
 		return rawCost * yearToHour, nil
 	case fleetcostpb.CostCadence_COST_CADENCE_MONTHLY:
@@ -36,52 +43,63 @@ func normalizeToHourlyCost(rawCost float64, cadence fleetcostpb.CostCadence) (fl
 	case fleetcostpb.CostCadence_COST_CADENCE_HOURLY:
 		return rawCost, nil
 	}
-	return math.NaN(), fmt.Errorf("tag not handled yet: %s", cadence.String())
+	return 0, fmt.Errorf("tag not handled yet: %s", cadence.String())
+}
+
+func GetAmortizedCostIndicatorValue(ctx context.Context, attribute *indicatorAttribute, usefallbacks bool, forgiveMissingEntries bool) (float64, error) {
+	ent, err := getCostIndicatorValue(ctx, attribute, usefallbacks, forgiveMissingEntries)
+	if err != nil {
+		return 0, err
+	}
+	v, err := normalizeToHourlyCost(ent, forgiveMissingEntries)
+	if err != nil {
+		return 0, err
+	}
+	return v, nil
 }
 
 // GetCostIndicatorValue gets the value of a cost indicator, potentially falling back.
 //
 // GetCostIndicatorValue normalizes all values to hourly.
-func GetCostIndicatorValue(ctx context.Context, attribute *indicatorAttribute, usefallbacks bool, forgiveMissingEntries bool) (float64, error) {
+func getCostIndicatorValue(ctx context.Context, attribute *indicatorAttribute, usefallbacks bool, forgiveMissingEntries bool) (*entities.CostIndicatorEntity, error) {
 	if !usefallbacks {
-		v, c, err := GetCostIndicatorValueDirectly(ctx, attribute)
+		ent, err := GetCostIndicatorValueDirectly(ctx, attribute)
 		if err != nil {
-			return 0, err
+			return nil, errors.Annotate(err, "error looking up %q", attribute.ErrorHint).Err()
 		}
-		return normalizeToHourlyCost(v, c)
+		return ent, nil
 	}
 	sequence, err := GetIndicatorFallbacks(attribute)
 	if err != nil {
-		return math.NaN(), err
+		return nil, errors.Annotate(err, "error looking up %q", attribute.ErrorHint).Err()
 	}
 	for _, attribute := range sequence {
-		result, cadence, err := GetCostIndicatorValueDirectly(ctx, attribute)
+		ent, err := GetCostIndicatorValueDirectly(ctx, attribute)
 		switch {
 		case err == nil:
-			return normalizeToHourlyCost(result, cadence)
+			return ent, nil
 		case datastore.IsErrNoSuchEntity(err):
 			continue
 		default:
-			return math.NaN(), err
+			return nil, errors.Annotate(err, "error looking up %q", attribute.ErrorHint).Err()
 		}
-
 	}
 
 	if forgiveMissingEntries {
 		logging.Debugf(ctx, "forgiving missing attribute: %q", attribute.FriendlyString())
-		return 0.0, nil
+		return nil, nil
 	}
 
-	return math.NaN(), datastore.ErrNoSuchEntity
+	return nil, errors.Annotate(datastore.ErrNoSuchEntity, "error looking up %q", attribute.ErrorHint).Err()
 }
 
 // GetCostIndicatorValueDirectly gets the value of a cost indicator.
-func GetCostIndicatorValueDirectly(ctx context.Context, attribute *indicatorAttribute) (float64, fleetcostpb.CostCadence, error) {
+func GetCostIndicatorValueDirectly(ctx context.Context, attribute *indicatorAttribute) (*entities.CostIndicatorEntity, error) {
 	entity := attribute.AsEntity()
 	if _, err := entities.GetCostIndicatorEntity(ctx, entity); err != nil {
-		return 0, fleetcostpb.CostCadence_COST_CADENCE_UNKNOWN, errors.Annotate(err, "get cost indicator value").Err()
+		return nil, errors.Annotate(err, "get cost indicator value").Err()
 	}
-	return utils.MoneyToFloat(entity.CostIndicator.GetCost()), entity.CostIndicator.GetCostCadence(), nil
+	return entity, nil
 }
 
 // GetIndicatorFallbacks takes an indicatorAttribute and returns the list of fallback indicator attributes.
