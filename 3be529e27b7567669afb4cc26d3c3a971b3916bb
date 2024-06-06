@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f54e895_2379fa45",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/testscenarios/cost_of_dut_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-06T22:50:13Z",
+      "side": 1,
+      "message": "Remove this, you don\u0027t need it.",
+      "fixSuggestions": [
+        {
+          "fixId": "4b2f25d5_e9355214",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/testscenarios/cost_of_dut_test.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
