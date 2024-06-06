@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b2bd21_61912500",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T06:59:33Z",
+      "side": 1,
+      "message": "Add corresponding \u0027\"\u0027?",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "d366c09cf5a0b3290e67b8939ef48168ea60f932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a3a1c1_afbe7f03",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T06:59:33Z",
+      "side": 1,
+      "message": "Append period?",
+      "range": {
+        "startLine": 288,
+        "startChar": 23,
+        "endLine": 288,
+        "endChar": 28
+      },
+      "revId": "d366c09cf5a0b3290e67b8939ef48168ea60f932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
