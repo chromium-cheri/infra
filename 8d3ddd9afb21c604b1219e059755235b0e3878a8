@@ -441,6 +441,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a6421e_76e81c90",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T10:48:20Z",
+      "side": 1,
+      "message": "Actually, it seems easy to change it, so I\u0027ll add it to this review.",
+      "parentUuid": "f7574ad3_6ec43deb",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5562d71e_0f424783",
@@ -620,6 +644,30 @@
       "side": 1,
       "message": "OK, I will look into a better replacement for this in a follow-up CL.",
       "parentUuid": "5eb50d45_74afd5e0",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2c10e6_bbdb36fe",
+        "filename": "go/src/infra/build/bench/sysinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T10:48:20Z",
+      "side": 1,
+      "message": "I checked this library, and it has one really nice advantage compared to the previous one - it can show the \"available\" amount of memory (\u003d ignoring cached files and similar data), instead of just the \"free\" amount, which is usually very little on modern systems and not a useful information anymore. I\u0027ve changed the tool to use your recommended one, thank you!",
+      "parentUuid": "0cf7617b_76e52a05",
       "range": {
         "startLine": 27,
         "startChar": 46,
