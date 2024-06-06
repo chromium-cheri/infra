@@ -51,6 +51,24 @@
       "parentUuid": "810a88b0_677a71f7",
       "revId": "4d5aea1a1b20ab6bfb78a64f3d6b35e3a052832d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982f5b94_1024979c",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-06T17:09:20Z",
+      "side": 1,
+      "message": "I see. Looks like the autoroller will abandon such CL (for trivial roll only) if it\u0027s been sitting for more than 2 hours. Then it should not be a big issue. We can land this first and see if it really needs improvement.",
+      "parentUuid": "5872809a_1415f1d5",
+      "revId": "4d5aea1a1b20ab6bfb78a64f3d6b35e3a052832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
