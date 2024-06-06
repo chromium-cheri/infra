@@ -40,6 +40,30 @@
       ],
       "revId": "d9209042b7185ffdb5dd74d6f7c8706e74622730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafef90d_2d2052f4",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-06T08:32:02Z",
+      "side": 1,
+      "message": "inputRoot here is directory name.",
+      "parentUuid": "0a9132fd_8d986da6",
+      "range": {
+        "startLine": 214,
+        "startChar": 45,
+        "endLine": 214,
+        "endChar": 50
+      },
+      "revId": "d9209042b7185ffdb5dd74d6f7c8706e74622730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
