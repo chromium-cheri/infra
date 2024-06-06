@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e177248_9f739a90",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5bdd051_27594603",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242dbad1_cf73e723",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-06T05:30:17Z",
       "side": 1,
       "message": "nit: \"Enable racing when using reclient, and fastlocal when using Siso\"?\n\n\"and/or\" here seems ambiguous",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 103
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e25ec56_67012c2b",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242dbad1_cf73e723",
       "range": {
         "startLine": 43,
         "startChar": 44,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0774f7_2473cf72",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae2e16d4_44ea4afb",
+      "range": {
+        "startLine": 137,
+        "startChar": 66,
+        "endLine": 137,
+        "endChar": 72
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c435646_cab3dac9",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-06-06T05:04:03Z",
       "side": 1,
       "message": "Does this work for Windows?",
+      "range": {
+        "startLine": 139,
+        "startChar": 43,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e8b710_8f69863e",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Yes, it seems to work fine:\n\n```\nPS C:\\src\\chromium\\src\u003e C:\\src\\infra\\infra\\go\\src\\infra\\build\\bench\\bench.exe      \nUpdating depot_tools...\n\nBenchmark configuration:\n- Number of runs: 1\n- Starting revision: de8d514f4e8eb4e1f8ac6366585247cbf45ba0ce\n- Number of commits per run: 1\n- Path to depot_tools: C:\\src\\depot_tools\n- Path to chromium/src: C:\\src\\chromium\\src\n- Path to results file: C:\\Users\\philwo/results.csv\n- Output directory: out/benchmark\n- Targets: all\n- Number of gn threads: 8\n- Always run \u0027gn gen\u0027: false\n- Always run \u0027gclient sync\u0027: false\n- Build mode: Incremental builds\n\nBuild configuration (gn args):\n- Using Siso: true\n- Using Remote Execution: true\n- Using reclient: true\n\nSystem information:\n- CPUs: [...]\n- Memory: [...]\n- Generating Ninja files ...\nDone. Made 20094 targets from 3638 files in 4517ms\n\nBenchmark run 1/1:\n- Already at commit de8d514f4e8eb4e1f8ac6366585247cbf45ba0ce, skipping \u0027gclient sync\u0027\n- Building targets ...\n```",
+      "parentUuid": "0c435646_cab3dac9",
       "range": {
         "startLine": 139,
         "startChar": 43,
@@ -170,6 +266,30 @@
       "writtenOn": "2024-06-06T05:04:03Z",
       "side": 1,
       "message": "Is it possible to have test for this function?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2812f69_1a7b577a",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17aa7eb4_fc8afe48",
       "range": {
         "startLine": 43,
         "startChar": 5,
@@ -287,6 +407,30 @@
       "writtenOn": "2024-06-06T05:04:03Z",
       "side": 1,
       "message": "It is better to use\nhttps://pkg.go.dev/encoding/csv#Writer\n?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7574ad3_6ec43deb",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Yeah, but let me add that later. We are only writing strings in a known format here, so for this very first version this is fine imho.",
+      "parentUuid": "52d4a11c_59fcec24",
       "range": {
         "startLine": 108,
         "startChar": 2,
@@ -452,6 +596,30 @@
       "writtenOn": "2024-06-06T05:04:03Z",
       "side": 1,
       "message": "https://pkg.go.dev/github.com/shirou/gopsutil/v4@v4.24.5/mem#VirtualMemory\nmight be more better function as this package is still maintained.",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf7617b_76e52a05",
+        "filename": "go/src/infra/build/bench/sysinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "OK, I will look into a better replacement for this in a follow-up CL.",
+      "parentUuid": "5eb50d45_74afd5e0",
       "range": {
         "startLine": 27,
         "startChar": 46,

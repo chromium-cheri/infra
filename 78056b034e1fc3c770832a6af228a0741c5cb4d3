@@ -1134,6 +1134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e38ba88_af2654b5",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Let\u0027s keep it for now and change this when Siso\u0027s behavior has changed.",
+      "parentUuid": "48f5271a_b4f7d14d",
+      "revId": "78056b034e1fc3c770832a6af228a0741c5cb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795a72e8_403d0a68",

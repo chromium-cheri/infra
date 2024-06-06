@@ -22,6 +22,30 @@
       },
       "revId": "a18926f5c83df48aa059d8c330946e3133ce5c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7629f457_88069fc9",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T09:14:09Z",
+      "side": 1,
+      "message": "Mhm, it\u0027s always a bit of a debate, but I feel like UI messages should preferably go to the (usually unbuffered) stderr, while \"produced output data\" would go to the (usually buffered) stdout...",
+      "parentUuid": "f82654d2_226231de",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "a18926f5c83df48aa059d8c330946e3133ce5c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
