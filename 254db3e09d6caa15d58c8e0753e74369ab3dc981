@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af756558_08cf1028",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-06T22:07:00Z",
+      "side": 1,
+      "message": "FYI: This is needed for testbeds with multiple SIMs, they may just require that one of the SIMs is working correctly.",
+      "fixSuggestions": [
+        {
+          "fixId": "15fb7048_06703837",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/inventory/device.proto",
+              "range": {
+                "startLine": 558,
+                "startChar": 0,
+                "endLine": 559,
+                "endChar": 0
+              },
+              "replacement": "  // The number of SIMs with connectable networks detected. This is needed for\n  // testbeds with multiple SIMs, they may just require one connectable SIM to\n  // be in working state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "254db3e09d6caa15d58c8e0753e74369ab3dc981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
