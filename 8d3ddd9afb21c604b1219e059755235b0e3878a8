@@ -298,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa27a79_953092ed",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-06T05:17:21Z",
+      "side": 1,
+      "message": "\u003e I think that can be useful if you want to run an incremental build benchmark multiple times to reduce noise in the data, or you want to ensure that by the second or third run all of the builds are 100% cache hit.\n\nI see. Rechecking the code, the current \"for runs -\u003e for commits\" might be useful, I agree.",
+      "parentUuid": "af5356ff_b93a68e6",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "341d0dc2_b11b075d",
@@ -335,6 +359,30 @@
       "side": 1,
       "message": "Yes, you\u0027re right that any changes to various *.gn, *.gni, etc. files would require rerunning `gn gen`! However, it\u0027s not super important to get this right here, because Ninja or Siso will rerun `gn gen` anyway if it\u0027s required.\n\nSo, that leaves the question why do we run it at all, and why with these conditions (and not just always)?\n\n1) Running it always is never incorrect, but takes additional time that would be nice to not have to spend on a benchmark. Also it will cause the mtime of all Ninja files to change, so in case a build system does something smart about only parsing Ninja files that have changed since the last time, it would break that.\n2) Never running it ourselves and always leaving it to the build system instead fails when the output directory didn\u0027t exist yet, or if it\u0027s empty or doesn\u0027t contain the necessary build.ninja file that would cause the invocation of `gn gen`.\n\nBy running it ourselves when the output directory is new / empty, or the args changed, we ensure that `gn clean` or Ninja / Siso will never fail due to missing build files. We also avoid that the first run of each benchmarks takes longer due to having to run `gn gen`.",
       "parentUuid": "341d0dc2_b11b075d",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 2
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36f4cc3_9c5e6dc0",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-06T05:17:21Z",
+      "side": 1,
+      "message": "\u003e We also avoid that the first run of each benchmarks takes longer due to having to run gn gen.\n\nMy concern was that it doesn\u0027t completely avoid the very first build running gn gen. \ne.g. Some BUILD.gn or .gni have changed.",
+      "parentUuid": "a655347f_471903a8",
       "range": {
         "startLine": 291,
         "startChar": 0,
