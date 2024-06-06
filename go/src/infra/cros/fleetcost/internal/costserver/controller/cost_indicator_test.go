@@ -16,6 +16,7 @@ import (
 	"infra/cros/fleetcost/internal/costserver"
 	"infra/cros/fleetcost/internal/costserver/controller"
 	"infra/cros/fleetcost/internal/costserver/testsupport"
+	"infra/cros/fleetcost/internal/utils"
 )
 
 // TestGetCostIndicatorValue is a simple smoke test that checks whether we can get a cost indicator.
@@ -33,10 +34,11 @@ func TestGetCostIndicatorValue(t *testing.T) {
 		CostCadence: models.CostCadence_COST_CADENCE_HOURLY,
 	})
 
-	cost, err := controller.GetCostIndicatorValue(tf.Ctx, &controller.IndicatorAttribute{
+	ent, err := controller.GetCostIndicatorValue(tf.Ctx, &controller.IndicatorAttribute{
 		IndicatorType: models.IndicatorType_INDICATOR_TYPE_POWER,
 		Location:      models.Location_LOCATION_ALL,
 	}, true, true)
+	cost := utils.MoneyToFloat(ent.CostIndicator.GetCost())
 
 	if cost != 47.0 {
 		t.Errorf("unexpected cost %f", cost)
