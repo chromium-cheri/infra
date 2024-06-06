@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf49838a_75c255cb",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-06T22:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b292ae26_be115856",
+      "range": {
+        "startLine": 557,
+        "startChar": 27,
+        "endLine": 557,
+        "endChar": 47
+      },
+      "revId": "254db3e09d6caa15d58c8e0753e74369ab3dc981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af756558_08cf1028",
@@ -91,6 +115,24 @@
       "side": 1,
       "message": "ack. that is to generate labes like like `1|2|3` of working sims. please add description that used only for converters. thei field not need to be in UFS.",
       "parentUuid": "af756558_08cf1028",
+      "revId": "254db3e09d6caa15d58c8e0753e74369ab3dc981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cf82c8_fee579c6",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-06T22:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5eaf96a_5ac628b9",
       "revId": "254db3e09d6caa15d58c8e0753e74369ab3dc981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
