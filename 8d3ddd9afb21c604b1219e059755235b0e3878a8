@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5562d71e_0f424783",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-06T04:40:06Z",
+      "side": 1,
+      "message": "Is there a use case when we would want to measure multiple runs for each revision? \nI thought we have either: \n- Multiple clean builds at a certain revision\nor\n- Incremental builds (one build per revision)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "341d0dc2_b11b075d",
         "filename": "go/src/infra/build/bench/main.go",
         "patchSetId": 4
