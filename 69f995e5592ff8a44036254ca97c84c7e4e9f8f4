@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e3e92e2_4c3cd9ec",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-06T23:45:57Z",
+      "side": 1,
+      "message": "I am trying to see if we can do more of this in SQL than Go. Let\u0027s sync on VC so I understand the tradeoffs you are making here.",
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac28c760_9b95a7a4",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-06T23:45:57Z",
+      "side": 1,
+      "message": "I suspect it\u0027d be much easier to read if you move this string concatenation out into its own `fmt.Sprintf` before use.",
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d465b8fb_bb94ee26",
         "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
         "patchSetId": 7
@@ -79,6 +113,24 @@
           ]
         }
       ],
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00782f5c_0b61289e",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-06T23:45:57Z",
+      "side": 1,
+      "message": "A `WaitGroup` has no concept of being inside a block so the language is not placing any such limits.",
+      "parentUuid": "d465b8fb_bb94ee26",
       "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
