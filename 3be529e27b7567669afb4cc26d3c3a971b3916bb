@@ -3,6 +3,166 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12cd09ca_93ab4ed7",
+        "filename": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-06T23:32:19Z",
+      "side": 1,
+      "message": "Per offline sync that we don\u0027t want to use indicator for non-cost items, for problem we try to solve here we can add a field like `lifeSpan` in Indicator.",
+      "fixSuggestions": [
+        {
+          "fixId": "3634de39_258eb369",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    // lifespan is the number of years the cost is valid for.\n    int32 lifespan \u003d 11;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7e0870_29fc600b",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-06T23:32:19Z",
+      "side": 1,
+      "message": "Should this be:\n```\nif ent \u003d\u003d nil {\n    if forgiveMissingEntries {\n        return 0, nil\n    } else {\n        Error out..\n    }\n}\n```\nRight now if `forgiveMissingEntries` is `false` and `ent` is `nil`, then you\u0027ll hit a nil pointer on below when reference `ent.Quantity` or `eng.CostIndicator`",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "49791b6a_258a5beb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\tif ent \u003d\u003d nil {\n\t\tif forgiveMissingEntries {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0, errors.New(\"missing cost indicator\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d375c5a_abbe9e6c",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-06T23:32:19Z",
+      "side": 1,
+      "message": "Should we use getter for nil protection?",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4fc980_25e85fec",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-06T23:32:19Z",
+      "side": 1,
+      "message": "Per offline sync, when an item with COST_CADENCE_ONE_TIME, it per hour cost is based on cost value, burnout rate, and life span.",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6539bc7c_b6a02414",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn utils.MustDivide(rawCost, amortizationTimeInYears*365), nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f54e895_2379fa45",
         "filename": "go/src/infra/cros/fleetcost/internal/costserver/testscenarios/cost_of_dut_test.go",
         "patchSetId": 1
@@ -28,6 +188,138 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878fb1d2_53894124",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-06T23:32:19Z",
+      "side": 1,
+      "message": "Make the name consist? E.g. if above function called `MoneyToFloat` then it\u0027s better to have `FloatToMoney` here.",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45a5a7fa_ce92f0f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\treturn FloatToMoney(val), nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "func FloatToMoney(val float64) *money.Money {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f656fa_dfe3c2cd",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-06T23:32:19Z",
+      "side": 1,
+      "message": "We should return error instead of panic here, as we\u0027re catching a invalid data/input, instead of a actual unexpected code error.",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad48aef8_c9d9e13c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "func MustDivide(x float64, y float64) (float64, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0, fmt.Errorf(\"numerator cannot be NaN\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0, fmt.Errorf(\"denominator cannot be NaN\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0, fmt.Errorf(\"denominator cannot be zero\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "\treturn x / y, nil\n"
             }
           ]
         }
