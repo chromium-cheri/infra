@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5bdd051_27594603",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-06T05:30:17Z",
+      "side": 1,
+      "message": "\"The number of different commits\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242dbad1_cf73e723",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-06T05:30:17Z",
+      "side": 1,
+      "message": "nit: \"Enable racing when using reclient, and fastlocal when using Siso\"?\n\n\"and/or\" here seems ambiguous",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 103
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae2e16d4_44ea4afb",
         "filename": "go/src/infra/build/bench/flags.go",
         "patchSetId": 4

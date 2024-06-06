@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82654d2_226231de",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-06T05:30:17Z",
+      "side": 1,
+      "message": "noob question: why print to stderr?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "a18926f5c83df48aa059d8c330946e3133ce5c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
