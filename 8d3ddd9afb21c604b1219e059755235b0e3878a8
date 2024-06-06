@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba885114_33667be5",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-06T04:34:23Z",
+      "side": 1,
+      "message": "Can `sort.Reserve` be used for this? https://pkg.go.dev/sort#example-Reverse",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a251c3_0bd5175a",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-06T04:34:23Z",
+      "side": 1,
+      "message": "Does this continue until `git log` reaches the oldest commit? Does it make sense to set a reasonable `--since`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "341d0dc2_b11b075d",
         "filename": "go/src/infra/build/bench/main.go",
         "patchSetId": 4
