@@ -23,6 +23,7 @@ enum IndicatorType {
     INDICATOR_TYPE_OPERATION = 8;
     INDICATOR_TYPE_CLOUD = 9;
     INDICATOR_TYPE_POWER = 10;
+    INDICATOR_TYPE_QUANTITY = 11;
 }
 
 // Location indicates location scope for costs that may vary in different sites.
@@ -60,4 +61,6 @@ message CostIndicator {
     string description = 10;
     // quantity is true when the value is a quantity and false when it is a cost.
     bool quantity = 11;
+    // numeric_value is the value as a float when the quantity is set.
+    float numeric_value = 12;
 }

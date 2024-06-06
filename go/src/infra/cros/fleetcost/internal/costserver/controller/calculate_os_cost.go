@@ -24,6 +24,9 @@ import (
 //
 // TODO(gregorynisbet): Remove this type. It duplicates the functionality of the datastore entity and protos.
 type IndicatorAttribute struct {
+	// ErrorHint is a description of what you were looking for.
+	// It gets inserted into the error message.
+	ErrorHint     string
 	IndicatorType fleetcostpb.IndicatorType
 	Board         string
 	Model         string
@@ -112,22 +115,39 @@ func CalculateCostForSingleChromeosDut(ctx context.Context, ic ufsAPI.FleetClien
 
 	m := data.GetMachine().GetChromeosMachine()
 
-	sharedCost, err := getSharedCost(ctx, location, forgiveMissingEntries)
+	amortizationTimeInYearsEnt, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+		ErrorHint:     "amortization time",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_QUANTITY,
+		Board:         "amortization",
+		Location:      fleetcostpb.Location_LOCATION_ALL,
+	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "get amortization time").Err()
 	}
-	dedicatedCost, err := getDUTDedicatedHardwareCost(ctx, m, servo, location, forgiveMissingEntries)
+
+	// TODO(gregorynisbet): This isn't ideal, but we need something.
+	amortizationTimeInYears := float64(20)
+	if amortizationTimeInYearsEnt != nil {
+		amortizationTimeInYears = amortizationTimeInYearsEnt.NumericValue
+	}
+
+	sharedCost, err := getSharedCost(ctx, location, forgiveMissingEntries, amortizationTimeInYears)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: shared").Err()
+	}
+
+	dedicatedCost, err := getDUTDedicatedHardwareCost(ctx, m, servo, location, forgiveMissingEntries, amortizationTimeInYears)
+	if err != nil {
+		return nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: dedicated").Err()
 	}
 	cloudCost, err := getCloudCost(ctx, location, forgiveMissingEntries)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: cloud").Err()
 	}
 
 	// Cost for labstation, which is special
 	if servo.GetServoHostname() != "" {
-		labstationCost, err := getLabstationHardwareCost(ctx, ic, servo.GetServoHostname(), location, forgiveMissingEntries)
+		labstationCost, err := getLabstationHardwareCost(ctx, ic, servo.GetServoHostname(), location, forgiveMissingEntries, amortizationTimeInYears)
 		if err != nil {
 			return nil, utils.MaybeErrorf(ctx, errors.Annotate(err, "calculate cost for single chromeos dut").Err())
 		}
@@ -141,7 +161,7 @@ func CalculateCostForSingleChromeosDut(ctx context.Context, ic ufsAPI.FleetClien
 }
 
 // getLabstationHardwareCost gets the hardware cost of a labstation
-func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostname string, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
+func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostname string, location fleetcostpb.Location, forgiveMissingEntries bool, amortizationInYears float64) (float64, error) {
 	data, err := ufsFetcher.GetChromeosDeviceData(ctx, ic, hostname)
 	if err != nil {
 		return 0, utils.MaybeErrorf(ctx, errors.Annotate(err, "get labstation cost").Err())
@@ -149,26 +169,26 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 	m := data.GetMachine().GetChromeosMachine()
 
 	sharedCost := 0.0
-	v, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+	v, err := GetAmortizedCostIndicatorValue(ctx, &IndicatorAttribute{
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_LABSTATION,
 		Board:         m.GetBuildTarget(),
 		Model:         m.GetModel(),
 
 		Sku:      m.GetSku(),
 		Location: location,
-	}, true, forgiveMissingEntries)
+	}, true, forgiveMissingEntries, amortizationInYears)
 	if err != nil {
 		return 0, utils.MaybeErrorf(ctx, errors.Annotate(err, "get labstation cost").Err())
 	}
 	sharedCost += v
 
-	v, err = GetCostIndicatorValue(ctx, &IndicatorAttribute{
+	v, err = GetAmortizedCostIndicatorValue(ctx, &IndicatorAttribute{
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_USBHUB,
 		Board:         "",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
-	}, true, forgiveMissingEntries)
+	}, true, forgiveMissingEntries, amortizationInYears)
 	if err != nil {
 		return 0.0, err
 	}
@@ -187,49 +207,55 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 }
 
 // getSharedCost gets the shared costs except for labstation costs.
-func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
+func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool, amortizationTimeInYears float64) (float64, error) {
 	sharedCost := 0.0
-	v, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+	v, err := GetAmortizedCostIndicatorValue(ctx, &IndicatorAttribute{
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Board:         "rack-networking",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
-	}, true, forgiveMissingEntries)
+	}, true, forgiveMissingEntries, amortizationTimeInYears)
 	if err != nil {
-		return 0.0, err
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	sharedCost += v
-	v, err = GetCostIndicatorValue(ctx, &IndicatorAttribute{
+
+	v, err = GetAmortizedCostIndicatorValue(ctx, &IndicatorAttribute{
+		ErrorHint:     "drone server costs",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Board:         "drone-server",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
-	}, true, forgiveMissingEntries)
+	}, true, forgiveMissingEntries, amortizationTimeInYears)
 	if err != nil {
-		return 0.0, err
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	sharedCost += v
-	v, err = GetCostIndicatorValue(ctx, &IndicatorAttribute{
+
+	v, err = GetAmortizedCostIndicatorValue(ctx, &IndicatorAttribute{
+		ErrorHint:     "rack setup costs",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Board:         "rack-setup",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
-	}, true, forgiveMissingEntries)
+	}, true, forgiveMissingEntries, amortizationTimeInYears)
 	if err != nil {
-		return 0.0, err
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	sharedCost += v
+
 	return sharedCost, nil
 }
 
 // getDUTDedicatedHardwareCost gets the acquisition cost of a DUT and servo, which are the only two
 // resources that are DUT-specific
-func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, servo *lab.Servo, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
+func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, servo *lab.Servo, location fleetcostpb.Location, forgiveMissingEntries bool, amortizationTimeInYears float64) (float64, error) {
 	out := 0.0
-	v, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+	ent, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+		ErrorHint:     "DUT cost",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_DUT,
 		Board:         m.GetBuildTarget(),
 		Model:         m.GetModel(),
@@ -237,33 +263,44 @@ func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, 
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return 0, err
+		return 0, errors.Annotate(err, "dut hardware cost for %q %q %q %v", m.GetBuildTarget(), servo, location.String(), forgiveMissingEntries).Err()
+	}
+	v, err := normalizeToHourlyCost(ent, amortizationTimeInYears, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	out += v
 	if servo != nil {
-		servoCost, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+		servoCost, err := GetAmortizedCostIndicatorValue(ctx, &IndicatorAttribute{
 			IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVO,
 			Board:         servo.GetServoType(),
 			Model:         "",
 			Sku:           "",
 			Location:      location,
-		}, true, forgiveMissingEntries)
+		}, true, forgiveMissingEntries, amortizationTimeInYears)
+
 		if err != nil {
-			return 0, err
+			return 0, errors.Annotate(err, "dut hardware cost for %q %q %q %v", m.GetBuildTarget(), servo, location.String(), forgiveMissingEntries).Err()
 		}
+
 		out += servoCost
 	}
 	return out, nil
 }
 
 func getCloudCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
-	v, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+	ent, err := GetCostIndicatorValue(ctx, &IndicatorAttribute{
+		ErrorHint:     "annual cloud cost",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_CLOUD,
 		Board:         "",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0, err
+	}
+	v, err := normalizeToHourlyCost(ent, 0, forgiveMissingEntries)
 	if err != nil {
 		return 0, err
 	}
