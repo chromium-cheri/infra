@@ -33,6 +33,24 @@
       "message": "I do wonder if it\u0027s possible that the very latest change is merged but for some reason, an old CL is in a bad state but still keep open. I think this CL should not be considered as pending CL but instead being abandoned.",
       "revId": "4d5aea1a1b20ab6bfb78a64f3d6b35e3a052832d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5872809a_1415f1d5",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-06-06T00:33:42Z",
+      "side": 1,
+      "message": "If that latest open CL is prior to a later merged CL, it could considered \"active\" after this. But it would likely not have CQ+2 set, at least not for long, so it would quickly be abandoned. But such a CL might not be abandoned in every run of a builder using this recipe. I think that\u0027s close enough, but I\u0027m happy to discuss more.\n\nI\u0027d like to search for `(is:open OR is:merged)` so I could handle this a little better, but the gerrit module in depot_tools doesn\u0027t support that.",
+      "parentUuid": "810a88b0_677a71f7",
+      "revId": "4d5aea1a1b20ab6bfb78a64f3d6b35e3a052832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
