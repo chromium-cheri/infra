@@ -18,6 +18,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2e16d4_44ea4afb",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T05:04:03Z",
+      "side": 1,
+      "message": "script?",
+      "range": {
+        "startLine": 137,
+        "startChar": 66,
+        "endLine": 137,
+        "endChar": 72
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c435646_cab3dac9",
+        "filename": "go/src/infra/build/bench/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T05:04:03Z",
+      "side": 1,
+      "message": "Does this work for Windows?",
+      "range": {
+        "startLine": 139,
+        "startChar": 43,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8798ec43_a1393e18",
@@ -36,6 +82,29 @@
         "startChar": 5,
         "endLine": 26,
         "endChar": 18
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17aa7eb4_fc8afe48",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T05:04:03Z",
+      "side": 1,
+      "message": "Is it possible to have test for this function?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 15
       },
       "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -89,6 +158,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52d4a11c_59fcec24",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T05:04:03Z",
+      "side": 1,
+      "message": "It is better to use\nhttps://pkg.go.dev/encoding/csv#Writer\n?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5562d71e_0f424783",
         "filename": "go/src/infra/build/bench/main.go",
         "patchSetId": 4
@@ -128,6 +220,29 @@
         "startChar": 0,
         "endLine": 303,
         "endChar": 2
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb50d45_74afd5e0",
+        "filename": "go/src/infra/build/bench/sysinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-06T05:04:03Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/github.com/shirou/gopsutil/v4@v4.24.5/mem#VirtualMemory\nmight be more better function as this package is still maintained.",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 52
       },
       "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
