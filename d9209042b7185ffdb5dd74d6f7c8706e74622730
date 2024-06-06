@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9132fd_8d986da6",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-06T08:31:15Z",
+      "side": 1,
+      "message": "Should this be `!inputRoot` as `InputRootAbsolutePath` can be false?",
+      "range": {
+        "startLine": 214,
+        "startChar": 45,
+        "endLine": 214,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f577e1b1_05d7c927",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/reproxyexec/reproxyexec.go",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "\t\tcmd.REProxyConfig.CanonicalizeWorkingDir \u003d !inputRoot\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9209042b7185ffdb5dd74d6f7c8706e74622730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
