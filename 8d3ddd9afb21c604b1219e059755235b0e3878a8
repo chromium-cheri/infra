@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d599857_d1c6c21e",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T05:07:25Z",
+      "side": 1,
+      "message": "Thanks for the pointer! I will add `@prod.google.com` to the list, because I confirmed that it indeed shows up as an author in the commit history a few times in the last two years:\n\n```\n$ git log --format\u003d\u0027%ae\u0027 --since\u003d2023-01-01 | fgrep \u0027@prod.google.com\u0027 | wc -l\n10\n```",
+      "parentUuid": "8798ec43_a1393e18",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17aa7eb4_fc8afe48",
@@ -133,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b98f03_f3928d58",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T05:07:25Z",
+      "side": 1,
+      "message": "It seems like this does something different and is only useful combined with other functions from the sort package: https://stackoverflow.com/a/34816623/1097141\n\nHowever, it seems like Go recently added something that we can use here: https://pkg.go.dev/slices#Reverse\n\nI\u0027ve changed it to use that - thank you!",
+      "parentUuid": "ba885114_33667be5",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a251c3_0bd5175a",
@@ -146,6 +194,30 @@
       "writtenOn": "2024-06-06T04:34:23Z",
       "side": 1,
       "message": "Does this continue until `git log` reaches the oldest commit? Does it make sense to set a reasonable `--since`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b86314_dfd3aacc",
+        "filename": "go/src/infra/build/bench/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T05:07:25Z",
+      "side": 1,
+      "message": "No, because we read line-by-line from the stdout pipe and in line 79 close the pipe, which will send SIGPIPE to `git log`, causing it to exit. :)",
+      "parentUuid": "85a251c3_0bd5175a",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -204,6 +276,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af5356ff_b93a68e6",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T05:07:25Z",
+      "side": 1,
+      "message": "I think the tool should support both already!\n\n\u003e Multiple clean builds at a certain revision\n\nThis runs 5 clean build of revision aa016672dab94:\n`bench -clean -runs 5 -revision aa016672dab94`\n\n\u003e Incremental builds (one build per revision)\n\nThis runs a benchmark doing a single run of incrementally building 20 human-authored commits, going back from revision aa016672dab94:\n`bench -commits 20 -revision aa016672dab94`\n\n\u003e Is there a use case when we would want to measure multiple runs for each revision?\n\nI think that can be useful if you want to run an incremental build benchmark multiple times to reduce noise in the data, or you want to ensure that by the second or third run all of the builds are 100% cache hit.",
+      "parentUuid": "5562d71e_0f424783",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "341d0dc2_b11b075d",
         "filename": "go/src/infra/build/bench/main.go",
         "patchSetId": 4
@@ -215,6 +311,30 @@
       "writtenOn": "2024-06-06T04:16:38Z",
       "side": 1,
       "message": "Is this sufficient to check the necessity of `gn gen`? \nChanging BUILD.gn also could trigger `gn gen`. \n\nSo, I wonder if it always should run `gn gen` before taking benchmark.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 2
+      },
+      "revId": "8d3ddd9afb21c604b1219e059755235b0e3878a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a655347f_471903a8",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-06T05:07:25Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right that any changes to various *.gn, *.gni, etc. files would require rerunning `gn gen`! However, it\u0027s not super important to get this right here, because Ninja or Siso will rerun `gn gen` anyway if it\u0027s required.\n\nSo, that leaves the question why do we run it at all, and why with these conditions (and not just always)?\n\n1) Running it always is never incorrect, but takes additional time that would be nice to not have to spend on a benchmark. Also it will cause the mtime of all Ninja files to change, so in case a build system does something smart about only parsing Ninja files that have changed since the last time, it would break that.\n2) Never running it ourselves and always leaving it to the build system instead fails when the output directory didn\u0027t exist yet, or if it\u0027s empty or doesn\u0027t contain the necessary build.ninja file that would cause the invocation of `gn gen`.\n\nBy running it ourselves when the output directory is new / empty, or the args changed, we ensure that `gn clean` or Ninja / Siso will never fail due to missing build files. We also avoid that the first run of each benchmarks takes longer due to having to run `gn gen`.",
+      "parentUuid": "341d0dc2_b11b075d",
       "range": {
         "startLine": 291,
         "startChar": 0,
