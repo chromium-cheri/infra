@@ -9,3 +9,6 @@ type IndicatorAttribute = indicatorAttribute
 
 // Export functions as variables
 var GetCostIndicatorValue = getCostIndicatorValue
+var GetIndicatorFallbacks = getIndicatorFallbacks
+var NewIndicatorAttribute = newIndicatorAttribute
+var CalculateCostForSingleChromeosDut = calculateCostForSingleChromeosDut
