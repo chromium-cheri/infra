@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07f8eef2_c1eccf8e",
+        "filename": "go/src/infra/tools/dirmd/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-07T17:14:37Z",
+      "side": 1,
+      "message": "I think `--is-inside-git-dir` only returns true if cwd is inside the `.git` dir\n\nFor example, if `~/workspace/foo` is the repo root:\n\n```\ngit -C ~/workspace/foo/.git rev-parse --is-inside-git-dir -\u003e true\ngit -C ~/workspace/foo/sub_dir rev-parse --is-inside-git-dir -\u003e false\ngit -C ~/workspace/foo/sub_dir rev-parse --is-inside-work-tree -\u003e true\n```",
+      "parentUuid": "fb802c04_9f36784b",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "ce73b2544500262f00eb936f055f36011ab8b5b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcffa71d_330816c7",
         "filename": "go/src/infra/tools/dirmd/git/git.go",
         "patchSetId": 1
@@ -55,6 +79,30 @@
       "writtenOn": "2024-06-07T01:48:59Z",
       "side": 1,
       "message": "nit: false will be returned instead of error?",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "ce73b2544500262f00eb936f055f36011ab8b5b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2169f5e_efe38e3b",
+        "filename": "go/src/infra/tools/dirmd/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-07T17:14:37Z",
+      "side": 1,
+      "message": "No, this is correct. In the same example where `~/workspace/foo` is the repo root, `git -C ~/workspace/bar_is_not_a_git_repo rev-parse --is-inside-work-tree` will give you an error \"fatal: not a git repository\" instead of returning false. Which sounds weird to me but it is the current behavior.\n\nI also don\u0027t quite know when this command would return false, maybe it\u0027s in the case where `.git` dir lives outside of the the work tree (git repo) and the command is running in the `.git` dir.",
+      "parentUuid": "bcffa71d_330816c7",
       "range": {
         "startLine": 55,
         "startChar": 5,
