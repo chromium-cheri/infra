@@ -27,6 +27,25 @@ PROJECT_REDIRECT_MAP = {
     'webrtc': 'http://issues.webrtc.org',
 }
 
+# For project that is migrated to chromium as subcomponent
+# we should set componet id value while rediret.
+PROJECT_COMPONENT_ID_MAP = {
+    'angleproject': 853171,
+    'boringssl': 1590116,
+    'chromium': 1363614,
+    'dawn': 1570784,
+    'fuchsia': 1360843,
+    'gerrit': 1370273,
+    'git': 1320275,
+    'libyuv': 1363539,
+    'pdfium': 1586257,
+    'pigweed': 1194524,
+    'skia': 1363359,
+    'tint': 1571063,
+    'v8': 1456969,
+    'webrtc': 1363538,
+}
+
 MAX_MONORAIL_ISSUE_ID = 10000000
 
 TRACKER_SEARCH_KEY_MAP = {
@@ -82,7 +101,9 @@ def GetNewIssueParams(params: MultiDict, project_name: str):
   # If no component exists, add the default component.
   # It is required to append component before appending custom fields.
   if not has_append_component:
-    new_issue_params.append(('component', DEFAULT_COMPONENT_ID))
+    project_component_id = PROJECT_COMPONENT_ID_MAP.get(
+        project_name, DEFAULT_COMPONENT_ID)
+    new_issue_params.append(('component', project_component_id))
 
   if params.get('summary', type=str):
     new_issue_params.append(('title', params.get('summary', type=str)))
@@ -113,7 +134,9 @@ def GetNewIssueParams(params: MultiDict, project_name: str):
   return urllib.parse.urlencode(new_issue_params)
 
 def GetSearchQuery(project_name, params):
-  if not params:
+  componentId = PROJECT_COMPONENT_ID_MAP.get(project_name, "")
+
+  if not params and not componentId:
     return ''
 
   search_conds = []
@@ -137,6 +160,9 @@ def GetSearchQuery(project_name, params):
       search_conds.append(cond)
 
   query_string = ''
+  if componentId:
+    query_string += 'componentid:' + str(componentId)
+
   for cond in search_conds:
     condition_pair = _ConvertSearchCondition(project_name, cond)
     if condition_pair:
