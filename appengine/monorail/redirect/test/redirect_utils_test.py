@@ -31,6 +31,23 @@ class TestRedirectUtils(unittest.TestCase):
     self.assertEqual(expected, get)
 
   @patch("redirect.redirect_project_template.RedirectProjectTemplate.Get")
+  def testNewIssueParams_withComponentId(self, fake_redirectProjectTemplate):
+    fake_redirectProjectTemplate.return_value = None, None
+    params = werkzeug.datastructures.MultiDict(
+        [
+            ('summary', 'this is a summary'),
+            ('owner', 'test@google.com'),
+            ('description', 'task'),
+            ('cc', 'c1@google.com,c2@google.com'),
+        ])
+    expected = (
+        'component=1590116&title=this+is+a+summary&description=task&'
+        'cc=c1%40google.com%2Cc2%40google.com&assignee=test')
+
+    get = redirect_utils.GetNewIssueParams(params, 'boringssl')
+    self.assertEqual(expected, get)
+
+  @patch("redirect.redirect_project_template.RedirectProjectTemplate.Get")
   def testNewIssueRedirectWithTemplateParam(self, fake_redirectProjectTemplate):
     fake_redirectProjectTemplate.return_value = '1', '2'
     params = werkzeug.datastructures.MultiDict(
@@ -160,6 +177,16 @@ class TestRedirectUtils(unittest.TestCase):
     expected = 'q=is%3Aopen+assignee%3A%28me%29'
 
     get = redirect_utils.GetSearchQuery('project', params)
+    self.assertEqual(expected, get)
+
+  @patch("redirect.redirect_custom_labels.RedirectCustomLabelsToHotlists.Get")
+  def testGetSearchQueryWithComponent(
+      self, fake_redirect_custom_labels_to_hotlists):
+    fake_redirect_custom_labels_to_hotlists.return_value = None
+    params = werkzeug.datastructures.MultiDict([])
+    expected = 'q=componentid%3A1590116+is%3Aopen'
+
+    get = redirect_utils.GetSearchQuery('boringssl', params)
     self.assertEqual(expected, get)
 
   @patch("redirect.redirect_custom_labels.RedirectCustomLabelsToHotlists.Get")
