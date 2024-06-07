@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80668931_de188251",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-07T23:51:31Z",
+      "side": 1,
+      "message": "Let\u0027s just have the command import and call a library. Move the notifier function here. Unclear to me why these are such large green diffs when things are just being moved?",
+      "revId": "c3909c60ea871022d11cc671f3a74b9d2f614b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a7eeac9_d76263c5",
         "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
         "patchSetId": 3
@@ -14,6 +31,30 @@
       "writtenOn": "2024-06-07T23:47:05Z",
       "side": 1,
       "message": "@ashishgandhi@google.com I figured out the other bug with this service. The timer is never reset, so it fires at some point and never fires again. This causes the job to hang on the last batch since it doesn\u0027t reach the `updateBatchSize`.\n\nNot sure if that is the best place to place the timer reset though.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 2
+      },
+      "revId": "c3909c60ea871022d11cc671f3a74b9d2f614b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e095fd9_4b3016b4",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-07T23:51:31Z",
+      "side": 1,
+      "message": "I don\u0027t this much of a change is needed. Need to just use `time.NewTicker` instead.",
+      "parentUuid": "5a7eeac9_d76263c5",
       "range": {
         "startLine": 158,
         "startChar": 0,
