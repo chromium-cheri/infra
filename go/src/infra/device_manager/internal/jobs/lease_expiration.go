@@ -1,0 +1,272 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package jobs
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"strings"
+	"sync"
+	"time"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"go.chromium.org/luci/common/logging"
+
+	"infra/device_manager/internal/controller"
+	"infra/device_manager/internal/database"
+	"infra/device_manager/internal/external"
+	"infra/device_manager/internal/frontend"
+	"infra/device_manager/internal/model"
+	"infra/libs/fleet/device"
+	ufsUtil "infra/unifiedfleet/app/util"
+)
+
+const (
+	// maxExpiryJobs sets the maximum concurrent jobs for this cron.
+	maxExpiryJobs = 100
+	// batchSize sets the maximum batch size for updates.
+	batchSize = 1000
+)
+
+var expiryWg sync.WaitGroup
+
+// ExpireLeases is the cron to end all expired Leases and release the
+// corresponding Devices. First, it gets all the expired leases. In batches, it
+// sends the leases to a worker
+func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) error {
+	expiredLeases, err := getAllExpiredLeases(ctx, serviceClients)
+	if err != nil {
+		return err
+	}
+	logging.Debugf(ctx, "ExpireLeases: found %d expired leases", len(expiredLeases))
+
+	// loop through all expired leases and release the Devices
+	waitQueue := make(chan struct{}, maxExpiryJobs)
+	for i := 0; i < len(expiredLeases); i += batchSize {
+		end := i + batchSize
+		if end > len(expiredLeases) {
+			end = len(expiredLeases)
+		}
+
+		batch := expiredLeases[i:end]
+		waitQueue <- struct{}{}
+		expiryWg.Add(1)
+		go releaseDeviceWorker(ctx, waitQueue, serviceClients.DBClient.Conn, batch, i)
+	}
+	expiryWg.Wait()
+	close(waitQueue)
+
+	return nil
+}
+
+// getAllExpiredLeases retrieves all expired leases from db
+func getAllExpiredLeases(ctx context.Context, serviceClients frontend.ServiceClients) ([]model.DeviceLeaseRecord, error) {
+	timeNow := time.Now()
+	logging.Debugf(ctx, "ExpireLeases: getting leases expired before %v", timeNow)
+
+	var (
+		leases        []model.DeviceLeaseRecord
+		leasesBatch   []model.DeviceLeaseRecord
+		nextPageToken database.PageToken
+		err           error
+	)
+
+	filter := fmt.Sprintf("expiration_time <= %s AND released_time IS NULL", timeNow.Format(time.RFC3339Nano))
+	for {
+		leasesBatch, nextPageToken, err = model.ListLeases(ctx, serviceClients.DBClient.Conn, nextPageToken, 1, filter)
+		if err != nil {
+			return nil, err
+		}
+		logging.Debugf(ctx, "ExpireLeases: next page token: %s", nextPageToken)
+
+		leases = append(leases, leasesBatch...)
+		if nextPageToken == "" {
+			break
+		}
+	}
+	return leases, nil
+}
+
+// releaseDeviceWorker releases a list of expired leases and their corresponding
+// Devices.
+func releaseDeviceWorker(ctx context.Context, queue <-chan struct{}, db *sql.DB, leases []model.DeviceLeaseRecord, batchN int) {
+	defer func() {
+		<-queue
+		expiryWg.Done()
+	}()
+
+	var (
+		deviceIDs = make([]string, len(leases))
+		leaseIDs  = make([]string, len(leases))
+	)
+
+	for i, l := range leases {
+		deviceIDs[i] = l.DeviceID
+		leaseIDs[i] = l.ID
+	}
+
+	logging.Debugf(ctx, "All Devices to be released: %v", deviceIDs)
+	logging.Debugf(ctx, "All leases to be released: %v", leaseIDs)
+
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		panic("failed to start database transaction")
+	}
+
+	timeNow := time.Now()
+
+	// Mark all leases as released.
+	bulkReleaseLeases(ctx, tx, leaseIDs, timeNow)
+
+	// Try to pull dimensions from Device. Mark as inactive if not found.
+	updatedDevices := constructUpdatedDevices(ctx, tx, deviceIDs, timeNow)
+
+	// bulk update and release Devices.
+	bulkReleaseDevices(ctx, tx, updatedDevices, batchN)
+
+	if err = tx.Commit(); err != nil {
+		panic(err)
+	}
+}
+
+// bulkReleaseLeases marks leases as released.
+func bulkReleaseLeases(ctx context.Context, tx *sql.Tx, leaseIDs []string, timeNow time.Time) {
+	releaseLeaseQuery := `
+		UPDATE "DeviceLeaseRecords"
+		SET
+			released_time = $1,
+			last_updated_time = $1
+		WHERE
+			id IN (%s)`
+	releaseLeaseQuery = fmt.Sprintf(releaseLeaseQuery, "'"+strings.Join(leaseIDs, "' , '")+"'")
+	_, err := tx.QueryContext(ctx, releaseLeaseQuery, timeNow)
+	if err != nil {
+		logging.Errorf(ctx, "failed to mark leases as released with query %s: %v", releaseLeaseQuery, err)
+		panic(err)
+	}
+}
+
+// constructUpdatedDevices constructs Devices using updated information.
+func constructUpdatedDevices(ctx context.Context, tx *sql.Tx, deviceIDs []string, timeNow time.Time) []model.Device {
+	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
+	client, err := external.NewUFSClient(ctx, external.UFSServiceURI)
+	if err != nil {
+		panic(err)
+	}
+
+	reportFunc := func(e error) { logging.Debugf(ctx, "sanitize dimensions: %s\n", e) }
+	updatedDevices := make([]model.Device, len(deviceIDs))
+
+	// TODO: parallelize getting dims from UFS
+	for i, id := range deviceIDs {
+		d := model.Device{
+			ID:              id,
+			DeviceState:     "DEVICE_STATE_AVAILABLE",
+			IsActive:        true,
+			LastUpdatedTime: timeNow,
+		}
+		dims, err := device.GetOSResourceDims(ctx, client, reportFunc, id)
+		if err != nil {
+			switch status.Code(err) {
+			case codes.NotFound:
+				d.IsActive = false
+			default:
+				logging.Errorf(ctx, "failed to get dims for %s: %s", id, err)
+			}
+		}
+
+		if dims != nil {
+			d.SchedulableLabels = controller.SwarmingDimsToLabels(ctx, dims)
+		}
+		updatedDevices[i] = d
+	}
+	return updatedDevices
+}
+
+// bulkReleaseDevices releases a list of Devices in bulk
+func bulkReleaseDevices(ctx context.Context, tx *sql.Tx, updatedDevices []model.Device, batchN int) {
+	var (
+		createQuery = `
+			CREATE TEMPORARY TABLE temp_devices_%d (
+				id VARCHAR PRIMARY KEY,
+				device_state VARCHAR,
+				is_active BOOL,
+				schedulable_labels JSONB,
+				last_updated_time TIMESTAMP WITHOUT TIME ZONE
+			) ON COMMIT DROP;`
+		insertStmt = `
+			INSERT INTO temp_devices_%d (
+				id,
+				device_state,
+				is_active,
+				schedulable_labels,
+				last_updated_time
+			) VALUES %s;`
+		updateQuery = `
+			UPDATE "Devices" d
+			SET
+				device_state = td.device_state,
+				is_active = td.is_active,
+				schedulable_labels = td.schedulable_labels,
+				last_updated_time = td.last_updated_time
+			FROM temp_devices_%d td
+			WHERE d.id = td.id;`
+	)
+
+	// Create temporary table.
+	_, err := tx.ExecContext(ctx, fmt.Sprintf(createQuery, batchN))
+	if err != nil {
+		logging.Errorf(ctx, "error creating temp table: %w", err)
+		panic(err)
+	}
+
+	// Populate temporary table.
+	valueStrings := []string{}
+	valueArgs := []interface{}{}
+	for _, device := range updatedDevices {
+		valueStrings = append(
+			valueStrings,
+			fmt.Sprintf("($%d, $%d, $%d, $%d, $%d)", len(valueArgs)+1, len(valueArgs)+2, len(valueArgs)+3, len(valueArgs)+4, len(valueArgs)+5),
+		)
+		valueArgs = append(
+			valueArgs,
+			device.ID,
+			device.DeviceState,
+			device.IsActive,
+			device.SchedulableLabels,
+			device.LastUpdatedTime,
+		)
+	}
+
+	stmt := fmt.Sprintf(insertStmt, batchN, strings.Join(valueStrings, ","))
+	logging.Debugf(ctx, "Insert statement: %s", stmt)
+	res, err := tx.ExecContext(ctx, stmt, valueArgs...)
+	if err != nil {
+		logging.Errorf(ctx, "error inserting batch into temp table: %w", err)
+		panic(err)
+	}
+
+	n, err := res.RowsAffected()
+	if err != nil {
+		panic(err)
+	}
+	logging.Debugf(ctx, "Batch processed %d rows in Devices table", n)
+
+	// Perform the bulk update and mark Devices as available.
+	res, err = tx.ExecContext(ctx, fmt.Sprintf(updateQuery, batchN))
+	if err != nil {
+		logging.Errorf(ctx, "error updating Devices table: %w", err)
+		panic(err)
+	}
+
+	n, err = res.RowsAffected()
+	if err != nil {
+		panic(err)
+	}
+	logging.Debugf(ctx, "Batch processed %d rows in Devices table", n)
+}
