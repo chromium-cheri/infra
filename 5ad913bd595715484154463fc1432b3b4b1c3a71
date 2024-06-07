@@ -16,6 +16,24 @@
       "message": "please move it inside SIMProfileInfo and keep short name as in other CL.",
       "revId": "5ad913bd595715484154463fc1432b3b4b1c3a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfdecdf_9f6c1105",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-07T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae3a923_fef8d871",
+      "revId": "5ad913bd595715484154463fc1432b3b4b1c3a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
