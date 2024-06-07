@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7f291c_ae39f471",
+        "filename": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12cd09ca_93ab4ed7",
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7e0870_29fc600b",
@@ -97,6 +115,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a7a600_9384f229",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7e0870_29fc600b",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d375c5a_abbe9e6c",
@@ -110,6 +152,30 @@
       "writtenOn": "2024-06-06T23:32:19Z",
       "side": 1,
       "message": "Should we use getter for nil protection?",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf8611b_3951cd7d",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "`ent` is a datastore entity not a proto. It doesn\u0027t have getters.",
+      "parentUuid": "4d375c5a_abbe9e6c",
       "range": {
         "startLine": 33,
         "startChar": 35,
@@ -161,6 +227,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2740ab_963db99c",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4fc980_25e85fec",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f54e895_2379fa45",
@@ -192,6 +282,24 @@
           ]
         }
       ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdc8026_c124cec9",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/testscenarios/cost_of_dut_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f54e895_2379fa45",
       "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -243,6 +351,30 @@
           ]
         }
       ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7029e09d_593317a3",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878fb1d2_53894124",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 15
+      },
       "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -324,6 +456,30 @@
           ]
         }
       ],
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999c5efd_356d91d0",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T00:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f656fa_dfe3c2cd",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 34
+      },
       "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
