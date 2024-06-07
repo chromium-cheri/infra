@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb71a384_8b13c21b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-07T19:52:57Z",
+      "side": 1,
+      "message": "is the `.(string)` safe in the null event?",
+      "range": {
+        "startLine": 282,
+        "startChar": 28,
+        "endLine": 282,
+        "endChar": 38
+      },
+      "revId": "fbf00eef23c36074623f48fa7a12fb8c16ec0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c53805d_37b17640",
+        "filename": "go/src/infra/cros/cmd/container_uprev/cli/abstract_command.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-07T19:52:57Z",
+      "side": 1,
+      "message": "the [2:] is standard go practice for CLI Args?",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "fbf00eef23c36074623f48fa7a12fb8c16ec0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598a2825_b3818363",
+        "filename": "go/src/infra/cros/cmd/container_uprev/cli/cli_command.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-07T19:52:57Z",
+      "side": 1,
+      "message": "trust-me-bro?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 136
+      },
+      "revId": "fbf00eef23c36074623f48fa7a12fb8c16ec0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dd3c15_db352a55",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/sha_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-07T19:52:57Z",
+      "side": 1,
+      "message": "some whitespace nits here\n\nalso; do we want a retry here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 7
+      },
+      "revId": "fbf00eef23c36074623f48fa7a12fb8c16ec0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73516e4f_5ffa80e5",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/sha_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-07T19:52:57Z",
+      "side": 1,
+      "message": "so the DB scehma is:\n\n```\nCONTAINER NAME | DATUM\n______________________________\nTTCP            | {digest: abc:123, prevDigest: ABC:123}\n\n```\n\n?",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "fbf00eef23c36074623f48fa7a12fb8c16ec0e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
