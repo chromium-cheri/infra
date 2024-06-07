@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f18f8c1_dd15b371",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T18:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44aad3f8_625f7e42",
+      "revId": "9e562d22298c56ad5ea504ba1676ad5da8133ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76142530_4f7a29bf",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-06-07T01:16:12Z",
       "side": 1,
       "message": "Unexpected empty line?",
+      "revId": "9e562d22298c56ad5ea504ba1676ad5da8133ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5580c35_d2a34135",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-07T18:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76142530_4f7a29bf",
       "revId": "9e562d22298c56ad5ea504ba1676ad5da8133ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
