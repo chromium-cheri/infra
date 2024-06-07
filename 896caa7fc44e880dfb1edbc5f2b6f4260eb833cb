@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552b381a_7da44898",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-06-07T22:03:23Z",
+      "side": 1,
+      "message": "style nit: component_id\nstyle nit: single quotes",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a76d828_980da230",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/monorail/redirect/redirect_utils.py",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "  component_id \u003d PROJECT_COMPONENT_ID_MAP.get(project_name, \u0027\u0027)\n"
+            },
+            {
+              "path": "appengine/monorail/redirect/redirect_utils.py",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "  if not params and not component_id:\n"
+            },
+            {
+              "path": "appengine/monorail/redirect/redirect_utils.py",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "  if component_id:\n    query_string +\u003d \u0027componentid:\u0027 + str(component_id)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "896caa7fc44e880dfb1edbc5f2b6f4260eb833cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f40b6e_4ac6560e",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-06-07T22:03:23Z",
+      "side": 1,
+      "message": "There should be no componentid in the query if it\u0027s the top-level component of a tracker",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "896caa7fc44e880dfb1edbc5f2b6f4260eb833cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
