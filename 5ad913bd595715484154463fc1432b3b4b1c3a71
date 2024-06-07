@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae3a923_fef8d871",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-07T17:50:31Z",
+      "side": 1,
+      "message": "please move it inside SIMProfileInfo and keep short name as in other CL.",
+      "revId": "5ad913bd595715484154463fc1432b3b4b1c3a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
