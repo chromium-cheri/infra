@@ -186,6 +186,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8310c73_f6498b25",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-07T01:16:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1bf8611b_3951cd7d",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "3be529e27b7567669afb4cc26d3c3a971b3916bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4fc980_25e85fec",

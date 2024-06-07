@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c17e3fa_05ba65fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-07T01:16:12Z",
+      "side": 1,
+      "message": "SGTM % two place need fix",
+      "revId": "9e562d22298c56ad5ea504ba1676ad5da8133ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44aad3f8_625f7e42",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-07T01:16:12Z",
+      "side": 1,
+      "message": "1. Avoid hardcode 24*365 `utils.SafeDivide(rawCost, ent.AmortizationInYears) * yearToHour`\n2. I think we need to account burnout rate in here, so it\u0027s something like:\n```\nyearlyCost, err \u003d utils.SafeDivide(rawCost, ent.AmortizationInYears)\nif err !\u003d nil {\n    Error handling ....\n}\nreturn (yearlyCost + rawCost * burnoutRate) * yearToHour, nil\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "974ff0d6_01236895",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn utils.SafeDivide(rawCost, ent.AmortizationInYears) * yearToHour, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e562d22298c56ad5ea504ba1676ad5da8133ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76142530_4f7a29bf",
+        "filename": "go/src/infra/cros/fleetcost/internal/validation/validate-ci.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-07T01:16:12Z",
+      "side": 1,
+      "message": "Unexpected empty line?",
+      "revId": "9e562d22298c56ad5ea504ba1676ad5da8133ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
