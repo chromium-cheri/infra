@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95fe722_ccbe12a8",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-08T00:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80668931_de188251",
+      "revId": "c3909c60ea871022d11cc671f3a74b9d2f614b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a7eeac9_d76263c5",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I don\u0027t this much of a change is needed. Need to just use `time.NewTicker` instead.",
       "parentUuid": "5a7eeac9_d76263c5",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 2
+      },
+      "revId": "c3909c60ea871022d11cc671f3a74b9d2f614b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637d60b8_2f873dd0",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-08T00:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e095fd9_4b3016b4",
       "range": {
         "startLine": 158,
         "startChar": 0,
