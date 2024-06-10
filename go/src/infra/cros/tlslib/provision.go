@@ -586,12 +586,58 @@ func wait(ctx context.Context, c *ssh.Client) error {
 
 func rebootDUT(ctx context.Context, c *ssh.Client) error {
 	// Reboot, ignoring the SSH disconnection.
+
+	// On cloudbots, reboot never returned even after the DUT has been rebooted.
+	// It does return by checking client connection periodically.
+	if id, found := os.LookupEnv("SWARMING_BOT_ID"); found && strings.HasPrefix(id, "cloudbots-") {
+		log.Printf("Running reboot on cloudbots")
+		go func() {
+			t := time.NewTimer(15 * time.Second)
+			for {
+				select {
+				case <-t.C:
+					_, _, err := c.SendRequest("keepalive@openssh.org", true, nil)
+					log.Printf("cloudbots-dut reboot connection alive=%v", err == nil)
+					t.Reset(15 * time.Second)
+					return
+				case <-ctx.Done():
+					if !t.Stop() {
+						<-t.C
+					}
+					return
+				}
+			}
+		}()
+	}
 	_ = runCmd(c, "reboot")
 	return wait(ctx, c)
 }
 
 func hardRebootDUT(ctx context.Context, c *ssh.Client) error {
 	// Hard reboot, ignoring the SSH disconnection.
+
+	// On cloudbots, reboot never returned even after the DUT has been rebooted.
+	// It does return by checking client connection periodically.
+	if id, found := os.LookupEnv("SWARMING_BOT_ID"); found && strings.HasPrefix(id, "cloudbots-") {
+		log.Printf("Running hard reboot on cloudbots")
+		go func() {
+			t := time.NewTimer(15 * time.Second)
+			for {
+				select {
+				case <-t.C:
+					_, _, err := c.SendRequest("keepalive@openssh.org", true, nil)
+					log.Printf("cloudbots-dut hard reboot connection alive=%v", err == nil)
+					t.Reset(15 * time.Second)
+					return
+				case <-ctx.Done():
+					if !t.Stop() {
+						<-t.C
+					}
+					return
+				}
+			}
+		}()
+	}
 	_ = runCmd(c, "/bin/echo \"b\" > /proc/sysrq-trigger")
 	return wait(ctx, c)
 }
