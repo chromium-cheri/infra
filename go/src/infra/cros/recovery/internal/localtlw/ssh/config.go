@@ -211,6 +211,7 @@ func (c *config) addHostConfig(hc *hostConfig) {
 	if hc == nil {
 		return
 	}
+	fmt.Println("hostConfig: reg:%s, sectionHost:%s", hc.hostRe, hc.section.hostname)
 	if len(c.hostConfigs) > 0 {
 		c.hostConfigs = append(c.hostConfigs, c.hostConfigs[len(c.hostConfigs)-1])
 		c.hostConfigs[len(c.hostConfigs)-2] = hc
