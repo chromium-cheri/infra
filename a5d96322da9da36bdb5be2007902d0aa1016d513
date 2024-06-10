@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f16f0bb_bca13c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-06-10T22:43:33Z",
+      "side": 1,
+      "message": "LGTM + nit",
+      "revId": "a5d96322da9da36bdb5be2007902d0aa1016d513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1f9ab0_1a2de60c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3123,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-06-10T22:43:33Z",
+      "side": 1,
+      "message": "What is `battery_tempc`? Can it be refactored to `battery_temp_c`?",
+      "range": {
+        "startLine": 3123,
+        "startChar": 19,
+        "endLine": 3123,
+        "endChar": 33
+      },
+      "revId": "a5d96322da9da36bdb5be2007902d0aa1016d513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
