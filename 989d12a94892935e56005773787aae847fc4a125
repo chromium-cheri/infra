@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25ffa84_39b25c5a",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-10T20:18:47Z",
+      "side": 1,
+      "message": "Define to reuse within each of these func",
+      "range": {
+        "startLine": 594,
+        "startChar": 2,
+        "endLine": 610,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b3eeae5_53f7735f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 586,
+                "startChar": 0,
+                "endLine": 586,
+                "endChar": 0
+              },
+              "replacement": "\nfunc keepalive(ctx context.Context, c *ssh.Client) {\n\tt :\u003d time.NewTimer(15 * time.Second)\n\tfor {\n\t\tselect {\n\t\tcase \u003c-t.C:\n\t\t\t_, _, err :\u003d c.SendRequest(\"keepalive@openssh.org\", true, nil)\n\t\t\tlog.Printf(\"keepalive connection alive\u003d%v\", err \u003d\u003d nil)\n\t\t\tt.Reset(15 * time.Second)\n\t\t\treturn\n\t\tcase \u003c-ctx.Done():\n\t\t\tif !t.Stop() {\n\t\t\t\t\u003c-t.C\n\t\t\t}\n\t\t\treturn\n\t\t}\n\t}\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 594,
+                "startChar": 0,
+                "endLine": 611,
+                "endChar": 0
+              },
+              "replacement": "\t\tgo keepalive(ctx, c)\n"
+            },
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 623,
+                "startChar": 0,
+                "endLine": 640,
+                "endChar": 0
+              },
+              "replacement": "\t\tgo keepalive(ctx, c)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "989d12a94892935e56005773787aae847fc4a125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
