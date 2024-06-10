@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20445ec2_8738bec5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-10T20:36:02Z",
+      "side": 1,
+      "message": "Increased exec timeout in follow up CL.",
+      "parentUuid": "f1f46f1b_2d0da224",
+      "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "883d36f8_e853790c",
@@ -107,6 +125,30 @@
           ]
         }
       ],
+      "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dda6e8d_2a9788ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-06-10T20:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883d36f8_e853790c",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 89
+      },
       "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
