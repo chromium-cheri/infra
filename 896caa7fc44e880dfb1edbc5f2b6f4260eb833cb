@@ -131,6 +131,30 @@
       },
       "revId": "896caa7fc44e880dfb1edbc5f2b6f4260eb833cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cb74f7_5454286b",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-06-10T22:51:50Z",
+      "side": 1,
+      "message": "Thank you! Excluding them is slightly better for usability because it will create shorter URLs for what is already the default search.",
+      "parentUuid": "05674796_0f979eaa",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "896caa7fc44e880dfb1edbc5f2b6f4260eb833cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
