@@ -16,6 +16,99 @@
       "message": "Ready for review",
       "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e55d0c_91d8d6df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-10T17:28:36Z",
+      "side": 1,
+      "message": "LGTM % commenst",
+      "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f46f1b_2d0da224",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-10T17:28:36Z",
+      "side": 1,
+      "message": "q: do we want to increase timeout for the action as Isee more command to run and timeout is 180seconds.",
+      "fixSuggestions": [
+        {
+          "fixId": "6396a355_597c6715",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "\twaitTimeout :\u003d argsMap.AsDuration(ctx, \"wait_connected_timeout\", 180, time.Second)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883d36f8_e853790c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-10T17:28:36Z",
+      "side": 1,
+      "message": "nits: i think that is good detail for the logs message.",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc96455f_ce042eef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Debugf(ctx, \"Skipping slot: %d, more than 1 profile detected, only 1 profile is supported\", si.GetSlotId())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7696d479cba9fe824e0ba4ebce5e805d512f6893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
