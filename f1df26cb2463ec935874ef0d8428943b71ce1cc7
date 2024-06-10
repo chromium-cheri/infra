@@ -22,6 +22,30 @@
       },
       "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1657fab0_a34e6f00",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-10T22:40:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure where it may cause race condition. It\u0027s probing every 15 seconds after the keepalive response. It doesn\u0027t update anything but only to get the connection out of hanging state after the DUT is rebooted.\n\n\n```\n2024/06/10 15:26:17 Running hard reboot on cloudbots\n2024/06/10 15:26:17 Running command: /bin/echo \"b\" \u003e /proc/sysrq-trigger\n2024/06/10 15:28:07 keepalive connection alive\u003dfalse\n2024/06/10 15:28:07 sshpool Get: dial new SSH client for \"chromeos8-row5-rack10-host11\"\n2024/06/10 15:28:07 DUT came up after provisioning the OS.\n2024/06/10 15:28:07 sshpool Get: dial new SSH client for \"chromeos8-row5-rack10-host11\"\n2024/06/10 15:28:07 Running command with output: status system-services\nsystem-services start/running\n2024/06/10 15:28:07 waitForUIToStabilize: UI is running\n2024/06/10 15:28:07 Skipping firmware update by request.\n2024/06/10 15:28:07 provision: time to provision OS took 3m25.347132408s\n2024/06/10 15:28:07 Running command with output: rootdev -s\n```",
+      "parentUuid": "aed68865_89e46d56",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 4
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
