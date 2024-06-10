@@ -17597,7 +17597,7 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
-            - name: Audit cellular network connection (Allow to fail) ('cros_audit_cellular_connection') (time:'3m0s')
+            - name: Audit cellular network connection (Allow to fail) ('cros_audit_cellular_connection') (time:'9m0s')
               conditions:
                 - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
                 - name: cros_has_mmcli

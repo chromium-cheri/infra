@@ -1613,7 +1613,7 @@ func crosRepairActions() map[string]*Action {
 				"wait_connected_timeout:120",
 			},
 			ExecTimeout: &durationpb.Duration{
-				Seconds: 180,
+				Seconds: 540,
 			},
 			AllowFailAfterRecovery: true,
 		},

@@ -65047,7 +65047,7 @@ plans:
                                   docs:
                                     - Try to wait device to be sshable after the device being rebooted.
                                     - Waiting time 150 seconds.
-                - name: Audit cellular network connection (Allow to fail) (time:'3m0s')
+                - name: Audit cellular network connection (Allow to fail) (time:'9m0s')
                   exec_name: cros_audit_cellular_connection
                   exec_args:
                     - wait_connected_timeout:120
