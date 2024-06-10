@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fb3335_f9acb099",
+        "filename": "go/src/infra/build/bench/bench",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-10T05:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98ecc1c_de0bfd3a",
+      "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9645441a_2b7f92f7",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-07T08:54:33Z",
       "side": 1,
       "message": "Call t.Helper()?\nhttps://pkg.go.dev/testing#T.Helper",
+      "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbebc64_ca199f52",
+        "filename": "go/src/infra/build/bench/git_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-10T05:51:56Z",
+      "side": 1,
+      "message": "Ah, thanks. I didn\u0027t know about this.",
+      "parentUuid": "9645441a_2b7f92f7",
       "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -49,6 +85,30 @@
       "side": 1,
       "message": "\u003e Error return value of `results.Write` is not checked\n\nPlease fix.",
       "parentUuid": "46bae1a6_6bd6e968",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9103e51b_d334b1e0",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-10T05:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "641dc945_f86e5863",
       "range": {
         "startLine": 238,
         "startChar": 0,
@@ -83,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5465fc79_a13fd58b",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-10T05:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b025289_fa24ee9c",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9267dc48_02a46554",
@@ -107,6 +191,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490f6c61_a2b01853",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-10T05:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9267dc48_02a46554",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4208f2bd_85a5dae4",
@@ -121,6 +229,30 @@
       "side": 1,
       "message": "\u003e Error return value of `results.Write` is not checked\n\nPlease fix.",
       "parentUuid": "d1257e01_74011dc9",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 0
+      },
+      "revId": "e1101ca7220058d7ee855476b55af4fbb95ac089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb48edd_f6b6425b",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-10T05:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4208f2bd_85a5dae4",
       "range": {
         "startLine": 347,
         "startChar": 0,
