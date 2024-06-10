@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f3f990_0a9e9c3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-10T23:14:22Z",
+      "side": 1,
+      "message": "Adding configurable flags in a subsequent CL.",
+      "revId": "762e0a26b9f5ee296c91d2b347bf46d3f85e043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b3d135_1204b9fe",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a346881_39a37e81",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-10T23:14:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c9b3d135_1204b9fe",
+      "revId": "762e0a26b9f5ee296c91d2b347bf46d3f85e043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc9b11f7_cb0ca8dd",
@@ -31,6 +66,24 @@
       "writtenOn": "2024-06-08T03:03:36Z",
       "side": 1,
       "message": "These can all be flags now.",
+      "revId": "762e0a26b9f5ee296c91d2b347bf46d3f85e043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52eb54ed_6c1af362",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-10T23:14:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc9b11f7_cb0ca8dd",
       "revId": "762e0a26b9f5ee296c91d2b347bf46d3f85e043e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
