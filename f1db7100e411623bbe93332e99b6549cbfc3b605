@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f1db7100e411623bbe93332e99b6549cbfc3b605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84eafd1c_92c5704a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-06-10T22:23:43Z",
+      "side": 1,
+      "message": "Hm, the wheel builders are complaining about not being able to find a suitable wheel, but I see one in [the list](https://pypi.org/project/google-crc32c/#files) for `CPython 3.8` and `manylinux: glibc 2.17+ ARM64`.",
+      "revId": "f1db7100e411623bbe93332e99b6549cbfc3b605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
