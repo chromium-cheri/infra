@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f740e60_ba98d5c0",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-06-10T16:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "552b381a_7da44898",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 13
+      },
+      "revId": "896caa7fc44e880dfb1edbc5f2b6f4260eb833cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12f40b6e_4ac6560e",
@@ -75,6 +99,30 @@
       "writtenOn": "2024-06-07T22:03:23Z",
       "side": 1,
       "message": "There should be no componentid in the query if it\u0027s the top-level component of a tracker",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "896caa7fc44e880dfb1edbc5f2b6f4260eb833cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05674796_0f979eaa",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-06-10T16:46:34Z",
+      "side": 1,
+      "message": "I don\u0027t have strong preference here but adding the component id search will make everything consitent.",
+      "parentUuid": "12f40b6e_4ac6560e",
       "range": {
         "startLine": 162,
         "startChar": 0,
