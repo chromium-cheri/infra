@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a401aa9_79f97260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-10T20:54:26Z",
+      "side": 1,
+      "message": "LGTM % comment.",
+      "revId": "6b643104ff4b402eecab9b70aeaf451f624c57fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d58708_15892455",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-10T20:54:26Z",
+      "side": 1,
+      "message": "that seem very expensive call. let create a bug to review analysis of the time and update time again later in a few weeks.\n\nOtherwise 9 minutes and far beyond of expectation of repair.",
+      "range": {
+        "startLine": 1616,
+        "startChar": 13,
+        "endLine": 1616,
+        "endChar": 16
+      },
+      "revId": "6b643104ff4b402eecab9b70aeaf451f624c57fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
