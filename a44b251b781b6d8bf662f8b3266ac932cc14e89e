@@ -16,6 +16,29 @@
       "message": "@jwata@google.com FYI, I addressed your feedback about running this script in a workspace with pending changes, too. If you run it with default options (commits \u003d 1, revision \u003d HEAD), it doesn\u0027t have to do any Git operations, so it will work fine with pending changes now. For other cases where we need to switch to other commits, it will now print a nice user-friendly error message with instructions:\n\n```\n[...]\n\nGetting launch approvals:\n- Opening results log ...\n- Checking if workspace is clean ...\nERROR: workspace has pending changes, but we need to switch commits - please stash or commit your changes first\n```",
       "revId": "a44b251b781b6d8bf662f8b3266ac932cc14e89e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5af74a9_ff226462",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-10T06:16:03Z",
+      "side": 1,
+      "message": "For next version, it would be useful to make GN args customizable.",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 7
+      },
+      "revId": "a44b251b781b6d8bf662f8b3266ac932cc14e89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
