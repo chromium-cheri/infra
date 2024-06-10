@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df815a96_271d7da8",
+        "filename": "go/src/infra/build/bench/git_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-10T06:18:14Z",
+      "side": 1,
+      "message": "I think this is redundant if it is the same with `len(expectedCommits)`?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "a44b251b781b6d8bf662f8b3266ac932cc14e89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a5af74a9_ff226462",
