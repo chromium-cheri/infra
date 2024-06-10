@@ -46,6 +46,30 @@
       },
       "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd82097_726d6a6e",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-10T23:23:16Z",
+      "side": 1,
+      "message": "e.g. `keepalive` might never actually run prior to a reboot + wait completion.",
+      "parentUuid": "1657fab0_a34e6f00",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 4
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
