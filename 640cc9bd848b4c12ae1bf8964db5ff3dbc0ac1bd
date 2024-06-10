@@ -16,6 +16,29 @@
       "message": "ping",
       "revId": "640cc9bd848b4c12ae1bf8964db5ff3dbc0ac1bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212b49f1_e63d23a0",
+        "filename": "go/src/infra/build/siso/build/experiments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-10T06:53:17Z",
+      "side": 1,
+      "message": "Is it possible to add a comment about what kind of check this performs?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "640cc9bd848b4c12ae1bf8964db5ff3dbc0ac1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
