@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba2b1dd_1d3a5e99",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/abstract_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-10T17:34:46Z",
+      "side": 1,
+      "message": "a bit weird to have specific type logic in abstract definition. consider moving this into type specific implementation",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "25b2155c_348d178a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/containers/abstract_container.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/containers/abstract_container.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/containers/abstract_container.go",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "\tif cont.GetContainerType() \u003d\u003d CrosVMProvisionTemplatedContainerType {\n\t\terr :\u003d os.Remove(cont.TempDirLoc + \"/authToken.txt\")\n\t\tif err !\u003d nil {\n\t\t\treturn \"\", err\n\t\t}\n\t}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48d64daa8553c08ae1d2ffb4a6c029828a1c607b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
