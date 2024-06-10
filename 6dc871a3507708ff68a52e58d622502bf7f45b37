@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7cac2e0_9341a2f1",
+        "filename": "go/src/infra/cros/cmd/kron/run/migration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-10T20:20:57Z",
+      "side": 1,
+      "message": "nit: update",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "6dc871a3507708ff68a52e58d622502bf7f45b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
