@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02b6a92e_7be2292c",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-10T23:25:32Z",
+      "side": 1,
+      "message": "This will not work because the server will never be started (and it will fail Cloud Run\u0027s readiness check and Cloud Run will kill the process)\n\nUse https://pkg.go.dev/go.chromium.org/luci/server#Server.RunInBackground https://source.chromium.org/search?q\u003d%22srv.RunInBackground%22\u0026sq\u003d\u0026ss\u003dchromium instead (and exit when the context expires).\n\nThis will launch the activity as a background goroutine, but I have no idea how Cloud Run will react to such \"idle\" server. It may kill it soon due to no incoming requests.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e06bd0df_7ab588fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\tgo controller.SendNotifications(\n\t\t\tsrv.Context,\n\t\t\tdeviceLeaseServer.ServiceClients.DBClient.Conn,\n\t\t\tdeviceLeaseServer.ServiceClients.PubSubClient,\n\t\t)\n\n\t\treturn server.Run(srv)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "762e0a26b9f5ee296c91d2b347bf46d3f85e043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9b3d135_1204b9fe",
         "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
         "patchSetId": 5
