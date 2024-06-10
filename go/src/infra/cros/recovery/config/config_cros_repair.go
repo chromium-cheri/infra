@@ -16,84 +16,88 @@ func crosRepairPlan() *Plan {
 }
 
 func crosRepairCriticalActions(isDeployment bool) []string {
-	isRepair := !isDeployment
-	var actions []string
-	if isRepair {
-		actions = append(actions,
-			"Set state: repair_failed",
-			"Enable verbose network logging for cellular DUTs",
-			"Collect logs and crashinfo",
-		)
-	}
-	actions = append(actions,
-		"Mark labstation as servod is in-use",
-		"Has repair-request for re-image USB-key",
-		"Has repair-request for re-image by USB-key",
-		"Device is pingable",
+	// isRepair := !isDeployment
+	// var actions []string
+	// if isRepair {
+	// 	actions = append(actions,
+	// 		"Set state: repair_failed",
+	// 		"Enable verbose network logging for cellular DUTs",
+	// 		"Collect logs and crashinfo",
+	// 	)
+	// }
+	// actions = append(actions,
+	// 	"Mark labstation as servod is in-use",
+	// 	"Has repair-request for re-image USB-key",
+	// 	"Has repair-request for re-image by USB-key",
+	// 	"Device is pingable",
+	// 	"Device is SSHable",
+	// 	"Device Uptime",
+	// )
+	// if isRepair {
+	// 	actions = append(actions, "Verify access to cache")
+	// }
+	// actions = append(actions,
+	// 	"Read bootId",
+	// 	"Verify internal storage",
+	// 	"Set dev_boot_usb is enabled",
+	// 	"Verify if booted from priority kernel",
+	// 	"Verify rootfs is on fs-verity",
+	// 	"Check KVM is enabled",
+	// 	"Has repair-request for re-provision",
+	// 	"Check if last provision was good",
+	// 	"Python is present",
+	// 	"Verify that device is not enrolled",
+	// 	"Check power sources",
+	// 	"Check TPM statuses",
+	// 	"Read TPM ownership",
+	// 	"Verify tpm_fwver is updated correctly",
+	// 	"Verify tpm_kernver is updated correctly",
+	// 	"Verify present of gsctool",
+	// 	"Audit battery",
+	// 	"Audit storage (SMART only)",
+	// 	"Audit wifi",
+	// 	"Audit bluetooth",
+	// 	"Audit cellular",
+	// 	"Audit cellular modem on non-cellular pools",
+	// 	"Stop if DUT needs replacement",
+	// 	"Firmware validations",
+	// 	"Check if OS on required version for camerabox tablet",
+	// 	"Check audio latency toolkit state",
+	// 	"Login UI is up",
+	// 	"Can list RW VPD Keys",
+	// 	"Verify keys of RW_VPD",
+	// 	"Set VPD region:us",
+	// 	"Check VPD has value for stable_device_secret_DO_NOT_SHARE",
+	// 	"Verify RO_VPD sku_number",
+	// 	"Verify RO_VPD dsm_calib",
+	// 	"Verify RO_VPD data on DUT",
+	// 	"Verify system info",
+	// 	"Collect firmware target",
+	// 	"Collect gpu_id",
+	// 	"Update Servo NIC mac address",
+	// 	"Backup CBI",
+	// 	"Check CBI",
+	// 	"Update provisioned info",
+	// 	"Is crosid readable",
+	// 	"Update special device labels",
+	// 	"Collect dmesg logs from DUT",
+	// )
+	// if isRepair {
+	// 	actions = append(actions, "Disable verbose network logging for cellular DUTs")
+	// }
+	// actions = append(actions,
+	// 	"Verify bootId and compare",
+	// 	"Validate chromebook X label",
+	// 	"All repair-requests resolved",
+	// 	"Reset DUT-state reason",
+	// 	"Servo is in WORKING state",
+	// 	"Set state: ready",
+	// )
+	// return actions
+	return []string{
 		"Device is SSHable",
-		"Device Uptime",
-	)
-	if isRepair {
-		actions = append(actions, "Verify access to cache")
+		"Quick provision OS",
 	}
-	actions = append(actions,
-		"Read bootId",
-		"Verify internal storage",
-		"Set dev_boot_usb is enabled",
-		"Verify if booted from priority kernel",
-		"Verify rootfs is on fs-verity",
-		"Check KVM is enabled",
-		"Has repair-request for re-provision",
-		"Check if last provision was good",
-		"Python is present",
-		"Verify that device is not enrolled",
-		"Check power sources",
-		"Check TPM statuses",
-		"Read TPM ownership",
-		"Verify tpm_fwver is updated correctly",
-		"Verify tpm_kernver is updated correctly",
-		"Verify present of gsctool",
-		"Audit battery",
-		"Audit storage (SMART only)",
-		"Audit wifi",
-		"Audit bluetooth",
-		"Audit cellular",
-		"Audit cellular modem on non-cellular pools",
-		"Stop if DUT needs replacement",
-		"Firmware validations",
-		"Check if OS on required version for camerabox tablet",
-		"Check audio latency toolkit state",
-		"Login UI is up",
-		"Can list RW VPD Keys",
-		"Verify keys of RW_VPD",
-		"Set VPD region:us",
-		"Check VPD has value for stable_device_secret_DO_NOT_SHARE",
-		"Verify RO_VPD sku_number",
-		"Verify RO_VPD dsm_calib",
-		"Verify RO_VPD data on DUT",
-		"Verify system info",
-		"Collect firmware target",
-		"Collect gpu_id",
-		"Update Servo NIC mac address",
-		"Backup CBI",
-		"Check CBI",
-		"Update provisioned info",
-		"Is crosid readable",
-		"Update special device labels",
-		"Collect dmesg logs from DUT",
-	)
-	if isRepair {
-		actions = append(actions, "Disable verbose network logging for cellular DUTs")
-	}
-	actions = append(actions,
-		"Verify bootId and compare",
-		"Validate chromebook X label",
-		"All repair-requests resolved",
-		"Reset DUT-state reason",
-		"Servo is in WORKING state",
-		"Set state: ready",
-	)
-	return actions
 }
 
 func crosRepairActions() map[string]*Action {

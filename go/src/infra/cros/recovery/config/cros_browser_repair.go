@@ -17,6 +17,7 @@ func CrosBrowserDUTRepairConfig() *Configuration {
 				AllowFail: false,
 				CriticalActions: []string{
 					"Set state: repair_failed",
+					"Device is pingable",
 					"Device is SSHable",
 					"Ensure firmware is in good state",
 					"RO Firmware validations without servo",
@@ -37,6 +38,25 @@ func CrosBrowserDUTRepairConfig() *Configuration {
 
 func CrOSBrowserDUTRepairActions() map[string]*Action {
 	browserActions := map[string]*Action{
+		"Device is pingable": {
+			Docs: []string{
+				"Verify that device is reachable by ping.",
+				"Limited to 15 seconds.",
+			},
+			Dependencies: []string{
+				"DUT has board info",
+				"DUT has model info",
+			},
+			ExecName: "cros_ping",
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 15,
+			},
+			RecoveryActions: []string{
+				"Power cycle DUT by RPM and wait",
+			},
+			AllowFailAfterRecovery: true,
+			RunControl:             RunControl_ALWAYS_RUN,
+		},
 		"Device is SSHable": {
 			Docs: []string{
 				"Verify that device is reachable by SSH.",
