@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9af29a_78c8fcf5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-06-11T21:20:47Z",
+      "side": 1,
+      "message": "@derek suggested https://chromium-review.googlesource.com/c/infra/infra/+/5622631/comment/a70b5c3a_767037a9/",
+      "fixSuggestions": [
+        {
+          "fixId": "63ca82f1_b89c91ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\tgo authCopier(request.Name, request.ArtifactDir, p.dockerArtifactDirName, p.cmdExecutor)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "func authCopier(name string, source string, destination string, cmdExecutor cmdExecutor) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t_, _, err :\u003d cmdExecutor.Execute(context.Background(), cmd)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b3b1023615dbd697c6f1a69b23eeba31fd36831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
