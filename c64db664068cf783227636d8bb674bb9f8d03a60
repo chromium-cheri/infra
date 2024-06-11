@@ -22,6 +22,30 @@
       },
       "revId": "c64db664068cf783227636d8bb674bb9f8d03a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceae337b_5cba6294",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-11T22:04:44Z",
+      "side": 1,
+      "message": "we will do this as a follow up. Landing this to get 99.9999% of cases",
+      "parentUuid": "801b79c2_9958b081",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "c64db664068cf783227636d8bb674bb9f8d03a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
