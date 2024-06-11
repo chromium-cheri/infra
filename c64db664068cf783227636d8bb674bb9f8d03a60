@@ -70,6 +70,29 @@
       },
       "revId": "c64db664068cf783227636d8bb674bb9f8d03a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae8e0e4_e629741e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-11T22:12:07Z",
+      "side": 1,
+      "message": "looks like it\u0027s sleeping for 100 miliseconds",
+      "range": {
+        "startLine": 382,
+        "startChar": 60,
+        "endLine": 382,
+        "endChar": 70
+      },
+      "revId": "c64db664068cf783227636d8bb674bb9f8d03a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
