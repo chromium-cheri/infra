@@ -34,6 +34,24 @@
       ],
       "revId": "7643b77ba4527cf35a941cdaa2a02a4b68449041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486b00ca_1e100b6a",
+        "filename": "recipes/recipe_modules/codesearch/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-11T20:25:33Z",
+      "side": 1,
+      "message": "I\u0027ve created them:\n\n* https://chrome-internal.googlesource.com/chromeos/codesearch/gen/arm64-generic/\n* https://chrome-internal.googlesource.com/chromeos/codesearch/gen/amd64-generic/",
+      "parentUuid": "f253c966_15643086",
+      "revId": "7643b77ba4527cf35a941cdaa2a02a4b68449041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
