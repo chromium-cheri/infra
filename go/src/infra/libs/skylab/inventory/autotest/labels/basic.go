@@ -72,6 +72,9 @@ func basicConverter(ls *inventory.SchedulableLabels) []string {
 		lv := "dlm-sku-id:" + v
 		labels = append(labels, lv)
 	}
+	if ls.GetWifiOnSite() {
+		labels = append(labels, "wifi_on_site")
+	}
 	return labels
 }
 
@@ -118,6 +121,8 @@ func basicReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 			if v != "" {
 				ls.Variant = append(ls.Variant, v)
 			}
+		case "wifi_on_site":
+			*ls.WifiOnSite = true
 		default:
 			continue
 		}
