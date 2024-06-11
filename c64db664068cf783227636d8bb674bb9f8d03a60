@@ -93,6 +93,30 @@
       },
       "revId": "c64db664068cf783227636d8bb674bb9f8d03a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58d5642_6f843011",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-06-11T22:27:54Z",
+      "side": 1,
+      "message": "The code is correct. Need to update the comment. Will do in another cl. thanks",
+      "parentUuid": "7ae8e0e4_e629741e",
+      "range": {
+        "startLine": 382,
+        "startChar": 60,
+        "endLine": 382,
+        "endChar": 70
+      },
+      "revId": "c64db664068cf783227636d8bb674bb9f8d03a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
