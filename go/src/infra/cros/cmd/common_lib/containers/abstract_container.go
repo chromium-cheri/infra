@@ -7,6 +7,8 @@ package containers
 import (
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/google/uuid"
@@ -144,6 +146,14 @@ func (cont *AbstractContainer) StopContainer(ctx context.Context) error {
 
 	if cont.Name == "" {
 		return fmt.Errorf("Container name not found while trying to get the container!")
+	}
+
+	if cont.GetContainerType() == CrosVMProvisionTemplatedContainerType {
+		filePath := filepath.Join(cont.TempDirLoc, "authToken.txt")
+		err := os.Remove(filePath)
+		if err != nil {
+			return err
+		}
 	}
 
 	var err error
