@@ -146,6 +146,7 @@ func executeHwTests(
 	sk.GcsURL = gcsurl
 	sk.TesthausURL = common.GetTesthausURL(gcsurl)
 	sk.ContainerImages = containerImagesMap
+	sk.RdbPublishSrcDir = crosTestDir(ctx, os.Getenv("TEMPDIR"))
 
 	if sk.CftTestRequest.GetPrimaryDut() != nil {
 		sk.PrimaryDutModel = sk.CftTestRequest.GetPrimaryDut().GetDutModel()
@@ -231,6 +232,7 @@ func executeHwTestsV2(
 	sk.ContainerImages = containerImagesMap
 	sk.PrimaryDutModel = req.GetParams().GetPrimaryDut()
 	sk.CompanionDutModels = req.GetParams().GetCompanionDuts()
+	sk.RdbPublishSrcDir = crosTestDir(ctx, os.Getenv("TEMPDIR"))
 
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("req", req))
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("botDims", buildState.Build().GetInfra().GetSwarming().GetBotDimensions()))
