@@ -1,6 +1,117 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55783b10_8b79242f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-11T06:36:51Z",
+      "side": 1,
+      "message": "Otherwise, I feel there is a better way to re-establish to connection.\n(This feels like a hack to get connections through/working)\n\nWDYT? Any better approaches possible for cloudbots?",
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406ae33b_a49e584e",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-11T06:36:51Z",
+      "side": 1,
+      "message": "I don\u0027t think you should be planning to return here, it should keep looping.",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 595,
+        "endChar": 9
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f04264c_7250ce0e",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-11T06:36:51Z",
+      "side": 1,
+      "message": "Simpler with logic update:\n```\nfunc keepalive(ctx context.Context, c *ssh.Client) {\n    ticker :\u003d time.NewTicker(15 * time.Second)\n    defer ticker.Stop()\n\n    for {\n        select {\n        case \u003c-ticker.C:\n            _, _, err :\u003d c.SendRequest(\"keepalive@openssh.org\", true, nil)\n            log.Printf(\"keepalive connection alive\u003d%v\", err \u003d\u003d nil)\n        case \u003c-ctx.Done():\n            return \n        }\n    }\n}\n```\n\n+ mention of actually stopping this keep alive when reboot / stop conditions are met.",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f86311a7_dc236f25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 588,
+                "startChar": 0,
+                "endLine": 589,
+                "endChar": 0
+              },
+              "replacement": "\tticker :\u003d time.NewTicker(15 * time.Second)\n\tdefer ticker.Stop()\n"
+            },
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 591,
+                "startChar": 0,
+                "endLine": 592,
+                "endChar": 0
+              },
+              "replacement": "\t\tcase \u003c-ticker.C:\n"
+            },
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 594,
+                "startChar": 0,
+                "endLine": 596,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/tlslib/provision.go",
+              "range": {
+                "startLine": 597,
+                "startChar": 0,
+                "endLine": 600,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed68865_89e46d56",
@@ -86,6 +197,30 @@
       "side": 1,
       "message": "I highly doubt that reboot takes less than 15 seconds. Does it cause any issues if keepalive runs after reboot + wait?",
       "parentUuid": "5dd82097_726d6a6e",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 4
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542df785_50d620ab",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-11T06:36:51Z",
+      "side": 1,
+      "message": "It would be a waste (really)\n\nThe go routine should be stopped once no longer needed.",
+      "parentUuid": "6a5cf623_c0ade555",
       "range": {
         "startLine": 612,
         "startChar": 2,
