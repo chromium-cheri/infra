@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb91c74_a461689c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-11T14:10:18Z",
+      "side": 1,
+      "message": "looks like this has merge conflicts preventing the try jobs from succeeding?",
+      "revId": "e8d522ff909df7b3235b6719c4142de621610aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d16d14_883eaa05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-11T14:10:18Z",
+      "side": 1,
+      "message": "looks like this has merge conflicts preventing the try jobs from succeeding?",
+      "revId": "e8d522ff909df7b3235b6719c4142de621610aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
