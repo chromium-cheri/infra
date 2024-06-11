@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dacc4e4_5cb2363b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-11T16:43:28Z",
+      "side": 1,
+      "message": "This looks good! \n\nSomehow the wait does not return after \"disconnection\". I\u0027m not sure if it is a go wait or network connection bug. This is a simple workaround that works fairly well? I\u0027d update it if we found better solutions.",
+      "parentUuid": "55783b10_8b79242f",
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "406ae33b_a49e584e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-11T06:36:51Z",
       "side": 1,
       "message": "I don\u0027t think you should be planning to return here, it should keep looping.",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 595,
+        "endChar": 9
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea06094_e2c4aa6c",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-11T16:43:28Z",
+      "side": 1,
+      "message": "Good catch! changed to ticker",
+      "parentUuid": "406ae33b_a49e584e",
       "range": {
         "startLine": 595,
         "startChar": 3,
@@ -108,6 +150,30 @@
           ]
         }
       ],
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912fd3dd_e4a555b2",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-11T16:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f04264c_7250ce0e",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 1
+      },
       "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -221,6 +287,30 @@
       "side": 1,
       "message": "It would be a waste (really)\n\nThe go routine should be stopped once no longer needed.",
       "parentUuid": "6a5cf623_c0ade555",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 4
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d874753_0e0858eb",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-11T16:43:28Z",
+      "side": 1,
+      "message": "Ah.. I definitely did not think about that. Good call.",
+      "parentUuid": "542df785_50d620ab",
       "range": {
         "startLine": 612,
         "startChar": 2,
