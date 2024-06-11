@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
+	"go.chromium.org/luci/common/tsmon/distribution"
 	"google.golang.org/protobuf/protoadapt"
 
 	"go.chromium.org/luci/common/errors"
@@ -22,6 +23,7 @@ import (
 	"infra/device_manager/internal/database"
 	"infra/device_manager/internal/external"
 	"infra/device_manager/internal/frontend"
+	"infra/device_manager/internal/metrics"
 	"infra/device_manager/internal/model"
 	"infra/libs/fleet/device"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -43,6 +45,7 @@ var (
 // ImportUFSDevices registers the cron to trigger import for all Device
 // information from UFS.
 func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClients) error {
+	start := time.Now()
 	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
 	ufsClient, err := external.NewUFSClient(ctx, external.UFSServiceURI)
 	if err != nil {
@@ -110,12 +113,27 @@ func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClient
 	wg.Wait()
 	close(waitQueue)
 
-	// Publish some counters as logs for now.
+	// Publish some counters as logs.
 	logging.Debugf(ctx, "Processed %d LSEs from UFS", len(lses))
 	logging.Debugf(ctx, "Upserted %d Devices", updatedDevicesN)
 	logging.Debugf(ctx, "Published %d DeviceEvents", publishedDeviceEventsN)
 
+	// Publish metrics.
+	runtime := time.Now().Sub(start)
+	publishJobMetrics(ctx, publishedDeviceEventsN, runtime)
+
 	return nil
+}
+
+// publishJobMetrics publishes metrics for this job.
+func publishJobMetrics(ctx context.Context, publishedDeviceEvents int, runtime time.Duration) {
+	md := distribution.New(metrics.MessagesPerJob.Bucketer())
+	md.Add(float64(publishedDeviceEvents))
+	metrics.MessagesPerJob.Set(ctx, md)
+
+	rd := distribution.New(metrics.JobRuntime.Bucketer())
+	rd.Add(runtime.Seconds())
+	metrics.JobRuntime.Set(ctx, rd)
 }
 
 // getAllMachineLSEs gets all MachineLSEs
