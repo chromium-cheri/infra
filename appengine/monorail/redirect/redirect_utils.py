@@ -11,6 +11,7 @@ from tracker import tracker_bizobj
 from redirect import redirect_custom_labels
 
 PROJECT_REDIRECT_MAP = {
+    'aomedia': 'https://aomedia.issues.chromium.org',
     'angleproject': 'https://issues.angleproject.org',
     'boringssl': 'https://issues.chromium.org',
     'chromium': 'https://issues.chromium.org',

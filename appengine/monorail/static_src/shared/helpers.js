@@ -214,7 +214,7 @@ export const shouldWaitForDefaultQuery = (queryParams) => {
 
 // constant value for required redirect project
 const redirectProjects = Object.freeze([
-  'angleproject', 'boringssl', 'chromium', 'dawn', 'fuchsia', 'gerrit', 'git',
+  'aomedia', 'angleproject', 'boringssl', 'chromium', 'dawn', 'fuchsia', 'gerrit', 'git',
   'libyuv', 'pdfium', 'pigweed', 'skia', 'tint', 'v8', 'webrtc',
 ]);
 
