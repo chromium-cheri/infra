@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7972177c_67282c60",
+        "filename": "go/src/infra/cros/fleetcost/api/models/variable.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-11T02:02:36Z",
+      "side": 1,
+      "message": "A `config` and a variable are very different abstractions. I am defining an RPC interface for a single number that can be get or set. A `config` would likely be an entire structured config file, and there would only be one.\n\nI don\u0027t think a config really makes sense and a variable is more appropriate. In the future I want to add the fallback functionality for cost indicators to variables as well.",
+      "parentUuid": "3cb1bf9c_d2395cff",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "f66134a723884f09feecc9e06217d3889ff13d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e58db6b_b03da706",
         "filename": "go/src/infra/cros/fleetcost/api/rpc/service.proto",
         "patchSetId": 1
@@ -55,6 +79,30 @@
       "writtenOn": "2024-06-11T01:08:24Z",
       "side": 1,
       "message": "Copy paste error?",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "f66134a723884f09feecc9e06217d3889ff13d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26559230_66841fce",
+        "filename": "go/src/infra/cros/fleetcost/api/rpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-11T02:02:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e58db6b_b03da706",
       "range": {
         "startLine": 67,
         "startChar": 29,
