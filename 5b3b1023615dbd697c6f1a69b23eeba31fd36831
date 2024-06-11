@@ -54,6 +54,98 @@
       ],
       "revId": "5b3b1023615dbd697c6f1a69b23eeba31fd36831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23a5755_4f9fe272",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-11T21:24:12Z",
+      "side": 1,
+      "message": "nit; lets put this behind its own method for readability",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 4
+      },
+      "revId": "5b3b1023615dbd697c6f1a69b23eeba31fd36831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216888d7_d514b690",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-11T21:24:12Z",
+      "side": 1,
+      "message": "should we run this before generate authfile?\n\nIf we have no container, is there a reason to generate it?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "5b3b1023615dbd697c6f1a69b23eeba31fd36831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428a94d1_7effd64e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_vm_provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-11T21:24:12Z",
+      "side": 1,
+      "message": "own method for readability",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 4
+      },
+      "revId": "5b3b1023615dbd697c6f1a69b23eeba31fd36831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a95f88d_7c0752a3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_vm_provision_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-11T21:24:12Z",
+      "side": 1,
+      "message": "this should be able to be greatly shortened, maybe 3-5 seconds, with a 0.1 second wait; since the deletion now happens in psuedo realtime?",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 3
+      },
+      "revId": "5b3b1023615dbd697c6f1a69b23eeba31fd36831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
