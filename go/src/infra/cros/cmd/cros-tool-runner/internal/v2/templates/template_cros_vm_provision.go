@@ -104,36 +104,44 @@ func generateAuthFile(dir string) error {
 	return nil
 }
 
-// generates auth and copies to vm-provision container
+// authCopier generates auth and copies to vm-provision container. If it finds remove signal present, then it removes auth file and skips generating one.
 func authCopier(name string, source string, destination string) {
-
 	// The first auth token is generated and mounted at the container startup. The goroutine only generates
-	// consequent tokens after 1 minute.
-	interval := 1 * time.Minute
+	// consequent tokens after 1 minute as long as remove signal doesn't exist.
+	startTime := time.Now()
+	authFilePath := fmt.Sprintf("%s/%s", source, "authToken.txt")
+	authFileRemoveSignalPath := fmt.Sprintf("%s/%s", source, "removeSignal.txt")
 
 	for {
-		time.Sleep(interval)
-		// Check if the auth file exists. If it doesn't exists, then it means it has been purged and it should no longer be updated with fresh token.
-		authFilePath := fmt.Sprintf("%s/%s", source, "authToken.txt")
-		_, err := os.Stat(authFilePath)
-		if os.IsNotExist(err) {
-			continue
-		}
-		// Generate and copy to vm-provision docker container
-		err = generateAuthFile(source)
-		if err != nil {
-			log.Printf("Error generating auth for vm-provision during goroutine")
-		}
-		containerID := state.ServerState.Containers.GetIdForOwner(name)
-		if containerID == "" {
-			log.Printf("vm-provision container not started yet")
-		}
-		cmd := &commands.DockerCp{Source: source + authTokenFile, Destination: containerID + ":" + destination + authTokenFile}
-		_, _, err = cmd.Execute(context.Background())
-		if err != nil {
-			log.Printf("Failed to copy auth file for vm-provision during goroutine")
-		} else {
-			log.Printf("Successfully copied auth file for vm-provision during goroutine")
+		// Check if the auth file remove signal exists.
+		if _, err := os.Stat(authFileRemoveSignalPath); err == nil {
+			// Check if the auth file exists before attempting to remove it
+			if _, err := os.Stat(authFilePath); err == nil {
+				// Attempt to remove the auth file only if it exists
+				if err := os.Remove(authFilePath); err != nil {
+					log.Printf("Failed to remove auth file: %s", err)
+				} else {
+					log.Printf("Successfully removed auth file.")
+				}
+			}
+		} else if time.Since(startTime) > 60*time.Second {
+			// Generate and copy to vm-provision docker container
+			if err := generateAuthFile(source); err != nil {
+				log.Printf("Error generating auth for vm-provision during goroutine")
+			}
+			containerID := state.ServerState.Containers.GetIdForOwner(name)
+			if containerID == "" {
+				log.Printf("vm-provision container not started yet")
+			} else {
+				cmd := &commands.DockerCp{Source: source + "/authToken.txt", Destination: containerID + ":" + destination + "/authToken.txt"}
+				_, _, err := cmd.Execute(context.Background())
+				if err != nil {
+					log.Printf("Failed to copy auth file for vm-provision during goroutine")
+				} else {
+					log.Printf("Successfully copied auth file for vm-provision during goroutine")
+				}
+			}
+			startTime = time.Now()
 		}
 	}
 }
