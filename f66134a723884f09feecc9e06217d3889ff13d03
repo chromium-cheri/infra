@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb1bf9c_d2395cff",
+        "filename": "go/src/infra/cros/fleetcost/api/models/variable.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-11T01:08:24Z",
+      "side": 1,
+      "message": "This is only a nit: Should we call it something like `Config` or `PersistentConfig`, Variable seems too vague?",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb2e3123_5d64fa0e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/variable.proto",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "// Config is a global variable stored in the cost database.\nmessage Config {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f66134a723884f09feecc9e06217d3889ff13d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e58db6b_b03da706",
+        "filename": "go/src/infra/cros/fleetcost/api/rpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-11T01:08:24Z",
+      "side": 1,
+      "message": "Copy paste error?",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "f66134a723884f09feecc9e06217d3889ff13d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
