@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f253c966_15643086",
+        "filename": "recipes/recipe_modules/codesearch/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2024-06-11T20:18:49Z",
+      "side": 1,
+      "message": "FYI, these repos don\u0027t exist yet: see http://b/346352545",
+      "fixSuggestions": [
+        {
+          "fixId": "17ed157a_4e1d20fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipe_modules/codesearch/config.py",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "      \u0027https://chrome-internal.googlesource.com/chromeos/codesearch/gen/\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7643b77ba4527cf35a941cdaa2a02a4b68449041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
