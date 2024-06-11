@@ -22,6 +22,30 @@
       },
       "revId": "e83a9bbf340f2e60b670913c2e2958e4f68810a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682017aa_39bd3254",
+        "filename": "go/src/infra/build/bench/git_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-11T08:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80313798_95420f34",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "e83a9bbf340f2e60b670913c2e2958e4f68810a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
