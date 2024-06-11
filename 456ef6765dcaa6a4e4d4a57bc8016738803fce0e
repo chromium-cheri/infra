@@ -623,6 +623,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3358b519_385e8823",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-11T22:28:02Z",
+      "side": 1,
+      "message": "i mean that created for print details. you can hide it under verbose option.\n\nfor simplicity you can just print final details used for scheduling task.",
+      "parentUuid": "f6f22c86_81b038c9",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1213c016_78401df0",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
         "patchSetId": 2
@@ -705,6 +729,30 @@
       "side": 1,
       "message": "In what cases is the FAFT firmware version not set?",
       "parentUuid": "c4482fec_4b0a7a7d",
+      "range": {
+        "startLine": 179,
+        "startChar": 42,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76cc49f_fb95bff4",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-11T22:28:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8956d35_ea9aaddd",
       "range": {
         "startLine": 179,
         "startChar": 42,
