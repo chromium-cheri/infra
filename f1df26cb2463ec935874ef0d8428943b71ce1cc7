@@ -70,6 +70,30 @@
       },
       "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5cf623_c0ade555",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-11T03:23:40Z",
+      "side": 1,
+      "message": "I highly doubt that reboot takes less than 15 seconds. Does it cause any issues if keepalive runs after reboot + wait?",
+      "parentUuid": "5dd82097_726d6a6e",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 4
+      },
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
