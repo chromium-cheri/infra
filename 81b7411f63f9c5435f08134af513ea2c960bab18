@@ -1,0 +1,132 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64ca05a_a8022892",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-11T23:45:56Z",
+      "side": 1,
+      "message": "What is the purpose of this? It is not being waited on. g.Wait should be sufficient.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbf9349_cf721d44",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-11T23:45:56Z",
+      "side": 1,
+      "message": "This is a bug in go1.21 https://go.dev/blog/loopvar-preview. Looks like not anymore, but it might be safer to implement the workaround: \n\n```\ni :\u003d i\ng.Go(...)\n```\n\n(this pattern was common in \u003c\u003dgo1.21)",
+      "range": {
+        "startLine": 61,
+        "startChar": 76,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "609d9ab6_0a44e4b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\t\ti :\u003d i\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a9262d_1a151987",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-11T23:45:56Z",
+      "side": 1,
+      "message": "```\ng.Wait()\nreturn nil\n```\n\ng.Wait() returns the first error returned by the g.Go(...) callback. All callbacks return nil, so g.Wait will always be nil and there\u0027s no need to check it.\n\nIn fact, since no errors are possible, it might be cleaner to take care of waiting right when constructing WaitGroup:\n\n```\n\tg, ctx :\u003d errgroup.WithContext(ctx)\n\tg.SetLimit(maxExpiryJobs)\n\tdefer g.Wait()\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1ca136a_b21e6524",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\tg.Wait()\n\tclose(waitQueue)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a6f454_e26f7751",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-11T23:45:56Z",
+      "side": 1,
+      "message": "Handling all errors as panics will make this code very volatile and hard to test (if it ever will need to be tested)\n\nIt **will** be crashing in production. Connection to a SQL DB can be flaky and db.BeginTx will be returning errors (same for all other SQL calls below).\n\nNow instead of thinking how to handle an error you also need to think how to handle the code crashing in random places (one needs to think about that anyway, but in this case it will likely happen a lot more often than crashes due to e.g. VMs going down)\n\nPanics are for cases where you can **statically**, just by looking at the code, verify it will never happen (the same cases one would use ASSERT(...) in C or `assert` in Python).\n\nIf you still prefer panics, at least do not panic everywhere. Use normal go error handling practices (e.g. returning errors) in as many places as possible and panic only up top.\n\nIn this particular case, just propagate errors up to releaseDeviceWorker, and make releaseDeviceWorker\u0027s caller log it as error severity and carry on. I don\u0027t think it will be very hard.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
