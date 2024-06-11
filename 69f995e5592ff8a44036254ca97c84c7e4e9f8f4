@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4fb724_47e05daf",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-11T23:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3e92e2_4c3cd9ec",
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac28c760_9b95a7a4",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-06T23:45:57Z",
       "side": 1,
       "message": "I suspect it\u0027d be much easier to read if you move this string concatenation out into its own `fmt.Sprintf` before use.",
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30f55f9_75198897",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-11T23:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac28c760_9b95a7a4",
       "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -131,6 +167,24 @@
       "side": 1,
       "message": "A `WaitGroup` has no concept of being inside a block so the language is not placing any such limits.",
       "parentUuid": "d465b8fb_bb94ee26",
+      "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90384ea4_b18f6737",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-11T23:23:35Z",
+      "side": 1,
+      "message": "Tried to simplify things. I\u0027m following the pattern here: https://pkg.go.dev/golang.org/x/sync/errgroup#example-Group-Pipeline",
+      "parentUuid": "00782f5c_0b61289e",
       "revId": "69f995e5592ff8a44036254ca97c84c7e4e9f8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
