@@ -116,6 +116,30 @@
       },
       "revId": "e07deff510bc10bc12684163a80858de0df4efc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cd76ef_f098365d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_post_process_executor.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-11T07:07:04Z",
+      "side": 1,
+      "message": "Removed `RunActivity` stuff.",
+      "parentUuid": "5a9c2126_2e37f570",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "e07deff510bc10bc12684163a80858de0df4efc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
