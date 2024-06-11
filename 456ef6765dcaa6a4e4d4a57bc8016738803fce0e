@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96e4d7e_72fa42a8",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5ed0cd_35375888",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c921447_26209330",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-06-05T01:16:20Z",
       "side": 1,
       "message": "please add usage of them as not clear from the names.\n\nfor example: `boardRegex` seems like extract board from the path for firmware image path?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e7a7cf_9a66687e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c921447_26209330",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -183,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2451981b_48c5c33a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a81ae56_bd0146d1",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d87ed20a_f9528fe5",
@@ -244,6 +316,30 @@
       "side": 1,
       "message": "probably shorter: i do not think we need this type and logic to validate it here. probably it is easier to use as simple string s on line 112 and convert line 69  to a string param.",
       "parentUuid": "4387d95d_945495b4",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e1a499_67bd524f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9862fd42_3e16665f",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -372,6 +468,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b34758_91867f28",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5982b31_512eddbd",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd450f9d_9283e427",
@@ -412,6 +532,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "202baca2_3bed6a20",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115c7396_f92dceee",
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f119cff_d86df228",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd450f9d_9283e427",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8ae58cb_f0a5819b",
@@ -437,6 +599,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6f22c86_81b038c9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "This is reported via the logging harness on stderr; that actually does bring up a good question as to what the default logging level is, if any?",
+      "parentUuid": "a8ae58cb_f0a5819b",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1213c016_78401df0",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
         "patchSetId": 2
@@ -448,6 +634,30 @@
       "writtenOn": "2024-06-05T01:16:20Z",
       "side": 1,
       "message": "seems you do not need it till line 189.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b018e5_28e8cef9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1213c016_78401df0",
       "range": {
         "startLine": 162,
         "startChar": 2,
@@ -518,6 +728,30 @@
       "writtenOn": "2024-06-05T01:16:20Z",
       "side": 1,
       "message": "i would read it from UFS for stability.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 30
+      },
+      "revId": "456ef6765dcaa6a4e4d4a57bc8016738803fce0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5bba1d_50f9c2d8",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-11T21:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c139f8a_5181437e",
       "range": {
         "startLine": 187,
         "startChar": 2,
