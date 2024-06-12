@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d050fd5f_1b4f3cf8",
+        "filename": "appengine/monorail/redirect/redirect_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-06-12T02:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12fcdea7_7f69cc55",
+      "revId": "3aed53f3b789d1f4511e5679010e22ce6009b566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7e7068b_0f547ab3",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-11T20:46:56Z",
       "side": 1,
       "message": "nit: alphabetize, trim to 80 chars length",
+      "revId": "3aed53f3b789d1f4511e5679010e22ce6009b566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04606d15_b4a0723e",
+        "filename": "appengine/monorail/static_src/shared/helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2024-06-12T02:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e7068b_0f547ab3",
       "revId": "3aed53f3b789d1f4511e5679010e22ce6009b566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
