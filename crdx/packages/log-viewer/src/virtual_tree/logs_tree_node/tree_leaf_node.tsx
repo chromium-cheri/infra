@@ -6,7 +6,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import InsertDriveFileOutlinedIcon from '@mui/icons-material/InsertDriveFileOutlined';
 import { Stack, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import prettyBytes from 'pretty-bytes';
+// import prettyBytes from 'pretty-bytes';
 import { ReactNode } from 'react';
 
 import {
@@ -100,9 +100,6 @@ export function TreeLeafNode({
               colors={colors}
               labels={labels}
             />
-          </span>
-          <span data-testid={`size-${treeNodeData.name}`}>
-            {` [${prettyBytes(treeNodeData.data.size!)}]`}
           </span>
         </span>
         {isSpecialNode && (
