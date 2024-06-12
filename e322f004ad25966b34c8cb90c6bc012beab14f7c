@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83cef1ef_9fbfa9cc",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-12T20:53:11Z",
+      "side": 1,
+      "message": "The field in the RPC is called `readonly` because it reads from datastore but not from BigQuery. From my perspective, bigquery and datastore are both prod.\n\nI want to keep the names consistent between the field in the RPC and the command line flags. Let\u0027s move discussion about renaming this command line field to another CL.",
+      "parentUuid": "2d7f3018_280ef3a4",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "851cc8da_361ee289",
         "filename": "go/src/infra/cros/fleetcost/scripts/push_bq_schema",
         "patchSetId": 2
@@ -95,6 +119,30 @@
       "writtenOn": "2024-06-12T20:49:33Z",
       "side": 1,
       "message": "Need to correct.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295082b7_99b1cc88",
+        "filename": "go/src/infra/cros/fleetcost/scripts/push_bq_schema",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-12T20:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "851cc8da_361ee289",
       "range": {
         "startLine": 11,
         "startChar": 2,
@@ -118,6 +166,30 @@
       "writtenOn": "2024-06-12T20:49:33Z",
       "side": 1,
       "message": "This seems not necessary, as it can never happen.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b7bdad_fff59053",
+        "filename": "go/src/infra/cros/fleetcost/scripts/push_bq_schema",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-12T20:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976c8a9b_2452ccbd",
       "range": {
         "startLine": 40,
         "startChar": 4,
