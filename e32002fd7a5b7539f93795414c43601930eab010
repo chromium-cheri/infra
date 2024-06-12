@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40d607c0_ccdfe8d4",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-12T03:40:54Z",
+      "side": 1,
+      "message": "Here is the impl of the startUp request in post-process: http://cs/h/chrome-internal/chromeos/superproject/+/main:src/platform/dev/src/go.chromium.org/chromiumos/test/post_process/cmd/post-process/post_process_rpc.go?l\u003d57-79\n\nIIUC, it\u0027s the crosDut ipEndpoint because the impl above is trying to connect to the crosDut service `dutClient api.DutServiceClient` based on this IpEndpoint (http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/chromiumos/config/proto/chromiumos/test/api/dut_service.proto?l\u003d15-88). \n\nHere is how the `dutClient` is being used within post-process: http://cs/search?q\u003ddutClient\u0026sq\u003d\u0026ss\u003dh%2Fchrome-internal%2Fchromeos%2Fsuperproject%2F%2B%2Frefs%2Fheads%2Fmain:src%2Fplatform%2Fdev%2Fsrc%2Fgo.chromium.org%2Fchromiumos%2Ftest%2Fpost_process%2Fcmd%2F",
+      "parentUuid": "9947db52_1fd9f69b",
+      "range": {
+        "startLine": 386,
+        "startChar": 11,
+        "endLine": 386,
+        "endChar": 20
+      },
+      "revId": "e32002fd7a5b7539f93795414c43601930eab010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a61b74da_b5de7516",
         "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-11T14:31:27Z",
       "side": 1,
       "message": "Unused",
+      "range": {
+        "startLine": 654,
+        "startChar": 2,
+        "endLine": 654,
+        "endChar": 73
+      },
+      "revId": "e32002fd7a5b7539f93795414c43601930eab010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be598e6_8ba1340c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-12T03:40:54Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "a61b74da_b5de7516",
       "range": {
         "startLine": 654,
         "startChar": 2,
