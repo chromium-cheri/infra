@@ -286,6 +286,12 @@ type StepConfig struct {
 	// Rules lists step rules.
 	Rules []*StepRule `json:"rules,omitempty"`
 
+	// BadDeps specifies known targets with bad deps.
+	// This target won't cause error with bad deps even with
+	// `SISO_EXPERIMENTS=fail-on-bad-deps` to make it easy to
+	// detect new bad deps.
+	BadDeps map[string]string `json:"bad_deps,omitempty"`
+
 	// Executables are files that need to have executable bit on Linux worker.
 	// This field is used to upload Linux executables from Windows host.
 	Executables []string `json:"executables,omitempty"`
