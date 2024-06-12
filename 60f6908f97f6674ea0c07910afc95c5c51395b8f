@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dd95ce_190998e4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-12T16:49:17Z",
+      "side": 0,
+      "message": "In my opinion, we should change this comment to log a message to indicate why we\u0027re skipping instead of deleting the comment. Defer to Otabek if he has a different opinion.",
+      "fixSuggestions": [
+        {
+          "fixId": "8298ccf2_8fbc130c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 347,
+                "startChar": 0,
+                "endLine": 347,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Skip audit if storage is marked for replacement.\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 353,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Skip audit if RPM is already audited.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "60f6908f97f6674ea0c07910afc95c5c51395b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
