@@ -1062,7 +1062,7 @@ This module uses the following named caches:
 
 #### **class [Support3ppApi](/recipes/recipe_modules/support_3pp/api.py#387)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#798)(self, packages=(), platform='', force_build=False, tryserver_affected_files=(), use_pkgbuild=False):**
+&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#798)(self, packages=(), platform='', force_build=False, tryserver_affected_files=()):**
 
 Executes entire {fetch,build,package,verify,upload} pipeline for all the
 packages listed, targeting the given platform.
@@ -1140,6 +1140,21 @@ Returns the CIPD package name prefix (str), if any is set.
 This will prepend 'experimental/' to the currently set prefix if:
   * The recipe is running in experimental mode; OR
   * You pass experimental=True
+
+&mdash; **def [pkgbuild](/recipes/recipe_modules/support_3pp/api.py#878)(self, packages=(), platform='', upload=False, cipd_service=None):**
+
+_pkgbuild downloads and executes the experimental pkgbuild implementation.
+It reads specs from _package_roots and builds all listed packages. If
+packages is an empty list, all packages will be built.
+No packages should be uploaded from the _pkgbuild.
+
+Args:
+* packages (seq[str]) - A sequence of packages to ensure are
+  uploaded. Packages must be listed as either 'pkgname' or
+  'pkgname@version'. If empty, builds all loaded packages.
+* platform (str) - If specified, the CIPD ${platform} to build for.
+  If unspecified, this will be the appropriate CIPD ${platform} for the
+  current host machine.
 
 &mdash; **def [set\_experimental](/recipes/recipe_modules/support_3pp/api.py#454)(self, experimental):**
 
