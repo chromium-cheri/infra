@@ -16,6 +16,24 @@
       "message": "I have no idea what this does so maybe find another reviewer?\n\nBut also the CL description doesn\u0027t seem to match?\nIsn\u0027t this removing the size display rather than just making it optional?",
       "revId": "80555771268a2df279ee60660fbe6e72639bb4f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531d97cc_8387f731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-12T07:09:28Z",
+      "side": 1,
+      "message": "oh yeah wrong change I need to fix it, but the change is quite small actually. I can add someone else as well.",
+      "parentUuid": "63ac6e71_3199ea84",
+      "revId": "80555771268a2df279ee60660fbe6e72639bb4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
