@@ -50,6 +50,24 @@
       "message": "Ping for comment on addressing this.",
       "revId": "f1db7100e411623bbe93332e99b6549cbfc3b605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f52f5b_caded133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-12T01:04:59Z",
+      "side": 1,
+      "message": "Sorry for late reply. I think you need an arch map like:\n\n```\n            arch_map\u003d{\n                \u0027linux-arm64-py3.8\u0027: [\u0027manylinux2014_aarch64\u0027],\n                \u0027linux-arm64-py3.11\u0027: [\u0027manylinux2014_aarch64\u0027],\n            },\n```\nBecause cipd platforms aren\u0027t exactly matching pip\u0027s platform.",
+      "parentUuid": "f891c9e6_174c11e9",
+      "revId": "f1db7100e411623bbe93332e99b6549cbfc3b605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
