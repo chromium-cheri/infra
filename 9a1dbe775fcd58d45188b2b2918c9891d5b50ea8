@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729a70be_c56d5fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-12T21:59:22Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9a1dbe775fcd58d45188b2b2918c9891d5b50ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d18218d_42b06d35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-12T21:59:22Z",
+      "side": 1,
+      "message": "i think i missed it in previous reviews as all methods need to be end with `...Exec`",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5454307c_d89bb862",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "func flexAMTPresentExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "func flexAMTPowerOffExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "func flexAMTPowerOnExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "func setUSBForNextFlexBootExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"cros_flex_amt_present\", flexAMTPresentExec)\n\texecs.Register(\"cros_flex_amt_power_off\", flexAMTPowerOffExec)\n\texecs.Register(\"cros_flex_amt_power_on\", flexAMTPowerOnExec)\n\texecs.Register(\"cros_flex_usb_nextboot\", setUSBForNextFlexBootExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9a1dbe775fcd58d45188b2b2918c9891d5b50ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9cc07f_44688746",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/uefi/uefi_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-12T21:59:22Z",
+      "side": 1,
+      "message": "please move the file to the components package.  \n\ninstead of `*execs.ExecInfo` use `components.Runner`",
+      "revId": "9a1dbe775fcd58d45188b2b2918c9891d5b50ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
