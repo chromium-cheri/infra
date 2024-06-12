@@ -16,6 +16,24 @@
       "message": "Update from VC discussion: Unclear if this will solve the problem of making the connection last a reboot of the SSH server (DUT).",
       "revId": "e51806ca7810393bded50586f7ab9e50b0c580c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fa8b4b_94e77d71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-12T18:24:02Z",
+      "side": 1,
+      "message": "The connection should not last after reboot. The issue was golang wait() didn\u0027t not return after the connection has shut down. https://pkg.go.dev/golang.org/x/crypto/ssh#Conn.Wait. By sending keepalive ssh requests the wait() is able to return error and continue the rest of executions. After wait provision will reestablish dut conneciton https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/tlslib/provision.go#271",
+      "parentUuid": "c9dc4003_fac9b7c9",
+      "revId": "e51806ca7810393bded50586f7ab9e50b0c580c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
