@@ -1145,6 +1145,12 @@ SPECS.update({
             packaged=(),
             pyversions=['py3'],
         ),
+        SourceOrPrebuilt(
+            'pyarrow',
+            '16.1.0',
+            packaged=(),
+            pyversions=['py3'],
+        ),
         # Prefer to use 'cryptography' instead of PyCrypto, if possible. We have
         # to use PyCrypto for GAE dev server (it's the only crypto package
         # available on GAE). Since we support it only on Linux and OSX, build
