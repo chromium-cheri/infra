@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ac6e71_3199ea84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-12T06:30:23Z",
+      "side": 1,
+      "message": "I have no idea what this does so maybe find another reviewer?\n\nBut also the CL description doesn\u0027t seem to match?\nIsn\u0027t this removing the size display rather than just making it optional?",
+      "revId": "80555771268a2df279ee60660fbe6e72639bb4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
