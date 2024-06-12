@@ -33,6 +33,24 @@
       "message": "looks like this has merge conflicts preventing the try jobs from succeeding?",
       "revId": "e8d522ff909df7b3235b6719c4142de621610aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2266c8de_2ba8ce6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-12T04:28:08Z",
+      "side": 1,
+      "message": "Looks like it\u0027s caused by chained CLs. Rebased.",
+      "parentUuid": "f5d16d14_883eaa05",
+      "revId": "e8d522ff909df7b3235b6719c4142de621610aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
