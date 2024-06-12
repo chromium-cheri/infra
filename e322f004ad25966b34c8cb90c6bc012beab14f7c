@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94093a13_eacb23ba",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-12T21:08:25Z",
+      "side": 1,
+      "message": "resolved offline. I\u0027m going to rename this field in another CL.",
+      "parentUuid": "83cef1ef_9fbfa9cc",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "851cc8da_361ee289",
