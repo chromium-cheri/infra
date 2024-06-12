@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6c717e_a8aea781",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/logs_tree_node/tree_leaf_node.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-06-12T16:16:39Z",
+      "side": 1,
+      "message": "remove this line",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "c960fa867cbcecb3308b61c62be90063034d7565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f695db75_b1b9353d",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/logs_tree_node/tree_leaf_node.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-06-12T16:16:39Z",
+      "side": 1,
+      "message": "how about when it is provided but its empty, i.e. 0? We still want to show these.\n\nmaybe you can check for directly undefined instead?",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "c960fa867cbcecb3308b61c62be90063034d7565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
