@@ -32,8 +32,10 @@ import (
 // TODO: b/328662436 - Collect metrics and replace logging with metrics.
 // TODO: b/331644796 - Import non-OS device data.
 
-// maxUFSImportJobs sets the maximum concurrent jobs for this cron.
-const maxUFSImportJobs = 100
+// UFSOpts struct holds configuration options for the UFS import job
+type UFSOpts struct {
+	UFSWorkersN *int
+}
 
 var (
 	updatedDevicesN        = 0
@@ -42,7 +44,7 @@ var (
 
 // ImportUFSDevices registers the cron to trigger import for all Device
 // information from UFS.
-func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClients) error {
+func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClients, opts *UFSOpts) error {
 	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
 	ufsClient, err := external.NewUFSClient(ctx, external.UFSServiceURI)
 	if err != nil {
@@ -94,7 +96,7 @@ func ImportUFSDevices(ctx context.Context, serviceClients frontend.ServiceClient
 	}
 
 	// loop through all active and inactive MachineLSEs and upsert as Devices
-	waitQueue := make(chan struct{}, maxUFSImportJobs)
+	waitQueue := make(chan struct{}, *opts.UFSWorkersN)
 	wg := sync.WaitGroup{}
 	for _, d := range inactiveDUTs {
 		waitQueue <- struct{}{}

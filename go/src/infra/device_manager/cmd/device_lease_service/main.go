@@ -57,6 +57,24 @@ func main() {
 		"The DB password location for Secret Store to use.",
 	)
 
+	expiryWorkersN := flag.Int(
+		"expiry-workers",
+		50,
+		"The number of workers set up for processing expired leases.",
+	)
+
+	expiryBatchSize := flag.Int(
+		"expiry-batch-size",
+		1000,
+		"The maximum batch size for each expiration job.",
+	)
+
+	ufsWorkersN := flag.Int(
+		"ufs-workers",
+		100,
+		"The number of workers set up for importing UFS data.",
+	)
+
 	server.Main(nil, modules, func(srv *server.Server) error {
 		logging.Debugf(srv.Context, "main: initializing server")
 
@@ -95,11 +113,20 @@ func main() {
 		}
 
 		frontend.InstallServices(deviceLeaseServer, srv)
+
+		ufsOpts := jobs.UFSOpts{
+			UFSWorkersN: ufsWorkersN,
+		}
 		cron.RegisterHandler("import-ufs-devices", func(ctx context.Context) error {
-			return jobs.ImportUFSDevices(ctx, deviceLeaseServer.ServiceClients)
+			return jobs.ImportUFSDevices(ctx, deviceLeaseServer.ServiceClients, &ufsOpts)
 		})
+
+		expiryOpts := jobs.ExpiryOpts{
+			ExpiryWorkersN:  expiryWorkersN,
+			ExpiryBatchSize: expiryBatchSize,
+		}
 		cron.RegisterHandler("expire-leases", func(ctx context.Context) error {
-			return jobs.ExpireLeases(ctx, deviceLeaseServer.ServiceClients)
+			return jobs.ExpireLeases(ctx, deviceLeaseServer.ServiceClients, &expiryOpts)
 		})
 
 		logging.Debugf(srv.Context, "main: initialization finished")
