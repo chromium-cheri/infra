@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7f3018_280ef3a4",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-12T20:49:33Z",
+      "side": 1,
+      "message": "Should this called `dryRun`? It\u0027s a bit confusing for what does `readonly` means for `persistToBigquery`",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "80e2bcec_6c06fbe8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.BoolVar(\u0026c.dryRun, \"dry-run\", true, \"use dry-run\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\tdryRun      bool\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\t// ONLY allow dryRun\u003dtrue in prod until I can figure out how to make it safe.\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "\tif c.commonFlags.Prod() \u0026\u0026 !c.dryRun {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/persist_to_bigquery.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\tDryRun: c.dryRun,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851cc8da_361ee289",
+        "filename": "go/src/infra/cros/fleetcost/scripts/push_bq_schema",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-12T20:49:33Z",
+      "side": 1,
+      "message": "Need to correct.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976c8a9b_2452ccbd",
+        "filename": "go/src/infra/cros/fleetcost/scripts/push_bq_schema",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-12T20:49:33Z",
+      "side": 1,
+      "message": "This seems not necessary, as it can never happen.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "e322f004ad25966b34c8cb90c6bc012beab14f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
