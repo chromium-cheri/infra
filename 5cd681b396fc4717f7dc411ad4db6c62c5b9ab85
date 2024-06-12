@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e0e77c_435883fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "Looks good just some nits.",
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c842b07e_7452b7c3",
+        "filename": "go/src/infra/device_manager/cmd/device_lease_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix device_manager/cmd/device_lease_service` to fix this.\n\nPlease fix.",
+      "parentUuid": "b4459347_2a7f1af1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbda0a1_271a320e",
+        "filename": "go/src/infra/device_manager/cmd/device_lease_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix device_manager/cmd/device_lease_service` to fix this.\n\nPlease fix.",
+      "parentUuid": "5d3a514f_3ea74e30",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afd5ce3_2dcdfab2",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix device_manager/internal/jobs` to fix this.\n\nPlease fix.",
+      "parentUuid": "b6484704_99fefe2f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9881e44b_daa6da78",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "These should be redundant with the metrics publishing now.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b8f154_7587fbee",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "Nit: `refetch_device` instead.",
+      "range": {
+        "startLine": 157,
+        "startChar": 47,
+        "endLine": 157,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be2b9418_83dac669",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\tmetrics.JobErrorCount.Set(ctx, red, project, \"refetch_device\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b20197_0bcb6a49",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "\u003e S1012: should use `time.Since` instead of `time.Now().Sub`\n\nPlease fix.",
+      "parentUuid": "b2ca190a_02996e41",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73d27e7_5fe60138",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "Nit: `refetchDeviceErrN` instead.",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f7665be_8760ca3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\trefetchDeviceErrN       \u003d 0\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\tred.Add(float64(refetchDeviceErrN))\n\tmetrics.JobErrorCount.Set(ctx, red, project, \"refetch_device\")\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "\t\trefetchDeviceErrN++\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a5c293_7f9aeb5e",
+        "filename": "go/src/infra/device_manager/internal/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T21:16:49Z",
+      "side": 1,
+      "message": "Nit: Prefix these metrics with `UFS`.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28d3066e_ebf5e767",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/metrics/metrics.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "\tUFSActionsPerJob \u003d metric.NewNonCumulativeDistribution(\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/metrics/metrics.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\tUFSJobRuntime \u003d metric.NewNonCumulativeDistribution(\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/metrics/metrics.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tUFSJobErrorCount \u003d metric.NewNonCumulativeDistribution(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
