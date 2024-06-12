@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfe7ea4_4f4704b7",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64ca05a_a8022892",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bbf9349_cf721d44",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020fbd4a_524be0be",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbf9349_cf721d44",
+      "range": {
+        "startLine": 61,
+        "startChar": 76,
+        "endLine": 61,
+        "endChar": 77
+      },
       "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd27b57_7d8bd295",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T23:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a9262d_1a151987",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a6f454_e26f7751",
@@ -119,6 +191,30 @@
       "writtenOn": "2024-06-11T23:45:56Z",
       "side": 1,
       "message": "Handling all errors as panics will make this code very volatile and hard to test (if it ever will need to be tested)\n\nIt **will** be crashing in production. Connection to a SQL DB can be flaky and db.BeginTx will be returning errors (same for all other SQL calls below).\n\nNow instead of thinking how to handle an error you also need to think how to handle the code crashing in random places (one needs to think about that anyway, but in this case it will likely happen a lot more often than crashes due to e.g. VMs going down)\n\nPanics are for cases where you can **statically**, just by looking at the code, verify it will never happen (the same cases one would use ASSERT(...) in C or `assert` in Python).\n\nIf you still prefer panics, at least do not panic everywhere. Use normal go error handling practices (e.g. returning errors) in as many places as possible and panic only up top.\n\nIn this particular case, just propagate errors up to releaseDeviceWorker, and make releaseDeviceWorker\u0027s caller log it as error severity and carry on. I don\u0027t think it will be very hard.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "81b7411f63f9c5435f08134af513ea2c960bab18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0784d637_d0cc8945",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-12T23:04:58Z",
+      "side": 1,
+      "message": "Done. Logging as error and then returning for critical steps. Panic up top for some cases. CC: @ashishgandhi@google.com stylistic change.",
+      "parentUuid": "b5a6f454_e26f7751",
       "range": {
         "startLine": 127,
         "startChar": 2,
