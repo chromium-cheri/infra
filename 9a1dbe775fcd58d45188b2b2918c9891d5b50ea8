@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e80a82_c722eb79",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-12T22:06:56Z",
+      "side": 1,
+      "message": "Applied AI-suggested fix.",
+      "parentUuid": "6d18218d_42b06d35",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "9a1dbe775fcd58d45188b2b2918c9891d5b50ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e9cc07f_44688746",
@@ -112,6 +136,24 @@
       "writtenOn": "2024-06-12T21:59:22Z",
       "side": 1,
       "message": "please move the file to the components package.  \n\ninstead of `*execs.ExecInfo` use `components.Runner`",
+      "revId": "9a1dbe775fcd58d45188b2b2918c9891d5b50ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d192d2_3de03df2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/uefi/uefi_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-12T22:06:56Z",
+      "side": 1,
+      "message": "Sure: so you are saying that instead of `internal/execs/cros/uefi` it should be `internal/components/cros/uefi`? Should I do this for `internal/execs/cros/amt` as well?",
+      "parentUuid": "1e9cc07f_44688746",
       "revId": "9a1dbe775fcd58d45188b2b2918c9891d5b50ea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
