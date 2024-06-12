@@ -16,6 +16,24 @@
       "message": "There\u0027s a new error with this line:\n\n```\nnotifier_service  | panic: runtime error: invalid memory address or nil pointer dereference\nnotifier_service  | [signal SIGSEGV: segmentation violation code\u003d0x1 addr\u003d0x0 pc\u003d0x100747b]\nnotifier_service  |\nnotifier_service  | goroutine 211 [running]:\nnotifier_service  | infra/device_manager/internal/controller.updateWorker({0x1639f18, 0xc000584c30}, 0xc003a13420, 0xc002bfc750, {0xc1929f0f7611826c?, 0x2562076b?, 0x2452b60?}, 0xc003a22d80)\nnotifier_service  |     /usr/local/google/home/justinsuen/cr/infra/go/src/infra/device_manager/internal/controller/device.go:251 +0x1fb\nnotifier_service  | created by infra/device_manager/internal/controller.SendNotifications in goroutine 1\nnotifier_service  |     /usr/local/google/home/justinsuen/cr/infra/go/src/infra/device_manager/internal/controller/device.go:167 +0x33f\nnotifier_service exited with code 2\n```",
       "revId": "13c532a2a0557511de0125160b70f0d41aac697c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c691f00e_a7d1a1ef",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-12T20:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3588f86d_8068c89c",
+      "revId": "13c532a2a0557511de0125160b70f0d41aac697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
