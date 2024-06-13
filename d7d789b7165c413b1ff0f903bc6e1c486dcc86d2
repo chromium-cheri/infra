@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ceed19_1470ebd5",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-13T20:52:31Z",
+      "side": 0,
+      "message": "I suspect these are no longer needed.",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 40
+      },
+      "revId": "d7d789b7165c413b1ff0f903bc6e1c486dcc86d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
