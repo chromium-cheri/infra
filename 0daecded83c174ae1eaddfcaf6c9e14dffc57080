@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2752bea6_3ef74096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-13T17:33:49Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0daecded83c174ae1eaddfcaf6c9e14dffc57080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e30c496_3e0cc891",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/uefi/uefi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-13T17:33:49Z",
+      "side": 1,
+      "message": "no need for logger as you can just import `\"infra/cros/recovery/internal/log\"` and then use `log.Debugf(ctx,...)`",
+      "range": {
+        "startLine": 37,
+        "startChar": 67,
+        "endLine": 37,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2453690_545802c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/uefi/uefi_execs.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/cros/recovery/internal/log\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/uefi/uefi_execs.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "func SetUSBForNextBoot(ctx context.Context, run components.Runner, log log.Logger) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0daecded83c174ae1eaddfcaf6c9e14dffc57080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
