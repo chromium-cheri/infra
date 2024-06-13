@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7b0eb6_59bca8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2024-06-13T22:39:50Z",
+      "side": 1,
+      "message": "I believe there should be ways to force this disconnection without timers/context logic, but rubber stamping. (Maybe a follow-up - as needed)",
+      "parentUuid": "3dacc4e4_5cb2363b",
+      "revId": "f1df26cb2463ec935874ef0d8428943b71ce1cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "406ae33b_a49e584e",
