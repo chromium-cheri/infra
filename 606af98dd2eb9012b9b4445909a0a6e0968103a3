@@ -46,6 +46,30 @@
       },
       "revId": "606af98dd2eb9012b9b4445909a0a6e0968103a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35b47db_5aaf7345",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-13T10:42:32Z",
+      "side": 1,
+      "message": "Ah, I see.",
+      "parentUuid": "46c2a30c_177ddf47",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "606af98dd2eb9012b9b4445909a0a6e0968103a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
