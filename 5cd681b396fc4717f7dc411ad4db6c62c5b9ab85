@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6a8be2_66bfa1da",
+        "filename": "go/src/infra/device_manager/cmd/device_lease_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c842b07e_7452b7c3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bbda0a1_271a320e",
@@ -56,6 +80,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix device_manager/cmd/device_lease_service` to fix this.\n\nPlease fix.",
       "parentUuid": "5d3a514f_3ea74e30",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae2c8f6_2815e965",
+        "filename": "go/src/infra/device_manager/cmd/device_lease_service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bbda0a1_271a320e",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -90,6 +138,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367b1088_3904b614",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6afd5ce3_2dcdfab2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9881e44b_daa6da78",
@@ -103,6 +175,30 @@
       "writtenOn": "2024-06-12T21:16:49Z",
       "side": 1,
       "message": "These should be redundant with the metrics publishing now.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded791cc_6b0c4335",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "ack, removed.",
+      "parentUuid": "9881e44b_daa6da78",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -154,6 +250,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9fac4f_4c6a725c",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b8f154_7587fbee",
+      "range": {
+        "startLine": 157,
+        "startChar": 47,
+        "endLine": 157,
+        "endChar": 62
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b20197_0bcb6a49",
@@ -168,6 +288,30 @@
       "side": 1,
       "message": "\u003e S1012: should use `time.Since` instead of `time.Now().Sub`\n\nPlease fix.",
       "parentUuid": "b2ca190a_02996e41",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8487651a_5f1ca23e",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27b20197_0bcb6a49",
       "range": {
         "startLine": 165,
         "startChar": 0,
@@ -239,6 +383,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67db705f_1364e67b",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73d27e7_5fe60138",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a5c293_7f9aeb5e",
@@ -296,6 +464,30 @@
           ]
         }
       ],
+      "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2aa57e_5d86d0dc",
+        "filename": "go/src/infra/device_manager/internal/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-13T20:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a5c293_7f9aeb5e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
       "revId": "5cd681b396fc4717f7dc411ad4db6c62c5b9ab85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
