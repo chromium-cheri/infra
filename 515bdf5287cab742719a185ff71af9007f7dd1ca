@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e5a8bc0_27eeb557",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-13T04:48:05Z",
+      "side": 1,
+      "message": "Can you explain why this change is necessary?",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 5
+      },
+      "revId": "515bdf5287cab742719a185ff71af9007f7dd1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc4ea1e4_4c0cca2a",
         "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
         "patchSetId": 2
