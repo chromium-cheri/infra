@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1141699b_12a3de6c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T05:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3bc43d_aaf8a136",
+      "range": {
+        "startLine": 839,
+        "startChar": 25,
+        "endLine": 839,
+        "endChar": 28
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8befec48_4823cf71",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c840415a_d55ef1f2",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T05:27:22Z",
+      "side": 1,
+      "message": "config path for output.",
+      "parentUuid": "8befec48_4823cf71",
+      "range": {
+        "startLine": 856,
+        "startChar": 5,
+        "endLine": 856,
+        "endChar": 14
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a014f37_b564a670",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-13T05:23:10Z",
       "side": 1,
       "message": "from %q to %q?",
+      "range": {
+        "startLine": 863,
+        "startChar": 61,
+        "endLine": 863,
+        "endChar": 65
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b0650e_47c4e707",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T05:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a014f37_b564a670",
       "range": {
         "startLine": 863,
         "startChar": 61,
