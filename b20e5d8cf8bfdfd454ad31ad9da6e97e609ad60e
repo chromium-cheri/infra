@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b34cda9_cc3b2e05",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T06:17:19Z",
+      "side": 1,
+      "message": "path used in siso config.",
+      "parentUuid": "3400f6e9_3550fce0",
+      "range": {
+        "startLine": 856,
+        "startChar": 5,
+        "endLine": 856,
+        "endChar": 14
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a014f37_b564a670",
