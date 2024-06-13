@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9227c47_adab81df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T04:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b52c791_b35dc47b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "515bdf5287cab742719a185ff71af9007f7dd1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e5a8bc0_27eeb557",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-06-13T04:35:16Z",
       "side": 1,
       "message": "What it the definition of bad deps?",
+      "range": {
+        "startLine": 289,
+        "startChar": 41,
+        "endLine": 289,
+        "endChar": 44
+      },
+      "revId": "515bdf5287cab742719a185ff71af9007f7dd1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2458bd3_def0323e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T04:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4ea1e4_4c0cca2a",
       "range": {
         "startLine": 289,
         "startChar": 41,
