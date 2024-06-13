@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6d1f9ece18c50c003e11d6bfb87253fe43686509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea665b0a_cbd35bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-06-13T00:48:58Z",
+      "side": 1,
+      "message": "Looks like your @chromium.org account is listed as an owner, but not your @google.com.",
+      "revId": "6d1f9ece18c50c003e11d6bfb87253fe43686509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
