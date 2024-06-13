@@ -9,6 +9,28 @@ set -o pipefail
 
 PREFIX="$1"
 
+README=$(cat <<EOF
+Name: ninja
+Short Name: ninja
+URL: https://github.com/ninja-build/ninja
+Version: v0
+License: Apache License 2.0
+License File: https://github.com/ninja-build/ninja/blob/master/COPYING
+Security Critical: no
+Shipped: no
+
+Description:
+Ninja is a small build system with a focus on speed, and is used to build
+this project.
+
+The CIPD packages are built using the 3pp pipeline.
+https://chromium.googlesource.com/infra/infra/+/refs/heads/main/3pp/ninja/
+
+Local Modifications:
+None
+EOF
+)
+
 if [[ $_3PP_PLATFORM == mac* ]]; then
   XCODE_SDK_PATH=$(xcrun --show-sdk-path)
   # the min version is configured in mac_sdk.gni
@@ -42,3 +64,6 @@ if [[ $_3PP_PLATFORM == windows* ]]; then
 else
   cp ninja "$PREFIX"
 fi
+
+# Add README.chromium file to the package.
+echo $README > "$PREFIX/README.chromium"
