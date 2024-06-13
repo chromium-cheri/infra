@@ -33,6 +33,24 @@
       "message": "Could you clarify what issue this is fixing?",
       "revId": "2f6e0f4d345ff5f82f637d99b9ee490afb3b11d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0786bf2_36cda36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-13T08:06:26Z",
+      "side": 1,
+      "message": "Added comment and updated commit message.",
+      "parentUuid": "4af55b56_08af8241",
+      "revId": "2f6e0f4d345ff5f82f637d99b9ee490afb3b11d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
