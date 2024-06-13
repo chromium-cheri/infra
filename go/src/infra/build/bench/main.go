@@ -110,6 +110,7 @@ func run() error {
 			}
 		}()
 		results = csv.NewWriter(f)
+		defer results.Flush()
 	}
 
 	// If we need to checkout a different commit, ensure that the workspace is clean and abort
