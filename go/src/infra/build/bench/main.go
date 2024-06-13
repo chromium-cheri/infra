@@ -171,7 +171,7 @@ func run() error {
 // This allows us to skip a few validations and operations and allows the user to benchmark
 // even pending changes in a dirty workspace.
 func benchmarkCurrentCommitOnly() bool {
-	return *numCommits == 1 && *revision == "HEAD"
+	return *numCommits == 1 && *revision == "HEAD" && *cherryPick == "" && *revertCommit == ""
 }
 
 // setupEnvironment sets up the necessary environment variables for the benchmark.
@@ -304,7 +304,7 @@ func syncToRevision(commit string) error {
 	// we want to benchmark.
 	if currentBranch != "" || currentCommit != commit {
 		fmt.Fprintf(os.Stderr, "- Switching to commit %s ...\n", commit)
-		cmd := exec.Command("git", "switch", "--detach", commit)
+		cmd := exec.Command("git", "switch", "--detach", "--discard-changes", commit)
 		cmd.Dir = *workspaceRoot
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
@@ -317,6 +317,37 @@ func syncToRevision(commit string) error {
 		}
 	} else {
 		fmt.Fprintf(os.Stderr, "- Already at commit %s, no need to switch.\n", commit)
+	}
+
+	// Apply any cherry-pick or revert operations.
+	if *cherryPick != "" {
+		fmt.Fprintf(os.Stderr, "- Cherry-picking %s ...\n", *cherryPick)
+		cmd := exec.Command("git", "cherry-pick", "--no-commit", *cherryPick)
+		cmd.Dir = *workspaceRoot
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		start := time.Now()
+		if err := cmd.Run(); err != nil {
+			return fmt.Errorf("failed to cherry-pick %q: %w", *cherryPick, err)
+		}
+		if err := results.Write([]string{"git_cherry_pick", fmt.Sprintf("%f", time.Since(start).Seconds())}); err != nil {
+			return fmt.Errorf("failed to write results: %w", err)
+		}
+	}
+
+	if *revertCommit != "" {
+		fmt.Fprintf(os.Stderr, "- Reverting commit %s ...\n", *revertCommit)
+		cmd := exec.Command("git", "revert", "--no-commit", *revertCommit)
+		cmd.Dir = *workspaceRoot
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		start := time.Now()
+		if err := cmd.Run(); err != nil {
+			return fmt.Errorf("failed to revert commit %q: %w", *revertCommit, err)
+		}
+		if err := results.Write([]string{"git_revert", fmt.Sprintf("%f", time.Since(start).Seconds())}); err != nil {
+			return fmt.Errorf("failed to write results: %w", err)
+		}
 	}
 
 	// Sync dependencies and run hooks using `gclient sync` if necessary.
