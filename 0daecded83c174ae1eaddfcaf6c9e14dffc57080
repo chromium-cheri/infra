@@ -67,6 +67,30 @@
       ],
       "revId": "0daecded83c174ae1eaddfcaf6c9e14dffc57080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff84e629_be808c8c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/uefi/uefi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-13T18:41:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e30c496_3e0cc891",
+      "range": {
+        "startLine": 37,
+        "startChar": 67,
+        "endLine": 37,
+        "endChar": 84
+      },
+      "revId": "0daecded83c174ae1eaddfcaf6c9e14dffc57080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
