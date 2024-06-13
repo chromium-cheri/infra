@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3bc43d_aaf8a136",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-13T05:23:10Z",
+      "side": 1,
+      "message": "Better to say unknown rather than new?",
+      "range": {
+        "startLine": 839,
+        "startChar": 25,
+        "endLine": 839,
+        "endChar": 28
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8befec48_4823cf71",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-13T05:23:10Z",
+      "side": 1,
+      "message": "What is outConfig?",
+      "range": {
+        "startLine": 856,
+        "startChar": 5,
+        "endLine": 856,
+        "endChar": 14
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a014f37_b564a670",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-13T05:23:10Z",
+      "side": 1,
+      "message": "from %q to %q?",
+      "range": {
+        "startLine": 863,
+        "startChar": 61,
+        "endLine": 863,
+        "endChar": 65
+      },
+      "revId": "b20e5d8cf8bfdfd454ad31ad9da6e97e609ad60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
