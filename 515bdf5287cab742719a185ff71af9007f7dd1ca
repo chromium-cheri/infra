@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b48160d_c6068fca",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-13T04:53:02Z",
+      "side": 1,
+      "message": "this is in https://chromium-review.googlesource.com/c/infra/infra/+/5624869 ?",
+      "parentUuid": "3e5a8bc0_27eeb557",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 5
+      },
+      "revId": "515bdf5287cab742719a185ff71af9007f7dd1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc4ea1e4_4c0cca2a",
