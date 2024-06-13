@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b037a203_d9802e5b",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-13T23:31:12Z",
+      "side": 1,
+      "message": "Consider removing this `defer` and instead replace the end with `return g.Wait()`.",
+      "revId": "e1e1d2640083a83c51fe919b2abf0c8db7d12f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fef3a11_0d3b056a",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-13T23:31:12Z",
+      "side": 1,
+      "message": "This is one of those things that is a candidate to become a worker loop instead?",
+      "revId": "e1e1d2640083a83c51fe919b2abf0c8db7d12f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
