@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5e10ad_7f243847",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/uefi/uefi_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-13T17:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b0c1c1_b55cf4ee",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "0862fede054834fc56618b233500f7ec96b2885b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ce9b7c_aa15216f",
@@ -95,6 +119,30 @@
       "writtenOn": "2024-06-13T17:07:55Z",
       "side": 1,
       "message": "seem we lost Exec at the end of methods again.",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 57,
+        "endChar": 64
+      },
+      "revId": "0862fede054834fc56618b233500f7ec96b2885b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72380cac_d65b1ffb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-13T17:23:46Z",
+      "side": 1,
+      "message": "I think the feature I used to make the change on my behalf has a bug. I went ahead and included it in the patchset this time.",
+      "parentUuid": "73ce9b7c_aa15216f",
       "range": {
         "startLine": 54,
         "startChar": 41,
