@@ -33,6 +33,24 @@
       "message": "Sorry, my misunderstanding, but when we were discussing where this file would go, I thought we were putting the actual file in here. I haven\u0027t made a 3pp package before so not familiar with how its done.\n\nSince this README file won\u0027t exist during scanning, it won\u0027t picked up by the vuln scanners since it won\u0027t ever exist in this directory. Is it possible to create the actual README file in this directory and include it in the package?",
       "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a8c6ae_784fce9b",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-06-13T23:38:11Z",
+      "side": 1,
+      "message": "fancl - I\u0027m not familiar with 3pp infra, could you advise?",
+      "parentUuid": "93acf793_1186e149",
+      "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
