@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc83a39_03cb1096",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-13T00:58:48Z",
+      "side": 0,
+      "message": "In general we don\u0027t modify existing ENUM values in proto, you can mark them as deprecated and just adding new ones, so it would looks like:\n```\nenum State {\n    STATE_UNSPECIFIED \u003d 0 [deprecated\u003dtrue];\n    WORKING \u003d 1 [deprecated\u003dtrue];\n    BROKEN \u003d 2 [deprecated\u003dtrue];\n    NOT_APPLICABLE \u003d 3 [deprecated\u003dtrue];\n    DOLOS_UNKNOWN \u003d 4;\n    DOLOS_NO_POWER_SUPPLIED \u003d 5;\n    DOLOS_OUTPUT_POWER_FAILED \u003d 6;\n    DOLOS_BMS_STATE_INVALID \u003d 7;\n    DOLOS_SMBUS_COMM_NOT_DETECTED \u003d 8;\n    DOLOS_EEPROM_FAILURE \u003d 9;\n    DOLOS_OK \u003d 10;\n}\n```",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 713,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85fd1fad_649e1e42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/tlw/models.proto",
+              "range": {
+                "startLine": 707,
+                "startChar": 0,
+                "endLine": 708,
+                "endChar": 0
+              },
+              "replacement": "    DOLOS_UNKNOWN \u003d 0 [deprecated\u003dtrue];\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/tlw/models.proto",
+              "range": {
+                "startLine": 716,
+                "startChar": 0,
+                "endLine": 716,
+                "endChar": 0
+              },
+              "replacement": "    DOLOS_UNSPECIFIED \u003d 9;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d694db159735f268c1d123fc5dbed411487e9290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
