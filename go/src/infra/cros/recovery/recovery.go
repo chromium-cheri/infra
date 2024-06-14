@@ -589,6 +589,11 @@ func collectResourcesForPlan(planName string, dut *tlw.Dut) []string {
 		if dolos := dut.GetChromeos().GetDolos(); dolos.GetHostname() != "" {
 			return []string{dolos.GetHostname()}
 		}
+	case matchPlanName(planName, config.PlanAMT):
+		if dolos := dut.GetChromeos().GetAMTManagement(); amt.GetAddress() != "" {
+			return []string{amt.GetAddress()}
+		}
+
 	}
 	return nil
 }

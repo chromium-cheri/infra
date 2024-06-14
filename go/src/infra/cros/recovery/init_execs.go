@@ -6,13 +6,13 @@ package recovery
 
 // These package imports register exec functions for the execs package.
 import (
+	_ "infra/cros/recovery/internal/execs/amt_management"
 	_ "infra/cros/recovery/internal/execs/android"
 	_ "infra/cros/recovery/internal/execs/btpeer"
 	_ "infra/cros/recovery/internal/execs/chameleon"
 	_ "infra/cros/recovery/internal/execs/cros"
 	_ "infra/cros/recovery/internal/execs/dolos"
 	_ "infra/cros/recovery/internal/execs/dut"
-	_ "infra/cros/recovery/internal/execs/human_motion_robot"
 	_ "infra/cros/recovery/internal/execs/metrics"
 	_ "infra/cros/recovery/internal/execs/rpm"
 	_ "infra/cros/recovery/internal/execs/servo"
