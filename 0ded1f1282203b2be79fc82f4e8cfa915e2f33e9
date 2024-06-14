@@ -170,6 +170,24 @@
       "parentUuid": "afa87eac_24ab46fb",
       "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681b1900_76a8b60b",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-06-14T03:28:38Z",
+      "side": 1,
+      "message": "\u003e Though I\u0027m not sure how this file is intended to be used in the cipd package. If it\u0027s installed with other packages using cipd ensure, multiple README.chromium will overwriting each other.\n\nI noticed I didn\u0027t answer this question - the plan is to remove README.chromium files from Git index, CL here: https://crrev.com/c/5605693",
+      "parentUuid": "27f5ee32_e719bf93",
+      "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
