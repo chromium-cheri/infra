@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61d10b6_f8098500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-06-14T16:23:49Z",
+      "side": 1,
+      "message": "fancl@, looks like cipd package still doesn\u0027t exist with README file, is there a way to force builder to create a new version? The latest v1.11.1 is 2 years old:\n\nhttps://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja/linux-amd64/+/version:2@1.11.1.chromium.7",
+      "revId": "6abdb7d9abfe44ed9c456604671efc77d99bdca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
