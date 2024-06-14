@@ -110,6 +110,24 @@
       "parentUuid": "43516d9d_0d461e53",
       "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa87eac_24ab46fb",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-14T01:34:18Z",
+      "side": 1,
+      "message": "It needs to be both. Since we\u0027re basically moving this README file out of chromium/src and into infra. This package should be installed into chromium/src/ninja in the chromium checkout, so this readme should be the only one in the directory.\n\n* It needs to be on disk in the infra repo. If it isn\u0027t, vulnerability scanning for this package will not work because third party packages are only detectable to AutoVM by their README.chromium files\n* It needs to be in the CIPD package so it gets added to chromium/src when the CIPD package is unpacked. Otherwise other compliance and third party scanning tools also won\u0027t be able to identify it.",
+      "parentUuid": "cac695ad_58d3e0f0",
+      "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
