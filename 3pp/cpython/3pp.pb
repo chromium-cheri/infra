@@ -1,4 +1,9 @@
 create {
+  platform_re: "linux-riscv.*|mac-.*|windows-.*"
+  unsupported: true
+}
+
+create {
   verify { test: "python_test.py" }
   source {
     patch_version: "chromium.47"
@@ -8,7 +13,7 @@ create {
 }
 
 create {
-  platform_re: "linux-.*|mac-.*"
+  platform_re: "linux-.*"
   source {
     # Python 2 is officially done, and 2.7.18 is the last official release.
     url {
@@ -37,27 +42,6 @@ create {
 }
 
 create {
-  platform_re: "linux-riscv.*"
-  unsupported: true
-}
-
-create {
-  platform_re: "mac-.*"
-  source {
-    patch_dir: "patches"
-    patch_dir: "mac_patches"
-  }
-  build {
-    dep: "static_libs/bzip2"
-    dep: "static_libs/ncurses"
-    dep: "static_libs/openssl"
-    dep: "static_libs/readline"
-    dep: "static_libs/sqlite"
-    dep: "static_libs/zlib"
-  }
-}
-
-create {
   platform_re: "linux-.*"
   build {
     dep: "static_libs/bzip2"
@@ -71,18 +55,6 @@ create {
     # part of 'libc'.
     dep: "static_libs/nsl"
   }
-}
-
-create {
-  platform_re: "windows-.*"
-  source { script { name: "fetch.py" } }
-  build {
-    tool: "build_support/pip_bootstrap@2@pip20.3.4.setuptools44.1.1.wheel0.37.1.chromium4"
-    tool: "tools/lessmsi"
-
-    install: "install_win.sh"
-  }
-  verify { test: "python_test.py" }
 }
 
 upload { pkg_prefix: "tools" }
