@@ -51,6 +51,24 @@
       "parentUuid": "93acf793_1186e149",
       "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43516d9d_0d461e53",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-14T01:02:33Z",
+      "side": 1,
+      "message": "I think we can add a readme file under ninja/ and copy it (somthing like `cp $(dirname \"$0\")/README.chromium \"$PREFIX/README.chromium\"`)?\n\nThough I\u0027m not sure how this file is intended to be used in the cipd package. If it\u0027s installed with other packages using `cipd ensure`, multiple `README.chromium` will overwriting each other.",
+      "parentUuid": "b5a8c6ae_784fce9b",
+      "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
