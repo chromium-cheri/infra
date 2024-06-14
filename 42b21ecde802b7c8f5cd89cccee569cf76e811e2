@@ -16,6 +16,24 @@
       "message": "I recommend to test it locally with mallet as you can schedule the task with custom config. After testing and working you can create a single cl for changing the plan.",
       "revId": "42b21ecde802b7c8f5cd89cccee569cf76e811e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82a9ee7_ce1f8dba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-14T16:18:46Z",
+      "side": 1,
+      "message": "Yes that is actually how I tested this change, with `mallet recovery --config \u003ccustom_config\u003e --latest`. I will put the rest of the code to satisfy b/347231072 into a single, tested CL once I have the go ahead: we are going to wait a couple of weeks before removing anything else so we can discuss what to do with the `(Flex)` plan.",
+      "parentUuid": "1f71812d_a28b23aa",
+      "revId": "42b21ecde802b7c8f5cd89cccee569cf76e811e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
