@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2815901d_48364b1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-14T01:05:35Z",
+      "side": 1,
+      "message": "Hmm, I noticed that crashpad has README.crashpad. \nhttps://crrev.com/c/3990128\n\nI\u0027m not sure the policy for the adjacent projects. It would be nice if they can reuse the README.chromium...",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "0ded1f1282203b2be79fc82f4e8cfa915e2f33e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3eb861c2_1927dae7",
