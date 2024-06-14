@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb367ad_f5651321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-14T19:35:58Z",
+      "side": 1,
+      "message": "I have only skimmed right now but since there might be a data race leaving the comment on a partial review.",
+      "revId": "8409e94252b14bb4c50cac4f085c54d9dd416ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0befd500_4a830d8c",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-14T19:35:58Z",
+      "side": 1,
+      "message": "It\u0027s not a cron though 😊\n\nGenerally it is a good idea to describe what the func does rather than how it gets called (today).",
+      "revId": "8409e94252b14bb4c50cac4f085c54d9dd416ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4edb1c08_fc7f6c1c",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-14T19:35:58Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "8409e94252b14bb4c50cac4f085c54d9dd416ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a275c4_f76584e5",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-14T19:35:58Z",
+      "side": 1,
+      "message": "You want to guard against things having changed between you getting a list of leases to expire and then you actually expiring them.",
+      "revId": "8409e94252b14bb4c50cac4f085c54d9dd416ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
