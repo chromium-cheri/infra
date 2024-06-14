@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f71812d_a28b23aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-14T16:06:51Z",
+      "side": 1,
+      "message": "I recommend to test it locally with mallet as you can schedule the task with custom config. After testing and working you can create a single cl for changing the plan.",
+      "revId": "42b21ecde802b7c8f5cd89cccee569cf76e811e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
