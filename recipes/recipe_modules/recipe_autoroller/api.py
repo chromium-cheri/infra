@@ -5,6 +5,7 @@
 import base64
 from dataclasses import dataclass
 import datetime
+import hashlib
 import re
 import traceback
 from typing import Optional
@@ -63,6 +64,7 @@ COMMIT_MESSAGE_FOOTER = ("""
 Recipe-Tryjob-Bypass-Reason: Autoroller
 Ignore-Freeze: Autoroller
 Bugdroid-Send-Email: False
+Change-Id: I%(change_id)s
 """)
 
 
@@ -85,7 +87,7 @@ class _Status(object):
 _ROLL_STALE_THRESHOLD = datetime.timedelta(hours=2)
 
 
-def get_commit_message(roll_result, build_id):
+def get_commit_message(roll_result, build_id, change_id):
   """Construct a roll commit message from 'recipes.py autoroll' result.
   """
   picked = roll_result['picked_roll_details']
@@ -125,7 +127,7 @@ def get_commit_message(roll_result, build_id):
 
   message += ''.join(l + '\n' for l in blame)
   message += COMMIT_MESSAGE_INFO
-  message += COMMIT_MESSAGE_FOOTER
+  message += COMMIT_MESSAGE_FOOTER % dict(change_id=change_id)
   return message
 
 
@@ -312,6 +314,24 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
 
     return _Status(ROLL_FAILURE)
 
+  def get_change_id(self, roll_result):
+    """Create a change-id from 'recipes.py autoroll' result."""
+    picked = roll_result['picked_roll_details']
+    commit_infos = picked['commit_infos']
+    hasher = hashlib.sha256()
+
+    # Include the current service account when calculating the hash so if the
+    # service account used for this roll is ever changed there won't be a
+    # collision. In recipe testing setting this is often None.
+    if self.m.buildbucket.swarming_task_service_account:  # pragma: no cover
+      hasher.update(self.m.buildbucket.swarming_task_service_account.encode())
+
+    for project, commits in commit_infos.items():
+      for commit in commits:
+        hasher.update(commit['revision'].encode())
+
+    return hasher.hexdigest()[:40]
+
   def _process_successful_roll(self, project_url, roll_step, workdir,
                                recipes_py, recipes_cfg_path):
     """
@@ -373,7 +393,8 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
     upload_args.extend(['--bypass-hooks', '-f'])
 
     commit_message = get_commit_message(roll_result,
-                                        self.m.buildbucket.build.id)
+                                        self.m.buildbucket.build.id,
+                                        self.get_change_id(roll_result))
 
     roll_step.presentation.logs['commit_message'] = commit_message.splitlines()
     if roll_result['trivial']:
