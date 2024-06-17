@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79aac4bd_af1c06d9",
+        "filename": "3pp/ninja/ninja/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-17T06:13:33Z",
+      "side": 1,
+      "message": "@renewitt@google.com Is this ok for the use case? It\u0027s not available when parsing 3pp repo but only in cipd package.",
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fb0280e_efbfb799",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 4
