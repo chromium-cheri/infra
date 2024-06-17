@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8848f93f_fd4ec779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-17T23:27:16Z",
+      "side": 1,
+      "message": "Thanks for working on this!\n\nI haven\u0027t looked into this for a long time so I don\u0027t know the best practices around this.\n\nBut I vaguely remember from the past that lock files don\u0027t really apply to libraries. At the end of the day, the dependency versions are dictated by the applications.\n\nI guess having a lock file here doesn\u0027t really hurt but I don\u0027t think it will help with the security issue either. Given that most libs are rarely updated themselves, I don\u0027t think we can afford to keep updating the dependency versions to fix the vulnerabilities. Nor is it useful, because again the dependency versions are dictated by the applications.\n\nEither way, I\u0027m happy to merge this as is. But it would be nice if you can clarify the standard around libraries in the doc (I don\u0027t have comment access to it).",
+      "revId": "479964835fb2ffe7dc703ae3eddfa399a64ce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
