@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b58eca0_338ce97e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-17T01:41:12Z",
+      "side": 1,
+      "message": "Got it. Updated it to `dutServer :\u003d common.NewPrimaryDeviceIdentifier().GetCrosDutServer()`. Thanks for the clarification!",
+      "parentUuid": "f3fa8159_64582322",
+      "range": {
+        "startLine": 386,
+        "startChar": 11,
+        "endLine": 386,
+        "endChar": 20
+      },
+      "revId": "e32002fd7a5b7539f93795414c43601930eab010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61b74da_b5de7516",
