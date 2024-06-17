@@ -159,6 +159,30 @@
       },
       "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4b4981_d64b7533",
+        "filename": "go/src/infra/libs/fleet/scheduling/internal/scheduke/scheduke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:37:23Z",
+      "side": 1,
+      "message": "Then probably we need to make it public and return from `New() (schedukeServiceClient, error)`?",
+      "parentUuid": "91aeca51_53a5b258",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

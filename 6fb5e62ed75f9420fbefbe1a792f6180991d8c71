@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f65846_d8fa551b",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:37:23Z",
+      "side": 1,
+      "message": "nits: do you want to add `UNKNOWN \u003d 0;` to be consistent?",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7aaed61e_34e36d09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "      ENV_UNKNOWN \u003d 0;\n      ENV_LOCAL \u003d 1;\n      ENV_STAGING \u003d 2;\n      ENV_PRODUCTION \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6fb5e62ed75f9420fbefbe1a792f6180991d8c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
