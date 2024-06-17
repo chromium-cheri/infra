@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb0280e_efbfb799",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-17T06:10:14Z",
+      "side": 1,
+      "message": "Is `\"s/\\$_3PP_VERSION/$_3PP_VERSION/\"` better?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
