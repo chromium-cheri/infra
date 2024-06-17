@@ -46,6 +46,29 @@
       },
       "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e727ee32_7360b609",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:15:14Z",
+      "side": 0,
+      "message": "we need set broken always first, in the action or in the plan so be sure if somthing wrong we will have bad state.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

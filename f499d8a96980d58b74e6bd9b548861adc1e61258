@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13324b1_2714a835",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:15:14Z",
+      "side": 1,
+      "message": "please convert as arg of the action with default timeout.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "f499d8a96980d58b74e6bd9b548861adc1e61258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd69b1fc_3554e115",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:15:14Z",
+      "side": 1,
+      "message": "please rename to `dolosGetStatusCmdGlob`",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "f499d8a96980d58b74e6bd9b548861adc1e61258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b024b0_f371aecb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:15:14Z",
+      "side": 1,
+      "message": "maybe split to check each field separate to tell what is missing. like\n```\nswitch{\ncase dolos.GetHostname() \u003d\u003d \"\":\n\treturn errors.Reason(\"set dolos state: hostname is empty.\").Err()\ncase dolos.GetSerialCable() \u003d\u003d \"\":\n\treturn errors.Reason(\"set dolos state: serial cable is empty\").Err()\n}\n```\n\nbut i think for this case you need only check for nil\n```\nif dolos \u003d\u003d nil {\n\treturn errors.Reason(\"set dolos state: not specified\").Err()\n}\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "f499d8a96980d58b74e6bd9b548861adc1e61258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dad427b_b6816c4a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:15:14Z",
+      "side": 1,
+      "message": "please just log and set som bad state as default to be set for usage.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "f499d8a96980d58b74e6bd9b548861adc1e61258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

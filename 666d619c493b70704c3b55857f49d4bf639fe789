@@ -34,6 +34,29 @@
       "parentUuid": "1ac682f1_e25d5741",
       "revId": "666d619c493b70704c3b55857f49d4bf639fe789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d96d8e_26190109",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T23:15:14Z",
+      "side": 1,
+      "message": "i think we still need it.",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 44
+      },
+      "revId": "666d619c493b70704c3b55857f49d4bf639fe789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
