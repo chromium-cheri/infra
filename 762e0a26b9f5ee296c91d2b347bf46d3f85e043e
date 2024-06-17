@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "528fcef3_dc35503e",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-17T04:19:01Z",
+      "side": 1,
+      "message": "Done. https://chromium-review.googlesource.com/c/infra/infra/+/5632216",
+      "parentUuid": "02b6a92e_7be2292c",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "762e0a26b9f5ee296c91d2b347bf46d3f85e043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b3d135_1204b9fe",
