@@ -94,6 +94,47 @@
       },
       "revId": "e714c0efba4fbbab0b548c2807e75e2875836610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a038421_fc1297b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-17T04:39:43Z",
+      "side": 1,
+      "message": "I think we can use\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/support_3pp/spec.proto;l\u003d31;drc\u003de311d200302ccb736308037f22d96de4c79cb30c\nfor that?",
+      "parentUuid": "2bf18b04_913ce177",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "e714c0efba4fbbab0b548c2807e75e2875836610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062f2eca_37d94418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-17T04:39:43Z",
+      "side": 1,
+      "message": "No need to update\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/3pp/ninja/ninja/3pp.pb;l\u003d12;drc\u003d62c5ca2a7bfa5c8ae66dad9c730bc87a71fce65f\n?",
+      "revId": "e714c0efba4fbbab0b548c2807e75e2875836610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
