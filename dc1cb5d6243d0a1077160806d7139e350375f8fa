@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb888a3f_247afa69",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-17T22:46:03Z",
+      "side": 0,
+      "message": "Probably you want to keep these two? As it checks the host machine is reachable, which is a pre-conditional for other dolos repair I assume.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
