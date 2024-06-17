@@ -1,6 +1,6 @@
 # infra.git repository
 
-Welcome to the Chrome Infra repository!
+Welcome to the Chromium Infra repository!
 
 Wondering where to start? Check out [General Chrome Infrastructure
 documentation](doc/index.md). In particular, to check out this repo and the rest
