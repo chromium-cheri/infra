@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0029225_b3a56866",
+        "filename": "recipes/job.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-17T13:38:32Z",
+      "side": 1,
+      "message": "I think you added this file by accdent",
+      "revId": "58dc5f19e87df912f43fc721a5977dd2d50db5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ff49e1_8c712401",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-17T13:38:32Z",
+      "side": 1,
+      "message": "nit:\n`args.extend([\u0027-cipd-service\u0027, cipd_service])`",
+      "revId": "58dc5f19e87df912f43fc721a5977dd2d50db5b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
