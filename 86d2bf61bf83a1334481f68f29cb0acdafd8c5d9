@@ -16,6 +16,24 @@
       "message": "Ref to OWNERS.ci looks broken, I\u0027ll send a follow up CL.",
       "revId": "86d2bf61bf83a1334481f68f29cb0acdafd8c5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2e2732_cc4c49bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-06-17T16:09:02Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/infra/infra/+/5635206.",
+      "parentUuid": "16a04f6e_0e4adef0",
+      "revId": "86d2bf61bf83a1334481f68f29cb0acdafd8c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
