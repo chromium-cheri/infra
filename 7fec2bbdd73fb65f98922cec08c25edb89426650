@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3aaec3_69ce79f1",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T20:44:20Z",
+      "side": 1,
+      "message": "do we want just make Scheduke as default?",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e29e74f5_7668f020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "  SCHEDUKE \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdd32a3_252c183d",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T20:44:20Z",
+      "side": 1,
+      "message": "what is diff between env.local and local?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e0d42e_2a26f70d",
+        "filename": "go/src/infra/libs/fleet/scheduling/internal/scheduke/scheduke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-17T20:44:20Z",
+      "side": 1,
+      "message": "\u003e type `schedukeServiceClient` is unused\n\nPlease fix.\n\nWhat is it for?",
+      "parentUuid": "7d677478_09f3957a",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
