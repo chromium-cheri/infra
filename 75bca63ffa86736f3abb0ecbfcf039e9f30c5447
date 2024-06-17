@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a5196e_cd3a7c08",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-17T13:45:33Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1c021341_051a20b5",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "75bca63ffa86736f3abb0ecbfcf039e9f30c5447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63306004_b8bf2ab1",
@@ -89,6 +113,30 @@
       "side": 1,
       "message": "I agree address is not a very good name. The purpose of this string is to hold the IP for performing AMT management commands. It will be specified at deploy time and should not need to change. I will change it to `ip_address` for now.",
       "parentUuid": "63306004_b8bf2ab1",
+      "range": {
+        "startLine": 245,
+        "startChar": 9,
+        "endLine": 245,
+        "endChar": 16
+      },
+      "revId": "75bca63ffa86736f3abb0ecbfcf039e9f30c5447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6a646b_452429cf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-17T13:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ea66a4_e620b97d",
       "range": {
         "startLine": 245,
         "startChar": 9,
