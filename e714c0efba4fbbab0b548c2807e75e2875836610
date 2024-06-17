@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81db4d8_74517271",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-17T03:21:16Z",
+      "side": 1,
+      "message": "We just updated the Ninja version. What should we do with the version number?\nhttps://crrev.com/c/5632535",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "e714c0efba4fbbab0b548c2807e75e2875836610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
