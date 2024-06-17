@@ -26,18 +26,17 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
-const (
-	// maxExpiryJobs sets the maximum concurrent jobs for this cron.
-	maxExpiryJobs = 100
-	// batchSize sets the maximum batch size for updates.
-	batchSize = 1000
-)
+// ExpiryOpts struct holds configuration options for the expiry job
+type ExpiryOpts struct {
+	ExpiryWorkersN  *int
+	ExpiryBatchSize *int
+}
 
 // ExpireLeases ends all expired Leases and release the corresponding Devices.
 // First, it gets all the expired leases. In batches, it sends the leases to a
 // worker, which updates the leases with released_time and sets the Devices to
 // available.
-func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) error {
+func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients, opts *ExpiryOpts) error {
 	expiredLeases, err := getAllExpiredLeases(ctx, serviceClients)
 	if err != nil {
 		return err
@@ -45,12 +44,11 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 	logging.Debugf(ctx, "ExpireLeases: found %d expired leases", len(expiredLeases))
 
 	g, ctx := errgroup.WithContext(ctx)
-	g.SetLimit(maxExpiryJobs)
-	defer g.Wait()
+	g.SetLimit(*opts.ExpiryWorkersN)
 
 	// loop through all expired leases and release the Devices
-	for i := 0; i < len(expiredLeases); i += batchSize {
-		end := i + batchSize
+	for i := 0; i < len(expiredLeases); i += *opts.ExpiryBatchSize {
+		end := i + *opts.ExpiryBatchSize
 		if end > len(expiredLeases) {
 			end = len(expiredLeases)
 		}
@@ -61,7 +59,7 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 			return releaseDeviceWorker(ctx, serviceClients.DBClient.Conn, batch, i)
 		})
 	}
-	return nil
+	return g.Wait()
 }
 
 // getAllExpiredLeases retrieves all expired leases from db
