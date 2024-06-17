@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e3da74_1a670608",
+        "filename": "3pp/ninja/ninja/README.chromium",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-17T22:24:21Z",
+      "side": 1,
+      "message": "Out of scope for this CL because I didn\u0027t notice this before but the license file also needs to be on disk, not a remote link.\n\nhttps://chromium.googlesource.com/chromium/src.git/+/master/third_party/README.chromium.template#8",
+      "revId": "65f1690aa53ad4e4e7f06b4194157bbc28526ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

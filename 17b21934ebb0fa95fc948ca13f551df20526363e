@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c28b715_0a477be1",
+        "filename": "3pp/ninja/ninja/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-17T22:24:21Z",
+      "side": 1,
+      "message": "It would be preferable if the version was in the README which is here on disk instead of having the substitution. Can we set the `install.sh` script to overwrite the entire `Version: ` line so the version can be overwritten when this is run, and also always exists in the README in this repo?\n\nCan I also ask what this version is and how it\u0027s meaningful in relation to the github repo? What we want to be able to detect how far behind the HEAD we are, so the suggestion of using `tag_pattern` which exists as a tag on the remote upstream is much preferred.",
+      "parentUuid": "054d6228_72c9fb11",
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fb0280e_efbfb799",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 4
