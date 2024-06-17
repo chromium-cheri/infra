@@ -188,6 +188,13 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				dirty.Store(true)
 				return nil
 			}
+			if isHardlink(fi) {
+				err := os.Remove(ent.Name)
+				clog.Warningf(gctx, "hardlink file %s. removed %v", ent.Name, err)
+				nfail.Add(1)
+				dirty.Store(true)
+				return nil
+			}
 			e, et := newStateEntry(ent, fi.ModTime(), hfs.opt.DataSource, hfs.OS)
 			e.cmdhash = h
 			e.action = toDigest(ent.Action)
