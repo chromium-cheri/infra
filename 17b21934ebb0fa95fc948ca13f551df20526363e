@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "054d6228_72c9fb11",
+        "filename": "3pp/ninja/ninja/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-17T06:20:47Z",
+      "side": 1,
+      "message": "If Rachael is happy with the version substitution, this is ideal.\n\nIf not, another option would be to avoid using `tag_pattern` which automatically builds the latest Ninja version. \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/3pp/ninja/ninja/3pp.pb;l\u003d10;drc\u003dbfa0a4199c5f8bc752ca3c73157215b12ad8c881\n\nWe could set a specific version in 3pp.pb and README.chromium, and update them together manually. \nOne drawback would be that we don\u0027t build the latest Ninja continuously.",
+      "parentUuid": "79aac4bd_af1c06d9",
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fb0280e_efbfb799",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 4
