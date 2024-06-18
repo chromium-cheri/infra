@@ -165,6 +165,30 @@
       },
       "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d09e638_70b38ec6",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-18T17:20:34Z",
+      "side": 0,
+      "message": "I will do a follow up - I just want to make sure we all agree to the implications of this, likely test can not schedule on a DUT with non working Dolos - so a no SSH Labstation is going to mean 10 DUT\u0027s are not available for test ?",
+      "parentUuid": "ec9ebd90_0e16b839",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

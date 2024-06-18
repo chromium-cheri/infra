@@ -211,6 +211,30 @@
       },
       "revId": "f499d8a96980d58b74e6bd9b548861adc1e61258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843cbf9b_9a61c983",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-18T17:20:34Z",
+      "side": 1,
+      "message": "Ok I thought I had just factored it out in line 37 but seems not.",
+      "parentUuid": "3720f1b1_394be7fa",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "f499d8a96980d58b74e6bd9b548861adc1e61258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
