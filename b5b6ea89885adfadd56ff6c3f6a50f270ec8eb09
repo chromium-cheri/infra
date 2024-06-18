@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5075508_6aaa1c34",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_publish_rdb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-18T00:22:20Z",
+      "side": 1,
+      "message": "Any handling when `err !\u003d nil`, e.g. printing out a warning to hepl debugging?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "864e4eb4_44a1c6ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_publish_rdb.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\tif err !\u003d nil {\n\t\tfmt.Printf(\"Error finding cros-test dir: %v\", err)\n\t} else if crosTestDir !\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5b6ea89885adfadd56ff6c3f6a50f270ec8eb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cb43a1_ce0be1c2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-18T00:22:20Z",
+      "side": 1,
+      "message": "Do we really need to throw an error or just log a warning here?",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6bd21176_9378f865",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/util.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b5b6ea89885adfadd56ff6c3f6a50f270ec8eb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
