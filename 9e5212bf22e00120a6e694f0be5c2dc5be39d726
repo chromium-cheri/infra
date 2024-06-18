@@ -34,6 +34,24 @@
       "parentUuid": "dbbc75bc_f5d77a51",
       "revId": "9e5212bf22e00120a6e694f0be5c2dc5be39d726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10d6a56_c1aa2723",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-18T13:25:04Z",
+      "side": 1,
+      "message": "Looks good just update the CL description now to specifically say linux-amd64.",
+      "parentUuid": "c2eb539e_2181792b",
+      "revId": "9e5212bf22e00120a6e694f0be5c2dc5be39d726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
