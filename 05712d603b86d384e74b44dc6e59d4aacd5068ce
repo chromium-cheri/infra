@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3670d0f8_48e61b36",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:18:08Z",
+      "side": 1,
+      "message": "Just thoughts about update comment.\n```\n\"Reset bottomn USB port to default value (seen by DUT).\"\n\"Set direction to servo-host if Dolos configured for testbed.\",\n```",
+      "range": {
+        "startLine": 435,
+        "startChar": 5,
+        "endLine": 435,
+        "endChar": 75
+      },
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c4f9cf_881d38c8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:18:08Z",
+      "side": 1,
+      "message": "for readability\n```\ndirection :\u003d \"dut_sees_usbkey\"\nif info.GetChromeos().GetDolos() !\u003d nil {\n    direction \u003d \"servo_sees_usbkey\"\n    log.Debugf(ctx, \"Set bottom UBS mux: set %q as dolos detected\", direction)\t\n}\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "93e8cb0b_69c9df21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\tdirection :\u003d \"dut_sees_usbkey\"\n\tif info.GetChromeos().GetDolos() !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Debugf(ctx, \"Set bottom UBS mux: set %q as dolos detected\", direction)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c079bf_73e39962",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:18:08Z",
+      "side": 1,
+      "message": "can be simplified as\n```\nif _, err :\u003d servod.Set(\"bottom_usb_mux_sel\", direction); err !\u003d nil {\n\treturn errors.Annotate(err, \"set bottom USB mux\").Err()\n}\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66f37ad1_020cdef5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err :\u003d info.NewServod().Set(ctx, \"bottom_usb_mux_sel\", direction); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"set bottom USB mux\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err :\u003d info.NewServod().Set(ctx, \"bottom_usb_mux_sel_at_poweron\", direction); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"set default USB mux\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09b2aca_8048f3dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:18:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e03b382_ada35a76",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:18:08Z",
+      "side": 1,
+      "message": "please rename to match logic `servo_set_bottom_usb_mux`",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02298f0a_7c19379a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"servo_set_bottom_usb_mux\", servoSetDefaultMuxDirection)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
