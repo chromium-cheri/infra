@@ -52,6 +52,24 @@
       "parentUuid": "97f6a91e_bb6fbfdd",
       "revId": "479964835fb2ffe7dc703ae3eddfa399a64ce338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf1f4bd_1743d146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3243806
+      },
+      "writtenOn": "2024-06-18T17:16:56Z",
+      "side": 1,
+      "message": "Got it. For NPM library code, lockfiles are ignored. So I\u0027ll abandon this CL.",
+      "parentUuid": "eba25737_9f559751",
+      "revId": "479964835fb2ffe7dc703ae3eddfa399a64ce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
