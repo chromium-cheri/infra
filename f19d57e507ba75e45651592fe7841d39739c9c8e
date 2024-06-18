@@ -51,6 +51,24 @@
       "parentUuid": "64806a50_87b67c64",
       "revId": "f19d57e507ba75e45651592fe7841d39739c9c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174b1c65_9535efdb",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2024-06-18T20:51:03Z",
+      "side": 1,
+      "message": "sgtm - thanks!",
+      "parentUuid": "4fbff114_76988a5c",
+      "revId": "f19d57e507ba75e45651592fe7841d39739c9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
