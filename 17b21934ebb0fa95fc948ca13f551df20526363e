@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "920c0c95_4d9d1d41",
+        "filename": "3pp/ninja/ninja/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-18T01:00:03Z",
+      "side": 1,
+      "message": "(@fancl@chromium.org, please correct me if I\u0027m wrong.)\n\nOk, I understand the motivation.\n\nI believe $_3PP_VERSION is the Github tag matched by `tag_pattern`.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/support_3pp/spec.proto;l\u003d31;drc\u003de311d200302ccb736308037f22d96de4c79cb30c\nThe install.sh can update README.chromium. However, 3pp builders aren\u0027t update Git repo, AFAIK.\n\nI still think this CL is much better than the hardcoded \"v0\", though.",
+      "parentUuid": "7c28b715_0a477be1",
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fb0280e_efbfb799",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 4
