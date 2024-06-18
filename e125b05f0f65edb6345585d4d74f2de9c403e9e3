@@ -23,6 +23,30 @@
       },
       "revId": "e125b05f0f65edb6345585d4d74f2de9c403e9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72642e3_27c07621",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-18T19:03:35Z",
+      "side": 1,
+      "message": "oh crazy thought we checked that. Fixed.",
+      "parentUuid": "de66a2dc_2fb12ae9",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 0
+      },
+      "revId": "e125b05f0f65edb6345585d4d74f2de9c403e9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
