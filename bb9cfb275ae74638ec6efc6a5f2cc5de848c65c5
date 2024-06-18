@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5689806a_47c9da03",
+        "filename": "3pp/ninja/ninja-1_11_1/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-18T04:28:59Z",
+      "side": 1,
+      "message": "Or we don\u0027t need the COPYING file in the repo? This is copying from ninja source.",
+      "parentUuid": "30837815_e7d8d0a8",
+      "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e460c141_7380d981",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 2
