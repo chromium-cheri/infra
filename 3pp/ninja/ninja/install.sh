@@ -47,3 +47,6 @@ fi
 # Add README.chromium file to the package after substituting the version with $_3PP_VERSION.
 THIS_DIR=$(dirname "$0")
 sed 's/$_3PP_VERSION/'"$_3PP_VERSION"'/' "$THIS_DIR/README.chromium" > "$PREFIX/README.chromium"
+
+# Add license file to the package.
+cp COPYING "$PREFIX"
