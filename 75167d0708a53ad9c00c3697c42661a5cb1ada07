@@ -39,6 +39,30 @@
       },
       "revId": "75167d0708a53ad9c00c3697c42661a5cb1ada07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f064bd33_9e103450",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-18T18:11:01Z",
+      "side": 1,
+      "message": "Ahh thanks for pointing that out: I missed it while rebasing.",
+      "parentUuid": "56953d57_7e0cd0e5",
+      "range": {
+        "startLine": 769,
+        "startChar": 9,
+        "endLine": 769,
+        "endChar": 16
+      },
+      "revId": "75167d0708a53ad9c00c3697c42661a5cb1ada07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
