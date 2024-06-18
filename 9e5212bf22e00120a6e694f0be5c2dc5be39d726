@@ -16,6 +16,24 @@
       "message": "We only build `vpython2.7` for `linux-amd64`.\n\nI\u0027d recommend refactoring this slightly:\n- remove all \"create\" sections that don\u0027t pertain to linux-amd64\n- merge the remaining \"create\" sections into one\n- put platform_re: \"linux-amd64\" on that create section",
       "revId": "9e5212bf22e00120a6e694f0be5c2dc5be39d726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2eb539e_2181792b",
+        "filename": "3pp/cpython/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-18T04:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbbc75bc_f5d77a51",
+      "revId": "9e5212bf22e00120a6e694f0be5c2dc5be39d726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
