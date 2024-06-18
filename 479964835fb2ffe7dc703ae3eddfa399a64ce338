@@ -34,6 +34,24 @@
       "parentUuid": "8848f93f_fd4ec779",
       "revId": "479964835fb2ffe7dc703ae3eddfa399a64ce338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba25737_9f559751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-18T00:00:13Z",
+      "side": 1,
+      "message": "They are not external libraries. They are libraries built by us (actually, it\u0027s built by another team at Google, but we are responsible of maintaining them now). They are published to npm by us.\n\n\u003e When you say that dependency versions are dictated by the applications, do you mean that applications already have a way to specify which versions to use, and does that include transitive dependencies?\n\nThe applications (e.g. LUCI UI) have a lockfile that specified the version of all dependencies including the transitive dependencies, just like any other regular lockfile. (it IS a regular package-lock.json).",
+      "parentUuid": "97f6a91e_bb6fbfdd",
+      "revId": "479964835fb2ffe7dc703ae3eddfa399a64ce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
