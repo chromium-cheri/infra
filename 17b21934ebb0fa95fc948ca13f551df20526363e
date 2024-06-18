@@ -146,6 +146,30 @@
       },
       "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999ec762_b63e5f7c",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-18T01:51:49Z",
+      "side": 1,
+      "message": "It depends on how parser works. Though I\u0027m not sure if there is a \"standard\" format for README.chromium .",
+      "parentUuid": "7fb0280e_efbfb799",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
