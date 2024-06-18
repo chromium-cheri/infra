@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d533c93b_79f68125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2024-06-18T15:40:30Z",
+      "side": 1,
+      "message": "love it!! 🎉",
+      "revId": "f19d57e507ba75e45651592fe7841d39739c9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64806a50_87b67c64",
+        "filename": "go/src/infra/cros/cmd/try/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2024-06-18T15:40:30Z",
+      "side": 1,
+      "message": "why cast to `int32` here? we have an int already for `strconv.Atoi`. is there a benefit or best practice you\u0027re seeing here for casting to `int32`?",
+      "revId": "f19d57e507ba75e45651592fe7841d39739c9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
