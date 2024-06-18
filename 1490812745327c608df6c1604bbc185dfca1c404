@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888cc896_42b7a908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-18T05:21:32Z",
+      "side": 1,
+      "message": "What\u0027s the result of this change - will actions that produce hardlink files now cause the build to fail and before we ignored them (and that caused trouble)? Or will the actions complete successfully and the hardlinked files will just not be there? Or something completely different? :)",
+      "revId": "1490812745327c608df6c1604bbc185dfca1c404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
