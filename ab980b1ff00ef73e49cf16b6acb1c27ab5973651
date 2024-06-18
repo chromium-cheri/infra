@@ -34,6 +34,24 @@
       "parentUuid": "e2c08e08_4908823e",
       "revId": "ab980b1ff00ef73e49cf16b6acb1c27ab5973651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934566aa_e2c11d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T20:53:59Z",
+      "side": 1,
+      "message": "This logic us to detect model on the host and if it detected then it will try to update DUT info and it will be published to UFS. so i think this CL already required that UFS knows about new enum values.",
+      "parentUuid": "3293ac34_33a6a8e7",
+      "revId": "ab980b1ff00ef73e49cf16b6acb1c27ab5973651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
