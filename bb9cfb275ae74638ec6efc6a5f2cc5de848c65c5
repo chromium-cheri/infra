@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "606f235f_ae2518cf",
+        "filename": "3pp/ninja/ninja-1_11_1/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-18T04:46:41Z",
+      "side": 1,
+      "message": "The document saids: \nhttps://chromium.googlesource.com/chromium/src.git/+/master/third_party/README.chromium.template#8\n\u003e The file should contain a copy of the package\u0027s license and correspond to the License provided above.\n\nSo, I wanted to copy it from the source. \n(It seems failing, though.)\n\n@renewitt@google.com\n\nDo you want to have the license file in the infra repo? \nIt usually don\u0027t change. But if it does, an outdated license will be included in the CIPD package.",
+      "parentUuid": "5689806a_47c9da03",
+      "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e460c141_7380d981",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 2
