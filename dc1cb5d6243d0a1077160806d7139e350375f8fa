@@ -141,6 +141,30 @@
       },
       "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9ebd90_0e16b839",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:04:11Z",
+      "side": 0,
+      "message": "maybe then set state unreachable to avoid claim that dolos is good? (something like not_ssh for servo)",
+      "parentUuid": "ff6bb53b_695b4962",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

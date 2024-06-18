@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be24b6b6_8403e81f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T17:04:11Z",
+      "side": 1,
+      "message": "that state is not reset state as it will be ignored as no change when we sent it to the UFS.\n\nI think we need default state as bad state.",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "3de80b803cd9cdb30da202c6fc1a337cbfdd12e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
