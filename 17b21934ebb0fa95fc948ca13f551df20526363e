@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32621a98_6cd193ff",
+        "filename": "3pp/ninja/ninja/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-18T03:55:04Z",
+      "side": 1,
+      "message": "Let me submit this so that the CIPD v1.12.1 package will have README.chromium with the correct version number. This is necessary for Takuto to re-land Ninja v1.12.1. \n\nWe can keep the discussions about better solutions on the chat.",
+      "parentUuid": "c3165f01_139c288a",
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fb0280e_efbfb799",
@@ -162,6 +180,30 @@
       "side": 1,
       "message": "It depends on how parser works. Though I\u0027m not sure if there is a \"standard\" format for README.chromium .",
       "parentUuid": "7fb0280e_efbfb799",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "17b21934ebb0fa95fc948ca13f551df20526363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f6b68f_d4d09d85",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-18T03:55:04Z",
+      "side": 1,
+      "message": "Will submit this as is for now.",
+      "parentUuid": "999ec762_b63e5f7c",
       "range": {
         "startLine": 49,
         "startChar": 4,
