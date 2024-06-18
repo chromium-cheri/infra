@@ -213,6 +213,30 @@
       },
       "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824caf74_b9ae8a25",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-18T17:35:01Z",
+      "side": 0,
+      "message": "Servo and Dolos are not related so status of one is not related to the other, every tests ( not just tests that need servo ) need to not schedule on a DUT that has a non working Dolos ( eventually ) probably I will mark the DUT as \"repair failed\" as the DUT effectively has no battery.\n\nHowever I think that keeping the status as \"last known good\" is the best in the case of a infra failure and not being able to collect the current status.   It is not perfect but I think it is the least bad option to avoid large scale drops in DUT availability.",
+      "parentUuid": "5610ee9f_d3c65768",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
