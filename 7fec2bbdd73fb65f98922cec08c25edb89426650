@@ -183,6 +183,30 @@
       },
       "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09a5700_6faf2bcd",
+        "filename": "go/src/infra/libs/fleet/scheduling/internal/scheduke/scheduke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-18T00:01:50Z",
+      "side": 1,
+      "message": "I think the subsequent CLs will make it clearer. It\u0027s not needed to make public because the user will simply interact through the `schedukeAPI` and call `ScheduleTask` or `CancelTasks`. The client will only be used in these functions.",
+      "parentUuid": "1f4b4981_d64b7533",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "7fec2bbdd73fb65f98922cec08c25edb89426650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
