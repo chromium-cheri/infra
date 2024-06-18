@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed4817d_7a197ddb",
+        "filename": "go/src/infra/libs/fleet/scheduling/internal/scheduke/scheduke.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-18T00:15:06Z",
+      "side": 1,
+      "message": "\u003e type `schedukeServiceClient` is unused\n\nPlease remove and add when it needed.",
+      "parentUuid": "9ac891d4_d279ffb6",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "a1dae4a9358da8f84494f0a9c81ec611c82a7e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
