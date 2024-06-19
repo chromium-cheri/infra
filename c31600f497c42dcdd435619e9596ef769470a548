@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba251c08_884402a0",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:50:34Z",
+      "side": 1,
+      "message": "I think so. This warning msg is consistent to the ones used in other generic cmd files.",
+      "parentUuid": "e9dd67e7_bd12ca1a",
+      "revId": "c31600f497c42dcdd435619e9596ef769470a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7fc3e14_7b9b6985",
@@ -93,6 +111,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dc967b_30d2b051",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7fc3e14_7b9b6985",
+      "revId": "c31600f497c42dcdd435619e9596ef769470a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d7e87cf_3bff263c",
@@ -106,6 +142,24 @@
       "writtenOn": "2024-06-19T02:14:50Z",
       "side": 1,
       "message": "ditto docs?",
+      "revId": "c31600f497c42dcdd435619e9596ef769470a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0a19f2_5dd350c0",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_post_process_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7e87cf_3bff263c",
       "revId": "c31600f497c42dcdd435619e9596ef769470a548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
