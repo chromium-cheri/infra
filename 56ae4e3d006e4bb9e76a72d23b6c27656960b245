@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7c699d_9308364b",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T00:15:05Z",
+      "side": 1,
+      "message": "nit: move this right above \"primary_board\".",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65ed4448_9dcfc473",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 468,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"phase\", \"DVT_2\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 474,
+                "startChar": 0,
+                "endLine": 475,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "56ae4e3d006e4bb9e76a72d23b6c27656960b245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
