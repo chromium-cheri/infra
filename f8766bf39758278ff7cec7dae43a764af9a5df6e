@@ -16,6 +16,98 @@
       "message": "I renamed this to closer to the end state where we need to set the default power on settings.",
       "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3e3aee_9831c241",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-19T00:35:15Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in Go names; var is_dolos should be isDolos\n\nPlease fix.",
+      "parentUuid": "e24c5dbc_9590ba02",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273fc5b7_db487fba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-19T00:35:15Z",
+      "side": 1,
+      "message": "nits: just to keep readability to match logic below.\n```\nisDolos :\u003d info.GetChromeos().GetDolos() !\u003d nil\nif isDolos {\n...\n```\n\nthen you can delete row 18.",
+      "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60a367a_e77c89ef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-19T00:35:15Z",
+      "side": 1,
+      "message": "sorry, i forgot: teh execs need to be tailed with Exec - \u003e `servoSetPoweronDefaultsExec`",
+      "range": {
+        "startLine": 45,
+        "startChar": 46,
+        "endLine": 45,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a49e21e_7758d85c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "func servoSetPoweronDefaultsExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"servo_set_poweron_defaults\", servoSetPoweronDefaultsExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
