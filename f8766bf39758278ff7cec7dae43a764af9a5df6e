@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c796e73d_11798f47",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3e3aee_9831c241",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "273fc5b7_db487fba",
@@ -55,6 +79,24 @@
       "writtenOn": "2024-06-19T00:35:15Z",
       "side": 1,
       "message": "nits: just to keep readability to match logic below.\n```\nisDolos :\u003d info.GetChromeos().GetDolos() !\u003d nil\nif isDolos {\n...\n```\n\nthen you can delete row 18.",
+      "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f73518_fd1783fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273fc5b7_db487fba",
       "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +148,30 @@
           ]
         }
       ],
+      "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3b6e33_59734d39",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60a367a_e77c89ef",
+      "range": {
+        "startLine": 45,
+        "startChar": 46,
+        "endLine": 45,
+        "endChar": 69
+      },
       "revId": "f8766bf39758278ff7cec7dae43a764af9a5df6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
