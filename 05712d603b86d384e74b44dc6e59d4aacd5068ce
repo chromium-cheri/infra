@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "508f1c82_7af48a67",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3670d0f8_48e61b36",
+      "range": {
+        "startLine": 435,
+        "startChar": 5,
+        "endLine": 435,
+        "endChar": 75
+      },
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23c4f9cf_881d38c8",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e7cafc_84a4304e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c4f9cf_881d38c8",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 2
+      },
       "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +174,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5f50c7_5282e42b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c079bf_73e39962",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09b2aca_8048f3dc",
@@ -139,6 +211,30 @@
       "writtenOn": "2024-06-18T17:18:08Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3458d5_b6bc57d2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09b2aca_8048f3dc",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -186,6 +282,30 @@
           ]
         }
       ],
+      "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e477eb7_d17d0307",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_mux_default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T00:27:51Z",
+      "side": 1,
+      "message": "I re-named this to set power on defaults as I think over time when there is a UFS change this exec will grow to use those UFS setting vs just relying on Dolos.",
+      "parentUuid": "4e03b382_ada35a76",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 38
+      },
       "revId": "05712d603b86d384e74b44dc6e59d4aacd5068ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
