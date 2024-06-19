@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "301fd0ff_bbdb7ea2",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-06-19T02:02:02Z",
+      "side": 1,
+      "message": "is phase always \u003d\u003d primary_phase?",
+      "revId": "56ae4e3d006e4bb9e76a72d23b6c27656960b245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d7c699d_9308364b",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
         "patchSetId": 2
