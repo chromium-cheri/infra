@@ -12,7 +12,7 @@ func dolosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Device is sshable",
-			"Update state",
+			"Check uartname is cached",
 		},
 		Actions: map[string]*Action{
 			"Device is pingable": {
@@ -22,10 +22,29 @@ func dolosRepairPlan() *Plan {
 			"Device is sshable": {
 				Dependencies: []string{
 					"Set dolos state:NO_SSH",
-					"Device is pingable",
 				},
 				ExecName:    "cros_ssh",
 				ExecTimeout: &durationpb.Duration{Seconds: 30},
+			},
+			"Is Dolos provisioned": {
+				ExecName: "is_dolos_enabled",
+			},
+			"Check uartname is cached": {
+				Dependencies: []string{
+					"Is Dolos provisioned",
+				},
+				ExecName: "is_dolos_uartname_cached",
+				RecoveryActions: []string{
+					"Discover uartname and save to cache",
+				},
+				AllowFailAfterRecovery: true,
+			},
+			"Discover uartname and save to cache": {
+				Dependencies: []string{
+					"Device is sshable",
+					"Is Dolos provisioned",
+				},
+				ExecName: "dolos_update_uartname_cache",
 			},
 			"Update state": {
 				ExecName:    "dolos_determine_and_set_dolos_state",
