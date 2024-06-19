@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9dd67e7_bd12ca1a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-06-19T02:14:50Z",
+      "side": 1,
+      "message": "is this the right warning msg?",
+      "fixSuggestions": [
+        {
+          "fixId": "91a8e4f4_e35a0698",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\twarningLogFormat :\u003d \"Warning: cmd: %s failed to set: %s in the Injectables Storage, err: %s\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, warningLogFormat, string(cmd.GetCommandType()), taskIdentifier.GetRpcResponse(\"startup\"), err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, warningLogFormat, string(cmd.GetCommandType()), taskIdentifier.GetRpcResponse(\"runActivities\"), err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, warningLogFormat, string(cmd.GetCommandType()), taskIdentifier.GetRpcRequest(\"startup\"), err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, warningLogFormat, string(cmd.GetCommandType()), taskIdentifier.GetRpcRequest(\"runActivities\"), err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c31600f497c42dcdd435619e9596ef769470a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fc3e14_7b9b6985",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-06-19T02:14:50Z",
+      "side": 1,
+      "message": "nit: add doc?",
+      "revId": "c31600f497c42dcdd435619e9596ef769470a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7e87cf_3bff263c",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_post_process_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-06-19T02:14:50Z",
+      "side": 1,
+      "message": "ditto docs?",
+      "revId": "c31600f497c42dcdd435619e9596ef769470a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
