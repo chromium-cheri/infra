@@ -261,6 +261,30 @@
       },
       "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacf87c4_9955c4b0",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T02:27:01Z",
+      "side": 0,
+      "message": "Most of the problem states that are of concern will prevent the DUT from booting so it is not a big issue, however we are not going to audit all tests to find any tests that cut the main power supply with the risk of the DUT just being powered off in that case.",
+      "parentUuid": "ae286966_1faaec0b",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "dc1cb5d6243d0a1077160806d7139e350375f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bd6542_0bcc5cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-19T02:27:01Z",
+      "side": 1,
+      "message": "I did CL/5640460 to address the comments, we can move the discussion to that CL.",
+      "revId": "3de80b803cd9cdb30da202c6fc1a337cbfdd12e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be24b6b6_8403e81f",
