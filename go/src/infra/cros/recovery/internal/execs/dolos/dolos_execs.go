@@ -6,9 +6,10 @@ package dolos
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"strings"
+
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -19,12 +20,33 @@ import (
 
 const (
 	// User the doloscmd to query the Dolos status.
-	dolosGetStatusCmdGlob = "/usr/bin/doloscmd get-status --serial %s"
+	dolosFindUartCmdGlob  = "/usr/bin/doloscmd find-uartname --serial %s"
+	dolosGetStatusCmdGlob = "/usr/bin/doloscmd get-status --uartname %s"
 )
 
-// Eventually use the files generated from doloscmt.proto.
-type dolosStatusResponse struct {
-	Status string `json:"status"`
+func updateDolosUartName(ctx context.Context, info *execs.ExecInfo) error {
+
+	dolos := info.GetChromeos().GetDolos()
+	if dolos == nil {
+		return errors.Reason("Dolos not enabled for this testbed.").Err()
+	}
+
+	resource := dolos.GetHostname()
+	run := info.NewRunner(resource)
+	output, err := run(ctx, info.GetExecTimeout(), fmt.Sprintf(dolosFindUartCmdGlob, dolos.GetSerialCable()))
+	if err != nil {
+		return errors.Annotate(err, "find uart name").Err()
+	}
+
+	var decoded FindUartNameResponse
+	err = protojson.Unmarshal([]byte(output), &decoded)
+	if err != nil {
+		return errors.Annotate(err, "find uart name").Err()
+	}
+
+	info.GetChromeos().GetDolos().SerialUsb = decoded.Uartname
+
+	return nil
 }
 
 // determineAndSetDolosStateExec calculate the current Dolos state and update UFS.
@@ -34,23 +56,31 @@ func determineAndSetDolosStateExec(ctx context.Context, info *execs.ExecInfo) er
 	if dolos == nil {
 		return errors.Reason("Dolos not enabled for this testbed.").Err()
 	}
+
+	if dolos.GetSerialUsb() == "" {
+		err := updateDolosUartName(ctx, info)
+		if err != nil {
+			return errors.Annotate(err, "unable to find uartname.").Err()
+		}
+	}
+
 	previousState := info.GetChromeos().GetDolos().GetState()
 	info.GetChromeos().GetDolos().State = tlw.Dolos_DOLOS_UNKNOWN
 
 	resource := dolos.GetHostname()
 	run := info.NewRunner(resource)
-	output, err := run(ctx, info.GetExecTimeout(), fmt.Sprintf(dolosGetStatusCmdGlob, dolos.GetSerialCable()))
+	output, err := run(ctx, info.GetExecTimeout(), fmt.Sprintf(dolosGetStatusCmdGlob, dolos.GetSerialUsb()))
 	if err != nil {
 		return errors.Annotate(err, "set dolos state").Err()
 	}
 
-	var decoded dolosStatusResponse
-	err = json.Unmarshal([]byte(output), &decoded)
+	var decoded GetStatusResponse
+	err = protojson.Unmarshal([]byte(output), &decoded)
 	if err != nil {
 		return errors.Annotate(err, "set dolos state").Err()
 	}
 
-	newState := decoded.Status
+	newState := decoded.Status.String()
 	log.Debugf(ctx, "Previous dolos state: %s", previousState)
 	if v, ok := tlw.Dolos_State_value[newState]; ok {
 		info.GetChromeos().GetDolos().State = tlw.Dolos_State(v)
