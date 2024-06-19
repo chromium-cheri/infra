@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985c2f0d_0294619d",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/cft_templated_containers.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bc782c_405cdb72",
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da74ed30_68b6e0cb",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-19T01:59:33Z",
       "side": 1,
       "message": "rm extra line",
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99d139e_d2eea785",
+        "filename": "go/src/infra/cros/cmd/common_lib/containers/cft_templated_containers.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da74ed30_68b6e0cb",
       "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fb7792_27affffe",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd19048_6ca54851",
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c7f201_00584a4c",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-06-19T01:59:33Z",
       "side": 1,
       "message": "ditto",
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c3c350_492694e9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c7f201_00584a4c",
       "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +155,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/cros-tool-runner/internal/v2/templates` to fix this.\n\nPlease fix.",
       "parentUuid": "db2aa229_ff474e0e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7392f19_b7002502",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_post_process.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b85145_978a7f34",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -128,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b078f9_e914ad6e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_post_process.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4826380_784be11d",
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac2b608e_b411ad75",
@@ -141,6 +255,24 @@
       "writtenOn": "2024-06-19T01:59:33Z",
       "side": 1,
       "message": "add doc?",
+      "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793cfbd3_fac90ed3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_post_process.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-06-19T04:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2b608e_b411ad75",
       "revId": "7034c2b865053066f3005feefe4cc8df46aa915c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
