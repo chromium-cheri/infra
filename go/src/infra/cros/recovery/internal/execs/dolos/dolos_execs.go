@@ -7,6 +7,7 @@ package dolos
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/protojson"
 
@@ -48,8 +49,8 @@ func updateDolosUartName(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
-// setDolosStateExec calculate the current Dolos state and update UFS.
-func setDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
+// determineAndSetDolosStateExec calculate the current Dolos state and update UFS.
+func determineAndSetDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
 
 	dolos := info.GetChromeos().GetDolos()
 	if dolos == nil {
@@ -89,6 +90,28 @@ func setDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Reason("set dolos state: state is %q not found", newState).Err()
 }
 
+// determineAndSetDolosStateExec calculate the current Dolos state and update UFS.
+func setDolosStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	args := info.GetActionArgs(ctx)
+	newState := strings.ToUpper(args.AsString(ctx, "state", ""))
+	if newState == "" {
+		return errors.Reason("set dolos state: state is not provided").Err()
+	}
+	// Verify if dolos is supported.
+	// If dolos is not supported the report failure.
+	if info.GetChromeos().GetDolos() == nil {
+		return errors.Reason("set dolos state: Dolos is not supported").Err()
+	}
+	log.Debugf(ctx, "Previous dolos state: %s", info.GetChromeos().GetDolos().GetState())
+	if v, ok := tlw.Dolos_State_value[newState]; ok {
+		info.GetChromeos().GetDolos().State = tlw.Dolos_State(v)
+		log.Infof(ctx, "Set dolos state to be: %s", newState)
+		return nil
+	}
+	return errors.Reason("set dolos state: state is %q not found", newState).Err()
+}
+
 func init() {
-	execs.Register("set_dolos_state", setDolosStateExec)
+	execs.Register("dolos_determine_and_set_dolos_state", determineAndSetDolosStateExec)
+	execs.Register("dolos_set_dolos_state", setDolosStateExec)
 }
