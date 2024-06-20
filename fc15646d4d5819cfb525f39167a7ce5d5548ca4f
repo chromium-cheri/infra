@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9814f2b_48be7ebf",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-20T05:59:10Z",
+      "side": 1,
+      "message": "Just realized we also don\u0027t need this dependency, as it\u0027s run before this action and it\u0027s critical(not allowed to fail), so `All servo\u0027s fw updated` we won\u0027t even reach here.",
+      "range": {
+        "startLine": 442,
+        "startChar": 5,
+        "endLine": 442,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8dc1fce1_9ebd3a4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_servo.go",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83359288_cf0929c6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-20T05:59:10Z",
+      "side": 1,
+      "message": "nit: you can move `isDolos` declaration before this state and just use `isDolos` in here. Also I\u0027d recommend check dolos host exist as well so something like:\n```\ndolos :\u003d info.GetChromeos().GetDolos()\nisDolos :\u003d dolos !\u003d nil \u0026\u0026 dolos.GetHostname() !\u003d \"\"\ndirection :\u003d \"dut_sees_usbkey\"\nif isDolos {\n    ....\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "6487d8a7_cdff2aca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\tisDolos :\u003d info.GetChromeos().GetDolos() !\u003d nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\tif isDolos {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
