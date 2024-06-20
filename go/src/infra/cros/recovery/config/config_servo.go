@@ -435,6 +435,9 @@ func servoRepairPlan() *Plan {
 					"Configure servo to have correct default config values on power on",
 					"Set direction to servo-host ( current and default ) if Dolos configured for testbed.",
 				},
+				Conditions: []string{
+					"is_servo_v4p1",
+				},
 				Dependencies: []string{
 					"Device is SSHable",
 					"All servo's fw updated",

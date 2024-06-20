@@ -119,6 +119,8 @@ plans:
               dependencies:
                 - name: Stop servod daemon on servo-host ('servo_host_servod_init') (time:'6m0s')
         - name: Servo Poweron Default Set ('servo_set_poweron_defaults') (time:'30s')
+          conditions:
+            - name: is_servo_v4p1
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
               dependencies:
