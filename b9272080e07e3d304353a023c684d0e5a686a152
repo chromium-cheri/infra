@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440a0862_6eca8dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:29:52Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ec2d66_d396bf75",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:29:52Z",
+      "side": 1,
+      "message": "error messages always in lower case.",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a09e396e_8123777e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"dolos not enabled for this testbed.\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43883309_9e931117",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:29:52Z",
+      "side": 1,
+      "message": "nits: i think with grammar it will be `set dolos state: state %q not found`",
+      "range": {
+        "startLine": 81,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f79d18c1_13614640",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.Reason(\"set dolos state: state %q not found\", newState).Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.Reason(\"set dolos state: state %q not found\", newState).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1323ce1f_ab9b8da4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:29:52Z",
+      "side": 1,
+      "message": "nits: i think name can be simplified to `dolos_set_state`",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa1b563a_1d7667c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"dolos_set_state\", setDolosStateExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
