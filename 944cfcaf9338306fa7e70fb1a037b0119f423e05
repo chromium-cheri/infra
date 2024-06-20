@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72981c02_ca99e300",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-20T16:27:32Z",
+      "side": 1,
+      "message": "move this func to common_lib: http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/common/file.go?l\u003d149",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "revId": "944cfcaf9338306fa7e70fb1a037b0119f423e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6cdfcd_b138b923",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_service_start_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-20T16:27:32Z",
+      "side": 1,
+      "message": "check if the value empty first.\n\nIf this is a hard requirement, fail the cmd/execution with error, otherwise move on with logging a warning (should be able to find lots of example in other cmds)",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2b118a1_3cf08c3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_service_start_cmd.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\tif sk.RdbPublishSrcDir \u003d\u003d \"\" {\n\t\treturn fmt.Errorf(\"RdbPublishSrcDir is empty\")\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "944cfcaf9338306fa7e70fb1a037b0119f423e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
