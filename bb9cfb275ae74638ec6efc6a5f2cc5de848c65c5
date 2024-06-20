@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0bc489a_b64db0a7",
+        "filename": "3pp/ninja/ninja-1_11_1/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-20T04:51:42Z",
+      "side": 1,
+      "message": "This approach copies the license at the revision of each CIPD package is built. \nSo if a license change happens, it will produce a new CIPD package that contains the new license. \nThe problem that Chenlin concerns is that the license file isn\u0027t visible in the infra/chromium Git repos. (which doesn\u0027t sound a problem for Rachael.)",
+      "parentUuid": "10dff64b_2640d68e",
+      "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e460c141_7380d981",
         "filename": "3pp/ninja/ninja/install.sh",
         "patchSetId": 2
