@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "190ee2f0_2c50a373",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_publish_rdb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-06-20T16:03:08Z",
+      "side": 1,
+      "message": "Done.\n\nRealized empty check also is not required as the underlying will error out.",
+      "parentUuid": "c5075508_6aaa1c34",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "b5b6ea89885adfadd56ff6c3f6a50f270ec8eb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12cb43a1_ce0be1c2",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "b5b6ea89885adfadd56ff6c3f6a50f270ec8eb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fbc664_5609adf8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-06-20T16:03:08Z",
+      "side": 1,
+      "message": "I think error is more appropriate for the util func itself, as it signals if there are no directory. The caller can then use this to know if no dir matched instead of just relying on `\"\"`.",
+      "parentUuid": "12cb43a1_ce0be1c2",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 2
+      },
       "revId": "b5b6ea89885adfadd56ff6c3f6a50f270ec8eb09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
