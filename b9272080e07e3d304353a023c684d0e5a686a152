@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8240318_b572be7c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T19:30:38Z",
+      "side": 1,
+      "message": "I will update but expect a bug from Udaya if he ever see\u0027s it I think it the name of an Indian deity so he likes it to be capitalized.",
+      "parentUuid": "80ec2d66_d396bf75",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43883309_9e931117",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfb5559_028afa48",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T19:30:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "43883309_9e931117",
+      "range": {
+        "startLine": 81,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1323ce1f_ab9b8da4",
@@ -147,6 +195,30 @@
           ]
         }
       ],
+      "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda6df40_e7bb3aa5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T19:30:38Z",
+      "side": 1,
+      "message": "Ok - I followed the pattern from\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/internal/execs/servo/servo_state_execs.go;drc\u003defb29f5edf32e6464a4cff39008c3b80ef9f7259;l\u003d63\n\nI thought it might be a standard way.",
+      "parentUuid": "1323ce1f_ab9b8da4",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 38
+      },
       "revId": "b9272080e07e3d304353a023c684d0e5a686a152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
