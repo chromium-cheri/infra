@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11dde7e_29aa2f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T20:49:07Z",
+      "side": 1,
+      "message": "LGTM % last comment",
+      "revId": "f141eff9cc75f78fdc8de704f4379bee66a21266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b259d05_672ca868",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T20:49:07Z",
+      "side": 1,
+      "message": "let\u0027s drop ping or add the same dependency to it.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "f141eff9cc75f78fdc8de704f4379bee66a21266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
