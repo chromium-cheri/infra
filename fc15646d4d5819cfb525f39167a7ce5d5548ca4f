@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ceed547_73667266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T17:21:47Z",
+      "side": 1,
+      "message": "I reverted the first one ( on Garry\u0027s request ) this is the revert of that revert (re-apply) with fixes and one more thing which is the v4.1 condition",
+      "parentUuid": "7b0b569c_0954c56d",
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9814f2b_48be7ebf",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c845798_e037789f",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T17:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9814f2b_48be7ebf",
+      "range": {
+        "startLine": 442,
+        "startChar": 5,
+        "endLine": 442,
+        "endChar": 29
+      },
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6506505_cf21f476",
@@ -96,6 +138,30 @@
           ]
         }
       ],
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b0dbc7_fcd87a7a",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T17:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6506505_cf21f476",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 445,
+        "endChar": 62
+      },
       "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +221,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afd98b3_5ca3e021",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T17:21:47Z",
+      "side": 1,
+      "message": "Done but without the hostname check",
+      "parentUuid": "83359288_cf0929c6",
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cea3c339_660813ab",
@@ -168,6 +252,30 @@
       "writtenOn": "2024-06-20T06:02:25Z",
       "side": 1,
       "message": "Is it a typo? assuming you want `USB`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047bbd8a_aa9fbc8c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T17:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea3c339_660813ab",
       "range": {
         "startLine": 21,
         "startChar": 30,
