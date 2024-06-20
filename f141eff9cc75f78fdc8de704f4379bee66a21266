@@ -39,6 +39,30 @@
       },
       "revId": "f141eff9cc75f78fdc8de704f4379bee66a21266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5583cb_4e380d7b",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-20T21:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b259d05_672ca868",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "f141eff9cc75f78fdc8de704f4379bee66a21266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
