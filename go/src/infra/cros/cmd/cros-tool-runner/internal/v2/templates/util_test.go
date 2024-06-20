@@ -7,9 +7,11 @@ package templates
 import (
 	"context"
 	"errors"
+	"path/filepath"
 	"reflect"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labApi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
@@ -147,4 +149,29 @@ func TestLookupContainerPortBindings_fallbackToDiscoveryPortBinding(t *testing.T
 	check(t, err, nil)
 	check(t, len(bindings), len(expect))
 	check(t, bindings[0].String(), expect[0].String())
+}
+
+func TestFindDirWithPrefix(t *testing.T) {
+	t.Parallel()
+	dirPath := "test_data"
+
+	Convey("success with valid dir", t, func() {
+		wantDir := filepath.Join(dirPath, "artifacts")
+		gotPath, err := findDirWithPrefix(dirPath, "art")
+		So(err, ShouldBeNil)
+		So(gotPath, ShouldEqual, wantDir)
+	})
+
+	Convey("failure with invalid dir", t, func() {
+		gotPath, err := findDirWithPrefix(dirPath, "invalid-dir")
+		So(err, ShouldBeError)
+		So(gotPath, ShouldBeEmpty)
+	})
+
+	Convey("failure with only files", t, func() {
+		dir := filepath.Join(dirPath, "artifacts")
+		gotPath, err := findDirWithPrefix(dir, "sample_artifact")
+		So(err, ShouldBeError)
+		So(gotPath, ShouldBeEmpty)
+	})
 }

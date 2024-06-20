@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -164,4 +165,27 @@ func (u *templateUtils) getPortDiscoveryBindings(request *api.StartTemplatedCont
 
 	bindings = append(bindings, portBinding)
 	return bindings
+}
+
+// findDirWithPrefix walks the dirPath until it finds a dir with prefix.
+func findDirWithPrefix(dirPath, prefix string) (string, error) {
+	var foundDir string
+	err := filepath.WalkDir(dirPath, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() && strings.HasPrefix(d.Name(), prefix) {
+			foundDir = path
+			return filepath.SkipDir
+		}
+		return nil
+	})
+
+	if err != nil {
+		return "", err
+	}
+	if foundDir == "" {
+		return "", fmt.Errorf("no directory with prefix '%s' found", prefix)
+	}
+	return foundDir, nil
 }
