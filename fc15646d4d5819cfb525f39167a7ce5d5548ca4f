@@ -95,6 +95,29 @@
       ],
       "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea3c339_660813ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-20T06:02:25Z",
+      "side": 1,
+      "message": "Is it a typo? assuming you want `USB`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
