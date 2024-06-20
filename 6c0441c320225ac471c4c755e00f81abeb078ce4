@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a32f609_b419b62b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:57:58Z",
+      "side": 1,
+      "message": "decided to provide option instead commenting all lines\n\nThat will be simplify logic as that is not an exec.\n```\nfunc updateDolosUartName(ctx context.Context, dolos *tls.Dolos, run components.Runner, timeout time.Duration) error {\n\n\toutput, err :\u003d run(ctx, timeout, fmt.Sprintf(dolosFindUartCmdGlob, dolos.GetSerialCable()))\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"update dolos UART: fail to read data\").Err()\n\t}\n\n\tvar decoded FindUartNameResponse\n\tif err :\u003d protojson.Unmarshal([]byte(output), \u0026decoded); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"update dolos UART: failed parse results\").Err()\n\t}\n\tif decoded.Uartname \u003d\u003d \"\" {\n                 return errors.Reason(\"update dolos UART: UART not detected\").Err()\n\t}\n\tdolos.SerialUsb \u003d decoded.Uartname\n\treturn nil\n}\n```\n\nwe have infra/go/src/infra/cros/recovery/internal/components/ for storing function used for components to separate them from exec to be used across execs if needed. it can be good place for the function and all logic can be set there.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffb0fc4_db82aa0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:57:58Z",
+      "side": 1,
+      "message": "if value is changing often then probably this condition and call it always \n```\nrun :\u003d info.NewRunner(dolos.GetHostname())\nif err :\u003d updateDolosUartName(ctx, dolos, run, 30*time.Second); err !\u003d nil {\n\treturn errors.Annotate(err, \"determine dolos state\").Err()\n}\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bb6230_ddedc06d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:57:58Z",
+      "side": 1,
+      "message": "can be inline, or removed if above comment applied.",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce47326d_0849ce8d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:57:58Z",
+      "side": 1,
+      "message": "nits: can be use `dolos` to assign value as used acros function.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1bd1777_82398b13",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\tdolos.State \u003d tlw.Dolos_State(v)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
