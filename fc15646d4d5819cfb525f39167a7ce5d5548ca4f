@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0b569c_0954c56d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:23:42Z",
+      "side": 1,
+      "message": "Is it new cl instead another one?",
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9814f2b_48be7ebf",
@@ -31,6 +48,47 @@
                 "startLine": 441,
                 "startChar": 0,
                 "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fc15646d4d5819cfb525f39167a7ce5d5548ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6506505_cf21f476",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:23:42Z",
+      "side": 1,
+      "message": "based on actions length i would recomend to keep 1 minute. so just drop this line of 30 seconds.",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 445,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a27d588_a09717f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_servo.go",
+              "range": {
+                "startLine": 445,
+                "startChar": 0,
+                "endLine": 446,
                 "endChar": 0
               },
               "replacement": ""
