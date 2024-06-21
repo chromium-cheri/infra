@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3669756_92ab3a73",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-21T02:00:20Z",
+      "side": 1,
+      "message": "Can we have something that collect metrics and generate a resultstore uploader? \n\ne.g.\n\n```\nupbuilder :\u003d resultstore.NewUploaderBuilder(buildID)\nupbuilder.addProperty(\"cpu\", cpuinfo())\nupbuilder.addProperty(\"cipd_package_name\", ...)\n...\nif c.enableResultstore {\n  resultStoreUploader, err :\u003d upbuilder.New()\n  ...\n```",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 0
+      },
+      "revId": "b4efebc835d4b308df668667c459467bdfe41b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
