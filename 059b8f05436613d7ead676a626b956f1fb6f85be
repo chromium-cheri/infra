@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e06c6c_6faaf712",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T18:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb6d9dc_ec0b329e",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3490b2e8_4c05c235",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3e6c59_27d6c1b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T18:38:57Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3490b2e8_4c05c235",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01984bc6_593501af",
@@ -95,6 +143,24 @@
       "writtenOn": "2024-06-21T16:41:38Z",
       "side": 1,
       "message": "please print found uart-name to logs for debugability.",
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b649f1_84e5bb4d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T18:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01984bc6_593501af",
       "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +242,30 @@
           ]
         }
       ],
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5144bef_73156ad1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T18:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d37b4f_9784725e",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 71
+      },
       "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
