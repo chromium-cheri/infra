@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c66437_d5c34733",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T20:09:28Z",
+      "side": 0,
+      "message": "do we still need update states at the end?",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "486794394ae91293bc4a69c35590aa91d028c001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

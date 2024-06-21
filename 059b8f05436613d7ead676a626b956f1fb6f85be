@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eef05041_3f46af73",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T20:09:28Z",
+      "side": 1,
+      "message": "nits: Log messages as sentences and start from upper letter.",
+      "parentUuid": "e1b649f1_84e5bb4d",
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71d37b4f_9784725e",
         "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
         "patchSetId": 6
@@ -260,6 +278,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "71d37b4f_9784725e",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 71
+      },
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34dd693_c999cc98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T20:09:28Z",
+      "side": 1,
+      "message": "not done.",
+      "parentUuid": "b5144bef_73156ad1",
       "range": {
         "startLine": 113,
         "startChar": 1,
