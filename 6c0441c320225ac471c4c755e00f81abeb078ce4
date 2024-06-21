@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a9ab66_622b1e00",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T04:07:11Z",
+      "side": 1,
+      "message": "I refactored things a bit however I think i got your changes incorporated.",
+      "parentUuid": "7a32f609_b419b62b",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ffb0fc4_db82aa0c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af284d09_90fdf71c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T04:07:11Z",
+      "side": 1,
+      "message": "It should change very rarely - mostly on deploy and only if the box gets swapped with manual repair.   I imagine for most DUT\u0027s it will never change after deployment.\n\nI refactored to make the decision to update in the config, that way I can use the same code for initially filling the cache and updating the cache later if needed.",
+      "parentUuid": "9ffb0fc4_db82aa0c",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96bb6230_ddedc06d",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-20T16:57:58Z",
       "side": 1,
       "message": "can be inline, or removed if above comment applied.",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151dee63_028943ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T04:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bb6230_ddedc06d",
       "range": {
         "startLine": 70,
         "startChar": 1,
@@ -107,6 +179,30 @@
           ]
         }
       ],
+      "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af1bb52_3444b5dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T04:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce47326d_0849ce8d",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 31
+      },
       "revId": "6c0441c320225ac471c4c755e00f81abeb078ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
