@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad61d72_a31c7fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T22:20:52Z",
+      "side": 1,
+      "message": "LGTM % comments \n\n+1 to not block if i fix will be over weekend.",
+      "revId": "bb76f0125ef77116d85c608581a4fe8ead0ea777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9230bd_00403677",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T22:20:52Z",
+      "side": 1,
+      "message": "i am sorry for not giving all details in the first review. i think we try to make it wull and if that is ok here is idea of critical actions\n```\n\"Set state:DOLOS_NOT_PRESENT\",\n\"Is Dolos present\", \u003c-- it should never happened as no plan run without dolos, but better to keep.\n\"Device is sshable\",\n\"Uartname is known\", (previous \"Check uartname is cached\")\n\"Update state\"\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "bb76f0125ef77116d85c608581a4fe8ead0ea777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
