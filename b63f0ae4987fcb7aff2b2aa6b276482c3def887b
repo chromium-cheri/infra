@@ -79,6 +79,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4deee0a3_5672fc24",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T21:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73089af_ea4cb1eb",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "b63f0ae4987fcb7aff2b2aa6b276482c3def887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89cfdb53_05e810bd",
@@ -92,6 +116,30 @@
       "writtenOn": "2024-06-21T20:09:28Z",
       "side": 1,
       "message": "extra empty space and period at the end missed.\n\ni think that is extra as we have readme at recovery lib level. and i think `make gen` will work for this one also.",
+      "range": {
+        "startLine": 1,
+        "startChar": 40,
+        "endLine": 1,
+        "endChar": 41
+      },
+      "revId": "b63f0ae4987fcb7aff2b2aa6b276482c3def887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431166b5_e20da97d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T21:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89cfdb53_05e810bd",
       "range": {
         "startLine": 1,
         "startChar": 40,

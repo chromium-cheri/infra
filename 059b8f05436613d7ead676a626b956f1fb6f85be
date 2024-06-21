@@ -183,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3eb8dd_93e39329",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T21:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef05041_3f46af73",
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71d37b4f_9784725e",
@@ -302,6 +320,30 @@
       "side": 1,
       "message": "not done.",
       "parentUuid": "b5144bef_73156ad1",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 71
+      },
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d37bc1_d1f511c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-06-21T21:52:17Z",
+      "side": 1,
+      "message": "I missed one - is that what you mean or do you mean to change the \"dolos_is_enabled\" strings ?",
+      "parentUuid": "f34dd693_c999cc98",
       "range": {
         "startLine": 113,
         "startChar": 1,
