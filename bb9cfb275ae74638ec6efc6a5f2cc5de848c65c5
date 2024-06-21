@@ -107,6 +107,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fd9073_f7757f3c",
+        "filename": "3pp/ninja/ninja-1_11_1/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-21T00:20:50Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "b0bc489a_b64db0a7",
+      "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8e4af1_2b2b20fa",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-21T00:20:50Z",
+      "side": 1,
+      "message": "We changed directory here so COPYING isn\u0027t under the cwd.",
+      "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e460c141_7380d981",
@@ -120,6 +155,24 @@
       "writtenOn": "2024-06-18T04:22:35Z",
       "side": 1,
       "message": "Same above",
+      "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00154046_52d0a389",
+        "filename": "3pp/ninja/ninja/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-21T00:20:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e460c141_7380d981",
       "revId": "bb9cfb275ae74638ec6efc6a5f2cc5de848c65c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
