@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819f6a15_580c6bc2",
+        "filename": "go/src/infra/build/sisod/_step.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-21T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fadd88_5d82d159",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 6
+      },
+      "revId": "512c954c2e920627ab825c9617c10af169d6f753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e05167e_17992b97",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca2806d_1b8e2214",
+        "filename": "go/src/infra/build/sisod/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-21T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e05167e_17992b97",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "512c954c2e920627ab825c9617c10af169d6f753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61912775_822e242b",
@@ -62,6 +110,30 @@
       "side": 1,
       "message": "\u003e Error return value of `tmpl.ExecuteTemplate` is not checked\n\nPlease fix.",
       "parentUuid": "42439d28_c59113a8",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "512c954c2e920627ab825c9617c10af169d6f753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9ae699_8b1e8024",
+        "filename": "go/src/infra/build/sisod/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-21T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61912775_822e242b",
       "range": {
         "startLine": 117,
         "startChar": 0,
