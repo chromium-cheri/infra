@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb6d9dc_ec0b329e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T16:41:38Z",
+      "side": 1,
+      "message": "lower case for error messages.",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3490b2e8_4c05c235",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T16:41:38Z",
+      "side": 1,
+      "message": "can be inline for simplicity.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4389c3f4_9f914583",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\tif info.GetChromeos().GetDolos().GetSerialUsb() \u003d\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01984bc6_593501af",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T16:41:38Z",
+      "side": 1,
+      "message": "please print found uart-name to logs for debugability.",
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d37b4f_9784725e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-21T16:41:38Z",
+      "side": 1,
+      "message": "Please uply changes.\n```\n\texecs.Register(\"dolos_is_uartname_cached\", isDolosUartnameCachedExec)\n\texecs.Register(\"dolos_is_enabled\", isDolosEnabledForTestbedExec)\n\texecs.Register(\"dolos_update_uartname_cache\", updateDolosUartNameExec)\n```\n\nhonestly i think i missed that all function should not have dolos in the name as they are in dolos namespace :)",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c9585f5a_3b2ab947",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "func isDolosEnabledForTestbedExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "func isDolosUartnameCachedExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "// determineAndSetDolosState calculate the current Dolos state and update UFS.\nfunc determineAndSetDolosState(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "// setDolosState calculate the current Dolos state and update UFS.\nfunc setDolosState(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"dolos_determine_and_set_dolos_state\", determineAndSetDolosState)\n\texecs.Register(\"dolos_set_dolos_state\", setDolosState)\n\texecs.Register(\"dolos_is_uartname_cached\", isDolosUartnameCachedExec)\n\texecs.Register(\"dolos_is_enabled\", isDolosEnabledForTestbedExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "059b8f05436613d7ead676a626b956f1fb6f85be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
