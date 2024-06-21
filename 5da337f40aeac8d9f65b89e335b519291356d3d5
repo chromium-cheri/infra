@@ -16,6 +16,24 @@
       "message": "According to `git bisect`, this CL broke being able to run `go list -m -json all` in `infra/go/src/infra`.\n\nOne commit before:\n\n```\nphilwo@philwo-blade:src/infra ‹03d5eed9e3*›$ go list -m -json all | head\n{\n        \"Path\": \"infra\",\n        \"Main\": true,\n        \"Dir\": \"/home/philwo/infra/infra/go/src/infra\",\n        \"GoMod\": \"/home/philwo/infra/infra/go/src/infra/go.mod\",\n        \"GoVersion\": \"1.22\"\n}\n{\n        \"Path\": \"bazil.org/fuse\",\n        \"Version\": \"v0.0.0-20160811212531-371fbbdaa898\",\n```\n\nSince this commit:\n\n```\nphilwo@philwo-blade:src/infra ‹5da337f40a*›$ go list -m -json all\ngo: unrecognized import path \"go.chromium.org/chromiumos/lro\": reading https://go.chromium.org/chromiumos/lro?go-get\u003d1: 404 Not Found\n        server response: 404 page not found\ngo: go.chromium.org/tast@v0.0.0-00010101000000-000000000000: invalid version: unknown revision 000000000000\n```\n\nHow can we fix this? My Goland IDE is currently not able to index the infra project anymore due to this issue, unfortunately.",
       "revId": "5da337f40aeac8d9f65b89e335b519291356d3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb15363_4a2fdfbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-06-21T14:46:19Z",
+      "side": 1,
+      "message": "I see, this would appear to be due to indirect modules not being resolved by their replacement value. I assumed the behavior would understand replace directives like this.\n\nAdding the following to the replace directive resolves this.\n```\ngo.chromium.org/chromiumos/lro \u003d\u003e go.chromium.org/chromiumos/platform/dev-util/src/go.chromium.org/chromiumos/lro v0.0.0-20240603175638-a3a60d9d4bb5\n\tgo.chromium.org/tast \u003d\u003e go.chromium.org/tast/src/go.chromium.org/tast v0.0.0-20240530193934-ca093604b833\n```",
+      "parentUuid": "8ae47ed0_39473fa6",
+      "revId": "5da337f40aeac8d9f65b89e335b519291356d3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
