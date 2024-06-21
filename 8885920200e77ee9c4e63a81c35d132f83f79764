@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb13e55b_3da8eca5",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-06-21T16:24:42Z",
+      "side": 1,
+      "message": "these are guaranteed to be sorted?",
+      "range": {
+        "startLine": 402,
+        "startChar": 19,
+        "endLine": 402,
+        "endChar": 36
+      },
+      "revId": "8885920200e77ee9c4e63a81c35d132f83f79764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
