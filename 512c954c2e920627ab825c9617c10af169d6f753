@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fadd88_5d82d159",
+        "filename": "go/src/infra/build/sisod/_step.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-21T07:12:18Z",
+      "side": 1,
+      "message": "nit: Could you remove trailing whitespace in these files?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 6
+      },
+      "revId": "512c954c2e920627ab825c9617c10af169d6f753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e05167e_17992b97",
+        "filename": "go/src/infra/build/sisod/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-21T07:12:18Z",
+      "side": 1,
+      "message": "\u003e Error return value of `tmpl.ExecuteTemplate` is not checked\n\nPlease fix.",
+      "parentUuid": "eca8c261_1e242642",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "512c954c2e920627ab825c9617c10af169d6f753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61912775_822e242b",
+        "filename": "go/src/infra/build/sisod/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-21T07:12:18Z",
+      "side": 1,
+      "message": "\u003e Error return value of `tmpl.ExecuteTemplate` is not checked\n\nPlease fix.",
+      "parentUuid": "42439d28_c59113a8",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "512c954c2e920627ab825c9617c10af169d6f753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
