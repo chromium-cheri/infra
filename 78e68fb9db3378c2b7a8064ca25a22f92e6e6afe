@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5e9af3_8159026c",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-21T08:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5a1112_e848ee9d",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "78e68fb9db3378c2b7a8064ca25a22f92e6e6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6daee77_cc6bb61f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-21T07:49:51Z",
       "side": 1,
       "message": "Just curious why not like this?\n\n```\nif u.conn \u003d\u003d nil {\n  return nil\n}\nreturn conn.Close()\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "78e68fb9db3378c2b7a8064ca25a22f92e6e6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f317ee_a08e3982",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-21T08:25:53Z",
+      "side": 1,
+      "message": "indended to make idempotent, but it would not with chan operation above?",
+      "parentUuid": "e6daee77_cc6bb61f",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -88,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380664aa_a4e5c0bb",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-21T08:25:53Z",
+      "side": 1,
+      "message": "if it adds the last part, it exceeds protobuf size limit.",
+      "parentUuid": "c1745804_792ca137",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "revId": "78e68fb9db3378c2b7a8064ca25a22f92e6e6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bbd663f_53b39bba",
@@ -101,6 +173,24 @@
       "writtenOn": "2024-06-21T07:49:51Z",
       "side": 1,
       "message": "Can we use this timestamp for the invocation.Timing StartTime?",
+      "revId": "78e68fb9db3378c2b7a8064ca25a22f92e6e6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773d0a98_254ac029",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-21T08:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bbd663f_53b39bba",
       "revId": "78e68fb9db3378c2b7a8064ca25a22f92e6e6afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
