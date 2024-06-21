@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"time"
 
 	"cloud.google.com/go/firestore"
 	"golang.org/x/exp/slices"
@@ -36,22 +37,43 @@ var (
 	// Default shas for backwards compatibility
 	defaultLegacyHWSha      = "0d2d1b14940de10b4e1985065876357bf5bfe9d04f103892265d17e0b0b86350"
 	defaultTTCPSha          = "71916beca11e2454f4b17bde85ec2e9d2b93b9dca6fec0f2fd1ce3bb1be5acfa"
-	defaultProvisionSha     = "e2265e32b9d42bda405212f35a2c318c9528174a67dcc629081017725e5d57a5"
 	defaultUseFlagFilterSha = "9e422219baadf129f1b30bc69b17c93577e6633d8688ceed6eb797ee6d9a3b03"
 	prodShas                = map[string]string{
 		TtcpContainerName:          defaultTTCPSha,
 		LegacyHWContainerName:      defaultLegacyHWSha,
-		ProvisionContainerName:     defaultProvisionSha,
 		UseFlagFilterContainerName: defaultUseFlagFilterSha}
 
 	binaryLookup = map[string]string{
 		LegacyHWContainerName:      "legacy_hw_filter",
 		TtcpContainerName:          "solver_service",
-		ProvisionContainerName:     "provision-filter",
 		TestFinderContainerName:    "test_finder_filter",
 		UseFlagFilterContainerName: "use_flag_filter",
 	}
 )
+
+// ContainerInfoItem represents an Uprev record for
+// containers built during this program's execution.
+type ContainerInfoItem struct {
+	TimeRecord         time.Time
+	RepositoryHostname string
+	RepositoryProject  string
+	Digest             string
+}
+
+func NewContainerInfoItem(host, project, digest string) *ContainerInfoItem {
+	if host == "" {
+		host = DefaultDockerHost
+	}
+	if project == "" {
+		project = DefaultDockerProject
+	}
+	return &ContainerInfoItem{
+		TimeRecord:         time.Now().UTC(),
+		RepositoryHostname: host,
+		RepositoryProject:  project,
+		Digest:             digest,
+	}
+}
 
 // MakeDefaultFilters sets/appends proper default filters; in their required order.
 func MakeDefaultFilters(ctx context.Context, suiteReq *api.SuiteRequest) []string {
@@ -80,6 +102,7 @@ func GetDefaultFilters(ctx context.Context, defaultFilterNames []string, contMet
 	defaultFilters := make([]*api.CTPFilter, 0)
 	logging.Infof(ctx, "Inside Default Filters: %s", defaultFilterNames)
 	for _, filterName := range defaultFilterNames {
+		logging.Infof(ctx, "Checking container metadata map for %s", filterName)
 		// Attempt to map the filter from the known container metadata.
 		ctpFilter, err := CreateCTPFilterWithContainerName(ctx, filterName, contMetadataMap, build, true)
 		if err == nil {
@@ -170,12 +193,23 @@ func ConstructCtpFilters(ctx context.Context, defaultFilterNames []string, contM
 
 	nonDefFilters := []*api.CTPFilter{}
 	for _, filter := range filtersToAdd {
-		filterContainerName := filter.GetContainerInfo().GetContainer().GetName()
+		filterName := filter.GetContainerInfo().GetContainer().GetName()
+		ctpFilter, err := CreateCTPFilterWithContainerName(ctx, filterName, contMetadataMap, build, true)
+		if err != nil {
+			logging.Infof(ctx, "failed to create ctp filter for %s", filterName)
+			continue
+		}
+		// BinaryName is assumed to be same as FilterName.
+		// If this is not the case, it can be resolved by the input.
+		if filter.GetContainerInfo().GetBinaryName() != "" {
+			ctpFilter.ContainerInfo.BinaryName = filter.GetContainerInfo().GetBinaryName()
+		}
+		ctpFilter.ContainerInfo.BinaryArgs = filter.GetContainerInfo().GetBinaryArgs()
 		// Overwrite the default filter with the user defined filter.
-		if slices.Contains(defaultFilterNames, filterContainerName) {
-			defFilters[defFiltersIndexMap[filterContainerName]] = filter
+		if slices.Contains(defaultFilterNames, filterName) {
+			defFilters[defFiltersIndexMap[filterName]] = ctpFilter
 		} else {
-			nonDefFilters = append(nonDefFilters, filter)
+			nonDefFilters = append(nonDefFilters, ctpFilter)
 		}
 	}
 
@@ -286,6 +320,98 @@ func FetchDigestFromFirestore(ctx context.Context, collection *firestore.Collect
 	prevDigest, ok = data["prevDigest"].(string)
 	if !ok {
 		return digest, ""
+	}
+
+	return
+}
+
+// FetchContainerInfoFromFirestoreDoc grabs the ContainerInfoItems
+// from the provided firestore document reference.
+func FetchContainerInfoFromFirestoreDoc(ctx context.Context, docRef *firestore.DocumentRef) []*ContainerInfoItem {
+	items := []*ContainerInfoItem{}
+
+	doc, err := docRef.Get(ctx)
+	if err != nil {
+		logging.Infof(ctx, "failed to get document %s, %w", docRef.ID, err)
+		return items
+	}
+	data := doc.Data()
+	jsonStr, ok := data["info"].(string)
+	if !ok {
+		return items
+	}
+	err = json.Unmarshal([]byte(jsonStr), &items)
+	if err != nil {
+		logging.Infof(ctx, "failed to unmarshal %s, %w", docRef.ID, err)
+		return items
+	}
+
+	return items
+}
+
+// GetFirestoreCollection returns the collection name
+// based on whether its the prod or staging environment.
+func GetFirestoreCollection(tag string) string {
+	if tag == LabelProd {
+		return FireStoreContainersProdCollection
+	}
+	return FireStoreContainersStagingCollection
+}
+
+// FetchFiltersFromFirestore grabs every filter stored within the
+// the firestore database.
+func FetchFiltersFromFirestore(ctx context.Context, creds, tag string) (filters []*api.CTPFilter, err error) {
+	firestoreClient, err := EstablishFirestoreConnection(ctx, creds)
+	if err != nil {
+		err = errors.Annotate(err, "failed to initialize firestore client").Err()
+		return
+	}
+	defer func() {
+		closeErr := firestoreClient.Close()
+		if closeErr != nil {
+			logging.Infof(ctx, "failed to close firestore client, %w", closeErr)
+		}
+	}()
+
+	collectionName := GetFirestoreCollection(tag)
+	collection := firestoreClient.Collection(collectionName)
+	filters, err = fetchFiltersFromFirestoreCollection(ctx, collection)
+
+	return
+}
+
+// fetchFiltersFromFirestoreCollection grabs every filter from the
+// provided firestored collection reference.
+func fetchFiltersFromFirestoreCollection(ctx context.Context, collection *firestore.CollectionRef) (filters []*api.CTPFilter, err error) {
+	filters = []*api.CTPFilter{}
+
+	documentRefs, err := collection.DocumentRefs(ctx).GetAll()
+	if err != nil {
+		err = errors.Annotate(err, "failed to get document refs from filter's firestore").Err()
+		return
+	}
+
+	for _, documentRef := range documentRefs {
+		containerInfos := FetchContainerInfoFromFirestoreDoc(ctx, documentRef)
+		if len(containerInfos) == 0 {
+			err = fmt.Errorf("%s is missing container info", documentRef.ID)
+			return
+		}
+		// Grab most recent.
+		// Convert to CTPFilter.
+		containerInfo := containerInfos[0]
+		filters = append(filters, &api.CTPFilter{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &buildapi.ContainerImageInfo{
+					Name:   documentRef.ID,
+					Digest: containerInfo.Digest,
+					Repository: &buildapi.GcrRepository{
+						Hostname: containerInfo.RepositoryHostname,
+						Project:  containerInfo.RepositoryProject,
+					},
+				},
+			},
+		})
 	}
 
 	return
