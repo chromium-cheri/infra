@@ -12,6 +12,7 @@ import (
 
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -94,7 +95,7 @@ func (v CIPDVersion) Validate() error {
 }
 
 // ScheduleTask schedules a buildbucket task.
-func ScheduleTask(ctx context.Context, client Client, v CIPDVersion, params *Params, serviceName string) (string, int64, error) {
+func ScheduleTask(ctx context.Context, client buildbucketpb.BuildsClient, v CIPDVersion, params *Params, serviceName string) (string, int64, error) {
 	if client == nil {
 		return "", 0, errors.Reason("schedule task: client cannot be nil").Err()
 	}
@@ -102,48 +103,79 @@ func ScheduleTask(ctx context.Context, client Client, v CIPDVersion, params *Par
 		return "", 0, errors.Reason("schedule task: params cannot be nil").Err()
 	}
 
-	// Apply defaults.
-	if params.BuilderName == "" {
-		params.BuilderName = "labpack_builder"
-	}
-	if params.BuilderProject == "" {
-		params.BuilderProject = "chromeos"
-	}
-	if params.BuilderBucket == "" {
-		params.BuilderBucket = "labpack_runner"
-	}
-
-	props, err := structbuilder.NewStruct(params.AsMap())
+	bbReq, err := ConstructBBRequest(ctx, params, serviceName, v)
 	if err != nil {
-		return "", 0, err
+		return "", -1, err
 	}
 
-	extraTags := params.ExtraTags
-	extraTags = append(extraTags, fmt.Sprintf("service_name:%s", serviceName))
-
-	p := &ScheduleLabpackTaskParams{
-		BuilderName:      params.BuilderName,
-		BuilderBucket:    params.BuilderBucket,
-		BuilderProject:   params.BuilderProject,
-		UnitName:         params.UnitName,
-		ExpectedDUTState: params.ExpectedState,
-		Props:            props,
-		ExtraTags:        extraTags,
+	build, err := client.ScheduleBuild(ctx, bbReq)
+	if err != nil {
+		return "", -1, errors.Annotate(err, "scheduling task").Err()
 	}
-	switch v {
+	url := fmt.Sprintf(BuildURLFmt, params.BuilderProject, params.BuilderBucket, params.BuilderName, build.Id)
+	return url, build.Id, nil
+}
+
+// ConstructBBRequest takes a list of params and constructs a buildbucket req.
+func ConstructBBRequest(ctx context.Context, params *Params, serviceName string, cipdVersion CIPDVersion) (*buildbucketpb.ScheduleBuildRequest, error){
+	if params == nil {
+		return nil, errors.Reason("schedule task: params cannot be nil").Err()
+	}
+
+	b := &buildbucketpb.BuilderID{
+		Project: params.BuilderProject,
+		Bucket:  params.BuilderBucket,
+		Builder: params.BuilderName,
+	}
+
+	// Apply defaults
+	if b.Project == "" {
+		b.Project = "chromeos"
+	}
+	if b.Builder == "" {
+		b.Builder = "labpack_builder"
+	}
+	if b.Bucket == "" {
+		b.Bucket = "labpack_runner"
+	}
+
+	switch cipdVersion {
 	case CIPDProd:
 		log.Println("Request to use prod CIPD version")
 	case CIPDLatest:
 		log.Println("Request to use latest CIPD version")
-		if !strings.HasSuffix(params.BuilderName, "-latest") {
-			p.BuilderName = fmt.Sprintf("%s-latest", params.BuilderName)
+		if !strings.HasSuffix(b.Builder, "-latest") {
+			b.Builder = fmt.Sprintf("%s-latest", b.Builder)
 		}
 	default:
-		return "", 0, errors.Reason("scheduling task: unsupported CIPD version %s", v).Err()
+		return nil, errors.Reason("scheduling task: unsupported CIPD version %s", cipdVersion).Err()
 	}
-	url, taskID, err := client.ScheduleLabpackTask(ctx, p, serviceName)
+
+	props, err := structbuilder.NewStruct(params.AsMap())
 	if err != nil {
-		return "", 0, errors.Annotate(err, "scheduling task").Err()
+		return nil, err
 	}
-	return url, taskID, nil
+
+	tags := params.ExtraTags
+	tags = append(tags, fmt.Sprintf("service_name:%s", serviceName))
+	tags = append(tags, fmt.Sprintf("dut-name:%s", params.UnitName))
+
+	tagPairs, err := splitTagPairs(tags)
+	if err != nil {
+		return nil, err
+	}
+
+	dims := make(map[string]string)
+	dims["dut_name"] = params.UnitName
+	if params.ExpectedState != "" {
+		dims["dut_state"] = params.ExpectedState
+	}
+
+	return &buildbucketpb.ScheduleBuildRequest{
+		Builder:    b,
+		Properties: props,
+		Tags:       tagPairs,
+		Dimensions: bbDimensions(dims),
+		Priority:   defaultTaskPriority,
+	}, nil
 }

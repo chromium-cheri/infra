@@ -9,9 +9,11 @@ import (
 	"sort"
 	"testing"
 
+	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
+
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 // TestAsMap tests structbuilder-compatibility.
@@ -45,36 +47,52 @@ func TestAsMap(t *testing.T) {
 	}
 }
 
-type FakeClient struct {
-	startID int64
-}
-
-func (c *FakeClient) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, _ string) (string, int64, error) {
-	id := c.startID
-	c.startID++
-	return "", id, nil
-}
-
-func (c *FakeClient) BuildURL(buildID int64) string {
-	panic("BuildURL should not be called!")
-}
-
-// TestScheduleTask tests whether schedule task accepts or rejects its arguments, basically.
+// TestScheduleTask tests whether schedule task returns a correct build.
 func TestScheduleTask(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
+
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	mockClient := buildbucketpb.NewMockBuildsClient(ctrl)
+
 	Convey("test schedule task", t, func() {
-		Convey("nil params", func() {
-			_, _, err := ScheduleTask(ctx, &FakeClient{}, CIPDProd, nil, "fake service")
+		Convey("nil client", func() {
+			_, _, err := ScheduleTask(ctx, nil, CIPDProd, nil, "fake service")
 			So(err, ShouldNotBeNil)
-			So(err, ShouldErrLike, "schedule task")
+			So(err, ShouldErrLike, "client cannot be nil")
+		})
+		Convey("nil params", func() {
+			_, _, err := ScheduleTask(ctx, mockClient, CIPDProd, nil, "fake service")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "params cannot be nil")
 		})
 		Convey("audit-rpm", func() {
-			_, bbid, err := ScheduleTask(ctx, &FakeClient{}, CIPDProd, &Params{
+			params := &Params{
 				BuilderName: "audit-rpm",
-			}, "fake service")
+			}
+
+			req, err := ConstructBBRequest(ctx, params, "fake service", CIPDProd)
 			So(err, ShouldBeNil)
-			So(bbid, ShouldEqual, 0)
+
+			build := &buildbucketpb.Build{
+				Id: 1,
+				Builder: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "labpack_runner",
+					Builder: "audit-rpm",
+				},
+				Input: &buildbucketpb.Build_Input{},
+			}
+
+			mockClient.EXPECT().
+				ScheduleBuild(gomock.AssignableToTypeOf(ctx), req).
+				Return(build, nil)
+
+			_, bbid, err := ScheduleTask(ctx, mockClient, CIPDProd, params, "fake service")
+			So(err, ShouldBeNil)
+			So(bbid, ShouldEqual, 1)
 		})
 	})
 }
