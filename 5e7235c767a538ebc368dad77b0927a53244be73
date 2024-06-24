@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bcff3a_d3fa61e4",
+        "filename": "go/src/infra/build/bench/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-24T05:14:08Z",
+      "side": 1,
+      "message": "check results.Error() after Flush?",
+      "revId": "5e7235c767a538ebc368dad77b0927a53244be73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
