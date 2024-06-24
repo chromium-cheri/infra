@@ -16,6 +16,24 @@
       "message": "What is the context of this change?",
       "revId": "dacfc54c338b1210be39c0a01ecce43f47fc4fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af163af5_b4de93d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-24T02:28:16Z",
+      "side": 1,
+      "message": "grpc.DialContext is deprecated.\nbut reverted for reproxyexec, because blocking code didn\u0027t work well.\nbut rewrapper doesn\u0027t use WithBlock,\nso siso doesn\u0027t need WithBlock too.",
+      "parentUuid": "ad76d552_f6c96614",
+      "revId": "dacfc54c338b1210be39c0a01ecce43f47fc4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
