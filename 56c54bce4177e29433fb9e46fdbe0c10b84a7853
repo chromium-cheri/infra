@@ -16,6 +16,24 @@
       "message": "seem we can also remove action: \"Boot Flex from USB on next boot\"",
       "revId": "56c54bce4177e29433fb9e46fdbe0c10b84a7853",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbf7e07_ebad78ae",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-24T22:09:44Z",
+      "side": 0,
+      "message": "Yes we can. I will remove it as part of this CL.",
+      "parentUuid": "907ae9e7_133ec37f",
+      "revId": "56c54bce4177e29433fb9e46fdbe0c10b84a7853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
