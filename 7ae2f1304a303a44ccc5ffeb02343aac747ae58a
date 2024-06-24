@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc3e95e_daae225f",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-24T03:31:15Z",
+      "side": 1,
+      "message": "Just curious, why are we not initializing copts with the known entries here?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f4f99be_da20aa70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/reapi.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\tcopts :\u003d []option.ClientOption{\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/reapi.go",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "\t\toption.WithGRPCConnectionPool(25),\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ae2f1304a303a44ccc5ffeb02343aac747ae58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
