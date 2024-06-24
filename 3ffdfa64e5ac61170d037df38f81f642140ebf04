@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcecce35_bf7172e5",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-24T18:24:41Z",
+      "side": 1,
+      "message": "\u003e const `defaultAdminTaskPriority` is unused\n\nPlease fix.",
+      "parentUuid": "d8aa860d_f3b527a8",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "3ffdfa64e5ac61170d037df38f81f642140ebf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
