@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12c0bae_577494b0",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-24T22:36:41Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix libs/fleet/device` to fix this.\n\nPlease fix.",
+      "parentUuid": "aa55b1d5_8fb93769",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "98288135793548b873774e9ebf5428cdb3b4e10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065355b4_87880903",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-24T22:36:41Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix libs/fleet/device` to fix this.\n\nPlease fix.",
+      "parentUuid": "63cd26f9_b2fbeb80",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "98288135793548b873774e9ebf5428cdb3b4e10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15db803_b6a99dc6",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-24T22:36:41Z",
+      "side": 1,
+      "message": "annotate?",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "98288135793548b873774e9ebf5428cdb3b4e10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
