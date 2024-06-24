@@ -142,6 +142,29 @@
       },
       "revId": "66a96222e26302ca32a50d0a33e85f6014efe395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27ee4a5_1b754bba",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-24T03:50:18Z",
+      "side": 1,
+      "message": "We can use\nhttps://pkg.go.dev/google.golang.org/protobuf/types/known/timestamppb#Now\n?",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "66a96222e26302ca32a50d0a33e85f6014efe395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
