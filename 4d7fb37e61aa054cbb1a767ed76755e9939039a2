@@ -33,6 +33,24 @@
       "message": "Merge this with L31?",
       "revId": "4d7fb37e61aa054cbb1a767ed76755e9939039a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfffdaa7_208650ef",
+        "filename": "go/src/infra/build/siso/execute/reproxyexec/dial_windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-24T04:59:34Z",
+      "side": 1,
+      "message": "I think we need non-`passthrough` addr needed for winio.DialPipeContext below.",
+      "parentUuid": "5cdfc5dd_b25a72b2",
+      "revId": "4d7fb37e61aa054cbb1a767ed76755e9939039a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
