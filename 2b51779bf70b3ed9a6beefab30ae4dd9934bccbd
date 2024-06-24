@@ -52,6 +52,24 @@
       "parentUuid": "4431860c_98e67bf6",
       "revId": "2b51779bf70b3ed9a6beefab30ae4dd9934bccbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473548cf_0aad9d5a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-24T20:55:49Z",
+      "side": 1,
+      "message": "The code as written is definitely correct. It is just a getter guarded by a mutex lock and unlock.\n\n```\n// Store returns the State\u0027s store.                                                                                                                                                                                \nfunc (s *State) Store() store.Store {\n        s.mu.RLock()\n        defer s.mu.RUnlock()\n\n        return s.store\n}\n```",
+      "parentUuid": "09bba60c_19b34b43",
+      "revId": "2b51779bf70b3ed9a6beefab30ae4dd9934bccbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
