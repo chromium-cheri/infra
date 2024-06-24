@@ -15,12 +15,17 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/prpc"
 
 	"infra/cmd/mallet/internal/site"
 	"infra/cmdsupport/cmdlib"
+	"infra/libs/fleet/device"
+	"infra/libs/fleet/scheduling"
+	schedulingapi "infra/libs/fleet/scheduling/api"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/swarming"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
 // Recovery subcommand: recover the devices.
@@ -86,6 +91,24 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", c.adminSession)
 	e := c.envFlags.Env()
+
+	// Instantiate task scheduling API
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return err
+	}
+	schedukeAPI, err := scheduling.NewTaskSchedulingAPI(ctx, scheduling.SchedukeProviderID, e.TaskSchedulingEnv, authOpts)
+	if err != nil {
+		return err
+	}
+
+	// Instantiate UFS client
+	ufsClient := ufsapi.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    e.UFSService,
+		Options: site.DefaultPRPCOptions,
+	})
+
 	for _, unit := range args {
 		unit = heuristics.NormalizeBotNameToDeviceName(unit)
 		var configuration string
@@ -109,34 +132,67 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		if c.useCsa {
 			csaAddr = e.AdminService
 		}
-		url, _, err := buildbucket.ScheduleTask(
-			ctx,
-			bc,
-			v,
-			&buildbucket.Params{
-				UnitName:         unit,
-				TaskName:         task,
-				EnableRecovery:   !c.onlyVerify,
-				AdminService:     csaAddr,
-				InventoryService: e.UFSService,
-				UpdateInventory:  c.updateUFS,
-				NoStepper:        c.noStepper,
-				NoMetrics:        false,
-				Configuration:    configuration,
-				ExtraTags: []string{
-					sessionTag,
-					fmt.Sprintf("task:%s", task),
-					site.ClientTag,
-					fmt.Sprintf("version:%s", v),
-					"qs_account:unmanaged_p0",
-				},
-			},
-			"mallet",
-		)
+
+		// Assume pool is first in list.
+		pools, err := device.GetPools(ctx, ufsClient, unit)
 		if err != nil {
-			return errors.Annotate(err, "create recovery task").Err()
+			fmt.Fprintf(a.GetOut(), "Could not get pools for %s\n", unit)
 		}
-		fmt.Fprintf(a.GetOut(), "Created recovery task for %s: %s\n", unit, url)
+
+		bbParams := &buildbucket.Params{
+			UnitName:         unit,
+			TaskName:         task,
+			EnableRecovery:   !c.onlyVerify,
+			AdminService:     csaAddr,
+			InventoryService: e.UFSService,
+			UpdateInventory:  c.updateUFS,
+			NoStepper:        c.noStepper,
+			NoMetrics:        false,
+			Configuration:    configuration,
+			ExtraTags: []string{
+				sessionTag,
+				fmt.Sprintf("task:%s", task),
+				site.ClientTag,
+				fmt.Sprintf("version:%s", v),
+				"qs_account:unmanaged_p0",
+			},
+		}
+
+		schedukeAPIConfig := &schedulingapi.Config{}
+		shouldUseDM := false
+		if len(pools) > 0 {
+			schedukeAPIConfig = &schedulingapi.Config{
+				Backend: &schedulingapi.Config_SchedukeBackend_{
+					SchedukeBackend: &schedulingapi.Config_SchedukeBackend{
+						Pool: pools[0],
+					},
+				},
+			}
+			shouldUseDM, err = schedukeAPI.ShouldUseDM(ctx, schedukeAPIConfig)
+			if err != nil {
+				fmt.Fprintf(a.GetOut(), "Could not check if should use DM: %w\n", err)
+			}
+		}
+
+
+		if shouldUseDM {
+			bbReq, err := buildbucket.ConstructBBRequest(ctx, bbParams, "mallet", v)
+			req := &schedulingapi.ScheduleTaskRequest{
+				Config: schedukeAPIConfig,
+				BuildbucketRequest: bbReq,
+				DeviceName: unit,
+			}
+			_, err = schedukeAPI.ScheduleTask(ctx, req)
+			if err != nil {
+				return errors.Annotate(err, "schedule recovery with Scheduke").Err()
+			}
+		} else {
+			url, _, err := buildbucket.ScheduleTask(ctx, bc, v, bbParams, "mallet")
+			if err != nil {
+				return errors.Annotate(err, "create recovery task").Err()
+			}
+			fmt.Fprintf(a.GetOut(), "Created recovery task for %s: %s\n", unit, url)
+		}
 	}
 	fmt.Fprintf(a.GetOut(), "Created tasks: %s\n", swarming.TaskListURLForTags(e.SwarmingService, []string{sessionTag}))
 	return nil

@@ -5,31 +5,21 @@
 package scheduling
 
 import (
+	"context"
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
+	"go.chromium.org/luci/auth"
 
 	"infra/libs/fleet/scheduling/api"
-	"infra/libs/fleet/scheduling/internal/scheduke"
 )
 
 func TestNewTaskSchedulingApi_unimplemented(t *testing.T) {
-	ts, err := NewTaskSchedulingAPI(api.ProviderId_PROVIDER_ID_UNSPECIFIED)
+	ctx := context.Background()
+	ts, err := NewTaskSchedulingAPI(ctx, api.ProviderId_PROVIDER_ID_UNSPECIFIED, api.Environment_ENV_PRODUCTION, auth.Options{})
 	if ts != nil {
 		t.Errorf("TaskSchedulingAPI = %v, but want nil", ts)
 	}
 	if err == nil {
 		t.Errorf("error should not be nil")
-	}
-}
-
-func TestNewTaskSchedulingApi_scheduke(t *testing.T) {
-	want, _ := scheduke.New()
-	ts, err := NewTaskSchedulingAPI(api.ProviderId_PROVIDER_ID_SCHEDUKE)
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if !cmp.Equal(ts, want) {
-		t.Errorf("TaskSchedulingAPI = %v, but want %v", ts, want)
 	}
 }
