@@ -10,8 +10,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"google.golang.org/grpc"
 )
 
 // TestAsMap tests structbuilder-compatibility.
@@ -53,6 +54,14 @@ func (c *FakeClient) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	id := c.startID
 	c.startID++
 	return "", id, nil
+}
+
+func (c *FakeClient) ScheduleBuild(ctx context.Context, bbReq *buildbucketpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
+	id := c.startID
+	c.startID++
+	return &buildbucketpb.Build{
+		Id: id,
+	}, nil
 }
 
 func (c *FakeClient) BuildURL(buildID int64) string {

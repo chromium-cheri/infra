@@ -11,11 +11,12 @@ import (
 	"net/http"
 	"strings"
 
+	"google.golang.org/grpc"
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
-	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 )
@@ -42,11 +43,12 @@ type Client interface {
 	// ScheduleLabpackTask schedules a labpack task.
 	// TODO(gregorynisbet): refactor this method to return a structured result.
 	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string) (string, int64, error)
+	ScheduleBuild(ctx context.Context, bbReq *buildbucketpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error)
 }
 
 // ClientImpl is the implementation of the Client interface.
 type clientImpl struct {
-	client buildbucket_pb.BuildsClient
+	client buildbucketpb.BuildsClient
 }
 
 // NewClient returns a new client to interact with buildbucket builds.
@@ -61,7 +63,7 @@ func NewClient(ctx context.Context, hc *http.Client, options *prpc.Options) (Cli
 	}
 
 	return &clientImpl{
-		client: buildbucket_pb.NewBuildsPRPCClient(pClient),
+		client: buildbucketpb.NewBuildsPRPCClient(pClient),
 	}, nil
 }
 
@@ -80,6 +82,9 @@ func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 }
 
 // ScheduleLabpackTask creates new task in build bucket with labpack.
+//
+// TODO (justinsuen): This is an unnecessary layer of API that should be
+// deprecated.
 func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string) (string, int64, error) {
 	if params == nil {
 		return "", 0, errors.Reason("ScheduleLabpackTask: params cannot be nil").Err()
@@ -104,7 +109,7 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	if err != nil {
 		return "", -1, err
 	}
-	b := &buildbucket_pb.BuilderID{
+	b := &buildbucketpb.BuilderID{
 		Project: "chromeos",
 		Bucket:  "labpack_runner",
 		Builder: "labpack_builder",
@@ -118,7 +123,7 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	if params.BuilderBucket != "" {
 		b.Bucket = params.BuilderBucket
 	}
-	bbReq := &buildbucket_pb.ScheduleBuildRequest{
+	bbReq := &buildbucketpb.ScheduleBuildRequest{
 		Builder:    b,
 		Properties: params.Props,
 		Tags:       tagPairs,
@@ -134,17 +139,24 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	return url, build.Id, nil
 }
 
+// ScheduleBuild directly schedules a BuildBucket build.
+func (c *clientImpl) ScheduleBuild(ctx context.Context, bbReq *buildbucketpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
+	return c.client.ScheduleBuild(ctx, bbReq)
+}
+
 // BuildURLFmt is the format of a build URL.
 const BuildURLFmt = "https://ci.chromium.org/p/%s/builders/%s/%s/b%d"
 
-func splitTagPairs(tags []string) ([]*buildbucket_pb.StringPair, error) {
-	ret := make([]*buildbucket_pb.StringPair, 0, len(tags))
+// splitTagPairs takes a list of tags and splits them into buildbucket
+// key-values StringPairs.
+func splitTagPairs(tags []string) ([]*buildbucketpb.StringPair, error) {
+	ret := make([]*buildbucketpb.StringPair, 0, len(tags))
 	for _, t := range tags {
 		p := strings.SplitN(t, ":", 2)
 		if len(p) != 2 {
 			return nil, errors.Reason("malformed tag %s", t).Err()
 		}
-		ret = append(ret, &buildbucket_pb.StringPair{
+		ret = append(ret, &buildbucketpb.StringPair{
 			Key:   strings.Trim(p[0], " "),
 			Value: strings.Trim(p[1], " "),
 		})
@@ -153,12 +165,12 @@ func splitTagPairs(tags []string) ([]*buildbucket_pb.StringPair, error) {
 }
 
 // bbDimensions converts a map of dimensions to a slice of
-// *buildbucket_pb.RequestedDimension.
-func bbDimensions(dims map[string]string) []*buildbucket_pb.RequestedDimension {
-	ret := make([]*buildbucket_pb.RequestedDimension, len(dims))
+// *buildbucketpb.RequestedDimension.
+func bbDimensions(dims map[string]string) []*buildbucketpb.RequestedDimension {
+	ret := make([]*buildbucketpb.RequestedDimension, len(dims))
 	i := 0
 	for key, value := range dims {
-		ret[i] = &buildbucket_pb.RequestedDimension{
+		ret[i] = &buildbucketpb.RequestedDimension{
 			Key:   strings.Trim(key, " "),
 			Value: strings.Trim(value, " "),
 		}
