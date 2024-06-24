@@ -34,6 +34,24 @@
       "parentUuid": "907ae9e7_133ec37f",
       "revId": "56c54bce4177e29433fb9e46fdbe0c10b84a7853",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29454b24_c80ec2d2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-06-24T22:24:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9cbf7e07_ebad78ae",
+      "revId": "56c54bce4177e29433fb9e46fdbe0c10b84a7853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
