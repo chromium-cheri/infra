@@ -34,6 +34,24 @@
       ],
       "revId": "2b51779bf70b3ed9a6beefab30ae4dd9934bccbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bba60c_19b34b43",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-06-24T20:51:14Z",
+      "side": 1,
+      "message": "I believe so. This was how I rewrote the tsmon reporting prior to adding browser data, and this mirrors what I see here: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/cmd/monitor/main.go#136\n\nNote the `defer cleanupBots` which calls `state.Store().Reset()` on a bunch of metrics.\n\nCan we call it immediately at the beginning without the `defer`? (Would the context be the same?) Would that be preferred?",
+      "parentUuid": "4431860c_98e67bf6",
+      "revId": "2b51779bf70b3ed9a6beefab30ae4dd9934bccbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
