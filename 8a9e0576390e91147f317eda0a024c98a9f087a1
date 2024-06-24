@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7680d7bd_ac327f8e",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-24T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8d6b76_90cea861",
+      "range": {
+        "startLine": 93,
+        "startChar": 14,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "8a9e0576390e91147f317eda0a024c98a9f087a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e1a1d98_e243ccf5",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-24T22:22:41Z",
       "side": 1,
       "message": "please use nil to avoid confusion.",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "8a9e0576390e91147f317eda0a024c98a9f087a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8c1349_7199259e",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-24T22:32:37Z",
+      "side": 1,
+      "message": "whoops, done",
+      "parentUuid": "4e1a1d98_e243ccf5",
       "range": {
         "startLine": 95,
         "startChar": 15,
