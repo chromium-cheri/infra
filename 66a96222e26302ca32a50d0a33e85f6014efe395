@@ -46,6 +46,30 @@
       },
       "revId": "66a96222e26302ca32a50d0a33e85f6014efe395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1928975a_4bcd6f96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-24T03:37:14Z",
+      "side": 1,
+      "message": "Could you explain how BTX can achive the objective bit more?",
+      "parentUuid": "a0da0fae_08686b11",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "66a96222e26302ca32a50d0a33e85f6014efe395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
