@@ -5,18 +5,26 @@
 package scheduling
 
 import (
+	"context"
 	"fmt"
+
+	"go.chromium.org/luci/auth"
 
 	"infra/libs/fleet/scheduling/api"
 	"infra/libs/fleet/scheduling/internal/scheduke"
 )
 
+const (
+	// Scheduke backend provider ID.
+	SchedukeProviderID = api.ProviderId_PROVIDER_ID_SCHEDUKE
+)
+
 // NewTaskSchedulingAPI serves as the entry point to the task scheduling
 // library by returning an api.TaskSchedulingAPI for the given provider.
-func NewTaskSchedulingAPI(pid api.ProviderId) (api.TaskSchedulingAPI, error) {
+func NewTaskSchedulingAPI(ctx context.Context, pid api.ProviderId, env api.Environment, authOpts auth.Options) (api.TaskSchedulingAPI, error) {
 	switch pid {
-	case api.ProviderId_PROVIDER_ID_SCHEDUKE:
-		return scheduke.New()
+	case SchedukeProviderID:
+		return scheduke.New(ctx, env, authOpts)
 	default:
 		return nil, fmt.Errorf("provider %v is not implemented", pid)
 	}

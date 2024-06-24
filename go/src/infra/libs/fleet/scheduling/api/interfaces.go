@@ -4,7 +4,9 @@
 
 package api
 
-import "context"
+import (
+	"context"
+)
 
 // TaskSchedulingAPI is the Device management API that all providers implement.
 type TaskSchedulingAPI interface {
@@ -12,4 +14,6 @@ type TaskSchedulingAPI interface {
 	ScheduleTask(context.Context, *ScheduleTaskRequest) (*Task, error)
 	// CancelTasks cancels specified tasks.
 	CancelTasks(context.Context, *CancelTasksRequest) error
+	// ShouldUseDM determines if the caller should use Device Manager or not.
+	ShouldUseDM(context.Context, *ShouldUseDMRequest) (bool, error)
 }

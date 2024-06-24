@@ -19,7 +19,6 @@ func TestValidate_ScheduleTaskRequest(t *testing.T) {
 				Config: &Config{
 					Backend: &Config_SchedukeBackend_{
 						SchedukeBackend: &Config_SchedukeBackend{
-							Env:  Config_SchedukeBackend_ENV_LOCAL,
 							Pool: "test-pool",
 						},
 					},
@@ -52,7 +51,6 @@ func TestValidate_CancelTasksRequest(t *testing.T) {
 				Config: &Config{
 					Backend: &Config_SchedukeBackend_{
 						SchedukeBackend: &Config_SchedukeBackend{
-							Env:  Config_SchedukeBackend_ENV_LOCAL,
 							Pool: "test-pool",
 						},
 					},

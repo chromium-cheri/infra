@@ -18,6 +18,8 @@ import (
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+
+	schedulingapi "infra/libs/fleet/scheduling/api"
 )
 
 // OAuth scope for the whole of cloud platform.
@@ -41,6 +43,9 @@ type Environment struct {
 
 	// UFS-specific values
 	UFSService string
+
+	// Task Scheduling API environment
+	TaskSchedulingEnv schedulingapi.Environment
 }
 
 // BuildbucketBuilderInfo contains information for initializing a
@@ -87,8 +92,8 @@ var Prod = Environment{
 	QueenService:       "drone-queen-prod.appspot.com",
 	QueenDroneHostname: "drone-queen-ENVIRONMENT_PROD",
 	ServiceAccount:     "skylab-admin-task@chromeos-service-accounts.iam.gserviceaccount.com",
-
-	UFSService: "ufs.api.cr.dev",
+	UFSService:         "ufs.api.cr.dev",
+	TaskSchedulingEnv:  schedulingapi.Environment_ENV_PRODUCTION,
 }
 
 // Dev is the environment for dev.
@@ -101,8 +106,8 @@ var Dev = Environment{
 	QueenService:       "drone-queen-dev.appspot.com",
 	QueenDroneHostname: "drone-queen-ENVIRONMENT_STAGING",
 	ServiceAccount:     "skylab-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
-
-	UFSService: "staging.ufs.api.cr.dev",
+	UFSService:         "staging.ufs.api.cr.dev",
+	TaskSchedulingEnv:  schedulingapi.Environment_ENV_STAGING,
 }
 
 // EnvFlags controls selection of the environment: either prod (default) or dev.
