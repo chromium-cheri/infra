@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d86efd7_391be256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-06-24T21:00:42Z",
+      "side": 1,
+      "message": "LED: http://ci.chromium.org/b/8744221435856825425/infra\n\nReference: https://chromium.googlesource.com/chromiumos/infra/recipes/+/main/recipe_modules/dut_interface/crostoolrunner_interface.py#1290",
+      "revId": "99607db32bff66d375afa6ba0b1360e20e95c9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
