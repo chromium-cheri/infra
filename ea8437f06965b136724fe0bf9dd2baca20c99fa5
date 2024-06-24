@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a24c42_40b0c9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-24T23:21:40Z",
+      "side": 1,
+      "message": "I did not test this because I don\u0027t have permission to deploy to -dev.\nNot sure if CORS or RPC explorer works automatically.",
+      "revId": "ea8437f06965b136724fe0bf9dd2baca20c99fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
