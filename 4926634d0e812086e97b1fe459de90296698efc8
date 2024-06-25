@@ -155,6 +155,30 @@
       },
       "revId": "4926634d0e812086e97b1fe459de90296698efc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30552761_a5252067",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-06-25T21:30:43Z",
+      "side": 1,
+      "message": "Actually we don\u0027t need to override the pool as we are always scheduling labqual on a single dut and can just specify the first pool from the list of pools the DUT belongs to.",
+      "parentUuid": "7315dbab_b33caf99",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "4926634d0e812086e97b1fe459de90296698efc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
