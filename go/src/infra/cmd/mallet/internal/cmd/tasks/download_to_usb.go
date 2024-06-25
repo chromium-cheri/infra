@@ -76,6 +76,8 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			bc,
+			nil,
+			nil,
 			v,
 			&buildbucket.Params{
 				UnitName:         unit,

@@ -104,6 +104,8 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			bc,
+			nil,
+			nil,
 			v,
 			&buildbucket.Params{
 				UnitName:         unit,

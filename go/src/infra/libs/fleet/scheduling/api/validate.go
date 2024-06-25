@@ -14,21 +14,30 @@ func (r *ScheduleTaskRequest) Validate() error {
 	if r.GetConfig() == nil {
 		return errors.New("invalid argument: no config found")
 	}
-	schedukeBackend := r.GetConfig().GetSchedukeBackend()
-	if schedukeBackend == nil {
+	if r.GetConfig().GetSchedukeBackend() == nil {
 		return fmt.Errorf("invalid argument: bad backend: want scheduke backend, got %v", r.GetConfig())
+	}
+	if r.GetBuildbucketRequest() == nil {
+		return fmt.Errorf("invalid argument: no BB request")
+	}
+	if r.GetDeviceName() == "" {
+		return fmt.Errorf("invalid format: no device name")
 	}
 	return nil
 }
 
 // Validate validates inputs of CancelTasksRequest.
 func (r *CancelTasksRequest) Validate() error {
-	if r.GetConfig() == nil {
-		return errors.New("invalid argument: no config found")
+	if r.GetTaskIds() == nil {
+		return fmt.Errorf("invalid argument: no task IDs")
 	}
-	schedukeBackend := r.GetConfig().GetSchedukeBackend()
-	if schedukeBackend == nil {
-		return fmt.Errorf("invalid argument: bad backend: want scheduke backend, got %v", r.GetConfig())
+	return nil
+}
+
+// Validate validates inputs of ShouldUseDMRequest.
+func (r *ShouldUseDMRequest) Validate() error {
+	if r.GetConfig().GetSchedukeBackend().GetPool() == "" {
+		return fmt.Errorf("invalid argument: no pool")
 	}
 	return nil
 }

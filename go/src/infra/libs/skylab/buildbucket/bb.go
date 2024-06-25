@@ -11,6 +11,10 @@ import (
 	"net/http"
 	"strings"
 
+	"infra/libs/fleet/device"
+	schedulingapi "infra/libs/fleet/scheduling/api"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/auth"
@@ -41,7 +45,7 @@ type ScheduleLabpackTaskParams struct {
 type Client interface {
 	// ScheduleLabpackTask schedules a labpack task.
 	// TODO(gregorynisbet): refactor this method to return a structured result.
-	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string) (string, int64, error)
+	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string, sc schedulingapi.TaskSchedulingAPI, ufsc ufsapi.FleetClient) (string, int64, error)
 }
 
 // ClientImpl is the implementation of the Client interface.
@@ -80,7 +84,7 @@ func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 }
 
 // ScheduleLabpackTask creates new task in build bucket with labpack.
-func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string) (string, int64, error) {
+func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string, sc schedulingapi.TaskSchedulingAPI, ufsc ufsapi.FleetClient) (string, int64, error) {
 	if params == nil {
 		return "", 0, errors.Reason("ScheduleLabpackTask: params cannot be nil").Err()
 	}
@@ -124,6 +128,38 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 		Tags:       tagPairs,
 		Dimensions: bbDimensions(dims),
 		Priority:   defaultTaskPriority,
+	}
+
+	pools, err := device.GetPools(ctx, ufsc, params.UnitName)
+	if err != nil {
+		return "", -1, errors.Annotate(err, "getting pools for device %s", params.UnitName).Err()
+	}
+	if len(pools) == 0 {
+		return "", -1, fmt.Errorf("found no pool for device %s", params.UnitName)
+	}
+	schedulingConfig := &schedulingapi.Config{
+		Backend: &schedulingapi.Config_SchedukeBackend_{
+			SchedukeBackend: &schedulingapi.Config_SchedukeBackend{
+				Pool: pools[0],
+			},
+		},
+	}
+	shouldUseDM, err := sc.ShouldUseDM(ctx, &schedulingapi.ShouldUseDMRequest{
+		Config: schedulingConfig,
+	})
+	if err != nil {
+		return "", -1, errors.Annotate(err, "determining whether to use Scheduke API").Err()
+	}
+	if shouldUseDM {
+		_, err := sc.ScheduleTask(ctx, &schedulingapi.ScheduleTaskRequest{
+			Config:             schedulingConfig,
+			DeviceName:         params.UnitName,
+			BuildbucketRequest: bbReq,
+		})
+		if err != nil {
+			return "", -1, errors.Annotate(err, "scheduling test on Scheduke").Err()
+		}
+		return "", 0, nil
 	}
 
 	build, err := c.client.ScheduleBuild(ctx, bbReq)

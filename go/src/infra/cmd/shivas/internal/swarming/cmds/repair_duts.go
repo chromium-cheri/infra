@@ -131,6 +131,6 @@ func scheduleRepairBuilder(ctx context.Context, bc buildbucket.Client, e site.En
 			"qs_account:unmanaged_p0",
 		},
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, v, p, "shivas")
+	url, _, err := buildbucket.ScheduleTask(ctx, bc, nil, nil, v, p, "shivas")
 	return url, err
 }

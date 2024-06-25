@@ -8,6 +8,9 @@ import (
 	"context"
 	"testing"
 
+	schedulingapi "infra/libs/fleet/scheduling/api"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -29,7 +32,7 @@ func newStubClient() stubClient {
 	return stubClient{LastCall: &buildbucket.ScheduleLabpackTaskParams{}}
 }
 
-func (c stubClient) ScheduleLabpackTask(ctx context.Context, params *buildbucket.ScheduleLabpackTaskParams, _ string) (string, int64, error) {
+func (c stubClient) ScheduleLabpackTask(ctx context.Context, params *buildbucket.ScheduleLabpackTaskParams, _ string, _ schedulingapi.TaskSchedulingAPI, _ ufsapi.FleetClient) (string, int64, error) {
 	// Since this func is pass by value, we need to change the value at the
 	// address of the pointer (since the address remains constant b/t calls).
 	*c.LastCall = *params

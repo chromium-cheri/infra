@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	schedulingapi "infra/libs/fleet/scheduling/api"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
 
 	"infra/cmd/shivas/site"
 	"infra/libs/skylab/buildbucket"
@@ -36,6 +38,6 @@ func TestScheduleRepairBuilder(t *testing.T) {
 type fakeClient struct{}
 
 // ScheduleLabpackTask is a fake method that returns a fixed buildbucket ID of 1.
-func (c *fakeClient) ScheduleLabpackTask(ctx context.Context, _ *buildbucket.ScheduleLabpackTaskParams, _ string) (string, int64, error) {
+func (c *fakeClient) ScheduleLabpackTask(ctx context.Context, _ *buildbucket.ScheduleLabpackTaskParams, _ string, _ schedulingapi.TaskSchedulingAPI, _ ufsapi.FleetClient) (string, int64, error) {
 	return fmt.Sprintf(buildbucket.BuildURLFmt, "chromeos", "labpack", "labpack", 1), 1, nil
 }

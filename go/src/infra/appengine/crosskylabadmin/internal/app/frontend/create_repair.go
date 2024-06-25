@@ -308,7 +308,7 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 		// TODO(gregorynisbet): Pass config file to labpack task.
 		Configuration: "",
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, params.taskType, p, "crosskylabadmin")
+	url, _, err := buildbucket.ScheduleTask(ctx, bc, nil, nil, params.taskType, p, "crosskylabadmin")
 	if err != nil {
 		// CrOSSkylabAdmin is getting an error periodically where we fail to create a buildbucket task as of 2023-11-16.
 		logging.Errorf(ctx, "error scheduling task %q on builder %q for device %q with expected state %q: %s", p.TaskName, p.BuilderName, p.UnitName, p.ExpectedState, err)

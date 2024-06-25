@@ -73,6 +73,8 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			buildBucketClient,
+			nil,
+			nil,
 			buildbucket.CIPDLatest,
 			&buildbucket.Params{
 				UnitName:         hostName,

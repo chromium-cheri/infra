@@ -127,7 +127,7 @@ func (c *reserveDuts) scheduleReserveBuilder(ctx context.Context, bc buildbucket
 		Configuration:    c.config,
 		ExtraTags:        tags,
 	}
-	url, taskID, err := buildbucket.ScheduleTask(ctx, bc, v, p, "shivas")
+	url, taskID, err := buildbucket.ScheduleTask(ctx, bc, nil, nil, v, p, "shivas")
 	return url, taskID, errors.Annotate(err, "scheduleReserveBuilder").Err()
 }
 

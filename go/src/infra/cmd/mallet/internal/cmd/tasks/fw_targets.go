@@ -89,6 +89,8 @@ func (c *SetFwTargetRun) innerRun(a subcommands.Application, args []string, env 
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			bc,
+			nil,
+			nil,
 			v,
 			&buildbucket.Params{
 				UnitName:         unit,

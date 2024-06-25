@@ -88,6 +88,8 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			buildBucketClient,
+			nil,
+			nil,
 			buildbucket.CIPDLatest,
 			&buildbucket.Params{
 				UnitName:         hostName,

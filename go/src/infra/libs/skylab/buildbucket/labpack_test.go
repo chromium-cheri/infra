@@ -9,6 +9,9 @@ import (
 	"sort"
 	"testing"
 
+	schedulingapi "infra/libs/fleet/scheduling/api"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
 	. "github.com/smartystreets/goconvey/convey"
 
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -49,7 +52,7 @@ type FakeClient struct {
 	startID int64
 }
 
-func (c *FakeClient) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, _ string) (string, int64, error) {
+func (c *FakeClient) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, _ string, _ schedulingapi.TaskSchedulingAPI, _ ufsapi.FleetClient) (string, int64, error) {
 	id := c.startID
 	c.startID++
 	return "", id, nil
@@ -65,12 +68,12 @@ func TestScheduleTask(t *testing.T) {
 	ctx := context.Background()
 	Convey("test schedule task", t, func() {
 		Convey("nil params", func() {
-			_, _, err := ScheduleTask(ctx, &FakeClient{}, CIPDProd, nil, "fake service")
+			_, _, err := ScheduleTask(ctx, &FakeClient{}, nil, nil, CIPDProd, nil, "fake service")
 			So(err, ShouldNotBeNil)
 			So(err, ShouldErrLike, "schedule task")
 		})
 		Convey("audit-rpm", func() {
-			_, bbid, err := ScheduleTask(ctx, &FakeClient{}, CIPDProd, &Params{
+			_, bbid, err := ScheduleTask(ctx, &FakeClient{}, nil, nil, CIPDProd, &Params{
 				BuilderName: "audit-rpm",
 			}, "fake service")
 			So(err, ShouldBeNil)

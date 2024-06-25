@@ -112,6 +112,8 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			bc,
+			nil,
+			nil,
 			v,
 			&buildbucket.Params{
 				UnitName:         unit,
