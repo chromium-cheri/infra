@@ -84,6 +84,30 @@
       },
       "revId": "4926634d0e812086e97b1fe459de90296698efc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caeb50c3_9edfb02b",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-06-25T21:07:08Z",
+      "side": 1,
+      "message": "In theory one can pull the pool assigned to a bot from UFS, yes, though we would have to account for the possibility of more than one pool being assigned to a given DUT. Would we be OK settling for always taking the first element?",
+      "parentUuid": "7315dbab_b33caf99",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "4926634d0e812086e97b1fe459de90296698efc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
