@@ -15,6 +15,7 @@ import (
 	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/internal/env"
 	"infra/cros/recovery/docker"
 	"infra/cros/recovery/internal/localtlw/localproxy"
 	"infra/cros/recovery/internal/localtlw/ssh"
@@ -88,12 +89,14 @@ func callServodLabstation(ctx context.Context, req *ServodCallRequest) (*xmlrpc_
 		return nil, errors.Annotate(err, "call servod labstation").Err()
 	}
 	defer func() {
-		if err := sc.Close(); err != nil {
-			// TODO(b:270462604): Delete the log after finish migration.
-			log.Debugf(ctx, "SSH client closed with error: %s", err)
-		} else {
-			// TODO(b:270462604): Delete the log after finish migration.
-			log.Debugf(ctx, "SSH client closed!")
+		if !env.IsCloudBot() {
+			if err := sc.Close(); err != nil {
+				// TODO(b:270462604): Delete the log after finish migration.
+				log.Debugf(ctx, "SSH client closed with error: %s", err)
+			} else {
+				// TODO(b:270462604): Delete the log after finish migration.
+				log.Debugf(ctx, "SSH client closed!")
+			}
 		}
 	}()
 

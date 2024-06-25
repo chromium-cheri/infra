@@ -7,8 +7,7 @@ package ssh
 import (
 	"context"
 
-	"golang.org/x/time/rate"
-
+	"infra/cros/internal/env"
 	"infra/cros/recovery/internal/log"
 )
 
@@ -27,33 +26,45 @@ type SSHProvider interface {
 type sshProviderImpl struct {
 	username string // overrides SSH config username
 	config   Config
-	limiter  *rate.Limiter
+	client   map[string]SSHClient
 }
 
 // NewProvider creates new provider for use.
 //
 //	clientConfig: SSH configuration to configure the new clients.
 //	tlsConfig: Optional TLS configuration to establish SSH connections over TLS channel.
-func NewProvider(config Config, limiter *rate.Limiter) SSHProvider {
+func NewProvider(config Config) SSHProvider {
 	return &sshProviderImpl{
-		config:  config,
-		limiter: limiter,
+		config: config,
+		client: make(map[string]SSHClient),
 	}
 }
 
 // Get provides SSH client for requested host.
 func (c *sshProviderImpl) Get(ctx context.Context, addr string) (SSHClient, error) {
-	if c.limiter != nil && !c.limiter.Allow() {
-		log.Debugf(ctx, "Connection rate is limited to 1 connection per %v ms", 1000/c.limiter.Limit())
-		if err := c.limiter.Wait(ctx); err != nil {
-			return nil, err
+	if env.IsCloudBot() {
+		var err error
+		if _, ok := c.client[addr]; !ok {
+			log.Debugf(ctx, "creating %q client...", addr)
+			c.client[addr], err = NewClient(ctx, addr, c.username, c.config)
+		} else {
+			if !c.client[addr].IsAlive() {
+				log.Debugf(ctx, "creating new %q client since the old one is dead", addr)
+				c.client[addr].Close()
+				c.client[addr], err = NewClient(ctx, addr, c.username, c.config)
+			}
 		}
+		return c.client[addr], err
 	}
 	return NewClient(ctx, addr, c.username, c.config)
 }
 
 // Close closing used resource of the provider.
 func (c *sshProviderImpl) Close() error {
+	for k, v := range c.client {
+		v.Close()
+		delete(c.client, k)
+	}
 	return nil
 }
 
@@ -73,6 +84,5 @@ func (c *sshProviderImpl) Clone() SSHProvider {
 	return &sshProviderImpl{
 		username: c.username,
 		config:   c.config,
-		limiter:  c.limiter,
 	}
 }
