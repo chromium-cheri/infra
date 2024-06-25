@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f465d906_ec6593fd",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-25T17:28:30Z",
+      "side": 1,
+      "message": "I don\u0027t think that we should do this as part of this CL.\n\nRight now `create-cost-indicator` does not do any batching, it only uploads one cost indicator at a time. I think that that is a good API for the prod use case.\n\nFor this command, by contrast, the idea is to upload *all* of the indicators at once for testing purposes and for interacting with dev.\n\nI am open to adding `-csv` functionality to `create-cost-model` in the future, but for right now I think it makes the most sense to keep them separate.",
+      "parentUuid": "d421390b_66e3a2e8",
+      "revId": "0b0a17a4d6e580e2edbd5d3f79d7155711e35924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6512a969_614b3728",
@@ -143,6 +161,30 @@
           ]
         }
       ],
+      "revId": "0b0a17a4d6e580e2edbd5d3f79d7155711e35924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50510e13_2e6c74f2",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-25T17:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6512a969_614b3728",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 3
+      },
       "revId": "0b0a17a4d6e580e2edbd5d3f79d7155711e35924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
