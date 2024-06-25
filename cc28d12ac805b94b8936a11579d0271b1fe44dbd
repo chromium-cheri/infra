@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28bf210_4d4e18ff",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:04:56Z",
+      "side": 1,
+      "message": "please add it to the existing `require` section below",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 85
+      },
+      "revId": "cc28d12ac805b94b8936a11579d0271b1fe44dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
