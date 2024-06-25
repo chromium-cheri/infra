@@ -96,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c700b5d_17cd3b50",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-25T19:53:03Z",
+      "side": 1,
+      "message": "Ack, let\u0027s rename it to `batch-create-ci` for now then, since model has already reference to different thing in cost service.",
+      "parentUuid": "f465d906_ec6593fd",
+      "revId": "0b0a17a4d6e580e2edbd5d3f79d7155711e35924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6512a969_614b3728",
         "filename": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
         "patchSetId": 4
