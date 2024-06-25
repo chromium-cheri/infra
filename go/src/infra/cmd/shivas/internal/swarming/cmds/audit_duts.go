@@ -8,8 +8,15 @@ import (
 	"context"
 	"fmt"
 
+	"infra/libs/fleet/device"
+	"infra/libs/fleet/scheduling/schedulers"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+
+	"go.chromium.org/luci/auth"
+
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/grpc/prpc"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -81,11 +88,20 @@ func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcom
 	if err != nil {
 		return errors.Annotate(err, "audit dut").Err()
 	}
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    e.UnifiedFleetService,
+		Options: site.DefaultPRPCOptions,
+	})
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, host := range args {
 		host = heuristics.NormalizeBotNameToDeviceName(host)
 		for _, taskName := range taskNames {
-			taskURL, err := scheduleAuditBuilder(ctx, bc, e, taskName, host, c.latestVersion, sessionTag)
+			taskURL, err := scheduleAuditBuilder(ctx, bc, uc, authOpts, e, taskName, host, c.latestVersion, sessionTag)
 			if err != nil {
 				fmt.Fprintf(a.GetErr(), "Skipping %q for %q because %s\n", taskName, host, err.Error())
 			} else {
@@ -117,7 +133,7 @@ func (c *auditRun) getTaskNames() ([]string, error) {
 }
 
 // scheduleAuditBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run repair.
-func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, taskName string, host string, latestVersion bool, adminSession string) (string, error) {
+func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, uc ufsAPI.FleetClient, authOpts auth.Options, e site.Environment, taskName string, host string, latestVersion bool, adminSession string) (string, error) {
 	tn, err := buildbucket.NormalizeTaskName(taskName)
 	if err != nil {
 		return "", errors.Annotate(err, "schedule audit builder").Err()
@@ -145,6 +161,14 @@ func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, e site.Env
 			"qs_account:unmanaged_p0",
 		},
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, v, p, "shivas")
+	pools, err := device.GetPools(ctx, uc, host)
+	if err != nil {
+		return "", errors.Annotate(err, "getting pools for device %s", host).Err()
+	}
+	if len(pools) == 0 {
+		return "", fmt.Errorf("found no pool for device %s", host)
+	}
+	sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+	url, _, err := buildbucket.ScheduleTask(ctx, bc, sc, v, p, "shivas")
 	return url, errors.Annotate(err, "schedule audit builder").Err()
 }

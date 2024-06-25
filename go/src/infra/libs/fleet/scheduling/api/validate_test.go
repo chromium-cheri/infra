@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 
 	. "go.chromium.org/luci/common/testing/assertions"
 )
@@ -16,31 +17,45 @@ func TestValidate_ScheduleTaskRequest(t *testing.T) {
 	Convey("ScheduleTaskRequest Validate", t, func() {
 		Convey("Valid request - successful path", func() {
 			req := &ScheduleTaskRequest{
-				Config: &Config{
-					Backend: &Config_SchedukeBackend_{
-						SchedukeBackend: &Config_SchedukeBackend{
-							Env:  Config_SchedukeBackend_ENV_LOCAL,
-							Pool: "test-pool",
-						},
-					},
+				DeviceName: "foo-device",
+				BuildbucketRequest: &buildbucketpb.ScheduleBuildRequest{
+					RequestId: "bar-request",
 				},
 			}
 			err := req.Validate()
 			So(err, ShouldBeNil)
 		})
-		Convey("Invalid request - empty request", func() {
-			req := &ScheduleTaskRequest{}
-			err := req.Validate()
-			So(err, ShouldNotBeNil)
-			So(err, ShouldErrLike, "invalid argument: no config found")
-		})
-		Convey("Invalid request - empty SchedukeBackend", func() {
+		Convey("Invalid request - empty BB request", func() {
 			req := &ScheduleTaskRequest{
-				Config: &Config{},
+				Config: &Config{
+					Backend: &Config_SchedukeBackend_{
+						SchedukeBackend: &Config_SchedukeBackend{
+							Pool: "test-pool",
+						},
+					},
+				},
+				DeviceName: "foo-device",
 			}
 			err := req.Validate()
 			So(err, ShouldNotBeNil)
-			So(err, ShouldErrLike, "invalid argument: bad backend: want scheduke backend")
+			So(err, ShouldErrLike, "invalid argument: no BB request")
+		})
+		Convey("Invalid request - empty device name", func() {
+			req := &ScheduleTaskRequest{
+				Config: &Config{
+					Backend: &Config_SchedukeBackend_{
+						SchedukeBackend: &Config_SchedukeBackend{
+							Pool: "test-pool",
+						},
+					},
+				},
+				BuildbucketRequest: &buildbucketpb.ScheduleBuildRequest{
+					RequestId: "bar-request",
+				},
+			}
+			err := req.Validate()
+			So(err, ShouldNotBeNil)
+			So(err, ShouldErrLike, "invalid format: no device name")
 		})
 	})
 }
@@ -49,31 +64,16 @@ func TestValidate_CancelTasksRequest(t *testing.T) {
 	Convey("CancelTasksRequest Validate", t, func() {
 		Convey("Valid request - successful path", func() {
 			req := &CancelTasksRequest{
-				Config: &Config{
-					Backend: &Config_SchedukeBackend_{
-						SchedukeBackend: &Config_SchedukeBackend{
-							Env:  Config_SchedukeBackend_ENV_LOCAL,
-							Pool: "test-pool",
-						},
-					},
-				},
+				TaskIds: []string{"foo", "bar"},
 			}
 			err := req.Validate()
 			So(err, ShouldBeNil)
 		})
-		Convey("Invalid request - empty request", func() {
+		Convey("Invalid request - no task IDs", func() {
 			req := &CancelTasksRequest{}
 			err := req.Validate()
 			So(err, ShouldNotBeNil)
-			So(err, ShouldErrLike, "invalid argument: no config found")
-		})
-		Convey("Invalid request - empty SchedukeBackend", func() {
-			req := &CancelTasksRequest{
-				Config: &Config{},
-			}
-			err := req.Validate()
-			So(err, ShouldNotBeNil)
-			So(err, ShouldErrLike, "invalid argument: bad backend: want scheduke backend")
+			So(err, ShouldErrLike, "invalid argument: no task IDs")
 		})
 	})
 }

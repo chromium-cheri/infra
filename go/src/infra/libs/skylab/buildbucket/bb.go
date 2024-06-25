@@ -11,6 +11,8 @@ import (
 	"net/http"
 	"strings"
 
+	schedulingapi "infra/libs/fleet/scheduling/api"
+
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/auth"
@@ -41,7 +43,7 @@ type ScheduleLabpackTaskParams struct {
 type Client interface {
 	// ScheduleLabpackTask schedules a labpack task.
 	// TODO(gregorynisbet): refactor this method to return a structured result.
-	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string) (string, int64, error)
+	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, sc schedulingapi.TaskSchedulingAPI) (string, int64, error)
 }
 
 // ClientImpl is the implementation of the Client interface.
@@ -80,7 +82,7 @@ func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 }
 
 // ScheduleLabpackTask creates new task in build bucket with labpack.
-func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, clientName string) (string, int64, error) {
+func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, sc schedulingapi.TaskSchedulingAPI) (string, int64, error) {
 	if params == nil {
 		return "", 0, errors.Reason("ScheduleLabpackTask: params cannot be nil").Err()
 	}
@@ -124,6 +126,21 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 		Tags:       tagPairs,
 		Dimensions: bbDimensions(dims),
 		Priority:   defaultTaskPriority,
+	}
+
+	shouldUseDM, err := sc.ShouldUseDM()
+	if err != nil {
+		return "", -1, errors.Annotate(err, "choosing between scheduling API or direct through BB").Err()
+	}
+	if shouldUseDM {
+		t, err := sc.ScheduleTask(ctx, &schedulingapi.ScheduleTaskRequest{
+			DeviceName:         params.UnitName,
+			BuildbucketRequest: bbReq,
+		})
+		if err != nil {
+			return "", -1, errors.Annotate(err, "scheduling test on scheduling API").Err()
+		}
+		return t.GetUrl(), 0, nil
 	}
 
 	build, err := c.client.ScheduleBuild(ctx, bbReq)

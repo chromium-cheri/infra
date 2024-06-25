@@ -9,6 +9,12 @@ import (
 	"fmt"
 	"io"
 
+	"infra/libs/fleet/device"
+	"infra/libs/fleet/scheduling/schedulers"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
+	"go.chromium.org/luci/auth"
+
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/shivas/site"
@@ -24,6 +30,10 @@ import (
 type DeployTaskParams struct {
 	// Client interfaces with Buildbucket.
 	Client buildbucket.Client
+	// UFSClient interfaces with UFS.
+	UFSClient ufsapi.FleetClient
+	// AuthOpts contains env specific auth options.
+	AuthOpts auth.Options
 	// Env contains env specific configs.
 	Env site.Environment
 	// Unit is the name of the DUT within Inventory database.
@@ -77,7 +87,15 @@ func ScheduleDeployTask(ctx context.Context, params DeployTaskParams) error {
 			fmt.Sprintf("version:%s", v),
 		},
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, params.Client, v, p, "shivas")
+	pools, err := device.GetPools(ctx, params.UFSClient, params.Unit)
+	if err != nil {
+		return errors.Annotate(err, "getting pools for device %s", params.Unit).Err()
+	}
+	if len(pools) == 0 {
+		return fmt.Errorf("found no pool for device %s", params.Unit)
+	}
+	sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], params.AuthOpts)
+	url, _, err := buildbucket.ScheduleTask(ctx, params.Client, sc, v, p, "shivas")
 	if err != nil {
 		return errors.Annotate(err, "schedule deploy task").Err()
 	}

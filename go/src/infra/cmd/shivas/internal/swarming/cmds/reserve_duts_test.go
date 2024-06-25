@@ -9,6 +9,8 @@ import (
 	"testing"
 
 	"infra/cmd/shivas/site"
+
+	"go.chromium.org/luci/auth"
 )
 
 // TestScheduleReserveBuilder tests that scheduling a repair builder produces the correct taskID.
@@ -21,7 +23,7 @@ func TestScheduleReserveBuilder(t *testing.T) {
 		session: "admin-session:bla bla",
 		config:  "task-config",
 	}
-	_, taskID, err := r.scheduleReserveBuilder(ctx, client, site.Environment{}, "fake-labstation1")
+	_, taskID, err := r.scheduleReserveBuilder(ctx, client, nil, auth.Options{}, site.Environment{}, "fake-labstation1")
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
