@@ -22,6 +22,30 @@
       },
       "revId": "371da384e403db3d07bd67e6b3209e543389836a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097026f3_2087de5b",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/configuration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-25T07:11:13Z",
+      "side": 1,
+      "message": "hmm, I wonder it\u0027s better",
+      "parentUuid": "623e7b9f_5a3fd0d1",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "371da384e403db3d07bd67e6b3209e543389836a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
