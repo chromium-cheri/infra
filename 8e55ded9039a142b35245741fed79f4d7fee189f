@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d2bc74_9d566477",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-25T23:38:34Z",
+      "side": 1,
+      "message": "This seems redundant transaction to UFS, I see in `CreateRepairTask` we already have pool information available, can we make sure of that?",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e13d8ae1_2b976eb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "\t\tpools:         pools,\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "\t// Pools of the bot\n\tpools []string\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "\tif len(params.pools) \u003d\u003d 0 {\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "\tsc, err :\u003d schedulers.NewSchedukeClientForAutomation(ctx, params.pools[0])\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e55ded9039a142b35245741fed79f4d7fee189f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
