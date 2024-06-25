@@ -22,6 +22,30 @@
       },
       "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f65326_3005bf4f",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_cq_builders.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-06-25T22:11:50Z",
+      "side": 1,
+      "message": "I think it\u0027s useful to still see these in cbi-stats and other places that depend on this table. Especially if we\u0027re considering making an experimental builder permanent it would be good to have these numbers for the period where lead up to the decision",
+      "parentUuid": "e1ee30db_5581fee9",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 122
+      },
+      "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
