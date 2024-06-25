@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9e5bcc_5c1581ce",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-25T02:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12c0bae_577494b0",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "98288135793548b873774e9ebf5428cdb3b4e10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065355b4_87880903",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af04ac6_6795b3ac",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-25T02:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065355b4_87880903",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "98288135793548b873774e9ebf5428cdb3b4e10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15db803_b6a99dc6",
@@ -62,6 +110,30 @@
       "writtenOn": "2024-06-24T22:36:41Z",
       "side": 1,
       "message": "annotate?",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "98288135793548b873774e9ebf5428cdb3b4e10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ccc287_ac5cf879",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-25T02:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15db803_b6a99dc6",
       "range": {
         "startLine": 110,
         "startChar": 14,
