@@ -51,6 +51,24 @@
       "parentUuid": "f212872e_1442c133",
       "revId": "171057e4aef0228398d6dd9b154381cd7e29c03e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0772784_4a68962d",
+        "filename": "go/src/infra/cros/cmd/cft-containers/al-provision/create_snapshot",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:14:24Z",
+      "side": 1,
+      "message": "Please remove it. Binaries should be pulled via DEPS instead of git (and should be built by trusted builders and have provenance).",
+      "parentUuid": "85ec8c1b_d0b83354",
+      "revId": "171057e4aef0228398d6dd9b154381cd7e29c03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
