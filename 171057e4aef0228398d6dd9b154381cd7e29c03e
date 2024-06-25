@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98add61b_683cd303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-25T22:04:46Z",
+      "side": 1,
+      "message": "Currently this is blocked on this bug: http://b/347621907\n\nSo provision won\u0027t be successful until this bug is resolved",
+      "revId": "171057e4aef0228398d6dd9b154381cd7e29c03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
