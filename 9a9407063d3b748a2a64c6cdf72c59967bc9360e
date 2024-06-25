@@ -46,6 +46,53 @@
       },
       "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ad89df_4a294752",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_cq_builders.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-06-25T22:14:54Z",
+      "side": 1,
+      "message": "Do you need the LOGICAL_AND? EXISTS() already returns a bool right?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02d5f00_eb677701",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_cq_builders.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-06-25T22:14:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23f65326_3005bf4f",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 122
+      },
+      "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
