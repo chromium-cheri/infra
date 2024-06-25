@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47557e8f_8f8e44d8",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-25T19:59:01Z",
+      "side": 1,
+      "message": "Just come across this CL, should pool information also be pulled from UFS as well?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b4aaeef_0521a447",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.pool, \"pool\", \"\", \"Pool to schedule qualification jobs in\")\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tPool:        c.pool, // If no pool is provided, the default pool will be used.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4926634d0e812086e97b1fe459de90296698efc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
