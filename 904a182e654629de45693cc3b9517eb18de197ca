@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66d5666_cf5033b1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "same\n\nalso we can use close client method in provider which will drive if the closing client is required.",
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7c3c6e_e8a82109",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod_call.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "let read this condition from the provider for simplicity.\n\nand print log if connection not closed as used in pool.",
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6109d0f_394f4157",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "please add condition when cloud-bots and print message that session is not closed due to usage of the connection pools.\n\naslo can we read it ability from provider, like `!provider.UsePool()` instead cloubots",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3be71f03_0b245c66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !provider.UsePool() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77085244_c4b1b1fe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "please read env and id cloud bot then create a pool and create new function to check if the pool initialized, if not then `false`\n\n\nalso thatis ok to pass true/false to use pool.",
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e43e576_b36ceda3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "please make logic based on use or not the pool.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17809dba_5e5d62ff",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "please update message to `Client for %q not found. Creating a new one...`",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca3be174_90642c32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Debugf(ctx, \"Client for %q not found. Creating a new one...\", addr)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bce047c_050330a3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "can we update the logic for readability\n```\nif cl, ok :\u003d c.client[addr]; !ok {\n\tlog.Debugf(ctx, \"Client for %q not found. Creating a new one...\", addr)\n\tcl, err \u003d NewClient(ctx, addr, c.username, c.config)\n\tif err \u003d\u003d nil{\n\t\tc.client[addr] \u003d cl\n\t}\n} else if !cl.IsAlive() {\n\tlog.Debugf(ctx, \"Client for %q is not alive. Creating a new one...\", addr)\n\tdelete(c.client, addr) // delete from pool to avoid tail data.\n\tcl.Close()\n\tcl, err \u003d NewClient(ctx, addr, c.username, c.config)\n\tif err \u003d\u003d nil{\n\t\tc.client[addr] \u003d cl\n\t}\n}\nreturn cl, err\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c4d2c9_8effe466",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "\u003e Error return value of `v.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "3f507395_59ea2ef2",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9c078c_fc88852e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "not need to delete it, but we need set `c.client \u003d nil`",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68be2749_8b9c82b3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T21:51:35Z",
+      "side": 1,
+      "message": "when we close we need initialize pool if it was initialized in original one.",
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
