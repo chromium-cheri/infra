@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ee30db_5581fee9",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_cq_builders.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-06-25T22:08:28Z",
+      "side": 1,
+      "message": "Can you  move this to the WHERE clause and filter the experimental builders out? It looks like the table is only for CQ builders anyway.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 122
+      },
+      "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
