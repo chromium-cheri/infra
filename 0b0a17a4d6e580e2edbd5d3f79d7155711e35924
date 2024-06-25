@@ -1,0 +1,150 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d421390b_66e3a2e8",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-25T00:50:45Z",
+      "side": 1,
+      "message": "The name seems confusing here, IIUC the change here essentially provide a `-csv` option for create cost indicator? So should we make it into the existing subcommand?",
+      "fixSuggestions": [
+        {
+          "fixId": "631821c3_4452797e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "var CreateCostIndicatorV2Command *subcommands.Command \u003d \u0026subcommands.Command{\n\tUsageLine: \"create-cost-indicator-v2 ...\",\n\tShortDesc: \"create a cost indicator\",\n\tLongDesc:  \"Create a cost indicator\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tc :\u003d \u0026createCostIndicatorV2Command{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "type createCostIndicatorV2Command struct {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "func (c *createCostIndicatorV2Command) Run(a subcommands.Application, args []string, env subcommands.Env) int {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "func (c *createCostIndicatorV2Command) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b0a17a4d6e580e2edbd5d3f79d7155711e35924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6512a969_614b3728",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-25T00:50:45Z",
+      "side": 1,
+      "message": "This only need to be done once, e.g. have `validateHeader` function and call it outside of `rowToMap`, so you can make the logical here simpler and save unnecessary indentation.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "776d40b4_936ce67e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\t\tm, err :\u003d rowToMap(header, line, c.commonFlags.DryRun())\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "func rowToMap(header []string, row []string, dryRun bool) (map[string]string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\t\tif dryRun {\n\t\t\tvalue \u003d \"dry-run\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/upload_model_v2.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\tdescription :\u003d m[\"description\"]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b0a17a4d6e580e2edbd5d3f79d7155711e35924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
