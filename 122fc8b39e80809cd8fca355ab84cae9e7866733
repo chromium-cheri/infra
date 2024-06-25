@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76983842_dd212535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T22:45:38Z",
+      "side": 1,
+      "message": "is it still failed or not?",
+      "revId": "122fc8b39e80809cd8fca355ab84cae9e7866733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5211dd3b_b580ee93",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-25T22:45:38Z",
+      "side": 1,
+      "message": "please clean up the format",
+      "range": {
+        "startLine": 739,
+        "startChar": 22,
+        "endLine": 739,
+        "endChar": 23
+      },
+      "revId": "122fc8b39e80809cd8fca355ab84cae9e7866733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
