@@ -134,6 +134,8 @@ require (
 	sigs.k8s.io/yaml v1.3.0
 )
 
+require go.chromium.org/chromiumos/lro v0.0.0-00010101000000-000000000000 // indirect
+
 require (
 	cloud.google.com/go/auth v0.4.2 // indirect
 	cloud.google.com/go/auth/oauth2adapt v0.2.2 // indirect
