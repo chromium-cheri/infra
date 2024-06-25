@@ -124,3 +124,21 @@ class ComponentClassifierTest(AnalysisTestCase):
     classifier = ComponentClassifier(components, 3, _MOCK_REPO_TO_DEP_PATH)
     self.assertEqual(['Blink>JavaScript'],
                      classifier.ClassifyRepoUrl('https://chromium.v8.git'))
+
+  def testGetBuganizerComponentIDFromSuspectedFilePaths(self):
+    """Tests ``GetBuganizerComponentIDFromSuspectedFilePaths`` method."""
+    suspected_file_paths = [
+        'src/components/no_state_prefetch/renderer/no_state_prefetch_utils.cc',
+        'src/base/functional/callback.h',
+        'src/components/viz/service/display/skia_renderer.cc',
+        'src/components/viz/service/display/skia_renderer.cc',
+        'src/components/viz/service/display/skia_renderer.cc'
+    ]
+    self.assertEqual(
+        '1456836',
+        self.classifier.GetBuganizerComponentIDFromSuspectedFilePaths(
+            suspected_file_paths))
+    self.assertEqual(
+        None,
+        self.classifier.GetBuganizerComponentIDFromSuspectedFilePaths(
+            'src/../mock'))
