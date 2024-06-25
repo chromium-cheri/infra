@@ -93,6 +93,30 @@
       },
       "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336418e6_5d0fad7e",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_cq_builders.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-06-25T22:23:44Z",
+      "side": 1,
+      "message": "Yeah, EXISTS handles checkign the array for the tag but LOGICAL_AND is the row aggregation",
+      "parentUuid": "f2ad89df_4a294752",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "9a9407063d3b748a2a64c6cdf72c59967bc9360e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
