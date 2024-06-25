@@ -33,6 +33,24 @@
       "message": "It looks like this binary was added into CL by mistake. You can add .gitignore instead.",
       "revId": "171057e4aef0228398d6dd9b154381cd7e29c03e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ec8c1b_d0b83354",
+        "filename": "go/src/infra/cros/cmd/cft-containers/al-provision/create_snapshot",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-25T22:08:09Z",
+      "side": 1,
+      "message": "It was actually intentional coz the code has a dependency on it.. this binary is built during al build but temporarily wanted to keep it with the code so that other can play around with the binary without any overhead.\n\nCan remove it if is not allowed or has any security concerns.",
+      "parentUuid": "f212872e_1442c133",
+      "revId": "171057e4aef0228398d6dd9b154381cd7e29c03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

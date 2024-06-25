@@ -22,6 +22,30 @@
       },
       "revId": "cc28d12ac805b94b8936a11579d0271b1fe44dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1d9f06_29013560",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-06-25T22:08:09Z",
+      "side": 1,
+      "message": "I did but presubmit check opposed it and asked to run go mod tidy which is making it\u0027s own section\n\nShould I ignore that warning then?",
+      "parentUuid": "b28bf210_4d4e18ff",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 85
+      },
+      "revId": "cc28d12ac805b94b8936a11579d0271b1fe44dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
