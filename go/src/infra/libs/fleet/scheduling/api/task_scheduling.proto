@@ -6,12 +6,21 @@ syntax = "proto3";
 
 package scheduling.api;
 
+import "go.chromium.org/luci/buildbucket/proto/builds_service.proto";
+
 option go_package = "infra/libs/fleet/scheduling/api";
 
 // ProviderId is the ID of various tasking scheduling providers.
 enum ProviderId {
   PROVIDER_ID_UNSPECIFIED = 0;
   PROVIDER_ID_SCHEDUKE = 1;
+}
+
+enum Environment {
+  ENV_UNSPECIFIED = 0;
+  ENV_LOCAL = 1;
+  ENV_STAGING = 2;
+  ENV_PRODUCTION = 3;
 }
 
 // Config specifies which backend to call task scheduling and the parameters for
@@ -24,15 +33,7 @@ message Config {
   // SchedukeBackend contains Scheduke params. The fields will be passed to
   // Scheduke service for task scheduling. Required fields must be passed.
   message SchedukeBackend {
-    // The Scheduke environment to connect to.
-    enum Environment {
-      ENV_UNSPECIFIED = 0;
-      ENV_LOCAL = 1;
-      ENV_STAGING = 2;
-      ENV_PRODUCTION = 3;
-    }
-    Environment env = 1;
-    string pool = 2;
+    string pool = 1;
   }
 }
 
@@ -47,6 +48,10 @@ message Task {
 message ScheduleTaskRequest {
   // Configuration of the backend to start the instance.
   Config config = 1;
+  // BuildBucket request to instantiate task.
+  buildbucket.v2.ScheduleBuildRequest buildbucket_request = 2;
+  // Device name. Refers to the Swarming dut_name or hostname.
+  string device_name = 3;
 }
 
 // CancelTasksRequest is the request for the TaskSchedulingAPI.CancelTasks
@@ -55,4 +60,9 @@ message CancelTasksRequest {
   // Configuration of the backend to start the instance.
   Config config = 1;
   repeated string task_ids = 2;
+}
+
+message ShouldUseDMRequest {
+  // Configuration of the backend to start the instance.
+  Config config = 1;
 }
