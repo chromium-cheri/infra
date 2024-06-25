@@ -60,6 +60,30 @@
       ],
       "revId": "4926634d0e812086e97b1fe459de90296698efc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7315dbab_b33caf99",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-06-25T20:16:54Z",
+      "side": 1,
+      "message": "Agreed, if possible please pull \u0027pool\u0027 as well.",
+      "parentUuid": "47557e8f_8f8e44d8",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "4926634d0e812086e97b1fe459de90296698efc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
