@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660512c6_b63da67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-06-26T06:04:32Z",
+      "side": 1,
+      "message": "Seems like we need to update recipe first - it contains an assert https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipes/3pp.py;l\u003d172",
+      "revId": "37a92badbfd3c3ea3812bbdcb0a90c9c4a63638f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
