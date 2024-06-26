@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4c1ffa_ba5873b1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "Looks like it is showing patchset1. In patcheset3 it is changed to `if err :\u003d provider.CloseClient(ctx, client); err !\u003d nil {`",
+      "parentUuid": "020eeaec_9c41a819",
+      "revId": "904a182e654629de45693cc3b9517eb18de197ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7c3c6e_e8a82109",

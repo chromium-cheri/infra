@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0a2199_d2119b23",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6586b62_ae04a436",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "352dd5fc_acb1547f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-26T18:47:20Z",
       "side": 1,
       "message": "nits: due to complex logic i think it easy to create rev condition and return `return NewClient(ctx, addr, c.username, c.config)`. if that is pool use then keep the logic.\n\nthat will reduce intendent and easy to read main logic.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe441996_7cf92d41",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "synced offline. moved `!c.UseClientPool()` up to the top",
+      "parentUuid": "352dd5fc_acb1547f",
       "range": {
         "startLine": 56,
         "startChar": 1,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11055f3b_d831d144",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01106d7e_e1c63d51",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25463420_439b1b60",
@@ -128,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcbe36b_a00dfea2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "cl is inside if scope.  error annotated",
+      "parentUuid": "25463420_439b1b60",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be46ba5f_4e41bb41",
@@ -141,6 +237,30 @@
       "writtenOn": "2024-06-26T18:47:20Z",
       "side": 1,
       "message": "if clone logic present then we need check if the connection is alive or not nil and update logic to make more safe",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e453eeb_ce470a6c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "synced offline clarified that we do not want to copy client pool in clone.",
+      "parentUuid": "be46ba5f_4e41bb41",
       "range": {
         "startLine": 95,
         "startChar": 12,
@@ -212,6 +332,30 @@
       "side": 1,
       "message": "the usage is here [1] and need to be adjusted for that. also we can update GetWithUser(user) then we do not need clone method. But that will requires to changes the pool key.\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/internal/localtlw/client.go;l\u003d257",
       "parentUuid": "03ba1d75_5d9b0af5",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54603e9_0f742ce1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T22:25:51Z",
+      "side": 1,
+      "message": "synced offline, no deep clone on client pool",
+      "parentUuid": "4f673ecf_162ab59c",
       "range": {
         "startLine": 119,
         "startChar": 2,
