@@ -138,7 +138,7 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	}
 
 	sims := make([]string, p.GetWorkingSims())
-	for i := range p.GetWorkingSims() {
+	for i := range []int32{p.GetWorkingSims()} {
 		sims[i] = fmt.Sprint(i + 1)
 	}
 	if len(sims) > 0 {
