@@ -104,6 +104,30 @@
       },
       "revId": "8e55ded9039a142b35245741fed79f4d7fee189f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f8c9a3_1c15c3eb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T02:45:45Z",
+      "side": 1,
+      "message": "Figured it out--it\u0027s `pools`. Done.\n\nNote: had to add the same boiler plate to the audit task handler.",
+      "parentUuid": "a6ab68b9_5792ec08",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 51
+      },
+      "revId": "8e55ded9039a142b35245741fed79f4d7fee189f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
