@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5dd35e2_12b943a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "Mostly looks good, some minor changes recommended.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c4d2bb_187bac85",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "OCC is \"lock-free\".\n\n```suggestion\n\t// Use current time to guard against lease updates in between this expiry operation.\n```",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e22881_ed9979ec",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "Let\u0027s call it something like `readT` or `readTime`. Generally it is a good idea to name variables as what they are not how they are used. Also OCC is lock-free so there are no locks here.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ddf1cf_9417e3df",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "Instead of this you could just return `g.Wait()` at the end of the function.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f45535_075dd518",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "Do you need this?",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea33053f_51826e32",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "Pagination usually makes sense for large datasets because things may be expensive to retrieve or may not fit into memory so you may want to handle them in batches. But this func here loads up everything into memory so why paginate?\n\nIn fact, you only end up caring about the device and lease IDs so you could do this with a single SQL that selects those two things only.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d6190e_839141e8",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-26T00:14:01Z",
+      "side": 1,
+      "message": "This is not parallelized but maybe leave a comment near where the batch size is configured that having a large batch can lock up rows for a long time since we have a serial operation.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
