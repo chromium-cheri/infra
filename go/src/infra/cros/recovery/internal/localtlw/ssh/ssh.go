@@ -62,7 +62,7 @@ func run(ctx context.Context, provider SSHProvider, addr string, cmd string, bac
 	}
 	defer func() {
 		log.Debugf(ctx, "Starting finishing SSH execution: %q", sessionLogsKey)
-		if err := sc.Close(); err != nil {
+		if err := provider.CloseClient(ctx, sc); err != nil {
 			// TODO(b:270462604): Delete the log after finish migration.
 			log.Debugf(ctx, "SSH client closed %q with error: %s", sessionLogsKey, err)
 		} else {
