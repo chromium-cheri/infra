@@ -69,7 +69,30 @@ DEFAULT_CONFIG_DATA = {
             }
         ],
         'owner_mapping_url': 'https://owner_mapping_url',
-        'top_n': 4
+        'top_n': 4,
+        'buganzier_component_dict': {
+             ".":{"monorail":{"project":"chromium"}
+             },
+             "android_webview":{
+               "monorail":{"component":"Mobile>WebView"},
+               "teamEmail":"android-webview-dev@chromium.org",
+               "os":"ANDROID",
+               "buganizerPublic":{"componentId":"1456456"}
+             },
+             "android_webview/test/components":
+             {"monorail":{"component":"Test>WebView"},
+              "buganizerPublic":{"componentId":"1457060"}
+             },
+            "apps":
+             {"monorail":{"component":"Platform>Apps"},
+              "teamEmail":"apps-dev@chromium.org",
+              "buganizerPublic":{"componentId":"1456886"}
+            },
+            "ash":
+             {"monorail":{"component":"UI>Shell"},
+              "buganizerPublic":{"componentId":"1456399"}
+            }
+        }
     },
     'project_classifier': {
         'project_path_function_hosts': [
