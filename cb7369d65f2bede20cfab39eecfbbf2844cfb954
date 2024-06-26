@@ -172,6 +172,30 @@
       },
       "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ba1d75_5d9b0af5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-26T19:05:42Z",
+      "side": 1,
+      "message": "How is provider clone being used? I don\u0027t think clone should copy client pool.  User should handle the provider close properly.  If we allow client pool copy, we\u0027ll get into all sorts of scenario when user do multiple clone at different time.",
+      "parentUuid": "ce9d790b_302c8cdb",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
