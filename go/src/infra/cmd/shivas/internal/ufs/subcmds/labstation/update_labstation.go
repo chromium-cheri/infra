@@ -12,6 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/errors"
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	"go.chromium.org/luci/auth/client/authcli"
@@ -139,6 +140,10 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 	e := c.envFlags.Env()
 	c.verbosePrint("Using UFS service %s \n", e.UnifiedFleetService)
 	c.verbosePrint("Using swarming service %s \n", e.SwarmingService)
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
 
 	requests, err := c.parseArgs()
 	if err != nil {
@@ -187,6 +192,8 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 			if c.forceDeploy || c.isDeployTaskRequired(req) {
 				deployParams := utils.DeployTaskParams{
 					Client:           bbClient,
+					UFSClient:        ic,
+					AuthOpts:         authOpts,
 					Env:              e,
 					Unit:             req.MachineLSE.GetHostname(),
 					SessionTag:       sessionTag,

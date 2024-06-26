@@ -11,7 +11,10 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/luci/auth"
+
 	"infra/cmd/shivas/site"
+	schedulingapi "infra/libs/fleet/scheduling/api"
 	"infra/libs/skylab/buildbucket"
 )
 
@@ -21,7 +24,7 @@ func TestScheduleRepairBuilder(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	client := &fakeClient{}
-	taskURL, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-labstation1", true, true, true, "labpack", "labpack", "os", "admin-session:bla bla")
+	taskURL, err := scheduleRepairBuilder(ctx, client, nil, auth.Options{}, site.Environment{}, "fake-labstation1", true, true, true, "labpack", "labpack", "os", "admin-session:bla bla")
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
@@ -36,6 +39,6 @@ func TestScheduleRepairBuilder(t *testing.T) {
 type fakeClient struct{}
 
 // ScheduleLabpackTask is a fake method that returns a fixed buildbucket ID of 1.
-func (c *fakeClient) ScheduleLabpackTask(ctx context.Context, _ *buildbucket.ScheduleLabpackTaskParams, _ string) (string, int64, error) {
+func (c *fakeClient) ScheduleLabpackTask(ctx context.Context, _ *buildbucket.ScheduleLabpackTaskParams, _ schedulingapi.TaskSchedulingAPI) (string, int64, error) {
 	return fmt.Sprintf(buildbucket.BuildURLFmt, "chromeos", "labpack", "labpack", 1), 1, nil
 }

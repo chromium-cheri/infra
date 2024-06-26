@@ -13,6 +13,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/errors"
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	"go.chromium.org/luci/auth/client/authcli"
@@ -267,6 +268,10 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 
 	// Created client to update UFS when required.
@@ -296,6 +301,8 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		}
 		deployParams := utils.DeployTaskParams{
 			Client:           bc,
+			UFSClient:        ic,
+			AuthOpts:         authOpts,
 			Env:              e,
 			Unit:             param.DUT.GetName(),
 			SessionTag:       sessionTag,

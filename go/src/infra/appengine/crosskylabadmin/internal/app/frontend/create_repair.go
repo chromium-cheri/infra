@@ -11,19 +11,22 @@ import (
 	"net/http"
 	"strings"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth"
-
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/routing"
+	"infra/appengine/crosskylabadmin/internal/ufs"
 	"infra/appengine/crosskylabadmin/site"
 	"infra/cros/recovery/karte"
 	"infra/cros/recovery/logger/metrics"
+	"infra/libs/fleet/device"
+	"infra/libs/fleet/scheduling/schedulers"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/common/heuristics"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/auth"
 )
 
 // UFSErrorPolicy controls how UFS errors are handled.
@@ -288,8 +291,24 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 		logging.Errorf(ctx, "error creating buildbucket client: %q", err)
 		return "", errors.Annotate(err, "create buildbucket repair task").Err()
 	}
+	uc, err := ufs.NewClient(ctx, hc, config.Get(ctx).GetUFS().GetHost())
+	if err != nil {
+		return "", errors.Annotate(err, "initializing UFS client").Err()
+	}
+	deviceName := heuristics.NormalizeBotNameToDeviceName(params.botID)
+	pools, err := device.GetPools(ctx, uc, deviceName)
+	if err != nil {
+		return "", errors.Annotate(err, "getting pools for device %s", deviceName).Err()
+	}
+	if len(pools) == 0 {
+		return "", fmt.Errorf("found no pool for device %s", deviceName)
+	}
+	sc, err := schedulers.NewSchedukeClientForAutomation(ctx, pools[0])
+	if err != nil {
+		return "", errors.Annotate(err, "initializing Scheduke client").Err()
+	}
 	p := &buildbucket.Params{
-		UnitName:    heuristics.NormalizeBotNameToDeviceName(params.botID),
+		UnitName:    deviceName,
 		TaskName:    params.taskName.String(),
 		BuilderName: buildbucket.TaskNameToBuilderNamePerVersion(params.taskName, params.taskType),
 		// Set the build bucket information to the swarming task
@@ -308,7 +327,7 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 		// TODO(gregorynisbet): Pass config file to labpack task.
 		Configuration: "",
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, params.taskType, p, "crosskylabadmin")
+	url, _, err := buildbucket.ScheduleTask(ctx, bc, sc, params.taskType, p, "crosskylabadmin")
 	if err != nil {
 		// CrOSSkylabAdmin is getting an error periodically where we fail to create a buildbucket task as of 2023-11-16.
 		logging.Errorf(ctx, "error scheduling task %q on builder %q for device %q with expected state %q: %s", p.TaskName, p.BuilderName, p.UnitName, p.ExpectedState, err)
