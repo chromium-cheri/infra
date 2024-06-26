@@ -193,7 +193,23 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 // getSharedCost gets the shared costs except for labstation costs.
 func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
 	sharedCost := 0.0
+
+	// Additional shared costs is a roll-up metric for everything that doesn't have a dedicated metric yet.
+	// This metric is alwys allowed to be absent, hence we don't pass forgiveMissingEntries along.
 	v, err := getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "additional shared costs",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_MISC,
+		Board:         "additional-shared-costs",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, true)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost: additional shared costs").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
 		ErrorHint:     "rack networking",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Board:         "rack-networking",
