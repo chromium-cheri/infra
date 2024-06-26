@@ -16,6 +16,162 @@
       "message": "Added helper methods in providers.",
       "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6586b62_ae04a436",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-26T18:47:20Z",
+      "side": 1,
+      "message": "please move all this logic to `provider.CloseClient(ctx, sc)`to reduce duplicateion and misunderstanding that client is closed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352dd5fc_acb1547f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-26T18:47:20Z",
+      "side": 1,
+      "message": "nits: due to complex logic i think it easy to create rev condition and return `return NewClient(ctx, addr, c.username, c.config)`. if that is pool use then keep the logic.\n\nthat will reduce intendent and easy to read main logic.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01106d7e_e1c63d51",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-26T18:47:20Z",
+      "side": 1,
+      "message": "i think that is just `cl.Close()`",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ee4fed7_2608d082",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif err \u003d cl.Close(); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25463420_439b1b60",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-26T18:47:20Z",
+      "side": 1,
+      "message": "you can just return `cl` and `err` here. please also annotate error",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be46ba5f_4e41bb41",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-26T18:47:20Z",
+      "side": 1,
+      "message": "if clone logic present then we need check if the connection is alive or not nil and update logic to make more safe",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9d790b_302c8cdb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-26T18:47:20Z",
+      "side": 1,
+      "message": "is it intensely to close the pool always? if yes, then close mething need to be checked as when close is closed it will close some shared connections.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "cb7369d65f2bede20cfab39eecfbbf2844cfb954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
