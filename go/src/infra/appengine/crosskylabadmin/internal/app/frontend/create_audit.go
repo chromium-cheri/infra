@@ -18,7 +18,7 @@ import (
 )
 
 // CreateAuditTask kicks off an audit job.
-func CreateAuditTask(ctx context.Context, botID string, taskname string, actions string, randFloat float64) (string, error) {
+func CreateAuditTask(ctx context.Context, botID, pool, taskname, actions string, randFloat float64) (string, error) {
 	// The actions field is a little bit tricky and consists of a comma-delimited list of actions.
 	// We're also using Paris in a slightly different way than legacy.
 	// Each audit action will correspond to one paris job, always.
@@ -28,11 +28,12 @@ func CreateAuditTask(ctx context.Context, botID string, taskname string, actions
 		logging.Errorf(ctx, "error when normalizing task name: %q", err)
 	}
 
-	bbURL, cErr := createBuildbucketTask(ctx, createBuildbucketTaskRequest{
+	req := createBuildbucketTaskRequest{
 		taskName: tn,
 		taskType: buildbucket.CIPDProd,
 		botID:    botID,
-	})
+	}
+	bbURL, cErr := createBuildbucketTask(ctx, req, pool)
 	if cErr != nil {
 		return "", errors.Annotate(cErr, "create audit task").Err()
 	}
