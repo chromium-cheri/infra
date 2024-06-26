@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11d7276_9379411b",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T15:29:20Z",
+      "side": 1,
+      "message": "no longer using this value",
+      "parentUuid": "e4c4d2bb_187bac85",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e22881_ed9979ec",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-26T00:14:01Z",
       "side": 1,
       "message": "Let\u0027s call it something like `readT` or `readTime`. Generally it is a good idea to name variables as what they are not how they are used. Also OCC is lock-free so there are no locks here.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfff12cf_d5a667b5",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T15:29:20Z",
+      "side": 1,
+      "message": "no longer using this value",
+      "parentUuid": "97e22881_ed9979ec",
       "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e689f0e_d7eae3dc",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T15:29:20Z",
+      "side": 1,
+      "message": "no longer using this err group",
+      "parentUuid": "02ddf1cf_9417e3df",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f45535_075dd518",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-06-26T00:14:01Z",
       "side": 1,
       "message": "Do you need this?",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0cc8fa_8d844a4e",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T15:29:20Z",
+      "side": 1,
+      "message": "no longer used",
+      "parentUuid": "e5f45535_075dd518",
       "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "426f4a32_6ffb4815",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T15:29:20Z",
+      "side": 1,
+      "message": "removed pagination",
+      "parentUuid": "ea33053f_51826e32",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d6190e_839141e8",
@@ -116,6 +206,24 @@
       "writtenOn": "2024-06-26T00:14:01Z",
       "side": 1,
       "message": "This is not parallelized but maybe leave a comment near where the batch size is configured that having a large batch can lock up rows for a long time since we have a serial operation.",
+      "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ebebed_e49dcf68",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T15:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d6190e_839141e8",
       "revId": "c9d1d1223aebb91e3f93b1c2fa719c44e9b810c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
