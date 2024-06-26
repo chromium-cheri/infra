@@ -45,6 +45,54 @@
       },
       "revId": "6595bf07f859c6a275727b1589857120c7d9db00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d907dbed_af5f2397",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1549298
+      },
+      "writtenOn": "2024-06-26T22:12:17Z",
+      "side": 1,
+      "message": "As offline discussion, will make it still work",
+      "parentUuid": "cad39256_e6f45939",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 61
+      },
+      "revId": "6595bf07f859c6a275727b1589857120c7d9db00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a20cf6a_ac0872ea",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1549298
+      },
+      "writtenOn": "2024-06-26T22:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46557164_21998950",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "6595bf07f859c6a275727b1589857120c7d9db00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
