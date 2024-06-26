@@ -96,6 +96,12 @@ cds-table-body {
     background: var(--md-sys-color-surface);
 }
 
+/* Individual step page. */
+
+.step-header {
+    display: flex;
+}
+
 /* Global styles. */
 
 #progress-indicator {
