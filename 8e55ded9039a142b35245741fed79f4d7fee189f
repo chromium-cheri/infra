@@ -80,6 +80,30 @@
       ],
       "revId": "8e55ded9039a142b35245741fed79f4d7fee189f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ab68b9_5792ec08",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-26T02:31:54Z",
+      "side": 1,
+      "message": "that seems right to me.. `CreateRepairTask` has two params `pools` and `swarmingPool`--do you know which one corresponds to the `label-pool` Swarming tag?",
+      "parentUuid": "e9d2bc74_9d566477",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 51
+      },
+      "revId": "8e55ded9039a142b35245741fed79f4d7fee189f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
