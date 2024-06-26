@@ -7,6 +7,7 @@ package ssh
 import (
 	"context"
 	"crypto/tls"
+	"fmt"
 	"math/rand"
 	"net"
 	"time"
@@ -39,6 +40,10 @@ type sshClientImpl struct {
 
 // Close closing the native client.
 func (c *sshClientImpl) Close() error {
+	if useClientPool() {
+		fmt.Println("use client pool: connection remain open")
+		return nil
+	}
 	err := c.client.Close()
 	return errors.Annotate(err, "close ssh client").Err()
 }
