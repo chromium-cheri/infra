@@ -1,0 +1,206 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4e7933_739fcf76",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-27T22:10:33Z",
+      "side": 1,
+      "message": "We need update the error message, same as all below copied error messages.",
+      "range": {
+        "startLine": 232,
+        "startChar": 53,
+        "endLine": 232,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02221456_2638db71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: server acquisition\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: server maintenance\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: network infra acquisition\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: network infra maintenance\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: quota faft opex\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: connectivity and misc testbeds\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: control network racks\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: connectivity rack setup\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: connectivity phase deployments\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 336,
+                "startChar": 0,
+                "endLine": 337,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: connectivity annual maintenance\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: quota faft rack setup\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: quota faft phase deployments\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn 0.0, errors.Annotate(err, \"get shared cost: quota faft phase maintenance\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e7c8cd_60d15723",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-27T22:10:33Z",
+      "side": 1,
+      "message": "It seems wrong that we account both quota-faft path and connectivity in, my understanding is a DUT use either one of them but not both. Given we don\u0027t have a way to differentiate that in UFS yet, should we just take default value(quota-faft) in?",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 375,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "754e81f4_c4e7184d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: add a way to differentiate between quota-faft and connectivity\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
