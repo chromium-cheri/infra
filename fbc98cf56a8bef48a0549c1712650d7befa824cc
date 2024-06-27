@@ -40,6 +40,30 @@
       ],
       "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112f7832_751642c1",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T05:51:00Z",
+      "side": 1,
+      "message": "why strings.Join is better?\npath.Join is shorter.",
+      "parentUuid": "43ffdff0_7d31db04",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
