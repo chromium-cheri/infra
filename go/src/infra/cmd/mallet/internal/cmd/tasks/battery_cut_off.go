@@ -10,8 +10,13 @@ import (
 	"fmt"
 	"log"
 
+	"infra/libs/fleet/device"
+	"infra/libs/fleet/scheduling/schedulers"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/grpc/prpc"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -66,6 +71,15 @@ func (c *BatteryCutOffRun) innerRun(a subcommands.Application, args []string, en
 	if err != nil {
 		return errors.Annotate(err, "internal run").Err()
 	}
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    c.envFlags.Env().UFSService,
+		Options: site.UFSPRPCOptions,
+	})
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
 	if len(args) == 0 {
 		return errors.Reason("internal run: unit is not specified").Err()
 	}
@@ -82,9 +96,21 @@ func (c *BatteryCutOffRun) innerRun(a subcommands.Application, args []string, en
 		unit = heuristics.NormalizeBotNameToDeviceName(unit)
 		e := c.envFlags.Env()
 		configuration := b64.StdEncoding.EncodeToString(c.createPlan())
+		pools, err := device.GetPools(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "getting pools for device %s", unit).Err()
+		}
+		if len(pools) == 0 {
+			return fmt.Errorf("found no pool for device %s", unit)
+		}
+		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+		if err != nil {
+			return errors.Annotate(err, "initializing Scheduke client").Err()
+		}
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			bc,
+			sc,
 			v,
 			&buildbucket.Params{
 				UnitName:         unit,

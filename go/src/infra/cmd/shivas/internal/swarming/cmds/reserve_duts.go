@@ -11,17 +11,18 @@ import (
 	"fmt"
 	"os/user"
 
+	"infra/cmd/shivas/utils"
+
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
+
+	"infra/cmd/shivas/site"
+	"infra/cros/recovery/config"
+	"infra/libs/skylab/buildbucket"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/shivas/site"
-	"infra/cmd/shivas/utils"
-	"infra/cros/recovery/config"
-	"infra/libs/skylab/buildbucket"
 )
 
 type reserveDuts struct {
@@ -84,11 +85,23 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	if err != nil {
 		return err
 	}
+	/* TODO(b:347729967): Uncomment this.
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    e.UnifiedFleetService,
+		Options: site.DefaultPRPCOptions,
+	})
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	if c.session == "" {
 		c.session = uuid.New().String()
 	}
 	c.session = fmt.Sprintf("admin-session:%s", c.session)
 	for _, host := range args {
+		// TODO(b:347729967): Plumb uc, authOpts through here.
 		if url, _, err := c.scheduleReserveBuilder(ctx, bc, e, host); err != nil {
 			fmt.Fprintf(a.GetErr(), "%s: fail with %s\n", host, err)
 		} else {
@@ -100,6 +113,7 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 }
 
 // scheduleReserveBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run reserve.
+// TODO(b:347729967): Plumb uc ufsAPI.FleetClient, authOpts auth.Options here.
 func (c *reserveDuts) scheduleReserveBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string) (string, int64, error) {
 	// TODO(b/229896419): refactor to hide labpack.Params struct.
 	v := buildbucket.CIPDProd
@@ -127,7 +141,21 @@ func (c *reserveDuts) scheduleReserveBuilder(ctx context.Context, bc buildbucket
 		Configuration:    c.config,
 		ExtraTags:        tags,
 	}
-	url, taskID, err := buildbucket.ScheduleTask(ctx, bc, v, p, "shivas")
+	/* TODO(b:347729967): Uncomment this.
+	pools, err := device.GetPools(ctx, uc, host)
+	if err != nil {
+		return "", 0, errors.Annotate(err, "getting pools for device %s", host).Err()
+	}
+	if len(pools) == 0 {
+		return "", 0, fmt.Errorf("found no pool for device %s", host)
+	}
+	sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+	if err != nil {
+		return "", 0, errors.Annotate(err, "initializing Scheduke client").Err()
+	}
+	*/
+	// TODO(b:347729967): Plumb sc through here.
+	url, taskID, err := buildbucket.ScheduleTask(ctx, bc, nil, v, p, "shivas")
 	return url, taskID, errors.Annotate(err, "scheduleReserveBuilder").Err()
 }
 

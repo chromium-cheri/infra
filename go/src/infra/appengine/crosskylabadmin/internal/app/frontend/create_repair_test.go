@@ -527,6 +527,7 @@ func TestCreateBuildbucketTask(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	Convey("test create buildbucket task", t, func() {
+		// TODO(b:347729967): Plumb pool through here.
 		_, err := createBuildbucketTask(ctx, createBuildbucketTaskRequest{taskName: "e"})
 		So(err, ShouldErrLike, "unsupported")
 	})

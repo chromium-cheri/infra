@@ -11,14 +11,14 @@ import (
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/auth/client/authcli"
-	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/common/errors"
-
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/common/heuristics"
+
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
 )
 
 type repairDuts struct {
@@ -79,6 +79,17 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	if err != nil {
 		return err
 	}
+	/* TODO(b:347729967): Uncomment this.
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    e.UnifiedFleetService,
+		Options: site.DefaultPRPCOptions,
+	})
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	ns, err := c.envFlags.Namespace(nil, "")
 	if err != nil {
 		return err
@@ -86,6 +97,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, host := range args {
 		host = heuristics.NormalizeBotNameToDeviceName(host)
+		// TODO(b:347729967): Plumb uc, authOpts through here.
 		taskURL, err := scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, c.latestVersion, c.deepRepair, c.bbBuilder, c.bbBucket, ns, sessionTag)
 		if err != nil {
 			fmt.Fprintf(a.GetOut(), "%s: %s\n", host, err.Error())
@@ -98,6 +110,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 }
 
 // ScheduleRepairBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run repair.
+// TODO(b:347729967): Plumb uc ufsAPI.FleetClient, authOpts auth.Options here.
 func scheduleRepairBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string, runRepair, latestVersion, deepRepair bool, builder string, bucket string, namespace string, adminSession string) (string, error) {
 	v := buildbucket.CIPDProd
 	if latestVersion {
@@ -131,6 +144,20 @@ func scheduleRepairBuilder(ctx context.Context, bc buildbucket.Client, e site.En
 			"qs_account:unmanaged_p0",
 		},
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, v, p, "shivas")
+	/* TODO(b:347729967): Uncomment this.
+	pools, err := device.GetPools(ctx, uc, host)
+	if err != nil {
+		return "", errors.Annotate(err, "getting pools for device %s", host).Err()
+	}
+	if len(pools) == 0 {
+		return "", fmt.Errorf("found no pool for device %s", host)
+	}
+	sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+	if err != nil {
+		return "", errors.Annotate(err, "initializing Scheduke client").Err()
+	}
+	*/
+	// TODO(b:347729967): Plumb sc through here.
+	url, _, err := buildbucket.ScheduleTask(ctx, bc, nil, v, p, "shivas")
 	return url, err
 }
