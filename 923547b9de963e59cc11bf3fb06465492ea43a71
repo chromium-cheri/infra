@@ -16,6 +16,24 @@
       "message": "Checking OAuth access tokens requires having a list of allowlisted OAuth client IDs (this is needed to prevent some token retransmission attacks). This list is distributed by chrome-infra-auth. Without `-auth-service-host` set, authentication fails with \"Not configured\" error presented as Internal Server Error to callers. This is WAI.",
       "revId": "923547b9de963e59cc11bf3fb06465492ea43a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50fcd4b_820ee214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-06-27T17:40:37Z",
+      "side": 1,
+      "message": "Thanks, sg.",
+      "parentUuid": "506eca83_cfb61c5a",
+      "revId": "923547b9de963e59cc11bf3fb06465492ea43a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
