@@ -380,6 +380,24 @@
       "message": "can we add test for calling scheduke?",
       "revId": "fec306216eaa87506234a16bedd5a650558b9321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38645fe_b5e826cd",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:35:48Z",
+      "side": 1,
+      "message": "the wrapping function that calls Scheduke is stubbed in testing.",
+      "parentUuid": "6fea272c_f9c3829e",
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
