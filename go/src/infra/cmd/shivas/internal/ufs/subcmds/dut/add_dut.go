@@ -267,6 +267,12 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
+	/* TODO(b:347729967): Uncomment this.
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 
 	// Created client to update UFS when required.
@@ -294,6 +300,7 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 				continue
 			}
 		}
+		// TODO(b:347729967): Plumb ic, authOpts through here.
 		deployParams := utils.DeployTaskParams{
 			Client:           bc,
 			Env:              e,
