@@ -1,16 +1,6 @@
-// Copyright 2019 The LUCI Authors.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 // Package queue implements handlers for taskqueue jobs in this app.
 //
@@ -22,6 +12,7 @@ import (
 	"net/http"
 
 	"go.chromium.org/luci/appengine/gaemiddleware"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 
@@ -64,13 +55,17 @@ func runRepairQueueHandler(c *router.Context) (err error) {
 	cfg := config.Get(c.Request.Context())
 	hc, err := ufs.NewHTTPClient(c.Request.Context())
 	if err != nil {
-		logging.Infof(c.Request.Context(), "run repair queue handler: %s", err)
+		err = errors.Annotate(err, "run repair queue handler: creating HTTP client").Err()
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
 	}
 	ufsClient, err := ufs.NewClient(c.Request.Context(), hc, cfg.GetUFS().GetHost())
 	if err == nil {
 		logging.Infof(c.Request.Context(), "run repair queue handler: UFS client created successfully")
 	} else {
-		logging.Infof(c.Request.Context(), "run repair queue handler: %s", err)
+		err = errors.Annotate(err, "run repair queue handler: creating UFS client").Err()
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
 	}
 	botID := c.Request.FormValue("botID")
 	expectedState := c.Request.FormValue("expectedState")
@@ -78,11 +73,20 @@ func runRepairQueueHandler(c *router.Context) (err error) {
 	// RandFloat is guaranteed to be in the half-open interval [0,1).
 	randFloat := rand.Float64()
 	pools, err := ufs.GetPools(c.Request.Context(), ufsClient, botID)
-	// Failure to look up the pools associated with a device is non-fatal.
-	// We will take a safe action inside CreateRepairTask. Log and move on.
+	if err != nil {
+		err = errors.Annotate(err, "run repair queue handler: getting pool for bot %s", botID).Err()
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
+	}
+	/* TODO(b:347729967): Uncomment this.
+	if len(pools) == 0 {
+		logging.Infof(c.Request.Context(), "found no pools for bot %s: %s", botID, err.Error())
+		return err
+	}
 	if err != nil {
 		logging.Infof(c.Request.Context(), "run repair queue handler: %s", err)
 	}
+	*/
 	taskURL, err := frontend.CreateRepairTask(c.Request.Context(), botID, expectedState, pools, randFloat, swarmingPool)
 	if err != nil {
 		logging.Infof(c.Request.Context(), "fail to run repair job in queue for %s in swarming pool %q: %s", swarmingPool, err.Error())
@@ -99,9 +103,39 @@ func runAuditQueueHandler(c *router.Context) (err error) {
 	}()
 
 	botID := c.Request.FormValue("botID")
+	/* TODO(b:347729967): Uncomment this.
+	cfg := config.Get(c.Request.Context())
+	hc, err := ufs.NewHTTPClient(c.Request.Context())
+	if err != nil {
+		err = errors.Annotate(err, "run audit queue handler: creating HTTP client").Err()
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
+	}
+	ufsClient, err := ufs.NewClient(c.Request.Context(), hc, cfg.GetUFS().GetHost())
+	if err == nil {
+		logging.Infof(c.Request.Context(), "run audit queue handler: UFS client created successfully")
+	} else {
+		err = errors.Annotate(err, "run audit queue handler: creating UFS client").Err()
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
+
+	}
+	pools, err := ufs.GetPools(c.Request.Context(), ufsClient, botID)
+	if err != nil {
+		err = errors.Annotate(err, "run audit queue handler: getting pool for bot %s", botID).Err()
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
+	}
+	if len(pools) == 0 {
+		err = fmt.Errorf("run audit queue handler: found no pools for bot %s", botID)
+		logging.Infof(c.Request.Context(), err.Error())
+		return err
+	}
+	*/
 	actions := c.Request.FormValue("actions")
 	taskname := c.Request.FormValue("taskname")
 	randFloat := rand.Float64()
+	// TODO(b:347729967): Plumb pools[0] through here.
 	taskURL, err := frontend.CreateAuditTask(c.Request.Context(), botID, taskname, actions, randFloat)
 	if err != nil {
 		return err

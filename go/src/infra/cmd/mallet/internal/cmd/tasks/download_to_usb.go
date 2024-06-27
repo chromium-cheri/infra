@@ -65,6 +65,17 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 	if err != nil {
 		return errors.Annotate(err, "custom provision run").Err()
 	}
+	/* TODO(b:347729967): Uncomment this.
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    c.envFlags.Env().UFSService,
+		Options: site.UFSPRPCOptions,
+	})
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	if len(args) == 0 {
 		return errors.Reason("create recovery task: unit is not specified").Err()
 	}
@@ -73,9 +84,24 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 		unit = heuristics.NormalizeBotNameToDeviceName(unit)
 		e := c.envFlags.Env()
 		configuration := b64.StdEncoding.EncodeToString(c.createPlan())
+		/* TODO(b:347729967): Uncomment this.
+		pools, err := device.GetPools(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "getting pools for device %s", unit).Err()
+		}
+		if len(pools) == 0 {
+			return fmt.Errorf("found no pool for device %s", unit)
+		}
+		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+		if err != nil {
+			return errors.Annotate(err, "initializing Scheduke client").Err()
+		}
+		*/
+		// TODO(b:347729967): plumb sc through here.
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			bc,
+			nil,
 			v,
 			&buildbucket.Params{
 				UnitName:         unit,

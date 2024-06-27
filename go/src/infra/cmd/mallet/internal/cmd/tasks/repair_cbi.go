@@ -62,6 +62,17 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 	if err != nil {
 		return errors.Annotate(err, "repair CBI").Err()
 	}
+	/* TODO(b:347729967): Uncomment this.
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    c.envFlags.Env().UFSService,
+		Options: site.UFSPRPCOptions,
+	})
+	authOpts, err := command.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	plan, err := json.Marshal(config.RecoverCBIFromInventoryConfig())
 	if err != nil {
 		return errors.Reason("repair CBI: failed to create JSON config: %v", err).Err()
@@ -70,9 +81,24 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 	for _, hostName := range args {
 		hostName = heuristics.NormalizeBotNameToDeviceName(hostName)
 		commandEnv := command.envFlags.Env()
+		/* TODO(b:347729967): Uncomment this.
+		pools, err := device.GetPools(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "getting pools for device %s", unit).Err()
+		}
+		if len(pools) == 0 {
+			return fmt.Errorf("found no pool for device %s", unit)
+		}
+		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+		if err != nil {
+			return errors.Annotate(err, "initializing Scheduke client").Err()
+		}
+		*/
+		// TODO(b:347729967): plumb sc through here.
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			buildBucketClient,
+			nil,
 			buildbucket.CIPDLatest,
 			&buildbucket.Params{
 				UnitName:         hostName,

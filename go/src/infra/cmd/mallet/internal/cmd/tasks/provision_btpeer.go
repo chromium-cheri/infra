@@ -81,13 +81,39 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 	if err != nil {
 		return errors.Annotate(err, "provision btpeer").Err()
 	}
+	/* TODO(b:347729967): Uncomment this.
+	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    c.envFlags.Env().UFSService,
+		Options: site.UFSPRPCOptions,
+	})
+	authOpts, err := command.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 
 	for _, hostName := range args {
 		hostName = heuristics.NormalizeBotNameToDeviceName(hostName)
 		commandEnv := command.envFlags.Env()
+		/* TODO(b:347729967): Uncomment this.
+		pools, err := device.GetPools(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "getting pools for device %s", unit).Err()
+		}
+		if len(pools) == 0 {
+			return fmt.Errorf("found no pool for device %s", unit)
+		}
+		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
+		if err != nil {
+			return errors.Annotate(err, "initializing Scheduke client").Err()
+		}
+		*/
+		// TODO(b:347729967): plumb sc through here.
 		url, _, err := buildbucket.ScheduleTask(
 			ctx,
 			buildBucketClient,
+			nil,
 			buildbucket.CIPDLatest,
 			&buildbucket.Params{
 				UnitName:         hostName,
