@@ -2,9 +2,9 @@ create {
   platform_re: "mac-.*"
   source {
     git {
-      repo: "https://github.com/apple/swift-format.git"
-      tag_pattern: "0.%s00.0"
-      tag_filter_re: "0.50500.0"
+      repo: "https://github.com/swiftlang/swift-format"
+      tag_pattern: "%s"
+      tag_filter_re: "510.1.0"
     }
     cpe_base_address: "cpe:/a:swiftformat_project:swiftformat"
     patch_version: "chromium.2"
