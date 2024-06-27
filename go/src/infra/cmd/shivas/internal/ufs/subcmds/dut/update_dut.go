@@ -317,6 +317,12 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 	if bc, err = buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions); err != nil {
 		return err
 	}
+	/* TODO(b:347729967): Uncomment this.
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, req := range requests {
 		// Check if the deployment is needed.
@@ -326,6 +332,7 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 			continue
 		}
 		// Swarm a deploy task if required or enforced.
+		// TODO(b:347729967): Plumb ic, authOpts through here.
 		if needRunDeploy || c.forceDeploy {
 			deployParams := utils.DeployTaskParams{
 				Client:           bc,

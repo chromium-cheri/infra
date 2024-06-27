@@ -176,6 +176,12 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 	if cErr != nil {
 		return cErr
 	}
+	/* TODO(b:347729967): Uncomment this.
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 
 	for _, params := range deployParams {
@@ -186,6 +192,7 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 		err := c.addLabstationToUFS(ctx, ic, params)
 		resTable.RecordResult(ufsOp, params.Labstation.GetHostname(), err)
 		if err == nil {
+			// TODO(b:347729967): Plumb ic, authOpts through here.
 			scheduleDeployParams := utils.DeployTaskParams{
 				Client:           bbClient,
 				Env:              e,
