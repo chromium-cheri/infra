@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1064368e_b7cdcb6b",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T06:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99d0c6c_03a1e4c7",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cfc09f1_f41e092e",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "42eabac5_82ed9785",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a034593_b1545863",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T06:42:55Z",
+      "side": 1,
+      "message": "ok, but note that it\u0027s not good idea always to wrap error, according to go readability approver\u0027s discussion.\n\ngo/how-to-err-in-go\nOveruse of Error Wrapping (%w)",
+      "parentUuid": "2cfc09f1_f41e092e",
       "range": {
         "startLine": 117,
         "startChar": 0,
