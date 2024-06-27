@@ -1,0 +1,365 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f710cff9_5f7b7c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "can we split the cl to followwing parts\n1) changes in DM and scheduke\n2) enable usage for mallet and shivas\n3) enable usage for csa with setting to enable it or disable by settings to be able to disable if we have any issue with any service.",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52626671_edbc8d16",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "can we apply change to csa in separate cl?",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892afef4_e2b678db",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "that seem need return err as without it we cannot connect to ufs and get pool as result we will not schedule anything.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "540ff336_c1328f35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50ee584_f1b2d3d7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "also here we want to retunr err",
+      "fixSuggestions": [
+        {
+          "fixId": "f63ec654_243d7665",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6af957_aa1c5cbf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "please annotate error.",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12876a86_d64db54e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "that is nil. so probably we need generate new error here.",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e46f5c_b498d5a7",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "missed cases for attached devices.",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5ca709_72a91399",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "what is the reason to migrate it outside and what is new usage for that?",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236107a5_a0e0014b",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "i think  we need check key field from bb request to be sure that is valid request.\n\ni think it can be separate cl for apply changes for scheduling as changes need to go to the service before we will start call it.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d03bf40_0d5add87",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "i think we need check for the size like `len(r.GetTaskIds()) \u003d\u003d 0`. to tell if it is empty.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50575f6f_121af30d",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "i think that part is reduntant. probably better to use builder name from request.",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 78
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6153f3bc_78650e97",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "please use build name instead.",
+      "range": {
+        "startLine": 82,
+        "startChar": 92,
+        "endLine": 82,
+        "endChar": 102
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0fd6aae_cd6d0509",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "nits: maybe skip incorrect ids and try next values if they working?",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 74
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dac62c4_c450d9ef",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "that is reduntant as you can just keep this line\n```\nreturn errors.Annotate(err, \"sending task cancellation request to Scheduke\").Err()\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a0a8e6_d81cc72f",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T01:17:18Z",
+      "side": 1,
+      "message": "i think we need add option to tell false if cs is nil. then use lagacy flow for now.",
+      "range": {
+        "startLine": 131,
+        "startChar": 21,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
