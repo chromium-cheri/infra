@@ -191,44 +191,188 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 }
 
 // getSharedCost gets the shared costs except for labstation costs.
+//
+// - server-acquisition
+// - server-maintenance
+// - network-infra-acquisition
+// - network-infra-maintenance
+// - quota-faft-opex
+// - connectivity-and-misc-testbeds
+// - control-network-racks
+// - connectivity-rack-setup
+// - connectivity-phase-deployments
+// - connectivity-annual-maintenance
+// - quota-faft-rack-setup
+// - quota-faft-phase-deployments
+// - quota-faft-annual-maintenance
 func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
 	sharedCost := 0.0
 	v, err := getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
-		ErrorHint:     "rack networking",
+		ErrorHint:     "server acquisition",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
-		Board:         "rack-networking",
+		Board:         "server-acquisition",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return 0.0, errors.Annotate(err, "get shared cost: rack networking").Err()
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	sharedCost += v
 
 	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
-		ErrorHint:     "drone server costs",
+		ErrorHint:     "server maintenance",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
-		Board:         "drone-server",
+		Board:         "server-maintenance",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return 0.0, errors.Annotate(err, "get shared cost: drone server costs").Err()
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	sharedCost += v
 
 	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
-		ErrorHint:     "rack setup costs",
+		ErrorHint:     "network infra acquisition",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "network-infra-acquisition",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "network infra maintenance",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "network-infra-maintenance",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "quota faft opex",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SPACE,
-		Board:         "rack-setup",
+		Board:         "quota-faft-opex",
 		Model:         "",
 		Sku:           "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return 0.0, errors.Annotate(err, "get shared cost: rack setup").Err()
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "connectivity and misc testbeds",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "connectivity-and-misc-testbeds",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "control network racks",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "control-network-racks",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "connectivity rack setup",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "connectivity-rack-setup",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "connectivity phase deployments",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "connectivity-phase-deployments",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "connectivity annual maintenance",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "connectivity-annual-maintenance",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "quota faft rack setup",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SPACE,
+		Board:         "quota-faft-rack-setup",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "quota faft phase deployments",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "quota-faft-phase-deployments",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
+	}
+	sharedCost += v
+
+	v, err = getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "quota faft phase maintenance",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
+		Board:         "quota-faft-phase-maintenance",
+		Model:         "",
+		Sku:           "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "get shared cost").Err()
 	}
 	sharedCost += v
 
