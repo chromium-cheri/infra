@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60473d10_94c52a46",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-27T04:09:41Z",
+      "side": 1,
+      "message": "Why not `files \u003d c.metricsJSON`?",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 707,
+        "endChar": 9
+      },
+      "revId": "b7aed2fcc63ec5465711b4d061ea66220b09adda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
