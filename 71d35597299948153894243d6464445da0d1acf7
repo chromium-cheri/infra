@@ -195,6 +195,29 @@
       "parentUuid": "692b0026_d47aa226",
       "revId": "71d35597299948153894243d6464445da0d1acf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14d8109_77dea192",
+        "filename": "3pp/swift-format/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1134915
+      },
+      "writtenOn": "2024-06-27T16:30:17Z",
+      "side": 1,
+      "message": "Please note: the project moved to https://github.com/swiftlang/swift-format, and the tags now have the following pattern: 510.1.0.\n\nI uploaded https://chromium-review.googlesource.com/c/infra/infra/+/5659622 but I have no idea what I am doing 😊\n\nI\u0027d be fine with just bumping to 507 until we sort the new format out.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
