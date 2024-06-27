@@ -1,6 +1,54 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99d0c6c_03a1e4c7",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-27T06:28:24Z",
+      "side": 1,
+      "message": "\u003e comparing with !\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nPlease fix.",
+      "parentUuid": "b0ace041_e769fe0b",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfc09f1_f41e092e",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-06-27T06:28:24Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "42eabac5_82ed9785",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43ffdff0_7d31db04",
