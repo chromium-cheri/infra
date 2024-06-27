@@ -18,6 +18,10 @@ import (
 	"strings"
 	"time"
 
+	"infra/cros/cmd/common_lib/common"
+
+	"golang.org/x/sync/errgroup"
+
 	"google.golang.org/protobuf/encoding/protojson"
 
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
@@ -78,7 +82,27 @@ func main() {
 			}.Format(input)
 			log.Printf("%s\n", string(b))
 
-			err := mainRunInternal(ctx, input, state, writeOutputProps)
+			// Set up logger.
+			logRoot, err := getTaskDir()
+			if err != nil {
+				return errors.Annotate(err, "main run").Err()
+			}
+			// TODO: Change level to Info when all logging files will be upload to GC.
+			ctx, lg, err := createLogger(ctx, logRoot, logging.Debug)
+			if err != nil {
+				return errors.Annotate(err, "main run").Err()
+			}
+			defer func() { lg.Close() }()
+
+			eg, ctx := errgroup.WithContext(ctx)
+			eg.Go(func() error {
+				return mainRunInternal(ctx, logRoot, lg, input, state, writeOutputProps)
+			})
+			eg.Go(func() error {
+				// TODO: plumb in pool and DM lease ID.
+				return watchDMLease(ctx, lg, "foo pool", "bar lease ID")
+			})
+			err = eg.Wait()
 			return errors.Annotate(err, "main").Err()
 		},
 	)
@@ -86,20 +110,9 @@ func main() {
 }
 
 // mainRun runs function for BB and provide result.
-func mainRunInternal(ctx context.Context, input *lab.LabpackInput, state *build.State, writeOutputProps ResponseUpdater) error {
+func mainRunInternal(ctx context.Context, logRoot string, lg logger.Logger, input *lab.LabpackInput, state *build.State, writeOutputProps ResponseUpdater) error {
 	// Result errors which specify the result of main run.
 	var resultErrors []error
-
-	logRoot, err := getTaskDir()
-	if err != nil {
-		return errors.Annotate(err, "main run internal").Err()
-	}
-	// TODO: Change level to Info when all logging files will be upload to GC.
-	ctx, lg, err := createLogger(ctx, logRoot, logging.Debug)
-	if err != nil {
-		return errors.Annotate(err, "main run internal").Err()
-	}
-	defer func() { lg.Close() }()
 
 	// Run recovery lib and get response.
 	// Set result as fail by default in case it fail to finish by some reason.
@@ -112,7 +125,7 @@ func mainRunInternal(ctx context.Context, input *lab.LabpackInput, state *build.
 		writeOutputProps(res)
 	}()
 	lg.Infof("Prepare print input params...")
-	if err = printInputs(ctx, input); err != nil {
+	if err := printInputs(ctx, input); err != nil {
 		lg.Debugf("main run internal: failed to marshal proto. Error: %s", err)
 		return err
 	}
@@ -178,6 +191,64 @@ func mainRunInternal(ctx context.Context, input *lab.LabpackInput, state *build.
 		return nil
 	}
 	return errors.Annotate(errors.MultiError(resultErrors), "run recovery").Err()
+}
+
+func watchDMLease(ctx context.Context, lg logger.Logger, leaseID, pool string) error {
+	// Only watch the DM lease if one has been created for this build.
+	if leaseID == "" {
+		return nil
+	}
+
+	dmc, err := common.NewDeviceManagerClient(ctx, pool)
+	if err != nil {
+		err = errors.Annotate(err, "watching DM lease: connecting to Device Manager").Err()
+		lg.Infof(err.Error())
+		return err
+	}
+
+	// Only cancel the lease with a fresh context in case the existing context has
+	// been cancelled.
+	defer cancelDMLease(context.Background(), lg, leaseID, pool)
+
+	lastLeaseExtensionTime := time.Now()
+	loopSleepInterval := 5 * time.Second
+	for {
+		if ctx.Err() != nil {
+			break
+		}
+
+		if time.Since(lastLeaseExtensionTime) >= common.DMLeaseExtensionInterval {
+			_, err = dmc.Extend(ctx, leaseID, common.DMLeaseExtensionAmount)
+			if err != nil {
+				err = errors.Annotate(err, "watching DM lease: sending lease extension request to DM").Err()
+				lg.Infof(err.Error())
+				return err
+			}
+			lastLeaseExtensionTime = time.Now()
+		}
+
+		time.Sleep(loopSleepInterval)
+	}
+
+	// Only cancel the lease with a fresh context in case the existing context has
+	// been cancelled.
+	return cancelDMLease(context.Background(), lg, leaseID, pool)
+}
+
+func cancelDMLease(ctx context.Context, lg logger.Logger, leaseID, pool string) error {
+	dmc, err := common.NewDeviceManagerClient(ctx, pool)
+	if err != nil {
+		err = errors.Annotate(err, "cancelling DM lease: connecting to Device Manager").Err()
+		lg.Infof(err.Error())
+		return err
+	}
+	err = dmc.Release(ctx, leaseID)
+	if err != nil {
+		err = errors.Annotate(err, "cancelling DM lease: sending lease cancellation request to DM").Err()
+		lg.Infof(err.Error())
+		return err
+	}
+	return nil
 }
 
 // Upload logs to google cloud.

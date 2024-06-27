@@ -31,12 +31,6 @@ import (
 	"infra/cros/cmd/ctpv2/data"
 )
 
-const (
-	leaseExtensionAmount   = 7 * time.Minute
-	leaseExtensionInterval = 5 * time.Minute
-	TestStepNameTemplate   = "request %s-%s.hw.%s-shard-%v"
-)
-
 // getBuildFieldMask is the list of buildbucket fields that are needed.
 var getBuildFieldMask = []string{
 	"id",
@@ -317,8 +311,8 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				return nil
 			}
 
-			if leaseID != "" && time.Since(lastLeaseExtensionTime) >= leaseExtensionInterval {
-				_, err = dmc.Extend(ctx, leaseID, leaseExtensionAmount)
+			if leaseID != "" && time.Since(lastLeaseExtensionTime) >= common.DMLeaseExtensionInterval {
+				_, err = dmc.Extend(ctx, leaseID, common.DMLeaseExtensionAmount)
 				if err != nil {
 					err = fmt.Errorf("error while extending lease %s with Device Manager: %w", leaseID, err)
 					return setTopLevelError(ctx, step, result, resultsChan, err)

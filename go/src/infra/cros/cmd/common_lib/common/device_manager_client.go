@@ -22,6 +22,10 @@ const (
 	DMDevURL     = "device-lease-service-dev-thnumbwdvq-uc.a.run.app"
 	DMProdURL    = "device-lease-service-prod-bbx5lsj5jq-uc.a.run.app"
 	DMLeasesPort = 443
+	// DMLeaseExtensionAmount is the default amount we extend DM leases by.
+	DMLeaseExtensionAmount = 7 * time.Minute
+	// DMLeaseExtensionInterval is the default interval between DM lease extensions.
+	DMLeaseExtensionInterval = 5 * time.Minute
 )
 
 type DeviceManagerClient struct {
