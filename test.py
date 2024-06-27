@@ -121,7 +121,7 @@ else:
   else:
     python_bin = os.path.join('ENV', 'bin', 'python')
     expect_tests_path = os.path.join('ENV', 'bin', 'expect_tests')
-
+  print(python_bin)
 
 # Set up default list of packages/directories if none have been provided.
 if not modules:
