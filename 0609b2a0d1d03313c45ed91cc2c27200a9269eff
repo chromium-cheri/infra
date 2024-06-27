@@ -52,6 +52,24 @@
       "parentUuid": "867dd96b_4334daec",
       "revId": "0609b2a0d1d03313c45ed91cc2c27200a9269eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1ebe21_1d0db441",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-06-27T20:10:49Z",
+      "side": 1,
+      "message": "@otabek@chromium.org Do we have a case to use Attached Device in ChromeOS lab right now?",
+      "parentUuid": "75533961_dd81b042",
+      "revId": "0609b2a0d1d03313c45ed91cc2c27200a9269eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
