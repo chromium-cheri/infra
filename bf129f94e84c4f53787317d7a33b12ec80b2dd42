@@ -162,6 +162,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55671575_9b02b2e4",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-27T22:17:17Z",
+      "side": 1,
+      "message": "Done. The error hint actually tells us what we were looking for already, so I deleted everything after the colon here.",
+      "parentUuid": "9d4e7933_739fcf76",
+      "range": {
+        "startLine": 232,
+        "startChar": 53,
+        "endLine": 232,
+        "endChar": 71
+      },
+      "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e7c8cd_60d15723",
@@ -199,6 +223,30 @@
           ]
         }
       ],
+      "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03938ef4_2213b1f6",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-27T22:17:17Z",
+      "side": 1,
+      "message": "These are site-level estimates. They will both be pro-rated by the ratio of devices currently in the lab that are quota vs faft.\n\nOnce we know whether the devices are primarily intended to be quota or faft devices we can make the estimates non-site-level.",
+      "parentUuid": "72e7c8cd_60d15723",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 375,
+        "endChar": 79
+      },
       "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
