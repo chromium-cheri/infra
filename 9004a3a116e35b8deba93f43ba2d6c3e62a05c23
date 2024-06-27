@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cce3006_212ad845",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-27T00:45:26Z",
+      "side": 1,
+      "message": "add .siso_filegroups, .siso_config, siso_output, siso_explain, siso_trace.json etc?",
+      "range": {
+        "startLine": 709,
+        "startChar": 25,
+        "endLine": 709,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a21eee9c_839cdc18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 709,
+                "startChar": 0,
+                "endLine": 710,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO(b/329564182): add other files? .siso_filegroups, .siso_config, siso_output. siso_trace.json etc?\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9004a3a116e35b8deba93f43ba2d6c3e62a05c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4add239_ed807a18",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-27T00:45:26Z",
+      "side": 1,
+      "message": "Btw, how long does it take uploading a large siso_metrics.json (clean build?) from a workstation?",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 54
+      },
+      "revId": "9004a3a116e35b8deba93f43ba2d6c3e62a05c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
