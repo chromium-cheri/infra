@@ -22,6 +22,30 @@
       },
       "revId": "6c26c4b63d01b8d45989a4978f0e11c75c3b0e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a0eef4_ca20b88c",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1549298
+      },
+      "writtenOn": "2024-06-27T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a3f477_123e56a0",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "6c26c4b63d01b8d45989a4978f0e11c75c3b0e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
