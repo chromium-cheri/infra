@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75fa844_1b47373c",
+        "filename": "go/src/infra/build/siso/webui/_step.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "8d8e7107_61633c01",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc640b8f_3721a7a2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "doc comment on exported value?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa23422_2891db9f",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "fc640b8f_3721a7a2",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cafd51_ee50fa6a",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "f68b4dcf_045ed004",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b29107c_8ce0defd",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "fmt.Fprintf(os.Stderr, \"\n?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3467bd7b_4a9ba8de",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "9b29107c_8ce0defd",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8ffea7_65ccebd9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "2a5d9b73_9b404e66",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7341994_d62b56a6",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "fmt.Fprintf(os.Stderr,",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b847a7b_5edb618e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "e7341994_d62b56a6",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f54501_38e6b72b",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "907e8593_0a35f70c",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49823082_9c50ddd8",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "http.Error ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04926bcf_54cba1d6",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "49823082_9c50ddd8",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74711046_e2aad6e6",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "fb774826_daad5ec8",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de9aefe2_85e806f9",
@@ -167,6 +329,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "better to create map by step_id when loaded?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd6e60b_183e1578",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "de9aefe2_85e806f9",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8bb52d4_9a082d44",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "623c6f2b_e2fda876",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7cf8056_74d27751",
@@ -201,6 +399,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "if it already wrote to w, it couldn\u0027t set http status code?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e5749f_90ad3f34",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "e7cf8056_74d27751",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b9eca6_241e2a99",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "61556e47_0dd25896",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170d67de_0bed0be5",
@@ -235,6 +469,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "http.Error",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a0a65c_8a59fc80",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "170d67de_0bed0be5",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +508,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8045b4d_6685f666",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "780cf2f9_c4d1c07f",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56cb540_73c77d6b",
@@ -269,6 +539,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "don\u0027t parse every time to serve the page?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f867a3b3_95d50cf9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "f56cb540_73c77d6b",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -290,6 +578,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a695d1d0_dee22e9c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "62b1cdb7_b817f3ff",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e946e06_66132d0c",
@@ -307,6 +613,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca4b294_1f72400d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "3e946e06_66132d0c",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a0757f_fcfef494",
@@ -320,6 +644,24 @@
       "writtenOn": "2024-06-27T08:20:07Z",
       "side": 1,
       "message": "http.Error ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7373113_7bd23ba1",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-27T08:26:59Z",
+      "side": 1,
+      "message": "added to todos in https://issues.chromium.org/issues/349287453#comment10",
+      "parentUuid": "44a0757f_fcfef494",
       "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
