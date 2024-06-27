@@ -34,6 +34,24 @@
       "parentUuid": "fd148739_9e7ff78c",
       "revId": "0609b2a0d1d03313c45ed91cc2c27200a9269eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75533961_dd81b042",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T17:50:30Z",
+      "side": 1,
+      "message": "here is paris code which tested https://crrev.com/3827b7d23334361675d082c87b226aa09f74f855/go/src/infra/cros/recovery/internal/localtlw/client_data.go#149\n\nCSA never tested as it was just early thought to use pools but we never applied it really.",
+      "parentUuid": "867dd96b_4334daec",
+      "revId": "0609b2a0d1d03313c45ed91cc2c27200a9269eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
