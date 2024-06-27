@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279d4dbc_ab4f2d94",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-27T02:54:25Z",
+      "side": 1,
+      "message": "maybe: \"uploading to resultstore\"? or if the string should be different from the other spinner, \"finishing upload to resultstore\" sounds good to me, too.",
+      "range": {
+        "startLine": 520,
+        "startChar": 15,
+        "endLine": 520,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aad6fb7e_ae88aad3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 520,
+                "startChar": 0,
+                "endLine": 521,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tspin.Start(\"finishing upload to resultstore\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ceddc8ccdcb5b781bddb0ad7a1ebe3a4fb6e7bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3db3d7_c380601b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-06-27T02:54:25Z",
+      "side": 1,
+      "message": "maybe \"uploading to resultstore\" here, too?",
+      "range": {
+        "startLine": 713,
+        "startChar": 15,
+        "endLine": 713,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30e12f75_fe9db8d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 713,
+                "startChar": 0,
+                "endLine": 714,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tspin.Start(\"uploading to resultstore\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ceddc8ccdcb5b781bddb0ad7a1ebe3a4fb6e7bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
