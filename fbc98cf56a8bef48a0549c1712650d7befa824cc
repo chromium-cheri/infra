@@ -160,6 +160,30 @@
       },
       "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f1919b_8f05a217",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-27T06:51:33Z",
+      "side": 1,
+      "message": "At least for me, strings.Join is clearer about what it does.\nMy understanding is that `path.Join` has a capability to resolve `../`, which isn\u0027t necessary here.\n(I had an impression that path.Join might use a backslash for Windows. But it doesn\u0027t the case.)",
+      "parentUuid": "112f7832_751642c1",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
