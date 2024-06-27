@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2d89f5_00e5562e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-27T03:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31789f5a_9aabe2d7",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "d2971053df317477cefca1c95e245dfccb7fc217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1052ab2f_da89795a",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-26T23:09:07Z",
       "side": 1,
       "message": "please update logic based on `if c.clientPool !\u003d nil`",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 21
+      },
+      "revId": "d2971053df317477cefca1c95e245dfccb7fc217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d399661_4610d693",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_provider.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-27T03:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1052ab2f_da89795a",
       "range": {
         "startLine": 126,
         "startChar": 4,
