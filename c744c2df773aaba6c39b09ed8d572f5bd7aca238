@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8e7107_61633c01",
+        "filename": "go/src/infra/build/siso/webui/_step.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "better to record project/instance in siso_metrics.json or some other file when build, and use the value?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc640b8f_3721a7a2",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "doc comment on exported value?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68b4dcf_045ed004",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b29107c_8ce0defd",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "fmt.Fprintf(os.Stderr, \"\n?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5d9b73_9b404e66",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "use json.Decoder as subcmd/metricscmd/load.go ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7341994_d62b56a6",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "fmt.Fprintf(os.Stderr,",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907e8593_0a35f70c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "don\u0027t parse every time to serve the page?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49823082_9c50ddd8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "http.Error ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb774826_daad5ec8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "don\u0027t use _\n\nprefer i",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9aefe2_85e806f9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "better to create map by step_id when loaded?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623c6f2b_e2fda876",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "http error if error?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cf8056_74d27751",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "if it already wrote to w, it couldn\u0027t set http status code?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61556e47_0dd25896",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "don\u0027t parse every time to serve the page?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170d67de_0bed0be5",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "http.Error",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780cf2f9_c4d1c07f",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "http.Error ?\n\nbut it couldn\u0027t set status code if ExecuteTemplate already wrote to w.\nso write into bytes.Buffer. http.Error if error, write bytes.Buffer to w if ok",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56cb540_73c77d6b",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "don\u0027t parse every time to serve the page?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b1cdb7_b817f3ff",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "http.Error ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e946e06_66132d0c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "slices.Clone ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a0757f_fcfef494",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T08:20:07Z",
+      "side": 1,
+      "message": "http.Error ?",
+      "revId": "c744c2df773aaba6c39b09ed8d572f5bd7aca238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
