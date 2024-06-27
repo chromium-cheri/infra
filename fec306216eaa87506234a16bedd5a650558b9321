@@ -1,0 +1,217 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a452139b_a6b59adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2e1cd3_6821c1ef",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "nits: that is redundant",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd0456d6_47e38e6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\tif len(r.GetTaskIds()) \u003d\u003d 0 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba234e40_0ed21e41",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "please add description to specify that is the pool where DUT is registered in swarming as `label-pool`, but that is not a swarming pool.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd8fcaf_f36577ad",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "that should tell where it is annotated first `schedule task: validating request`",
+      "range": {
+        "startLine": 62,
+        "startChar": 36,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9560c954_7f31b97e",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "`schedule task: ...`\n\nhere is other places.",
+      "range": {
+        "startLine": 74,
+        "startChar": 36,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d5434d_6ca923d7",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "to keep consistence better to use `errors.Reason(\"...\").Err()`",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c851900_48dcad4f",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "please specify the place where it annotated `cancel tasks: validating request`, and other one too",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b8f8f8_bb7f11cf",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "`should use DM: calling scheduke` the rest will come from the scheduke call error.",
+      "range": {
+        "startLine": 106,
+        "startChar": 37,
+        "endLine": 106,
+        "endChar": 78
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fea272c_f9c3829e",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-27T20:14:08Z",
+      "side": 1,
+      "message": "can we add test for calling scheduke?",
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
