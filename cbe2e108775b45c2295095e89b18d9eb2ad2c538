@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae00f77b_f9cc86a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-06-27T16:56:49Z",
+      "side": 1,
+      "message": "Why would it return 500? That seems off.\n\nIs this something we can fix in the library?",
+      "revId": "cbe2e108775b45c2295095e89b18d9eb2ad2c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
