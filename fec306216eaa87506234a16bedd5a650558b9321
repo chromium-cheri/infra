@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b030a7_00194cc8",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2e1cd3_6821c1ef",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba234e40_0ed21e41",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-06-27T20:14:08Z",
       "side": 1,
       "message": "please add description to specify that is the pool where DUT is registered in swarming as `label-pool`, but that is not a swarming pool.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c0705f_41c5bdf8",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba234e40_0ed21e41",
       "range": {
         "startLine": 26,
         "startChar": 1,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7698331_26770842",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd8fcaf_f36577ad",
+      "range": {
+        "startLine": 62,
+        "startChar": 36,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9560c954_7f31b97e",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-06-27T20:14:08Z",
       "side": 1,
       "message": "`schedule task: ...`\n\nhere is other places.",
+      "range": {
+        "startLine": 74,
+        "startChar": 36,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5769911f_587a5eeb",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9560c954_7f31b97e",
       "range": {
         "startLine": 74,
         "startChar": 36,
@@ -151,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788f0897_d57e98a5",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d5434d_6ca923d7",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c851900_48dcad4f",
@@ -174,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7808ff_317713db",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c851900_48dcad4f",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b8f8f8_bb7f11cf",
@@ -187,6 +331,30 @@
       "writtenOn": "2024-06-27T20:14:08Z",
       "side": 1,
       "message": "`should use DM: calling scheduke` the rest will come from the scheduke call error.",
+      "range": {
+        "startLine": 106,
+        "startChar": 37,
+        "endLine": 106,
+        "endChar": 78
+      },
+      "revId": "fec306216eaa87506234a16bedd5a650558b9321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bc94de_400e01f1",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T21:23:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c4b8f8f8_bb7f11cf",
       "range": {
         "startLine": 106,
         "startChar": 37,
