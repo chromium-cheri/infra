@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9f563f_c896939e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52626671_edbc8d16",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892afef4_e2b678db",
@@ -86,6 +104,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bbb08c_06edb223",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892afef4_e2b678db",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 72
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c50ee584_f1b2d3d7",
@@ -121,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a45c283_eb10ca57",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50ee584_f1b2d3d7",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6af957_aa1c5cbf",
@@ -134,6 +194,30 @@
       "writtenOn": "2024-06-27T01:17:18Z",
       "side": 1,
       "message": "please annotate error.",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b848c79c_514d3834",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6af957_aa1c5cbf",
       "range": {
         "startLine": 112,
         "startChar": 9,
@@ -167,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3e996e_9af15b46",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12876a86_d64db54e",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e46f5c_b498d5a7",
@@ -180,6 +288,24 @@
       "writtenOn": "2024-06-27T01:17:18Z",
       "side": 1,
       "message": "missed cases for attached devices.",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4fc180_6cc56757",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "will fix in separate CL; this shouldn\u0027t be included in this CL after rebasing on top of crrev.com/c/5651257",
+      "parentUuid": "89e46f5c_b498d5a7",
       "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387d72db_1d237e3f",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/task_scheduling.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "had copied this over from Justin\u0027s proto changes for an earlier revision of this work; can actually delete it entirely along with some other pieces here.",
+      "parentUuid": "9a5ca709_72a91399",
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236107a5_a0e0014b",
@@ -214,6 +358,30 @@
       "writtenOn": "2024-06-27T01:17:18Z",
       "side": 1,
       "message": "i think  we need check key field from bb request to be sure that is valid request.\n\ni think it can be separate cl for apply changes for scheduling as changes need to go to the service before we will start call it.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd61a3b_2639bb1f",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Checking BuilderID should be helpful. Added that.",
+      "parentUuid": "236107a5_a0e0014b",
       "range": {
         "startLine": 13,
         "startChar": 1,
@@ -247,6 +415,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a22acb_2a88510c",
+        "filename": "go/src/infra/libs/fleet/scheduling/api/validate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d03bf40_0d5add87",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50575f6f_121af30d",
@@ -260,6 +452,30 @@
       "writtenOn": "2024-06-27T01:17:18Z",
       "side": 1,
       "message": "i think that part is reduntant. probably better to use builder name from request.",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 78
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c54dec2_2103cf01",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50575f6f_121af30d",
       "range": {
         "startLine": 74,
         "startChar": 63,
@@ -293,6 +509,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174fce1d_49d053fd",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6153f3bc_78650e97",
+      "range": {
+        "startLine": 82,
+        "startChar": 92,
+        "endLine": 82,
+        "endChar": 102
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0fd6aae_cd6d0509",
@@ -306,6 +546,30 @@
       "writtenOn": "2024-06-27T01:17:18Z",
       "side": 1,
       "message": "nits: maybe skip incorrect ids and try next values if they working?",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 74
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc0b8b2_dc0070a6",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "changed the proto field to be int64 so we don\u0027t have to do these conversions.",
+      "parentUuid": "e0fd6aae_cd6d0509",
       "range": {
         "startLine": 99,
         "startChar": 3,
@@ -339,6 +603,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7b94a2_d354eda1",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "I think we should keep error returns as explicit as possible; a reader might not know that this could be nil:\n```\nerrors.Annotate(err, \"sending task cancellation request to Scheduke\").Err()\n```\nWhat do you think?",
+      "parentUuid": "4dac62c4_c450d9ef",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a0a8e6_d81cc72f",
@@ -352,6 +640,30 @@
       "writtenOn": "2024-06-27T01:17:18Z",
       "side": 1,
       "message": "i think we need add option to tell false if cs is nil. then use lagacy flow for now.",
+      "range": {
+        "startLine": 131,
+        "startChar": 21,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "f6e5c5eaaa3862d4b45941e93e3b53372af53f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "299ed6d1_a272d4ae",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-06-27T17:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a0a8e6_d81cc72f",
       "range": {
         "startLine": 131,
         "startChar": 21,
