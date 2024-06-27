@@ -111,6 +111,30 @@
       },
       "revId": "9004a3a116e35b8deba93f43ba2d6c3e62a05c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cadb4b9_46be468e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-27T04:07:58Z",
+      "side": 1,
+      "message": "Hmm, it takes a while after build completion :/",
+      "parentUuid": "98acc2b4_6ef6e601",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 54
+      },
+      "revId": "9004a3a116e35b8deba93f43ba2d6c3e62a05c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
