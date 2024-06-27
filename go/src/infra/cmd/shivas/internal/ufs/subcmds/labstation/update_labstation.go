@@ -175,6 +175,13 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 		}
 	}
 
+	/* TODO(b:347729967): Uncomment this.
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+	*/
+
 	// Check and start deploy tasks for required Labstations.
 	if len(deployTasks) > 0 {
 		bbClient, err := createBBClient(ctx, c.authFlags)
@@ -185,6 +192,7 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 		for _, req := range deployTasks {
 			// Check if deploy task is required or force deploy is set.
 			if c.forceDeploy || c.isDeployTaskRequired(req) {
+				// TODO(b:347729967): Plumb ic, authOpts through here.
 				deployParams := utils.DeployTaskParams{
 					Client:           bbClient,
 					Env:              e,
