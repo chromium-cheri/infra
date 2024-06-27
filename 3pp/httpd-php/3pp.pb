@@ -12,7 +12,7 @@ create {
 }
 
 create {
-  platform_re: "windows-arm64"
+  platform_re: "windows-.*"
   source {
     script { name: "fetch_win.py" }
     unpack_archive: false
@@ -23,6 +23,22 @@ create {
     tool: "tools/perl"
     tool: "tools/nasm"
     tool: "build_support/mingw@2@11.2.0-6"
+    install: "install_win.py"
+  }
+}
+
+create {
+  platform_re: "windows-amd64"
+  source {
+    script { name: "fetch_win.py" }
+    unpack_archive: false
+    patch_version: "chromium.5"
+  }
+  build {
+    tool: "tools/cmake"
+    tool: "tools/perl"
+    tool: "tools/nasm"
+    tool: "build_support/mingw"
     install: "install_win.py"
   }
 }
