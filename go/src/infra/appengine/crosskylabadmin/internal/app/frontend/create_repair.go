@@ -180,6 +180,7 @@ func CreateRepairTask(ctx context.Context, botID string, expectedState string, p
 	} else {
 		r.taskName = findProperRecoveryTask(ctx, expectedState, heuristics.NormalizeBotNameToDeviceName(r.botID), karteC)
 	}
+	// TODO(b:347729967): Plumb pools[0] through here.
 	url, err := createBuildbucketTask(ctx, r)
 	if err != nil {
 		return "", errors.Annotate(err, "create repair task").Err()
@@ -265,6 +266,7 @@ type createBuildbucketTaskRequest struct {
 // CreateBuildbucketTask creates a new task (repair by default) for the provided DUT.
 // Err should be non-nil if and only if a task was created.
 // We rely on this signal to decide whether to fall back to the legacy flow.
+// TODO(b:347729967): Plumb pool through here.
 func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequest) (string, error) {
 	if params.taskName == "" {
 		params.taskName = buildbucket.Recovery
@@ -288,8 +290,15 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 		logging.Errorf(ctx, "error creating buildbucket client: %q", err)
 		return "", errors.Annotate(err, "create buildbucket repair task").Err()
 	}
+	deviceName := heuristics.NormalizeBotNameToDeviceName(params.botID)
+	/* TODO(b:347729967): Uncomment this.
+	sc, err := schedulers.NewSchedukeClientForAutomation(ctx, pool)
+	if err != nil {
+		return "", errors.Annotate(err, "initializing Scheduke client").Err()
+	}
+	*/
 	p := &buildbucket.Params{
-		UnitName:    heuristics.NormalizeBotNameToDeviceName(params.botID),
+		UnitName:    deviceName,
 		TaskName:    params.taskName.String(),
 		BuilderName: buildbucket.TaskNameToBuilderNamePerVersion(params.taskName, params.taskType),
 		// Set the build bucket information to the swarming task
@@ -308,7 +317,8 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 		// TODO(gregorynisbet): Pass config file to labpack task.
 		Configuration: "",
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, bc, params.taskType, p, "crosskylabadmin")
+	// TODO(b:347729967): plumb sc through here.
+	url, _, err := buildbucket.ScheduleTask(ctx, bc, nil, params.taskType, p, "crosskylabadmin")
 	if err != nil {
 		// CrOSSkylabAdmin is getting an error periodically where we fail to create a buildbucket task as of 2023-11-16.
 		logging.Errorf(ctx, "error scheduling task %q on builder %q for device %q with expected state %q: %s", p.TaskName, p.BuilderName, p.UnitName, p.ExpectedState, err)
