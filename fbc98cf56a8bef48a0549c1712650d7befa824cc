@@ -184,6 +184,30 @@
       },
       "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cd4258_9955e137",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-27T06:53:30Z",
+      "side": 1,
+      "message": "path.Join is to build canonical path for URL, so instance name is better to use that, as it is part of URL path, I think.",
+      "parentUuid": "18f1919b_8f05a217",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "fbc98cf56a8bef48a0549c1712650d7befa824cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
