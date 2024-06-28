@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc7f074_b717943c",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-06-28T00:45:51Z",
+      "side": 1,
+      "message": "Just want to make sure I\u0027m not completed lost in this long test. It looks like only dut-1 require migration because there is not exclusion on dut-1 nor {board-1, model-1}",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "298798e1_7f77057f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\texclude_duts: \"dut-1\"\n\t\t\t\texclude_pools: \"pool-1\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\t\t\t\t\tHive: \"cloudbots\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\t\t\t\t\tHive: \"e\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\t\t\t\t\tHive: \"e\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\t\t\t\t\tHive: \"cloudbots\",\n\t\t\t\t\t\t\t\t\t\t\tPools: []string{\n\t\t\t\t\t\t\t\t\t\t\t\t\"pool-1\",\n\t\t\t\t\t\t\t\t\t\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\t\t\t\t\tHive: \"e\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e03280b131d255c6347a73776f24a35a2312c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
