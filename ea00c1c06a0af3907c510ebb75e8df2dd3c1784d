@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cfabec_4964fe30",
+        "filename": "go/src/infra/build/siso/subcmd/webui/webui.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "use C ? (as ninja -C )",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a612449d_5389c93e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4d2d08_18f9eaf9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "filepath.Join",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b4646f_1fa7538d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "if m.BuildID !\u003d \"\" {",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62465dca_2a1eaae3",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "m.StepID !\u003d \"\"",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e238a95d_396d59eb",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "need this check?",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ec98d8_1ece6a04",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "metrics.Action !\u003d \"\"",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e67832_09aa05fe",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "metrics.Rule !\u003d \"\"",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b547b10_169d5ff8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "need to convert to map[string]any?",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3091d679_d65e873b",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "var filteredSteps []build.StepMetric\nfor _, v :\u003d metrics.stepMetrics {\n  shouldDelete :\u003d false\n  if len(actionsWanted) \u003e 0 {\n      shouldDelete |\u003d !slices.Contains(actionWanted, m.Action)\n  }\n  if len(rulesWanted) \u003e 0 {\n       shouldDelete |\u003d !slices.Contains(rulesWanted, m.Rule)\n  }\n  if outputSearch !\u003d \"\" {\n        shouldDelete |\u003d !slices.Contains(m.Output, outputSearch)\n  }\n   if shouldDelete {\n       continue\n   }\n   filteredSteps \u003d append(filteredSteps, m)\n}\n\n?",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdd0d6d_6c598913",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T07:43:23Z",
+      "side": 1,
+      "message": "for pagination, filteredSteps should be deterministic order?\ni.e. sort by Start or so?",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
