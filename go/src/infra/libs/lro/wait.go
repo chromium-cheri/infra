@@ -13,7 +13,7 @@ import (
 	"google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
 
-	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
+	"cloud.google.com/go/longrunning/autogen/longrunningpb"
 	"go.chromium.org/luci/common/clock"
 )
 
@@ -22,7 +22,7 @@ import (
 // it returns immediately.
 // Unlike OperationsClient's WaitOperation(), it only returns on context
 // timeout or completion of the operation.
-func Wait(ctx context.Context, client longrunning.OperationsClient, name string, opts ...grpc.CallOption) (*longrunning.Operation, error) {
+func Wait(ctx context.Context, client longrunningpb.OperationsClient, name string, opts ...grpc.CallOption) (*longrunningpb.Operation, error) {
 	// Exponential backoff is used for retryable gRPC errors. In future, we
 	// may want to make these parameters configurable.
 	const initialBackoffMillis = 1000
@@ -38,7 +38,7 @@ func Wait(ctx context.Context, client longrunning.OperationsClient, name string,
 		// cancellation for timeouts (like everywhere else in this codebase).
 		// On timeout, WaitOperation() will return an appropriate error
 		// response.
-		op, err := client.WaitOperation(ctx, &longrunning.WaitOperationRequest{
+		op, err := client.WaitOperation(ctx, &longrunningpb.WaitOperationRequest{
 			Name: name,
 		}, opts...)
 		switch status.Code(err) {

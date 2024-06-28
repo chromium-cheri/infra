@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package lro provides a universal implementation of longrunning.OperationsServer,
+// Package lro provides a universal implementation of longrunningpb.OperationsServer,
 // and helper functions for dealing with long-running operations.
 package lro
 
@@ -20,24 +20,24 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
+	"cloud.google.com/go/longrunning/autogen/longrunningpb"
 )
 
 // operation is used by Manager to hold extra metadata.
 type operation struct {
-	op         *longrunning.Operation
+	op         *longrunningpb.Operation
 	finishTime time.Time
 	done       chan struct{}
 }
 
 // Manager keeps track of longrunning operations and serves operations related requests.
-// Manager implements longrunning.OperationsServer.
+// Manager implements longrunningpb.OperationsServer.
 // Manager is safe to use concurrently.
 // Finished operations are expired after 30 days.
 type Manager struct {
 	mu sync.Mutex
 	// Provide stubs for unimplemented methods
-	longrunning.UnimplementedOperationsServer
+	longrunningpb.UnimplementedOperationsServer
 	// Mapping of operation name to operation.
 	operations map[string]*operation
 	// expiryStopper signals the expiration goroutine to terminate.
@@ -68,10 +68,10 @@ func (m *Manager) Close() {
 	close(m.expiryStopper)
 }
 
-// NewOperation returns a new longrunning.Operation managed by Manager.
+// NewOperation returns a new longrunningpb.Operation managed by Manager.
 // The caller should return this directly from the gRPC method without
 // modifying it or inspecting it, except to read the Name field.
-func (m *Manager) NewOperation() *longrunning.Operation {
+func (m *Manager) NewOperation() *longrunningpb.Operation {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	name := "operations/" + uuid.New().String()
@@ -79,7 +79,7 @@ func (m *Manager) NewOperation() *longrunning.Operation {
 		panic("Generated a duplicate UUID, likely due to RNG issue.")
 	}
 	m.operations[name] = &operation{
-		op: &longrunning.Operation{
+		op: &longrunningpb.Operation{
 			Name: name,
 		},
 		done: make(chan struct{}),
@@ -137,7 +137,7 @@ func (m *Manager) SetResult(name string, resp proto.Message) error {
 	if err != nil {
 		return err
 	}
-	m.operations[name].op.Result = &longrunning.Operation_Response{
+	m.operations[name].op.Result = &longrunningpb.Operation_Response{
 		Response: a,
 	}
 	m.operations[name].finishTime = time.Now()
@@ -159,12 +159,8 @@ func (m *Manager) SetError(name string, opErr *status.Status) error {
 		return fmt.Errorf("lro SetError: name %s is already done", name)
 	}
 	s := opErr.Proto()
-	m.operations[name].op.Result = &longrunning.Operation_Error{
-		Error: &longrunning.Status{
-			Code:    s.GetCode(),
-			Message: s.GetMessage(),
-			Details: s.GetDetails(),
-		},
+	m.operations[name].op.Result = &longrunningpb.Operation_Error{
+		Error: s,
 	}
 	m.operations[name].finishTime = time.Now()
 	m.operations[name].op.Done = true
@@ -172,23 +168,23 @@ func (m *Manager) SetError(name string, opErr *status.Status) error {
 	return nil
 }
 
-func (m *Manager) getOperationClone(name string) (*longrunning.Operation, error) {
+func (m *Manager) getOperationClone(name string) (*longrunningpb.Operation, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	v, ok := m.operations[name]
 	if !ok {
 		return nil, status.Errorf(codes.NotFound, "name %s does not exist", name)
 	}
-	return proto.Clone(v.op).(*longrunning.Operation), nil
+	return proto.Clone(v.op).(*longrunningpb.Operation), nil
 }
 
-// GetOperation returns the longrunning.Operation if managed.
-func (m *Manager) GetOperation(ctx context.Context, req *longrunning.GetOperationRequest) (*longrunning.Operation, error) {
+// GetOperation returns the longrunningpb.Operation if managed.
+func (m *Manager) GetOperation(ctx context.Context, req *longrunningpb.GetOperationRequest) (*longrunningpb.Operation, error) {
 	return m.getOperationClone(req.Name)
 }
 
-// DeleteOperation deletes the longrunning.Operation if managed.
-func (m *Manager) DeleteOperation(ctx context.Context, req *longrunning.DeleteOperationRequest) (*empty.Empty, error) {
+// DeleteOperation deletes the longrunningpb.Operation if managed.
+func (m *Manager) DeleteOperation(ctx context.Context, req *longrunningpb.DeleteOperationRequest) (*empty.Empty, error) {
 	name := req.Name
 	if err := m.delete(name); err != nil {
 		return nil, status.Error(codes.NotFound, fmt.Sprintf("failed to delete name %s, %s", name, err))
@@ -206,8 +202,8 @@ func (m *Manager) getOperationChannel(name string) (chan struct{}, bool) {
 	return v.done, ok
 }
 
-// WaitOperation returns once the longrunning.Operation is done or timeout.
-func (m *Manager) WaitOperation(ctx context.Context, req *longrunning.WaitOperationRequest) (*longrunning.Operation, error) {
+// WaitOperation returns once the longrunningpb.Operation is done or timeout.
+func (m *Manager) WaitOperation(ctx context.Context, req *longrunningpb.WaitOperationRequest) (*longrunningpb.Operation, error) {
 	name := req.Name
 	ch, ok := m.getOperationChannel(name)
 	if !ok {

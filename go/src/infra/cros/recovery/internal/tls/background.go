@@ -14,8 +14,8 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 
+	"cloud.google.com/go/longrunning/autogen/longrunningpb"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
-	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/tlw"
@@ -87,7 +87,7 @@ func (b *backgroundTLS) Provision(ctx context.Context, req *tlw.ProvisionRequest
 		return errors.Annotate(err, "provision").Err()
 	}
 
-	op, err = lro.Wait(ctx, longrunning.NewOperationsClient(b.Client), op.GetName())
+	op, err = lro.Wait(ctx, longrunningpb.NewOperationsClient(b.Client), op.GetName())
 	if err != nil {
 		return errors.Annotate(err, "provision: failed to wait").Err()
 	}
@@ -111,7 +111,7 @@ func (b *backgroundTLS) CacheForDut(ctx context.Context, imageURL, dutName strin
 		return "", err
 	}
 
-	op, err = lro.Wait(ctx, longrunning.NewOperationsClient(s.tlwConn), op.Name)
+	op, err = lro.Wait(ctx, longrunningpb.NewOperationsClient(s.tlwConn), op.Name)
 	if err != nil {
 		return "", fmt.Errorf("cacheForDut: failed to wait for CacheForDut, %w", err)
 	}

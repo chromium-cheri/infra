@@ -29,8 +29,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"cloud.google.com/go/longrunning/autogen/longrunningpb"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
-	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"go.chromium.org/luci/common/tsmon"
 
 	"infra/cros/internal/env"
@@ -123,7 +123,7 @@ func (s *Server) Serve(l net.Listener) error {
 	defer s.resMgr.Close()
 
 	tls.RegisterCommonServer(s.grpcServ, s)
-	longrunning.RegisterOperationsServer(s.grpcServ, s.lroMgr)
+	longrunningpb.RegisterOperationsServer(s.grpcServ, s.lroMgr)
 	return s.grpcServ.Serve(l)
 }
 
@@ -144,7 +144,7 @@ func (s *Server) cacheForDut(ctx context.Context, url, dutName string) (string, 
 		return "", err
 	}
 
-	op, err = lro.Wait(ctx, longrunning.NewOperationsClient(s.wiringConn), op.Name)
+	op, err = lro.Wait(ctx, longrunningpb.NewOperationsClient(s.wiringConn), op.Name)
 	if err != nil {
 		return "", fmt.Errorf("cacheForDut: failed to wait for CacheForDut, %s", err)
 	}
@@ -190,7 +190,7 @@ func (s *Server) cacheForDut(ctx context.Context, url, dutName string) (string, 
 }
 
 // ProvisionDut implements TLS provision API.
-func (s *Server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest) (*longrunning.Operation, error) {
+func (s *Server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest) (*longrunningpb.Operation, error) {
 	op := s.lroMgr.NewOperation()
 	go s.provision(req, op.Name)
 
@@ -198,7 +198,7 @@ func (s *Server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest)
 }
 
 // ProvisionLacros implements TLS provision API for Lacros.
-func (s *Server) ProvisionLacros(ctx context.Context, req *tls.ProvisionLacrosRequest) (*longrunning.Operation, error) {
+func (s *Server) ProvisionLacros(ctx context.Context, req *tls.ProvisionLacrosRequest) (*longrunningpb.Operation, error) {
 	op := s.lroMgr.NewOperation()
 	go s.provisionLacros(req, op.Name)
 
