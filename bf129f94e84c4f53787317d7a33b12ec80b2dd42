@@ -249,6 +249,30 @@
       },
       "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad70d9b_51da7d98",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-28T00:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03938ef4_2213b1f6",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 375,
+        "endChar": 79
+      },
+      "revId": "bf129f94e84c4f53787317d7a33b12ec80b2dd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
