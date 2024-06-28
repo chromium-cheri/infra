@@ -27,15 +27,15 @@ func Cmd() *subcommands.Command {
 
 type webuiRun struct {
 	subcommands.CommandRunBase
-	port        int
-	metricsJSON string
+	port   int
+	outdir string
 }
 
 func (c *webuiRun) init() {
 	c.Flags.IntVar(&c.port, "port", 8080, "port to use (defaults to 8080)")
-	c.Flags.StringVar(&c.metricsJSON, "metrics", "", "path to siso_metrics.json")
+	c.Flags.StringVar(&c.outdir, "outdir", "", "path to outdir")
 }
 
 func (c *webuiRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	return webui.Serve(c.port, c.metricsJSON)
+	return webui.Serve(c.port, c.outdir)
 }
