@@ -370,6 +370,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ac54ae_a2ec098a",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-28T08:25:34Z",
+      "side": 1,
+      "message": "easy to iterate all details https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/webui/_step.html;l\u003d19-29;drc\u003d962a8ef2fd22a450e24e8250526e76240599d5da",
+      "parentUuid": "37a16f3d_5661c35d",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3091d679_d65e873b",
