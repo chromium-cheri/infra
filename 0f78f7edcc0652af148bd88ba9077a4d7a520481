@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100be51e_86786e95",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T08:01:46Z",
+      "side": 1,
+      "message": "if you want to return this error, need to use output parameter name of the func\n\n   (info *outdirInfo, err error) {\n   \nand not clobber original err if it is not nil?\nand if original err is nil, wrap e, not err?\n   \nthat said, I don\u0027t think we need to check error of close for reading...",
+      "revId": "0f78f7edcc0652af148bd88ba9077a4d7a520481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86eaad90_e9c35837",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T08:01:46Z",
+      "side": 1,
+      "message": "ah, shouldFilter unnecessary?\njust continue\n?",
+      "revId": "0f78f7edcc0652af148bd88ba9077a4d7a520481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -316,6 +316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84bdb94_6c74522f",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T08:01:46Z",
+      "side": 1,
+      "message": "what wrong use metric as is?",
+      "parentUuid": "6bd90ef8_bea2be83",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3091d679_d65e873b",
@@ -382,6 +400,24 @@
       "side": 1,
       "message": "yeah, sorting is TODO",
       "parentUuid": "0fdd0d6d_6c598913",
+      "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c39b38f_cf386b0d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T08:01:46Z",
+      "side": 1,
+      "message": "if pagination is not used, it\u0027s ok.\n\nbut if pagination is used, deterministic order is must, I think.",
+      "parentUuid": "1c55fa78_dc8a88d5",
       "revId": "ea00c1c06a0af3907c510ebb75e8df2dd3c1784d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
