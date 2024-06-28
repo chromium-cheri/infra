@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0712ca86_f91eb923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-28T05:26:36Z",
+      "side": 1,
+      "message": "SGTM % a question",
+      "revId": "2522f35bd4e402380e020901c5ed42e59a442e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8443a87e_1bdcccc4",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-28T05:26:36Z",
+      "side": 1,
+      "message": "This more of a question, why do we use space type for this but all others are server? Do they(e.g. rack) fit to space better?",
+      "range": {
+        "startLine": 269,
+        "startChar": 29,
+        "endLine": 269,
+        "endChar": 63
+      },
+      "revId": "2522f35bd4e402380e020901c5ed42e59a442e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
