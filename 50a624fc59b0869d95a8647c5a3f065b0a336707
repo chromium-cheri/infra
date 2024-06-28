@@ -70,6 +70,29 @@
       },
       "revId": "50a624fc59b0869d95a8647c5a3f065b0a336707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf979efa_82b143da",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-06-28T07:28:43Z",
+      "side": 1,
+      "message": "Hmm, looks like introducing a yet another log.\n\nIt\u0027s good that the logic is mostly implemented in \"progress\". \nWhat\u0027s your plan to extend this? \nDoes it make sense to put everything in progress?",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 0
+      },
+      "revId": "50a624fc59b0869d95a8647c5a3f065b0a336707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
