@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50b4aa74_8bc558f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134915
+      },
+      "writtenOn": "2024-06-28T11:48:00Z",
+      "side": 1,
+      "message": "Did internal/downstream bots end up being migrated?",
+      "parentUuid": "e890b888_48bca227",
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14d8109_77dea192",
         "filename": "3pp/swift-format/3pp.pb",
         "patchSetId": 3
@@ -234,6 +252,30 @@
       "side": 1,
       "message": "the issue you will have it that you need the latest XCode to compile on the bots\nso it the bots don\u0027t have the XCode required to compile version 510, it will fail",
       "parentUuid": "d14d8109_77dea192",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67bb7ff_69864177",
+        "filename": "3pp/swift-format/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1134915
+      },
+      "writtenOn": "2024-06-28T11:48:00Z",
+      "side": 1,
+      "message": "SGTM with the current CL bumping to 507 then. Are there some bots still not using recent enough Xcode versions?",
+      "parentUuid": "10975238_8c47e0b2",
       "range": {
         "startLine": 5,
         "startChar": 0,
