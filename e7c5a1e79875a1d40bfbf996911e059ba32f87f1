@@ -16,6 +16,24 @@
       "message": "Looks like you pushed other changes?\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5660527/1..5",
       "revId": "e7c5a1e79875a1d40bfbf996911e059ba32f87f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bccd54_9c7b0e8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-28T07:44:08Z",
+      "side": 1,
+      "message": "Yeah, rebase was quite large. Diff of new base -\u003e patchset 5 looks correct https://chromium-review.googlesource.com/c/infra/infra/+/5660527/5",
+      "parentUuid": "63139cf3_78b923fe",
+      "revId": "e7c5a1e79875a1d40bfbf996911e059ba32f87f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
