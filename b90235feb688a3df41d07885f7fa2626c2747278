@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1957b8_f72ca87d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-06-28T08:14:39Z",
+      "side": 1,
+      "message": "\u003e Error return value of `f.Close` is not checked\n\nsafe to ignore?",
+      "parentUuid": "fc9c0bc3_64ec2e24",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "b90235feb688a3df41d07885f7fa2626c2747278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
