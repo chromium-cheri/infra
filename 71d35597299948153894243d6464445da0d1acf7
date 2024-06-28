@@ -218,6 +218,30 @@
       },
       "revId": "71d35597299948153894243d6464445da0d1acf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10975238_8c47e0b2",
+        "filename": "3pp/swift-format/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2024-06-28T11:25:49Z",
+      "side": 1,
+      "message": "the issue you will have it that you need the latest XCode to compile on the bots\nso it the bots don\u0027t have the XCode required to compile version 510, it will fail",
+      "parentUuid": "d14d8109_77dea192",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
