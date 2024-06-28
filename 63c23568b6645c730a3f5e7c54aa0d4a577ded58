@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6028dd8b_b14d39f9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T05:05:23Z",
+      "side": 1,
+      "message": "maybe, `defer f.Close()` will be fine for reading?",
+      "revId": "63c23568b6645c730a3f5e7c54aa0d4a577ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285bf7b9_4d9845ff",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T05:05:23Z",
+      "side": 1,
+      "message": "better to create map[string]build.StepMetric keyed by StepID ?",
+      "revId": "63c23568b6645c730a3f5e7c54aa0d4a577ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79394a07_65e85ee8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T05:05:23Z",
+      "side": 1,
+      "message": "map[string]string ?",
+      "revId": "63c23568b6645c730a3f5e7c54aa0d4a577ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2890574_f875f24d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-06-28T05:05:23Z",
+      "side": 1,
+      "message": "why does it need to convert to map[string]any?",
+      "revId": "63c23568b6645c730a3f5e7c54aa0d4a577ded58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
