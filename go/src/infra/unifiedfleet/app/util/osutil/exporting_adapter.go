@@ -805,6 +805,11 @@ func adaptV2DutToV1DutSpec(data *ufspb.ChromeOSDeviceData) (*inventory.DeviceUnd
 	// Bluetooth config will be overwritten here by DLM configs
 	setConfigsFromMachine(labels, machine)
 
+	if dut.GetHive() != "cloudbots" {
+		// All non cloudbots are running on drones
+		labels.BotSize = []string{"large"}
+	}
+
 	id := machine.GetName()
 	hostname := lse.GetName()
 	hwid := machine.GetChromeosMachine().GetHwid()

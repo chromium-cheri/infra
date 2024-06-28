@@ -145,6 +145,7 @@ capabilities {
   form_factor: 0
 }
 board: "boardval"
+bot_size: "large"
 arc: true
 callbox: true
 licenses: {
@@ -211,6 +212,7 @@ var fullLabels = []string{
 	"bluetooth",
 	"bluetooth_state:NEED_REPLACEMENT",
 	"board:boardval",
+	"bot_size:large",
 	"brand-code:HOMH",
 	"callbox",
 	"camerabox",
@@ -784,6 +786,7 @@ capabilities {
   form_factor: 0
 }
 board: "boardval"
+bot_size: "large"
 arc: true
 callbox: true
 licenses: {
@@ -850,6 +853,7 @@ var fullLabelsSpecial = []string{
 	"bluetooth_state:NEED_REPLACEMENT",
 	"bluetooth",
 	"board:boardval",
+	"bot_size:large",
 	"brand-code:HOMH",
 	"callbox",
 	"camerabox",

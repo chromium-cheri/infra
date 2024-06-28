@@ -491,6 +491,7 @@ common {
 	labels {
 		arc: true
 		board: "coral"
+		bot_size: "large"
 		brand: ""
 		capabilities {
 			atrus: true

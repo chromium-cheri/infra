@@ -72,6 +72,11 @@ func basicConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 	if ls.GetWifiOnSite() {
 		dims["label-wifi_on_site"] = []string{"True"}
 	}
+	for _, v := range ls.GetBotSize() {
+		if v != "" {
+			appendDim(dims, "label-bot_size", v)
+		}
+	}
 }
 
 func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -109,6 +114,9 @@ func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 	}
 	ls.Variant = append(ls.Variant, d["label-variant"]...)
 	delete(d, "label-variant")
+
+	ls.BotSize = append(ls.BotSize, d["label-bot_size"]...)
+	delete(d, "label-bot_size")
 
 	d = assignLastBoolValueAndDropKey(d, ls.Stability, "label-device-stable")
 	d = assignLastBoolValueAndDropKey(d, ls.WifiOnSite, "label-wifi_on_site")

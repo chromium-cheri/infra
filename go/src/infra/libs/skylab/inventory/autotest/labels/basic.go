@@ -68,6 +68,10 @@ func basicConverter(ls *inventory.SchedulableLabels) []string {
 		lv := "variant:" + v
 		labels = append(labels, lv)
 	}
+	for _, v := range ls.GetBotSize() {
+		lv := "bot_size:" + v
+		labels = append(labels, lv)
+	}
 	if v := ls.GetDlmSkuId(); v != "" {
 		lv := "dlm-sku-id:" + v
 		labels = append(labels, lv)
@@ -117,6 +121,10 @@ func basicReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 		case "variant":
 			if v != "" {
 				ls.Variant = append(ls.Variant, v)
+			}
+		case "bot_size":
+			if v != "" {
+				ls.BotSize = append(ls.BotSize, v)
 			}
 		default:
 			continue
