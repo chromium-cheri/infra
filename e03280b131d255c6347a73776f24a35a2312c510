@@ -90,6 +90,30 @@
       ],
       "revId": "e03280b131d255c6347a73776f24a35a2312c510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "857532c2_9b4d2a20",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/migrate_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-06-28T15:50:16Z",
+      "side": 1,
+      "message": "Yes, I agree those tests are long... I don\u0027t think there is a better way to test the full cron flow unfortunately.\n\ndut-1 -\u003e low risk model to 25% -\u003e need to migrate to CloudBots\ndut-2 -\u003e exclude dut N/A\ndut-3 -\u003e general migration to 50% -\u003e already on CloudBots\ndut-4 -\u003e override model to 0% -\u003e already on drone\ndut-5 -\u003e exclude pool N/A\n\nTherefore, only dut-1 need to be migrated.",
+      "parentUuid": "6dc7f074_b717943c",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "e03280b131d255c6347a73776f24a35a2312c510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
