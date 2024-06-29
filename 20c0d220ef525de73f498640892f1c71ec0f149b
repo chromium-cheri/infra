@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37682bc8_e77c31e5",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-06-29T02:39:08Z",
+      "side": 1,
+      "message": "I\u0027d recommend to use enum here instead of string:\n```\nenum BotSize {\n  BOT_SIZE_INVALID \u003d 0;\n  BOT_SIZE_SMALL \u003d 1;\n  BOT_SIZE_LARGE \u003d 2;\n}\n```\n\nAlso no need `repeated` in here, if a size needs to be convert to multiple labels, it can happens in converter.",
+      "range": {
+        "startLine": 314,
+        "startChar": 11,
+        "endLine": 314,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f22d3e6_e5a7a263",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/inventory/device.proto",
+              "range": {
+                "startLine": 314,
+                "startChar": 0,
+                "endLine": 315,
+                "endChar": 0
+              },
+              "replacement": "  optional BotSize bot_size \u003d 42;\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/inventory/device.proto",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "\n  // NEXT TAG: 3\n  enum BotSize {\n    BOT_SIZE_INVALID \u003d 0;\n    BOT_SIZE_SMALL \u003d 1;\n    BOT_SIZE_LARGE \u003d 2;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20c0d220ef525de73f498640892f1c71ec0f149b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
