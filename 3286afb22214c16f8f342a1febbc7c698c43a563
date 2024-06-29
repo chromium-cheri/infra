@@ -16,6 +16,23 @@
       "message": "@jaredloucks@google.com The original patch handled the situation described in the commit message\n\n\u003e This job uses optimistic locking to make sure Devices and Leases are\nonly updated if nothing else updated it during the processing.\n\nI am not sure if I follow this is still true. Had mentioned over chat that we\u0027d probably not want lock rows while fetching new labels but if you were to do what this is doing now you could be expiring leases that got potentially got extended before we had a chance to actually expire them. Maybe I am not following.",
       "revId": "3286afb22214c16f8f342a1febbc7c698c43a563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd56942_2adc5551",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-06-29T02:19:06Z",
+      "side": 1,
+      "message": "Stylistic: Unlike rest of the file this declares the SQL outside of the only place it is actually used. SQL is also pretty formatted elsewhere in this file and project.",
+      "revId": "3286afb22214c16f8f342a1febbc7c698c43a563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
