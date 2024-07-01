@@ -64,6 +64,11 @@ func basicConverter(ls *inventory.SchedulableLabels) []string {
 		lv := "phase:" + v.String()[plen:]
 		labels = append(labels, lv)
 	}
+	if v := ls.GetBotSize(); v != inventory.SchedulableLabels_BOT_SIZE_INVALID {
+		const bslen = 9 // len("BOT_SIZE_")
+		lv := "bot_size:" + v.String()[bslen:]
+		labels = append(labels, lv)
+	}
 	for _, v := range ls.GetVariant() {
 		lv := "variant:" + v
 		labels = append(labels, lv)
@@ -110,6 +115,11 @@ func basicReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 			type t = inventory.SchedulableLabels_Phase
 			vals := inventory.SchedulableLabels_Phase_value
 			*ls.Phase = t(vals[vn])
+		case "bot_size":
+			vn := "BOT_SIZE_" + strings.ToUpper(v)
+			type t = inventory.SchedulableLabels_BotSize
+			vals := inventory.SchedulableLabels_BotSize_value
+			*ls.BotSize = t(vals[vn])
 		case "reference_design":
 			*ls.ReferenceDesign = v
 		case "wifi_chip":
