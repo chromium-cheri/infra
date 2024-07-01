@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92066fd_c0c9d0dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-01T17:21:33Z",
+      "side": 1,
+      "message": "You\u0027re right, I missed that with this patchset. Added the `readTime` var back and plumbed it through all SQL commands to ensure we don\u0027t expire leases that had been updated during the expiry job.",
+      "parentUuid": "36f03851_2f0eff57",
+      "revId": "3286afb22214c16f8f342a1febbc7c698c43a563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dd56942_2adc5551",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-29T02:19:06Z",
       "side": 1,
       "message": "Stylistic: Unlike rest of the file this declares the SQL outside of the only place it is actually used. SQL is also pretty formatted elsewhere in this file and project.",
+      "revId": "3286afb22214c16f8f342a1febbc7c698c43a563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0079305c_ec3749ce",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-01T17:21:33Z",
+      "side": 1,
+      "message": "Pulled this into model/device.go and better-formatted the SQL.",
+      "parentUuid": "0dd56942_2adc5551",
       "revId": "3286afb22214c16f8f342a1febbc7c698c43a563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
