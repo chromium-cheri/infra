@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bfbaca_2d9a44f5",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-01T22:55:08Z",
+      "side": 1,
+      "message": "this ling seems redundant?",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38640df5_5d7ef45f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+              "range": {
+                "startLine": 810,
+                "startChar": 0,
+                "endLine": 812,
+                "endChar": 0
+              },
+              "replacement": "\t\tlabels.BotSize \u003d inventory.SchedulableLabels_BOT_SIZE_LARGE.Enum()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b0d1bf1774a875886e0e1fa14b9cb44bc9d01eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
