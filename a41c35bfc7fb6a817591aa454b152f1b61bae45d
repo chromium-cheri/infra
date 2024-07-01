@@ -16,6 +16,24 @@
       "message": "Eh, except it won\u0027t work because https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cmd/shivas/site/site.go;l\u003d185 doesn\u0027t have a scope necessary for BigQuery access.\n\nAdd either \"https://www.googleapis.com/auth/bigquery\" or even \"https://www.googleapis.com/auth/cloud-platform\" to that list (see https://developers.google.com/identity/protocols/oauth2/scopes#bigquery). It will trigger \"logout\" essentially though.",
       "revId": "a41c35bfc7fb6a817591aa454b152f1b61bae45d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ff06f2_ee035f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-07-01T18:36:50Z",
+      "side": 1,
+      "message": "Add the scope for cloud_platform. If should work now, right?",
+      "parentUuid": "a76cb926_f2ca54d0",
+      "revId": "a41c35bfc7fb6a817591aa454b152f1b61bae45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
