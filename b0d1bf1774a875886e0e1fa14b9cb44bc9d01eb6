@@ -64,6 +64,30 @@
       },
       "revId": "b0d1bf1774a875886e0e1fa14b9cb44bc9d01eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1a080a_43581a8e",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-01T23:05:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "320e5205_e2c4d723",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 53
+      },
+      "revId": "b0d1bf1774a875886e0e1fa14b9cb44bc9d01eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
