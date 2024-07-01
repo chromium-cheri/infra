@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -28,7 +29,10 @@ var ChangelogCmd = &subcommands.Command{
 	LongDesc: `List the changelog associated with the given key
 	./shivas changelog -key <dut-name> -limit 100
 	./shivas changelog -key <asset-tag> -limit 1000
-	./shivas changelog -key <asset-tag>`,
+	./shivas changelog -key <asset-tag>
+
+        Login to BigQuery using
+        'gcloud auth application-default login'`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &changelogRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
@@ -89,7 +93,11 @@ func queryChangelog(ctx context.Context, client *bigquery.Client, key string, li
 	it, err := q.Read(ctx)
 	if err != nil {
 		fmt.Println(q)
-		return nil, err
+		if strings.Contains(err.Error(), "oauth") {
+			return nil, fmt.Errorf("Failed to query BQ. Try login using 'gcloud auth application-default login'. %v", err)
+		} else {
+			return nil, fmt.Errorf("Failed to query BQ. %v", err)
+		}
 	}
 	log := make([]*changelog, 0, limit)
 	for {
