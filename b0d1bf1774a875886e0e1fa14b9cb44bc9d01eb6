@@ -40,6 +40,30 @@
       ],
       "revId": "b0d1bf1774a875886e0e1fa14b9cb44bc9d01eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320e5205_e2c4d723",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-07-01T23:04:43Z",
+      "side": 1,
+      "message": "It does seem so but the staticcheck complains. Looks like GO does not allow pointer to a constant. Need to assigned it to a variable first, then take the address of the variable. \n\nIt is also used in Line872\n\n```\n\tcr50PhaseInvalid :\u003d inventory.SchedulableLabels_CR50_PHASE_INVALID\n\tlabels.Cr50Phase \u003d \u0026cr50PhaseInvalid\n~``",
+      "parentUuid": "f0bfbaca_2d9a44f5",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 53
+      },
+      "revId": "b0d1bf1774a875886e0e1fa14b9cb44bc9d01eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
