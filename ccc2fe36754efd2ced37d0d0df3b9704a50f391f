@@ -34,6 +34,24 @@
       "parentUuid": "a7da09b0_7308c2f4",
       "revId": "ccc2fe36754efd2ced37d0d0df3b9704a50f391f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ec6f7d_25598032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572839
+      },
+      "writtenOn": "2024-07-01T18:17:00Z",
+      "side": 1,
+      "message": "Looks like the last successful amd64 build[1] was not consistent. I will set this CL to WIP to debug. \n[1]:https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8743634555233965985/overview",
+      "parentUuid": "4ceebf68_18fb387a",
+      "revId": "ccc2fe36754efd2ced37d0d0df3b9704a50f391f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
