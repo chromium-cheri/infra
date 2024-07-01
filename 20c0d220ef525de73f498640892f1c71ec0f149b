@@ -50,6 +50,30 @@
       ],
       "revId": "20c0d220ef525de73f498640892f1c71ec0f149b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4d03db_696bdd1f",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-07-01T20:47:36Z",
+      "side": 1,
+      "message": "Updated to enum for bot size.",
+      "parentUuid": "37682bc8_e77c31e5",
+      "range": {
+        "startLine": 314,
+        "startChar": 11,
+        "endLine": 314,
+        "endChar": 17
+      },
+      "revId": "20c0d220ef525de73f498640892f1c71ec0f149b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
