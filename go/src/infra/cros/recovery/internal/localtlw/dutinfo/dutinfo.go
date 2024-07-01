@@ -204,6 +204,7 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 			Dolos:               createDUTDolos(p, ds),
 			FirmwareInfo:        createFirmwareInfo(ds),
 			GpuId:               ds.GetGpuId(),
+			AmtManager:          createDUTAMTManager(p, ds),
 		},
 		ExtraAttributes: map[string][]string{
 			tlw.ExtraAttributePools: dut.GetPools(),
@@ -509,6 +510,13 @@ func createDUTDolos(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.Dolos {
 	}
 }
 
+func createDUTAMTManager(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.AMTManager {
+	pAMTManager := p.GetAmtManager()
+	return &tlw.AMTManager{
+		Hostname: pAMTManager.GetHostname(),
+	}
+}
+
 func createFirmwareInfo(ds *ufslab.DutState) *tlw.FirmwareInfo {
 	return &tlw.FirmwareInfo{
 		EcTarget: ds.GetFwEcTarget(),
@@ -633,6 +641,7 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 	state.FwApTarget = ""
 	state.FwEcTarget = ""
 	state.GpuId = ""
+	state.AmtManagerState = ufslab.PeripheralState_UNKNOWN
 
 	// Update states for present components.
 	if chromeos := dut.GetChromeos(); chromeos != nil {
