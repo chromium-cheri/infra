@@ -16,6 +16,24 @@
       "message": "```\nERROR: Incompatible binary tools version. Please consult\nhttps://wiki.php.net/internals/windows/stepbystepbuild_sdk_2\nconfigure --help complete\nERROR: Incompatible binary tools version. Please consult\nhttps://wiki.php.net/internals/windows/stepbystepbuild_sdk_2\nconfigure failed \u003d  3\n```\n\nDo you have any idea what\u0027s causing the failure?",
       "revId": "ccc2fe36754efd2ced37d0d0df3b9704a50f391f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceebf68_18fb387a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572839
+      },
+      "writtenOn": "2024-07-01T17:23:13Z",
+      "side": 1,
+      "message": "This is from win365 trybot, right?\nThe build is not supposed to build for win-365. I have excluded it and initiated a new CQ run.",
+      "parentUuid": "a7da09b0_7308c2f4",
+      "revId": "ccc2fe36754efd2ced37d0d0df3b9704a50f391f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
