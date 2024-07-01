@@ -12,7 +12,7 @@ create {
 }
 
 create {
-  platform_re: "windows-arm64"
+  platform_re: "windows-(arm64|amd64)"
   source {
     script { name: "fetch_win.py" }
     unpack_archive: false
