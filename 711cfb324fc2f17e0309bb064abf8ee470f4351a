@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cab655_760727ba",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d775033_8181c17b",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 61
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7d1227_a336b2f8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efaa5465_9b162ea9",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:24:31Z",
+      "side": 1,
+      "message": "this is the loop to check for ctx.Err(), we don\u0027t call DM every time. Otherwise this loop would sleep for 3-5 minutes even after the main loop returned an err, which would hold up the build completion.",
+      "parentUuid": "ed7d1227_a336b2f8",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dcf2504_00751682",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-02T16:16:33Z",
       "side": 1,
       "message": "why do you need it here if cancel in defer?",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 62
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55c9418_1ddd84ec",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:24:31Z",
+      "side": 1,
+      "message": "Whoops, removing here.",
+      "parentUuid": "2dcf2504_00751682",
       "range": {
         "startLine": 241,
         "startChar": 1,
@@ -131,6 +203,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9685a8_94284a78",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56034f2d_bf5b9dc0",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cafec120_65c34b81",
@@ -154,6 +250,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c322181e_c221160d",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cafec120_65c34b81",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 11
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca98c27_cc22d31d",
@@ -167,6 +287,30 @@
       "writtenOn": "2024-07-02T16:16:33Z",
       "side": 1,
       "message": "probably need to check if the pool value is present?",
+      "range": {
+        "startLine": 268,
+        "startChar": 10,
+        "endLine": 268,
+        "endChar": 22
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0a69f6_2d7a5e80",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca98c27_cc22d31d",
       "range": {
         "startLine": 268,
         "startChar": 10,
