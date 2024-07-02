@@ -31,6 +31,7 @@ type CostReport struct {
 	unknownFields protoimpl.UnknownFields
 
 	Item []*CostReportItem `protobuf:"bytes,1,rep,name=item,proto3" json:"item,omitempty"`
+	Expr *CostReportExpr   `protobuf:"bytes,2,opt,name=expr,proto3" json:"expr,omitempty"`
 }
 
 func (x *CostReport) Reset() {
@@ -72,7 +73,257 @@ func (x *CostReport) GetItem() []*CostReportItem {
 	return nil
 }
 
-// CostReportItem is a subtotal within the ultimate CostResult.
+func (x *CostReport) GetExpr() *CostReportExpr {
+	if x != nil {
+		return x.Expr
+	}
+	return nil
+}
+
+// CostReportExpr is an expression that could be a sum or a product.
+type CostReportExpr struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Oneofs produce bad code that's too complicated, but it does enforce the
+	// invariant that we want directly so there's that. Time will tell whether
+	// this was the right call.
+	//
+	// It pains me slightly to express my dislike of oneofs. I like algebraic
+	// data types. They are quite nice. But the aggregate complexity of dealing
+	// with a bunch of protos with oneofs at several levels can get very messy
+	// very fast.
+	//
+	// Types that are assignable to Expr:
+	//
+	//	*CostReportExpr_Sum
+	//	*CostReportExpr_Product
+	Expr isCostReportExpr_Expr `protobuf_oneof:"expr"`
+}
+
+func (x *CostReportExpr) Reset() {
+	*x = CostReportExpr{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[1]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CostReportExpr) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CostReportExpr) ProtoMessage() {}
+
+func (x *CostReportExpr) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[1]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CostReportExpr.ProtoReflect.Descriptor instead.
+func (*CostReportExpr) Descriptor() ([]byte, []int) {
+	return file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *CostReportExpr) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (m *CostReportExpr) GetExpr() isCostReportExpr_Expr {
+	if m != nil {
+		return m.Expr
+	}
+	return nil
+}
+
+func (x *CostReportExpr) GetSum() *CostReportSum {
+	if x, ok := x.GetExpr().(*CostReportExpr_Sum); ok {
+		return x.Sum
+	}
+	return nil
+}
+
+func (x *CostReportExpr) GetProduct() *CostReportProduct {
+	if x, ok := x.GetExpr().(*CostReportExpr_Product); ok {
+		return x.Product
+	}
+	return nil
+}
+
+type isCostReportExpr_Expr interface {
+	isCostReportExpr_Expr()
+}
+
+type CostReportExpr_Sum struct {
+	Sum *CostReportSum `protobuf:"bytes,2,opt,name=sum,proto3,oneof"`
+}
+
+type CostReportExpr_Product struct {
+	Product *CostReportProduct `protobuf:"bytes,3,opt,name=product,proto3,oneof"`
+}
+
+func (*CostReportExpr_Sum) isCostReportExpr_Expr() {}
+
+func (*CostReportExpr_Product) isCostReportExpr_Expr() {}
+
+// CostReportSum is a sum of things.
+type CostReportSum struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Name   string            `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Number []float64         `protobuf:"fixed64,2,rep,packed,name=number,proto3" json:"number,omitempty"`
+	Item   []*CostReportItem `protobuf:"bytes,3,rep,name=item,proto3" json:"item,omitempty"`
+	Expr   []*CostReportExpr `protobuf:"bytes,4,rep,name=expr,proto3" json:"expr,omitempty"`
+}
+
+func (x *CostReportSum) Reset() {
+	*x = CostReportSum{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CostReportSum) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CostReportSum) ProtoMessage() {}
+
+func (x *CostReportSum) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CostReportSum.ProtoReflect.Descriptor instead.
+func (*CostReportSum) Descriptor() ([]byte, []int) {
+	return file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CostReportSum) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CostReportSum) GetNumber() []float64 {
+	if x != nil {
+		return x.Number
+	}
+	return nil
+}
+
+func (x *CostReportSum) GetItem() []*CostReportItem {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *CostReportSum) GetExpr() []*CostReportExpr {
+	if x != nil {
+		return x.Expr
+	}
+	return nil
+}
+
+// CostReportProduct is a product of things.
+type CostReportProduct struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Name   string            `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Number []float64         `protobuf:"fixed64,2,rep,packed,name=number,proto3" json:"number,omitempty"`
+	Item   []*CostReportItem `protobuf:"bytes,3,rep,name=item,proto3" json:"item,omitempty"`
+	Expr   []*CostReportExpr `protobuf:"bytes,4,rep,name=expr,proto3" json:"expr,omitempty"`
+}
+
+func (x *CostReportProduct) Reset() {
+	*x = CostReportProduct{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CostReportProduct) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CostReportProduct) ProtoMessage() {}
+
+func (x *CostReportProduct) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CostReportProduct.ProtoReflect.Descriptor instead.
+func (*CostReportProduct) Descriptor() ([]byte, []int) {
+	return file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CostReportProduct) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CostReportProduct) GetNumber() []float64 {
+	if x != nil {
+		return x.Number
+	}
+	return nil
+}
+
+func (x *CostReportProduct) GetItem() []*CostReportItem {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *CostReportProduct) GetExpr() []*CostReportExpr {
+	if x != nil {
+		return x.Expr
+	}
+	return nil
+}
+
+// CostReportItem is a line item within the ultimate CostResult.
 type CostReportItem struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -91,7 +342,7 @@ type CostReportItem struct {
 func (x *CostReportItem) Reset() {
 	*x = CostReportItem{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[1]
+		mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[4]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -104,7 +355,7 @@ func (x *CostReportItem) String() string {
 func (*CostReportItem) ProtoMessage() {}
 
 func (x *CostReportItem) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[1]
+	mi := &file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[4]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -117,7 +368,7 @@ func (x *CostReportItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CostReportItem.ProtoReflect.Descriptor instead.
 func (*CostReportItem) Descriptor() ([]byte, []int) {
-	return file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescGZIP(), []int{1}
+	return file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CostReportItem) GetSubtotalName() string {
@@ -155,12 +406,49 @@ var file_infra_cros_fleetcost_api_models_cost_report_proto_rawDesc = []byte{
 	0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x6d, 0x6f, 0x64, 0x65, 0x6c,
 	0x73, 0x2f, 0x63, 0x6f, 0x73, 0x74, 0x5f, 0x72, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x2e, 0x70, 0x72,
 	0x6f, 0x74, 0x6f, 0x12, 0x14, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2e, 0x61,
-	0x70, 0x69, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x22, 0x46, 0x0a, 0x0a, 0x43, 0x6f, 0x73,
-	0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x12, 0x38, 0x0a, 0x04, 0x69, 0x74, 0x65, 0x6d, 0x18,
-	0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73,
+	0x70, 0x69, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x22, 0x80, 0x01, 0x0a, 0x0a, 0x43, 0x6f,
+	0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x12, 0x38, 0x0a, 0x04, 0x69, 0x74, 0x65, 0x6d,
+	0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f,
+	0x73, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f,
+	0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x49, 0x74, 0x65, 0x6d, 0x52, 0x04, 0x69, 0x74,
+	0x65, 0x6d, 0x12, 0x38, 0x0a, 0x04, 0x65, 0x78, 0x70, 0x72, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x24, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2e, 0x61, 0x70, 0x69,
+	0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f,
+	0x72, 0x74, 0x45, 0x78, 0x70, 0x72, 0x52, 0x04, 0x65, 0x78, 0x70, 0x72, 0x22, 0xaa, 0x01, 0x0a,
+	0x0e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x45, 0x78, 0x70, 0x72, 0x12,
+	0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e,
+	0x61, 0x6d, 0x65, 0x12, 0x37, 0x0a, 0x03, 0x73, 0x75, 0x6d, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x23, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2e, 0x61, 0x70, 0x69,
+	0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f,
+	0x72, 0x74, 0x53, 0x75, 0x6d, 0x48, 0x00, 0x52, 0x03, 0x73, 0x75, 0x6d, 0x12, 0x43, 0x0a, 0x07,
+	0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x27, 0x2e,
+	0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x6d, 0x6f,
+	0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x50,
+	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x48, 0x00, 0x52, 0x07, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x42, 0x06, 0x0a, 0x04, 0x65, 0x78, 0x70, 0x72, 0x22, 0xaf, 0x01, 0x0a, 0x0d, 0x43, 0x6f,
+	0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x53, 0x75, 0x6d, 0x12, 0x12, 0x0a, 0x04, 0x6e,
+	0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12,
+	0x16, 0x0a, 0x06, 0x6e, 0x75, 0x6d, 0x62, 0x65, 0x72, 0x18, 0x02, 0x20, 0x03, 0x28, 0x01, 0x52,
+	0x06, 0x6e, 0x75, 0x6d, 0x62, 0x65, 0x72, 0x12, 0x38, 0x0a, 0x04, 0x69, 0x74, 0x65, 0x6d, 0x18,
+	0x03, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73,
 	0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73,
 	0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x49, 0x74, 0x65, 0x6d, 0x52, 0x04, 0x69, 0x74, 0x65,
-	0x6d, 0x22, 0x9c, 0x01, 0x0a, 0x0e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74,
+	0x6d, 0x12, 0x38, 0x0a, 0x04, 0x65, 0x78, 0x70, 0x72, 0x18, 0x04, 0x20, 0x03, 0x28, 0x0b, 0x32,
+	0x24, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e,
+	0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72,
+	0x74, 0x45, 0x78, 0x70, 0x72, 0x52, 0x04, 0x65, 0x78, 0x70, 0x72, 0x22, 0xb3, 0x01, 0x0a, 0x11,
+	0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x16, 0x0a, 0x06, 0x6e, 0x75, 0x6d, 0x62, 0x65, 0x72, 0x18,
+	0x02, 0x20, 0x03, 0x28, 0x01, 0x52, 0x06, 0x6e, 0x75, 0x6d, 0x62, 0x65, 0x72, 0x12, 0x38, 0x0a,
+	0x04, 0x69, 0x74, 0x65, 0x6d, 0x18, 0x03, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x66, 0x6c,
+	0x65, 0x65, 0x74, 0x63, 0x6f, 0x73, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x6d, 0x6f, 0x64, 0x65,
+	0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x49, 0x74, 0x65,
+	0x6d, 0x52, 0x04, 0x69, 0x74, 0x65, 0x6d, 0x12, 0x38, 0x0a, 0x04, 0x65, 0x78, 0x70, 0x72, 0x18,
+	0x04, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x63, 0x6f, 0x73,
+	0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x43, 0x6f, 0x73,
+	0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x45, 0x78, 0x70, 0x72, 0x52, 0x04, 0x65, 0x78, 0x70,
+	0x72, 0x22, 0x9c, 0x01, 0x0a, 0x0e, 0x43, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74,
 	0x49, 0x74, 0x65, 0x6d, 0x12, 0x23, 0x0a, 0x0d, 0x73, 0x75, 0x62, 0x74, 0x6f, 0x74, 0x61, 0x6c,
 	0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x73, 0x75, 0x62,
 	0x74, 0x6f, 0x74, 0x61, 0x6c, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x1d, 0x0a, 0x0a, 0x72, 0x61, 0x77,
@@ -188,18 +476,28 @@ func file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescGZIP() []byte
 	return file_infra_cros_fleetcost_api_models_cost_report_proto_rawDescData
 }
 
-var file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_infra_cros_fleetcost_api_models_cost_report_proto_goTypes = []interface{}{
-	(*CostReport)(nil),     // 0: fleetcost.api.models.CostReport
-	(*CostReportItem)(nil), // 1: fleetcost.api.models.CostReportItem
+	(*CostReport)(nil),        // 0: fleetcost.api.models.CostReport
+	(*CostReportExpr)(nil),    // 1: fleetcost.api.models.CostReportExpr
+	(*CostReportSum)(nil),     // 2: fleetcost.api.models.CostReportSum
+	(*CostReportProduct)(nil), // 3: fleetcost.api.models.CostReportProduct
+	(*CostReportItem)(nil),    // 4: fleetcost.api.models.CostReportItem
 }
 var file_infra_cros_fleetcost_api_models_cost_report_proto_depIdxs = []int32{
-	1, // 0: fleetcost.api.models.CostReport.item:type_name -> fleetcost.api.models.CostReportItem
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	4, // 0: fleetcost.api.models.CostReport.item:type_name -> fleetcost.api.models.CostReportItem
+	1, // 1: fleetcost.api.models.CostReport.expr:type_name -> fleetcost.api.models.CostReportExpr
+	2, // 2: fleetcost.api.models.CostReportExpr.sum:type_name -> fleetcost.api.models.CostReportSum
+	3, // 3: fleetcost.api.models.CostReportExpr.product:type_name -> fleetcost.api.models.CostReportProduct
+	4, // 4: fleetcost.api.models.CostReportSum.item:type_name -> fleetcost.api.models.CostReportItem
+	1, // 5: fleetcost.api.models.CostReportSum.expr:type_name -> fleetcost.api.models.CostReportExpr
+	4, // 6: fleetcost.api.models.CostReportProduct.item:type_name -> fleetcost.api.models.CostReportItem
+	1, // 7: fleetcost.api.models.CostReportProduct.expr:type_name -> fleetcost.api.models.CostReportExpr
+	8, // [8:8] is the sub-list for method output_type
+	8, // [8:8] is the sub-list for method input_type
+	8, // [8:8] is the sub-list for extension type_name
+	8, // [8:8] is the sub-list for extension extendee
+	0, // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_infra_cros_fleetcost_api_models_cost_report_proto_init() }
@@ -221,6 +519,42 @@ func file_infra_cros_fleetcost_api_models_cost_report_proto_init() {
 			}
 		}
 		file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CostReportExpr); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CostReportSum); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CostReportProduct); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*CostReportItem); i {
 			case 0:
 				return &v.state
@@ -233,13 +567,17 @@ func file_infra_cros_fleetcost_api_models_cost_report_proto_init() {
 			}
 		}
 	}
+	file_infra_cros_fleetcost_api_models_cost_report_proto_msgTypes[1].OneofWrappers = []interface{}{
+		(*CostReportExpr_Sum)(nil),
+		(*CostReportExpr_Product)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_cros_fleetcost_api_models_cost_report_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
