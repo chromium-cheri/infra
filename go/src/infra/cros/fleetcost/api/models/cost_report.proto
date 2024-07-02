@@ -11,9 +11,31 @@ option go_package = "infra/cros/fleetcost/api/models;fleetcostpb";
 // CostReport is a breakdown of the subtotals of cost.
 message CostReport {
     repeated CostReportItem item = 1;
+    CostReportExpr expr = 2;
 }
 
-// CostReportItem is a subtotal within the ultimate CostResult.
+// CostReportLabel is semantic information about an intermediate expression,
+// so far just a name.
+message CostReportLabel {
+    string name = 1;
+}
+
+// CostReportExpr is an expression that could be a sum, a product or an identity.
+message CostReportExpr {
+    CostReportLabel label = 1;
+    enum Operation {
+        UNKNOWN = 0;
+        IDENTITY = 1;
+        SUM = 2;
+        PRODUCT = 3;
+    }
+    Operation operation = 2;
+    repeated double number = 3;
+    repeated CostReportItem item = 4;
+    repeated CostReportExpr expr = 5;
+}
+
+// CostReportItem is a line item within the ultimate CostResult.
 message CostReportItem {
     string subtotal_name = 1;
     double raw_figure = 2;
