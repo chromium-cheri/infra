@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5219078_21b3bed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T21:10:48Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "53bbda08360fd7794a988291886678b2a356e185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f0635_01bf1c1e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T21:10:48Z",
+      "side": 1,
+      "message": "nits: redundant note here and other places.",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 38
+      },
+      "revId": "53bbda08360fd7794a988291886678b2a356e185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
