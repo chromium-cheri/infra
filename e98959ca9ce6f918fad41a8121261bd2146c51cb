@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c0f12e_8744bc50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-02T05:24:48Z",
+      "side": 1,
+      "message": "Can you share a screenshot?",
+      "revId": "e98959ca9ce6f918fad41a8121261bd2146c51cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38952985_7aa32fea",
+        "filename": "go/src/infra/build/siso/webui/_steps.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-02T05:24:48Z",
+      "side": 1,
+      "message": "Is the size needed to be fixed?",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "e98959ca9ce6f918fad41a8121261bd2146c51cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecbe4b26_e60858ca",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-02T05:24:48Z",
+      "side": 1,
+      "message": "Looks like unrelated to timeline? or please update the desc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "e98959ca9ce6f918fad41a8121261bd2146c51cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
