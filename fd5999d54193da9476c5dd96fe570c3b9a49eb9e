@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb320ad_d4c3d019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T20:01:25Z",
+      "side": 1,
+      "message": "please also fix the failed tests",
+      "revId": "fd5999d54193da9476c5dd96fe570c3b9a49eb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eff8cd4_cd0916df",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T20:01:25Z",
+      "side": 1,
+      "message": "please use `errors.Reason(...).Err()` for consistency.",
+      "range": {
+        "startLine": 169,
+        "startChar": 13,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "fd5999d54193da9476c5dd96fe570c3b9a49eb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b415a5b4_6770ef85",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T20:01:25Z",
+      "side": 1,
+      "message": "please sort by proper groups.",
+      "revId": "fd5999d54193da9476c5dd96fe570c3b9a49eb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5d6114_59cf70e9",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T20:01:25Z",
+      "side": 1,
+      "message": "nits: wonder if that can be wrapped in single function for simplicity? and then used.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "fd5999d54193da9476c5dd96fe570c3b9a49eb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
