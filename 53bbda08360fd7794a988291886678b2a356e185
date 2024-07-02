@@ -39,6 +39,30 @@
       },
       "revId": "53bbda08360fd7794a988291886678b2a356e185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d29b81_4b4adb9f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T21:15:59Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "6e5f0635_01bf1c1e",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 38
+      },
+      "revId": "53bbda08360fd7794a988291886678b2a356e185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
