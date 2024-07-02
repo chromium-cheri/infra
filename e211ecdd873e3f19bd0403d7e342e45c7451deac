@@ -98,6 +98,30 @@
       },
       "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937d2629_aad996ca",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-02T03:34:58Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/sync#Map.Range? But the code would be complex unnecessarily. \nSo sync.Mutex with map is also fine to me.",
+      "parentUuid": "16bcb26f_0665a3df",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
