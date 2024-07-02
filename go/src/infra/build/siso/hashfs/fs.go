@@ -983,6 +983,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			e, _, ok := hfs.dirLookup(ctx, execRoot, ent.Name)
 			if !ok {
 				clog.Warningf(ctx, "failed to update: no entry %s", ent.Name)
+
 				continue
 			}
 			if e.getMtime().Equal(ent.ModTime) || e.getDir() != nil {
