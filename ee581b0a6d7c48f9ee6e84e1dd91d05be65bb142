@@ -22,6 +22,30 @@
       },
       "revId": "ee581b0a6d7c48f9ee6e84e1dd91d05be65bb142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5dd8262_8cb684c5",
+        "filename": "go/src/infra/device_manager/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T16:27:16Z",
+      "side": 1,
+      "message": "whoops looks like that isn\u0027t used since we require ctx to be passed in for each function. I can remove it",
+      "parentUuid": "998db5f9_0995efdc",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "ee581b0a6d7c48f9ee6e84e1dd91d05be65bb142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
