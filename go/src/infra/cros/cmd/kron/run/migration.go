@@ -19,12 +19,12 @@ var (
 // migrated to Kron or not.
 func isAllowed(config *suschpb.SchedulerConfig) bool {
 	// Disallow multi-dut and firmware configs.
-	if configparser.IsMultiDut(config) || configparser.IsFirmware(config) {
+	if configparser.IsFirmware(config) {
 		return false
 	}
 
 	// Allow NEW_BUILD, DAILY, WEEKLY, and FORTNIGHTLY configs.
-	if config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_NEW_BUILD || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_DAILY || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_WEEKLY || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_FORTNIGHTLY {
+	if config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_NEW_BUILD || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_DAILY || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_WEEKLY || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_FORTNIGHTLY || config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_MULTI_DUT {
 		return true
 	}
 

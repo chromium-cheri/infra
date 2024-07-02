@@ -6,6 +6,7 @@ package run
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"sync"
@@ -21,6 +22,8 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 
 	"infra/cros/cmd/kron/buildbucket"
+	"infra/cros/cmd/kron/builds"
+	"infra/cros/cmd/kron/cloudsql"
 	"infra/cros/cmd/kron/common"
 	"infra/cros/cmd/kron/configparser"
 	"infra/cros/cmd/kron/ctprequest"
@@ -225,6 +228,16 @@ func buildCTPRequests(buildToConfigsMap map[*kronpb.Build][]*suschpb.SchedulerCo
 		}
 	}
 	return requests, nil
+}
+
+// TODO:
+func buildMultiDUTCTPRequest(config *suschpb.SchedulerConfig, primaryBoard, primaryModel, primaryBuildTarget, buildVersion, branchTrigger string, milestone int64, targetOptions configparser.MultiDutTargetOptions) (*ctpEvent, error) {
+	request := ctprequest.BuildCTPRequest(config, primaryBoard, primaryModel, primaryBuildTarget, strconv.FormatInt(milestone, 10), buildVersion, branchTrigger)
+	return &ctpEvent{
+		event:      &kronpb.Event{},
+		ctpRequest: request,
+		config:     config,
+	}, nil
 }
 
 // generateBuilderTags generates a list of BuildBucket String pairs which will
@@ -657,4 +670,178 @@ func scheduleBatches(batches []*ctpEventBatch, isProd, dryRun bool, projectID st
 	wg.Wait()
 
 	return nil
+}
+
+func fetchTriggeredConfigs(kronBuilds []*kronpb.Build, suiteSchedulerConfigs *configparser.SuiteSchedulerConfigs, fetchConfigsByBuildTarget func(target configparser.BuildTarget) configparser.ConfigList) (map[*kronpb.Build][]*suschpb.SchedulerConfig, error) {
+	// Build the list of all configs triggered by the ingested build images.
+	common.Stdout.Println("Gathering all configs triggered from retrieved build images.")
+
+	// Group the list of configs by the kron build which triggered them. This
+	// will save us time later on recomputing which config needs what builds.
+	//
+	// NOTE: While the build is unique as it is the map key, the configs may be
+	// found in multiple map buckets. This is because each config likely targets
+	// multiple build targets.
+	buildToConfigsMap := map[*kronpb.Build][]*suschpb.SchedulerConfig{}
+	for _, build := range kronBuilds {
+		// Gather all configs which are triggered by the current builds
+		// buildTarget.
+		//
+		// NOTE: This cache is formed at the beginning of the run when we ingest
+		// the ToT SuiteScheduler configs.
+		configs := fetchConfigsByBuildTarget(configparser.BuildTarget(build.BuildTarget))
+
+		// Iterate through the triggered configs and verify that they should be
+		// triggered in this run.
+		for _, config := range configs {
+			// If the build's milestone did not match the config's targeted
+			// branches then do not add this config to the build's to run list.
+			targeted, _, err := totmanager.IsTargetedBranch(int(build.Milestone), config.Branches)
+			if err != nil {
+				return nil, err
+			}
+			if !targeted {
+				common.Stdout.Printf("Config %s did not match milestone %d for buildTarget %s on build %s\n", config.Name, build.Milestone, build.BuildTarget, build.BuildUuid)
+				continue
+			}
+			common.Stdout.Printf("Config %s matched with build %s for buildTarget %s and milestone %d", config.Name, build.BuildUuid, build.BuildTarget, build.Milestone)
+
+			// If this is the first entry to the map create a list that we can
+			// append to.
+			if _, ok := buildToConfigsMap[build]; !ok {
+				buildToConfigsMap[build] = []*suschpb.SchedulerConfig{}
+			}
+
+			buildToConfigsMap[build] = append(buildToConfigsMap[build], config)
+		}
+	}
+
+	buildToConfigsMap = filterUnmigratedConfigs(buildToConfigsMap)
+
+	common.Stdout.Printf("%d builds being sent", len(buildToConfigsMap))
+	return buildToConfigsMap, nil
+}
+
+// scheduleRequests generates CTP Requests, batches them into BuildBucket
+// requests, and Schedules them via the BuildBucket API.
+//
+// NOTE: This is a generic version of the ScheduleRequests command used by
+// NEW_BUILD and TIMED_EVENT command types.
+func scheduleRequests(kronBuildMap map[*kronpb.Build][]*suschpb.SchedulerConfig, suiteSchedulerConfigs *configparser.SuiteSchedulerConfigs, authOpts *authcli.Flags, projectID string, isProd, dryRun bool) error {
+	// Build CTP Requests for all triggered configs.
+	ctpRequests, err := buildCTPRequests(kronBuildMap, suiteSchedulerConfigs)
+	if err != nil {
+		return err
+	}
+
+	// Limit the number of requests we launch if running in the staging
+	// environment.
+	if !isProd {
+		ctpRequests = limitStagingRequests(ctpRequests)
+	}
+
+	if len(ctpRequests) == 0 {
+		common.Stdout.Println("No CTP requests to schedule")
+		return nil
+	}
+
+	// Map the ctpEvents by the shared SuiteScheduler Config.
+	ctpMapByConfig := mapEventsByConfig(ctpRequests)
+
+	// Pre-batch the requests according to the max batch size.
+	batches, err := batchCTPRequests(ctpMapByConfig, isProd, dryRun)
+	if err != nil {
+		return err
+	}
+
+	return scheduleBatches(batches, isProd, dryRun, projectID, authOpts)
+}
+
+const isWriter = true
+
+// TODO: Rename
+func createBuildsPublishingClients(ctx context.Context, projectID string, isProd bool) (pubsub.PublishClient, cloudsql.Client, error) {
+	common.Stdout.Printf("Initializing client for pub sub topic %s on project %s", common.BuildsPubSubTopic, projectID)
+	psClient, err := pubsub.InitPublishClient(ctx, projectID, common.BuildsPubSubTopic)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	// Initialize PSQL client for long term storage insertion.
+	sqlClient, err := cloudsql.InitBuildsClient(ctx, isProd, isWriter)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return psClient, sqlClient, nil
+
+}
+
+// publishBuild uploads each build information proto to our long term storage
+// PSQL database and our Pub/Sub metrics pipeline.
+//
+// NOTE: We will attempt to write the build message to the PSQL DB before we try
+// uploading to pubsub. Since the BuildUUID is a hash, we will not be able to
+// upload the build twice.
+func publishBuild(ctx context.Context, kronBuild *kronpb.Build, psClient pubsub.PublishClient, sqlClient cloudsql.Client) error {
+	common.Stdout.Printf("Publishing build %s for build target %s and milestone %d to long term storage", kronBuild.BuildUuid, kronBuild.BuildTarget, kronBuild.Milestone)
+
+	// Convert the build to a PSQL compatible type.
+	psqlBuild, err := cloudsql.ConvertBuildToPSQLRow(kronBuild)
+	if err != nil {
+		return err
+	}
+
+	// Insert the row into Cloud SQL PSQL.
+	_, err = sqlClient.Exec(ctx, cloudsql.InsertBuildsTemplate, cloudsql.RowToSlice(psqlBuild)...)
+	if err != nil {
+		return err
+	}
+	common.Stdout.Printf("Published build %s for build target %s and milestone %d to PSQL", kronBuild.BuildUuid, kronBuild.BuildTarget, kronBuild.Milestone)
+
+	// Publish the build to Pub/Sub.
+	data, err := protojson.Marshal(kronBuild)
+	if err != nil {
+		return err
+	}
+	err = psClient.PublishMessage(ctx, data)
+	if err != nil {
+		return err
+	}
+	common.Stdout.Printf("Published build %s for build target %s and milestone %d to pub sub", kronBuild.BuildUuid, kronBuild.BuildTarget, kronBuild.Milestone)
+
+	return nil
+}
+
+// TODO:
+func fetchRequiredBuildsFromLTS(ctx context.Context, requiredBuildsList []*builds.RequiredBuild, isProd bool) ([]*kronpb.Build, error) {
+	// Generate a human readable string for logging requiredBuildsList.
+	buildsList, err := json.MarshalIndent(requiredBuildsList, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+
+	common.Stdout.Printf("The following %d builds are being requested from long term storage", len(requiredBuildsList))
+	common.Stdout.Printf("************************************************")
+	common.Stdout.Printf(string(buildsList))
+	common.Stdout.Printf("************************************************")
+
+	common.Stdout.Println("Fetching Builds from PSQL long term storage")
+	fetchedBuilds, err := builds.FetchBuildsFromPSQL(ctx, requiredBuildsList, isProd)
+	if err != nil {
+		return nil, err
+	}
+
+	// Generate a human readable string for logging fetchedBuilds.
+	fetchedBuildsList, err := json.MarshalIndent(fetchedBuilds, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+
+	common.Stdout.Printf("The following %d builds were fetched from long term storage", len(fetchedBuilds))
+	common.Stdout.Printf("************************************************")
+	common.Stdout.Printf(string(fetchedBuildsList))
+	common.Stdout.Printf("************************************************")
+
+	return fetchedBuilds, nil
 }
