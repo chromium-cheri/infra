@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c758eed_0a6d660e",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T20:03:57Z",
+      "side": 0,
+      "message": "accidentally added this file, fixed",
+      "parentUuid": "2da9ee34_5b882b63",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "e9987be265d44d0d38f51257a674895fef22efee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede9b109_77a3ca46",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-02T20:01:25Z",
       "side": 0,
       "message": "i think we need it when shivas run in scripts",
+      "range": {
+        "startLine": 71,
+        "startChar": 39,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "e9987be265d44d0d38f51257a674895fef22efee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98653cf_7f5d6b5e",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T20:03:57Z",
+      "side": 0,
+      "message": "accidentally added this file, fixed",
+      "parentUuid": "ede9b109_77a3ca46",
       "range": {
         "startLine": 71,
         "startChar": 39,
