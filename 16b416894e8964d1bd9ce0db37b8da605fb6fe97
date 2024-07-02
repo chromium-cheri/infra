@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e30ebb0_d2bf76c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-07-02T21:34:47Z",
+      "side": 1,
+      "message": "I removed the `SAE-EXT-KEY` feature from the NUCs. However, doing so will make it so that we don\u0027t run the SimpleConnect AKM24 tests on the NUCs in addition to the RoamFT AKM24 tests. I think this should be okay since the U6Lites should already test the SimpleConnect and RoamFT AKM24 functionality.\n\nIf we really want to run SimpleConnect AKM24 tests on the NUCs, I can instead add an `FT-SAE-EXT-KEY` that would only include the openwrt routers.",
+      "revId": "16b416894e8964d1bd9ce0db37b8da605fb6fe97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
