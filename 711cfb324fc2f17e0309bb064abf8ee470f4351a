@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d775033_8181c17b",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T16:16:33Z",
+      "side": 1,
+      "message": "please wrap to the function and print err if it happens",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 61
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7d1227_a336b2f8",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T16:16:33Z",
+      "side": 1,
+      "message": "maybe extend to 3-5 minutes? as that seems very intensive.",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcf2504_00751682",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T16:16:33Z",
+      "side": 1,
+      "message": "why do you need it here if cancel in defer?",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 62
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56034f2d_bf5b9dc0",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T16:16:33Z",
+      "side": 1,
+      "message": "rename to `releaseDMLease`",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d9840e8_c73cbeaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "\tdefer releaseDMLease(context.Background(), lg, leaseID, pool)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\treturn releaseDMLease(context.Background(), lg, leaseID, pool)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "// releaseDMLease cancels the given Device Manager lease.\nfunc releaseDMLease(ctx context.Context, lg logger.Logger, leaseID, pool string) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafec120_65c34b81",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T16:16:33Z",
+      "side": 1,
+      "message": "please log that lease is released.",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 11
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca98c27_cc22d31d",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T16:16:33Z",
+      "side": 1,
+      "message": "probably need to check if the pool value is present?",
+      "range": {
+        "startLine": 268,
+        "startChar": 10,
+        "endLine": 268,
+        "endChar": 22
+      },
+      "revId": "711cfb324fc2f17e0309bb064abf8ee470f4351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
