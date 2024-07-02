@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f316b3b_52ca9513",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-02T02:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f038b383_9a6b21ac",
+      "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648138ae_95341418",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-07-02T02:49:39Z",
       "side": 1,
       "message": "Can `sync.Map` be used for this?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bcb26f_0665a3df",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-02T02:54:23Z",
+      "side": 1,
+      "message": "sync.Map has no range over key?\nwe don\u0027t need synchronize for it after eg.Wait",
+      "parentUuid": "648138ae_95341418",
       "range": {
         "startLine": 138,
         "startChar": 0,
