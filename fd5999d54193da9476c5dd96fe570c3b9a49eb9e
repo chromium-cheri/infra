@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e2397c_411bf99b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T20:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eff8cd4_cd0916df",
+      "range": {
+        "startLine": 169,
+        "startChar": 13,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "fd5999d54193da9476c5dd96fe570c3b9a49eb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b415a5b4_6770ef85",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-07-02T20:01:25Z",
       "side": 1,
       "message": "nits: wonder if that can be wrapped in single function for simplicity? and then used.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "fd5999d54193da9476c5dd96fe570c3b9a49eb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e45a4f4_9083d4a8",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T20:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5d6114_59cf70e9",
       "range": {
         "startLine": 108,
         "startChar": 2,
