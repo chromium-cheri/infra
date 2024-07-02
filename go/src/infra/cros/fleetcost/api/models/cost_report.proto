@@ -11,9 +11,50 @@ option go_package = "infra/cros/fleetcost/api/models;fleetcostpb";
 // CostReport is a breakdown of the subtotals of cost.
 message CostReport {
     repeated CostReportItem item = 1;
+    CostReportExpr expr = 2;
 }
 
-// CostReportItem is a subtotal within the ultimate CostResult.
+// CostReportLabel is semantic information about an intermediate expression,
+// so far just a name.
+message CostReportLabel {
+    string name = 1;
+}
+
+// CostReportExpr is an expression that could be a sum, a product or an identity.
+message CostReportExpr {
+    CostReportLabel label = 1;
+    enum Operation {
+        UNKNOWN = 0;
+        // IDENTITY returns the leftmost value.
+        // It is an error to have multiple arguments within an identity expression.
+        IDENTITY = 1;
+        // SUM returns the sum of all the arguments
+        SUM = 2;
+        // PRODUCT returns the product of all the argument.
+        PRODUCT = 3;
+    }
+    Operation operation = 2;
+    // These are all the arguments to the expression, in order.
+    // In order to put a "lighter" argument after a "heavier" one,
+    // You must quote the argument using the IDENTITY operation and
+    // put it in its own expression.
+    repeated CostReportScalar number = 3;
+    repeated CostReportItem item = 4;
+    repeated CostReportExpr expr = 5;
+}
+
+// CostReportScalar a scalar is just a number.
+//
+// It is a double. Nothing fancy like a matrix or a quaternion.
+message CostReportScalar {
+    CostReportScalar label = 1;
+    double value = 2;
+}
+
+// CostReportItem is a line item within the ultimate CostResult.
+//
+// An item is always a unit of currency and the prototypical item
+// is the result of a database lookup within the cost service.
 message CostReportItem {
     string subtotal_name = 1;
     double raw_figure = 2;
