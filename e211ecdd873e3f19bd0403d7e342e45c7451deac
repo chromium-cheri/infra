@@ -122,6 +122,30 @@
       },
       "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed61d3c6_3713fddd",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-02T03:36:46Z",
+      "side": 1,
+      "message": "I feel sync.Range would be difficult to understand than range on map...",
+      "parentUuid": "937d2629_aad996ca",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
