@@ -165,7 +165,7 @@ func (a *Application) UploadCIPDAll(ctx context.Context, pkgs []actions.Package)
 	defer filesystem.RemoveAll(tmp)
 
 	for _, pkg := range pkgs {
-		if err = a.uploadCIPD(ctx, clt, tmp, pkg); err != nil {
+		if err = a.uploadCIPD(ctx, clt, stringset.New(len(pkgs)), tmp, pkg); err != nil {
 			return
 		}
 	}
@@ -181,18 +181,24 @@ type provenanceClient interface {
 // uploadCIPD uploads the package provided. If reporter function is not nil,
 // it will be called after the cipd file generated in tmp, to report the
 // cipd package to snoopy service.
-func (a *Application) uploadCIPD(ctx context.Context, clt provenanceClient, tmp string, pkg actions.Package) (err error) {
+func (a *Application) uploadCIPD(ctx context.Context, clt provenanceClient, uploaded stringset.Set, tmp string, pkg actions.Package) (err error) {
 	cipdPkg := toCIPDPackage(pkg)
-	if cipdPkg == nil {
+	if cipdPkg == nil || uploaded.Has(cipdPkg.ActionID) {
 		return nil
 	}
+
+	defer func() {
+		if err == nil {
+			uploaded.Add(cipdPkg.ActionID)
+		}
+	}()
 
 	// Recursively upload package's dependencies
 	var deps []actions.Package
 	deps = append(deps, cipdPkg.BuildDependencies...)
 	deps = append(deps, cipdPkg.RuntimeDependencies...)
 	for _, dep := range deps {
-		if err = a.uploadCIPD(ctx, clt, tmp, dep); err != nil {
+		if err = a.uploadCIPD(ctx, clt, uploaded, tmp, dep); err != nil {
 			return
 		}
 	}
