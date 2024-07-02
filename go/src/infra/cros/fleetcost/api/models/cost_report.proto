@@ -11,9 +11,38 @@ option go_package = "infra/cros/fleetcost/api/models;fleetcostpb";
 // CostReport is a breakdown of the subtotals of cost.
 message CostReport {
     repeated CostReportItem item = 1;
+    CostReportExpr expr = 2;
 }
 
-// CostReportItem is a subtotal within the ultimate CostResult.
+// CostReportExpr is an expression that could be a sum or a product.
+message CostReportExpr {
+    string name = 1;
+    // Oneofs produce bad code that's too complicated, but it does enforce the
+    // invariant that we want directly so there's that. Time will tell whether
+    // this was the right call.
+    oneof expr {
+        CostReportSum sum = 2;
+        CostReportProduct product = 3;
+    }
+}
+
+// CostReportSum is a sum of things.
+message CostReportSum {
+    string name = 1;
+    repeated double number = 2;
+    repeated CostReportItem item = 3;
+    repeated CostReportExpr expr = 4;
+}
+
+// CostReportProduct is a product of things.
+message CostReportProduct {
+    string name = 1;
+    repeated double number = 2;
+    repeated CostReportItem item = 3;
+    repeated CostReportExpr expr = 4;
+}
+
+// CostReportItem is a line item within the ultimate CostResult.
 message CostReportItem {
     string subtotal_name = 1;
     double raw_figure = 2;
