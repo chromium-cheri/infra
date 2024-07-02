@@ -9,6 +9,7 @@ package localexec
 import (
 	"os/exec"
 	"syscall"
+	"time"
 
 	epb "infra/build/siso/execute/proto"
 )
@@ -21,6 +22,8 @@ func rusage(cmd *exec.Cmd) *epb.Rusage {
 			Majflt:  int64(u.Majflt),
 			Inblock: int64(u.Inblock),
 			Oublock: int64(u.Oublock),
+			Utime:   time.Duration(u.Utime.Sec*time.Second + u.Utime.Usec*time.Microseconds),
+			Stime:   time.Duration(u.Stime.Sec*time.Second + u.Stime.Usec*time.Microseconds),
 		}
 	}
 	return nil
