@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f038b383_9a6b21ac",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-02T02:49:39Z",
+      "side": 1,
+      "message": "nit: this empty line isn\u0027t necessary?",
+      "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648138ae_95341418",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-02T02:49:39Z",
+      "side": 1,
+      "message": "Can `sync.Map` be used for this?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "e211ecdd873e3f19bd0403d7e342e45c7451deac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
