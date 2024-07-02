@@ -1,0 +1,138 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2885790_6c1b9723",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T22:18:44Z",
+      "side": 1,
+      "message": "we can also drop this type here, as next one is string also.",
+      "range": {
+        "startLine": 22,
+        "startChar": 64,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7f0a5b_2ae7384b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T22:18:44Z",
+      "side": 1,
+      "message": "nits: please add test with providing fake client here to test the proper method was called.",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 42
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0848dc75_8a2f8e08",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T22:18:44Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"go.chromium.org/luci/appengine/gaemiddleware\" is deprecated: many parts of this package don\u0027t work at all on the GAE second-gen runtime. Instead use go.chromium.org/luci/server in combination with go.chromium.org/luci/server/gaeemulation module to get Cloud Datastore support.\n\nPlease fix.",
+      "parentUuid": "2e30bc91_0c10125c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb6339c_0abc22b2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T22:18:44Z",
+      "side": 1,
+      "message": "maybe also print received pools here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dfe93ecc_bc6c6ea4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\tlogging.Infof(c.Request.Context(), \"found pools for bot %s: %s\", botID, pools)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f126666_fd28b5ed",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-02T22:18:44Z",
+      "side": 1,
+      "message": "can we wrap t to 2 functions\n1) CreateUFSClient\n2) GetFirstPoolPerHostname() +  validation of present of having a pool\n\nso we can use them any where and also reduce duplication and complexity of the code.",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
