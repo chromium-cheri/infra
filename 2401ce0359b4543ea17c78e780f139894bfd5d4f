@@ -16,6 +16,24 @@
       "message": "please test the cl and sent for merge \n\nto run please use `go run main.go recovery {DUT-name}`",
       "revId": "2401ce0359b4543ea17c78e780f139894bfd5d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cd02fd_9f64cb26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-02T14:36:37Z",
+      "side": 1,
+      "message": "launched a BB task thru Scheduke 🎉\n\nhttps://chromeos-swarming.appspot.com/tasklist?f\u003dadmin-session%3A496772c3-4af9-4853-9885-53d69b67c96f",
+      "parentUuid": "e28979cf_af1dac65",
+      "revId": "2401ce0359b4543ea17c78e780f139894bfd5d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
