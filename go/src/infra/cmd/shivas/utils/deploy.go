@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Package utils contains utility functions for Shivas.
 package utils
 
 import (
@@ -9,9 +10,12 @@ import (
 	"fmt"
 	"io"
 
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/shivas/site"
+	"infra/libs/fleet/device"
+	"infra/libs/fleet/scheduling/schedulers"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/swarming"
 	ufsUtil "infra/unifiedfleet/app/util"
@@ -24,6 +28,10 @@ import (
 type DeployTaskParams struct {
 	// Client interfaces with Buildbucket.
 	Client buildbucket.Client
+	// GetPoolsClient fetches pools for devices. Typically just a UFS client.
+	GetPoolsClient device.GetPoolsClient
+	// AuthOpts contains env specific auth options.
+	AuthOpts auth.Options
 	// Env contains env specific configs.
 	Env site.Environment
 	// Unit is the name of the DUT within Inventory database.
@@ -77,7 +85,18 @@ func ScheduleDeployTask(ctx context.Context, params DeployTaskParams) error {
 			fmt.Sprintf("version:%s", v),
 		},
 	}
-	url, _, err := buildbucket.ScheduleTask(ctx, params.Client, v, p, "shivas")
+	pools, err := device.GetPools(ctx, params.GetPoolsClient, params.Unit)
+	if err != nil {
+		return errors.Annotate(err, "getting pools for device %s", params.Unit).Err()
+	}
+	if len(pools) == 0 {
+		return fmt.Errorf("found no pool for device %s", params.Unit)
+	}
+	sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], params.AuthOpts)
+	if err != nil {
+		return errors.Annotate(err, "initializing Scheduke client").Err()
+	}
+	url, _, err := buildbucket.CreateTask(ctx, params.Client, sc, v, p, "shivas")
 	if err != nil {
 		return errors.Annotate(err, "schedule deploy task").Err()
 	}

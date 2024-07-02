@@ -12,6 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/errors"
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	"go.chromium.org/luci/auth/client/authcli"
@@ -175,6 +176,11 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 		}
 	}
 
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "getting auth opts").Err()
+	}
+
 	// Check and start deploy tasks for required Labstations.
 	if len(deployTasks) > 0 {
 		bbClient, err := createBBClient(ctx, c.authFlags)
@@ -187,6 +193,8 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 			if c.forceDeploy || c.isDeployTaskRequired(req) {
 				deployParams := utils.DeployTaskParams{
 					Client:           bbClient,
+					GetPoolsClient:   ic,
+					AuthOpts:         authOpts,
 					Env:              e,
 					Unit:             req.MachineLSE.GetHostname(),
 					SessionTag:       sessionTag,
