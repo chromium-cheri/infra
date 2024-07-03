@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50f1d20_b036f16c",
+        "filename": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-03T19:20:35Z",
+      "side": 1,
+      "message": "true, but in this case it\u0027s exactly one level.\n\nAnother way to do this would be to just define the semantics of an expression with both a sum and a product, e.g. that if both are defined, then this is always:\n\n  * compute the sum (0 if absent)\n  * compute the product (0 if absent)\n  * add them\n\nFollowing this, I would consider just inlining Sum like:\n\n```\nmessage CostReportSum {\n  string name \u003d 1;\n  repeated CostReportItem item \u003d 2;\n  // This would be used if you want a particular group of items/sums/products to \n  // have a different `name`.\n  repeated CostReportSum sum \u003d 3;\n  repeated CostReportProduct product \u003d 4;\n}\n```\n\nI\u0027m actually a bit unsure about just `name` though - maybe this should be a Label\nmessage which has a name, but also can have structured pointers to sources (e.g. where a particular labeled thing came from).\n\nAlso, thinking about this, I wonder if something like the following might be\neven simpler?\n\n```\nmessage CostReport {\n  message Label {\n    string name \u003d 1;\n    ...\n  }\n  \n  enum Operator {\n    UNKNOWN \u003d 0;\n    SUM \u003d 1;\n    PRODUCT \u003d 2;\n  }\n\n  message Aggregate {\n    Label label \u003d 1;\n    Operator op \u003d 2;\n    \n    repeated Value value \u003d 3;\n    repeated Aggregate aggregate \u003d 4;\n  }\n\n  message Value {\n    Label label \u003d 1;\n    double figure \u003d 2;\n    \n    // sub_figures are contextual values used to compute `figure` and are\n    // in context of `label`.\n    map\u003cstring, double\u003e sub_figures \u003d 3;\n    \n    // attributes are contextual values used to differentiate this Value\n    // and are in the context of `label`.\n    map\u003cstring, string\u003e attributes \u003d 4;\n  }\n}\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "04eb23fb7d4ecb664378ae0db164342ca0a1b490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
