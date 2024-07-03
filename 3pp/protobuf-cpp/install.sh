@@ -21,6 +21,9 @@ if [[ $_3PP_PLATFORM != $_3PP_TOOL_PLATFORM ]]; then  # cross compiling
   PROTOC_OPT="-Dprotobuf_BUILD_TESTS=OFF"
 fi
 
+# Workaround for https://github.com/abseil/abseil-cpp/issues/1528
+sed -i 's/absl::random_internal_mock_overload_set$//' 'third_party/abseil-cpp/absl/random/CMakeLists.txt'
+
 mkdir cmake-build
 cd cmake-build
 cmake .. \
