@@ -213,6 +213,10 @@ func NewGraph(ctx context.Context, fname string, nstate *ninjautil.State, config
 func (g *Graph) Reload(ctx context.Context) error {
 	eg, ctx := errgroup.WithContext(ctx)
 	eg.Go(func() error {
+		// gn_logs.txt may have been read, but might be regenerated
+		// by `gn gen`, so forget gn_logs.txt to read updated version
+		// correctly.
+		g.globals.hashFS.Forget(ctx, g.globals.path.ExecRoot, []string{"gn_logs.txt"})
 		// need to refresh cached entries as `gn gen` updated files
 		// but ninja manifest doesn't know what files are updated.
 		err := g.globals.hashFS.Refresh(ctx, g.globals.path.ExecRoot)
