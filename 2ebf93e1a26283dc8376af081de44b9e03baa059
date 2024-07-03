@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfa8ae9_1e33a0d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-03T14:21:34Z",
+      "side": 1,
+      "message": "this would require a refactoring of other code here and doesn\u0027t have anything to do with this CL.",
+      "parentUuid": "0848dc75_8a2f8e08",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cb6339c_0abc22b2",
