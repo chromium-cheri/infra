@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d665fa_7b8b605d",
+        "filename": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-03T20:25:41Z",
+      "side": 1,
+      "message": "Operation must be populated with a value other than UNKNOWN for the Expression to be valid.",
+      "fixSuggestions": [
+        {
+          "fixId": "f7da7cd7_79354a1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    // Operation must be populated with a value other than UNKNOWN for the\n    // Expression to be valid.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48971bce434da5340feb7712e661ca5ca52888a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e88e8b_33a6c582",
+        "filename": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-03T20:25:41Z",
+      "side": 1,
+      "message": "// This is defined in order to support operations in the future like Divide.\n// In such a scenario, to express `(Item * Item) / 20.1` the expression would\n// be:\n// \n//   expr {\n//     operation: DIVIDE\n//     expr {\n//       operation: PRODUCT\n//       item { ... }\n//       item { ... }\n//     }\n//     expr {\n//       operation: IDENTITY\n//       number: \n//     }\n//   }",
+      "fixSuggestions": [
+        {
+          "fixId": "673ff760_a88b115a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    // This is defined in order to support operations in the future like\n    // Divide.\n    // In such a scenario, to express `(Item * Item) / 20.1` the expression\n    // would be:\n    //\n    //   expr {\n    //     operation: DIVIDE\n    //     expr {\n    //       operation: PRODUCT\n    //       item { ... }\n    //       item { ... }\n    //     }\n    //     number { value: 20.1 }\n    //   }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48971bce434da5340feb7712e661ca5ca52888a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
