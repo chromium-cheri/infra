@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "635a7b33_c084a83c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-03T16:56:25Z",
+      "side": 1,
+      "message": "We\u0027d have to modify the function to accept a fake BB client as well, since there are a lot of auth-based calls to set that client up that fail if called in a test environment.\n\nAt that point, we\u0027d just be testing buildbucket.CreateTask() anyway which has its own tests with a fake Scheduling client.\n\nWhat do you think?",
+      "parentUuid": "bc7f0a5b_2ae7384b",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 42
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0848dc75_8a2f8e08",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
         "patchSetId": 2
@@ -244,6 +268,30 @@
       "writtenOn": "2024-07-03T16:02:29Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "7f126666_fd28b5ed",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18c8c00_517b728a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-03T16:56:25Z",
+      "side": 1,
+      "message": "Done, although the pool function needs to return all pools for how they are used in runRepairQueueHandler() (we can still validate that at least one exists).",
       "parentUuid": "7f126666_fd28b5ed",
       "range": {
         "startLine": 115,
