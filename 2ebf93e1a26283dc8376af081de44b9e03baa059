@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe98aebe_7c3b7b6a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-03T17:26:01Z",
+      "side": 1,
+      "message": "ok. lets move on. as next cl expected to remove legacy.",
+      "parentUuid": "635a7b33_c084a83c",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 42
+      },
+      "revId": "2ebf93e1a26283dc8376af081de44b9e03baa059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0848dc75_8a2f8e08",
