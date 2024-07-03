@@ -52,6 +52,24 @@
       "parentUuid": "9160378a_151ad980",
       "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c27899_a9373b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-03T21:48:01Z",
+      "side": 1,
+      "message": "and if you click into any build in [this builder](https://ci.chromium.org/ui/p/infra/builders/try/infra-analysis), you will see eslint always fails. I guess nobody cares about it anymore at this moment.",
+      "parentUuid": "6ddd85ca_ad592732",
+      "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
