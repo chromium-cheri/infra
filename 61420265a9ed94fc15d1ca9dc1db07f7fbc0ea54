@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d0bd7c_d8a8ce4f",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/batch_create_ci.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-03T00:49:38Z",
+      "side": 1,
+      "message": "nit: indicator, the model is too overloaded concept in the context.",
+      "range": {
+        "startLine": 141,
+        "startChar": 50,
+        "endLine": 141,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d882e55_2ac152ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/batch_create_ci.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"board %q cannot be used in a cost indicator, use %q instead\", board, replacement)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61420265a9ed94fc15d1ca9dc1db07f7fbc0ea54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
