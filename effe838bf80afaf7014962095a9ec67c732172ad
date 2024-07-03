@@ -34,6 +34,24 @@
       "parentUuid": "861c81f2_6dd0c59d",
       "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddd85ca_ad592732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-03T21:46:24Z",
+      "side": 1,
+      "message": "acked. I looked up the commit history to find how it was added in infra.star.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2580842 is the CL, but the bug link is wrong, and I don\u0027t know the context behind. It\u0027s probably copied from the old infra config, which would probably be at least several years old now.\n\nIt seems reasonable to just kill it. 😊 thanks",
+      "parentUuid": "9160378a_151ad980",
+      "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
