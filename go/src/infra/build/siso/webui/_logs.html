@@ -1,0 +1,21 @@
+{{/* Copyright 2024 The Chromium Authors
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file. */}}
+
+{{define "sidebar"}}
+<md-list>
+  <md-list-item type="button" href="/logs/.siso_config/">
+    .siso_config
+  </md-list-item>
+  <md-list-item type="button" href="/logs/siso_output/">
+    siso_output
+  </md-list-item>
+  <md-list-item type="button" href="/logs/siso_localexec/">
+    siso_localexec
+  </md-list-item>
+</md-list>
+{{end}}
+
+{{define "content"}}
+<pre>{{.file_contents}}</pre>
+{{end}}
