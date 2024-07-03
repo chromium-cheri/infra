@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57653c5e_39a210d0",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-03T02:53:19Z",
+      "side": 1,
+      "message": "Hmm, gn_logs.txt is a Chromium specific file. Is it possible to handle this issue in Siso config?\nhttps://source.chromium.org/chromium/chromium/src/+/main:BUILD.gn;l\u003d1774;drc\u003d550b72646ea0982984ee95b5096d681c1afc2989",
+      "range": {
+        "startLine": 219,
+        "startChar": 100,
+        "endLine": 219,
+        "endChar": 111
+      },
+      "revId": "43842ca036ea2ff6cc8fb08b43bb5fc5c9cac9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
