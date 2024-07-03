@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861c81f2_6dd0c59d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-03T21:34:36Z",
+      "side": 1,
+      "message": "LGTM, but can we add the owner of eslint in this CL? They might not realize that it has never worked and may want to make it work instead of getting it removed.",
+      "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
