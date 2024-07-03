@@ -16,6 +16,24 @@
       "message": "LGTM, but can we add the owner of eslint in this CL? They might not realize that it has never worked and may want to make it work instead of getting it removed.",
       "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9160378a_151ad980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-03T21:37:31Z",
+      "side": 1,
+      "message": "it doesn\u0027t look like there\u0027s a clear ownership here: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/tricium/functions/eslint/\n\nbtw, this is the only places as far as I can tell use the eslint analyzer.",
+      "parentUuid": "861c81f2_6dd0c59d",
+      "revId": "effe838bf80afaf7014962095a9ec67c732172ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
