@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb5c85f_1e2ab0b5",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-04T08:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c0aa2d_5054ce56",
+      "range": {
+        "startLine": 73,
+        "startChar": 24,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "50a624fc59b0869d95a8647c5a3f065b0a336707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf979efa_82b143da",
