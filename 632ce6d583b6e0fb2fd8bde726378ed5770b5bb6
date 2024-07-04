@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05308e7f_70cf9c64",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-04T03:09:30Z",
+      "side": 1,
+      "message": "Why does this slash necessary?",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30a5bc5a_9012f0bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\thttp.HandleFunc(\"/logs/{file}\", func(w http.ResponseWriter, r *http.Request) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "632ce6d583b6e0fb2fd8bde726378ed5770b5bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb901fbe_76134948",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-04T03:09:30Z",
+      "side": 1,
+      "message": "nit: you can pass this list to the template so that it can generate the links.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "632ce6d583b6e0fb2fd8bde726378ed5770b5bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
