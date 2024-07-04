@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9995f5e8_109b76a9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-04T04:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05308e7f_70cf9c64",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "revId": "632ce6d583b6e0fb2fd8bde726378ed5770b5bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb901fbe_76134948",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-04T03:09:30Z",
       "side": 1,
       "message": "nit: you can pass this list to the template so that it can generate the links.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "632ce6d583b6e0fb2fd8bde726378ed5770b5bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0d13b2_7b3b2c3e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-04T04:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb901fbe_76134948",
       "range": {
         "startLine": 135,
         "startChar": 2,
