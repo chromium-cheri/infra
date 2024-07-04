@@ -70,6 +70,24 @@
       "parentUuid": "d9a6795c_ff2b2e6f",
       "revId": "8285243ff03216a7f76f3a70abb946713cb9244b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba5b458_c2ffd29a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-04T06:10:46Z",
+      "side": 1,
+      "message": "I updated this CL. PTAL",
+      "parentUuid": "5198f5a1_4fd8154d",
+      "revId": "8285243ff03216a7f76f3a70abb946713cb9244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
