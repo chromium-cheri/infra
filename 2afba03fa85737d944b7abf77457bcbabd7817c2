@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa85fed_e1a4c68c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-04T08:04:08Z",
+      "side": 1,
+      "message": "I would be surprised if RBE really returned a result with missing outputs. It seems more likely that the action has a bug and fails to write outputs, or there\u0027s a race where its parent process exits before the children finished writing.\n\nSo, I think this is the wrong fix and applying it will likely mean that the actual root cause of buggy actions will never be fixed, because there\u0027s no more pressure to do so.\n\nIMHO, better to let it crash and burn and ask devs to fix their broken actions.",
+      "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
