@@ -34,6 +34,116 @@
       "parentUuid": "2aa85fed_e1a4c68c",
       "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7e3866_e65b6e60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-04T08:26:29Z",
+      "side": 1,
+      "message": "Mhm.. OK. Thank you for the explanation!",
+      "parentUuid": "6364a42f_8cd3e678",
+      "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12dcff6_e92b2dd9",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-04T08:26:29Z",
+      "side": 1,
+      "message": "s/wihtout/without/",
+      "range": {
+        "startLine": 54,
+        "startChar": 57,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea66fb55_89055fe5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/exec_remote.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tclog.Errorf(ctx, \"no outputs in action result. retry without cache lookup. b/350360391\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368bdd1a_7089994d",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-04T08:26:29Z",
+      "side": 1,
+      "message": "I find this logic a bit hard to read. What about restructuring it so that we always return true unless we catch an error with a condition before?",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "440050b6_4da661c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 458,
+                "endChar": 0
+              },
+              "replacement": "\tif result.ExitCode \u003d\u003d 0 {\n\t\t// result should have at least one output. b/350360391\n\t\tif len(result.GetOutputFiles()) \u003d\u003d 0 {\n\t\t\treturn false\n\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step.go",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 461,
+                "endChar": 0
+              },
+              "replacement": "\treturn true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
