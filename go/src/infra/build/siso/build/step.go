@@ -17,6 +17,8 @@ import (
 	"infra/build/siso/execute"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/trace"
+
+	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 )
 
 // StepDef is a build step definition.
@@ -444,4 +446,16 @@ func calculateCmdHash(cmdline, rspfileContent string) []byte {
 		fmt.Fprint(h, rspfileContent)
 	}
 	return h.Sum(nil)
+}
+
+func validateActionResult(result *rpb.ActionResult) bool {
+	if result == nil {
+		return false
+	}
+	if result.ExitCode != 0 {
+		// valid error result?
+		return true
+	}
+	// result should have at least one output. b/350360391
+	return len(result.GetOutputFiles()) > 0
 }
