@@ -192,6 +192,30 @@
       },
       "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fcec72_73590eca",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-04T09:52:24Z",
+      "side": 1,
+      "message": "I agree less indent is better. The current version LGTM, thank you!",
+      "parentUuid": "df87578a_ea3c356e",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 0
+      },
+      "revId": "2afba03fa85737d944b7abf77457bcbabd7817c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
