@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f3f89e_75e0b8a7",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-04T08:18:25Z",
+      "side": 1,
+      "message": "this could probably be simplified, was partially rewritten halfway through writing this CL",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "2a353a17ba7d308adc84eb59ff700787e34ca294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
