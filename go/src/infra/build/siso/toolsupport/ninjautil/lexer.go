@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"fmt"
 	"reflect"
+	"sync"
 )
 
 // Reference:
@@ -215,55 +216,65 @@ loop:
 			l.pos += i
 			break loop
 		}
+		if len(cur) == 0 {
+			return tokenEOF{}, nil
+		}
 		// TODO(b/254182269): Consider defining these known keywords.
-		if i := matchKeyword(cur, []byte("build")); i > 0 {
-			t = tokenBuild{tokenString(cur[:i])}
-			l.pos += i
-			break loop
-		}
-		if i := matchKeyword(cur, []byte("pool")); i > 0 {
-			t = tokenPool{tokenString(cur[:i])}
-			l.pos += i
-			break loop
-		}
-		if i := matchKeyword(cur, []byte("rule")); i > 0 {
-			t = tokenRule{tokenString(cur[:i])}
-			l.pos += i
-			break loop
-		}
-		if i := matchKeyword(cur, []byte("default")); i > 0 {
-			t = tokenDefault{tokenString(cur[:i])}
-			l.pos += i
-			break loop
-		}
-		if bytes.HasPrefix(cur, []byte("=")) {
+		switch cur[0] {
+		case 'b':
+			if i := matchKeyword(cur, []byte("build")); i > 0 {
+				t = tokenBuild{tokenString(cur[:i])}
+				l.pos += i
+				break loop
+			}
+		case 'd':
+			if i := matchKeyword(cur, []byte("default")); i > 0 {
+				t = tokenDefault{tokenString(cur[:i])}
+				l.pos += i
+				break loop
+			}
+		case 'i':
+			if i := matchKeyword(cur, []byte("include")); i > 0 {
+				t = tokenInclude{tokenString(cur[:i])}
+				l.pos += i
+				break loop
+			}
+		case 'p':
+			if i := matchKeyword(cur, []byte("pool")); i > 0 {
+				t = tokenPool{tokenString(cur[:i])}
+				l.pos += i
+				break loop
+			}
+		case 'r':
+			if i := matchKeyword(cur, []byte("rule")); i > 0 {
+				t = tokenRule{tokenString(cur[:i])}
+				l.pos += i
+				break loop
+			}
+		case 's':
+			if i := matchKeyword(cur, []byte("subninja")); i > 0 {
+				t = tokenSubninja{tokenString(cur[:i])}
+				l.pos += i
+				break loop
+			}
+		case '=':
 			t = tokenEq{tokenString(cur[:len("=")])}
 			l.pos += len("=")
 			break loop
-		}
-		if bytes.HasPrefix(cur, []byte(":")) {
-			t = tokenColon{tokenString(cur[:len(":")])}
-			l.pos += len(":")
-			break loop
-		}
-		if bytes.HasPrefix(cur, []byte("||")) {
-			t = tokenPipe2{tokenString(cur[:len("||")])}
-			l.pos += len("||")
-			break loop
-		}
-		if bytes.HasPrefix(cur, []byte("|")) {
+		case ':':
+			if bytes.HasPrefix(cur, []byte(":")) {
+				t = tokenColon{tokenString(cur[:len(":")])}
+				l.pos += len(":")
+				break loop
+			}
+		case '|':
+			if bytes.HasPrefix(cur, []byte("||")) {
+				t = tokenPipe2{tokenString(cur[:len("||")])}
+				l.pos += len("||")
+				break loop
+			}
 			t = tokenPipe{tokenString(cur[:len("|")])}
 			l.pos += len("|")
-			break loop
-		}
-		if i := matchKeyword(cur, []byte("include")); i > 0 {
-			t = tokenInclude{tokenString(cur[:i])}
-			l.pos += i
-			break loop
-		}
-		if i := matchKeyword(cur, []byte("subninja")); i > 0 {
-			t = tokenSubninja{tokenString(cur[:i])}
-			l.pos += i
 			break loop
 		}
 		if i := matchVarname(cur); i > 0 {
@@ -380,11 +391,19 @@ func matchVarref(buf []byte) (n int, simple, ok bool) {
 
 }
 
-var esbuf = EvalString{
-	s: make([]tokenStr, 0, 32),
+var esbufPool = sync.Pool{
+	New: func() any {
+		return EvalString{
+			s: make([]tokenStr, 0, 32),
+		}
+	},
 }
 
 func (l *lexer) evalString(path bool) (EvalString, error) {
+	esbuf := esbufPool.Get().(EvalString)
+	defer func() {
+		esbufPool.Put(esbuf)
+	}()
 	esbuf.s = esbuf.s[:0]
 	var s int
 loop:
@@ -421,35 +440,36 @@ loop:
 				continue
 			}
 			break loop
-		}
-		if bytes.HasPrefix(cur, []byte("$$")) {
-			esbuf.addLiteral(cur[1:2])
-			l.pos += 2
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$ ")) {
-			esbuf.addLiteral(cur[1:2])
-			l.pos += 2
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$\r\n")) {
-			l.pos += 3
-			for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
-				l.pos++
+		case '$':
+			if bytes.HasPrefix(cur, []byte("$$")) {
+				esbuf.addLiteral(cur[1:2])
+				l.pos += 2
+				continue
 			}
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$\n")) {
-			l.pos += 2
-			for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
-				l.pos++
+			if bytes.HasPrefix(cur, []byte("$ ")) {
+				esbuf.addLiteral(cur[1:2])
+				l.pos += 2
+				continue
 			}
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$:")) {
-			esbuf.addLiteral(cur[1:2])
-			l.pos += 2
-			continue
+			if bytes.HasPrefix(cur, []byte("$\r\n")) {
+				l.pos += 3
+				for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
+					l.pos++
+				}
+				continue
+			}
+			if bytes.HasPrefix(cur, []byte("$\n")) {
+				l.pos += 2
+				for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
+					l.pos++
+				}
+				continue
+			}
+			if bytes.HasPrefix(cur, []byte("$:")) {
+				esbuf.addLiteral(cur[1:2])
+				l.pos += 2
+				continue
+			}
 		}
 		if i, simple, ok := matchVarref(cur); ok {
 			if simple {
