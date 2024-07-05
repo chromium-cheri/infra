@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a73261_f39288dd",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-05T06:06:24Z",
+      "side": 1,
+      "message": "filepath.Join",
+      "revId": "4f88c09ff560391847d0b631487e0dd6f6c6b3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306d9ba4_6339151b",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-05T06:06:24Z",
+      "side": 1,
+      "message": "couldn\u0027t set status code when it wrote to w.\nmaybe unnecessary",
+      "revId": "4f88c09ff560391847d0b631487e0dd6f6c6b3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5937ae5_7bdfe9b9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-05T06:06:24Z",
+      "side": 1,
+      "message": "if .. {\n   return\n}\nerr \u003d renderView(..\n\n?",
+      "revId": "4f88c09ff560391847d0b631487e0dd6f6c6b3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
