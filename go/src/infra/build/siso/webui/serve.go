@@ -185,6 +185,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 			".siso_filegroups",
 			"siso_output",
 			"siso_localexec",
+			"siso_trace.json",
 		}
 		file := r.PathValue("file")
 
@@ -201,14 +202,19 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 			return
 		}
 
-		err = renderView(w, r, tmpl, map[string]any{
-			"allowedFiles": allowedFiles,
-			"file":         file,
-			"fileContents": string(fileContents),
-		})
-		if err != nil {
-			// TODO(b/349287453): proper error handling.
-			fmt.Fprintf(w, "failed to render view: %v\n", err)
+		if r.URL.Query().Get("raw") == "true" {
+			w.Header().Add("Content-Type", "text/plain; charset=UTF-8")
+			w.Write(fileContents)
+		} else {
+			err = renderView(w, r, tmpl, map[string]any{
+				"allowedFiles": allowedFiles,
+				"file":         file,
+				"fileContents": string(fileContents),
+			})
+			if err != nil {
+				// TODO(b/349287453): proper error handling.
+				fmt.Fprintf(w, "failed to render view: %v\n", err)
+			}
 		}
 	})
 
