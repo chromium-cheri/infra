@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2276f11d_8fc5b650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-05T04:16:42Z",
+      "side": 1,
+      "message": "need to check file/dir exists in lib64 dir, not only check lib64 dir exists?",
+      "revId": "06fe8e68e0c4814f0bee07cf82aba8619786e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
