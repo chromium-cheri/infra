@@ -46,6 +46,30 @@
       },
       "revId": "2b36830d57cce268c0116d1565eddeff1fcd7fbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc10d5ca_78e038f4",
+        "filename": "go/src/infra/build/siso/build/trace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-05T02:49:09Z",
+      "side": 1,
+      "message": "In that case, should the build disable event tracing?",
+      "parentUuid": "d72fd5e4_a824d0c5",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "2b36830d57cce268c0116d1565eddeff1fcd7fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
