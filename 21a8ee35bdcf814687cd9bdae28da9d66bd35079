@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db0e50d_b3cd9409",
+        "filename": "go/src/infra/build/siso/webui/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-05T10:37:34Z",
+      "side": 1,
+      "message": "Just curious - do we have to be careful with attributes like `id` to not conflict with those of other elements? Or is this somehow all encapsulated in its own DOM with today\u0027s web development magic?",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "21a8ee35bdcf814687cd9bdae28da9d66bd35079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
