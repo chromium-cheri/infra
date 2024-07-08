@@ -138,10 +138,15 @@ func loadView(localDevelopment bool, fs fs.FS, view string) (*template.Template,
 
 // Serve serves the webui.
 func Serve(version string, localDevelopment bool, port int, outdir string) int {
-	renderView := func(wr io.Writer, r *http.Request, tmpl *template.Template, data map[string]any) error {
+	renderBuildView := func(wr io.Writer, r *http.Request, tmpl *template.Template, data map[string]any) error {
+		rev := r.PathValue("rev")
+		data["prefix"] = fmt.Sprintf("/builds/%s", rev)
 		data["outdir"] = outdir
 		data["versionID"] = version
 		data["currentURL"] = r.URL
+		data["currentRev"] = rev
+		// Temporary test data until revision support is implemented.
+		data["revs"] = []string{"latest", "0", "1"}
 		err := tmpl.ExecuteTemplate(wr, "base", data)
 		if err != nil {
 			return fmt.Errorf("failed to execute template: %w", err)
@@ -163,15 +168,11 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		return 1
 	}
 
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/steps/", http.StatusTemporaryRedirect)
+	http.HandleFunc("/builds/{rev}/logs/", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, fmt.Sprintf("/builds/%s/logs/.siso_config", r.PathValue("rev")), http.StatusTemporaryRedirect)
 	})
 
-	http.HandleFunc("/logs/", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/logs/.siso_config", http.StatusTemporaryRedirect)
-	})
-
-	http.HandleFunc("/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("/builds/{rev}/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_logs.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -210,7 +211,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 			return
 		}
 
-		err = renderView(w, r, tmpl, map[string]any{
+		err = renderBuildView(w, r, tmpl, map[string]any{
 			"allowedFiles": allowedFiles,
 			"file":         file,
 			"fileContents": string(fileContents),
@@ -221,7 +222,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		}
 	})
 
-	http.HandleFunc("POST /steps/{id}/recall/", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("POST /builds/{rev}/steps/{id}/recall/", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_recall.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -235,7 +236,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 			return
 		}
 
-		err = renderView(w, r, tmpl, map[string]any{
+		err = renderBuildView(w, r, tmpl, map[string]any{
 			"stepID":        metric.StepID,
 			"digest":        metric.Digest,
 			"project":       r.FormValue("project"),
@@ -246,7 +247,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		}
 	})
 
-	http.HandleFunc("/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("/builds/{rev}/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_step.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -272,13 +273,13 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 			fmt.Fprintf(w, "failed to unmarshal metrics: %v\n", err)
 		}
 
-		err = renderView(w, r, tmpl, asMap)
+		err = renderBuildView(w, r, tmpl, asMap)
 		if err != nil {
 			fmt.Fprintf(w, "failed to render view: %v\n", err)
 		}
 	})
 
-	http.HandleFunc("/steps/", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("/builds/{rev}/steps/", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_steps.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -364,10 +365,14 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 			"ruleCounts":       metrics.ruleCounts,
 			"buildDuration":    metrics.buildDuration,
 		}
-		err = renderView(w, r, tmpl, data)
+		err = renderBuildView(w, r, tmpl, data)
 		if err != nil {
 			fmt.Fprintf(w, "failed to render view: %s\n", err)
 		}
+	})
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/builds/latest/steps/", http.StatusTemporaryRedirect)
 	})
 
 	http.Handle("/css/", http.FileServerFS(fs))
