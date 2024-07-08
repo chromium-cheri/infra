@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb4885a_897bc450",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-08T09:07:28Z",
+      "side": 1,
+      "message": "better to use /builds/latest/steps/ as canonical URL\nand /steps/ redirects to /build/latest/steps/\n\n?",
+      "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
