@@ -46,6 +46,30 @@
       },
       "revId": "21a8ee35bdcf814687cd9bdae28da9d66bd35079",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb22bb65_dd4c06f0",
+        "filename": "go/src/infra/build/siso/webui/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-08T02:37:03Z",
+      "side": 1,
+      "message": "WRT DOM encapsulation I\u0027m not sure if `id` is encapsulated inside a web component, but this piece of HTML here is being injected straight into the page and not inside a web component.",
+      "parentUuid": "950c9248_71be85c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "21a8ee35bdcf814687cd9bdae28da9d66bd35079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
