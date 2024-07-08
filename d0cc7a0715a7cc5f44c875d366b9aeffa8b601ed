@@ -16,6 +16,24 @@
       "message": "better to use /builds/latest/steps/ as canonical URL\nand /steps/ redirects to /build/latest/steps/\n\n?",
       "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c6f986_0bbee703",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-08T09:09:18Z",
+      "side": 1,
+      "message": "This uses /builds/latest/steps/ as canonical URL\n\nBut strips /builds/{rev} so that individual handlers don\u0027t need to be defined as /builds/{rev}/steps/ /builds/{rev}/logs/{log} etc\n\nThis lets us change /builds/{rev} to something else if we want\n\nOr later on we could nest e.g. /outdirs/{dir}/builds/{rev}",
+      "parentUuid": "beb4885a_897bc450",
+      "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
