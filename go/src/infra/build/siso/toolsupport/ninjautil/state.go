@@ -11,8 +11,15 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
 
+	log "github.com/golang/glog"
+
+	"infra/build/siso/o11y/clog"
 	"infra/build/siso/scandeps"
+	pb "infra/build/siso/toolsupport/ninjautil/proto"
 )
 
 var (
@@ -51,13 +58,19 @@ func newPool(name string, depth int) *Pool {
 // such as pools, edges (= actions) and variable bindings.
 type State struct {
 	// Pools map from pool name to *Pool.
-	pools map[string]*Pool
+	pools sync.Map // string:poolName -> *Pool
+
 	// Paths map from target name (or pathname used in build's inputs/outputs) to *Node.
-	paths map[string]*Node
-	// Edges is a list of all actions defined in the Ninja file.
-	edges []*Edge
+	paths    sync.Map // map[string]*Node
+	numPaths atomic.Int64
+
 	// Bindings contains all rules and variables defined in this scope.
 	bindings *BindingEnv
+
+	mu sync.Mutex // protects edges, defaults, filenames
+
+	// Edges is a list of all actions defined in the Ninja file.
+	edges []*Edge
 	// Defaults is a list of default targets, i.e. those built if the user does not specify targets to build.
 	defaults []*Node
 	// Filenames parsed by the parser (e.g. build.ninja and its subninja etc.)
@@ -67,94 +80,86 @@ type State struct {
 // NewState creates new state.
 func NewState() *State {
 	bindings := newBindingEnv(nil)
-	return &State{
-		pools: map[string]*Pool{
-			"":        defaultPool,
-			"console": consolePool,
-		},
-		// Pre-allocate for performance.
-		// TODO(ukai): Benchmark this.
-		paths:    make(map[string]*Node, 65536),
+	s := &State{
 		bindings: bindings,
 	}
+	s.pools.Store("", defaultPool)
+	s.pools.Store("console", consolePool)
+	return s
 }
 
 func (s *State) addPool(pool *Pool) {
-	s.pools[pool.name] = pool
+	s.pools.Store(pool.name, pool)
 }
 
 // LookupPool looks up pool.
 func (s *State) LookupPool(poolName string) (*Pool, bool) {
-	p, ok := s.pools[poolName]
-	return p, ok
+	p, ok := s.pools.Load(poolName)
+	if !ok {
+		return nil, false
+	}
+	return p.(*Pool), ok
 }
 
 // Pools returns a map of pools
 func (s *State) Pools() map[string]*Pool {
 	m := make(map[string]*Pool)
-	for k, v := range s.pools {
-		m[k] = v
-	}
+	s.pools.Range(func(key, value any) bool {
+		poolName := key.(string)
+		pool := value.(*Pool)
+		m[poolName] = pool
+		return true
+	})
 	return m
-}
-
-func (s *State) addEdge(rule *rule, env *BindingEnv) *Edge {
-	edge := &Edge{
-		rule: rule,
-		pool: defaultPool,
-		env:  env,
-	}
-	s.edges = append(s.edges, edge)
-	return edge
 }
 
 // node returns a node.
 func (s *State) node(path []byte) *Node {
-	n, ok := s.paths[string(path)]
-	if ok {
-		return n
+	nv, loaded := s.paths.LoadOrStore(string(path), &Node{})
+	if loaded {
+		return nv.(*Node)
 	}
+	s.numPaths.Add(1)
 	pathStr := string(path)
-	n = &Node{path: pathStr}
-	s.paths[pathStr] = n
+	n := nv.(*Node)
+	n.path = pathStr
 	return n
 }
 
 // NumNodes returns a number of nodes.
 func (s *State) NumNodes() int {
-	return len(s.paths)
+	return int(s.numPaths.Load())
 }
 
 // LookupNode returns a node.
 func (s *State) LookupNode(path string) (*Node, bool) {
-	n, ok := s.paths[path]
-	return n, ok
+	nv, ok := s.paths.Load(path)
+	if ok {
+		return nv.(*Node), true
+	}
+	return nil, false
 }
 
 func (s *State) addIn(edge *Edge, path []byte) {
 	n := s.node(path)
 	edge.inputs = append(edge.inputs, n)
+	n.mu.Lock()
+	defer n.mu.Unlock()
 	n.addOutEdge(edge)
 }
 
 func (s *State) addOut(edge *Edge, path []byte) bool {
 	// Nodes can only have one incoming edge
 	n := s.node(path)
+	n.mu.Lock()
 	if n.hasInEdge() {
+		n.mu.Unlock()
 		return false
 	}
-	edge.outputs = append(edge.outputs, n)
 	n.inEdge = edge
+	n.mu.Unlock()
+	edge.outputs = append(edge.outputs, n)
 	return true
-}
-
-func (s *State) addDefault(path string) error {
-	n, ok := s.LookupNode(path)
-	if !ok {
-		return fmt.Errorf("unknown target %q", path)
-	}
-	s.defaults = append(s.defaults, n)
-	return nil
 }
 
 // RootNodes returns root nodes, that are nodes without output actions.
@@ -305,6 +310,14 @@ func (s *State) hatTarget(t string) (*Node, bool) {
 	return nil, false
 }
 
+func (s *State) mergeFileState(fstate *fileState) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.edges = append(s.edges, fstate.edges...)
+	s.defaults = append(s.defaults, fstate.defaults...)
+	s.filenames = append(s.filenames, fstate.filenames...)
+}
+
 // PhonyNodes returns phony's output nodes.
 func (s *State) PhonyNodes() []*Node {
 	var phony []*Node
@@ -329,4 +342,303 @@ func (s *State) LookupBinding(name string) string {
 // Filenames returns files parsed by the parser (e.g. build.ninja and its subninja etc.)
 func (s *State) Filenames() []string {
 	return s.filenames
+}
+
+func (s *State) toProto(ctx context.Context) *pb.State {
+	started := time.Now()
+	defer func() {
+		clog.Infof(ctx, "ninja state to proto %s", time.Since(started))
+	}()
+
+	var names []string
+	s.pools.Range(func(k, _ any) bool {
+		key := k.(string)
+		switch key {
+		case "", "console":
+			return true
+		}
+		names = append(names, key)
+		return true
+	})
+	sort.Strings(names)
+	pools := []*pb.Pool{
+		{Name: ""},
+		{Name: "console", Depth: 1},
+	}
+	poolsIndex := make(map[string]int32)
+	poolsIndex[""] = 0
+	poolsIndex["console"] = 1
+	for _, name := range names {
+		pool, _ := s.LookupPool(name)
+		poolsIndex[name] = int32(len(pools))
+		pools = append(pools, &pb.Pool{
+			Name:  name,
+			Depth: int32(pool.depth),
+		})
+	}
+	names = names[:0]
+	s.paths.Range(func(k, _ any) bool {
+		key := k.(string)
+		names = append(names, key)
+		return true
+	})
+	sort.Strings(names)
+	var targets []*pb.Target
+	nodesIndex := make(map[*Node]int32, s.numPaths.Load())
+	for i, name := range names {
+		node, _ := s.LookupNode(name)
+		nodesIndex[node] = int32(i)
+		targets = append(targets, &pb.Target{
+			Pathname: name,
+			NumOuts:  int32(len(node.outs)),
+		})
+	}
+
+	defaults := make([]int32, 0, len(s.defaults))
+	for _, node := range s.defaults {
+		i, ok := nodesIndex[node]
+		if !ok {
+			log.Fatalf("unknown default node %v", node)
+		}
+		defaults = append(defaults, i)
+	}
+
+	bindingsIndex := make(map[*BindingEnv]int32)
+	rulesIndex := make(map[*rule]int32)
+	m := &pb.State{
+		Pools:     pools,
+		Targets:   targets,
+		Defaults:  defaults,
+		Filenames: s.filenames,
+	}
+	ruleToProto(phonyRule, rulesIndex, m)
+	bindingToProto(s.bindings, bindingsIndex, m)
+
+	for _, edge := range s.edges {
+		ruleIdx := ruleToProto(edge.rule, rulesIndex, m)
+		poolIdx, ok := poolsIndex[edge.pool.name]
+		if !ok {
+			log.Fatalf("unknown pool %q", edge.pool.name)
+		}
+		bindingIdx := bindingToProto(edge.env, bindingsIndex, m)
+		inputs := make([]int32, 0, len(edge.inputs))
+		for _, in := range edge.inputs {
+			inIndex, ok := nodesIndex[in]
+			if !ok {
+				log.Fatalf("unknown input node %v", in)
+
+			}
+			inputs = append(inputs, inIndex)
+		}
+		outputs := make([]int32, 0, len(edge.outputs))
+		for _, out := range edge.outputs {
+			outIndex, ok := nodesIndex[out]
+			if !ok {
+				log.Fatalf("unknown output node %v", out)
+			}
+			outputs = append(outputs, outIndex)
+		}
+
+		m.Builds = append(m.Builds, &pb.Build{
+			Rule:          ruleIdx,
+			Pool:          poolIdx,
+			Env:           bindingIdx,
+			Inputs:        inputs,
+			Outputs:       outputs,
+			ImplicitDeps:  int32(edge.implicitDeps),
+			OrderOnlyDeps: int32(edge.orderOnlyDeps),
+			ImplicitOuts:  int32(edge.implicitOuts),
+		})
+	}
+	return m
+}
+
+func ruleToProto(r *rule, rulesIndex map[*rule]int32, m *pb.State) int32 {
+	i, ok := rulesIndex[r]
+	if ok {
+		return i
+	}
+	rule := &pb.Rule{
+		Name: r.name,
+	}
+	names := make([]string, 0, len(r.bindings))
+	for k := range r.bindings {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		rule.Bindings = append(rule.Bindings, &pb.Rule_Binding{
+			Name:  name,
+			Value: evalStringToProto(r.bindings[name]),
+		})
+	}
+	i = int32(len(m.Rules))
+	rulesIndex[r] = i
+	m.Rules = append(m.Rules, rule)
+	return i
+}
+
+func evalStringToProto(es EvalString) *pb.Rule_EvalString {
+	evalStr := &pb.Rule_EvalString{
+		Tokens: make([]*pb.Rule_EvalString_Token, 0, len(es.s)),
+	}
+	for _, s := range es.s {
+		t := &pb.Rule_EvalString_Token{}
+		switch s.t {
+		case tokenStrLiteral:
+			t.TokenType = pb.Rule_EvalString_Token_LITERAL
+		case tokenStrVariable:
+			t.TokenType = pb.Rule_EvalString_Token_VARIABLE
+		default:
+			log.Fatalf("unexpected tokenStrType %v", s.t)
+		}
+		t.TokenValue = s.s
+		evalStr.Tokens = append(evalStr.Tokens, t)
+	}
+	return evalStr
+}
+
+func bindingToProto(bindingEnv *BindingEnv, bindingsIndex map[*BindingEnv]int32, m *pb.State) int32 {
+	i, ok := bindingsIndex[bindingEnv]
+	if ok {
+		return i
+	}
+	binding := &pb.BindingEnv{}
+	names := make([]string, 0, len(bindingEnv.bindings))
+	for k := range bindingEnv.bindings {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		binding.Bindings = append(binding.Bindings, &pb.BindingEnv_Binding{
+			Name:  name,
+			Value: []byte(bindingEnv.bindings[name]),
+		})
+	}
+	if bindingEnv.parent != nil {
+		binding.Parent = bindingToProto(bindingEnv.parent, bindingsIndex, m)
+	}
+	i = int32(len(m.Bindings))
+	bindingsIndex[bindingEnv] = i
+	m.Bindings = append(m.Bindings, binding)
+	return i
+}
+
+func (s *State) fromProto(ctx context.Context, m *pb.State) {
+	started := time.Now()
+	defer func() {
+		clog.Infof(ctx, "ninja state from proto %s", time.Since(started))
+	}()
+	// clog.Infof(ctx, "state proto:\n%s", m)
+
+	bindings := make([]*BindingEnv, len(m.Bindings))
+	for i, be := range m.Bindings {
+		bindings[i] = &BindingEnv{
+			bindings: make(map[string]string, len(be.Bindings)),
+		}
+		for _, b := range be.Bindings {
+			bindings[i].bindings[b.Name] = string(b.Value)
+		}
+		if i != 0 {
+			bindings[i].parent = bindings[be.Parent]
+		}
+	}
+
+	pools := make([]*Pool, len(m.Pools))
+	for i, p := range m.Pools {
+		switch p.Name {
+		case "":
+			pools[i] = defaultPool
+			continue
+		case "console":
+			pools[i] = consolePool
+			continue
+		}
+		pool := &Pool{
+			name:  p.Name,
+			depth: int(p.Depth),
+		}
+		pools[i] = pool
+		s.pools.Store(p.Name, pool)
+	}
+
+	rules := make([]*rule, len(m.Rules))
+	for i, r := range m.Rules {
+		if r.Name == "phony" {
+			rules[i] = phonyRule
+			continue
+		}
+		rule := &rule{
+			name:     r.Name,
+			bindings: make(map[string]EvalString, len(r.Bindings)),
+		}
+		for _, be := range r.Bindings {
+			rule.bindings[be.Name] = evalStringFromProto(be.Value)
+		}
+		rules[i] = rule
+	}
+
+	nodes := make([]*Node, len(m.Targets))
+	for i, t := range m.Targets {
+		node := &Node{
+			path: t.Pathname,
+			outs: make([]*Edge, 0, t.NumOuts),
+		}
+		nodes[i] = node
+		s.paths.Store(t.Pathname, node)
+	}
+
+	s.edges = make([]*Edge, len(m.Builds))
+	for i, b := range m.Builds {
+		edge := &Edge{
+			rule:          rules[b.Rule],
+			pool:          pools[b.Pool],
+			env:           bindings[b.Env],
+			inputs:        make([]*Node, 0, len(b.Inputs)),
+			outputs:       make([]*Node, 0, len(b.Outputs)),
+			implicitDeps:  int(b.ImplicitDeps),
+			orderOnlyDeps: int(b.OrderOnlyDeps),
+			implicitOuts:  int(b.ImplicitOuts),
+		}
+		for _, in := range b.Inputs {
+			node := nodes[in]
+			node.outs = append(node.outs, edge)
+			edge.inputs = append(edge.inputs, node)
+		}
+		for _, out := range b.Outputs {
+			node := nodes[out]
+			node.inEdge = edge
+			edge.outputs = append(edge.outputs, node)
+		}
+		s.edges[i] = edge
+	}
+
+	for _, d := range m.Defaults {
+		node := nodes[d]
+		s.defaults = append(s.defaults, node)
+	}
+
+	s.filenames = m.Filenames
+}
+
+func evalStringFromProto(evalStr *pb.Rule_EvalString) EvalString {
+	es := EvalString{
+		s: make([]tokenStr, 0, len(evalStr.Tokens)),
+	}
+	for _, t := range evalStr.Tokens {
+		var tt tokenStrType
+		switch t.TokenType {
+		case pb.Rule_EvalString_Token_LITERAL:
+			tt = tokenStrLiteral
+		case pb.Rule_EvalString_Token_VARIABLE:
+			tt = tokenStrVariable
+		default:
+			log.Fatalf("unexpected token str: %v", t.TokenType)
+		}
+		es.s = append(es.s, tokenStr{
+			t: tt,
+			s: t.TokenValue,
+		})
+	}
+	return es
 }
