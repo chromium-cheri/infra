@@ -1,0 +1,84 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package siso.toolsupport.ninjautil;
+
+option go_package = "infra/build/siso/toolsupport/ninjautil/proto";
+
+// serialized message for ninjautil.*State, i.e. build.ninja
+
+message Target { // *Node
+  string pathname = 1;
+  int32 num_outs = 2;
+  // inEdge, outs will be constructed from Build
+}
+
+message Build { // *Edge
+  int32 rule = 1;  // index of rules
+  int32 pool = 2; // index of pools
+  int32 env = 3; // index of bindings
+
+  repeated int32 inputs = 4;  // index of targets
+  repeated int32 outputs = 5; // index of targets
+
+  int32 implicit_deps = 6;  // index in inputs
+  int32 order_only_deps = 7; // index in inputs
+  int32 implicit_outs = 8; // index in outputs
+}
+
+message Rule { // rule
+  string name = 1;
+
+  message EvalString {
+    message Token {
+      enum TokenType {
+        LITERAL = 0;
+        VARIABLE = 1;
+      }
+      TokenType token_type = 1;
+      bytes token_value = 2;
+    }
+    repeated Token tokens = 1;
+  }
+
+  message Binding {
+    string name = 1;
+    EvalString value = 2;
+  }
+  repeated Binding bindings = 2;
+}
+
+message Pool { // *Pool
+  string name = 1;
+  int32 depth = 2;
+}
+
+message BindingEnv { // *BindingEnv
+  message Binding {
+    string name = 1;
+    // may contain invalid UTF-8
+    // e.g. in rust_env
+    // CARGO_PKG_AUTHORS=Marvin\ L\<C3>\<B6>bel\ \<loebel.marvin@gmail.com\>
+    bytes value = 2;  // may contain invalid UTF-8.
+
+  }
+  repeated Binding bindings = 1;
+  int32 parent = 2;  // index of bindings
+}
+
+message State {
+  bytes digest = 1; // sha256 of build.ninja file
+
+  repeated BindingEnv bindings = 2;
+  repeated Pool pools = 3;
+  repeated Rule rules = 4;
+  repeated Target targets = 5;
+  repeated Build builds = 6;
+
+  repeated int32 defaults = 7; // index of targets
+
+  repeated string filenames = 8; // source filenames (e.g. build.ninja and subninjas)
+}

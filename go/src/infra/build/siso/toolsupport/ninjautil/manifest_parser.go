@@ -6,8 +6,12 @@ package ninjautil
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -17,8 +21,10 @@ import (
 
 	log "github.com/golang/glog"
 	"golang.org/x/sync/errgroup"
+	"google.golang.org/protobuf/proto"
 
 	"infra/build/siso/o11y/clog"
+	pb "infra/build/siso/toolsupport/ninjautil/proto"
 )
 
 // ManifestParser parses Ninja manifests. (i.e. .ninja files)
@@ -67,16 +73,111 @@ func NewManifestParser(state *State) *ManifestParser {
 	}
 }
 
+func precomputedFilename(fname string) string {
+	return ".siso_" + fname + ".pb"
+}
+
+// RemovePrecomputedFile removes precomputed file for fname.
+func RemovePrecomputedFile(ctx context.Context, fname string) {
+	err := os.Remove(precomputedFilename(fname))
+	clog.Warningf(ctx, "remove marshaled state %v", err)
+}
+
+func (p *ManifestParser) loadPrecomputed(ctx context.Context, fname string, digest []byte) error {
+	started := time.Now()
+	buf, err := os.ReadFile(fname)
+	if err != nil {
+		return err
+	}
+	clog.Infof(ctx, "load precomputed %q: %s", fname, time.Since(started))
+	started = time.Now()
+	gr, err := gzip.NewReader(bytes.NewReader(buf))
+	if err != nil {
+		return err
+	}
+	buf, err = io.ReadAll(gr)
+	if err != nil {
+		_ = gr.Close()
+		return err
+	}
+	err = gr.Close()
+	if err != nil {
+		return err
+	}
+	clog.Infof(ctx, "uncompress precomputed %s", time.Since(started))
+	started = time.Now()
+	m := &pb.State{}
+	err = proto.Unmarshal(buf, m)
+	if err != nil {
+		return err
+	}
+	clog.Infof(ctx, "unmarshaled precomputed %s", time.Since(started))
+	if !bytes.Equal(digest, m.Digest) {
+		return fmt.Errorf("digest mismatch in marshaled state %q vs source %q", hex.EncodeToString(m.Digest), hex.EncodeToString(digest))
+	}
+	p.state.fromProto(ctx, m)
+	return nil
+}
+
+func (p *ManifestParser) savePrecomputed(ctx context.Context, fname string, digest []byte) error {
+	m := p.state.toProto(ctx)
+	m.Digest = digest
+	buf, err := proto.Marshal(m)
+	if err != nil {
+		return fmt.Errorf("failed to marshal state %w", err)
+	}
+	var gbuf bytes.Buffer
+	gw, err := gzip.NewWriterLevel(&gbuf, gzip.BestSpeed)
+	if err != nil {
+		return err
+	}
+	_, err = gw.Write(buf)
+	if err != nil {
+		return fmt.Errorf("failed to compress marshal state: %w", err)
+	}
+	err = gw.Close()
+	if err != nil {
+		return fmt.Errorf("failed to close compress marshal state: %w", err)
+	}
+	err = os.WriteFile(fname, gbuf.Bytes(), 0644)
+	if err != nil {
+		return fmt.Errorf("failed to write marshaled state %w", err)
+	}
+	return nil
+}
+
 // Load loads the Ninja manifest given an fname.
 func (p *ManifestParser) Load(ctx context.Context, fname string) error {
 	if p.eg == nil {
 		p.eg, ctx = errgroup.WithContext(ctx)
 		p.eg.SetLimit(runtime.NumCPU())
 	}
+	buf, err := os.ReadFile(fname)
+	if err != nil {
+		return err
+	}
+	digest := sha256.Sum256(buf)
+	pbFname := precomputedFilename(fname)
+	err = p.loadPrecomputed(ctx, pbFname, digest[:])
+	if err == nil {
+		return nil
+	}
+	clog.Warningf(ctx, "failed to load precomputed state proto: %v", err)
 	p.eg.Go(func() error {
 		return p.loadFile(ctx, fname)
 	})
-	return p.eg.Wait()
+	err = p.eg.Wait()
+	if err != nil {
+		return err
+	}
+	err = p.savePrecomputed(ctx, pbFname, digest[:])
+	if err != nil {
+		err := os.Remove(pbFname)
+		clog.Warningf(ctx, "remove marshaled state %q: %v", pbFname, err)
+		// remove broken marshaled file, but use parsed result.
+	}
+	return nil
+
 }
 
 func (p *ManifestParser) loadFile(ctx context.Context, fname string) error {
