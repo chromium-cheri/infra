@@ -88,6 +88,24 @@
       "parentUuid": "7bc804dc_a587efb9",
       "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e2c4ce_299f2a1e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-08T09:27:03Z",
+      "side": 1,
+      "message": "Passing ID using context seems common practice with net/http?\n\nRight now both ID and url prefix is passed, maybe prefix can be avoided but ID seems like correct use case?\n\n- https://moneyforward-dev.jp/entry/2020/07/28/go-context/#:~:text\u003dMiddleware%E3%81%A7Context%E3%81%AB%E5%80%A4%E3%82%92%E5%85%A5%E3%82%8C%E3%82%8B\n- https://zenn.dev/gege/articles/0c5a5f755820fe#middleware%E3%81%AA%E3%81%A9%E3%81%A7%E5%8F%96%E5%BE%97%E3%81%97%E3%81%9F%E6%83%85%E5%A0%B1%E3%82%92%E4%BC%9D%E6%92%AD%E3%81%95%E3%81%9B%E3%81%A6%E3%80%81%E4%BB%96%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7%E4%BD%BF%E3%81%84%E3%81%9F%E3%81%84\n- https://fideloper.com/golang-context-http-middleware#:~:text\u003ddo%20some%20contexting.-,Adding%20Context,-We%27ll%20stick%20with\n- https://www.practical-go-lessons.com/chap-37-context#withvalue",
+      "parentUuid": "350f7d3d_2a362a00",
+      "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
