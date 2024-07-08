@@ -142,6 +142,24 @@
       "parentUuid": "60d64e3f_df6072ea",
       "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfce90ac_aa640bff",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-08T10:20:15Z",
+      "side": 1,
+      "message": "Then, treat as YAGNI for now, if necessary create middleware.go etc later on?\n\nPTAL patch set 2 changes.",
+      "parentUuid": "4b231eda_0bcf93cc",
+      "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
