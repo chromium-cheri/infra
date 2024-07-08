@@ -22,6 +22,30 @@
       },
       "revId": "21a8ee35bdcf814687cd9bdae28da9d66bd35079",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950c9248_71be85c6",
+        "filename": "go/src/infra/build/siso/webui/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-08T02:35:53Z",
+      "side": 1,
+      "message": "Ah no, `id` should be unique AFAIK. Thanks for catching this",
+      "parentUuid": "6db0e50d_b3cd9409",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "21a8ee35bdcf814687cd9bdae28da9d66bd35079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
