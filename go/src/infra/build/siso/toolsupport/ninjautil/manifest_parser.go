@@ -7,6 +7,8 @@ package ninjautil
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -15,8 +17,10 @@ import (
 	"time"
 
 	log "github.com/golang/glog"
+	"google.golang.org/protobuf/proto"
 
 	"infra/build/siso/o11y/clog"
+	pb "infra/build/siso/toolsupport/ninjautil/proto"
 )
 
 // ManifestParser parses Ninja manifests. (i.e. .ninja files)
@@ -43,8 +47,59 @@ func NewManifestParser(state *State) *ManifestParser {
 	}
 }
 
+func precomputedFilename(fname string) string {
+	return ".siso_" + fname + ".pb"
+}
+
+// RemovePrecomputedFile removes precomputed file for fname.
+func RemovePrecomputedFile(ctx context.Context, fname string) {
+	err := os.Remove(precomputedFilename(fname))
+	clog.Warningf(ctx, "remove marshaled state %v", err)
+}
+
 // Load loads the Ninja manifest given an fname.
 func (p *ManifestParser) Load(ctx context.Context, fname string) error {
+	buf, err := os.ReadFile(fname)
+	if err != nil {
+		return err
+	}
+	digest := sha256.Sum256(buf)
+	pbFname := precomputedFilename(fname)
+	pbbuf, err := os.ReadFile(pbFname)
+	if err == nil {
+		m := &pb.State{}
+		err := proto.Unmarshal(pbbuf, m)
+		if err == nil {
+			if bytes.Equal(digest[:], m.Digest) {
+				p.state.fromProto(ctx, m)
+				return nil
+			}
+			clog.Warningf(ctx, "digest mismatch in marshaled state %q vs build.ninja:%q", hex.EncodeToString(m.Digest), hex.EncodeToString(digest[:]))
+		} else {
+			clog.Warningf(ctx, "failed to unmarshal state proto: %v", err)
+		}
+	}
+	err = p.parse(ctx, &lexer{fname: fname, buf: buf})
+	if err != nil {
+		return err
+	}
+	m := p.state.toProto(ctx)
+	m.Digest = digest[:]
+	buf, err = proto.Marshal(m)
+	if err != nil {
+		clog.Warningf(ctx, "failed to marshal state %v", err)
+		return nil
+	}
+	err = os.WriteFile(pbFname, buf, 0644)
+	if err != nil {
+		clog.Warningf(ctx, "failed to write marshaled state %v", err)
+		err := os.Remove(pbFname)
+		clog.Warningf(ctx, "remove marshaled state %q: %v", pbFname, err)
+	}
+	return nil
+}
+
+func (p *ManifestParser) load(ctx context.Context, fname string) error {
 	buf, err := os.ReadFile(fname)
 	if err != nil {
 		return err
@@ -434,7 +489,7 @@ func (p *ManifestParser) parseFileInclude(ctx context.Context, newScope bool) er
 	default:
 	}
 	start := time.Now()
-	err = subparser.Load(ctx, path)
+	err = subparser.load(ctx, path)
 	if err != nil {
 		clog.Errorf(ctx, "Failed %s %s %s: %v", op, path, time.Since(start), err)
 

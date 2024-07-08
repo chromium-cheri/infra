@@ -801,6 +801,7 @@ func runNinja(ctx context.Context, fname string, graph *ninjabuild.Graph, bopts 
 						return stats, nil
 					}
 					clog.Infof(ctx, "%s modified.", fname)
+					ninjautil.RemovePrecomputedFile(ctx, fname)
 					spin.Start("reloading")
 					err := graph.Reload(ctx)
 					if err != nil {
