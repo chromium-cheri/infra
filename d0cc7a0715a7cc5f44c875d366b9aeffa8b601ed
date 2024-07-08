@@ -52,6 +52,24 @@
       "parentUuid": "a0c6f986_0bbee703",
       "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc804dc_a587efb9",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-08T09:19:48Z",
+      "side": 1,
+      "message": "Right now / redirects to /build/latest/steps/ see lines 404-406\n\n/build/{rev}/steps/ is extracted in line 156 and set in context in line 161\n\nSee https://screencast.googleplex.com/cast/NTk5MDc5NTYxNzIzOTA0MHw1MDE5MzUyMy02OA for the end result",
+      "parentUuid": "cbf30471_0363f5b4",
+      "revId": "d0cc7a0715a7cc5f44c875d366b9aeffa8b601ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
