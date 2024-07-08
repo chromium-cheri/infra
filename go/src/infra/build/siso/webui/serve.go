@@ -7,6 +7,7 @@ package webui
 
 import (
 	"cmp"
+	"context"
 	"embed"
 	"encoding/json"
 	"errors"
@@ -136,12 +137,42 @@ func loadView(localDevelopment bool, fs fs.FS, view string) (*template.Template,
 	return template, nil
 }
 
+// stripPrefixWithPathValue is a replacement for net/http StripPrefix which supports a single path value.
+// (See https://github.com/golang/go/issues/64909#issuecomment-1874524039 for why this is necessary.)
+// It also stores the prefix and path value inside the request context.
+//
+// For example, for the path with prefix == "/builds/{rev}", pathValueName == "rev":
+//
+//	/builds/latest/steps/ -> /steps/
+//
+// The handler will then be able to use the following:
+//
+//	r.Context().Value("prefix") == "/builds/latest"
+//	r.Context().Value("rev") == "latest"
+//
+// This function currently does not support nesting prefixes more than one level deep, doing so will result in undefined behavior.
+func stripPrefixWithPathValue(prefix string, pathValueName string, h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		pathValue := r.PathValue(pathValueName)
+		hardcodedPrefix := strings.Replace(prefix, fmt.Sprintf("{%s}", pathValueName), pathValue, 1)
+		handler := http.StripPrefix(hardcodedPrefix, h)
+		c := r.Context()
+		c = context.WithValue(c, "prefix", hardcodedPrefix)
+		c = context.WithValue(c, pathValueName, pathValue)
+		handler.ServeHTTP(w, r.WithContext(c))
+	})
+}
+
 // Serve serves the webui.
 func Serve(version string, localDevelopment bool, port int, outdir string) int {
 	renderView := func(wr io.Writer, r *http.Request, tmpl *template.Template, data map[string]any) error {
+		data["prefix"] = r.Context().Value("prefix")
 		data["outdir"] = outdir
 		data["versionID"] = version
 		data["currentURL"] = r.URL
+		data["currentRev"] = r.Context().Value("rev")
+		// Temporary test data until revision support is implemented.
+		data["revs"] = []string{"latest", "0", "1"}
 		err := tmpl.ExecuteTemplate(wr, "base", data)
 		if err != nil {
 			return fmt.Errorf("failed to execute template: %w", err)
@@ -163,15 +194,13 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		return 1
 	}
 
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/steps/", http.StatusTemporaryRedirect)
+	buildHandlers := http.NewServeMux()
+
+	buildHandlers.HandleFunc("/logs/", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, fmt.Sprintf("%s/logs/.siso_config", r.Context().Value("prefix")), http.StatusTemporaryRedirect)
 	})
 
-	http.HandleFunc("/logs/", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/logs/.siso_config", http.StatusTemporaryRedirect)
-	})
-
-	http.HandleFunc("/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
+	buildHandlers.HandleFunc("/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_logs.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -221,7 +250,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		}
 	})
 
-	http.HandleFunc("POST /steps/{id}/recall/", func(w http.ResponseWriter, r *http.Request) {
+	buildHandlers.HandleFunc("POST /steps/{id}/recall/", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_recall.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -246,7 +275,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		}
 	})
 
-	http.HandleFunc("/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
+	buildHandlers.HandleFunc("/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_step.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -278,7 +307,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		}
 	})
 
-	http.HandleFunc("/steps/", func(w http.ResponseWriter, r *http.Request) {
+	buildHandlers.HandleFunc("/steps/", func(w http.ResponseWriter, r *http.Request) {
 		tmpl, err := loadView(localDevelopment, fs, "_steps.html")
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
@@ -368,6 +397,12 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		if err != nil {
 			fmt.Fprintf(w, "failed to render view: %s\n", err)
 		}
+	})
+
+	http.Handle("/builds/{rev}/", stripPrefixWithPathValue("/builds/{rev}", "rev", buildHandlers))
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/builds/latest/steps/", http.StatusTemporaryRedirect)
 	})
 
 	http.Handle("/css/", http.FileServerFS(fs))
