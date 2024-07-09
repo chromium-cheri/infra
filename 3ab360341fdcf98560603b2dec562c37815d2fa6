@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc123be_d2ea147d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4ec322_6bad4dcc",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74a7b0c_f0dbe6fb",
@@ -153,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19059520_a234c7a3",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "No\n\nstepMetrics already exists\n\nbuildMetrics is for lines with BuildID instead of StepID",
+      "parentUuid": "a74a7b0c_f0dbe6fb",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bbfdda4_9040d27f",
@@ -204,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b449e9_9594710f",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bbfdda4_9040d27f",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 66
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02395e9d_c64e0776",
@@ -241,6 +313,30 @@
           ]
         }
       ],
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dcb0278_8a4c977e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "\\d is stricter than glob for *\n\nso must add error handling",
+      "parentUuid": "02395e9d_c64e0776",
+      "range": {
+        "startLine": 146,
+        "startChar": 42,
+        "endLine": 146,
+        "endChar": 45
+      },
       "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -286,6 +382,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d925ff_ad00875b",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "added TODO",
+      "parentUuid": "89112126_a9210ccb",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 64
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f93bdc_3f12a5b9",
@@ -309,6 +429,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c8a591_46372052",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "prefer latter approach",
+      "parentUuid": "99f93bdc_3f12a5b9",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 14
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e3ecad9_9fd52d28",
@@ -322,6 +466,30 @@
       "writtenOn": "2024-07-09T06:09:42Z",
       "side": 1,
       "message": "You can preserve this for L244.",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 6
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6c64c5_1e5b4b3f",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3ecad9_9fd52d28",
       "range": {
         "startLine": 233,
         "startChar": 5,
@@ -357,6 +525,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "80c7204d_840508c4",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803f2cd7_cb7f94e7",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34d25ae9_90beb28c",
         "filename": "go/src/infra/build/siso/webui/serve.go",
         "patchSetId": 6
@@ -368,6 +560,30 @@
       "writtenOn": "2024-07-09T06:09:42Z",
       "side": 1,
       "message": "This is out of the scope. But why does this use POST?",
+      "range": {
+        "startLine": 280,
+        "startChar": 18,
+        "endLine": 280,
+        "endChar": 22
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c7e433_6a34a0a4",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T06:59:18Z",
+      "side": 1,
+      "message": "originally this was because recall is only performed on form submit\n\nin reality this is not needed because recall *currently* is not destructive\n\nhowever if in future recall impl is changed to save to a real directory instead of presenting a TODO then this must be POST in order to be safe\n\nsee https://stackoverflow.com/a/46614",
+      "parentUuid": "34d25ae9_90beb28c",
       "range": {
         "startLine": 280,
         "startChar": 18,
