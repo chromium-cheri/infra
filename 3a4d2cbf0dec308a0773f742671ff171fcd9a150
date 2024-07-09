@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3c54b9_70d2d58f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-09T17:25:36Z",
+      "side": 1,
+      "message": "how did you test changes? please specify.\n\nprobably manual schedule repair by mallet and shivas when gcloud is not present on the host?",
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ae7fe9_c8ec831e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-09T17:25:36Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6045e59a_a79c2494",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-09T17:25:36Z",
+      "side": 1,
+      "message": "typo `and`",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "242ef29c_3fff57be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// strings, and the list at the given Gerrit URL.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d34689_2c74e82c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-09T17:25:36Z",
+      "side": 1,
+      "message": "nits: i think you can return nil here and below, as that is the same.",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de3a722b_aecdb161",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error constructing GET request to %s: %w\", url, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error fetching file from %s: %w\", url, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error reading file body from %s: %w\", url, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error decoding data from %s: %w\", url, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f75425_cb36d07c",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-09T17:25:36Z",
+      "side": 1,
+      "message": "please rename to be clear `usedByCLI`",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8830e962_148811bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\tusedByCLI bool\n"
+            },
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\t\tusedByCLI:    true,\n"
+            },
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\tusedByCLI:    false,\n"
+            },
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\tif s.usedByCLI {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
