@@ -16,6 +16,23 @@
       "message": "Example: https://ci.chromium.org/ui/p/infra-internal/builders/try.shadow/3pp%20linux-amd64/b8743550231887700145/overview",
       "revId": "e06fadcec4b076677e55dd77e6675f69e291d436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e9e373_6c8feb59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-09T05:27:07Z",
+      "side": 1,
+      "message": "This is unfortunately pretty ugly, but I can\u0027t think of a particularly better way to do this. Please confirm that if this is running as a tryjob for infra.git, this actually picks up the infra.git CL instead of just getting infra at HEAD 😄",
+      "revId": "e06fadcec4b076677e55dd77e6675f69e291d436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
