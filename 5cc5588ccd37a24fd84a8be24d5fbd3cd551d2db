@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f028da_902f55a5",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-09T23:02:07Z",
+      "side": 1,
+      "message": "recommendation - use Firestore (datastore) TTL for this field to have them automatically cleaned up.",
+      "revId": "5cc5588ccd37a24fd84a8be24d5fbd3cd551d2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
