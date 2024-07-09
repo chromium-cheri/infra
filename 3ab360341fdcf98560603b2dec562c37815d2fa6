@@ -225,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfe0012_16a6198b",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-09T07:53:24Z",
+      "side": 1,
+      "message": "Ah, yeah they\u0027re currently unused. So could be removed in a separate CL\n\nMaybe directly storing is a good idea, but there is more than one build metric, not sure if useful to keep around (first build metric for rebuild ninja files)",
+      "parentUuid": "814cbf7f_0c021c5a",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bbfdda4_9040d27f",
