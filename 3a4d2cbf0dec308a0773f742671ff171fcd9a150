@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "94877887_99909e53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-09T17:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac3c54b9_70d2d58f",
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51ae7fe9_c8ec831e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -72,6 +90,30 @@
           ]
         }
       ],
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673e5c95_de67162f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-09T17:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6045e59a_a79c2494",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 15
+      },
       "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -147,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a41b26_13303d47",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/http_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-09T17:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d34689_2c74e82c",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f75425_cb36d07c",
@@ -214,6 +280,30 @@
           ]
         }
       ],
+      "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b696776_1bb07e0b",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-09T17:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f75425_cb36d07c",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 4
+      },
       "revId": "3a4d2cbf0dec308a0773f742671ff171fcd9a150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
