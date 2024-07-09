@@ -502,6 +502,8 @@ func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRe
 		Local:       true,
 		CFT:         in.GetCft(),
 		TRV2:        in.GetTrv2(),
+		// enable `UploadToCpcon` if `trv2` is true
+		UploadToCpcon: in.GetTrv2(),
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {
@@ -531,6 +533,8 @@ func (s *SatlabRpcServiceServer) RunTest(ctx context.Context, in *pb.RunTestRequ
 		Local:       true,
 		CFT:         in.GetCft(),
 		TRV2:        in.GetTrv2(),
+		// enable `UploadToCpcon` if `trv2` is true
+		UploadToCpcon: in.GetTrv2(),
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {
@@ -1146,6 +1150,8 @@ func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTest
 		Local:       true,
 		CFT:         in.GetCft(),
 		TRV2:        in.GetTrv2(),
+		// enable `UploadToCpcon` if `trv2` is true
+		UploadToCpcon: in.GetTrv2(),
 	}
 
 	buildLink, err := r.TriggerRun(ctx)
