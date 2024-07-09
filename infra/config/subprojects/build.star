@@ -62,9 +62,13 @@ recipes.simulation_tester(
     console_view = "build",
 )
 
-# External tester for checking the Universal Test Runner against recipe changes
+# External testers for checking the Universal Test Runner against recipe changes
 luci.cq_tryjob_verifier(
     builder = "chromium:try/linux-utr-tester",
+    cq_group = "build",
+)
+luci.cq_tryjob_verifier(
+    builder = "chromium:try/win-utr-tester",
     cq_group = "build",
 )
 
