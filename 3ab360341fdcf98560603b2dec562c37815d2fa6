@@ -307,6 +307,75 @@
       },
       "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3ecad9_9fd52d28",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-09T06:09:42Z",
+      "side": 1,
+      "message": "You can preserve this for L244.",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 6
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803f2cd7_cb7f94e7",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-09T06:09:42Z",
+      "side": 1,
+      "message": "nit: You can have os.ReadFile only once.\n\n```suggestion\n                filePath :\u003d filepath.Join(outdir, requestedFile)\n\t\tif rev !\u003d \"latest\" {\n\t\t\trevFile :\u003d fmt.Sprintf(allowedFilesMap[requestedFile], rev)\n\t\t\tfilePath :\u003d filepath.Join(outdir, revFile)\n\t\t}\n\t\tfileContents, err \u003d os.ReadFile(filepath.Join(outdir, filePath))\n\t\tif err !\u003d nil {\n```",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d25ae9_90beb28c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-09T06:09:42Z",
+      "side": 1,
+      "message": "This is out of the scope. But why does this use POST?",
+      "range": {
+        "startLine": 280,
+        "startChar": 18,
+        "endLine": 280,
+        "endChar": 22
+      },
+      "revId": "3ab360341fdcf98560603b2dec562c37815d2fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
