@@ -127,7 +127,7 @@ func bulkReleaseDevices(ctx context.Context, tx *sql.Tx, updatedDevices []model.
 				last_updated_time TIMESTAMP WITHOUT TIME ZONE
 			) ON COMMIT DROP;`
 		insertStmt = `
-			INSERT INTO temp_device (
+			INSERT INTO temp_devices (
 				id,
 				device_state,
 				is_active,
