@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a820327e_6d0cf56d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-07-09T21:25:39Z",
+      "side": 1,
+      "message": "LGTM but I see one discrepancy where the UFS push script also includes shivas change lists and this one will again have the same change lists. Should we remove the email part?",
+      "revId": "72043250c0f34af167c2ea9c3bdab7c251666141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
