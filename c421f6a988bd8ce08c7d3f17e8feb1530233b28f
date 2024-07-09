@@ -16,6 +16,23 @@
       "message": "Hi juahurta@, sending this to you as well since you are Test Scheduling primary this week. Can you PTAL help us unblock amd64-generic-asan snapshot testing? Thanks!",
       "revId": "c421f6a988bd8ce08c7d3f17e8feb1530233b28f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db63ed50_631ed920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-07-09T18:33:20Z",
+      "side": 1,
+      "message": "This may start crostini tests which are know to fail on VM",
+      "revId": "c421f6a988bd8ce08c7d3f17e8feb1530233b28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
