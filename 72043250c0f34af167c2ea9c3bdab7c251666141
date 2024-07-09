@@ -16,6 +16,24 @@
       "message": "LGTM but I see one discrepancy where the UFS push script also includes shivas change lists and this one will again have the same change lists. Should we remove the email part?",
       "revId": "72043250c0f34af167c2ea9c3bdab7c251666141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21404c5a_eaeb4c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-09T23:21:23Z",
+      "side": 1,
+      "message": "fixed by https://chromium-review.googlesource.com/c/infra/infra/+/5688657",
+      "parentUuid": "a820327e_6d0cf56d",
+      "revId": "72043250c0f34af167c2ea9c3bdab7c251666141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
