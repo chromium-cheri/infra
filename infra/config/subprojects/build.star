@@ -19,7 +19,7 @@ infra.console_view(
 luci.cq_group(
     name = "build",
     watch = cq.refset(repo = REPO_URL, refs = [r"refs/heads/main"]),
-    retry_config = cq.RETRY_TRANSIENT_FAILURES,
+    retry_config = cq.RETRY_ALL_FAILURES,
     user_limits = [
         cq.user_limit(
             name = "chromium-infra-emergency-quota",
