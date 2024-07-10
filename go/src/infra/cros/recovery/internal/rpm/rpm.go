@@ -6,7 +6,11 @@
 package rpm
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
 	"time"
 
 	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
@@ -38,6 +42,22 @@ const (
 	PowerStateCycle PowerState = "CYCLE"
 )
 
+var sentryStateMap = map[PowerState]string{
+	PowerStateOn:    "on",
+	PowerStateOff:   "off",
+	PowerStateCycle: "reboot",
+}
+
+// TODO: don't forget this yang
+type RPMType string
+
+const (
+	//TODO: don't forget this yang
+	RPMTypeSentry RPMType = "SENTRY"
+	//TODO: don't forget this yang
+	RPMTypeIP9850 RPMType = "IP9850"
+)
+
 // RPMPowerRequest holds data required from rpm service to perform a state change.
 type RPMPowerRequest struct {
 	// Hostname of the DUT.
@@ -50,6 +70,8 @@ type RPMPowerRequest struct {
 	HydraHostname string
 	// The expecting new state to set power to.
 	State PowerState
+	// TODO: don't forget this yang
+	Type RPMType
 }
 
 // SetPowerState talks to RPM service via xmltpc to set power state based on a RPMPowerRequest.
@@ -75,6 +97,69 @@ func SetPowerState(ctx context.Context, req *RPMPowerRequest) error {
 		return errors.Reason("set power state: failed to change outlet status for host: %s to state: %s.", req.Hostname, req.State).Err()
 	}
 	return nil
+}
+
+// SetPowerStateHTTP talks to RPM directly over HTTPS to set power state based on RPMPowerRequest.
+func SetPowerStateHTTP(ctx context.Context, req *RPMPowerRequest) error {
+	if err := validateRequest(req); err != nil {
+		return errors.Annotate(err, "set power state").Err()
+	}
+	switch req.Type {
+	case RPMTypeSentry:
+		return setPowerStateSentry(ctx, req)
+	case RPMTypeIP9850:
+		return setPowerStateIP9850(ctx, req)
+	case "":
+		return errors.Reason("SetPowerStateHTTP: RPMType cannot be empty.").Err()
+	default:
+		return errors.Reason("SetPowerStateHTTP: unknown RPMType %s.", req.Type).Err()
+	}
+}
+
+// setPowerStateSentry sets power state for Sentry Switched CDU over HTTP based on RPMPowerRequest.
+// http://www.servertech.com/products/switched-pdus/
+// https://cdn10.servertech.com/assets/documents/documents/968/original/JSON_API_Web_Service_%28JAWS%29_V1.06.pdf?1641867726
+func setPowerStateSentry(ctx context.Context, r *RPMPowerRequest) error {
+	httpClient := &http.Client{
+		Timeout: 500 * time.Millisecond,
+	}
+	serverURL := fmt.Sprintf("https://%s/jaws/control/outlets/%s", r.PowerUnitHostname, r.PowerunitOutlet)
+	body := map[string]string{
+		"control_action": sentryStateMap[r.State],
+	}
+	var jsonBody []byte
+	var err error
+	if jsonBody, err = json.Marshal(body); err != nil {
+		return errors.Annotate(err, "Error constructing request JSON body").Err()
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPatch, serverURL, bytes.NewBuffer(jsonBody))
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return errors.Annotate(err, "setPowerStateSentry: Error sending HTTP request").Err()
+	}
+	defer func() { resp.Body.Close() }()
+	switch resp.StatusCode {
+	case http.StatusNoContent:
+		// Success
+	case http.StatusBadRequest:
+		return errors.Reason("setPowerStateSentry: Malformed patch request body").Err()
+	case http.StatusNotFound:
+		return errors.Reason("setPowerStateSentry: Requested outlet %s not found for RPM %s", r.PowerunitOutlet, r.PowerUnitHostname).Err()
+	case http.StatusMethodNotAllowed:
+		return errors.Reason("setPowerStateSentry: PATCH not allowed on %s", req.URL.Path).Err()
+	case http.StatusConflict:
+		return errors.Reason("setPowerStateSentry: Malformed patch request body. Field does not exist.").Err()
+	case http.StatusServiceUnavailable:
+		return errors.Reason("setPowerStateSentry: Server is too busy").Err()
+	}
+	return nil
+}
+
+// setPowerStateSentry sets power state for IPPower 9850 RPM over HTTP based on RPMPowerRequest.
+// https://www.aviosys.com/products/9850.php
+func setPowerStateIP9850(ctx context.Context, req *RPMPowerRequest) error {
+	return errors.Reason("Not implemented").Err()
 }
 
 // validateRequest validates args in a RPMPowerRequest.

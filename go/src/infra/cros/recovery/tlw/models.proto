@@ -114,6 +114,16 @@ message RunRPMActionRequest {
   }
   // Expected state to switch on.
   Action action = 4;
+  // TODO: don't forget this yang
+  enum Type {
+    UNSPECIFIED = 0;
+    // Sentry Switched CDU
+    Sentry = 1;
+    // IPPower 9850
+    IP9850 = 2;
+  }
+  // RPM type to operate on
+  Type type = 5;
 }
 
 // RPMOutlet is remote power management outlet allows perform an action to do
