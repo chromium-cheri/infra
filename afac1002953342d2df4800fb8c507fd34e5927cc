@@ -16,6 +16,24 @@
       "message": "If it\u0027s feasible, I\u0027d prefer this be solved using another mechanism since this will cause all of the builders currently on the CQ to be retried and those don\u0027t have a problem with flakiness. In the cases where someone would break Build Recipes Tester, this means they won\u0027t get notified until it runs twice, which isn\u0027t usually a quick run.",
       "revId": "afac1002953342d2df4800fb8c507fd34e5927cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d21de18_63ff075e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-07-10T17:43:25Z",
+      "side": 1,
+      "message": "In-build retries in the `*-utr-tester` builders aren\u0027t guaranteed to help, or at least not quickly since we\u0027d have to wait an indeterminate time for the luci-auth token to actually refresh. That\u0027s why a simple re-try of that builder would be preferred, since it\u0027s a much cleaner slate to run on.\n\nIf we don\u0027t want `Build Recipes Tester` retried, we should set the \"do_not_retry\" tag at the end of its builds:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_modules/cv/api.py;drc\u003d01ba86a23a3beabc5f51642658baa726d0ed112c;l\u003d231",
+      "parentUuid": "2f88d566_630b4ada",
+      "revId": "afac1002953342d2df4800fb8c507fd34e5927cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
