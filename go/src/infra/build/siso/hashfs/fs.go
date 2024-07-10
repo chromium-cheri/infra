@@ -23,6 +23,7 @@ import (
 	"time"
 
 	log "github.com/golang/glog"
+	cmap "github.com/orcaman/concurrent-map/v2"
 	"golang.org/x/sync/errgroup"
 
 	"infra/build/siso/hashfs/osfs"
@@ -91,7 +92,7 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 	}
 	fsys := &HashFS{
 		opt:       opt,
-		directory: &directory{isRoot: true},
+		directory: &directory{isRoot: true, m: cmap.New[*entry]()},
 		OS:        osfs.New(ctx, "fs", opt.OSFSOption),
 
 		digester: digester{
@@ -390,11 +391,11 @@ func (hfs *HashFS) ReadDir(ctx context.Context, root, name string) (dents []DirE
 		clog.Infof(ctx, "update-dir %s -> %d", dirname, len(names))
 	}
 	var ents []DirEntry
-	e.directory.m.Range(func(k, v any) bool {
-		name := k.(string)
-		ee := v.(*entry)
+	for item := range e.directory.m.IterBuffered() {
+		name := item.Key
+		ee := item.Val
 		if ee.err != nil {
-			return true
+			continue
 		}
 		ents = append(ents, DirEntry{
 			fi: FileInfo{
@@ -403,8 +404,7 @@ func (hfs *HashFS) ReadDir(ctx context.Context, root, name string) (dents []DirE
 				e:     ee,
 			},
 		})
-		return true
-	})
+	}
 	return ents, nil
 }
 
@@ -615,7 +615,7 @@ func (hfs *HashFS) Mkdir(ctx context.Context, root, dirname string, cmdhash []by
 		mtime:       mtime,
 		mode:        0644 | fs.ModeDir,
 		cmdhash:     cmdhash,
-		directory:   &directory{},
+		directory:   &directory{m: cmap.New[*entry]()},
 		updatedTime: time.Now(),
 		isChanged:   true,
 	}
@@ -1105,7 +1105,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 				mode:      mode,
 				cmdhash:   ent.CmdHash,
 				action:    ent.Action,
-				directory: &directory{},
+				directory: &directory{m: cmap.New[*entry]()},
 
 				updatedTime: ent.UpdatedTime,
 				isChanged:   ent.IsChanged,
@@ -1292,7 +1292,7 @@ func (hfs *HashFS) Flush(ctx context.Context, execRoot string, files []string) e
 func (hfs *HashFS) Refresh(ctx context.Context, execRoot string) error {
 	// TODO: optimize?
 	state := hfs.State(ctx)
-	hfs.directory = &directory{isRoot: true}
+	hfs.directory = &directory{isRoot: true, m: cmap.New[*entry]()}
 	return hfs.SetState(ctx, state)
 }
 
@@ -1367,7 +1367,7 @@ func (e *entry) init(ctx context.Context, fname string, executables map[string]b
 		if log.V(1) {
 			clog.Infof(ctx, "tree entry %s: is dir", fname)
 		}
-		e.directory = &directory{}
+		e.directory = &directory{m: cmap.New[*entry]()}
 		e.mode = 0644 | fs.ModeDir
 	case fi.Mode().Type() == fs.ModeSymlink:
 		e.mode = 0644 | fs.ModeSymlink
@@ -1704,7 +1704,7 @@ type directory struct {
 	// mtime on the local disk when it reads the dir.
 	mtime time.Time
 	// m is a map of file in a directory's basename to *entry.
-	m sync.Map
+	m cmap.ConcurrentMap[string, *entry]
 
 	// isRoot is true if its' the root directory of the hashfs.
 	isRoot bool
@@ -1758,11 +1758,11 @@ func (d *directory) lookupEntry(ctx context.Context, fname string) (*entry, *dir
 		fname = strings.TrimPrefix(fname, "/")
 		elem, rest, ok := strings.Cut(fname, "/")
 		if !ok {
-			e, ok := d.m.Load(fname)
+			e, ok := d.m.Get(fname)
 			if !ok {
 				return nil, d, "", false
 			}
-			return e.(*entry), d, "", true
+			return e, d, "", true
 		}
 		fname = rest
 		pe.n++
@@ -1835,7 +1835,14 @@ func (d *directory) storeEntry(ctx context.Context, fname string, e *entry) (*en
 		fname = strings.TrimPrefix(fname, "/")
 		elem, rest, ok := strings.Cut(fname, "/")
 		if !ok {
-			v, loaded := d.m.LoadOrStore(fname, e)
+			var loaded bool
+			ee := d.m.Upsert(fname, e, func(exist bool, oldVal, newVal *entry) *entry {
+				loaded = exist
+				if exist {
+					return oldVal
+				}
+				return newVal
+			})
 			if !loaded {
 				if log.V(8) {
 					lv := struct {
@@ -1848,7 +1855,6 @@ func (d *directory) storeEntry(ctx context.Context, fname string, e *entry) (*en
 				return e, "", nil
 			}
 			// check whether there is an update from previous entry.
-			ee := v.(*entry)
 			if e == ee {
 				// if storing entry `e` is the same as stored entry `ee`, no need to update.
 				return e, "", nil
@@ -1922,10 +1928,21 @@ func (d *directory) storeEntry(ctx context.Context, fname string, e *entry) (*en
 			}
 
 			// e should be new value for fname.
-			swapped := d.m.CompareAndSwap(fname, ee, e)
+			var swapped bool
+			d.m.Upsert(fname, e, func(exist bool, oldEnt, newEnt *entry) *entry {
+				if !exist {
+					swapped = false
+					return nil
+				}
+				if oldEnt != newEnt {
+					swapped = false
+					return nil
+				}
+				return newEnt
+			})
 			if !swapped {
 				// store race?
-				v, ok := d.m.Load(fname)
+				v, ok := d.m.Get(fname)
 				return nil, "", storeRaceError{
 					fname:     fname,
 					prevEntry: ee,
@@ -2017,11 +2034,10 @@ func resolveNextDir(ctx context.Context, d *directory, next func(context.Context
 
 // next for lookup case.
 func lookupNextDir(ctx context.Context, d *directory, pe pathElements, elem string) (*directory, string, bool) {
-	v, ok := d.m.Load(elem)
+	dent, ok := d.m.Get(elem)
 	if !ok {
 		return nil, "", false
 	}
-	dent := v.(*entry)
 	if dent != nil {
 		if dent.err != nil {
 			return nil, "", false
@@ -2039,9 +2055,8 @@ func lookupNextDir(ctx context.Context, d *directory, pe pathElements, elem stri
 // next for store case.
 // nextDir will create next dir entry if needed.
 func nextDir(ctx context.Context, d *directory, pe pathElements, elem string) (*directory, string, bool) {
-	v, ok := d.m.Load(elem)
+	dent, ok := d.m.Get(elem)
 	if ok {
-		dent := v.(*entry)
 		if dent != nil && dent.err == nil {
 			target := dent.target
 			subdir := dent.getDir()
@@ -2061,7 +2076,10 @@ func nextDir(ctx context.Context, d *directory, pe pathElements, elem string) (*
 			}
 			return subdir, target, true
 		}
-		deleted := d.m.CompareAndDelete(elem, dent)
+		// CompareAndDelete
+		deleted := d.m.RemoveCb(elem, func(_ string, v *entry, exists bool) bool {
+			return exists && v == dent
+		})
 		if log.V(9) {
 			lv := struct {
 				origFname, elem string
@@ -2096,11 +2114,12 @@ func nextDir(ctx context.Context, d *directory, pe pathElements, elem string) (*
 				mtime:  mtime,
 				target: target,
 			}
-			dent := newDent
-			v, ok := d.m.LoadOrStore(elem, dent)
-			if ok {
-				dent = v.(*entry)
-			}
+			dent := d.m.Upsert(elem, newDent, func(exist bool, oldVal, newVal *entry) *entry {
+				if exist {
+					return oldVal
+				}
+				return newVal
+			})
 			if dent.mode != newDent.mode || dent.target != newDent.target {
 				clog.Warningf(ctx, "store %s symlink dir: race? store %s %s / loaded %s %s", pe.origFname, newDent.mode, newDent.target, dent.mode, dent.target)
 			}
@@ -2119,13 +2138,15 @@ func nextDir(ctx context.Context, d *directory, pe pathElements, elem string) (*
 		// don't set directory.mtime for intermediate dir.
 		// mtime will be updated by updateDir
 		// when all dirents have been loaded.
-		directory: &directory{},
+		directory: &directory{m: cmap.New[*entry]()},
 	}
-	dent := newDent
-	v, ok = d.m.LoadOrStore(elem, dent)
-	if ok {
-		dent = v.(*entry)
-	}
+
+	dent = d.m.Upsert(elem, newDent, func(exist bool, oldVal, newVal *entry) *entry {
+		if exist {
+			return oldVal
+		}
+		return newVal
+	})
 	var target string
 	if dent != nil {
 		target = dent.target
@@ -2152,15 +2173,14 @@ func (d *directory) delete(ctx context.Context, fname string) {
 		fname = strings.TrimPrefix(fname, "/")
 		elem, rest, ok := strings.Cut(fname, "/")
 		if !ok {
-			d.m.Delete(fname)
+			d.m.Remove(fname)
 			return
 		}
 		fname = rest
-		v, ok := d.m.Load(elem)
+		e, ok := d.m.Get(elem)
 		if !ok {
 			return
 		}
-		e := v.(*entry)
 		d = e.getDir()
 		if d == nil {
 			return
