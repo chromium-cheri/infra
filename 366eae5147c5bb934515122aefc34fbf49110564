@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2990e41d_a3aa8a2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T04:58:21Z",
+      "side": 1,
+      "message": "ninjabuild package is not used in ninja file parsing, siso query.",
+      "revId": "366eae5147c5bb934515122aefc34fbf49110564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84efc3df_742f66c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T04:58:21Z",
+      "side": 1,
+      "message": "maybe, it\u0027s siso latest vs siso release, not by this CL?",
+      "revId": "366eae5147c5bb934515122aefc34fbf49110564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8cddc3e_544fa210",
