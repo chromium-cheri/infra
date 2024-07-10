@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e4bdfe_f0abaf4a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-10T16:34:17Z",
+      "side": 1,
+      "message": "add this same block in create_audit.go?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81edcc6b_52cc380c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Errorf(ctx, \"Fail to create Scheduke client: %s\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b784252de485f25974c859cb309c3c8a7634cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a67b073_a15c3fb3",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-10T16:34:17Z",
+      "side": 1,
+      "message": "Please remove--we don\u0027t want to set this up until we actually make the call to scheduke in ScheduleTask() or Cancel().\n\nSee crrev.com/c/5688618",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 112
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40ef78ee_cb27f515",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\treturn api, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b784252de485f25974c859cb309c3c8a7634cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
