@@ -18,7 +18,7 @@ func (ei *ExecInfo) RPMAction(ctx context.Context, hostname string, o *tlw.RPMOu
 	if o == nil {
 		return errors.Reason("rpm action: outlet is not provided").Err()
 	}
-	if o.GetHostname() == "" || o.GetOutlet() == "" {
+	if o.GetHostname() == "" || o.GetOutlet() == "" || o.GetType() == tlw.RPMType_UNKNOWN {
 		o.State = tlw.RPMOutlet_MISSING_CONFIG
 		return errors.Reason("rpm action: missing outlet config").Err()
 	}
@@ -27,6 +27,7 @@ func (ei *ExecInfo) RPMAction(ctx context.Context, hostname string, o *tlw.RPMOu
 		RpmHostname: o.GetHostname(),
 		RpmOutlet:   o.GetOutlet(),
 		Action:      action,
+		RpmType:     o.GetType(),
 	}
 	err := ei.runArgs.Access.RunRPMAction(ctx, req)
 	return errors.Annotate(err, "rpm action").Err()
