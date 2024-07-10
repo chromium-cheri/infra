@@ -213,7 +213,12 @@ func executeHwTestsV2(
 		return nil, fmt.Errorf("unable to locate dockerKeyFile during initialization: %w", err)
 	}
 	containerImagesMap := metadataMap.GetImages()
-	executorCfg := configs.NewExecutorConfig(ctr, nil)
+	// containerCfg only exists to support VM flow.
+	// If we containerize the DutTopology fetching/parsing
+	// then VM could use its own logic for fetching DutTopology
+	// and this can go away.
+	containerCfg := configs.NewContainerConfig(ctr, containerImagesMap, false)
+	executorCfg := configs.NewExecutorConfig(ctr, containerCfg)
 	cmdCfg := configs.NewCommandConfig(executorCfg)
 
 	// Create state keeper
