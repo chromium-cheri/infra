@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	cmap "github.com/orcaman/concurrent-map/v2"
 
 	"infra/build/siso/build"
 	"infra/build/siso/hashfs"
@@ -112,6 +113,8 @@ build target1: __rule target2 | ../../source1 || target3
 					},
 				},
 			},
+			targetPaths: cmap.NewStringer[*ninjautil.Node, string](),
+			edgeRules:   cmap.New[*edgeRule](),
 		},
 	}
 	err = graph.globals.stepConfig.Init(ctx)
@@ -229,6 +232,8 @@ build target1: __rule ../../source1 foo.stamp foo.a
 					},
 				},
 			},
+			targetPaths: cmap.NewStringer[*ninjautil.Node, string](),
+			edgeRules:   cmap.New[*edgeRule](),
 		},
 	}
 	err = graph.globals.stepConfig.Init(ctx)
@@ -313,9 +318,11 @@ build foo.h: __rule | ./protoc
 		nstate:  state,
 		visited: make(map[*ninjautil.Edge]bool),
 		globals: &globals{
-			path:       build.NewPath(dir, "out/Default"),
-			hashFS:     hashFS,
-			stepConfig: &StepConfig{},
+			path:        build.NewPath(dir, "out/Default"),
+			hashFS:      hashFS,
+			stepConfig:  &StepConfig{},
+			targetPaths: cmap.NewStringer[*ninjautil.Node, string](),
+			edgeRules:   cmap.New[*edgeRule](),
 		},
 	}
 	newStepDef := func(target string) *StepDef {
@@ -425,6 +432,8 @@ build target1: __rule ../../source1.cc target2.h target3.h
 					},
 				},
 			},
+			targetPaths: cmap.NewStringer[*ninjautil.Node, string](),
+			edgeRules:   cmap.New[*edgeRule](),
 		},
 	}
 	err = graph.globals.stepConfig.Init(ctx)
