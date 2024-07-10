@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48663a28_22e58c33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-07-10T16:04:59Z",
+      "side": 1,
+      "message": "I feel like adding win-utr-tester to the CQ should be a separate CL from changing the retry config",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "c003120b8f99c1a0872c53438eccd732a2d08d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
