@@ -52,6 +52,24 @@
       "parentUuid": "1d21de18_63ff075e",
       "revId": "afac1002953342d2df4800fb8c507fd34e5927cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8d8908_18032035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-07-10T18:41:14Z",
+      "side": 1,
+      "message": "Given that the right way to fix that seems like it would require updating the recipe and exposing a new input property (since it\u0027s using led_recipes_tester which isn\u0027t inherently non-reusable) it seems preferable to me to just add the plumbing to expose the luci-auth issue as an infra failure in UTR/UTR test recipe since it seems like the same amount of work and added complexity. That would also give more flexibility on how to mitigate the issue if we find we need a few more seconds delay before the next attempt or help add diagnostics like adding output properties for monitoring if it were ever needed.\n\nBasically modify these CLs without the retry and a \"failed auth\" property instead of a count: https://crrev.com/c/5664475 https://crrev.com/c/5664336",
+      "parentUuid": "ccde81bb_3bfc0245",
+      "revId": "afac1002953342d2df4800fb8c507fd34e5927cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
