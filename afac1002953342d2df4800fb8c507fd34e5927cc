@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f88d566_630b4ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-07-10T17:31:27Z",
+      "side": 1,
+      "message": "If it\u0027s feasible, I\u0027d prefer this be solved using another mechanism since this will cause all of the builders currently on the CQ to be retried and those don\u0027t have a problem with flakiness. In the cases where someone would break Build Recipes Tester, this means they won\u0027t get notified until it runs twice, which isn\u0027t usually a quick run.",
+      "revId": "afac1002953342d2df4800fb8c507fd34e5927cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
