@@ -14,4 +14,6 @@ type TaskSchedulingAPI interface {
 	CancelTasks(context.Context, *CancelTasksRequest) error
 	// ShouldUseDM determines if the caller should use Device Manager or not.
 	ShouldUseDM() (bool, error)
+	// TODO: Need implement to close http clinets.
+	// Close() error
 }
