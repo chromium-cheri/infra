@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0a3954a3_8d697e33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T05:06:11Z",
+      "side": 1,
+      "message": "hmm, strange..\n\nsubcmd/query/rule.go doesn\u0027t depend on ninjabuild.",
+      "parentUuid": "039aa857_2270e888",
+      "revId": "366eae5147c5bb934515122aefc34fbf49110564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8cddc3e_544fa210",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
