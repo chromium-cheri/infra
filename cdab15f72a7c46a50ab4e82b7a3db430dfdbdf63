@@ -46,6 +46,30 @@
       },
       "revId": "cdab15f72a7c46a50ab4e82b7a3db430dfdbdf63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc25494f_60e77d2c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-10T04:43:20Z",
+      "side": 1,
+      "message": "Ah sorry, I didn\u0027t know that sync.Map doesn\u0027t have size function.",
+      "parentUuid": "20c6e88d_cf03abf9",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "cdab15f72a7c46a50ab4e82b7a3db430dfdbdf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
