@@ -25,6 +25,7 @@ import (
 	"time"
 
 	log "github.com/golang/glog"
+	cmap "github.com/orcaman/concurrent-map/v2"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
 
@@ -329,7 +330,7 @@ func newStateEntry(ent *pb.Entry, ftime time.Time, dataSource DataSource, osfs *
 	} else if ent.Target != "" {
 		mode |= fs.ModeSymlink
 	} else {
-		dir = &directory{}
+		dir = &directory{m: cmap.New[*entry]()}
 		mode |= fs.ModeDir
 	}
 	updatedTime := time.Unix(0, ent.UpdatedTime)
@@ -443,22 +444,20 @@ func (hfs *HashFS) State(ctx context.Context) *pb.State {
 			clog.Infof(ctx, "state dir=%s dirs=%d", dir.name, len(dirs))
 		}
 		// TODO(b/254182269): need mutex here?
-		dir.dir.m.Range(func(k, _ any) bool {
-			name := filepath.Join(dir.name, k.(string))
+		for item := range dir.dir.m.IterBuffered() {
+			name := filepath.Join(dir.name, item.Key)
 			names = append(names, name)
-			return true
-		})
+		}
 		sort.Strings(names)
 		if log.V(1) {
 			clog.Infof(ctx, "state dir=%s -> %q", dir.name, names)
 		}
 		for _, name := range names {
-			v, ok := dir.dir.m.Load(filepath.Base(name))
+			e, ok := dir.dir.m.Get(filepath.Base(name))
 			if !ok {
 				clog.Errorf(ctx, "dir:%s name:%s entries:%v", dir.name, name, dir.dir)
 				continue
 			}
-			e := v.(*entry)
 			if e.err != nil {
 				if log.V(1) {
 					clog.Infof(ctx, "ignore %s: err:%v", name, e.err)
