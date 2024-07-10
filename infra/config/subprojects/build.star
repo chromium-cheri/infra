@@ -19,7 +19,7 @@ infra.console_view(
 luci.cq_group(
     name = "build",
     watch = cq.refset(repo = REPO_URL, refs = [r"refs/heads/main"]),
-    retry_config = cq.RETRY_TRANSIENT_FAILURES,
+    retry_config = cq.RETRY_ALL_FAILURES,
     user_limits = [
         cq.user_limit(
             name = "chromium-infra-emergency-quota",
@@ -62,7 +62,7 @@ recipes.simulation_tester(
     console_view = "build",
 )
 
-# External tester for checking the Universal Test Runner against recipe changes
+# External testers for checking the Universal Test Runner against recipe changes
 luci.cq_tryjob_verifier(
     builder = "chromium:try/linux-utr-tester",
     cq_group = "build",
