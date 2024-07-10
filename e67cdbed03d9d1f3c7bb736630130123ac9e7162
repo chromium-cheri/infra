@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c041042_79ad1492",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T02:10:46Z",
+      "side": 1,
+      "message": "because siso terminates before cloud logging entries are uploaded.",
+      "parentUuid": "cca2570c_8d285027",
+      "revId": "e67cdbed03d9d1f3c7bb736630130123ac9e7162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "598e8904_eca38a89",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "e67cdbed03d9d1f3c7bb736630130123ac9e7162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3f84ba_0d255f31",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T02:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598e8904_eca38a89",
+      "range": {
+        "startLine": 398,
+        "startChar": 33,
+        "endLine": 398,
+        "endChar": 41
+      },
       "revId": "e67cdbed03d9d1f3c7bb736630130123ac9e7162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
