@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4caf3e1a_61a0b266",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T05:12:26Z",
+      "side": 1,
+      "message": "for ninjabuild change, use `siso ninja -C dir -n -d explain --offline`\n(although it still includes other factors, such as fs_state load etc)",
+      "parentUuid": "292f7e95_1a0dc57c",
+      "revId": "366eae5147c5bb934515122aefc34fbf49110564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84efc3df_742f66c6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
