@@ -75,7 +75,7 @@ func (er *edgeRule) ensure(ctx context.Context, globals *globals) (gotRule bool,
 		// for non-pure and no solibs step.
 		for _, output := range er.edge.Outputs() {
 			outPath := globals.targetPath(ctx, output)
-			globals.edgeRules.Delete(outPath)
+			globals.edgeRules.Remove(outPath)
 		}
 		return true, rule, false
 	}
@@ -101,7 +101,7 @@ func (g *Graph) newStepDef(ctx context.Context, edge *ninjautil.Edge, next build
 		globals := g.globals
 		for _, out := range edge.Outputs() {
 			outPath := globals.targetPath(ctx, out)
-			globals.edgeRules.Store(outPath, er)
+			globals.edgeRules.Set(outPath, er)
 			if log.V(1) {
 				clog.Infof(ctx, "add edgeRule for %s [newStepDef]", outPath)
 
@@ -127,13 +127,12 @@ func (s *StepDef) EnsureRule(ctx context.Context) {
 	}
 	outPath := s.globals.targetPath(ctx, outputs[0])
 	// *edgeRule is stored in newStepDef for all outputs of the edge.
-	v, ok := s.globals.edgeRules.Load(outPath)
+	er, ok := s.globals.edgeRules.Get(outPath)
 	if !ok {
 		// *edgeRule was removed by er.ensure by other output of the edge?
 		clog.Warningf(ctx, "edgeRule not found for %s: pure=%t", outPath, s.pure)
 		return
 	}
-	er := v.(*edgeRule)
 	var gotRule bool
 	gotRule, s.rule, s.pure = er.ensure(ctx, s.globals)
 	if !gotRule {
@@ -695,12 +694,11 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 	var newInputs []string
 	changed := false
 	for i := 0; i < len(inputs); i++ {
-		v, ok := globals.edgeRules.Load(inputs[i])
+		er, ok := globals.edgeRules.Get(inputs[i])
 		if !ok {
 			newInputs = append(newInputs, inputs[i])
 			continue
 		}
-		er := v.(*edgeRule)
 		// check siso rule if it was not checked when input's step was skipped
 		er.ensure(ctx, globals)
 		if s.rule.Debug {
