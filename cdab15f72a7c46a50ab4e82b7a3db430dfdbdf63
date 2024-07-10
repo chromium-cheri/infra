@@ -22,6 +22,30 @@
       },
       "revId": "cdab15f72a7c46a50ab4e82b7a3db430dfdbdf63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c6e88d_cf03abf9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T04:06:53Z",
+      "side": 1,
+      "message": "no cheap way to get size of paths?",
+      "parentUuid": "7e024c5c_82af8c7c",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "cdab15f72a7c46a50ab4e82b7a3db430dfdbdf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

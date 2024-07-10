@@ -22,6 +22,30 @@
       },
       "revId": "4bc985278dfa1de6a7affa464216cc3bfd562e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242d1a2b_297ea76e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-10T04:06:53Z",
+      "side": 0,
+      "message": "for map, it needs lock to insert new entry.",
+      "parentUuid": "8195e001_e426adcd",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "4bc985278dfa1de6a7affa464216cc3bfd562e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
