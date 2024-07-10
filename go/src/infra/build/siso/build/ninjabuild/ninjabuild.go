@@ -12,9 +12,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sync"
 	"time"
 
+	cmap "github.com/orcaman/concurrent-map/v2"
 	"golang.org/x/sync/errgroup"
 
 	"infra/build/siso/build"
@@ -43,10 +43,10 @@ type globals struct {
 	stepConfig  *StepConfig
 
 	// *ninjautil.Node -> string
-	targetPaths sync.Map
+	targetPaths cmap.ConcurrentMap[*ninjautil.Node, string]
 
 	// output -> *edgeRule that produces the output
-	edgeRules sync.Map
+	edgeRules cmap.ConcurrentMap[string, *edgeRule]
 
 	phony map[string]bool
 
@@ -385,13 +385,18 @@ func (g *Graph) TargetPath(ctx context.Context, target build.Target) (string, er
 }
 
 func (g *globals) targetPath(ctx context.Context, node *ninjautil.Node) string {
-	p, ok := g.targetPaths.Load(node)
+	p, ok := g.targetPaths.Get(node)
 	if ok {
-		return p.(string)
+		return p
 	}
 	s := g.path.MaybeFromWD(ctx, node.Path())
-	p, _ = g.targetPaths.LoadOrStore(node, s)
-	return p.(string)
+	p = g.targetPaths.Upsert(node, s, func(exist bool, valueInMap string, newValue string) string {
+		if exist {
+			return valueInMap
+		}
+		return newValue
+	})
+	return p
 }
 
 // StepDef creates new StepDef to build target (exec-root relative), needed for next.
