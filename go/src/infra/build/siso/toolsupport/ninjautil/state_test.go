@@ -6,6 +6,7 @@ package ninjautil
 
 import (
 	"context"
+	"hash/maphash"
 	"os"
 	"path/filepath"
 	"testing"
@@ -156,5 +157,46 @@ default all
 				t.Errorf("state.Targets(%q) diff -want +got:\n%s", tc.args, diff)
 			}
 		})
+	}
+}
+
+func TestBigMap(t *testing.T) {
+	bm := bigMap{
+		seed: maphash.MakeSeed(),
+	}
+
+	n := bm.node([]byte("foo"))
+	if n == nil {
+		t.Fatalf("bm.node(%q)=nil; want non nil", "foo")
+	}
+	if n.path != "foo" {
+		t.Errorf("bm.node(%q).path=%q; want %q", "foo", n.path, "foo")
+	}
+	n2 := bm.node([]byte("foo"))
+	if n != n2 {
+		t.Errorf("bm.node(%q)=%p; want %p", "foo", n2, n)
+	}
+	n3 := bm.node([]byte("bar"))
+	if n3 == nil {
+		t.Fatalf("bm.node(%q)=nil; want non nil", "bar")
+	}
+	if n3.path != "bar" {
+		t.Errorf("bm.node(%q).path=%q; want %q", "bar", n3.path, "bar")
+	}
+	if n == n3 {
+		t.Errorf("bm.node(%q)=%p; want not %p", "bar", n3, n)
+	}
+
+	n, ok := bm.lookup("foo")
+	if n == nil || !ok {
+		t.Errorf("bm.lookup(%q)=%p, %t; want true", "foo", n, ok)
+	}
+	n, ok = bm.lookup("bar")
+	if n == nil || !ok {
+		t.Errorf("bm.lookup(%q)=%p, %t; want true", "bar", n, ok)
+	}
+	n, ok = bm.lookup("baz")
+	if n != nil || ok {
+		t.Errorf("bm.lookup(%q)=%p, %t; want false", "baz", n, ok)
 	}
 }
