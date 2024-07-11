@@ -33,6 +33,24 @@
       "message": "This is unfortunately pretty ugly, but I can\u0027t think of a particularly better way to do this. Please confirm that if this is running as a tryjob for infra.git, this actually picks up the infra.git CL instead of just getting infra at HEAD 😄",
       "revId": "e06fadcec4b076677e55dd77e6675f69e291d436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70d909a_02d0fbe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-11T06:44:50Z",
+      "side": 1,
+      "message": "From the log for https://chromium-review.googlesource.com/c/infra/infra/+/5660039\ntry-job executed by led https://ci.chromium.org/b/8742730488144150017\n```\n[0:00:01] Finished running: git rev-parse FETCH_HEAD\n[0:00:01] Will cherrypick \u0027refs/remotes/origin/main\u0027 .. \u00270680b0b5e27ae34c27a51c5cb1a36904117e4574\u0027 on top of \u00277682171565a335865264305a8cc4805dcb31d527\u0027.\n[0:00:02] Finished running: git cherry-pick refs/remotes/origin/main..0680b0b5e27ae34c27a51c5cb1a36904117e4574 --keep-redundant-commits\n```\nAlso checked bot_update module by default will get the patch.",
+      "parentUuid": "45e9e373_6c8feb59",
+      "revId": "e06fadcec4b076677e55dd77e6675f69e291d436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
