@@ -20,6 +20,77 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0459047e_68719da4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:27:54Z",
+      "side": 1,
+      "message": "shards?",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bddd1bba_7c505650",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "\tshards [1 \u003c\u003c nodeMapShardBits]sync.Map // hash -\u003e *nodeMapBucket\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "\tm :\u003d \u0026s.shards[h\u0026(1\u003c\u003cnodeMapShardBits-1)]\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "\tm :\u003d \u0026s.shards[h\u0026(1\u003c\u003cnodeMapShardBits-1)]\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "\t\tm :\u003d \u0026s.shards[i]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aad55fa_ddfe0922",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 3
@@ -37,6 +108,131 @@
         "endLine": 365,
         "endChar": 0
       },
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ea31c4_82a06cc7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:27:54Z",
+      "side": 1,
+      "message": "Technically, this is unnecessary? (unless there is a benefit of truncating the shard bits)",
+      "range": {
+        "startLine": 365,
+        "startChar": 24,
+        "endLine": 365,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a99a9f5_e24998b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 366,
+                "endChar": 0
+              },
+              "replacement": "\tm :\u003d \u0026s.shard[h]\n\tv, _ :\u003d m.LoadOrStore(h, \u0026nodeMapBucket{})\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 385,
+                "endChar": 0
+              },
+              "replacement": "\tm :\u003d \u0026s.shard[h]\n\tv, ok :\u003d m.Load(h)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e048cc7_7ac1f02d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:27:54Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 384,
+        "startChar": 17,
+        "endLine": 384,
+        "endChar": 38
+      },
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7db85f6_f537b77d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:27:54Z",
+      "side": 1,
+      "message": "nit: Can you remove the debug comments?",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b2de744_d42bfd6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 410,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
