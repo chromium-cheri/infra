@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a20f9b1_bdfc548c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T05:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c68ea5e_5e2e5a32",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 367,
+        "endChar": 7
+      },
+      "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05f83535_708f2d3a",
@@ -108,6 +132,24 @@
       "writtenOn": "2024-07-11T05:29:23Z",
       "side": 1,
       "message": "Should there be a mechanism to fail if it tries more than X times? e.g. X\u003d100",
+      "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6b898d_bcfc9233",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T05:34:55Z",
+      "side": 1,
+      "message": "why?",
+      "parentUuid": "05f83535_708f2d3a",
       "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
