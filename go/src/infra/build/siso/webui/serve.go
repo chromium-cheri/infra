@@ -62,7 +62,8 @@ var (
 )
 
 type outdirInfo struct {
-	metrics []*buildMetrics
+	execRoot string
+	metrics  []*buildMetrics
 }
 
 type buildMetrics struct {
@@ -126,14 +127,21 @@ func loadBuildMetrics(metricsPath string) (*buildMetrics, error) {
 }
 
 // loadOutdirInfo attempts to load all metrics found in the outdir.
-func loadOutdirInfo(outdirPath string) (*outdirInfo, error) {
-	outdirInfo := &outdirInfo{}
+func loadOutdirInfo(outdirPath, configRepoDir string) (*outdirInfo, error) {
+	execRoot, err := build.DetectExecRoot(outdirPath, configRepoDir)
+	if err != nil {
+		return nil, fmt.Errorf("failed to find execRoot: %w", err)
+	}
+
+	outdirInfo := &outdirInfo{
+		execRoot: execRoot,
+	}
 
 	// Attempt to load latest metrics first.
 	// Only silently ignore if it doesn't exist, otherwise always return error.
 	// TODO(b/349287453): consider tolerate fail, so frontend can show error?
 	latestMetricsPath := filepath.Join(outdirPath, "siso_metrics.json")
-	_, err := os.Stat(latestMetricsPath)
+	_, err = os.Stat(latestMetricsPath)
 	if err == nil {
 		latestMetrics, err := loadBuildMetrics(latestMetricsPath)
 		if err != nil {
@@ -187,7 +195,7 @@ func loadView(localDevelopment bool, fs fs.FS, view string) (*template.Template,
 }
 
 // Serve serves the webui.
-func Serve(version string, localDevelopment bool, port int, outdir string) int {
+func Serve(version string, localDevelopment bool, port int, defaultOutdir string, configRepoDir string) int {
 	// Use templates from embed or local.
 	fs := fs.FS(content)
 	if localDevelopment {
@@ -196,7 +204,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 
 	// Read metrics.
 	// TODO(b/349287453): support multiple outdirs.
-	outdirInfo, err := loadOutdirInfo(outdir)
+	outdirInfo, err := loadOutdirInfo(defaultOutdir, configRepoDir)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to load outdir: %v", err)
 		return 1
@@ -206,14 +214,26 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		knownRevs = append(knownRevs, metrics.rev)
 	}
 
+	// Find other outdirs.
+	// TODO(b/349287453): use list to implement outdir switching.
+	matches, _ := filepath.Glob(filepath.Join(outdirInfo.execRoot, "out/*"))
+	var outdirs []string
+	for _, match := range matches {
+		m, _ := os.Stat(match)
+		if m.IsDir() {
+			outdirs = append(outdirs, match)
+		}
+	}
+
 	renderBuildView := func(wr io.Writer, r *http.Request, tmpl *template.Template, data map[string]any) error {
 		rev := r.PathValue("rev")
-		outdirShort := outdir
+		outdirShort := defaultOutdir
 		if home, err := os.UserHomeDir(); err == nil {
 			outdirShort = strings.Replace(outdirShort, home, "~", 1)
 		}
 		data["prefix"] = fmt.Sprintf("/builds/%s", rev)
 		data["outdirShort"] = outdirShort
+		data["outdirs"] = outdirs
 		data["versionID"] = version
 		data["currentURL"] = r.URL
 		data["currentRev"] = rev
@@ -257,7 +277,7 @@ func Serve(version string, localDevelopment bool, port int, outdir string) int {
 		if rev != "latest" {
 			actualFile = fmt.Sprintf(revFileFormatter, rev)
 		}
-		fileContents, err := os.ReadFile(filepath.Join(outdir, actualFile))
+		fileContents, err := os.ReadFile(filepath.Join(defaultOutdir, actualFile))
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
 			fmt.Fprintf(w, "failed to open file: %s\n", err)
