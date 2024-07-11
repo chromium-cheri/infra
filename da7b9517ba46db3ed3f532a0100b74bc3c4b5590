@@ -266,6 +266,24 @@
       "parentUuid": "312f292b_cc623848",
       "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad9ab88_f0d28506",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T07:43:06Z",
+      "side": 1,
+      "message": "yeah, worst case is capped by max depth?",
+      "parentUuid": "0895fef3_fe7fc72d",
+      "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
