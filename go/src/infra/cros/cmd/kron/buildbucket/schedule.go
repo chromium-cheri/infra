@@ -35,30 +35,6 @@ var (
 	}
 )
 
-// GenerateBuilderID returns a BuildBucket BuilderID definition for based on the
-// provided arguments. This is aimed to be used only for partner builder
-// generation.
-func GenerateBuilderID(customBuilder *suschpb.SchedulerConfig_RunOptions_BuilderID, isProd bool) *bb.BuilderID {
-	// If the config is a partner config then return the request dimensions as a
-	// BuilderId type.
-	//
-	// NOTE: There will be no differentiation between prod/staging for partner
-	// builds.
-	if customBuilder.GetProject() != "" && customBuilder.GetBucket() != "" && customBuilder.GetBuilder() != "" {
-		return &bb.BuilderID{
-			Project: customBuilder.GetProject(),
-			Bucket:  customBuilder.GetBucket(),
-			Builder: customBuilder.GetBuilder(),
-		}
-	}
-
-	if isProd {
-		return &defaultProdCTPBuilderID
-	} else {
-		return &defaultStagingCTPBuilderID
-	}
-}
-
 // Scheduler interface type describes the BB API functionality connection.
 type Scheduler interface {
 	Schedule(request *bb.ScheduleBuildRequest) (*bb.Build, error)
@@ -125,4 +101,28 @@ func (c *client) GetBuildStatus(buildID int64) (*bb.Build, error) {
 		return nil, err
 	}
 	return build, nil
+}
+
+// GenerateBuilderID returns a BuildBucket BuilderID definition for based on the
+// provided arguments. This is aimed to be used only for partner builder
+// generation.
+func GenerateBuilderID(customBuilder *suschpb.SchedulerConfig_RunOptions_BuilderID, isProd bool) *bb.BuilderID {
+	// If the config is a partner config then return the request dimensions as a
+	// BuilderId type.
+	//
+	// NOTE: There will be no differentiation between prod/staging for partner
+	// builds.
+	if customBuilder.GetProject() != "" && customBuilder.GetBucket() != "" && customBuilder.GetBuilder() != "" {
+		return &bb.BuilderID{
+			Project: customBuilder.GetProject(),
+			Bucket:  customBuilder.GetBucket(),
+			Builder: customBuilder.GetBuilder(),
+		}
+	}
+
+	if isProd {
+		return &defaultProdCTPBuilderID
+	} else {
+		return &defaultStagingCTPBuilderID
+	}
 }

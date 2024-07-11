@@ -29,6 +29,7 @@ type runCommand struct {
 	subcommands.CommandRunBase
 	authFlags          authcli.Flags
 	runID              string
+	buildBucketID      string
 	configCFGInputPath string
 	labCFGInputPath    string
 	isProd             bool
@@ -47,6 +48,7 @@ func (c *runCommand) setFlags() {
 	// E.g. (DAILY | WEEKLY), (DAILY), (FORTNIGHTLY | WEEKLY), etc.
 
 	c.Flags.StringVar(&c.runID, "run-id", common.DefaultString, "Used to manually set the runID. Should only be used by the recipe builder.")
+	c.Flags.StringVar(&c.buildBucketID, "bbid", common.DefaultString, "Used to pass in the BBID of the current kron builder running for use as a parentBBID in the build tree. Should only be used by the recipe builder.")
 	c.Flags.StringVar(&c.configCFGInputPath, "config-input-path", common.DefaultString, "Provide if a local version of the config .cfg is planned on being used. If omitted, the program will fetch the ToT config .cfg from gerrit.")
 	c.Flags.StringVar(&c.labCFGInputPath, "lab-input-path", common.DefaultString, "Provide if a local version of the lab .cfg is planned on being used. If omitted, the program will fetch the ToT lab .cfg from gerrit.")
 
