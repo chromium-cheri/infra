@@ -46,6 +46,57 @@
       },
       "revId": "6109a0c214ab6102e9badfe16deaf887895e7f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be73c52_c9613de8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T05:12:23Z",
+      "side": 1,
+      "message": "bigMap is originally designed by https://github.com/pcc/ninja/commit/05cddede820a641a1d7793d7f90423e0cf63c3b3.\nThis is the lock free hash table from path to node mapping.",
+      "range": {
+        "startLine": 350,
+        "startChar": 3,
+        "endLine": 350,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad7b27f7_be54570a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "// bigMap is originally designed by\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "// This is the lock free hash table from path to node mapping.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6109a0c214ab6102e9badfe16deaf887895e7f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
