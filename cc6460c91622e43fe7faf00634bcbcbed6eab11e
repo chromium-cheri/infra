@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "139af40a_5b5720da",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:29:01Z",
+      "side": 1,
+      "message": "nit: does just `return` work?",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf582ca6_6709a958",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\treturn s.paths[path]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0459047e_68719da4",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
         "patchSetId": 3
