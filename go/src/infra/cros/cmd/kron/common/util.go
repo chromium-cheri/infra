@@ -184,9 +184,3 @@ func TimestamppbNowWithoutNanos() *timestamppb.Timestamp {
 
 	return ret
 }
-
-// GetSwarmingParentID reaches into the env variables for the current swarming
-// task ID.
-func GetSwarmingParentID() string {
-	return os.Getenv("SWARMING_TASK_ID")
-}

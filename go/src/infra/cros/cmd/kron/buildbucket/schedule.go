@@ -9,14 +9,19 @@ package buildbucket
 import (
 	"context"
 	"fmt"
+	"os"
 
 	suschpb "go.chromium.org/chromiumos/infra/proto/go/testplans"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/buildbucket"
 	bb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/grpc/metadata"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/kron/common"
+
+	"go.chromium.org/luci/lucictx"
 )
 
 // buildBucketHost is the URL host for the BuildBucket API.
@@ -33,7 +38,21 @@ var (
 		Bucket:  "testplatform",
 		Builder: "cros_test_platform-dev",
 	}
+
+	parentBuildBucketID = common.DefaultString
 )
+
+// SetParentBuildBucketID sets the parentBuildBucketID value for use when
+// building BuildBucket requests.
+func SetParentBuildBucketID(bbid string) error {
+	if parentBuildBucketID != common.DefaultString {
+		return fmt.Errorf("parentBuildBucketID can only be set once")
+	}
+
+	parentBuildBucketID = bbid
+
+	return nil
+}
 
 // Scheduler interface type describes the BB API functionality connection.
 type Scheduler interface {
@@ -81,6 +100,16 @@ func InitScheduler(ctx context.Context, authOpts *authcli.Flags, isProd, dryRun 
 // Schedule takes in a ScheduleBuildRequest and schedules it via the BuildBucket
 // API.
 func (c *client) Schedule(request *bb.ScheduleBuildRequest) (*bb.Build, error) {
+	bbCtx := lucictx.GetBuildbucket(c.ctx)
+
+	if bbCtx != nil && bbCtx.GetScheduleBuildToken() != "" {
+		c.ctx = metadata.NewOutgoingContext(c.ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, bbCtx.ScheduleBuildToken))
+
+		if request.GetCanOutliveParent() != bb.Trinary_UNSET {
+			request.CanOutliveParent = bb.Trinary_YES
+		}
+	}
+
 	build, err := c.buildBucketClient.ScheduleBuild(c.ctx, request)
 	if err != nil {
 		return nil, err
@@ -125,4 +154,18 @@ func GenerateBuilderID(customBuilder *suschpb.SchedulerConfig_RunOptions_Builder
 	} else {
 		return &defaultStagingCTPBuilderID
 	}
+}
+
+// GetSwarmingParentTaskID reaches into the env variables for the current swarming
+// task ID.
+//
+// NOTE: This will only be set to a meaningful value if the binary is run from
+// within a BuildBucket builder.
+func GetSwarmingParentTaskID() string {
+	return os.Getenv("SWARMING_TASK_ID")
+}
+
+// GetParentBBID return the private parentBuildBucketID value.
+func GetParentBBID() string {
+	return parentBuildBucketID
 }

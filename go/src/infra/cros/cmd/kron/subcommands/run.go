@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 
+	"infra/cros/cmd/kron/buildbucket"
 	"infra/cros/cmd/kron/common"
 	"infra/cros/cmd/kron/configparser"
 	"infra/cros/cmd/kron/metrics"
@@ -77,6 +78,12 @@ func (c *runCommand) validate() error {
 
 	if c.isTest && c.isProd {
 		return fmt.Errorf("-test can only be run in the staging environment")
+	}
+
+	if c.buildBucketID != common.DefaultString {
+		if buildbucket.GetSwarmingParentTaskID() == common.DefaultString {
+			return fmt.Errorf("-bbid can only be used within a BuildBucket builder")
+		}
 	}
 
 	return nil
@@ -153,6 +160,15 @@ func (c *runCommand) Run(a subcommands.Application, args []string, env subcomman
 	if err != nil {
 		common.Stderr.Println(err)
 		return 1
+	}
+
+	if c.buildBucketID != common.DefaultString {
+		common.Stdout.Printf("Setting the parentBBID value as %s", c.buildBucketID)
+		err := buildbucket.SetParentBuildBucketID(c.buildBucketID)
+		if err != nil {
+			common.Stderr.Println(err)
+			return 1
+		}
 	}
 
 	common.Stdout.Printf("Running Kron... ")
