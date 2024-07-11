@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48234eff_f98a60e3",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:02:14Z",
+      "side": 1,
+      "message": "Should this be renamed like \"shouldRetryRemote\"?",
+      "range": {
+        "startLine": 452,
+        "startChar": 5,
+        "endLine": 452,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85b9c81e_9ffad727",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step.go",
+              "range": {
+                "startLine": 452,
+                "startChar": 0,
+                "endLine": 453,
+                "endChar": 0
+              },
+              "replacement": "func shouldRetryRemote(result *rpb.ActionResult) bool {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca40209ff9e8ca225728929e8e7f5ffa02ac1baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
