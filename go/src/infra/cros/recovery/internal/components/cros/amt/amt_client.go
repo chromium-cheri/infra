@@ -120,6 +120,31 @@ func (c AMTClient) GetPowerState(ctx context.Context) (int, error) {
 	return state, nil
 }
 
+// SetPowerState attempts to set the specified power state.
+func (c AMTClient) SetPowerState(ctx context.Context, state string) error {
+	newState := powerStateMap[state]
+	currentState, err := c.GetPowerState(ctx)
+	if err != nil {
+		return err
+	}
+	if newState == currentState {
+		log.Debugf(ctx, "AMT power state is already: %s", state)
+		return nil
+	}
+	resp, err := c.post(ctx, createUpdateAMTPowerStateRequest(c.uri, newState))
+	if err != nil {
+		return err
+	}
+	rvalue, err := findReturnValue(resp)
+	if err != nil {
+		return err
+	}
+	if rvalue != 0 {
+		return errors.Reason("set power state failed with: %d", rvalue).Err()
+	}
+	return nil
+}
+
 // PowerOn powers on the DUT using Intel AMT (vPro).
 func (c AMTClient) PowerOn(ctx context.Context) error {
 	resp, err := c.post(ctx, createUpdateAMTPowerStateRequest(c.uri, powerStateMap["on"]))
