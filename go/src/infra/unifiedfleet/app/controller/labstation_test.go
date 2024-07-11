@@ -125,6 +125,7 @@ func TestUpdateLabstation(t *testing.T) {
 			labstation1.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Rpm = &chromeosLab.OSRPM{
 				PowerunitName:   "rpm-4",
 				PowerunitOutlet: ".A4",
+				PowerunitType:   chromeosLab.OSRPM_TYPE_SENTRY,
 			}
 			res, err := CreateLabstation(ctx, labstation1)
 			So(err, ShouldBeNil)
@@ -169,6 +170,7 @@ func TestUpdateLabstation(t *testing.T) {
 			labstation1.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Rpm = &chromeosLab.OSRPM{
 				PowerunitName:   "rpm-5",
 				PowerunitOutlet: ".A5",
+				PowerunitType:   chromeosLab.OSRPM_TYPE_SENTRY,
 			}
 			res, err := CreateLabstation(ctx, labstation1)
 			So(err, ShouldBeNil)
@@ -206,6 +208,7 @@ func TestUpdateLabstation(t *testing.T) {
 			labstation2.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Rpm = &chromeosLab.OSRPM{
 				PowerunitName:   "rpm-6",
 				PowerunitOutlet: "",
+				PowerunitType:   chromeosLab.OSRPM_TYPE_SENTRY,
 			}
 			res, err = UpdateLabstation(ctx, labstation2, mockFieldMask("labstation.rpm.outlet", "labstation.rpm.name"))
 			So(res, ShouldBeNil)
@@ -223,6 +226,7 @@ func TestUpdateLabstation(t *testing.T) {
 			So(labstation3.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetRpm(), ShouldResemble, &chromeosLab.OSRPM{
 				PowerunitName:   "rpm-5",
 				PowerunitOutlet: ".A5",
+				PowerunitType:   chromeosLab.OSRPM_TYPE_SENTRY,
 			})
 			s, err := state.GetStateRecord(ctx, "hosts/labstation-5")
 			So(err, ShouldBeNil)

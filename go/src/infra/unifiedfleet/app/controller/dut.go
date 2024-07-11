@@ -573,6 +573,7 @@ func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufs
 		case "dut.siminfo":
 		case "dut.dolos.serial.cable":
 		case "dut.dolos.serial.usb":
+		case "dut.rpm.type":
 			// valid fields, nothing to validate.
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - unsupported update mask path %q", path)
@@ -895,6 +896,8 @@ func processUpdateMachineLSERPMMask(oldRPM, newRPM *chromeosLab.OSRPM, path stri
 		oldRPM.PowerunitName = newRPM.GetPowerunitName()
 	case "dut.rpm.outlet":
 		oldRPM.PowerunitOutlet = newRPM.GetPowerunitOutlet()
+	case "dut.rpm.type":
+		oldRPM.PowerunitType = newRPM.GetPowerunitType()
 	}
 }
 
