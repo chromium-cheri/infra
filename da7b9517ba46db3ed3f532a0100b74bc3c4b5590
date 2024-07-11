@@ -212,6 +212,24 @@
       "parentUuid": "41ec3e79_7bf2021f",
       "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4e629d_609255c5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T06:37:25Z",
+      "side": 1,
+      "message": "It\u0027s not only about the depth, but more about CompareAndSwamp failure due to contention, though.",
+      "parentUuid": "8e0fc8bf_072db0bf",
+      "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
