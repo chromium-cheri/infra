@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081eb0d8_f3d339f6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T05:54:43Z",
+      "side": 1,
+      "message": "Can we have some tests with concurrent accesses?",
+      "fixSuggestions": [
+        {
+          "fixId": "910f3f7c_c34eb0da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state_test.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "\t\"sync\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state_test.go",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "\n\tvar wg sync.WaitGroup\n\tfor i :\u003d 0; i \u003c 100; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor i :\u003d 0; i \u003c 1000; i++ {\n\t\t\t\tn, ok :\u003d bm.lookup(\"foo\")\n\t\t\t\tif n \u003d\u003d nil || !ok {\n\t\t\t\t\tt.Errorf(\"bm.lookup(%q)\u003d%p, %t; want true\", \"foo\", n, ok)\n\t\t\t\t}\n\t\t\t\tn, ok \u003d bm.lookup(\"bar\")\n\t\t\t\tif n \u003d\u003d nil || !ok {\n\t\t\t\t\tt.Errorf(\"bm.lookup(%q)\u003d%p, %t; want true\", \"bar\", n, ok)\n\t\t\t\t}\n\t\t\t\tn, ok \u003d bm.lookup(\"baz\")\n\t\t\t\tif n !\u003d nil || ok {\n\t\t\t\t\tt.Errorf(\"bm.lookup(%q)\u003d%p, %t; want false\", \"baz\", n, ok)\n\t\t\t\t}\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4526d98138678dfe3f65f9d13f14cf74b9a84f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
