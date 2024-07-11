@@ -230,6 +230,24 @@
       "parentUuid": "8e0fc8bf_072db0bf",
       "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312f292b_cc623848",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T07:02:00Z",
+      "side": 1,
+      "message": "number of CompareAndSwap miss will be max depth?",
+      "parentUuid": "2f4e629d_609255c5",
+      "revId": "da7b9517ba46db3ed3f532a0100b74bc3c4b5590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
