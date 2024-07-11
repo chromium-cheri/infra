@@ -304,13 +304,16 @@ func (fv *fsview) setFile(fname string, sr *scanResult) {
 func (fv *fsview) results() []string {
 	results := make([]string, 0, len(fv.visited))
 	for k, v := range fv.visited {
-		if k == "" {
+		if k == "" || k == "." {
 			continue
 		}
 		if strings.Contains(k, ":") {
 			continue
 		}
 		if !v {
+			continue
+		}
+		if _, ok := fv.checkDir(k); ok {
 			continue
 		}
 		results = append(results, k)

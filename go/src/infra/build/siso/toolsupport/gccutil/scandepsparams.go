@@ -55,6 +55,7 @@ func ExtractScanDepsParams(ctx context.Context, args, env []string) ScanDepsPara
 				strings.HasSuffix(cmdname, "g++"):
 				// add toolchain top dir as sysroots too
 				res.Sysroots = append(res.Sysroots, filepath.ToSlash(filepath.Dir(filepath.Dir(arg))))
+				continue
 			}
 		}
 		switch arg {

@@ -62,7 +62,7 @@ func (gcc depsGCC) fixCmdInputs(ctx context.Context, b *Builder, cmd *execute.Cm
 	inputs = append(inputs, params.Files...)
 	// include directory must be included, even if no include files there.
 	// without the dir, it may fail for `#include "../config.h"`
-	inputs = append(inputs, params.Dirs...)
+	//inputs = append(inputs, params.Dirs...)
 	// also frameworks include dirs.
 	inputs = append(inputs, params.Frameworks...)
 	// sysroot directory must be included, even if no include files there.
@@ -144,16 +144,11 @@ func (gcc depsGCC) DepsCmd(ctx context.Context, b *Builder, step *Step) ([]strin
 	if err != nil {
 		return nil, err
 	}
-	if step.def.Binding("use_remote_exec_wrapper") == "" && b.reapiclient != nil {
-		// no need to upload precomputed subtree in inputs
-		// when remote exec wrapper is used or not using reapi.
-		// b/283867642
-		inputs, err := gcc.fixCmdInputs(ctx, b, step.cmd)
-		if err != nil {
-			return nil, err
-		}
-		depsIns = append(depsIns, inputs...)
+	inputs, err := gcc.fixCmdInputs(ctx, b, step.cmd)
+	if err != nil {
+		return nil, err
 	}
+	depsIns = append(depsIns, inputs...)
 	gcc.fixForSplitDwarf(ctx, step.cmd)
 	return depsIns, err
 }

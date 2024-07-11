@@ -6,6 +6,9 @@ package build
 
 import (
 	"context"
+	"fmt"
+
+	"infra/build/siso/o11y/trace"
 )
 
 func (b *Builder) runStrategy(ctx context.Context, step *Step) func(context.Context, *Step) error {
@@ -27,10 +30,23 @@ func (b *Builder) runStrategy(ctx context.Context, step *Step) func(context.Cont
 }
 
 func (b *Builder) runReproxy(ctx context.Context, step *Step) error {
-	dedupInputs(ctx, step.cmd)
-	// TODO: b/297807325 - Siso relies on Reproxy's local fallback for
-	// monitoring at this moment. So, Siso shouldn't try local fallback.
-	return b.execReproxy(ctx, step)
+	step.setPhase(stepPreproc)
+	err := b.preprocSema.Do(ctx, func(ctx context.Context) error {
+		ctx, span := trace.NewSpan(ctx, "preproc")
+		defer span.Close(nil)
+		err := depsCmd(ctx, b, step)
+		if err != nil {
+			// disable remote execution. b/289143861
+			step.cmd.Platform = nil
+			return fmt.Errorf("disable remote: failed to get %s deps: %w", step.cmd.Deps, err)
+		}
+		return nil
+	})
+	if err == nil {
+		dedupInputs(ctx, step.cmd)
+		err = b.execReproxy(ctx, step)
+	}
+	return err
 }
 
 func (b *Builder) runLocal(ctx context.Context, step *Step) error {
