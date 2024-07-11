@@ -16,6 +16,24 @@
       "message": "it would be wrong for siso native?",
       "revId": "07441084a6dbf5526b92efd6b0a517c607f1c0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7753de4_44461e51",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T04:54:49Z",
+      "side": 1,
+      "message": "I fixed the condition. PTAL",
+      "parentUuid": "a8a452f2_4425b6a4",
+      "revId": "07441084a6dbf5526b92efd6b0a517c607f1c0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
