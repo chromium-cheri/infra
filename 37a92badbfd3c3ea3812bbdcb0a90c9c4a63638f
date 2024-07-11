@@ -16,6 +16,24 @@
       "message": "Seems like we need to update recipe first - it contains an assert https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipes/3pp.py;l\u003d172",
       "revId": "37a92badbfd3c3ea3812bbdcb0a90c9c4a63638f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bdb749_f44f1565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-11T06:52:10Z",
+      "side": 1,
+      "message": "This can be merged",
+      "parentUuid": "660512c6_b63da67e",
+      "revId": "37a92badbfd3c3ea3812bbdcb0a90c9c4a63638f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
