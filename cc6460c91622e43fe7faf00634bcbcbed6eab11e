@@ -16,6 +16,29 @@
       "message": "Shall we have a bug for no-op build perf improvement for Siso?",
       "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aad55fa_ddfe0922",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T03:18:34Z",
+      "side": 1,
+      "message": "Extract this as shard(), so that lookup() also can use it?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
