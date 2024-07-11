@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aba84b29_a3d97000",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T13:13:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be global?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f33cbdb_7bb6827b",
         "filename": "go/src/infra/build/siso/webui/serve.go",
         "patchSetId": 3
@@ -49,6 +72,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e5198c7_1fdb2708",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T13:13:34Z",
+      "side": 1,
+      "message": "This makes the url like `/outdirs/out%2FDefault/builds/latest/steps/`. \n\nIs it possible to make the URLs `/out/Default/...`?\n\nThe handler would look like \n\n```\nhttp.HandleFunc(\"/{outRoot}/{outSubdir}/...\")\n```",
+      "range": {
+        "startLine": 275,
+        "startChar": 56,
+        "endLine": 275,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4e85dd9_25e8b6d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": "\t\tdata[\"prefix\"] \u003d fmt.Sprintf(\"/outdirs/%s/builds/%s\", r.PathValue(\"outdir\"), rev)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b53c230e_2b419b9e",
         "filename": "go/src/infra/build/siso/webui/serve.go",
         "patchSetId": 3
@@ -66,6 +130,93 @@
         "endLine": 451,
         "endChar": 22
       },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239e9a74_71a21a2a",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T13:13:34Z",
+      "side": 1,
+      "message": "same here? It can still render navigation menu with `outdirInfo\"s\"`?",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 22
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714beaef_d961ad5c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T13:13:34Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 0
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf19336b_09a3bdbe",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-11T13:13:34Z",
+      "side": 1,
+      "message": "Unlike the \"latest\" build revision, it\u0027s not clear what the default is. It\u0027s better to use the variable?",
+      "range": {
+        "startLine": 597,
+        "startChar": 32,
+        "endLine": 597,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1edd7fc4_2dcaaa7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 597,
+                "startChar": 0,
+                "endLine": 598,
+                "endChar": 0
+              },
+              "replacement": "\t\thttp.Redirect(w, r, fmt.Sprintf(\"/outdirs/%s/builds/latest/steps/\", url.QueryEscape(defaultOutdir)), http.StatusTemporaryRedirect)\n"
+            }
+          ]
+        }
+      ],
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
