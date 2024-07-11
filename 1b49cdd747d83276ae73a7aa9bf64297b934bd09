@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11dae4f_1a77d662",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T05:00:14Z",
+      "side": 1,
+      "message": "switch result.GetExecutionMetadata().GetWorker() {\ncase reproxyexec.WorkerNameFallback, reproxyexec.WorkerNameRacingLocal, ..\n\nor\n\nreproxyexec provides a func to check result is remote or not?",
+      "revId": "1b49cdd747d83276ae73a7aa9bf64297b934bd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
