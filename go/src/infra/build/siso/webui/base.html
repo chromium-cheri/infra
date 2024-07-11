@@ -3,6 +3,7 @@ Use of this source code is governed by a BSD-style license that can be
 found in the LICENSE file. */}}
 
 {{define "base"}}
+{{$outdirParam:=.outdirParam}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,7 @@ found in the LICENSE file. */}}
     import '@material/web/all.js';
     import '@carbon/web-components/es/components/data-table/index.js';
     import '@github/clipboard-copy-element';
+    import '@github/relative-time-element';
   </script>
 
   {{/* Classical JS includes. */}}
@@ -145,7 +147,7 @@ found in the LICENSE file. */}}
             </md-text-button>
             <md-menu id="outdir-menu" anchor="outdir-menu-button" positioning="popover">
               {{range $outdir := .outdirs}}
-              <md-menu-item>
+              <md-menu-item href="/outdirs/{{urlEncode $outdir}}/builds/latest/steps/">
                 <div slot="headline">{{$outdir}}</div>
               </md-menu-item>
               {{end}}
@@ -159,12 +161,18 @@ found in the LICENSE file. */}}
             </md-text-button>
             <md-menu id="revision-menu" anchor="revision-menu-button" positioning="popover">
               {{range $rev := .revs}}
-              <md-menu-item href="/builds/{{$rev}}/steps/">
+              <md-menu-item href="/outdirs/{{urlEncode $outdirParam}}/builds/{{$rev}}/steps/">
                 <div slot="headline">{{if eq $rev "latest"}}latest{{else}}{{$rev}}{{end}}</div>
               </md-menu-item>
               {{end}}
             </md-menu>
           </div>
+          <div class="mtime-status">
+            <relative-time datetime="{{.currentRevMtime}}"></relative-time>
+          </div>
+          <md-icon-button href="/outdirs/{{urlEncode $outdirParam}}/reload">
+            <md-icon>refresh</md-icon>
+          </md-icon-button>
         </div>
       </div>
       <div class="header-controls">
