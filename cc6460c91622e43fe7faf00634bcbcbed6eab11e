@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90edf029_a46914db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "ah, maybe?",
+      "parentUuid": "7b792c05_75f258ea",
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "139af40a_5b5720da",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab4352e_09005e12",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5693400",
+      "parentUuid": "139af40a_5b5720da",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 9
+      },
       "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +168,30 @@
           ]
         }
       ],
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce875628_f7122e1a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0459047e_68719da4",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 6
+      },
       "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -204,6 +270,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775598f9_596eba01",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "shards size is limited, but maphash value will be uint64 wide.\nif we don\u0027t need mask, no need to use sync.Map in shards.",
+      "parentUuid": "25ea31c4_82a06cc7",
+      "range": {
+        "startLine": 365,
+        "startChar": 24,
+        "endLine": 365,
+        "endChar": 42
+      },
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6c9c2c_5fac0e13",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "yeah, but depend on compiler\u0027s inline decision.\nit\u0027s just two, so better as is?",
+      "parentUuid": "6aad55fa_ddfe0922",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e048cc7_7ac1f02d",
@@ -217,6 +331,30 @@
       "writtenOn": "2024-07-11T03:27:54Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 384,
+        "startChar": 17,
+        "endLine": 384,
+        "endChar": 38
+      },
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2914b0_b0893535",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e048cc7_7ac1f02d",
       "range": {
         "startLine": 384,
         "startChar": 17,
@@ -274,6 +412,30 @@
           ]
         }
       ],
+      "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6342e4_26578f06",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-11T03:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7db85f6_f537b77d",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 55
+      },
       "revId": "cc6460c91622e43fe7faf00634bcbcbed6eab11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
