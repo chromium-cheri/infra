@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f4214a_5c4a6d3a",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-12T09:45:41Z",
+      "side": 1,
+      "message": "nit: just want to have consistent naming here. \nThe error message at L225 calls them `outroot`, `outdir`, while here `outparent`, `outbase`.\n\ne.g.\n- out/Default -\u003e buildDir\n- out -\u003e outRoot\n- Default -\u003e outSub",
+      "range": {
+        "startLine": 271,
+        "startChar": 30,
+        "endLine": 271,
+        "endChar": 49
+      },
+      "revId": "4a96b1dc020b82a17302a127b6d20af9ff907134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
