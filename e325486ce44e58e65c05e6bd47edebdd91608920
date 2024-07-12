@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78499586_89a163d8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-12T05:05:32Z",
+      "side": 1,
+      "message": "\u003e How does this work with outdirs that are a direct child of the execroot? Would we need a handler for /{directChildOutsubdir}/?\n\n@ukai@google.com\nIIRC, some build scripts(and/or configs?) assume that a build dir is \"out/subdir\" structure. Is that correct?",
+      "parentUuid": "e684bfbb_eb9d5af0",
+      "range": {
+        "startLine": 275,
+        "startChar": 56,
+        "endLine": 275,
+        "endChar": 94
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b53c230e_2b419b9e",
         "filename": "go/src/infra/build/siso/webui/serve.go",
         "patchSetId": 3
