@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c88ce82b_fbbebab3",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-12T05:22:03Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/website/+/HEAD/site/developers/gn-build-configuration/index.md#understanding-gn-build-flags\n\u003e Recall that in GN, you pick your own build directory. These should generally go in a subdirectory of src/out. You set build arguments on a build directory by typing:\n\nThis document suggest using a subdir under `out`. \nSimple chrome (CrOS) uses `out_*`. But it still has a subdir. \nSo as far as I know, most builds use `{out}/{subdir}` pattern.",
+      "parentUuid": "78499586_89a163d8",
+      "range": {
+        "startLine": 275,
+        "startChar": 56,
+        "endLine": 275,
+        "endChar": 94
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b53c230e_2b419b9e",
         "filename": "go/src/infra/build/siso/webui/serve.go",
         "patchSetId": 3
