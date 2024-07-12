@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e684bfbb_eb9d5af0",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T04:57:46Z",
+      "side": 1,
+      "message": "I don\u0027t have a problem with doing this for an initial implementation, but how would we handle outdirs that don\u0027t match the exact pattern of `out/foo`?\n\nThese won\u0027t get matched unless using %2F, because the pattern matchers do not include unescaped /.\n\nHow does this work with outdirs that are a direct child of the execroot? Would we need a handler for `/{directChildOutsubdir}/`?",
+      "parentUuid": "1e5198c7_1fdb2708",
+      "range": {
+        "startLine": 275,
+        "startChar": 56,
+        "endLine": 275,
+        "endChar": 94
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b53c230e_2b419b9e",
         "filename": "go/src/infra/build/siso/webui/serve.go",
         "patchSetId": 3
