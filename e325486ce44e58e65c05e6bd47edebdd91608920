@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dbad10_f5c7e728",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "yeah, cache should use absolute paths to be safe?",
+      "parentUuid": "7f33cbdb_7bb6827b",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 30
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4deaa158_3b07fe48",
@@ -201,6 +225,30 @@
       "writtenOn": "2024-07-11T13:01:39Z",
       "side": 1,
       "message": "What is the default out dir?",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 21
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce2afae_46fd466c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "removed, dir now always explicit",
+      "parentUuid": "4deaa158_3b07fe48",
       "range": {
         "startLine": 195,
         "startChar": 6,
@@ -228,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a76531_b4b4ada2",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "added todo",
+      "parentUuid": "f07d7787_90637b70",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "061cb0b2_c8d8fc56",
@@ -241,6 +307,24 @@
       "writtenOn": "2024-07-12T05:41:46Z",
       "side": 1,
       "message": "hmm, outdir is absolute path? or not relative to exec root?",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca783811_8bfb6696",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "here is absolute",
+      "parentUuid": "061cb0b2_c8d8fc56",
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -375,6 +459,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "355011c8_85ac6b14",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88ce82b_fbbebab3",
+      "range": {
+        "startLine": 275,
+        "startChar": 56,
+        "endLine": 275,
+        "endChar": 94
+      },
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb353b3_6fee5ef4",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3110ce8f_739c685e",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531e5935_0e01ea81",
@@ -388,6 +514,24 @@
       "writtenOn": "2024-07-12T05:41:46Z",
       "side": 1,
       "message": "not load outdir specified by request path?",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9805dfa_b5a83d8c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531e5935_0e01ea81",
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -409,6 +553,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289b2017_a5ee6b43",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff49b7c_9a3af7f6",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56d5005_7a3f212b",
@@ -422,6 +584,24 @@
       "writtenOn": "2024-07-12T05:41:46Z",
       "side": 1,
       "message": "url.PathEscape ?",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69f6d6e_f7da4187",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b56d5005_7a3f212b",
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -443,6 +623,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223fe1c7_063c0ac6",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41b951c4_8d87a36e",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "975a1a28_75dce55c",
@@ -456,6 +654,24 @@
       "writtenOn": "2024-07-12T05:41:46Z",
       "side": 1,
       "message": "not load outdir specified by request path?",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c486fd_016f1e20",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "975a1a28_75dce55c",
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -496,6 +712,24 @@
       "writtenOn": "2024-07-12T05:41:46Z",
       "side": 1,
       "message": "not load outdir specified by request path?",
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6488d8f_c69aed2e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dee3b60_bdabc9a7",
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -583,6 +817,30 @@
           ]
         }
       ],
+      "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eee18fc_101bf991",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-12T10:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf19336b_09a3bdbe",
+      "range": {
+        "startLine": 597,
+        "startChar": 32,
+        "endLine": 597,
+        "endChar": 39
+      },
       "revId": "e325486ce44e58e65c05e6bd47edebdd91608920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
