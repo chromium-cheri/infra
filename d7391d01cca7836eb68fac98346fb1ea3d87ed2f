@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fa816d_281b2092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-12T05:13:31Z",
+      "side": 1,
+      "message": "try land with \"No-Try: true\", since infra-try-frontend keeps failing due to npm.skia.org failure.",
+      "revId": "d7391d01cca7836eb68fac98346fb1ea3d87ed2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
