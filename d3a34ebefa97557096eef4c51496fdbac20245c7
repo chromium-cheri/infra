@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd09add_18b530c0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-12T11:53:59Z",
+      "side": 1,
+      "message": "Can we have test cases for broken\u003dtrue?",
+      "range": {
+        "startLine": 278,
+        "startChar": 9,
+        "endLine": 278,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f347559b_296a3047",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "\tdepsLog.needsRecompact \u003d broken || (totalRecords \u003e minCompactionEntryCount \u0026\u0026 totalRecords \u003e uniqueRecords*compactionRatio) || totalRecords \u003d\u003d 0\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3a34ebefa97557096eef4c51496fdbac20245c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
