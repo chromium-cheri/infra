@@ -100,7 +100,7 @@ func (s *schedukeAPI) ScheduleTask(ctx context.Context, req *api.ScheduleTaskReq
 	}
 	return &api.Task{
 		Id:  taskID,
-		Url: fmt.Sprintf("https://chromeos-swarming.appspot.com/tasklist?f=%s:%s", schedukeTaskSwarmingTagKey, schedukeTagVal),
+		Url: fmt.Sprintf("https://chromeos-swarming.appspot.com/tasklist?f=%s:%s&st=%d", schedukeTaskSwarmingTagKey, schedukeTagVal, time.Now().UnixMilli()),
 	}, nil
 }
 
