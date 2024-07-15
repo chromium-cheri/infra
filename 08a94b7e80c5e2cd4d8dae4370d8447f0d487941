@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f8d65d_ab652c00",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/amt_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-15T13:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53049651_350558d7",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 1
+      },
+      "revId": "08a94b7e80c5e2cd4d8dae4370d8447f0d487941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c770c8_42c8d649",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-07-12T20:53:14Z",
       "side": 1,
       "message": "can we list possible states here and had validation that provide done is in the list of expected values?",
+      "revId": "08a94b7e80c5e2cd4d8dae4370d8447f0d487941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c4ef8a_2e6a7c7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-15T13:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c770c8_42c8d649",
       "revId": "08a94b7e80c5e2cd4d8dae4370d8447f0d487941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
