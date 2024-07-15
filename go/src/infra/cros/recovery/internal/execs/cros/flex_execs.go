@@ -13,7 +13,7 @@ import (
 	"infra/cros/recovery/internal/execs"
 )
 
-// flexAMTPresentExec returns true if Intel AMT (vPro) is present.
+// flexAMTPresentExec checks if Intel AMT (vPro) is present.
 func flexAMTPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	client := getFlexAMTClient()
 	present, err := client.AMTPresent(ctx)
