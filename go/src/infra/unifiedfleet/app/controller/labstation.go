@@ -213,6 +213,7 @@ func validateUpdateLabstationMask(mask *field_mask.FieldMask, machinelse *ufspb.
 			if err := validateMachineLSELogicalZone(machinelse, machine); err != nil {
 				return err
 			}
+		case "labstation.rpm.type":
 		case "deploymentTicket":
 		case "tags":
 		case "description":
@@ -300,6 +301,8 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 				// Copy the outlet for update
 				oldLabstation.GetRpm().PowerunitOutlet = newLabstation.GetRpm().GetPowerunitOutlet()
 			}
+		case "labstation.rpm.type":
+			oldLabstation.GetRpm().PowerunitType = newLabstation.GetRpm().GetPowerunitType()
 		case "logicalZone":
 			oldMachineLSE.LogicalZone = newMachineLSE.GetLogicalZone()
 		default:
