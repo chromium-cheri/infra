@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26cc4f18_18929a7e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-07-15T06:24:00Z",
+      "side": 1,
+      "message": "nit: move these 3 tags to the above to follow the alphabetical order.",
+      "range": {
+        "startLine": 490,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50e46add_99efde44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 449,
+                "startChar": 0,
+                "endLine": 449,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"bot_config\", \"cloudbots_config.py\"),\n\t\t\t\t\t\tpbutil.StringPair(\"bot_id\", \"cloudbots-prod-1715342009263-7kz6\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 457,
+                "startChar": 0,
+                "endLine": 457,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"ctp_fwd_task_name\", \"Bluetooth_Sa_Perbuild\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 460,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 462,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 480,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"label_pool\", \"DUT_POOL_QUOTA\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 486,
+                "startChar": 0,
+                "endLine": 486,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"suite\", \"arc-cts-vm\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 490,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5f39cf9e66741bf9d30e22e92eca385163a8b4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
