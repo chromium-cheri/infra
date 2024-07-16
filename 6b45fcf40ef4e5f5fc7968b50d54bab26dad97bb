@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd79388d_3aeb6879",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function GetPoolCfg should be of the form \"GetPoolCfg ...\"\n\nPlease fix.",
+      "parentUuid": "a7103366_ffecb8dd",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c48835_9d42f1ef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "`poolCft` or `poolCfg`?",
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b544e9_a90ebd26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "It does not belong to this CL, but this var name confuses me a lot. Ideally a name should tell more information like why we need it, especially for an argument of an exported function. `randFloat` basically repeats the data type so it has very little information.",
+      "range": {
+        "startLine": 132,
+        "startChar": 95,
+        "endLine": 132,
+        "endChar": 104
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cf7511_762ae69b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "Per https://pkg.go.dev/strings#TrimPrefix\n\u003e If s doesn\u0027t start with prefix, s is returned unchanged.\n\nwe should be safe to call `strings.TrimPrefix` in any case. We even can call in when we set r.botID in line 157, i.e.\n\n    botID:  strings.TrimPrefix(botID, poolCft.GetBotPrefix())",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 2
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47330da3_d6f6cdc1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "`poolCfg` ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 8
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d9e74d_693f2f76",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "\u003e \"deafult\" is a possible misspelling of \"default\".\n\nPlease fix.",
+      "parentUuid": "4200bbab_8854fd68",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b21c8ad_2286a711",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "Why don\u0027t we set it to OSNamespace here, instead of relying on the default behavior of `SetupContext`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e67e12fb_6838ae8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\tufsCtx :\u003d ufs.SetupContext(ctx, ufs.OSNamespace)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bb5353_67a0d38c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "`SetupContext` is a general name. But here we just attach the namespace to the context, so maybe `SetupNamespace` or `ContextWithNamespace` is more specific and better?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3657fee1_56e93995",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-16T23:48:07Z",
+      "side": 1,
+      "message": "If we have to do this, please document it in the function comment, since the function is an exported function.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b3d655b_81d630c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "// If namespace is empty, it will use the default namespace.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
