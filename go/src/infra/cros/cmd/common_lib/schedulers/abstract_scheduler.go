@@ -5,14 +5,16 @@
 package schedulers
 
 import (
+	"context"
 	"infra/cros/cmd/common_lib/interfaces"
+
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/luciexe/build"
 )
 
 // AbstractScheduler defines abstract scheduler that other schedulers can
 // extend.
 type AbstractScheduler struct {
-	interfaces.SchedulerInterface
-
 	schedulerType interfaces.SchedulerType
 }
 
@@ -22,4 +24,10 @@ func NewAbstractScheduler(scType interfaces.SchedulerType) *AbstractScheduler {
 
 func (sc *AbstractScheduler) GetSchedulerType() interfaces.SchedulerType {
 	return sc.schedulerType
+}
+
+func (sc *AbstractScheduler) Setup(string) error { return nil }
+
+func (sc *AbstractScheduler) ScheduleRequest(context.Context, *buildbucketpb.ScheduleBuildRequest, *build.Step) (*buildbucketpb.Build, string, error) {
+	return nil, "", nil
 }
