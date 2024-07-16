@@ -94,6 +94,30 @@
       },
       "revId": "57618c60de3bd6d68ed6cf4e69d828a746173f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec306b0_f4436ab3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-16T06:59:53Z",
+      "side": 1,
+      "message": "Ah, I overlooked at it. LGTM.",
+      "parentUuid": "8f1a92dc_c7c3b123",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "57618c60de3bd6d68ed6cf4e69d828a746173f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
