@@ -9,24 +9,27 @@ import (
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/luciexe/build"
+
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // LocalScheduler defines scheduler that doesn't schedule request(s) anywhere.
 // It is a dummy scheduler that prints out request(s) without scheduling them.
 type LocalScheduler struct {
-	*AbstractScheduler
-
 	BBClient *buildbucketpb.BuildsClient
 }
 
 func NewLocalScheduler() *LocalScheduler {
-	absSched := NewAbstractScheduler(LocalSchedulerType)
-	return &LocalScheduler{AbstractScheduler: absSched}
+	return &LocalScheduler{}
 }
 
 func (sc *LocalScheduler) Setup(_ string) error {
 	// no-op
 	return nil
+}
+
+func (sc *LocalScheduler) GetSchedulerType() interfaces.SchedulerType {
+	return LocalSchedulerType
 }
 
 func (sc *LocalScheduler) ScheduleRequest(_ context.Context, _ *buildbucketpb.ScheduleBuildRequest, _ *build.Step) (*buildbucketpb.Build, string, error) {

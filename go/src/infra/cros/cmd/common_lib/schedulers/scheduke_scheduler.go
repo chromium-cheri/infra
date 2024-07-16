@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 const schedukePollingWait = 30 * time.Second
@@ -22,14 +23,11 @@ const schedukePollingWait = 30 * time.Second
 // SchedukeScheduler defines a scheduler that schedules request(s) through
 // Scheduke.
 type SchedukeScheduler struct {
-	*AbstractScheduler
-
 	schedukeClient *common.SchedukeClient
 }
 
 func NewSchedukeScheduler() *SchedukeScheduler {
-	absSched := NewAbstractScheduler(SchedukeSchedulerType)
-	return &SchedukeScheduler{AbstractScheduler: absSched}
+	return &SchedukeScheduler{}
 }
 
 func (s *SchedukeScheduler) Setup(pool string) error {
@@ -89,4 +87,8 @@ func (s *SchedukeScheduler) ScheduleRequest(ctx context.Context, req *buildbucke
 
 		time.Sleep(schedukePollingWait)
 	}
+}
+
+func (s *SchedukeScheduler) GetSchedulerType() interfaces.SchedulerType {
+	return SchedukeSchedulerType
 }
