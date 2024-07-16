@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11198b27_148511c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-07-16T22:16:55Z",
+      "side": 1,
+      "message": "I noticed I had introduced a bug when I was testing https://crrev.com/c/5713574. I noticed an existing \"bug\" with RPM checks on DUT/labstation creation. PTAL.",
+      "revId": "f275d9de2a02585242debe41bc963fd7c2e1488d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f845c13_e1df6225",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-07-16T22:16:55Z",
+      "side": 1,
+      "message": "As far as I can tell, we don\u0027t verify the completeness of the RPM fields (ie. both hostname and outlet are set) on DUT and labstation creation. This adds it. It may break stuff.\n\nPlease let me know if there\u0027s some context I\u0027m missing, or if we should do away with it completely.",
+      "fixSuggestions": [
+        {
+          "fixId": "d9f57110_4abd55ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\t\t\trpmFieldsAllFull :\u003d (rpm.GetPowerunitName() !\u003d \"\" \u0026\u0026 rpm.GetPowerunitOutlet() !\u003d \"\" \u0026\u0026 rpm.GetPowerunitType() !\u003d chromeosLab.OSRPM_TYPE_UNKNOWN)\n\t\t\tif !(rpmFieldsAllEmpty || rpmFieldsAllFull) \u0026\u0026 rpm.GetPowerunitName() !\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f275d9de2a02585242debe41bc963fd7c2e1488d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8de9ee3_688c425a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-07-16T22:16:55Z",
+      "side": 1,
+      "message": "I flip-flopped between keeping this within the big verification function and splitting it out. (For one, this requires a new function parameter.) Please let me know if you have a preference.",
+      "fixSuggestions": [
+        {
+          "fixId": "83cad43a_758e301a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 540,
+                "startChar": 0,
+                "endLine": 541,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif _, ok :\u003d maskSet[\"dut.rpm.host\"]; rpm.GetPowerunitName() \u003d\u003d \"\" \u0026\u0026 (!ok || (ok \u0026\u0026 oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetRpm().GetPowerunitName() \u003d\u003d \"\")) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f275d9de2a02585242debe41bc963fd7c2e1488d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
