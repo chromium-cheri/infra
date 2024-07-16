@@ -22,6 +22,30 @@
       },
       "revId": "57618c60de3bd6d68ed6cf4e69d828a746173f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3816ff_30cca983",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-16T05:42:20Z",
+      "side": 1,
+      "message": "yeah. 8 cores in try/ci.",
+      "parentUuid": "e3938030_65d60fdd",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "57618c60de3bd6d68ed6cf4e69d828a746173f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
