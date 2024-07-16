@@ -16,6 +16,23 @@
       "message": "Please hold off review until I can complete local testing.",
       "revId": "fb393aab248bfc96db6c966b208d62c638377273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9edecb2_08f3913d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-16T23:30:14Z",
+      "side": 1,
+      "message": "Hi Jason,\n\nCould you take a look at this change? I am modifying the check that populates bluetooth_state label. Currently it tries to match a boolean true, but that is the power state of the adapter, which led to label being not set if the adapter is powered off. This change remove the boolean from the string we are matching.\n\nRegards\nShijin",
+      "revId": "fb393aab248bfc96db6c966b208d62c638377273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
