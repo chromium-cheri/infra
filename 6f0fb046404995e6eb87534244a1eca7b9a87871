@@ -40,6 +40,30 @@
       ],
       "revId": "6f0fb046404995e6eb87534244a1eca7b9a87871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b6eff0_af938080",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-07-16T15:38:09Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I originally left it unchecked because we\u0027re adding a new field that needs to be backfilled, and I didn\u0027t want to break existing workflows. That said, maybe that\u0027s not a concern. Let me check with someone.",
+      "parentUuid": "8e986081_773ea5ee",
+      "range": {
+        "startLine": 216,
+        "startChar": 8,
+        "endLine": 216,
+        "endChar": 27
+      },
+      "revId": "6f0fb046404995e6eb87534244a1eca7b9a87871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
