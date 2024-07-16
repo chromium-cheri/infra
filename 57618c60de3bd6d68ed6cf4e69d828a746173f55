@@ -46,6 +46,30 @@
       },
       "revId": "57618c60de3bd6d68ed6cf4e69d828a746173f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f48b90f_136c695d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-16T06:26:01Z",
+      "side": 1,
+      "message": "I thought Takuto suggested to generate runtime.NumCPU + 1 subninja load statements dynamically, so that we can easily reproduce the issue even on our workstation?",
+      "parentUuid": "fa3816ff_30cca983",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "57618c60de3bd6d68ed6cf4e69d828a746173f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
