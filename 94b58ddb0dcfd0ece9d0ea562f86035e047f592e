@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b20c8b_4d574977",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-16T20:39:07Z",
+      "side": 1,
+      "message": "From individual function `ReadCachedCostResult` perspective, I think we should return the entity as long as we can get them from datastore. Doing the filter at this getter/reader may add complexity in future debugging and maintenance. We can compare the expiration from at the caller place, or if you desire we can have a wrapper function like `ReadValidCachedCostResult` that do the filtering.",
+      "fixSuggestions": [
+        {
+          "fixId": "fd654f21_aacac146",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "// ReadCachedCostResult reads a cached cost result.\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\treturn entity.CostResult, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94b58ddb0dcfd0ece9d0ea562f86035e047f592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
