@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e986081_773ea5ee",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-07-16T00:09:19Z",
+      "side": 1,
+      "message": "Curious if there is really nothing to check for the type? like it shouldn\u0027t be unknown?",
+      "range": {
+        "startLine": 216,
+        "startChar": 8,
+        "endLine": 216,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cb90f0d_88d31aeb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif rpm.GetPowerunitType() \u003d\u003d chromeosLab.OSRPM_RPM_TYPE_UNKNOWN {\n\t\t\t\treturn status.Error(codes.InvalidArgument, \"validateUpdateMachineLSELabstationUpdateMask - rpm type cannot be unknown.\")\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f0fb046404995e6eb87534244a1eca7b9a87871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
