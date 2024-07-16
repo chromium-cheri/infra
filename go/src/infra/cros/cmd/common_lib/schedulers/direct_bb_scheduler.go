@@ -11,19 +11,17 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // DirectBBScheduler defines scheduler that schedules request(s) directly
 // through buildbucket.
 type DirectBBScheduler struct {
-	*AbstractScheduler
-
 	BBClient *buildbucketpb.BuildsClient
 }
 
 func NewDirectBBScheduler() *DirectBBScheduler {
-	absSched := NewAbstractScheduler(DirectBBSchedulerType)
-	return &DirectBBScheduler{AbstractScheduler: absSched}
+	return &DirectBBScheduler{}
 }
 
 func (sc *DirectBBScheduler) Setup(_ string) error {
@@ -44,4 +42,8 @@ func (sc *DirectBBScheduler) ScheduleRequest(ctx context.Context, req *buildbuck
 		return nil, "", err
 	}
 	return scheduledBuild, "", nil
+}
+
+func (sc *DirectBBScheduler) GetSchedulerType() interfaces.SchedulerType {
+	return DirectBBSchedulerType
 }
