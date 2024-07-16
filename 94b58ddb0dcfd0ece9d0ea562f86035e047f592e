@@ -64,6 +64,24 @@
       ],
       "revId": "94b58ddb0dcfd0ece9d0ea562f86035e047f592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a5487b_2722a38f",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-16T20:46:45Z",
+      "side": 1,
+      "message": "Changed name of function to `ReadValidCachedCostResult`.",
+      "parentUuid": "07b20c8b_4d574977",
+      "revId": "94b58ddb0dcfd0ece9d0ea562f86035e047f592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
