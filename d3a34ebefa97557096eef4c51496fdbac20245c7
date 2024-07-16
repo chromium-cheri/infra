@@ -40,6 +40,30 @@
       ],
       "revId": "d3a34ebefa97557096eef4c51496fdbac20245c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44fb830_d6f86a05",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-16T07:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd09add_18b530c0",
+      "range": {
+        "startLine": 278,
+        "startChar": 9,
+        "endLine": 278,
+        "endChar": 34
+      },
+      "revId": "d3a34ebefa97557096eef4c51496fdbac20245c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
