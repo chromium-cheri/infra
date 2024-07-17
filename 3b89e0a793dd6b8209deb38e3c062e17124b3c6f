@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69197311_805e1cd8",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-07-17T18:35:02Z",
+      "side": 1,
+      "message": "I take it that you want to keep this as a func in the controller package? Otherwise this is just the same as `model.UpdateDevice`.",
+      "revId": "3b89e0a793dd6b8209deb38e3c062e17124b3c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18535438_978b2cb8",
         "filename": "go/src/infra/device_manager/internal/controller/device.go",
         "patchSetId": 2
