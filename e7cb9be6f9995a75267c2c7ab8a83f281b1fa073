@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "28087f1c_cd5a6b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-07-17T19:31:38Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "e7cb9be6f9995a75267c2c7ab8a83f281b1fa073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed125918_ed71e429",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-07-17T19:31:38Z",
+      "side": 1,
+      "message": "Missing comma",
+      "range": {
+        "startLine": 222,
+        "startChar": 58,
+        "endLine": 222,
+        "endChar": 74
+      },
+      "revId": "e7cb9be6f9995a75267c2c7ab8a83f281b1fa073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e52839f_2b71c891",
         "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
         "patchSetId": 3
