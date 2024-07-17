@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adfb2888_59648e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-17T11:55:35Z",
+      "side": 1,
+      "message": "Okay makes sense: I will split this CL into a chain of 3 CLs, as you have laid out. IIRC each upstream CL needs to pass CQ independent of its downstream CLs, so hopefully that can be the case here.",
+      "parentUuid": "7c24e986_9d0e62ff",
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01070a19_53c83141",
         "filename": "go/src/infra/cros/recovery/config/config_amt_manager.go",
         "patchSetId": 7
@@ -83,6 +101,30 @@
           ]
         }
       ],
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f50b91_1511b00a",
+        "filename": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-17T11:55:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "01070a19_53c83141",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 53
+      },
       "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d19caa8_3947596c",
+        "filename": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-17T11:55:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "352abe1c_cdd3ff2c",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70be73a4_c7aa955c",
@@ -174,6 +240,30 @@
       "writtenOn": "2024-07-17T01:48:11Z",
       "side": 1,
       "message": "why it is hard coded?",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73809b16_a9dacc0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-17T11:55:35Z",
+      "side": 1,
+      "message": "These are hardcoded so we can continue to test changes in a one-DUT setup. Once http://b/343458396 is complete we will get the IP address from the `AMTManager` peripheral: the IP address will be passed to shivas when we add the peripheral to the DUT. I created http://b/353671548 to do the same for the AMT password.",
+      "parentUuid": "a035fb92_27f14f00",
       "range": {
         "startLine": 33,
         "startChar": 29,
