@@ -18,9 +18,14 @@ Please check [go/siso-faq](http://go/siso-faq).
 
 ## Status
 
-Siso is under development and not yet ready for general use.
+Siso is the primary build system for builder builds, and is being rolled out to
+Chrome developers. Chromium and Chrome are only supported projects.
+The projects that import //build/config from Chromium might be able to use Siso.
+However, they are not tested or supported, yet.
 
-As of end of 2024 Q1, Siso is used in all CQ builders in Chromium.
+As of July 2024, Siso is used in all Chromium and Chrome builders, including official builders.
+
+As of end of 2024 Q2, Siso is used in all CQ builders in Chromium.
 
 As of April 2023, we are dogfooding Siso with invited Chrome developers.
 Please check [go/chrome-build-dogfood](http://go/chrome-build-dogfood) for more information.
