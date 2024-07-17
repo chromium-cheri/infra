@@ -16,6 +16,213 @@
       "message": "sorry, please split it to create new actions and then change configs so it will be faster for reviews.",
       "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c24e986_9d0e62ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:48:11Z",
+      "side": 1,
+      "message": "probably good to split to 3 parts\n1) new plan name\n2) new execs\n3) new plan details and trees",
+      "parentUuid": "3484c1ed_b6a311f0",
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01070a19_53c83141",
+        "filename": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:48:11Z",
+      "side": 1,
+      "message": "not need for timeout as it is fast",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d29e884b_199c900e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352abe1c_cdd3ff2c",
+        "filename": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:48:11Z",
+      "side": 1,
+      "message": "not need for timeout as it is fast",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e49efbb3_48a5e7cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_amt_manager.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70be73a4_c7aa955c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:48:11Z",
+      "side": 1,
+      "message": "please move to dut_execs.go like `setDutStateExec` just specify devices type.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a035fb92_27f14f00",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:48:11Z",
+      "side": 1,
+      "message": "why it is hard coded?",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e51ce0b_54fd9b7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:48:11Z",
+      "side": 1,
+      "message": "can be inlined like \n```\n_, err :\u003d client.GetPowerState(ctx)\nreturn errors.Annotate(err, \"flex AMT is not healthy\").Err()\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8d0c826_dede37b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t_, err :\u003d client.GetPowerState(ctx); return errors.Annotate(err, \"flex AMT is not healthy\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27024b3929b3c5b40ef5c17c3966083187bb5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
