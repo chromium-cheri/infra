@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc15e498_82d9abc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552562
+      },
+      "writtenOn": "2024-07-17T17:33:02Z",
+      "side": 1,
+      "message": "Next step from go/finch-flag-coverage - seems like this should be enough. If that looks OK let\u0027s also deploy it to staging so I can play with it.\n\nThanks.",
+      "revId": "1d438ead2750506dda32f1648953cf020ceeda6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
