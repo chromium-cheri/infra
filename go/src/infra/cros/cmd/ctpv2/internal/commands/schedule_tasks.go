@@ -275,6 +275,13 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
 	}
 
+	// Don't poll for build status if this is a dry-run.
+	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.LocalSchedulerType
+	if dryRun {
+		step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
+		return nil
+	}
+
 	if scheduledBuild != nil && scheduledBuild.GetId() != 0 {
 		result.BuildUrl = common.BBUrl(builderID, scheduledBuild.GetId())
 		step.SetSummaryMarkdown(fmt.Sprintf("[latest attempt](%s)", common.BBUrl(builderID, scheduledBuild.GetId())))
