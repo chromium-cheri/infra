@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb421a7d_0a7b9ba7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd79388d_3aeb6879",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c48835_9d42f1ef",
@@ -65,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd896c60_664d3497",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c48835_9d42f1ef",
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1cf7511_762ae69b",
@@ -78,6 +120,30 @@
       "writtenOn": "2024-07-16T23:48:07Z",
       "side": 1,
       "message": "Per https://pkg.go.dev/strings#TrimPrefix\n\u003e If s doesn\u0027t start with prefix, s is returned unchanged.\n\nwe should be safe to call `strings.TrimPrefix` in any case. We even can call in when we set r.botID in line 157, i.e.\n\n    botID:  strings.TrimPrefix(botID, poolCft.GetBotPrefix())",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 2
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64d2475_df8d7862",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cf7511_762ae69b",
       "range": {
         "startLine": 165,
         "startChar": 0,
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bef46f8_181d022d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47330da3_d6f6cdc1",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 8
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d9e74d_693f2f76",
@@ -125,6 +215,30 @@
       "side": 1,
       "message": "\u003e \"deafult\" is a possible misspelling of \"default\".\n\nPlease fix.",
       "parentUuid": "4200bbab_8854fd68",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1decdb_d33750db",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d9e74d_693f2f76",
       "range": {
         "startLine": 96,
         "startChar": 8,
@@ -176,6 +290,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa91eb3_7cd06d9d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b21c8ad_2286a711",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62bb5353_67a0d38c",
@@ -189,6 +327,30 @@
       "writtenOn": "2024-07-16T23:48:07Z",
       "side": 1,
       "message": "`SetupContext` is a general name. But here we just attach the namespace to the context, so maybe `SetupNamespace` or `ContextWithNamespace` is more specific and better?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c599405c_a61924bc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62bb5353_67a0d38c",
       "range": {
         "startLine": 42,
         "startChar": 5,
@@ -236,6 +398,30 @@
           ]
         }
       ],
+      "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253c623e_97c1d439",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-17T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3657fee1_56e93995",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
       "revId": "6b45fcf40ef4e5f5fc7968b50d54bab26dad97bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
