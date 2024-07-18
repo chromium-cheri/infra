@@ -20,6 +20,155 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa81c781_c3e39991",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-18T21:47:34Z",
+      "side": 1,
+      "message": "no need init thenm here as can be init on line 132",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d59e703_da5ce79a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\thasBluetooth, err :\u003d _hasAdapter(ctx, r, cmdTimeout)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0de828_df8068d7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-18T21:47:34Z",
+      "side": 1,
+      "message": "please rename to `hasAdapterFunc` also you can just assign hasAdapterBlueZ as default value.",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67ddf153_285c9989",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "\tvar hasAdapterFunc func(context.Context, components.Runner, time.Duration) (bool, error)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t\thasAdapterFunc \u003d hasAdapterFloss\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "\t\thasAdapterFunc \u003d hasAdapterBlueZ\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\thasBluetooth, err \u003d hasAdapterFunc(ctx, r, cmdTimeout)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\thasBluetooth, err \u003d hasAdapterFunc(ctx, r, cmdTimeout)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0de9e56_9cc0071a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-18T21:47:34Z",
+      "side": 1,
+      "message": "nits: please print err if present.",
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caebec0b_45eaff43",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
         "patchSetId": 5
@@ -95,6 +244,53 @@
           ]
         }
       ],
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f295875_c1efe431",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-18T21:47:34Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "caebec0b_45eaff43",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3a4d10_a5f2cb4e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-18T21:47:34Z",
+      "side": 1,
+      "message": "probably we need establish or total time for execution to retry or count of retry we want to try,",
+      "range": {
+        "startLine": 36,
+        "startChar": 55,
+        "endLine": 36,
+        "endChar": 68
+      },
       "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
