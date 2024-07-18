@@ -298,6 +298,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "184bbef5_6d97b3b8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-07-18T22:57:11Z",
+      "side": 1,
+      "message": "I see, so you don\u0027t want to return an error if the adapter isn\u0027t found, only if the command fails to run for some reason?\n\nNot sure if there\u0027s a great way to do that then, will defer to @otabek@google.com",
+      "parentUuid": "c52bf3b1_d734515c",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3a4d10_a5f2cb4e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
         "patchSetId": 5
