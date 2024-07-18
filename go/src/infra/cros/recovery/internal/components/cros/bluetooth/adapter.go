@@ -16,8 +16,8 @@ import (
 	"infra/cros/recovery/internal/components"
 )
 
-// FlossEnabled returns true if floss is enabled on the DUT.
-func FlossEnabled(ctx context.Context, r components.Runner, timeout time.Duration) bool {
+// flossEnabled returns true if floss is enabled on the DUT.
+func flossEnabled(ctx context.Context, r components.Runner, timeout time.Duration) bool {
 	// cmd will either exit with nonzero code if floss is not enabled or
 	// a single DBus value similar to: '\s+boolean\s+true'
 	// e.x.
@@ -37,8 +37,8 @@ func FlossEnabled(ctx context.Context, r components.Runner, timeout time.Duratio
 	return false
 }
 
-// HasAdapterBlueZ checks if a bluetooth adapter is detected using the BlueZ DBus service.
-func HasAdapterBlueZ(ctx context.Context, r components.Runner, timeout time.Duration) (bool, error) {
+// hasAdapterBlueZ checks if a bluetooth adapter is detected using the BlueZ DBus service.
+func hasAdapterBlueZ(ctx context.Context, r components.Runner, timeout time.Duration) (bool, error) {
 	// cmd will either exit with nonzero code if bluetooth is not detected or will return
 	// a single DBus value similar to: '\s*variant\s+boolean'
 	// Note: --print-reply=literal only returns the body of the reply so no need to strip header.
@@ -62,8 +62,8 @@ func HasAdapterBlueZ(ctx context.Context, r components.Runner, timeout time.Dura
 	return false, nil
 }
 
-// HasAdapterFloss checks if a bluetooth adapter is detected using the Floss DBus service.
-func HasAdapterFloss(ctx context.Context, r components.Runner, timeout time.Duration) (bool, error) {
+// hasAdapterFloss checks if a bluetooth adapter is detected using the Floss DBus service.
+func hasAdapterFloss(ctx context.Context, r components.Runner, timeout time.Duration) (bool, error) {
 	// cmd returns an array of DBus properties for the detected bluetooth adapters
 	// The boolean reflects the power state of the adapter and can be ignored
 	// e.x.
@@ -111,4 +111,29 @@ func splitEquals(line string, match []string) bool {
 		fields = fields[0:length]
 	}
 	return reflect.DeepEqual(fields, match)
+}
+
+// HasAdapter call the stack stack specific function to check the adapter availablilty
+// with a retry
+func HasAdapter(ctx context.Context, r components.Runner, cmdTimeout time.Duration, retryInterval time.Duration) (bool, error) {
+
+	var hasBluetooth bool
+	var err error
+	var _hasAdapter func(context.Context, components.Runner, time.Duration) (bool, error)
+
+	if flossEnabled(ctx, r, cmdTimeout) {
+		_hasAdapter = hasAdapterFloss
+	} else {
+		_hasAdapter = hasAdapterBlueZ
+	}
+
+	// Status check may fail if it occurs during adapter initialization. Wait
+	// 8 seconds for adapter initialization to complete.
+	hasBluetooth, err = _hasAdapter(ctx, r, cmdTimeout)
+	if err == nil && !hasBluetooth {
+		time.Sleep(retryInterval)
+		hasBluetooth, err = _hasAdapter(ctx, r, cmdTimeout)
+	}
+
+	return hasBluetooth, err
 }
