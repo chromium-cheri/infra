@@ -18,7 +18,7 @@ import (
 
 // auditBluetoothExec will verify bluetooth on the host is detected correctly.
 //
-// Check if bluetooth on the host has been powered-on and is responding.
+// Check if bluetooth adpter on the host is responding to a status check.
 func auditBluetoothExec(ctx context.Context, info *execs.ExecInfo) error {
 	r := info.DefaultRunner()
 	bluetooth := info.GetChromeos().GetBluetooth()
@@ -28,14 +28,12 @@ func auditBluetoothExec(ctx context.Context, info *execs.ExecInfo) error {
 
 	argsMap := info.GetActionArgs(ctx)
 	cmdTimeout := argsMap.AsDuration(ctx, "cmd_timeout", 30, time.Second)
+	retryInterval := argsMap.AsDuration(ctx, "adapter_bringup_wait", 8, time.Second)
 
 	var hasBluetooth bool
 	var err error
-	if bt.FlossEnabled(ctx, r, cmdTimeout) {
-		hasBluetooth, err = bt.HasAdapterFloss(ctx, r, cmdTimeout)
-	} else {
-		hasBluetooth, err = bt.HasAdapterBlueZ(ctx, r, cmdTimeout)
-	}
+
+	hasBluetooth, err = bt.HasAdapter(ctx, r, cmdTimeout, retryInterval)
 
 	if err == nil && hasBluetooth {
 		bluetooth.State = tlw.HardwareState_HARDWARE_NORMAL
