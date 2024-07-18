@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e0d881_c3f9fff6",
+        "filename": "go/src/infra/cros/fleetcost/FleetCostMakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-18T17:39:46Z",
+      "side": 1,
+      "message": "Can I know why we don\u0027t follow the convention to name it just like \u0027makefile\u0027?",
+      "revId": "aa30d54d68314287954142e77530230323bedfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb1d34e_b0c6d591",
+        "filename": "go/src/infra/cros/fleetcost/FleetCostMakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-18T17:39:46Z",
+      "side": 1,
+      "message": "nit: run-local or run-dev?",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 4
+      },
+      "revId": "aa30d54d68314287954142e77530230323bedfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
