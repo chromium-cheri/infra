@@ -16,6 +16,87 @@
       "message": "Hi All,\n\nI am adding a retry to the bluetooth adapter check to avoid a corner case that was pointed out by the bluetooth platform team. If we check the adapter during initialization, it would won\u0027t respond the the check and it would appear that bluetooth is broken. To avoid this, this CL adds a retry after 8 seconds.\n\nI have tested it locally against a DUT. PTAL.\n\nRegards\nShijin",
       "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caebec0b_45eaff43",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-07-18T21:33:26Z",
+      "side": 1,
+      "message": "Can use `retry.WithTimeout` to poll for status: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/internal/retry/retry.go;l\u003d36",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b08a1d37_2a0b9385",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/retry\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "func HasAdapter(ctx context.Context, r components.Runner, cmdTimeout time.Duration, retryInterval time.Duration) bool {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\t// Status check may fail if it occurs during adapter initialization.\n\t// Wait 8 seconds for adapter initialization to complete.\n\terr \u003d retry.WithTimeout(ctx, retry.Default, func() error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err !\u003d nil {\n\t\t\treturn err\n\t\t}\n\t\tif !hasBluetooth {\n\t\t\treturn errors.Reason(\"adapter not found\").Err()\n\t\t}\n\t\treturn nil\n\t}, retryInterval)\n\n\tif err !\u003d nil {\n\t\treturn false\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\treturn hasBluetooth, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
