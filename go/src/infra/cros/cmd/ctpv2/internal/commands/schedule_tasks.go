@@ -685,3 +685,29 @@ func NewScheduleTasksCmd() *ScheduleTasksCmd {
 	abstractSingleCmdByNoExecutor := &interfaces.AbstractSingleCmdByNoExecutor{AbstractCmd: abstractCmd}
 	return &ScheduleTasksCmd{AbstractSingleCmdByNoExecutor: abstractSingleCmdByNoExecutor}
 }
+
+// ------------ Suite Limits -------
+
+// TODO: Remove
+type bbid int64
+type requestName string
+
+type suiteLimitEntry struct {
+	exemptionGranted bool
+	totalDUTHours    time.Duration
+	perTaskLastSeen  map[bbid]time.Time
+}
+
+var suiteLimitTracker = map[requestName]*suiteLimitEntry{}
+
+func isExempt(suiteName, pool string, slEntry *suiteLimitEntry) bool {
+	if slEntry.exemptionGranted {
+		return true
+	}
+
+	// for _, exemption := range execution.Exceptions {
+
+	// }
+
+	return false
+}
