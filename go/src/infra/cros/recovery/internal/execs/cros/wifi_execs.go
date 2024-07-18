@@ -6,20 +6,36 @@ package cros
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 )
 
-const (
-	// command to check whether the wifi device has been recogonized
-	// and its device driver been loaded by the kernel.
-	wifiDetectCmd = `lsmod | grep -E iwl\|rtw\|mt792\|ath\|mwifiex`
-)
+// Detect if WiFiAdapter is present and initialized
+func hasWiFiAdapter(ctx context.Context, r components.Runner) (bool, error) {
+	const wifiDetectCmd = `iw list`
+	output, err := r(ctx, time.Minute, wifiDetectCmd)
+	if err != nil {
+		return false, err
+	}
+
+	// if 'iw list' command enumerates any phy radio, there will
+	// be a line starting with 'Wiphy phy'.
+	lines := strings.Split(output, "\n")
+	for i := 0; i < len(lines); i++ {
+		fields := strings.Fields(lines[i])
+		if len(fields) > 0 && fields[0] == "Wiphy" {
+			return true, nil
+		}
+	}
+	return false, nil
+}
 
 // auditWiFiExec will validate wifi chip and update state.
 //
@@ -30,8 +46,9 @@ func auditWiFiExec(ctx context.Context, info *execs.ExecInfo) error {
 	if wifi == nil {
 		return errors.Reason("audit wifi: data is not present in dut info").Err()
 	}
-	_, err := r(ctx, time.Minute, wifiDetectCmd)
-	if err == nil {
+	isWiFiDetected, err := hasWiFiAdapter(ctx, r)
+
+	if err == nil && isWiFiDetected {
 		// successfully detected
 		wifi.State = tlw.HardwareState_HARDWARE_NORMAL
 		log.Infof(ctx, "set wifi state to be: %s", tlw.HardwareState_HARDWARE_NORMAL)
