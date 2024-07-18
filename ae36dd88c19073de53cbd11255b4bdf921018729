@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acfa04a_4cf31f88",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-18T03:10:46Z",
+      "side": 1,
+      "message": "does not become?",
+      "range": {
+        "startLine": 153,
+        "startChar": 27,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "ae36dd88c19073de53cbd11255b4bdf921018729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31190ea8_361c9665",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-18T03:10:46Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 159,
+        "startChar": 28,
+        "endLine": 159,
+        "endChar": 31
+      },
+      "revId": "ae36dd88c19073de53cbd11255b4bdf921018729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
