@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c310165e_f75c3cff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-18T21:26:03Z",
+      "side": 1,
+      "message": "Hi All,\n\nI am adding a retry to the bluetooth adapter check to avoid a corner case that was pointed out by the bluetooth platform team. If we check the adapter during initialization, it would won\u0027t respond the the check and it would appear that bluetooth is broken. To avoid this, this CL adds a retry after 8 seconds.\n\nI have tested it locally against a DUT. PTAL.\n\nRegards\nShijin",
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
