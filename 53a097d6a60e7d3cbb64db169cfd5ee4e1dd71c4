@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0aa20f_d2b81196",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-18T22:50:24Z",
+      "side": 0,
+      "message": "was unused",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 18
+      },
+      "revId": "53a097d6a60e7d3cbb64db169cfd5ee4e1dd71c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

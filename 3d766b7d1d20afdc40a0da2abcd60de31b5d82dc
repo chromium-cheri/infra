@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde24e9e_b2b3c8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-18T22:50:24Z",
+      "side": 1,
+      "message": "PTAL. There are many other potential ways to resolve this problem, but I felt like this solution is smallest, least disruptive and can be presented as a non-hack (even though it is a hack). \n\nFor example, I considered forbidding overriding files by default, but I suspect this will break some legitimate builders that rely on overrides to do `copy` steps or whatever.",
+      "revId": "3d766b7d1d20afdc40a0da2abcd60de31b5d82dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
