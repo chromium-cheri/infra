@@ -74,6 +74,30 @@
       },
       "revId": "def62ec87397bfca488ad4736ff4d1c4c6a2d992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c30854_a7b769c2",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-19T02:16:59Z",
+      "side": 1,
+      "message": "Ah, it needs to propagate the error via the channel.",
+      "parentUuid": "522ff57e_296e0e37",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 65
+      },
+      "revId": "def62ec87397bfca488ad4736ff4d1c4c6a2d992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
