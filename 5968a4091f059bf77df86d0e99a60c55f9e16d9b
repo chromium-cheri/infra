@@ -322,6 +322,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45f698f9_fba71cbe",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-19T00:01:59Z",
+      "side": 1,
+      "message": "if hasAdpter fail then it mean that there is not adapter, right?\n\nif you want to run it twice to check then use retry to check it twice. and if both failed then return `false, nil`\n\nif that is only once for single exec, then i would advice to make it in the xec and explain reason.\n\nif you want to keep it here then change signature to `HasAdapter(...) (ifPresent bool, reason string)` to be more accurate.\n\n\nplease remember if you silence the error then you need to print it for logs as there is always a question why and we what to know about that when we debug.",
+      "parentUuid": "184bbef5_6d97b3b8",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3a4d10_a5f2cb4e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
         "patchSetId": 5
