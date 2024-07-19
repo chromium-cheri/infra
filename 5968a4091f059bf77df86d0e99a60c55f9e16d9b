@@ -346,6 +346,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08426568_f85bf3dc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-19T18:54:11Z",
+      "side": 1,
+      "message": "The current code set 4 different state for the label depending on the value of both error and hasBluetooth. So I would need both error value (set if the call fails with any error) and hasBluetooth (set if adapter is present/not present). All function in \u0027retry\u0027 returns only error.  \n\n- Should I write a new retry function that return 2 values? \n- Should I change the code to set only 2 state for the label (NORMAL/NEEDS_REPLACEMENT)? (I prefer not to)\n\n\nif hasAdpter fail then it mean that there is not adapter, right?\n\u003e It can fail if adapter is init-ing. That is why I am adding a second check after 8 seconds\n\nif you want to run it twice to check then use retry to check it twice. and if both failed then return false, nil\n\n\u003e Current code is close to that. Second check is done only if first fails.\n\n\u003eif you want to keep it here then change signature to HasAdapter(...) (ifPresent bool, reason string) to be more accurate.\n\nplease remember if you silence the error then you need to print it for logs as there is always a question why and we what to know about that when we debug.\n\nAck. Currently the first err is silenced as there is a second check. I will add a log here.\n\n\n\n@jstanko\nI see, so you don\u0027t want to return an error if the adapter isn\u0027t found, only if the command fails to run for some reason?\n\n\u003e No, I want to return both error and bool but the current retry function returns only one value.",
+      "parentUuid": "45f698f9_fba71cbe",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3a4d10_a5f2cb4e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
         "patchSetId": 5
