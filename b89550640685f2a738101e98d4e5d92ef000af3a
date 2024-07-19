@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4500c27_2fe9f36f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-19T22:49:05Z",
+      "side": 0,
+      "message": "You could change here to [protoutil.MustBotDimensions(s.Build())](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/protoutil/build.go;l\u003d196;drc\u003d772c9bed73eaddf4fe4f3704d7eb30eddc7ff59b), the rest can be kept the same.",
+      "range": {
+        "startLine": 272,
+        "startChar": 19,
+        "endLine": 272,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4497df0_35a40ca0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/buildbucket/protoutil\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "\tdims :\u003d protoutil.MustServiceConfig(s.Build().GetInfra().GetBuildbucket().GetServiceConfig()).GetResultdb().GetCommonDimensions()\n\tpoolsStruct, ok :\u003d dims.GetFields()[\"label-pool\"]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b89550640685f2a738101e98d4e5d92ef000af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
