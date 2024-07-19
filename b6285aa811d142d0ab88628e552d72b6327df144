@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21ae465_44f94bb9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-19T20:23:20Z",
+      "side": 1,
+      "message": "i think we just need init the structure here. instead of error.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2fdc10bb_6db68c6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\t\tinfo.GetChromeos().AmtManager \u003d \u0026tlw.AMTManager{}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6285aa811d142d0ab88628e552d72b6327df144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d1b6c1_f8e46ef0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-19T20:23:20Z",
+      "side": 1,
+      "message": "that need to be read from somewhere, please link todo with a dug which plan to address it. Not sure if that is ok to store pass here is good idea.",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "b6285aa811d142d0ab88628e552d72b6327df144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
