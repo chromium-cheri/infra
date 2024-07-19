@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453238e4_4662f2e8",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-19T05:14:33Z",
+      "side": 0,
+      "message": "Why does this need to be removed?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef6f7587_33cb8d07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Sprintf(\"%s:%s\", s.def.String(), s.cmd.ID)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e07b94cecc2126286fae0de6fa50c3bcf071ad12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
