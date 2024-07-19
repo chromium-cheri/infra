@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4214f8a_ae003cc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-07-19T19:49:44Z",
+      "side": 1,
+      "message": "LGTM with some nits",
+      "revId": "0e646f55297af1685fa383d89b2ce4753c00bc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d690c03_a7cc17ce",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-07-19T19:49:44Z",
+      "side": 1,
+      "message": "Optional nit: I think this code is a bit confusing to me because this `continue` makes me wonder if the iteration condition should be adjusted to include `max` \n\nI probably haven\u0027t have thought through all the possible edge cases, but I\u0027m wondering if something like this might be a bit easier to read:\n\n\n```\nfor i :\u003d 0; i \u003c max \u0026\u0026 i \u003c len(str); i++ {\n  if unicode.IsSpace(r) {\n    lastSpaceIx \u003d i\n  }\n}\n\nif lastSpaceIx !\u003d -1 {\n  return str[:lastSpaceIx] + \"...\"\n} else if len(str) \u003e max {\n  return str[:max]\n}\nreturn \"...\"\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d1ddc3b_0703cd68",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\tlen :\u003d len(str)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\tif len \u003c\u003d max {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e646f55297af1685fa383d89b2ce4753c00bc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cf5326_cfef0a19",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-07-19T19:49:44Z",
+      "side": 1,
+      "message": "nit: work -\u003e word",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a20bc44a_0b9911a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Cut string by last word\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e646f55297af1685fa383d89b2ce4753c00bc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
