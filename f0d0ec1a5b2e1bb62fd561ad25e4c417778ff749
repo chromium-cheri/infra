@@ -16,6 +16,24 @@
       "message": "What does this field mean?",
       "revId": "f0d0ec1a5b2e1bb62fd561ad25e4c417778ff749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60d3d7b_a8844dde",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-19T05:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6279f8_ea07ae37",
+      "revId": "f0d0ec1a5b2e1bb62fd561ad25e4c417778ff749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
