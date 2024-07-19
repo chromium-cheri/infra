@@ -370,6 +370,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5eb0e8a_9004b454",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-19T20:30:33Z",
+      "side": 1,
+      "message": "\u003e Should I write a new retry function that return 2 values?\njust return one, and make second as global.\n\n\u003eShould I change the code to set only 2 state for the label\ni agree with you. keep all states.\n\n8 seconds is not good.\n\nthanks seem long chat. let just sync on monday by gvc",
+      "parentUuid": "08426568_f85bf3dc",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "5968a4091f059bf77df86d0e99a60c55f9e16d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3a4d10_a5f2cb4e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
         "patchSetId": 5
