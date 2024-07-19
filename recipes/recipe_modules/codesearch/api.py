@@ -220,7 +220,6 @@ class CodesearchApi(recipe_api.RecipeApi):
     if self.m.tryserver.is_tryserver:  # pragma: no cover
       return index_pack_kythe_path
 
-    index_pack_kythe_name_with_id = ''
     project_type = self._get_project_type()
     if project_type == self._PROJECT_BROWSER:
       assert commit_position, 'invalid commit_position %s' % commit_position
