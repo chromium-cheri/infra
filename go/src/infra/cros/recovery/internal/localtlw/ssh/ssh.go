@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"unicode"
 
 	"golang.org/x/crypto/ssh"
 
@@ -69,9 +70,34 @@ func run(ctx context.Context, provider SSHProvider, addr string, cmd string, bac
 	result = createSessionAndExecute(ctx, cmd, sc, background, sessionLogsKey)
 	log.Debugf(ctx, "Run SSH %q: Cmd: %q", addr, result.Command)
 	log.Debugf(ctx, "Run SSH %q: ExitCode: %d", addr, result.ExitCode)
-	log.Debugf(ctx, "Run SSH %q: Stdout: %s", addr, result.Stdout)
-	log.Debugf(ctx, "Run SSH %q: Stderr: %s", addr, result.Stderr)
+	log.Debugf(ctx, "Run SSH %q: Stdout(%d): %s", addr, len(result.Stderr), trancateString(result.Stdout, 1000))
+	log.Debugf(ctx, "Run SSH %q: Stderr(%d): %s", addr, len(result.Stderr), trancateString(result.Stderr, 1000))
 	return result
+}
+
+// trancateString trancates string
+func trancateString(str string, max int) string {
+	if str == "" || len(str) <= max {
+		return str
+	}
+	lastSpaceIx := -1
+	len := 0
+	for i, r := range str {
+		if unicode.IsSpace(r) {
+			lastSpaceIx = i
+		}
+		len++
+		if len < max {
+			continue
+		}
+		// Cut string by last work
+		if lastSpaceIx != -1 {
+			return str[:lastSpaceIx] + "..."
+		}
+		// If here, string is longer than max, but has no spaces
+		return str[:max]
+	}
+	return "..."
 }
 
 // createSessionAndExecute creates ssh session and perform execution by ssh.
