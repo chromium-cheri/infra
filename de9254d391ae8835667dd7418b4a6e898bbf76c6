@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bb5dcf_cc61f0e6",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule_stamp_solibs/tools/link.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-22T05:39:00Z",
+      "side": 1,
+      "message": "Can we use https://docs.python.org/ja/3/library/argparse.html#filetype-objects here?",
+      "revId": "de9254d391ae8835667dd7418b4a6e898bbf76c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
