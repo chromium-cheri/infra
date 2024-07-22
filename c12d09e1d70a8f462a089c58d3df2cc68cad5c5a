@@ -16,6 +16,24 @@
       "message": "You can use argparse.FileType here too?",
       "revId": "c12d09e1d70a8f462a089c58d3df2cc68cad5c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53c947f_8b86fe60",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule_stamp_solibs/tools/link.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-22T06:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6d5ee0_914ad862",
+      "revId": "c12d09e1d70a8f462a089c58d3df2cc68cad5c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
