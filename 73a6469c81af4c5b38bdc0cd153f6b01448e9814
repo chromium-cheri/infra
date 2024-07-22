@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d0889e_4264be45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-22T23:45:14Z",
+      "side": 1,
+      "message": "i like change it became much smaller.",
+      "revId": "73a6469c81af4c5b38bdc0cd153f6b01448e9814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae917cf3_232a7f54",
@@ -79,6 +96,24 @@
           ]
         }
       ],
+      "revId": "73a6469c81af4c5b38bdc0cd153f6b01448e9814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd911bb_bf031c71",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-22T23:45:14Z",
+      "side": 1,
+      "message": "i think you need implementation like \n```\nerr \u003d retry.LimitCount(ctx, 3, 10*time.Second, func() error {\n        // the function will hang fro 5 seconds if failed.\n\tpresent, err :\u003d hasAdapterFunc(ctx, r, cmdTimeout)\n\tif err !\u003d nil {\n\t      return err\n\t}\n\tif !present {\n\t\treturn errors.Reason(\"bluetooth adapter not found\").Err()\n\t}\n\t// bluetooth found. stop retry.\n\thasBluetooth \u003d present\t\n\treturn nil\n}, \"check bluetooth adapter status\")\n```",
+      "parentUuid": "ae917cf3_232a7f54",
       "revId": "73a6469c81af4c5b38bdc0cd153f6b01448e9814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
