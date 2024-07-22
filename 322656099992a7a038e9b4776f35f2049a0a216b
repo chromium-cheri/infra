@@ -33,6 +33,24 @@
       "message": "please add new plan to the test.",
       "revId": "322656099992a7a038e9b4776f35f2049a0a216b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a5ad9d_f759a18f",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-22T17:25:55Z",
+      "side": 1,
+      "message": "I added the plan to the test but the test fails with:\n```\n--- FAIL: TestCollectResourcesForPlan (0.00s)\n    --- FAIL: TestCollectResourcesForPlan/amt_manager (0.00s)\n        recovery_test.go:809: amt_manager: did not get reources\n        recovery_test.go:812: amt_manager: did not get expeceted list of resource 0!\u003d 1\npanic: runtime error: index out of range [0] with length 0 [recovered]\n\tpanic: runtime error: index out of range [0] with length 0\n\ngoroutine 173 [running]:\ntesting.tRunner.func1.2({0x1210fe0, 0xc000d06048})\n\t/home/josephsussman/repos/chromium/infra_internal/infra/go/golang/go/src/testing/testing.go:1631 +0x24a\ntesting.tRunner.func1()\n\t/home/josephsussman/repos/chromium/infra_internal/infra/go/golang/go/src/testing/testing.go:1634 +0x377\npanic({0x1210fe0?, 0xc000d06048?})\n\t/home/josephsussman/repos/chromium/infra_internal/infra/go/golang/go/src/runtime/panic.go:770 +0x132\ninfra/cros/recovery.TestCollectResourcesForPlan.func1(0xc000953380)\n\t/home/josephsussman/repos/chromium/infra_internal/infra/go/src/infra/cros/recovery/recovery_test.go:815 +0x346\ntesting.tRunner(0xc000953380, 0xc000950380)\n\t/home/josephsussman/repos/chromium/infra_internal/infra/go/golang/go/src/testing/testing.go:1689 +0xfb\ncreated by testing.(*T).Run in goroutine 81\n\t/home/josephsussman/repos/chromium/infra_internal/infra/go/golang/go/src/testing/testing.go:1742 +0x390\nFAIL\tinfra/cros/recovery\t0.159s\n```\nIt looks like the test was [added recently](https://chromium-review.googlesource.com/c/infra/infra/+/5726752). I am trying to determine now if it is a test issue or an issue with the code in my branch.",
+      "parentUuid": "1bc3244b_c948e9b5",
+      "revId": "322656099992a7a038e9b4776f35f2049a0a216b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
