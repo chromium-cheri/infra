@@ -22,6 +22,30 @@
       },
       "revId": "b3ccdbabcb23a0bcfd87d4ca7e63070d7156ed73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cd6ef1_3bd3f977",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-22T20:33:24Z",
+      "side": 1,
+      "message": "The err is used to set the label state in lines 52 - 55.",
+      "parentUuid": "bb0617a1_9c8c6b2a",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "b3ccdbabcb23a0bcfd87d4ca7e63070d7156ed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
