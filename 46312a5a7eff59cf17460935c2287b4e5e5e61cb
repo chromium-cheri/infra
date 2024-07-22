@@ -16,6 +16,24 @@
       "message": "please do not delete dolos from list. please keep it.",
       "revId": "46312a5a7eff59cf17460935c2287b4e5e5e61cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4271f39e_41af3652",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-22T19:27:12Z",
+      "side": 0,
+      "message": "Thanks for noticing! In my haste I must have deleted it.",
+      "parentUuid": "65ad3b90_85e5fe28",
+      "revId": "46312a5a7eff59cf17460935c2287b4e5e5e61cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
