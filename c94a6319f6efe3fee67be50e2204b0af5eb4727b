@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c122933b_853c65ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-22T19:03:45Z",
+      "side": 1,
+      "message": "I was having trouble keeping my changes in the CL chain rebased: here is the first part requested by [this comment](https://chromium-review.googlesource.com/c/infra/infra/+/5631526/comments/3484c1ed_b6a311f0), with the unit test change requested in [this comment](https://chromium-review.googlesource.com/c/infra/infra/+/5631526/comment/1bc3244b_c948e9b5/).",
+      "revId": "c94a6319f6efe3fee67be50e2204b0af5eb4727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
