@@ -10,15 +10,17 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/components"
 	bt "infra/cros/recovery/internal/components/cros/bluetooth"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/retry"
 	"infra/cros/recovery/tlw"
 )
 
 // auditBluetoothExec will verify bluetooth on the host is detected correctly.
 //
-// Check if bluetooth on the host has been powered-on and is responding.
+// Check if bluetooth adapter on the host is responding to a status check.
 func auditBluetoothExec(ctx context.Context, info *execs.ExecInfo) error {
 	r := info.DefaultRunner()
 	bluetooth := info.GetChromeos().GetBluetooth()
@@ -29,13 +31,25 @@ func auditBluetoothExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
 	cmdTimeout := argsMap.AsDuration(ctx, "cmd_timeout", 30, time.Second)
 
+	var hasAdapterFunc func(context.Context, components.Runner, time.Duration) (bool, error)
 	var hasBluetooth bool
 	var err error
+
 	if bt.FlossEnabled(ctx, r, cmdTimeout) {
-		hasBluetooth, err = bt.HasAdapterFloss(ctx, r, cmdTimeout)
+		hasAdapterFunc = bt.HasAdapterFloss
 	} else {
-		hasBluetooth, err = bt.HasAdapterBlueZ(ctx, r, cmdTimeout)
+		hasAdapterFunc = bt.HasAdapterBlueZ
 	}
+
+	// Retry 3 times with timeout of 10 seconds.
+	err = retry.LimitCount(ctx, 3, 10*time.Second, func() error {
+		hasBluetooth, err = hasAdapterFunc(ctx, r, cmdTimeout)
+		// LimitCount will not retry unless err is set
+		if err == nil && !hasBluetooth {
+			err = errors.New("Bluetooth adapter not found")
+		}
+		return err
+	}, "check bluetooth adapter status")
 
 	if err == nil && hasBluetooth {
 		bluetooth.State = tlw.HardwareState_HARDWARE_NORMAL
