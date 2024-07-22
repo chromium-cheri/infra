@@ -1,6 +1,47 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f6e15b_8034df22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-22T23:52:16Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "5e98a4d8057318d5fcbc32cda3d23c345baeaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70f9e18_0a41af78",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-22T23:52:16Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in package names\n\nPlease fix.",
+      "parentUuid": "376a80c8_3bbd08c1",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "5e98a4d8057318d5fcbc32cda3d23c345baeaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e59580d_26016491",
@@ -28,6 +69,65 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5e98a4d8057318d5fcbc32cda3d23c345baeaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b4ee47_8589ae9a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-22T23:52:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e59580d_26016491",
+      "revId": "5e98a4d8057318d5fcbc32cda3d23c345baeaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4408e1_87e48c3f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-22T23:52:16Z",
+      "side": 1,
+      "message": "nits: is it also TODO?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c95682d_a51a771a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/353283943): Implement a more granular AMT health check.\n"
             }
           ]
         }
