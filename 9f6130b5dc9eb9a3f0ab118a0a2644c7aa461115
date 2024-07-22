@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09667ad5_de2278a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-07-22T17:09:33Z",
+      "side": 1,
+      "message": "This isn\u0027t implementing the Sl functions just bringing it into the V2 space. Unfortunately because of package locations we cannot share the code between the two services(v1 and v2)",
+      "revId": "9f6130b5dc9eb9a3f0ab118a0a2644c7aa461115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
