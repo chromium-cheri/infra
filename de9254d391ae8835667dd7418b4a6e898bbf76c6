@@ -16,6 +16,24 @@
       "message": "Can we use https://docs.python.org/ja/3/library/argparse.html#filetype-objects here?",
       "revId": "de9254d391ae8835667dd7418b4a6e898bbf76c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30645fe1_ff73043b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_EdgeRule_stamp_solibs/tools/link.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-22T05:42:35Z",
+      "side": 1,
+      "message": "no?\n\n        FAILED: 1c242b43-2c99-43b0-afea-e8ac1db2e3fc \"./flatc\" python3 ../../tools/link.py ../../flatc.in -o flatc\n        err: exit\u003d1\n        \"link\" \"./flatc\"\npython3 ../../tools/link.py ../../flatc.in -o flatc\n        stderr:\nTraceback (most recent call last):\n  File \"/tmp/TestBuild_EdgeRule_stamp_solibs705536069/001/out/siso/../../tools/link.py\", line 29, in \u003cmodule\u003e\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/TestBuild_EdgeRule_stamp_solibs705536069/001/out/siso/../../tools/link.py\", line 20, in main\n    data +\u003d input + \u0027\\n\u0027\n            ~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for +: \u0027_io.TextIOWrapper\u0027 and \u0027str\u0027",
+      "parentUuid": "62bb5dcf_cc61f0e6",
+      "revId": "de9254d391ae8835667dd7418b4a6e898bbf76c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
