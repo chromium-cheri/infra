@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e59580d_26016491",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-22T21:35:02Z",
+      "side": 1,
+      "message": "[This comment](https://chromium-review.googlesource.com/c/infra/infra/+/5725070/comment/a21ae465_44f94bb9/) suggested we should init the structure here, instead of raising an error. I got this example when looking at execs for the [human_motion_robot](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go#38) and [dolos](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go#35). Don\u0027t we want an error in the case where an exec intended only for the `amt_manager` is executed on a DUT that does not have that peripheral?",
+      "fixSuggestions": [
+        {
+          "fixId": "11ed3ce9_bdb1da6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5e98a4d8057318d5fcbc32cda3d23c345baeaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
