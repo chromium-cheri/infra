@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc015df4_1fc18bb4",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-07-22T23:54:38Z",
+      "side": 1,
+      "message": "could this possibly wipe out some other fields of cmd like Env?",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 61
+      },
+      "revId": "45f5323a59ac556b9430171a1f75b1497d2dc122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
