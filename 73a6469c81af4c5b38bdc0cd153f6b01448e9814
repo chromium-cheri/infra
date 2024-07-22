@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02b95ac_d06225e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-22T23:19:59Z",
+      "side": 1,
+      "message": "Hi Otabek, \n\nPTAL \n- I moved all logic to bluetooth_execs.go file\n- I am using the retry.LimitCount function\n\n\nRegards\nShijin",
+      "revId": "73a6469c81af4c5b38bdc0cd153f6b01448e9814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae917cf3_232a7f54",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-22T23:19:59Z",
+      "side": 1,
+      "message": "If err is Nil then retry.LimitCount will return early.  The alternative is to modify the hasAdapterFunc* functions.",
+      "fixSuggestions": [
+        {
+          "fixId": "6eeae9e8_702b42ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\terr :\u003d retry.LimitCount(ctx, 3, 10*time.Second, func() error {\n\t\thasBluetooth, err :\u003d hasAdapter(ctx, r, cmdTimeout)\n\t\tif err !\u003d nil {\n\t\t\treturn err\n\t\t}\n\t\tif !hasBluetooth {\n\t\t\treturn errors.New(\"Bluetooth adapter not found\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\nfunc hasAdapter(ctx context.Context, r components.Runner, cmdTimeout time.Duration) (bool, error) {\n\tif bt.FlossEnabled(ctx, r, cmdTimeout) {\n\t\treturn bt.HasAdapterFloss(ctx, r, cmdTimeout)\n\t}\n\treturn bt.HasAdapterBlueZ(ctx, r, cmdTimeout)\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73a6469c81af4c5b38bdc0cd153f6b01448e9814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
