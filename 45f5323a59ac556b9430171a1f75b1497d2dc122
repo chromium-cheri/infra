@@ -22,6 +22,30 @@
       },
       "revId": "45f5323a59ac556b9430171a1f75b1497d2dc122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a8a43d_27a76d0a",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-23T00:09:00Z",
+      "side": 1,
+      "message": "Yeah, thanks for catching that. I feel like there might be an obviously better way to do this but I can\u0027t think of it, so here\u0027s a simple verbose one in the meantime.",
+      "parentUuid": "bc015df4_1fc18bb4",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 61
+      },
+      "revId": "45f5323a59ac556b9430171a1f75b1497d2dc122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
