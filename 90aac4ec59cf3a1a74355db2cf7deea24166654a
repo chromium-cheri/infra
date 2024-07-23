@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62765d01_905102ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-23T06:53:26Z",
+      "side": 1,
+      "message": "UUID is different type (named type) from [16]byte (unnamed type),\nbut can be assignable if either is not named type.\nhmm.\n\nhttps://go.dev/ref/spec#Assignability\n\u003e V and T have identical underlying types but are not type parameters and at least one of V or T is not a named type.",
+      "revId": "90aac4ec59cf3a1a74355db2cf7deea24166654a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
