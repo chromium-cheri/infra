@@ -18,7 +18,6 @@ import (
 	"strings"
 	"time"
 
-	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
@@ -93,15 +92,36 @@ func main() {
 			}
 			defer func() { lg.Close() }()
 
-			eg, ctx := errgroup.WithContext(ctx)
-			eg.Go(func() error {
-				return mainRunInternal(ctx, logRoot, lg, input, state, writeOutputProps)
-			})
-			eg.Go(func() error {
-				return watchDMLease(ctx, lg, state)
-			})
-			err = eg.Wait()
-			return errors.Annotate(err, "main").Err()
+			// Execute the main run and a DM lease watcher in separate goroutines.
+			ctx, cancel := context.WithCancel(ctx)
+			var (
+				runErr error
+				dmErr  error
+			)
+			go func() {
+				runErr = mainRunInternal(ctx, logRoot, lg, input, state, writeOutputProps)
+				// End the DM lease watcher as soon as the main run ends, whether the
+				// main run encountered an error or not.
+				cancel()
+			}()
+			go func() {
+				dmErr = watchDMLease(ctx, lg, state)
+				// Only end the main run if the DM lease watcher encountered an error;
+				// we allow it to exit early with no error if no DM lease exists.
+				if dmErr != nil {
+					cancel()
+				}
+			}()
+
+			if runErr != nil {
+				if dmErr != nil {
+					lg.Errorf("main loop failed and DM lease watcher also encountered separate error: %w", dmErr)
+				}
+				return errors.Annotate(runErr, "main loop").Err()
+			} else if dmErr != nil {
+				return errors.Annotate(dmErr, "DM lease watcher").Err()
+			}
+			return nil
 		},
 	)
 	log.Printf("Labpack done!")
@@ -214,24 +234,18 @@ func watchDMLease(ctx context.Context, lg logger.Logger, state *build.State) err
 		return err
 	}
 
-	// Only cancel the lease with a fresh context in case the existing context has
-	// been cancelled.
-	defer func() {
-		err := releaseDMLease(context.Background(), lg, leaseID, pool)
-		if err != nil {
-			err = errors.Annotate(err, "attempting to release DM lease").Err()
-			lg.Errorf(err.Error())
-		}
-	}()
+	select {
+	case <-ctx.Done(): // Error somewhere, terminate
+		// Cancel the lease with a fresh context since the existing context has been
+		// cancelled.
+		return releaseDMLease(context.Background(), lg, leaseID, pool)
+	default: // Default case required here to avoid blocking
+	}
 
-	// Renew the lease every few minutes on a loop.
+	// Renew the lease every few minutes on a loop until ctx is cancelled.
 	lastLeaseExtensionTime := time.Now()
 	loopSleepInterval := 5 * time.Second
 	for {
-		if ctx.Err() != nil {
-			break
-		}
-
 		if time.Since(lastLeaseExtensionTime) >= dm.LeaseExtensionInterval {
 			_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount)
 			if err != nil {
@@ -244,8 +258,6 @@ func watchDMLease(ctx context.Context, lg logger.Logger, state *build.State) err
 
 		time.Sleep(loopSleepInterval)
 	}
-
-	return nil
 }
 
 // releaseDMLease releases the given Device Manager lease.
