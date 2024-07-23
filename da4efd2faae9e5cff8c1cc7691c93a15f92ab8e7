@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a2f366_26013a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T18:12:43Z",
+      "side": 1,
+      "message": "LGTM % last comment",
+      "revId": "da4efd2faae9e5cff8c1cc7691c93a15f92ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d605166_1ffcfa69",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T18:12:43Z",
+      "side": 1,
+      "message": "i would go with 8 tries with 4 seconds as it can be faster. an dit also fit previous model of 8 seconds wait to retry.",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "443471f7_4062dee9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t// Retry 8 times with timeout of 4 seconds.\n\terr \u003d retry.LimitCount(ctx, 8, 4*time.Second, func() error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da4efd2faae9e5cff8c1cc7691c93a15f92ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
