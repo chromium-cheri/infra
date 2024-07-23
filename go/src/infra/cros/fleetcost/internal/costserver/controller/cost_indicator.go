@@ -36,7 +36,7 @@ func normalizeToHourlyCost(ent *entities.CostIndicatorEntity, forgiveMissingEntr
 	case fleetcostpb.CostCadence_COST_CADENCE_UNKNOWN:
 		return 0, errors.New("unkown cost cadence")
 	case fleetcostpb.CostCadence_COST_CADENCE_ONE_TIME:
-		costPerHour, err := utils.SafeDivide(rawCost, amortizationTimeInYears*hourToYear)
+		costPerHour, err := utils.SafeDivide(rawCost, amortizationTimeInYears*hourToYear, fmt.Sprintf("bad cost per hour for %s", utils.FriendlyString(ent.CostIndicator)))
 		if err != nil {
 			return 0, err
 		}
