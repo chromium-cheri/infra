@@ -66,6 +66,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a305b3a0_4425eda3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt_manager/amt_manager_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-07-23T14:25:17Z",
+      "side": 1,
+      "message": "Thanks: I had been using [human_motion_robot](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/execs/human_motion_robot/human_motion_robot_execs.go#5) as an example but that was probably added before this check was enabled. Either way it looks like changing the package name is enough of a diff that this will need CR+1 again.",
+      "parentUuid": "d530fd77_f92592bf",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "5e98a4d8057318d5fcbc32cda3d23c345baeaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e59580d_26016491",
