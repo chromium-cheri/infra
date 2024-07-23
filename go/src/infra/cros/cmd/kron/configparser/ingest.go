@@ -41,6 +41,7 @@ func IngestSuSchConfigs(configs ConfigList, lab *LabConfigs) (*SuiteSchedulerCon
 		newBuildList:          []*suschpb.SchedulerConfig{},
 		multiDUTList:          []*suschpb.SchedulerConfig{},
 		newBuild3dList:        ConfigList{},
+		newBuild3dMap:         map[*suschpb.SchedulerConfig][]BuildTarget{},
 		newBuildMap:           map[BuildTarget]ConfigList{},
 		multiDUTMap:           map[BuildTarget]ConfigList{},
 		configTargets:         map[string]TargetOptions{},
@@ -98,6 +99,7 @@ func IngestSuSchConfigs(configs ConfigList, lab *LabConfigs) (*SuiteSchedulerCon
 			}
 		case suschpb.SchedulerConfig_LaunchCriteria_NEW_BUILD_3D:
 			configDS.addConfigToNewBuild3dList(config)
+			configDS.newBuild3dMap[config] = GetBuildTargetsForAllTargets(targetOptions)
 		case suschpb.SchedulerConfig_LaunchCriteria_MULTI_DUT:
 			configDS.addConfigToMultiDUTMap(config, multiDUTTargets)
 		default:

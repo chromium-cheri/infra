@@ -104,6 +104,9 @@ type SuiteSchedulerConfigs struct {
 	// Array of all NEW_BUILD 3d configs. Allows quick access to all NEW_BUILD 3d configurations.
 	newBuild3dList ConfigList
 
+	// newBuild3dMap stores a mapping of all build targets for a given 3d config.
+	newBuild3dMap map[*suschpb.SchedulerConfig][]BuildTarget
+
 	// newBuildMap stores a mapping of build target to relevant NEW_BUILD
 	// configs. Allows for retrieval of configs when searching by build target.
 	newBuildMap map[BuildTarget]ConfigList
