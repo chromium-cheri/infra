@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad901b6_dfce5e3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-23T19:55:21Z",
+      "side": 1,
+      "message": "Hi Otabek,\n\nI messed up git branches of https://chromium-review.googlesource.com/c/infra/infra/+/5721134/13. I have created a new CL with the changes that was approved.  Could you please approve this CL?\n\nRegards\nShijin",
+      "revId": "ad5d0bbec9ef83daf71a3eb74adb51e48186ec36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
