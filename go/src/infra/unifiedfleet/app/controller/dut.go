@@ -537,6 +537,12 @@ func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufs
 			if _, ok := maskSet["dut.dolos.serial.usb"]; dolos.GetHostname() == "" && ok && dolos.GetSerialUsb() != "" {
 				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - Cannot update dolos serial usb. Dolos host is being reset.")
 			}
+			if _, ok := maskSet["dut.dolos.rpm.outlet"]; ok && dolos.GetRpm.GetPowerunitName() == "" && dolos.GetRpm.GetPowerunitOutlet() != "" {
+				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - Deleting rpm host deletes everything. Cannot update outlet.")
+			}
+			if _, ok := maskSet["dut.dolos.rpm.host"]; dolos.GetRpm.GetPowerunitOutlet() == "" && (!ok || (ok && dolos.GetRpm.GetPowerunitName() != "")) {
+				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - Cannot remove rpm outlet. Please delete rpm.")
+			}
 		case "deploymentTicket":
 		case "tags":
 		case "description":
@@ -573,6 +579,8 @@ func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufs
 		case "dut.siminfo":
 		case "dut.dolos.serial.cable":
 		case "dut.dolos.serial.usb":
+		case "dut.dolos.rpm.host":
+		case "dut.dolos.rpm.outlet":
 			// valid fields, nothing to validate.
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - unsupported update mask path %q", path)
@@ -907,6 +915,10 @@ func processUpdateMachineLSEDolosMask(oldDolos, newDolos *chromeosLab.Dolos, pat
 		oldDolos.SerialCable = newDolos.GetSerialCable()
 	case "dut.dolos.serial.usb":
 		oldDolos.SerialUsb = newDolos.GetSerialUsb()
+	case "dut.dolos.rpm.host":
+		oldDolos.PowerunitName = newDolos.GetRpm().GetPowerunitName()
+	case "dut.dolos.rpm.outlet":
+		oldDolos.PowerunitOutlet = newDolos.GetRpm().GetPowerunitOutlet()
 	}
 }
 
