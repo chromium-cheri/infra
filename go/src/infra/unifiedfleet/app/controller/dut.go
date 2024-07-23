@@ -556,6 +556,12 @@ func validateUpdateMachineLSEDUTMask(ctx context.Context, mask *field_mask.Field
 			if _, ok := maskSet["dut.dolos.serial.usb"]; dolos.GetHostname() == "" && ok && dolos.GetSerialUsb() != "" {
 				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - Cannot update dolos serial usb. Dolos host is being reset.")
 			}
+			if _, ok := maskSet["dut.dolos.rpm.outlet"]; ok && dolos.GetRpm().GetPowerunitOutlet() == "" && dolos.GetRpm().GetPowerunitOutlet() != "" {
+				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - Cannot remove dolos rpm outlet. Please delete rpm.")
+			}
+			if _, ok := maskSet["dut.dolos.rpm.host"]; dolos.GetRpm().GetPowerunitName() == "" && (!ok || (ok && dolos.GetRpm().GetPowerunitName() != "")) {
+				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - Deleting dolos rpm host deletes everything. Cannot update outlet.")
+			}
 		case "deploymentTicket":
 		case "tags":
 		case "description":
@@ -592,6 +598,8 @@ func validateUpdateMachineLSEDUTMask(ctx context.Context, mask *field_mask.Field
 		case "dut.siminfo":
 		case "dut.dolos.serial.cable":
 		case "dut.dolos.serial.usb":
+		case "dut.dolos.rpm.host":
+		case "dut.dolos.rpm.outlet":
 			// valid fields, nothing to validate.
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - unsupported update mask path %q", path)
@@ -708,6 +716,12 @@ func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMa
 		oldDut.GetPeripherals().Dolos = oldDolos
 	} else { // Reset Dolos if the dolos host is reset.
 		oldDut.GetPeripherals().Dolos = nil
+	}
+	if oldDolos.GetHostname() == "" && oldDut.GetPeripherals().GetDolos().GetRpm() != nil {
+		oldDut.GetPeripherals().GetDolos().Rpm = nil
+	}
+	if oldDolos.GetRpm() == nil {
+		oldDolos.Rpm = &chromeosLab.OSRPM{}
 	}
 	// return existing/old machinelse with new updated values.
 	return oldMachineLse, nil
@@ -928,6 +942,10 @@ func processUpdateMachineLSEDolosMask(oldDolos, newDolos *chromeosLab.Dolos, pat
 		oldDolos.SerialCable = newDolos.GetSerialCable()
 	case "dut.dolos.serial.usb":
 		oldDolos.SerialUsb = newDolos.GetSerialUsb()
+	case "dut.dolos.rpm.host":
+		oldDolos.GetRpm().PowerunitName = newDolos.GetRpm().GetPowerunitName()
+	case "dut.dolos.rpm.outlet":
+		oldDolos.GetRpm().PowerunitOutlet = newDolos.GetRpm().GetPowerunitOutlet()
 	}
 }
 
