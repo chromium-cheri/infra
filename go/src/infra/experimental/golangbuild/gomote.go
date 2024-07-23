@@ -79,6 +79,27 @@ func gomoteSetup(ctx context.Context, builderName string, args []string) error {
 	base := environ.System()
 	log.Printf("environment changes:\n%s", diffEnv(base, want))
 
+	// Check if we want to fetch an extra project for the user out of convenience.
+	var extraProject string
+	if inputs.Project != "go" {
+		extraProject = inputs.Project
+	} else if inputs.Project == "go" && inputs.GetMode() == golangbuildpb.Mode_MODE_PERF {
+		extraProject = "benchmarks"
+	}
+	if extraProject != "" {
+		// Fetch the subrepo at tip on behalf of the user.
+		authenticator := createAuthenticator(ctx)
+		subrepoSrc, err := sourceForBranch(ctx, authenticator, publicGoHost, extraProject, mainBranch)
+		if err != nil {
+			return fmt.Errorf("sourceForBranch: %w", err)
+		}
+		// Put it in $PWD/${extraProject}, which is not where the builders put it, but makes so much
+		// more sense for humans than whatever random temp directory we create.
+		if err := fetchRepo(ctx, subrepoSrc, filepath.Join(cwd, extraProject), inputs); err != nil {
+			return err
+		}
+	}
+
 	// Execute the command in args.
 	cmd := command(ctx, args[0], args[1:]...)
 	cmd.Stdin = os.Stdin
