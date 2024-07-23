@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba502140_9acae996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-23T19:56:01Z",
+      "side": 1,
+      "message": "I messed up the branches in this CL. I have created a new CL with the approved changes at https://chromium-review.googlesource.com/c/infra/infra/+/5735198",
+      "revId": "7bc1d274aacca83454acf66887e71d126fed9d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
