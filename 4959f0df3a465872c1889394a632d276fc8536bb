@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b0346e_986767ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T18:35:36Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dc9957_250d2b1e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T18:35:36Z",
+      "side": 1,
+      "message": "nits: description need to finish with period.",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8da4e00_de37e08e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "// Detect if WiFiAdapter is present and initialized.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a07f069_be8a33ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T18:35:36Z",
+      "side": 1,
+      "message": "please annotate error.\n\nalso does err means that adapter is not present of problem with tool?",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbc5ccf4_9b609603",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn false, errors.Annotate(err, \"has wifi adapter\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c427b35f_681dbfb9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T18:35:36Z",
+      "side": 1,
+      "message": "just simplify code\n\nif just need to find a word\n```\nif strings.Contains(output, \"Wiphy\") {\n...\n}\n```\n\nif need find clear word\n```\nfor _, word :\u003d range strings.Fields(output){\n\tif word \u003d\u003d \"Wiphy\" {\n\t\treturn true, nil\n\t}\n}\n...\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
