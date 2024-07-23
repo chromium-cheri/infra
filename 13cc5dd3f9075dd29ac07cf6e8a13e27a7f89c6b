@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0383a4e1_ebab434e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-23T06:01:37Z",
+      "side": 1,
+      "message": "When would `job_id` exceed 1024? Buildbucket job ID size would be 64, and randomly generated UUID size would be 36?",
+      "range": {
+        "startLine": 871,
+        "startChar": 241,
+        "endLine": 871,
+        "endChar": 259
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92e2e7d7_4db44369",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 871,
+                "startChar": 0,
+                "endLine": 872,
+                "endChar": 0
+              },
+              "replacement": "\tc.Flags.StringVar(\u0026c.jobID, \"job_id\", uuid.New().String(), \"ID for a grouping of related builds such as a Buildbucket job. used for `correlated_invocations_id` of remote-apis and remote-apis-sdks, and Cloud logging resource `job_id` label.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13cc5dd3f9075dd29ac07cf6e8a13e27a7f89c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
