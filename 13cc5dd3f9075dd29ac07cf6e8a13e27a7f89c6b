@@ -40,6 +40,30 @@
       ],
       "revId": "13cc5dd3f9075dd29ac07cf6e8a13e27a7f89c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac7c510_c8fcc897",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-23T06:43:30Z",
+      "side": 1,
+      "message": "IIRC, initially it used command line or targets, which exceeded 1024.",
+      "parentUuid": "0383a4e1_ebab434e",
+      "range": {
+        "startLine": 871,
+        "startChar": 241,
+        "endLine": 871,
+        "endChar": 259
+      },
+      "revId": "13cc5dd3f9075dd29ac07cf6e8a13e27a7f89c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
