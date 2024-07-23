@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecccb17_6687fdee",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-07-23T15:24:00Z",
+      "side": 1,
+      "message": "Is it possible to pre cache this in a map? given the amount of build targets this will be quite inefficient.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 1
+      },
+      "revId": "0a337c889a2deed57928b2631283da110b00172c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
