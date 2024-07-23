@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72a5c50_5df82717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T19:05:17Z",
+      "side": 1,
+      "message": "please be accurate and check changes before merge them",
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73dc9957_250d2b1e",
@@ -73,6 +90,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "73dc9957_250d2b1e",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861dfa73_e98db215",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T19:05:17Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "e0321b30_e2a6fe5f",
       "range": {
         "startLine": 20,
         "startChar": 40,
@@ -150,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf6ea2e7_76088653",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T19:05:17Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "b7f2233e_2c420521",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c427b35f_681dbfb9",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
         "patchSetId": 5
@@ -185,6 +250,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "c427b35f_681dbfb9",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f5be97_14023c6e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T19:05:17Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "2cdfd563_d79c5706",
       "range": {
         "startLine": 30,
         "startChar": 1,
