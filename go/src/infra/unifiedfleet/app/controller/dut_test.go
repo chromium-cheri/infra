@@ -71,11 +71,15 @@ func mockDUT(hostname, machine, servoHost, servoSerial, rpm, rpmOutlet string, s
 	}
 }
 
-func addMockDolosToDUT(machinelse *ufspb.MachineLSE, dolosHost, dolosSerialCable, DolosSerialUsb string) {
+func addMockDolosToDUT(machinelse *ufspb.MachineLSE, dolosHost, dolosSerialCable, rpm, rpmOutlet string, DolosSerialUsb string) {
 	machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().Dolos = &chromeosLab.Dolos{
 		Hostname:    dolosHost,
 		SerialCable: dolosSerialCable,
 		SerialUsb:   DolosSerialUsb,
+		Rpm: &chromeosLab.OSRPM{
+			PowerunitName:   rpm,
+			PowerunitOutlet: rpmOutlet,
+		},
 	}
 }
 
@@ -202,7 +206,7 @@ func createValidDUTWithDolos(ctx context.Context, dutName, dutMachine, labstatio
 		return err
 	}
 	dut1 := mockDUT(dutName, dutMachine, labstationName, "serial-dolos", dutName+"-power-dolos", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-	addMockDolosToDUT(dut1, labstationName, "dolos-serial-cable", "dolos-serial-usb")
+	addMockDolosToDUT(dut1, labstationName, "dolos-serial-cable", "dolos-power1", ".A2", "dolos-serial-usb")
 	_, err = CreateDUT(ctx, dut1)
 	if err != nil {
 		return err
@@ -378,7 +382,7 @@ func TestCreateDUT(t *testing.T) {
 			_, err := CreateLabstation(ctx, labstation1)
 			So(err, ShouldBeNil)
 			dut1 := mockDUT("dut-520", "machine-520", "labstation-520", "serial-520", "dut-520-power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-			addMockDolosToDUT(dut1, "labstation-521", "dolos-serial-cable", "dolos-serial-usb")
+			addMockDolosToDUT(dut1, "labstation-521", "dolos-serial-cable", "dolos-power1", ".A2", "dolos-serial-usb")
 			_, err = CreateDUT(ctx, dut1)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "labstation-521 not found in the system")
@@ -416,7 +420,7 @@ func TestCreateDUT(t *testing.T) {
 			_, err := CreateLabstation(ctx, labstation1)
 			So(err, ShouldBeNil)
 			dut1 := mockDUT("dut-7", "machine-00", "labstation-5", "serial-1", "dut-7-power-3", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-			addMockDolosToDUT(dut1, "labstation-5", "dolos-serial-cable", "dolos-serial-usb")
+			addMockDolosToDUT(dut1, "labstation-5", "dolos-serial-cable", "dolos-power1", ".A2", "dolos-serial-usb")
 			_, err = CreateDUT(ctx, dut1)
 			So(err, ShouldBeNil)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-7")
@@ -2870,7 +2874,7 @@ func TestUpdateDUT(t *testing.T) {
 			err := createValidDUTWithDolos(ctx, "dut-dolos-1", "machine-dolos-1", "labstation-dolos-1", "machine-dolos-host1")
 			So(err, ShouldBeNil)
 			dut1 := mockDUT("dut-dolos-1", "machine-dolos-1", "labstation-dolos-1", "serial-dolos", "dut-dolos-1-power-dolos", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-			addMockDolosToDUT(dut1, "", "dolos-serial-cable", "dolos-serial-usb")
+			addMockDolosToDUT(dut1, "", "dolos-serial-cable", "dolos-power1", ".A2", "dolos-serial-usb")
 			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.dolos.hostname", "dut.dolos.serial.cable"))
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Cannot update dolos serial cable. Dolos host is being reset")
@@ -2887,7 +2891,11 @@ func TestUpdateDUT(t *testing.T) {
 			So(newDut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetDolos(), ShouldResembleProto, &chromeosLab.Dolos{
 				Hostname:    "labstation-dolos-1",
 				SerialCable: "dolos-serial-cable",
-				SerialUsb:   "dolos-serial-usb",
+				Rpm: &chromeosLab.OSRPM{
+					PowerunitName:   "dolos-power1",
+					PowerunitOutlet: ".A2",
+				},
+				SerialUsb: "dolos-serial-usb",
 			})
 			s, err := state.GetStateRecord(ctx, "hosts/dut-dolos-1")
 			So(err, ShouldBeNil)
@@ -2899,7 +2907,7 @@ func TestUpdateDUT(t *testing.T) {
 			err := createValidDUTWithDolos(ctx, "dut-dolos-2", "machine-dolos-2", "labstation-dolos-2", "machine-dolos-host2")
 			So(err, ShouldBeNil)
 			dut1 := mockDUT("dut-dolos-2", "machine-dolos-2", "labstation-dolos-2", "serial-dolos", "dut-dolos-2-power-dolos", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-			addMockDolosToDUT(dut1, "", "dolos-serial-cable", "dolos-serial-usb")
+			addMockDolosToDUT(dut1, "", "dolos-serial-cable", "dolos-power1", ".A2", "dolos-serial-usb")
 			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.dolos.hostname", "dut.dolos.serial.usb"))
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Cannot update dolos serial usb. Dolos host is being reset")
@@ -2916,7 +2924,11 @@ func TestUpdateDUT(t *testing.T) {
 			So(newDut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetDolos(), ShouldResembleProto, &chromeosLab.Dolos{
 				Hostname:    "labstation-dolos-2",
 				SerialCable: "dolos-serial-cable",
-				SerialUsb:   "dolos-serial-usb",
+				Rpm: &chromeosLab.OSRPM{
+					PowerunitName:   "dolos-power1",
+					PowerunitOutlet: ".A2",
+				},
+				SerialUsb: "dolos-serial-usb",
 			})
 			s, err := state.GetStateRecord(ctx, "hosts/dut-dolos-2")
 			So(err, ShouldBeNil)
@@ -2928,7 +2940,7 @@ func TestUpdateDUT(t *testing.T) {
 			err := createValidDUTWithLabstation(ctx, "dut-dolos-3", "machine-dolos-3", "labstation-dolos-3", "machine-dolos-host3")
 			So(err, ShouldBeNil)
 			dut1 := mockDUT("dut-dolos-3", "machine-dolos-3", "labstation-dolos-3", "serial-dolos", "dut-dolos-3-power-dolos", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-			addMockDolosToDUT(dut1, "labstation-dolos-3", "dolos-serial-cable", "dolos-serial-usb")
+			addMockDolosToDUT(dut1, "labstation-dolos-3", "dolos-serial-cable", "dolos-power1", ".A2", "dolos-serial-usb")
 			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.dolos.hostname", "dut.dolos.serial.usb", "dut.dolos.serial.cable"))
 			So(err, ShouldBeNil)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-dolos-3")
@@ -2956,7 +2968,7 @@ func TestUpdateDUT(t *testing.T) {
 			err := createValidDUTWithDolos(ctx, "dut-dolos-4", "machine-dolos-4", "labstation-dolos-4", "machine-dolos-host4")
 			So(err, ShouldBeNil)
 			dut1 := mockDUT("dut-dolos-4", "machine-dolos-4", "labstation-dolos-4", "serial-dolos", "dut-dolos-4-power-dolos", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
-			addMockDolosToDUT(dut1, "", "", "")
+			addMockDolosToDUT(dut1, "", "", "", "", "")
 			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.dolos.hostname"))
 			So(err, ShouldBeNil)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-dolos-4")
