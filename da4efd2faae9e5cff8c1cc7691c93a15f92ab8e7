@@ -57,6 +57,30 @@
       ],
       "revId": "da4efd2faae9e5cff8c1cc7691c93a15f92ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7bd58b_7a8be163",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-23T18:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d605166_1ffcfa69",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "da4efd2faae9e5cff8c1cc7691c93a15f92ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
