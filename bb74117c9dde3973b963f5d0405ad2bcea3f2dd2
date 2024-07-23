@@ -69,6 +69,24 @@
       "message": "this input is absolute path.",
       "revId": "bb74117c9dde3973b963f5d0405ad2bcea3f2dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7b0374_1f14a7fe",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_local_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-23T01:41:23Z",
+      "side": 1,
+      "message": "Ah, it does `fmt.Sprintf(\"%s\")`.",
+      "parentUuid": "e58af94b_c4ca857b",
+      "revId": "bb74117c9dde3973b963f5d0405ad2bcea3f2dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
