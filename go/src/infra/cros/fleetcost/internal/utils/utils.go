@@ -266,15 +266,18 @@ func ConsumeChannel[T any](ctx context.Context, opts *ConsumeChannelOptions, sou
 }
 
 // SafeDivide divides two float64s and panics if the result is nonsensical.
-func SafeDivide(x float64, y float64) (float64, error) {
+//
+// You need to provide a message, which is a description of the quantity that
+// might have a zero denominator.
+func SafeDivide(x float64, y float64, message string) (float64, error) {
 	if math.IsNaN(x) {
-		return 0, errors.New("numerator cannot be NaN")
+		return 0, fmt.Errorf("numerator for %q cannot be NaN", message)
 	}
 	if math.IsNaN(y) {
-		return 0, errors.New("denominator cannot be NaN")
+		return 0, fmt.Errorf("denominator for %q cannot be NaN", message)
 	}
 	if y == 0 {
-		return 0, errors.New("denominator cannot be zero")
+		return 0, fmt.Errorf("denominator for %q cannot be zero", message)
 	}
 	return x / y, nil
 }
