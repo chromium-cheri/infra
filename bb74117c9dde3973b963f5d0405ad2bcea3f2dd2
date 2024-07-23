@@ -16,6 +16,24 @@
       "message": "Can you teach me about which part of this test reproduces \"node.Path() could be absolute path\"?",
       "revId": "bb74117c9dde3973b963f5d0405ad2bcea3f2dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e68a6b3_c7bdf9d2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_local_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-23T01:36:57Z",
+      "side": 1,
+      "message": "buildercacheDir",
+      "parentUuid": "a6ec1079_b3d8c276",
+      "revId": "bb74117c9dde3973b963f5d0405ad2bcea3f2dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
