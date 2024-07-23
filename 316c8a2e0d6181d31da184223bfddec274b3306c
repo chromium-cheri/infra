@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e349d6_633ecded",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-23T17:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b0e5b1_eb72fc58",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59f4183_9dd432af",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cc29bb_c80fd0cd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-23T17:17:28Z",
+      "side": 1,
+      "message": "Acknowledged, I agree. We\u0027d need to do a refactor in a few places to plumb ctx through where we don\u0027t currently get it from calling code. Probably out of scope for the CL.",
+      "parentUuid": "d59f4183_9dd432af",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ad37bdc_a2ae6f95",
@@ -130,6 +178,30 @@
       "writtenOn": "2024-07-23T17:05:53Z",
       "side": 1,
       "message": "is it only for GoogleAppEngine for any GCP project?",
+      "range": {
+        "startLine": 148,
+        "startChar": 23,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c8c00c_3632ca34",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-23T17:17:28Z",
+      "side": 1,
+      "message": "good point, it should work for most GCP service-to-service authentication. I\u0027ll change the names to reflect that.",
+      "parentUuid": "8ad37bdc_a2ae6f95",
       "range": {
         "startLine": 148,
         "startChar": 23,
