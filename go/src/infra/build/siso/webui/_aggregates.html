@@ -1,0 +1,16 @@
+{{/* Copyright 2024 The Chromium Authors
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file. */}}
+
+{{define "sidebar"}}
+{{end}}
+
+{{define "content"}}
+<h2>Aggregates prototype</h2>
+<dl>
+{{range $_, $aggregate := .aggregates}}
+  <dt>{{$aggregate.AggregateBy}}</dt>
+  <dd>count: {{$aggregate.Count}}, utime: {{$aggregate.Utime}}</dd>
+{{end}}
+</dl>
+{{end}}

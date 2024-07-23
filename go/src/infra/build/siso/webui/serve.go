@@ -87,6 +87,13 @@ type buildMetrics struct {
 	actionCounts  map[string]int
 }
 
+type aggregateMetric struct {
+	// All fields must be exported to be usable in a Go template.
+	AggregateBy string
+	Count       int
+	Utime       build.IntervalMetric
+}
+
 func loadBuildMetrics(metricsPath string) (*buildMetrics, error) {
 	f, err := os.Open(metricsPath)
 	if err != nil {
@@ -427,6 +434,67 @@ func Serve(version string, localDevelopment bool, port int, defaultOutdir, confi
 		if err != nil {
 			// TODO(b/349287453): proper error handling.
 			fmt.Fprintf(w, "failed to render view: %v\n", err)
+		}
+	})
+
+	outdirHandlers.HandleFunc("/{outroot}/{outsub}/builds/{rev}/aggregates/", func(w http.ResponseWriter, r *http.Request) {
+		outdirInfo, err := ensureOutdirForRequest(r, &outdirInfos, execRoot)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "outdir failed to load for request %s: %v", r.URL, err)
+			http.NotFound(w, r)
+			return
+		}
+		var metrics *buildMetrics
+		for _, m := range outdirInfo.metrics {
+			if m.rev == r.PathValue("rev") {
+				metrics = m
+				break
+			}
+		}
+		// TODO(b/349287453): custom 404 page that shows navbar.
+		if metrics == nil {
+			http.NotFound(w, r)
+			return
+		}
+
+		aggregates := make(map[string]aggregateMetric)
+		for _, m := range metrics.stepMetrics {
+			// Aggregate by rule if exists otherwise action.
+			aggregateBy := m.Action
+			if len(m.Rule) > 0 {
+				aggregateBy = m.Rule
+			}
+			entry, ok := aggregates[aggregateBy]
+			if !ok {
+				entry.AggregateBy = aggregateBy
+			}
+			entry.Count++
+			entry.Utime += m.Utime
+			aggregates[aggregateBy] = entry
+		}
+
+		// Sort by utime descending.
+		// TODO(b/349287453): use maps.Values once go 1.23
+		var sortedAggregates []aggregateMetric
+		for _, v := range aggregates {
+			sortedAggregates = append(sortedAggregates, v)
+		}
+		slices.SortFunc(sortedAggregates, func(a, b aggregateMetric) int {
+			return cmp.Compare(b.Utime, a.Utime)
+		})
+
+		tmpl, err := loadView(localDevelopment, fs, "_aggregates.html")
+		if err != nil {
+			// TODO(b/349287453): proper error handling.
+			fmt.Fprintf(w, "failed to load view: %s\n", err)
+			return
+		}
+
+		err = renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
+			"aggregates": sortedAggregates,
+		})
+		if err != nil {
+			fmt.Fprintf(w, "failed to render view: %s\n", err)
 		}
 	})
 
