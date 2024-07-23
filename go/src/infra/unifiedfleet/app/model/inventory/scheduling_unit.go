@@ -74,7 +74,7 @@ func newSchedulingUnitEntity(ctx context.Context, pm proto.Message) (ufsds.Fleet
 // QuerySchedulingUnitByPropertyNames queries SchedulingUnit Entity in the datastore
 // If keysOnly is true, then only key field is populated in returned SchedulingUnits
 func QuerySchedulingUnitByPropertyNames(ctx context.Context, propertyMap map[string]string, keysOnly bool) ([]*ufspb.SchedulingUnit, error) {
-	q := datastore.NewQuery(SchedulingUnitKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(SchedulingUnitKind).KeysOnly(keysOnly)
 	var entities []*SchedulingUnitEntity
 	for propertyName, id := range propertyMap {
 		q = q.Eq(propertyName, id)

@@ -407,7 +407,7 @@ func GetAllDevices(ctx context.Context) (DeviceOpResults, error) {
 // Does a query over device entities. Returns up to pageSize entities, plus non-nil cursor (if
 // there are more results). pageSize must be positive.
 func ListDevices(ctx context.Context, pageSize int32, pageToken string) (res []DeviceOpResult, nextPageToken string, err error) {
-	q := datastore.NewQuery(DeviceKind).Ancestor(fakeAcestorKey(ctx)).Limit(pageSize).FirestoreMode(true)
+	q := datastore.NewQuery(DeviceKind).Ancestor(fakeAcestorKey(ctx)).Limit(pageSize)
 	var cursor datastore.Cursor
 	if pageToken != "" {
 		cursor, err = datastore.DecodeCursor(ctx, pageToken)

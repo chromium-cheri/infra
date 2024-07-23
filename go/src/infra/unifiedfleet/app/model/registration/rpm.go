@@ -119,7 +119,7 @@ func BatchGetRPMs(ctx context.Context, ids []string) ([]*ufspb.RPM, error) {
 //
 // If keysOnly is true, then only key field is populated in returned rpms
 func QueryRPMByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.RPM, error) {
-	q := datastore.NewQuery(RPMKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(RPMKind).KeysOnly(keysOnly)
 	var entities []*RPMEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

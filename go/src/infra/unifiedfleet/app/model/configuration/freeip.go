@@ -47,7 +47,7 @@ func RunFreeIPs(ctx context.Context, vlanName string, cb ipCallback) error {
 
 // runOverExistingFreeIPs runs a callback over free IPs in a vlan that have already been allocated
 func runOverExistingFreeIPs(ctx context.Context, vlanName string, cb ipCallback) (bool, error) {
-	explicitFreeIPQuery := datastore.NewQuery(IPKind).FirestoreMode(true).Eq("vlan", vlanName).Eq("occupied", false).Eq("reserve", false)
+	explicitFreeIPQuery := datastore.NewQuery(IPKind).Eq("vlan", vlanName).Eq("occupied", false).Eq("reserve", false)
 	checkFreeSpaces := true
 	if err := datastore.Run(ctx, explicitFreeIPQuery, func(entity *IPEntity) error {
 		e, err := entity.GetProto()
@@ -92,7 +92,7 @@ func runOverNonexistentIPs(ctx context.Context, vlanName string, cb ipCallback) 
 		return err
 	}
 
-	allIPsQuery := datastore.NewQuery(IPKind).FirestoreMode(true).Eq("vlan", vlanName)
+	allIPsQuery := datastore.NewQuery(IPKind).Eq("vlan", vlanName)
 	if err := datastore.Run(ctx, allIPsQuery, func(entity *IPEntity) {
 		delete(allIPs, entity.IPv4)
 	}); err != nil {

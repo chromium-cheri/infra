@@ -176,7 +176,7 @@ func ListCachingServices(ctx context.Context, pageSize int32, pageToken string, 
 // ListAllCachingServices returns all caching services in datastore.
 func ListAllCachingServices(ctx context.Context, keysOnly bool) (res []*ufspb.CachingService, err error) {
 	var entities []*CSEntity
-	q := datastore.NewQuery(CachingServiceKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(CachingServiceKind).KeysOnly(keysOnly)
 	if err = datastore.GetAll(ctx, q, &entities); err != nil {
 		return nil, err
 	}

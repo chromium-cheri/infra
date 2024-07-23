@@ -101,7 +101,7 @@ func BatchGetDHCPConfigs(ctx context.Context, ids []string) ([]*ufspb.DHCPConfig
 
 // QueryDHCPConfigByPropertyName query dhcp entity in the datastore.
 func QueryDHCPConfigByPropertyName(ctx context.Context, propertyName, id string) ([]*ufspb.DHCPConfig, error) {
-	q := datastore.NewQuery(DHCPKind).FirestoreMode(true)
+	q := datastore.NewQuery(DHCPKind)
 	var entities []DHCPEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

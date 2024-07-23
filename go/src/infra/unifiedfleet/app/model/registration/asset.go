@@ -315,7 +315,7 @@ func BatchUpdateAssets(ctx context.Context, assets []*ufspb.Asset) ([]*ufspb.Ass
 // QueryAssetByPropertyName queries Asset Entity in the datastore
 // If keysOnly is true, then only key field is populated in returned assets
 func QueryAssetByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Asset, error) {
-	q := datastore.NewQuery(AssetKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(AssetKind).KeysOnly(keysOnly)
 	var entities []*AssetEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

@@ -150,7 +150,7 @@ func queryAllDutStates(ctx context.Context) ([]ufsds.FleetEntity, error) {
 // QueryDutStateByPropertyNames queries DutState Entity in the datastore.
 // If keysOnly is true, then only key field is populated in returned DutStates.
 func QueryDutStateByPropertyNames(ctx context.Context, propertyMap map[string]string, keysOnly bool) ([]*chromeosLab.DutState, error) {
-	q := datastore.NewQuery(DutStateKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(DutStateKind).KeysOnly(keysOnly)
 	var entities []*DutStateEntity
 	for propertyName, id := range propertyMap {
 		q = q.Eq(propertyName, id)

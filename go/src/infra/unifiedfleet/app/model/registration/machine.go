@@ -157,7 +157,7 @@ func newMachineEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity,
 // Note that read realm ACLs are not enforced so this is not appropriate for
 // use without some other ACL being enforced beforehand.
 func QueryMachineByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Machine, error) {
-	q := datastore.NewQuery(MachineKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(MachineKind).KeysOnly(keysOnly)
 	var entities []*MachineEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

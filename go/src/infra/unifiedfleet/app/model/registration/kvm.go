@@ -80,7 +80,7 @@ func newKVMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, err
 //
 // If keysOnly is true, then only key field is populated in returned kvms
 func QueryKVMByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.KVM, error) {
-	q := datastore.NewQuery(KVMKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(KVMKind).KeysOnly(keysOnly)
 	var entities []*KVMEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

@@ -220,7 +220,7 @@ func GetAllVlans(ctx context.Context) (*ufsds.OpResults, error) {
 
 // QueryVlanByPropertyName query's vlanb Entity in the datastore
 func QueryVlanByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Vlan, error) {
-	q := datastore.NewQuery(VlanKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(VlanKind).KeysOnly(keysOnly)
 	var entities []*VlanEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

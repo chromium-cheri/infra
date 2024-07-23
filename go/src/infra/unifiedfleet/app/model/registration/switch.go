@@ -117,7 +117,7 @@ func BatchGetSwitches(ctx context.Context, ids []string) ([]*ufspb.Switch, error
 //
 // If keysOnly is true, then only key field is populated in returned switches
 func QuerySwitchByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Switch, error) {
-	q := datastore.NewQuery(SwitchKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(SwitchKind).KeysOnly(keysOnly)
 	var entities []*SwitchEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

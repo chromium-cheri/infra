@@ -107,7 +107,7 @@ func GetDutAttribute(ctx context.Context, id string) (rsp *api.DutAttribute, err
 // ListDutAttributes lists the DutAttributes from datastore.
 func ListDutAttributes(ctx context.Context, keysOnly bool) (rsp []*api.DutAttribute, err error) {
 	var entities []*DutAttributeEntity
-	q := datastore.NewQuery(DutAttributeKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(DutAttributeKind).KeysOnly(keysOnly)
 	if err = datastore.GetAll(ctx, q, &entities); err != nil {
 		return nil, errors.Annotate(err, "ListDutAttributes error: failed to get DutAttributes").Err()
 	}

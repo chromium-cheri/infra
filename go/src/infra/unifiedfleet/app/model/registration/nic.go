@@ -123,7 +123,7 @@ func BatchGetNics(ctx context.Context, ids []string) ([]*ufspb.Nic, error) {
 //
 // If keysOnly is true, then only key field is populated in returned nics
 func QueryNicByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Nic, error) {
-	q := datastore.NewQuery(NicKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(NicKind).KeysOnly(keysOnly)
 	var entities []*NicEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

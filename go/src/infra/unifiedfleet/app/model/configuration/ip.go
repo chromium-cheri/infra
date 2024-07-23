@@ -135,7 +135,7 @@ func QueryIPByAddress(ctx context.Context, ip string) ([]*ufspb.IP, error) {
 
 // QueryIPByPropertyName query IP Entity by property in the datastore
 func QueryIPByPropertyName(ctx context.Context, propertyMap map[string]string) ([]*ufspb.IP, error) {
-	q := datastore.NewQuery(IPKind).FirestoreMode(true)
+	q := datastore.NewQuery(IPKind)
 	var entities []*IPEntity
 	for propertyName, id := range propertyMap {
 		switch propertyName {

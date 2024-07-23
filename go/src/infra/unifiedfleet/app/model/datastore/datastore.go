@@ -262,7 +262,7 @@ func ListQuery(ctx context.Context, entityKind string, pageSize int32, pageToken
 			return nil, status.Errorf(codes.InvalidArgument, "%s: %s", InvalidPageToken, err.Error())
 		}
 	}
-	q = datastore.NewQuery(entityKind).Limit(pageSize).KeysOnly(keysOnly).FirestoreMode(true)
+	q = datastore.NewQuery(entityKind).Limit(pageSize).KeysOnly(keysOnly)
 	for field, values := range filterMap {
 		for _, id := range values {
 			q = q.Eq(field, id)
@@ -284,7 +284,7 @@ func ListQueryIdPrefixSearch(ctx context.Context, entityKind string, pageSize in
 			return nil, status.Errorf(codes.InvalidArgument, "%s: %s", InvalidPageToken, err.Error())
 		}
 	}
-	q = datastore.NewQuery(entityKind).Limit(pageSize).KeysOnly(keysOnly).FirestoreMode(true)
+	q = datastore.NewQuery(entityKind).Limit(pageSize).KeysOnly(keysOnly)
 	startKey := datastore.NewKey(ctx, entityKind, prefix, 0, nil)
 	endKey := datastore.NewKey(ctx, entityKind, fmt.Sprintf("%s\uFFFD", prefix), 0, nil)
 	q = q.Gte("__key__", startKey)

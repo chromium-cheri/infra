@@ -109,7 +109,7 @@ func newVMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, erro
 // QueryVMByPropertyName queries VM Entity in the datastore
 // If keysOnly is true, then only key field is populated in returned machinelses
 func QueryVMByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.VM, error) {
-	q := datastore.NewQuery(VMKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(VMKind).KeysOnly(keysOnly)
 	var entities []*VMEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

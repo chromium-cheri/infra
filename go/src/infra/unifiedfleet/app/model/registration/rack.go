@@ -103,7 +103,7 @@ func newRackRealmEntity(ctx context.Context, pm proto.Message) (ufsds.RealmEntit
 // Note that this is not ACLed and should not be used to return results
 // directly to users without ACLs being checked somewhere upstream.
 func QueryRackByPropertyName(ctx context.Context, propertyName string, id interface{}, keysOnly bool) ([]*ufspb.Rack, error) {
-	q := datastore.NewQuery(RackKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(RackKind).KeysOnly(keysOnly)
 	var entities []*RackEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)

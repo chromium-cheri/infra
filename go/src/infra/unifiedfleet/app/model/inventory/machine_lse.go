@@ -184,7 +184,7 @@ func QueryMachineLSEByPropertyName(ctx context.Context, propertyName, id string,
 // QueryMachineLSEByPropertyNames queries MachineLSE Entity in the datastore
 // If keysOnly is true, then only key field is populated in returned machinelses
 func QueryMachineLSEByPropertyNames(ctx context.Context, propertyMap map[string]string, keysOnly bool) ([]*ufspb.MachineLSE, error) {
-	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly)
 	var entities []*MachineLSEEntity
 	for propertyName, id := range propertyMap {
 		q = q.Eq(propertyName, id)
@@ -231,7 +231,7 @@ func RangedQueryMachineLSEByPropertyName(ctx context.Context, propertyName strin
 // `SELECT * FROM MachineLSE WHERE (propertyKey >= propertyVal[0] AND propertyKey <= propertyVal[1]) AND (pr...)`
 
 func RangedQueryMachineLSEByPropertyNames(ctx context.Context, propertyMap map[string][]interface{}, keysOnly bool) ([]*ufspb.MachineLSE, error) {
-	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly)
 	var entities []*MachineLSEEntity
 	for propertyName, val := range propertyMap {
 		var gt, lt interface{}
@@ -512,7 +512,7 @@ func ListFreeMachineLSEs(ctx context.Context, requiredSize int32, filterMap map[
 // ListAllMachineLSEs returns all machine lses in datastore.
 func ListAllMachineLSEs(ctx context.Context, keysOnly bool) (res []*ufspb.MachineLSE, err error) {
 	var entities []*MachineLSEEntity
-	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly).FirestoreMode(true)
+	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly)
 	if err = datastore.GetAll(ctx, q, &entities); err != nil {
 		return nil, err
 	}
@@ -537,7 +537,7 @@ func ListAllMachineLSEs(ctx context.Context, keysOnly bool) (res []*ufspb.Machin
 // ListAllMachineLSEsNameHive return all machine lses name and hive in datastore.
 func ListAllMachineLSEsNameHive(ctx context.Context) (res []*ufspb.MachineLSE, err error) {
 	var entities []*MachineLSEEntity
-	q := datastore.NewQuery(MachineLSEKind).Project("hive").FirestoreMode(true)
+	q := datastore.NewQuery(MachineLSEKind).Project("hive")
 	if err = datastore.GetAll(ctx, q, &entities); err != nil {
 		return nil, err
 	}
