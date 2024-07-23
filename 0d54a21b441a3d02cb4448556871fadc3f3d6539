@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa816367_22536f6b",
+        "filename": "go/src/infra/build/siso/webui/_aggregates.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-23T04:17:30Z",
+      "side": 1,
+      "message": "Will you do UI part in another CL? I think a flag table would be better.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "0d54a21b441a3d02cb4448556871fadc3f3d6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c81eb8_42566da0",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-23T04:17:30Z",
+      "side": 1,
+      "message": "I think we want to aggregate more metrics. e.g. step duration, weighted duration",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f975a385_e65229ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/349287453): add more metrics.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d54a21b441a3d02cb4448556871fadc3f3d6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2febae_2d973813",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-23T04:17:30Z",
+      "side": 1,
+      "message": "Btw, is this something that UI can do without the server side\u0027s help?",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 4
+      },
+      "revId": "0d54a21b441a3d02cb4448556871fadc3f3d6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
