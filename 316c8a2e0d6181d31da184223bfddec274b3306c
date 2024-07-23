@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8fe6d3_2e72012b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T17:05:53Z",
+      "side": 1,
+      "message": "how did you tested changes? please specify.",
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f35445a_136b56df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T17:05:53Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b0e5b1_eb72fc58",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T17:05:53Z",
+      "side": 1,
+      "message": "can be inline",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7de64078_99f0d4e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d confirmGcloudLogin(); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59f4183_9dd432af",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T17:05:53Z",
+      "side": 1,
+      "message": "nits: still do not line to keep context inside. as that is not good design. that is no fro this cl.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad37bdc_a2ae6f95",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-23T17:05:53Z",
+      "side": 1,
+      "message": "is it only for GoogleAppEngine for any GCP project?",
+      "range": {
+        "startLine": 148,
+        "startChar": 23,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "316c8a2e0d6181d31da184223bfddec274b3306c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
