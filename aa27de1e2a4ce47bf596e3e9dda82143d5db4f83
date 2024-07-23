@@ -81,6 +81,54 @@
       ],
       "revId": "aa27de1e2a4ce47bf596e3e9dda82143d5db4f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ddbe93_a20b68e0",
+        "filename": "go/src/infra/cros/cmd/kron/configparser/ingest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-07-23T18:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2868bc38_b9681374",
+      "range": {
+        "startLine": 44,
+        "startChar": 75,
+        "endLine": 44,
+        "endChar": 83
+      },
+      "revId": "aa27de1e2a4ce47bf596e3e9dda82143d5db4f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca1ff68_1e446c52",
+        "filename": "go/src/infra/cros/cmd/kron/configparser/ingest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-07-23T18:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6757e22_9a6093e3",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 85
+      },
+      "revId": "aa27de1e2a4ce47bf596e3e9dda82143d5db4f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
