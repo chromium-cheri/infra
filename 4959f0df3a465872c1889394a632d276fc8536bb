@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0321b30_e2a6fe5f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-23T19:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73dc9957_250d2b1e",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a07f069_be8a33ba",
@@ -100,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f2233e_2c420521",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-23T19:02:21Z",
+      "side": 1,
+      "message": "Added annotation. Err means we were not able confirm the presence of adapter using tool. This is handled with a different state for the label below.",
+      "parentUuid": "8a07f069_be8a33ba",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c427b35f_681dbfb9",
@@ -113,6 +161,30 @@
       "writtenOn": "2024-07-23T18:35:36Z",
       "side": 1,
       "message": "just simplify code\n\nif just need to find a word\n```\nif strings.Contains(output, \"Wiphy\") {\n...\n}\n```\n\nif need find clear word\n```\nfor _, word :\u003d range strings.Fields(output){\n\tif word \u003d\u003d \"Wiphy\" {\n\t\treturn true, nil\n\t}\n}\n...\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "4959f0df3a465872c1889394a632d276fc8536bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdfd563_d79c5706",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2024-07-23T19:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c427b35f_681dbfb9",
       "range": {
         "startLine": 30,
         "startChar": 1,
