@@ -16,6 +16,24 @@
       "message": "better to check given buildID is uuid, not any random string?",
       "revId": "be42203fccaaa384e812bbf23cd07cb774ea0e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e5b680_71f45b87",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-24T05:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4c5d18_ea297b9d",
+      "revId": "be42203fccaaa384e812bbf23cd07cb774ea0e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

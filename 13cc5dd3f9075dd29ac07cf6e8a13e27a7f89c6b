@@ -64,6 +64,30 @@
       },
       "revId": "13cc5dd3f9075dd29ac07cf6e8a13e27a7f89c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84960428_c00e03cb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-24T05:20:47Z",
+      "side": 1,
+      "message": "I added a validation for the length of job ID.",
+      "parentUuid": "eac7c510_c8fcc897",
+      "range": {
+        "startLine": 871,
+        "startChar": 241,
+        "endLine": 871,
+        "endChar": 259
+      },
+      "revId": "13cc5dd3f9075dd29ac07cf6e8a13e27a7f89c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
