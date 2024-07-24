@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff2f1f8_89045482",
+        "filename": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-07-24T18:55:07Z",
+      "side": 1,
+      "message": "Does string comparison in image names always result in newer build image?",
+      "range": {
+        "startLine": 176,
+        "startChar": 9,
+        "endLine": 176,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a17e7a44_df4eb6ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "\t\"regexp\"\n"
+            },
+            {
+              "path": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t// buildNameRegex is the regex for a build name.\n\tbuildNameRegex \u003d regexp.MustCompile(`R\\d+-\\d+\\.\\d+\\.\\d+`)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/crosfleet/internal/vm/lease.go",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn buildNameRegex.FindString(images[i].GetName()) \u003e buildNameRegex.FindString(images[j].GetName())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65f5f0062ee719cf07ad647a9628216ac9a2b8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
