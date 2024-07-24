@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4144048d_99925e35",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cost_indicator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-24T18:48:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b01f9a3_2b6b44d0",
+      "revId": "bd3b44da8499cc3504ac452f06311e0bfb97beeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08e0afb7_77500843",
@@ -83,6 +101,30 @@
           ]
         }
       ],
+      "revId": "bd3b44da8499cc3504ac452f06311e0bfb97beeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8880d31d_a0a9771a",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-24T18:48:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08e0afb7_77500843",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 114
+      },
       "revId": "bd3b44da8499cc3504ac452f06311e0bfb97beeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
