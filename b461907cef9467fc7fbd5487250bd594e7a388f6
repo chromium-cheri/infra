@@ -70,6 +70,30 @@
       },
       "revId": "b461907cef9467fc7fbd5487250bd594e7a388f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b115b7_5d2bab1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-24T05:37:37Z",
+      "side": 1,
+      "message": "hmm, what test scenario?\n\nanyway add regression test for the bug.",
+      "parentUuid": "73001748_c7faec60",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "b461907cef9467fc7fbd5487250bd594e7a388f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
