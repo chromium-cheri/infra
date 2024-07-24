@@ -78,6 +78,7 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo. Can skip for Servo V3.")
 		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+", UFS assigns REGULAR if unassigned.")
 		c.Flags.StringVar(&c.servoDockerContainerName, "servod-docker", "", "servod docker container name. Required if serovd is running on docker")
+		c.Flags.StringVar(&c.servodConfig, "servod-config", "", "config file for servod")
 		c.Flags.Var(utils.CSVString(&c.pools), "pools", "comma separated pools assigned to the DUT. 'DUT_POOL_QUOTA' is used if nothing is specified")
 		c.Flags.Var(utils.CSVString(&c.licenseTypes), "licensetype", cmdhelp.LicenseTypeHelpText)
 		c.Flags.Var(utils.CSVString(&c.licenseIds), "licenseid", "the name of the license type. Can specify multiple comma separated values.")
@@ -143,6 +144,7 @@ type addDUT struct {
 	servoSerial              string
 	servoSetupType           string
 	servoDockerContainerName string
+	servodConfig             string
 	licenseTypes             []string
 	licenseIds               []string
 	pools                    []string
@@ -568,7 +570,7 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 			},
 		},
 	}
-	var name, servoHost, servoSerial, rpmHost, rpmOutlet, model, board string
+	var name, servoHost, servoSerial, servodConfig, rpmHost, rpmOutlet, model, board string
 	var pools, machines []string
 	var servoPort int32
 	var servoSetup chromeosLab.ServoSetupType
@@ -610,6 +612,7 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 			}
 			servoSerial = c.servoSerial
 			servoSetup = chromeosLab.ServoSetupType(chromeosLab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)])
+			servodConfig = c.servodConfig
 		}
 		rpmHost = c.rpm
 		rpmOutlet = c.rpmOutlet
@@ -622,6 +625,7 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 	lse.Hostname = name
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hostname = name
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hive = c.hive
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().ServodConfig = servodConfig
 	lse.Machines = machines
 
 	// Use the input params if available for all the options.

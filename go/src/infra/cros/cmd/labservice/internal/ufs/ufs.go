@@ -218,6 +218,7 @@ func (inv *Inventory) makeChromeOsDutProto(di *deviceInfo) (*labapi.Dut, error) 
 				ModemInfo:      getModemInfo(d.GetModeminfo()),
 				Cellular:       getCellular(p),
 				PasitHost:      p.GetPasitHost2(),
+				ServodConfig:   d.ServodConfig,
 			},
 		},
 		CacheServer: &labapi.CacheServer{
