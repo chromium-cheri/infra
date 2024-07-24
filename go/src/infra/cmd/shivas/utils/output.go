@@ -1510,6 +1510,12 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 		} else {
 			fmt.Fprintf(tw, "Servo: None\n")
 		}
+		servodConfig := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().ServodConfig
+		if servodConfig != "" {
+			fmt.Fprintf(tw, "Servod Config: %+q\n", servodConfig)
+		} else {
+			fmt.Fprintf(tw, "Servod Config: None\n")
+		}
 
 		var rpm *chromeoslab.OSRPM
 		if dut.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
@@ -1563,6 +1569,10 @@ func PrintDutsShort(res []proto.Message, keysOnly bool) {
 			fmt.Fprintf(tw, "\tsetup\t%s\n", servo.GetServoSetup())
 		} else {
 			fmt.Fprintf(tw, "Servo: None\n")
+		}
+		servodConfig := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().ServodConfig
+		if servodConfig != "" {
+			fmt.Fprintf(tw, "Servod Config: %+q\n", servodConfig)
 		}
 
 		var rpm *chromeoslab.OSRPM
