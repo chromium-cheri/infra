@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c8bb7b_d25e59b1",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-07-24T23:38:28Z",
+      "side": 1,
+      "message": "not for this CL but we probably eventually want to do the same for cros",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "06981dccd9e4da5c55cbe8ed6666b8f7be6dc65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
