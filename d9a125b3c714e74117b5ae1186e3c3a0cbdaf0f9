@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e7ec8a_260e49d8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/defaultwifi_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-07-24T20:43:03Z",
+      "side": 1,
+      "message": "The tool rewrites everything to Loosely I assume?  IIUC some of these can be assert.That",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "d9a125b3c714e74117b5ae1186e3c3a0cbdaf0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1934bcc7_78b3a01c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-07-24T20:43:03Z",
+      "side": 1,
+      "message": "Congrats on hitting your lines changes quota.  Gerrit hates the size of this diff.",
+      "revId": "d9a125b3c714e74117b5ae1186e3c3a0cbdaf0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
