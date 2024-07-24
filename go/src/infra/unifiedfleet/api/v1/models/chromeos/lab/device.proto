@@ -77,6 +77,9 @@ message DeviceUnderTest{
   // Provide DUT/drone affinity
   // Example: satlab-abc123
   string hive = 11;
+
+  // Servod config to support features such as power subrail configs
+  string servod_config = 12;
 }
 
 // Next Tag: 5
