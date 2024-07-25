@@ -39,6 +39,30 @@
       },
       "revId": "8ff0d0e8bf76ec0690e1113ca6faff519c1912c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ae9df6_e1f0e6cf",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-07-25T16:52:01Z",
+      "side": 1,
+      "message": "oof... yeah, good point. I put an x_ prefix in front. discussed offline and that seems OK -- let me know if you have any other thoughts on this, though.",
+      "parentUuid": "80becc0c_0be5fbe3",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "revId": "8ff0d0e8bf76ec0690e1113ca6faff519c1912c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
