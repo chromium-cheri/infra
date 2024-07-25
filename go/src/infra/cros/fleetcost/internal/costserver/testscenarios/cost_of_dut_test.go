@@ -24,6 +24,8 @@ import (
 )
 
 // TestTotalCostOfDUT tests the cost of a DUT.
+//
+// This test tests the result only, not the audit trail.
 func TestTotalCostOfDUT(t *testing.T) {
 	t.Parallel()
 
@@ -46,12 +48,10 @@ func TestTotalCostOfDUT(t *testing.T) {
 	// All numbers are quoted in cost per hour
 	const hoursPerYear = 365 * 24
 
-	expected := &fleetcostAPI.GetCostResultResponse{
-		Result: &fleetcostpb.CostResult{
-			DedicatedCost:    (dutCost + servoV4P1) / amortizationTimeYears / hoursPerYear,
-			SharedCost:       (rackNetworking + droneServer + rackSetup + labstationCost + usbHub) / amortizationTimeYears / hoursPerYear,
-			CloudServiceCost: cloudCosts / hoursPerYear,
-		},
+	expected := &fleetcostpb.CostResult{
+		DedicatedCost:    (dutCost + servoV4P1) / amortizationTimeYears / hoursPerYear,
+		SharedCost:       (rackNetworking + droneServer + rackSetup + labstationCost + usbHub) / amortizationTimeYears / hoursPerYear,
+		CloudServiceCost: cloudCosts / hoursPerYear,
 	}
 
 	// Load the data
@@ -144,7 +144,7 @@ func TestTotalCostOfDUT(t *testing.T) {
 		t.Errorf("unexpected error: %s", err)
 	}
 
-	if diff := typed.Got(resp).Want(expected).Options(cmpopts.EquateApprox(0, 0.000001)).Diff(); diff != "" {
+	if diff := typed.Got(resp.GetResult()).Want(expected).Options(cmpopts.EquateApprox(0, 0.000001)).Diff(); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
 }
