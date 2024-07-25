@@ -22,6 +22,30 @@
       },
       "revId": "dd7eae02743ce1c8991afb7ce16968001391c4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82853436_8c55e20e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-07-25T22:24:52Z",
+      "side": 1,
+      "message": "Hey great call thank you. I just removed it and tested it out. I didn\u0027t realize the authed http.Client added that token automatically.",
+      "parentUuid": "cfe5360f_c8776a9d",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "dd7eae02743ce1c8991afb7ce16968001391c4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
