@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3338d1e7_3d840459",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-25T21:04:30Z",
+      "side": 1,
+      "message": "Indeed; I\u0027m surprised that \"echo\" used [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/experimental/golangbuild/testmode.go;l\u003d318;drc\u003d3e2c433292e6172bf8494fe684cafe36422e98d8) seems to be working out okay so far, but I very much agree anyway.",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "b80430b480976978da1a08a855a35b71c24132a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd8a29e_757be8f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-25T21:04:30Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "b80430b480976978da1a08a855a35b71c24132a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3685c9_32b10897",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-25T21:04:30Z",
+      "side": 1,
+      "message": "Optionally:\n\n```suggestion\n// build, then invokes the command in args, if any. This path must closely, if not\n```",
+      "revId": "b80430b480976978da1a08a855a35b71c24132a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
