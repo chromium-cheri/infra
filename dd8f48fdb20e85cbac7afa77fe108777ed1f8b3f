@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87524bbc_eed7ab9a",
+        "filename": "go/src/infra/third_party/material_web_components/embed.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-25T05:40:50Z",
+      "side": 1,
+      "message": "// Package mwc provides ...",
+      "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730eaa13_4c8096f2",
+        "filename": "go/src/infra/third_party/material_web_components/reproduce.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-25T05:40:50Z",
+      "side": 1,
+      "message": "set -eu\n?",
+      "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9761b81a_6f1bbf4a",
+        "filename": "go/src/infra/third_party/material_web_components/resolve_imports.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-25T05:40:50Z",
+      "side": 1,
+      "message": "unnecessary space at the end?",
+      "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
