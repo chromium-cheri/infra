@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e777df_0a552659",
+        "filename": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-25T22:11:55Z",
+      "side": 1,
+      "message": "name it as label2 seems weird, should we use something like `reportLabel`?\n\nOther thought, since we know for sure that the proto isn\u0027t used anywhere, might just update the original field directly.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45c45af7_96e748e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "    CostReportLabel label \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4ef0d51eb40773339480f5e34602245682eb86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
