@@ -381,6 +381,16 @@ func BuildPostProcessRequest(dynamicID string) *api.PostTestTask {
 						GetGfxInfoRequest: &api.GetGfxInfoRequest{},
 					},
 				},
+				{
+					Request: &api.Request_GetAvlInfoRequest{
+						GetAvlInfoRequest: &api.GetAvlInfoRequest{},
+					},
+				},
+				{
+					Request: &api.Request_GetGscInfoRequest{
+						GetGscInfoRequest: &api.GetGscInfoRequest{},
+					},
+				},
 			},
 		},
 		DynamicIdentifier: dynamicID,
