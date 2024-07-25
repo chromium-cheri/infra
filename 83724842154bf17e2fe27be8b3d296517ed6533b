@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eacf93_8275eaaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-25T21:29:07Z",
+      "side": 1,
+      "message": "lgtm, but the soup is painful",
+      "revId": "83724842154bf17e2fe27be8b3d296517ed6533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f06dd7_cb824a85",
+        "filename": "3pp/amd_rx_6600m_drivers/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-25T21:29:07Z",
+      "side": 1,
+      "message": "this looks fairly suspicious... is this really necessary? `vpython3 pull_current_amd_drivers_unittest.py` doesn\u0027t work OOTB?",
+      "revId": "83724842154bf17e2fe27be8b3d296517ed6533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
