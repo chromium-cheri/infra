@@ -1,0 +1,213 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d51dc9_e8e3962a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-25T01:22:59Z",
+      "side": 1,
+      "message": "assuming you want `dut.dolos.rpm.outlet` in here?",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89824694_17e6ef83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 568,
+                "startChar": 0,
+                "endLine": 569,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif _, ok :\u003d maskSet[\"dut.dolos.rpm.outlet\"]; ok \u0026\u0026 dolos.GetRpm().GetPowerunitName() \u003d\u003d \"\" \u0026\u0026 dolos.GetRpm().GetPowerunitOutlet() !\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0fad4c7dfddb37cf38f3891a4e7c4bc98dec5ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24644f3a_81f94f47",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-25T01:22:59Z",
+      "side": 1,
+      "message": "The warning here should be something like \"Deleting rpm host deletes everything. Cannot update outlet.\"",
+      "range": {
+        "startLine": 569,
+        "startChar": 88,
+        "endLine": 569,
+        "endChar": 143
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a50e751b_ebde79cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 569,
+                "startChar": 0,
+                "endLine": 570,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn status.Error(codes.InvalidArgument, \"validateUpdateMachineLSEDUTUpdateMask - Deleting rpm host deletes everything. Cannot update outlet.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0fad4c7dfddb37cf38f3891a4e7c4bc98dec5ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0088cc_eed7a700",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-25T01:22:59Z",
+      "side": 1,
+      "message": "We can also handle reset Dolos RPM in here.",
+      "fixSuggestions": [
+        {
+          "fixId": "f96c625e_57df28ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 729,
+                "startChar": 0,
+                "endLine": 729,
+                "endChar": 0
+              },
+              "replacement": "\t\toldDut.GetPeripherals().GetDolos().Rpm \u003d nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0fad4c7dfddb37cf38f3891a4e7c4bc98dec5ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d1d922_1bb7bac5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-25T01:22:59Z",
+      "side": 1,
+      "message": "nit, feel it\u0027s more clear to put it as:\n```\nif oldDut.GetPeripherals().GetDolos() !\u003d nil {\n    if oldDolos.GetRpm().GetPowerunitName() !\u003d \"\" {\n        oldDut.GetPeripherals().GetDolos().Rpm \u003d oldDolos.GetRpm()\n    else {\n        oldDut.GetPeripherals().GetDolos().Rpm \u003d nil\n    }\n}\n```\n\nWhat do you think?",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 732,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb35433a_1d7171b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 730,
+                "startChar": 0,
+                "endLine": 733,
+                "endChar": 0
+              },
+              "replacement": "\tif oldDut.GetPeripherals().GetDolos() !\u003d nil {\n\t\tif oldDolos.GetRpm().GetPowerunitName() !\u003d \"\" {\n\t\t\toldDut.GetPeripherals().GetDolos().Rpm \u003d oldDolos.Rpm\n\t\t} else {\n\t\t\toldDut.GetPeripherals().GetDolos().Rpm \u003d nil\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 734,
+                "startChar": 0,
+                "endLine": 737,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0fad4c7dfddb37cf38f3891a4e7c4bc98dec5ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5ff57d_75571800",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-25T01:22:59Z",
+      "side": 1,
+      "message": "Seems we don\u0027t need this here if we handle it at`processUpdateMachineLSEUpdateMask` as suggested, which will be a bit more clear?",
+      "range": {
+        "startLine": 963,
+        "startChar": 1,
+        "endLine": 965,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39b54c9d_bca25c19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 963,
+                "startChar": 0,
+                "endLine": 966,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0fad4c7dfddb37cf38f3891a4e7c4bc98dec5ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
