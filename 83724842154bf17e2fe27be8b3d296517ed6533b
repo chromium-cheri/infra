@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3331428_f45d87ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-07-25T21:38:04Z",
+      "side": 1,
+      "message": "Ideally we\u0027d be able to only have one copy of the soup and change the few things that actually differ like the driver page URL. However, I don\u0027t think there\u0027s been any progress on supporting code sharing between 3PP directories.",
+      "parentUuid": "c4eacf93_8275eaaa",
+      "revId": "83724842154bf17e2fe27be8b3d296517ed6533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0f06dd7_cb824a85",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I can\u0027t speak for much of this code, it\u0027s the same as:\nhttps://source.corp.google.com/h/chromium/infra/infra/+/main:3pp/amd_rx_5500_xt_drivers/\nhttps://source.corp.google.com/h/chromium/infra/infra/+/main:3pp/amd_rx_7600_drivers/\n\nI believe @bsheedy@chromium.org is the original author, and we duplicate it as we need more drivers for different hardware.",
       "parentUuid": "c0f06dd7_cb824a85",
+      "revId": "83724842154bf17e2fe27be8b3d296517ed6533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48066b3_04a58a7c",
+        "filename": "3pp/amd_rx_6600m_drivers/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-07-25T21:38:04Z",
+      "side": 1,
+      "message": "IIRC the unittests end up complaining about not being able to import things if the directory isn\u0027t added to `PYTHONPATH`. I could be misremembering though.",
+      "parentUuid": "a06edeca_3e4e1482",
       "revId": "83724842154bf17e2fe27be8b3d296517ed6533b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
