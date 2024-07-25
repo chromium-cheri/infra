@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d9e798_11b43647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-25T06:53:03Z",
+      "side": 1,
+      "message": "Is there any other change necessary before sending `invocation_id` metadata? \ne.g. BigQuery table schema",
+      "revId": "8717df42fd70d3e6d0a1847aa0154c119a4b6a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
