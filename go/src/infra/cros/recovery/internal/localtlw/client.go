@@ -318,7 +318,7 @@ func (c *tlwClient) RunRPMAction(ctx context.Context, req *tlw.RunRPMActionReque
 		State:             s,
 		Type:              t,
 	}
-	if err := rpm.SetPowerState(ctx, rpmReq); err != nil {
+	if err := rpm.SetPowerStateHTTP(ctx, rpmReq); err != nil {
 		return errors.Annotate(err, "run rpm action").Err()
 	}
 	return nil
