@@ -23,6 +23,30 @@
       },
       "revId": "ca8f0e17d3e42d668ca19330cf8e298b124eea32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b2e48d_6b9f8141",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/config_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T17:48:48Z",
+      "side": 1,
+      "message": "Not for this stage of the migration. `should.Resemble` matches the legacy behavior of GoConvey\u0027s Resemble and was deliberately added to support mechanical translation to the new library.\n\nFuture changes will remove `should.Resemble`.",
+      "parentUuid": "55954947_fe9da111",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "ca8f0e17d3e42d668ca19330cf8e298b124eea32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
