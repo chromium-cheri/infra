@@ -163,6 +163,24 @@
       "parentUuid": "da11c2fa_68b021da",
       "revId": "181893d75f213bb4185c16cb2be09cef57f9611f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bbab3f_02c8b93b",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-25T17:07:10Z",
+      "side": 1,
+      "message": "Passing through runOptions would be fine and roughly what I had in mind. But keeping it as is good too—no need to make any changes unless it\u0027s a clear improvement, and it sounds like it\u0027s not. Thanks.",
+      "parentUuid": "ef358506_7d1e9d32",
+      "revId": "181893d75f213bb4185c16cb2be09cef57f9611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
