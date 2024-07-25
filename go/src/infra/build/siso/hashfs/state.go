@@ -5,10 +5,12 @@
 package hashfs
 
 import (
+	"archive/zip"
 	"bytes"
 	"compress/gzip"
 	"context"
 	"encoding/base64"
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -35,6 +37,8 @@ import (
 )
 
 const defaultStateFile = ".siso_fs_state"
+
+const zipComment = ".siso_fs_state v0"
 
 // OutputLocalFunc returns true if given fname needs to be on local disk.
 type OutputLocalFunc func(context.Context, string) bool
@@ -63,6 +67,232 @@ type DataSource interface {
 	Source(digest.Digest, string) digest.Source
 }
 
+func loadZip(ctx context.Context, fname string) (*pb.State, error) {
+	started := time.Now()
+	zf, err := zip.OpenReader(fname)
+	if err != nil {
+		return nil, err
+	}
+	defer zf.Close()
+	if zf.Comment != zipComment {
+		return nil, fmt.Errorf("unexpected zip comment=%q; want=%q", zf.Comment, zipComment)
+	}
+	var n int
+	for _, f := range zf.File {
+		if f.Name == "mtimes" {
+			n = int(f.UncompressedSize64 / (8 * 2))
+			break
+		}
+	}
+	if n == 0 {
+		return &pb.State{}, nil
+	}
+
+	type entryState struct {
+		// in mtimes
+		mtime       int64
+		updatedTime int64
+
+		// in fnames
+		fname string
+
+		// in digests
+		d digest.Digest
+
+		// in cmdhashs
+		cmdHash []byte
+
+		// in actions
+		action digest.Digest
+	}
+	entries := make([]entryState, n)
+	state := &pb.State{}
+
+	loadBuf := func(name string) ([]byte, error) {
+		f, err := zf.Open(name)
+		if err != nil {
+			return nil, err
+		}
+		st, err := f.Stat()
+		if err != nil {
+			return nil, err
+		}
+		buf := make([]byte, st.Size())
+		_, err = io.ReadFull(f, buf)
+		return buf, err
+	}
+
+	eg, ctx := errgroup.WithContext(ctx)
+	eg.Go(func() (err error) {
+		started := time.Now()
+		defer func() {
+			clog.Infof(ctx, "load fnames in %s: %v", time.Since(started), err)
+		}()
+		buf, err := loadBuf("fnames")
+		if err != nil {
+			return err
+		}
+		i := 0
+		for len(buf) > 0 && i < len(entries) {
+			fname := buf
+			e := bytes.IndexByte(fname, 0)
+			if e >= 0 {
+				fname = fname[:e]
+			}
+			entries[i].fname = string(fname)
+			i++
+			buf = buf[e+1:]
+		}
+		return nil
+	})
+	eg.Go(func() (err error) {
+		started := time.Now()
+		defer func() {
+			clog.Infof(ctx, "load mtimes in %s: %v", time.Since(started), err)
+		}()
+		buf, err := loadBuf("mtimes")
+		if err != nil {
+			return err
+		}
+		i := 0
+		for len(buf) > 0 && i < len(entries) {
+			mtime := binary.LittleEndian.Uint64(buf)
+			entries[i].mtime = int64(mtime)
+			updatedTime := binary.LittleEndian.Uint64(buf[8:])
+			entries[i].updatedTime = int64(updatedTime)
+			i++
+			buf = buf[16:]
+		}
+		return nil
+	})
+	eg.Go(func() (err error) {
+		started := time.Now()
+		defer func() {
+			clog.Infof(ctx, "load digests in %s: %v", time.Since(started), err)
+		}()
+		buf, err := loadBuf("digests")
+		if err != nil {
+			return err
+		}
+		i := 0
+		for len(buf) > 0 && i < len(entries) {
+			dstr := buf
+			e := bytes.IndexByte(dstr, 0)
+			if e < 0 {
+				break
+			}
+			if e == 0 {
+				buf = buf[1:]
+				i++
+				continue
+			}
+			hash := string(dstr[:e])
+			sizeBytes := binary.LittleEndian.Uint64(dstr[e+1:])
+			entries[i].d = digest.Digest{
+				Hash:      hash,
+				SizeBytes: int64(sizeBytes),
+			}
+			i++
+			buf = buf[e+9:]
+		}
+		return nil
+	})
+	eg.Go(func() (err error) {
+		started := time.Now()
+		defer func() {
+			clog.Infof(ctx, "load actions in %s: %v", time.Since(started), err)
+		}()
+		buf, err := loadBuf("actions")
+		if err != nil {
+			return err
+		}
+		i := 0
+		for len(buf) > 0 && i < len(entries) {
+			dstr := buf
+			e := bytes.IndexByte(dstr, 0)
+			if e < 0 {
+				break
+			}
+			if e == 0 {
+				buf = buf[1:]
+				i++
+				continue
+			}
+			hash := string(dstr[:e])
+			sizeBytes := binary.LittleEndian.Uint64(dstr[e+1:])
+			entries[i].action = digest.Digest{
+				Hash:      hash,
+				SizeBytes: int64(sizeBytes),
+			}
+			i++
+			buf = buf[e+9:]
+		}
+		return nil
+	})
+	eg.Go(func() (err error) {
+		started := time.Now()
+		defer func() {
+			clog.Infof(ctx, "load cmdhashs in %s: %v", time.Since(started), err)
+		}()
+		buf, err := loadBuf("cmdhashs")
+		if err != nil {
+			return err
+		}
+		i := 0
+		for len(buf) > 0 && i < len(entries) {
+			hstr := buf
+			e := bytes.IndexByte(hstr, 0)
+			if e >= 0 {
+				hstr = hstr[:e]
+			}
+			h, err := base64.RawStdEncoding.DecodeString(string(hstr))
+			if err != nil {
+				return err
+			}
+			entries[i].cmdHash = h
+			i++
+			buf = buf[e+1:]
+		}
+		return nil
+	})
+	eg.Go(func() (err error) {
+		started := time.Now()
+		defer func() {
+			clog.Infof(ctx, "load attrs in %s: %v", time.Since(started), err)
+		}()
+		buf, err := loadBuf("attrs")
+		if err != nil {
+			return err
+		}
+		err = proto.Unmarshal(buf, state)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+	err = eg.Wait()
+	if err != nil {
+		return nil, err
+	}
+	if n != len(state.Entries) {
+		return nil, fmt.Errorf("mismatch n=%d entries=%d", n, len(state.Entries))
+	}
+	for i, ent := range entries {
+		state.Entries[i].Name = ent.fname
+		state.Entries[i].Id = &pb.FileID{ModTime: ent.mtime}
+		if !ent.d.IsZero() {
+			state.Entries[i].Digest = &pb.Digest{Hash: ent.d.Hash, SizeBytes: ent.d.SizeBytes}
+		}
+		state.Entries[i].CmdHash = ent.cmdHash
+		if !ent.action.IsZero() {
+			state.Entries[i].Action = &pb.Digest{Hash: ent.action.Hash, SizeBytes: ent.action.SizeBytes}
+		}
+		state.Entries[i].UpdatedTime = ent.updatedTime
+	}
+	clog.Infof(ctx, "load zip %s %d in %s", fname, n, time.Since(started))
+	return state, nil
+}
+
 func loadFile(ctx context.Context, fname string) ([]byte, error) {
 	b, err := os.ReadFile(fname)
 	if err != nil {
@@ -85,6 +315,11 @@ func loadFile(ctx context.Context, fname string) ([]byte, error) {
 
 // Load loads a HashFS's state.
 func Load(ctx context.Context, fname string) (*pb.State, error) {
+	st, err := loadZip(ctx, fname)
+	if err == nil {
+		return st, nil
+	}
+	clog.Warningf(ctx, "failed to load zip %s: %v", fname, err)
 	b, err := loadFile(ctx, fname)
 	if err != nil {
 		return nil, err
@@ -372,7 +607,7 @@ func newStateEntry(ent *pb.Entry, ftime time.Time, dataSource DataSource, osfs *
 	return e, entType
 }
 
-func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
+func saveZip(ctx context.Context, fname string, state *pb.State) (retErr error) {
 	f, err := os.CreateTemp(filepath.Dir(fname), filepath.Base(fname)+".*")
 	if err != nil {
 		return err
@@ -382,17 +617,137 @@ func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
 			_ = os.Remove(f.Name())
 		}
 	}()
-	clog.Infof(ctx, "save fs_state in temp %s", f.Name())
-	w, err := gzip.NewWriterLevel(f, gzip.BestCompression)
+	clog.Infof(ctx, "save fs_state %d entries in temp %s", len(state.Entries), f.Name())
+	zw := zip.NewWriter(f)
+	zw.SetComment(zipComment)
+	fnames := make([]string, len(state.Entries))
+	type mtimeEntry struct {
+		mtime       int64
+		updatedTime int64
+	}
+	mtimes := make([]mtimeEntry, len(state.Entries))
+	digests := make([]*pb.Digest, len(state.Entries))
+	cmdhashs := make([]string, len(state.Entries))
+	actions := make([]*pb.Digest, len(state.Entries))
+
+	attrs := &pb.State{
+		Entries: make([]*pb.Entry, len(state.Entries)),
+	}
+	for i, ent := range state.Entries {
+		fnames[i] = ent.Name
+		mtimes[i].mtime = ent.Id.GetModTime()
+		mtimes[i].updatedTime = ent.UpdatedTime
+		digests[i] = ent.Digest
+		cmdhashs[i] = base64.RawStdEncoding.EncodeToString(ent.CmdHash)
+		actions[i] = ent.Action
+
+		attr := proto.Clone(ent).(*pb.Entry)
+		attr.Name = ""
+		attr.Id = nil
+		attr.Digest = nil
+		attr.CmdHash = nil
+		attr.Action = nil
+		attr.UpdatedTime = 0
+		attrs.Entries[i] = attr
+	}
+
+	createStrs := func(name string, data []string) error {
+		fw, err := zw.Create(name)
+		if err != nil {
+			f.Close()
+			return err
+		}
+		_, err = fw.Write([]byte(strings.Join(data, "\000")))
+		if err != nil {
+			f.Close()
+			return err
+		}
+		return nil
+	}
+	createDigests := func(name string, data []*pb.Digest) error {
+		fw, err := zw.Create(name)
+		if err != nil {
+			f.Close()
+			return err
+		}
+
+		for _, d := range data {
+			if d == nil {
+				_, err = fw.Write([]byte("\000"))
+				if err != nil {
+					f.Close()
+					return err
+				}
+				continue
+			}
+			_, err = fw.Write([]byte(d.Hash + "\000"))
+			if err != nil {
+				f.Close()
+				return err
+			}
+			err = binary.Write(fw, binary.LittleEndian, d.SizeBytes)
+			if err != nil {
+				f.Close()
+				return err
+			}
+		}
+		return nil
+	}
+
+	err = createStrs("fnames", fnames)
+	if err != nil {
+		return err
+	}
+
+	fw, err := zw.Create("mtimes")
 	if err != nil {
 		f.Close()
 		return err
 	}
-	if _, err := w.Write(data); err != nil {
+	for _, ent := range mtimes {
+		err = binary.Write(fw, binary.LittleEndian, ent.mtime)
+		if err != nil {
+			f.Close()
+			return err
+		}
+		err = binary.Write(fw, binary.LittleEndian, ent.updatedTime)
+		if err != nil {
+			f.Close()
+			return err
+		}
+	}
+
+	err = createDigests("digests", digests)
+	if err != nil {
+		return err
+	}
+
+	err = createStrs("cmdhashs", cmdhashs)
+	if err != nil {
+		return err
+	}
+
+	err = createDigests("actions", actions)
+	if err != nil {
+		return err
+	}
+
+	buf, err := proto.Marshal(attrs)
+	if err != nil {
 		f.Close()
 		return err
 	}
-	err = w.Close()
+	fw, err = zw.Create("attrs")
+	if err != nil {
+		f.Close()
+		return err
+	}
+	_, err = fw.Write(buf)
+	if err != nil {
+		f.Close()
+		return err
+	}
+	err = zw.Close()
 	if err != nil {
 		f.Close()
 		return err
@@ -425,7 +780,7 @@ func Save(ctx context.Context, fname string, state *pb.State) error {
 		// use glog, not cloud logging
 		// because siso terminates before cloud logging entries
 		// are uploaded.
-		log.Errorf("state: %d entries", len(state.Entries))
+		log.Errorf("panic: %v; state: %d entries", r, len(state.Entries))
 		for i, ent := range state.Entries {
 			err := func(ent *pb.Entry) (err error) {
 				defer func() {
@@ -442,11 +797,7 @@ func Save(ctx context.Context, fname string, state *pb.State) error {
 		log.Flush()
 		panic(r)
 	}()
-	b, err := proto.Marshal(state)
-	if err != nil {
-		return err
-	}
-	err = saveFile(ctx, fname, b)
+	err := saveZip(ctx, fname, state)
 	if err != nil {
 		return err
 	}
