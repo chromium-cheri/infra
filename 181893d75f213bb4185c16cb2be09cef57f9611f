@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68a0ed0_cd4ef83d",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-07-25T16:52:08Z",
+      "side": 1,
+      "message": "no, that\u0027s not my intent. golangbuild is kinda low-level and I\u0027m trying to keep it relatively simple and not hide too much of what it\u0027s doing (\"just do what I asked you to do\"). this message is for users trying to use golangbuild locally which I suspect will be rare.\n\nI am working on and plan to have a `gomote repro` command that *will* do a lot of this stuff, however. it\u0027ll create the gomote, invoke golangbuild (hiding any difference between test and coordinator builders) and it\u0027ll dump out commands to re-run failed tests.",
+      "parentUuid": "ab44b482_e84e8068",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 57
+      },
+      "revId": "181893d75f213bb4185c16cb2be09cef57f9611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a49e74cf_05f13f70",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc500eb2_3e31704b",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-07-25T16:52:08Z",
+      "side": 1,
+      "message": "Done, good catch!",
+      "parentUuid": "a49e74cf_05f13f70",
+      "range": {
+        "startLine": 211,
+        "startChar": 31,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "181893d75f213bb4185c16cb2be09cef57f9611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da11c2fa_68b021da",
@@ -95,6 +143,24 @@
       "writtenOn": "2024-07-25T15:19:20Z",
       "side": 1,
       "message": "fetchSubrepo is quite small, it\u0027s mostly calling fetchRepo but also making a directory...\n\nIt\u0027s still worth having it as a function since it needs to happen in a few places (so better not to inline it into all of them), but it seems it was more readable when it was a part of fetchSubrepoAndRunTests.\n\nConsider if it might work better to instead keep fetchSubrepoAndRunTests as it was but add a \"fetchOnly bool\" parameter to it instead, and have it return at the right place. If that\u0027s not better, this is completely fine.",
+      "revId": "181893d75f213bb4185c16cb2be09cef57f9611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef358506_7d1e9d32",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-07-25T16:52:08Z",
+      "side": 1,
+      "message": "I agree this is a weird split since fetchSubrepo doesn\u0027t do very much, but it also felt surprising to have something called fetchSubrepoAndRunTests with a flag that basically says \"don\u0027t run tests\".\n\nadding a bool might make the implementation and the callsites simpler, but I think it also makes the callsites a bit harder to interpret. maybe it\u0027s OK if I just pass through runOptions, but I still have a slight preference to the way I wrote it here.\n\nbut I don\u0027t feel too strongly about this. if you\u0027d prefer I can restore fetchSubrepoAndRunTests but maybe with passing through runOptions so that the callsites look like `fetchSubrepoAndRunTests(..., fetchOnly)`.",
+      "parentUuid": "da11c2fa_68b021da",
       "revId": "181893d75f213bb4185c16cb2be09cef57f9611f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
