@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ec8e95_bf5ad963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-25T23:05:24Z",
+      "side": 1,
+      "message": "When I measured the overhead of protobuf marshaling / unmarshaling in Siso\u0027s hashfs/state.go code, it\u0027s really small:\n\nload siso_fs_state:\nunmarshal protobuf \u003d\u003d ~260ms\n\nsave siso_fs_state:\nmarshal protobuf \u003d\u003d ~140ms\n\nOf course, it\u0027s on the critical path of each startup, so reducing it is really nice. But can we maybe find a simpler way to achieve that? My main concern is about the custom serialization / deserialization.\n\nIs there an alternative that would work? Maybe we can somehow split the Entry protobuf into two, so you can load the smaller one first that contains all the information you need for the clean check, and you can merge the remaining fields later from the other file?\n\nMaybe https://pkg.go.dev/encoding/gob if protobuf is too slow?\n\nOr if you want a data format that allows reading only a subset of fields (columns) for the clean check, maybe https://github.com/parquet-go/parquet-go would work? I\u0027ve not used it myself yet, but Parquet was recommended by the folks who work on our own column I/O database libraries.\n\nIf none of these are good options and you want to go ahead with this custom format, could you check if you can use zstd to compress the data in your generated zipfile? https://pkg.go.dev/github.com/klauspost/compress/zstd#example-ZipCompressor",
+      "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcade5ac_b0aa5bdc",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-25T23:05:24Z",
+      "side": 1,
+      "message": "Could you add a (package?) comment that explains the wire-format of this serialization, how these fields are stored?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878b9c71_392b02f0",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-25T23:05:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure how the exact serialization format is, but I\u0027m assuming that digests are separated by \\0 in the file format, because we\u0027re looking for \\0 to find where each entry ends - is that correct?\n\nWouldn\u0027t this condition then skip the last entry in the buffer (because I guess the last entry isn\u0027t followed by a \\0 separator, so IndexByte will return -1)?\n\nIn the loop where we load the \"fnames\", we have a different condition where we just check for `\u003e\u003d 0` to cut the string at the right index, and just not do that for the case of the very last one.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8667a01e_fe09502c",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-25T23:05:24Z",
+      "side": 1,
+      "message": "Could you add a comment explaining what this check is for? Why would we read a \\0 at the current position, and why is it OK to just skip it then?",
+      "range": {
+        "startLine": 184,
+        "startChar": 3,
+        "endLine": 184,
+        "endChar": 14
+      },
+      "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
