@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0479aa63_333d71e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-25T05:49:23Z",
+      "side": 1,
+      "message": "This is great!",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "bcd7173c3348f755705e46358cd42a83b3e7d88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409f7f73_16fc6341",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-25T05:49:23Z",
+      "side": 1,
+      "message": "Does this need to be a file? My understanding is that the only uri would be useful here.",
+      "range": {
+        "startLine": 737,
+        "startChar": 31,
+        "endLine": 737,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e747cbbd_68aff35e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 737,
+                "startChar": 0,
+                "endLine": 738,
+                "endChar": 0
+              },
+              "replacement": "\t\terr :\u003d b.resultstoreUploader.SetFile(ctx, \"build.ninja.dir\", \"gs://\"+d)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bcd7173c3348f755705e46358cd42a83b3e7d88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
