@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759f3205_49ea49df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T00:19:46Z",
+      "side": 1,
+      "message": "No. `golangci-lint` has many false positives right now, I\u0027m not sure of the exact region. My plan for now is to produce changes that are `gofmt`-clean-but-not-necessarily-`golangci-lint`-clean for the time being and then fix up all the `golangci-lint` issues later.",
+      "parentUuid": "d6695b01_fcc6a69a",
+      "revId": "05f56a0ae5e8a92313f5c40034be921174476b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f57ce2d_f9143ab3",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/docker` to fix this.\n\nPlease fix.",
       "parentUuid": "dca73cdb_93dabf24",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "05f56a0ae5e8a92313f5c40034be921174476b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74233d60_197fb400",
+        "filename": "go/src/infra/cros/recovery/docker/docker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T00:19:46Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "1f57ce2d_f9143ab3",
       "range": {
         "startLine": 7,
         "startChar": 0,
