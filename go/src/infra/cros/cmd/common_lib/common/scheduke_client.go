@@ -12,7 +12,6 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/url"
-	"os/exec"
 	"strconv"
 	"strings"
 	"time"
@@ -52,6 +51,37 @@ type SchedukeClient struct {
 	gerritClient, schedukeHTTPClient *http.Client
 	ctx                              context.Context
 	local                            bool
+	token                            string
+}
+
+// generateAuthedLocalClient creates an authenticated http client and access
+// token fro, the machine cached luci auth.
+func generateAuthedLocalClient(ctx context.Context) (string, *http.Client, error) {
+	// Generate an authenticator which fetches the machine cached luci auth.
+	luciAuthenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
+		UseIDTokens: true,
+		Audience:    fmt.Sprintf("https://%s", schedukeDevURL),
+	}))
+
+	// Generate an authenticated client for http traffic use.
+	client, err := luciAuthenticator.Client()
+	if err != nil {
+		return "", nil, err
+	}
+
+	// Pull out the token from the authenticator service for use in the bearer
+	// header.
+	ts, err := luciAuthenticator.TokenSource()
+	if err != nil {
+		return "", nil, err
+	}
+
+	token, err := ts.Token()
+	if err != nil {
+		return "", nil, err
+	}
+
+	return token.AccessToken, client, nil
 }
 
 // NewSchedukeClientForCLI returns a Scheduke client that can be called from a
@@ -76,17 +106,17 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: getting user email").Err()
 	}
 	local := strings.HasSuffix(userEmail, "@google.com")
+	fmt.Println(userEmail)
 
 	// Set up Scheduke client.
 	var sc *http.Client
+	var accessToken string
 	if local {
-		if err := confirmGcloudLogin(); err != nil {
-			return nil, errors.Annotate(err, "NewSchedukeClientForCLI: confirming gcloud login").Err()
+		accessToken, sc, err = generateAuthedLocalClient(ctx)
+		if err != nil {
+			return nil, err
 		}
-		// Scheduke doesn't require an authenticated HTTP transport if the CLI is
-		// being used by a human, since we add the user's gcloud token as a header
-		// on each request.
-		sc = &http.Client{}
+
 	} else {
 		sc, err = SilentLoginHTTPClientForAudience(ctx, baseURL)
 		if err != nil {
@@ -100,6 +130,7 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
+		token:              accessToken,
 	}
 
 	// Ping Scheduke base URL to confirm IAM works; don't use exponential backoff
@@ -172,39 +203,6 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
 	}, nil
-}
-
-// token generates the user's Gcloud auth token.
-// TODO: Use Google auth libs to generate this.
-func token() (string, error) {
-	args := []string{"auth", "print-identity-token"}
-	out, err := exec.Command("gcloud", args...).Output()
-	if err != nil {
-		return "", errors.Annotate(err, "error generating user token via gcloud auth").Err()
-	}
-	o := string(out)
-	fmted := strings.ReplaceAll(o, "\n", "")
-
-	return fmted, nil
-}
-
-// confirmGcloudLogin confirms the user is logged into gcloud.
-// TODO: Use Google auth libs to confirm this.
-func confirmGcloudLogin() error {
-	args := []string{"auth", "list", "--filter", "status:Active", "--format", "value(account)"}
-	cmd := exec.Command("gcloud", args...)
-	var out bytes.Buffer
-	var stderr bytes.Buffer
-	cmd.Stdout = &out
-	cmd.Stderr = &stderr
-	err := cmd.Run()
-	if err != nil {
-		return errors.Annotate(err, "error confirming user is logged in to gcloud: %s", stderr.String()).Err()
-	}
-	if out.String() == "" {
-		return fmt.Errorf("no gcloud credentials detected; please run `gcloud auth login`")
-	}
-	return nil
 }
 
 func (s *SchedukeClient) parseSchedukeRequestResponse(response *http.Response) (*schedukeapi.CreateTaskStatesResponse, error) {
@@ -282,11 +280,7 @@ func (s *SchedukeClient) makeRequest(method string, url string, body io.Reader, 
 	}
 
 	if s.local {
-		t, err := token()
-		if err != nil {
-			return nil, err
-		}
-		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", t))
+		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", s.token))
 	}
 
 	if method == http.MethodPost {
