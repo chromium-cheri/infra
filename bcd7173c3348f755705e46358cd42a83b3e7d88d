@@ -63,6 +63,30 @@
       ],
       "revId": "bcd7173c3348f755705e46358cd42a83b3e7d88d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7798584e_4e92cf11",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-25T05:52:51Z",
+      "side": 1,
+      "message": "Can this be a `Property`? e.g. `build_dir_digest\u003dbytestream://remotebuildexecution.googleapis.com:443/projects/goma-foundry-experiments/instances/default_instance/blobs/803ada5cd6ba322e9a56890d7f41ce9f64b7fb6e2d501f3e36fa76833f546d37/666`",
+      "parentUuid": "409f7f73_16fc6341",
+      "range": {
+        "startLine": 737,
+        "startChar": 31,
+        "endLine": 737,
+        "endChar": 38
+      },
+      "revId": "bcd7173c3348f755705e46358cd42a83b3e7d88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
