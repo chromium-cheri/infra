@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3faad688_2b40b413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-25T15:22:22Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "8ff0d0e8bf76ec0690e1113ca6faff519c1912c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80becc0c_0be5fbe3",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-07-25T15:22:22Z",
+      "side": 1,
+      "message": "Hmm, is this safe from collisions with existing dirs in PWD?\nLike x/tools colliding with the tools_cache directory or so.",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "revId": "8ff0d0e8bf76ec0690e1113ca6faff519c1912c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
