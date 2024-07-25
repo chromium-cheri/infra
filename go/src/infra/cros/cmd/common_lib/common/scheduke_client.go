@@ -12,7 +12,6 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/url"
-	"os/exec"
 	"strconv"
 	"strings"
 	"time"
@@ -54,6 +53,24 @@ type SchedukeClient struct {
 	local                            bool
 }
 
+// generateAuthedLocalClient creates an authenticated http client from the
+// machine cached luci auth.
+func generateAuthedLocalClient(ctx context.Context) (*http.Client, error) {
+	// Generate an authenticator which fetches the machine cached luci auth.
+	luciAuthenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.SetDefaultAuthOptions(auth.Options{
+		UseIDTokens: true,
+		Audience:    fmt.Sprintf("https://%s", schedukeDevURL),
+	}))
+
+	// Generate an authenticated client for http traffic use.
+	client, err := luciAuthenticator.Client()
+	if err != nil {
+		return nil, err
+	}
+
+	return client, nil
+}
+
 // NewSchedukeClientForCLI returns a Scheduke client that can be called from a
 // CLI that talks to the given Scheduke environment (dev/prod), and uses the
 // given auth info to determine whether the CLI is being used by a human or not.
@@ -80,13 +97,11 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 	// Set up Scheduke client.
 	var sc *http.Client
 	if local {
-		if err := confirmGcloudLogin(); err != nil {
-			return nil, errors.Annotate(err, "NewSchedukeClientForCLI: confirming gcloud login").Err()
+		sc, err = generateAuthedLocalClient(ctx)
+		if err != nil {
+			return nil, err
 		}
-		// Scheduke doesn't require an authenticated HTTP transport if the CLI is
-		// being used by a human, since we add the user's gcloud token as a header
-		// on each request.
-		sc = &http.Client{}
+
 	} else {
 		sc, err = SilentLoginHTTPClientForAudience(ctx, baseURL)
 		if err != nil {
@@ -174,39 +189,6 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	}, nil
 }
 
-// token generates the user's Gcloud auth token.
-// TODO: Use Google auth libs to generate this.
-func token() (string, error) {
-	args := []string{"auth", "print-identity-token"}
-	out, err := exec.Command("gcloud", args...).Output()
-	if err != nil {
-		return "", errors.Annotate(err, "error generating user token via gcloud auth").Err()
-	}
-	o := string(out)
-	fmted := strings.ReplaceAll(o, "\n", "")
-
-	return fmted, nil
-}
-
-// confirmGcloudLogin confirms the user is logged into gcloud.
-// TODO: Use Google auth libs to confirm this.
-func confirmGcloudLogin() error {
-	args := []string{"auth", "list", "--filter", "status:Active", "--format", "value(account)"}
-	cmd := exec.Command("gcloud", args...)
-	var out bytes.Buffer
-	var stderr bytes.Buffer
-	cmd.Stdout = &out
-	cmd.Stderr = &stderr
-	err := cmd.Run()
-	if err != nil {
-		return errors.Annotate(err, "error confirming user is logged in to gcloud: %s", stderr.String()).Err()
-	}
-	if out.String() == "" {
-		return fmt.Errorf("no gcloud credentials detected; please run `gcloud auth login`")
-	}
-	return nil
-}
-
 func (s *SchedukeClient) parseSchedukeRequestResponse(response *http.Response) (*schedukeapi.CreateTaskStatesResponse, error) {
 	body, err := ioutil.ReadAll(response.Body)
 	if err != nil {
@@ -279,14 +261,6 @@ func (s *SchedukeClient) makeRequest(method string, url string, body io.Reader, 
 	req, err := http.NewRequest(method, url, body)
 	if err != nil {
 		return nil, errors.Annotate(err, "creating new HTTP request").Err()
-	}
-
-	if s.local {
-		t, err := token()
-		if err != nil {
-			return nil, err
-		}
-		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", t))
 	}
 
 	if method == http.MethodPost {
