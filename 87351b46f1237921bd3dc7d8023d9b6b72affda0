@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d608c918_1bc95de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-07-25T23:24:57Z",
+      "side": 1,
+      "message": "I will add that to a new CL. I\u0027m going to change all the `last_updated_time` calls to be `NOW()` instead.",
+      "parentUuid": "e051f8df_26279e35",
+      "revId": "87351b46f1237921bd3dc7d8023d9b6b72affda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59de1894_48598f74",
         "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
         "patchSetId": 1
