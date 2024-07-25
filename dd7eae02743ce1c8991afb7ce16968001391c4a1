@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe5360f_c8776a9d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-25T22:16:40Z",
+      "side": 1,
+      "message": "this token can be very short lived (minutes)\n\nIt is better to store oauth2.TokenSource instead and generate tokens dynamically when making the call.\n\nActually you don\u0027t need this at all. `client` (which is eventually used as s.schedukeHTTPClient) already injects tokens into requests. Just remove \u0027s.local\u0027 code path in makeRequest.",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "dd7eae02743ce1c8991afb7ce16968001391c4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
