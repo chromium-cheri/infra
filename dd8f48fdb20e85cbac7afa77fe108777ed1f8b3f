@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fbfdbf_51750627",
+        "filename": "go/src/infra/third_party/material_web_components/embed.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-25T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87524bbc_eed7ab9a",
+      "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "730eaa13_4c8096f2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5d847f_37f41295",
+        "filename": "go/src/infra/third_party/material_web_components/reproduce.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-25T05:53:04Z",
+      "side": 1,
+      "message": "Then also send https://chromium-review.googlesource.com/c/chromium/src/+/5739942 ?",
+      "parentUuid": "730eaa13_4c8096f2",
+      "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9761b81a_6f1bbf4a",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-07-25T05:40:50Z",
       "side": 1,
       "message": "unnecessary space at the end?",
+      "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc4d271_d88494b6",
+        "filename": "go/src/infra/third_party/material_web_components/resolve_imports.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-25T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9761b81a_6f1bbf4a",
       "revId": "dd8f48fdb20e85cbac7afa77fe108777ed1f8b3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
