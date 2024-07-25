@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e79e2f6_773a1b5a",
+        "filename": "go/src/infra/build/siso/webui/_aggregates.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-25T06:22:04Z",
+      "side": 1,
+      "message": "Yeah, would prefer to complete the UI fully in a separate CL\n\nAgreed table is better, changed to table in this CL",
+      "parentUuid": "fa816367_22536f6b",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "0d54a21b441a3d02cb4448556871fadc3f3d6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2c81eb8_42566da0",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55990563_82646a9e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-25T06:22:04Z",
+      "side": 1,
+      "message": "Done (maybe can add more in separate CLs?)",
+      "parentUuid": "d2c81eb8_42566da0",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "0d54a21b441a3d02cb4448556871fadc3f3d6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be2febae_2d973813",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-07-23T04:17:30Z",
       "side": 1,
       "message": "Btw, is this something that UI can do without the server side\u0027s help?",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 4
+      },
+      "revId": "0d54a21b441a3d02cb4448556871fadc3f3d6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da8a4d6_9c4e4e29",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-07-25T06:22:04Z",
+      "side": 1,
+      "message": "Discussed offline regarding balance of client/server side split",
+      "parentUuid": "be2febae_2d973813",
       "range": {
         "startLine": 475,
         "startChar": 0,
