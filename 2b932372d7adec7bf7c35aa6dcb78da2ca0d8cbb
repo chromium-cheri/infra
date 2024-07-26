@@ -16,6 +16,24 @@
       "message": "need this for zstd case too?",
       "revId": "2b932372d7adec7bf7c35aa6dcb78da2ca0d8cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab15e0f_0671a724",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-26T10:23:02Z",
+      "side": 1,
+      "message": "Thank you! I fixed it. While I was doing that, I realized that io.ReadAll starts with a very small 512 byte destination buffer and probably causes a lot of reallocations.\n\nIn the new patch set, I preallocate the destination buffer to the size of the compressed data (unfortunately we can\u0027t easily get the size of the uncompressed data, because zstd and gzip don\u0027t store it), and use io.Copy instead of io.ReadAll.\n\nThis reliably saves another ~50ms on both Linux and macOS for uncompression!\n\nmacOS (M1):\nOld: Time (mean ± σ):  1.236 s ±  0.171 s  [User: 3.656 s, System: 1.572 s]\nNew: Time (mean ± σ):  1.169 s ±  0.040 s  [User: 3.708 s, System: 1.507 s]\n\nLinux (x86_64):\nOld: Time (mean ± σ):  1.741 s ±  0.117 s  [User: 10.498 s, System: 4.981 s]\nNew: Time (mean ± σ):  1.716 s ±  0.114 s  [User: 9.873 s, System: 4.815 s]",
+      "parentUuid": "f228e93f_8299f97e",
+      "revId": "2b932372d7adec7bf7c35aa6dcb78da2ca0d8cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
