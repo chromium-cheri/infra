@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d1e343_fa396acc",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-26T20:30:04Z",
+      "side": 1,
+      "message": "Not planned for this part of the migration. We\u0027re dropping the dependency first and then removing the calls to `should.Resemble`.",
+      "parentUuid": "fed83cbf_acd25244",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "1d4cf761f0b5245737c35d1f9038d9faf94f8902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "797010c9_1fc8d421",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "185384ad_48270169",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-26T20:30:04Z",
+      "side": 1,
+      "message": "dedupe.",
+      "parentUuid": "797010c9_1fc8d421",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "1d4cf761f0b5245737c35d1f9038d9faf94f8902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0e4421c_677c0f52",
@@ -63,6 +111,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
       "parentUuid": "cb888b27_e8488972",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "1d4cf761f0b5245737c35d1f9038d9faf94f8902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34919245_0e8efe05",
+        "filename": "go/src/infra/libs/vmlab/internal/instance/vm_leaser/vm_leaser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-26T20:30:04Z",
+      "side": 1,
+      "message": "dedupe.",
+      "parentUuid": "d0e4421c_677c0f52",
       "range": {
         "startLine": 348,
         "startChar": 0,
