@@ -56,6 +56,24 @@
       "message": "Optionally:\n\n```suggestion\n// build, then invokes the command in args, if any. This path must closely, if not\n```",
       "revId": "b80430b480976978da1a08a855a35b71c24132a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0471ad_1fa30034",
+        "filename": "go/src/infra/experimental/golangbuild/gomote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-07-26T17:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec3685c9_32b10897",
+      "revId": "b80430b480976978da1a08a855a35b71c24132a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
