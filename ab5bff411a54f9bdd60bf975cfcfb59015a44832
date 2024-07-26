@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d561f31_0a0499ce",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-07-26T23:26:05Z",
+      "side": 1,
+      "message": "These are hard-coded. Let me know if there\u0027s a better place for them (config file?).",
+      "range": {
+        "startLine": 186,
+        "startChar": 26,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "587221be_57bc755a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\tsentryUsername \u003d \"admin\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d setSentryRPMAuthHeader(ctx, req); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "func setSentryRPMAuthHeader(ctx context.Context, req *http.Request) error {\n\tpassword, err :\u003d env.GetRPMPassword(ctx)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"Could not get Sentry CDU password\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "\tauth :\u003d sentryUsername + \":\" + string(password)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab5bff411a54f9bdd60bf975cfcfb59015a44832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
