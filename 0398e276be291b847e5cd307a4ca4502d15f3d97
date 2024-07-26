@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d46f70_d567d64b",
+        "filename": "go/src/infra/experimental/buildwheel/build_wheels_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-26T22:44:28Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.\n\nhttps://pkg.go.dev/go.chromium.org/luci/common/testing/truth/should#Resemble",
+      "parentUuid": "7f77d50f_84c4e1a9",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "0398e276be291b847e5cd307a4ca4502d15f3d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
