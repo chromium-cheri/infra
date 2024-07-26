@@ -102,12 +102,12 @@ func DutModelFromDut(dut *labapi.Dut) *labapi.DutModel {
 
 func ConstructKey(board string, model string, variant string) string {
 	key := board
-	if model != "" {
-		key = fmt.Sprintf("%s-%s", key, model)
-	}
-	if variant != "" {
-		key = fmt.Sprintf("%s-%s", key, variant)
-	}
+	// if model != "" {
+	// 	key = fmt.Sprintf("%s-%s", key, model)
+	// }
+	// if variant != "" {
+	// 	key = fmt.Sprintf("%s-%s", key, variant)
+	// }
 
 	return fmt.Sprintf("[%s]", key)
 }

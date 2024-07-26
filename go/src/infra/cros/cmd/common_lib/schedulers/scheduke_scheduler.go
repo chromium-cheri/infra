@@ -69,6 +69,8 @@ func (s *SchedukeScheduler) ScheduleRequest(ctx context.Context, req *buildbucke
 	step.SetSummaryMarkdown(fmt.Sprintf("task %d scheduled in Scheduke (no BB link yet)", taskID))
 	taskIDsList := []int64{taskID}
 	for {
+		// TODO: maybe cancel here if we receive a signal from the other tasks
+		// in the request.
 		if ctx.Err() != nil {
 			return nil, "", nil
 		}
@@ -82,6 +84,7 @@ func (s *SchedukeScheduler) ScheduleRequest(ctx context.Context, req *buildbucke
 			return nil, "", fmt.Errorf("polling Scheduke for state of task %d returned the wrong information: %v", taskID, taskStateResponse)
 		}
 		taskWithState := states[0]
+		// TODO: Check for an externally canceled state
 		switch s := taskWithState.GetState(); s {
 		case schedukepb.TaskState_LAUNCHED:
 			// Step status will be updated by the caller (CTPv2).

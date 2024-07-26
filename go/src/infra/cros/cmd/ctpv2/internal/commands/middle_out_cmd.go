@@ -142,7 +142,9 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 	if pool == "" {
 		pool = "DUT_POOL_QUOTA"
 	}
-	cfg := distroCfg{maxInShard: 150, pool: pool}
+
+	// DNS: TESTING CODE
+	cfg := distroCfg{maxInShard: 1, pool: pool}
 
 	trReqs, err := middleOut(ctx, cmd.InternalTestPlan, cfg)
 	if err != nil {
