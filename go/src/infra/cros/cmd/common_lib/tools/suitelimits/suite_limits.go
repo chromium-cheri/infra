@@ -25,6 +25,8 @@ const (
 )
 
 type suiteLimitEntry struct {
+	suiteName        string
+	pool             string
 	exemptionGranted bool
 	totalDUTHours    time.Duration
 	perTaskLastSeen  map[int64]time.Time
@@ -35,23 +37,47 @@ type suiteLimitCache struct {
 	access sync.Mutex
 }
 
-// suiteLimitsTracker is the cache that we will continually update to track each
-// request's total DUT hour usage. It's string key will be determined by the
-// caller but must represent a unique request.
-var suiteLimitsTracker = suiteLimitCache{}
+var (
+	// suiteLimitsTracker is the cache that we will continually update to track each
+	// request's total DUT hour usage. It's string key will be determined by the
+	// caller but must represent a unique request.
+	suiteLimitsTracker = suiteLimitCache{
+		cache:  map[string]*suiteLimitEntry{},
+		access: sync.Mutex{},
+	}
+)
 
 // AddRequestTask adds a new tracking bbid for the request set with the start
 // time set to the current time.time value when the addition is made.
-func AddRequestTask(requestName string, taskBBID int64) error {
-	suiteLimitsTracker.access.Unlock()
-	defer suiteLimitsTracker.access.Lock()
+func AddRequestTask(requestName, suiteName, taskName, pool string, taskBBID int64) error {
+	suiteLimitsTracker.access.Lock()
+	defer suiteLimitsTracker.access.Unlock()
 
-	requestEntry, ok := suiteLimitsTracker.cache[requestName]
-	if !ok {
-		return fmt.Errorf("requestName %s was not seen in the tracking cache", requestName)
+	if _, ok := suiteLimitsTracker.cache[requestName]; !ok {
+		newEntry := &suiteLimitEntry{
+			suiteName:       suiteName,
+			totalDUTHours:   hour,
+			perTaskLastSeen: map[int64]time.Time{},
+		}
+
+		newEntry.exemptionGranted = IsExempt(newEntry)
+		suiteLimitsTracker.cache[requestName] = newEntry
 	}
 
-	requestEntry.perTaskLastSeen[taskBBID] = time.Now()
+	requestEntry := suiteLimitsTracker.cache[requestName]
+	// Set the startTime for the task request to the current time.
+	startTime := time.Now()
+	requestEntry.perTaskLastSeen[taskBBID] = startTime
+
+	// Send an initial entry to the metrics log.
+	metricsChan <- trackingMetric{
+		suiteName:       requestName,
+		taskName:        taskName,
+		taskBBID:        taskBBID,
+		lastSeen:        startTime,
+		currentlySeenAt: startTime,
+		delta:           0,
+	}
 
 	return nil
 
@@ -60,9 +86,9 @@ func AddRequestTask(requestName string, taskBBID int64) error {
 // UpdateTotalTime updates the total request time of the passed in unique
 // request set by the amount of time it's been since the passed in BBID has been
 // seen.
-func UpdateTotalTime(requestName string, taskBBID int64) (bool, error) {
-	suiteLimitsTracker.access.Unlock()
-	defer suiteLimitsTracker.access.Lock()
+func UpdateTotalTime(requestName, taskName string, taskBBID int64) (bool, error) {
+	suiteLimitsTracker.access.Lock()
+	defer suiteLimitsTracker.access.Unlock()
 
 	requestEntry, ok := suiteLimitsTracker.cache[requestName]
 	if !ok {
@@ -76,12 +102,26 @@ func UpdateTotalTime(requestName string, taskBBID int64) (bool, error) {
 	// Add the difference in time since the last tick to the total DUT hour time
 	// for the request.
 	lastSeen := requestEntry.perTaskLastSeen[taskBBID]
-	requestEntry.totalDUTHours += time.Since(lastSeen)
+	timeDelta := time.Since(lastSeen)
+	requestEntry.totalDUTHours += timeDelta
 
 	// Update the last seen time to the current time.
-	requestEntry.perTaskLastSeen[taskBBID] = time.Now()
+	updateTime := time.Now()
+	requestEntry.perTaskLastSeen[taskBBID] = updateTime
 
-	if requestEntry.totalDUTHours >= dutHourMaximumSeconds {
+	// Send a metric log of the update task.
+	metricsChan <- trackingMetric{
+		suiteName:       requestName,
+		taskName:        taskName,
+		taskBBID:        taskBBID,
+		lastSeen:        lastSeen,
+		currentlySeenAt: updateTime,
+		delta:           timeDelta,
+	}
+
+	// If the suite has exceeded the limit and is non-exempt return true to
+	// signal the cancel tasks start.
+	if !requestEntry.exemptionGranted && requestEntry.totalDUTHours >= dutHourMaximumSeconds {
 		return true, nil
 	}
 
@@ -92,7 +132,9 @@ func UpdateTotalTime(requestName string, taskBBID int64) (bool, error) {
 // Eligible exemptions are:
 //  1. Request is running in a private pool
 //  2. Explicit exemption granted in the config file
-func IsExempt(pool, suiteName string, entry *suiteLimitEntry) bool {
+//
+// NOTE: must only be called within a mutex locked outer function.
+func IsExempt(entry *suiteLimitEntry) bool {
 	// If exemption is already granted then skip checking eligibility again.
 	if entry.exemptionGranted {
 		return true
@@ -100,7 +142,7 @@ func IsExempt(pool, suiteName string, entry *suiteLimitEntry) bool {
 
 	// If the pool is running in a private pool then we will not enact
 	// SuiteLimit's rules on it.
-	if pool != dutPoolQuota && pool != managedPoolQuota && pool != quota {
+	if entry.pool != dutPoolQuota && entry.pool != managedPoolQuota && entry.pool != quota {
 		entry.exemptionGranted = true
 		return true
 	}
@@ -108,7 +150,7 @@ func IsExempt(pool, suiteName string, entry *suiteLimitEntry) bool {
 	// If the request's suite has been granted an explicit exemption then do not
 	// enact SuiteLimit's rules on it.
 	for _, exemption := range exemptions {
-		if suiteName == exemption.suiteName {
+		if entry.suiteName == exemption.suiteName {
 			entry.exemptionGranted = true
 			return true
 		}
@@ -122,8 +164,15 @@ func IsExempt(pool, suiteName string, entry *suiteLimitEntry) bool {
 // CancelTasks sends a BuildBucket Cancel request for each bbid being tracked in
 // the entry. This should only be called when the request has gone past the
 // maximum allowed DUT hour time and it does not have an active exemption.
-func CancelTasks(entry *suiteLimitEntry, bbClient buildbucket.BuildsClient) error {
+func CancelTasks(requestName string, bbClient buildbucket.BuildsClient) error {
+	suiteLimitsTracker.access.Lock()
+	defer suiteLimitsTracker.access.Unlock()
+
 	ctx := context.Background()
+	entry, ok := suiteLimitsTracker.cache[requestName]
+	if !ok {
+		return fmt.Errorf("cancelTasks() failed: requestName %s was not seen in the tracking cache", requestName)
+	}
 
 	for bbid := range entry.perTaskLastSeen {
 		request := &buildbucket.CancelBuildRequest{

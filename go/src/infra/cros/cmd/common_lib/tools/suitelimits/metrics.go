@@ -6,10 +6,6 @@ package suitelimits
 
 import (
 	"context"
-	"encoding/csv"
-	"fmt"
-	"os"
-	"path/filepath"
 	"strconv"
 	"time"
 
@@ -22,102 +18,27 @@ import (
 type trackingMetric struct {
 	suiteName       string
 	taskName        string
+	taskBBID        int64
 	lastSeen        time.Time
 	currentlySeenAt time.Time
 	delta           time.Duration
-	completed       bool
 }
 
-const (
-	// Directory structure for the metrics.
-	logDirectory         = "metric_logs/"
-	perSuiteLogDirectory = logDirectory + "per_suites"
-	totalsLogDirectory   = logDirectory + "totals"
+var (
+	metricsChan     = make(chan trackingMetric)
+	incrementalLogs = map[string][][]string{}
+	finalTotalLogs  = [][]string{}
 )
 
-// createDirectoryStructure makes all the directories to be used in the metrics logging.
-func createDirectoryStructure(workingDir string) error {
-	// Make parent and per suites dir.
-	path := filepath.Join(workingDir, perSuiteLogDirectory)
-	err := os.MkdirAll(path, 0700)
-	if err != nil && !os.IsExist(err) {
-		return err
-	}
-
-	// Make the totals directory.
-	path = filepath.Join(workingDir, totalsLogDirectory)
-	err = os.MkdirAll(path, 0700)
-	if err != nil && !os.IsExist(err) {
-		return err
-	}
-	return nil
-}
-
-// writeToCSV wrap all the logic needed to write the data to a csv.
-func writeToCSV(data [][]string, fileLocation string) error {
-	// Check the if the file has been made before. Make it if not.
-	file, err := os.Create(fileLocation)
-	if err != nil && !os.IsExist(err) {
-		return err
-	}
-
-	// Creates the interface which write to the file we just created.
-	writer := csv.NewWriter(file)
-
-	// Write data to file.
-	err = writer.WriteAll(data)
-	if err != nil {
-		return err
-	}
-
-	return nil
-}
-
-// flushMetrics writes the given logs to the given CSV.
-func flushMetrics(ctx context.Context, destPath string, suiteLogs []trackingMetric) error {
-	// This 2D array is what the CSV needs to write to a file. The first row is
-	// the headers that we are building from the struct type trackingMetric.
-	data := [][]string{
-		{"suiteName", "taskName", "lastSeen", "currentlySeenAt", "delta", "completed"},
-	}
-
-	// Create the data array for the CSV writer.
-	logging.Infof(ctx, "Suite Metrics: FLUSHING %d logs @ %s\n", len(suiteLogs), destPath)
-	for _, log := range suiteLogs {
-		data = append(data, []string{
-			log.suiteName,
-			log.taskName,
-			log.lastSeen.UTC().String(),
-			log.currentlySeenAt.UTC().String(),
-			strconv.FormatFloat(log.delta.Seconds(), 'f', 2, 64),
-			strconv.FormatBool(log.completed),
-		})
-	}
-
-	err := writeToCSV(data, destPath)
-	return err
-}
-
-// logMetrics captures and filters the logs passed in through the logChannel.
+// LogMetrics captures and filters the logs passed in through the logChannel.
 // Once the channel is closed it writes all the data to individual CSVs per suite.
-func logMetrics(ctx context.Context, logChan chan trackingMetric) error {
-	exePath, err := os.Executable()
-	if err != nil {
-		return err
-	}
-	workingDir := filepath.Dir(exePath)
-
-	err = createDirectoryStructure(workingDir)
-	if err != nil {
-		return fmt.Errorf("error making directory structure for metrics logging: %s", err.Error())
-	}
-
+func LogMetrics(ctx context.Context) {
 	// Filtered suite logs.
 	suiteLogs := make(map[string][]trackingMetric)
 
 	// Filter all the logs. Range breaks once we close the channel at the end of
 	// the CTP run.
-	for metric := range logChan {
+	for metric := range metricsChan {
 		if list, ok := suiteLogs[metric.suiteName]; ok {
 			suiteLogs[metric.suiteName] = append(list, metric)
 		} else {
@@ -126,24 +47,53 @@ func logMetrics(ctx context.Context, logChan chan trackingMetric) error {
 		}
 	}
 
-	// Launch all CSV writes in parallel.
-	for suite, logs := range suiteLogs {
-		logging.Infof(ctx, "Flushing metrics for suite: %s\n", suite)
-		err := flushMetrics(ctx, filepath.Join(workingDir, perSuiteLogDirectory, suite+".csv"), logs)
-		if err != nil {
-			return err
-		}
-
-	}
-
-	return nil
+	flushMetrics(ctx, suiteLogs)
 }
 
-// logTotals writes the final per suite execution totals to a CSV.
-func logTotals(ctx context.Context, workingDirectory string, taskSets map[string]*suiteLimitEntry) error {
-	destPath := filepath.Join(workingDirectory, totalsLogDirectory, "final.csv")
-	// This 2D array is what the CSV needs to write to a file. The first row is
-	// the headers that will make up the columns of the CSV:
+// flushMetrics writes all logs to local csv files.
+func flushMetrics(ctx context.Context, suiteLogs map[string][]trackingMetric) {
+	incrementalLogs = flushIncrementalUpdates(ctx, suiteLogs)
+
+	finalTotalLogs = flushTotals()
+}
+
+// flushIncrementalUpdates converts the received metric updates to csv form and
+// writes to local storage.
+func flushIncrementalUpdates(ctx context.Context, suiteLogs map[string][]trackingMetric) map[string][][]string {
+	incrementalMap := map[string][][]string{}
+
+	// Flush the incremental updates
+	for suite, logs := range suiteLogs {
+		// This 2D array is what the CSV needs to write to a file. The first row is
+		// the headers that we are building from the struct type trackingMetric.
+		data := [][]string{
+			{"suiteName", "taskName", "lastSeen", "currentlySeenAt", "delta"},
+		}
+
+		// Create the data array for the CSV writer.
+		logging.Infof(ctx, "Suite Metrics: FLUSHING %d logs\n", len(suiteLogs))
+		for _, log := range logs {
+			data = append(data, []string{
+				log.suiteName,
+				log.taskName,
+				log.lastSeen.UTC().String(),
+				log.currentlySeenAt.UTC().String(),
+				strconv.FormatFloat(log.delta.Seconds(), 'f', 2, 64),
+			})
+		}
+		incrementalMap[suite] = data
+	}
+
+	return incrementalMap
+}
+
+// flushTotals writes the final per suite execution totals to a CSV.
+func flushTotals() [][]string {
+	suiteLimitsTracker.access.Lock()
+	defer suiteLimitsTracker.access.Unlock()
+
+	// This is stored in CSV format, the following are the headers and their
+	// respective types before casting to string.
 	//
 	// 	requestName                 string
 	// 	totalTestExecutionSeconds   float64
@@ -156,7 +106,7 @@ func logTotals(ctx context.Context, workingDirectory string, taskSets map[string
 	// Create the data array for the CSV writer.
 	for requestName, entry := range suiteLimitsTracker.cache {
 		// This line was added because some testing doesn't properly fill in the taskset map.
-		exceptionGranted := taskSets[requestName].exemptionGranted
+		exceptionGranted := entry.exemptionGranted
 		data = append(data, []string{
 			// Field: suiteName
 			requestName,
@@ -172,6 +122,13 @@ func logTotals(ctx context.Context, workingDirectory string, taskSets map[string
 		})
 	}
 
-	logging.Infof(ctx, "Writing totals to %s", destPath)
-	return writeToCSV(data, destPath)
+	return data
+}
+
+func GetIncrementalLogs() map[string][][]string {
+	return incrementalLogs
+}
+
+func GetTotalsLogs() [][]string {
+	return finalTotalLogs
 }
