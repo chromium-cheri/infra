@@ -22,6 +22,30 @@
       },
       "revId": "b4cbc2086f33332b9d304a8ec5c3d746e8a10c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c315cb_46cff1d3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2024-07-26T20:19:33Z",
+      "side": 1,
+      "message": "It could, but the config is based on the circuit configuration inside the dut, not something different about the servo, so I thought it better fits with the dut, wdyt?",
+      "parentUuid": "5157567e_c39d1d0b",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "b4cbc2086f33332b9d304a8ec5c3d746e8a10c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
