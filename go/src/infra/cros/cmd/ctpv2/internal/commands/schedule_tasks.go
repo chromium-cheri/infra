@@ -28,6 +28,7 @@ import (
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/schedulers"
+	"infra/cros/cmd/common_lib/tools/suitelimits"
 	"infra/cros/cmd/ctpv2/data"
 	dm "infra/device_manager/client"
 )
@@ -181,7 +182,7 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	cmd.TestResults = map[string]*data.TestResults{}
 
 	scheduler := cmd.Scheduler
-	pool := pool(cmd.InternalTestPlan.SuiteInfo)
+	pool := getPool(cmd.InternalTestPlan.SuiteInfo)
 	err = scheduler.Setup(pool)
 	if err != nil {
 		errmsg := "error while setting up scheduler"
@@ -300,6 +301,24 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	// Re-init the data for the run build step. Keep the previously populated data.
 	cmd.ObserveTrBuildStart(ctx, buildReq)
 
+	// Since the requests are combined in CTPv2 and untangled later we need to
+	// fetch the real request key name so that we can separate the merged
+	// requests.
+	target, err := suitelimits.ExtractTarget(result.Key)
+	if err != nil {
+		return err
+	}
+	originalRequestKey, err := suitelimits.FetchActualRequestKey(cmd.RequestKey, target)
+	if err != nil {
+		return err
+	}
+
+	// Add the request to the SuiteLimits cache to begin being tracked.
+	err = suitelimits.AddRequestTask(originalRequestKey, suiteName, result.Key, getPool(cmd.InternalTestPlan.SuiteInfo), scheduledBuild.GetId())
+	if err != nil {
+		return err
+	}
+
 	// Monitor here
 	lastLeaseExtensionTime := time.Now()
 	loopSleepInterval := 30 * time.Second
@@ -330,7 +349,22 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				lastLeaseExtensionTime = time.Now()
 			}
 
-			time.Sleep(loopSleepInterval)
+			overLimit, err := suitelimits.UpdateTotalTime(originalRequestKey, suiteName, result.Key, scheduledBuild.GetId())
+			if err != nil {
+				return err
+			}
+
+			// If the request is over the alloted SuiteLimits maximum DUT hour
+			// time and it does not have an active exemption, cancel all child
+			// tasks.
+			if overLimit {
+				err := suitelimits.CancelTasks(originalRequestKey, bbClient)
+				if err != nil {
+					return err
+				}
+			} else {
+				time.Sleep(loopSleepInterval)
+			}
 
 			// we don't wanna fail coz it could be a flake so we continue checking
 			continue
