@@ -22,6 +22,30 @@
       },
       "revId": "e4ccfdc46341794b76938c03d8d65ca204b7b65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c9d810_eed77627",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/logs_tree_node/tree_leaf_node.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-07-26T16:51:57Z",
+      "side": 1,
+      "message": "size is an optional parameter so it might be undefined? alternatively it can default to 0? e.g. `treeNodeData.data.size ?? 0`",
+      "parentUuid": "0d5b8ee3_ced0c972",
+      "range": {
+        "startLine": 105,
+        "startChar": 52,
+        "endLine": 105,
+        "endChar": 53
+      },
+      "revId": "e4ccfdc46341794b76938c03d8d65ca204b7b65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
