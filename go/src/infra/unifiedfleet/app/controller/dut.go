@@ -563,6 +563,7 @@ func validateUpdateMachineLSEDUTMask(ctx context.Context, mask *field_mask.Field
 		case "dut.pools":
 		case "dut.licenses":
 		case "dut.hive":
+		case "dut.servodConfig":
 		case "dut.servo.port":
 		case "dut.servo.serial":
 		case "dut.servo.setup":
@@ -733,6 +734,8 @@ func processUpdateMachineLSEDUTMask(oldDut, newDut *chromeosLab.DeviceUnderTest,
 		}
 	case "dut.hive":
 		oldDut.Hive = newDut.GetHive()
+	case "dut.servodConfig":
+		oldDut.ServodConfig = newDut.GetServodConfig()
 	case "dut.carrier":
 		oldDut.GetPeripherals().Carrier = newDut.GetPeripherals().GetCarrier()
 	case "dut.starfishSlotMapping":
