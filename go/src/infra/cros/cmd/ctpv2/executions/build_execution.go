@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"log"
+	"os"
 	"sync"
 
 	"cloud.google.com/go/bigquery"
@@ -26,11 +27,16 @@ import (
 	"infra/cros/cmd/common_lib/analytics"
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
+	"infra/cros/cmd/common_lib/tools/suitelimits"
 	"infra/cros/cmd/cros_test_runner/protos"
 	"infra/cros/cmd/ctpv2/data"
 	"infra/cros/cmd/ctpv2/internal/configs"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
+)
+
+var (
+	stdErr = log.New(os.Stderr, "", log.Lshortfile|log.LstdFlags)
 )
 
 // TODO : Re-structure different execution flow properly later.
@@ -177,6 +183,10 @@ func executeCtpv2Reqs(ctx context.Context,
 	wg := &sync.WaitGroup{}
 	contInfoMap := data.NewContainerInfoMap()
 	suiteCounter := map[string]int{}
+
+	// Begin the metrics logging collection system for SuiteLimits.
+	go suitelimits.LogMetrics(ctx)
+
 	for key, ctpReq := range keyRequestMap {
 		suiteName := ctpReq.GetSuiteRequest().GetTestSuite().GetName()
 		suiteDisplayName := suiteName
