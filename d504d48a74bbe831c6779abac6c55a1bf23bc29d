@@ -34,6 +34,200 @@
       "parentUuid": "2ed75f5c_d97992fb",
       "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42493367_48d4c72c",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-29T22:48:54Z",
+      "side": 1,
+      "message": "What do we plan to do with `PerDeviceFigure` and `RawFigure` here? It seems we\u0027re passing the same value to it.",
+      "range": {
+        "startLine": 137,
+        "startChar": 73,
+        "endLine": 137,
+        "endChar": 103
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7715587_c87bd8c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "\t\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"labstation\", labstationCost, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"server acquisition\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"server maintenance\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"network infra acquisition\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"network infra maintenance\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"quota faft opex\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"connectivity and misc testbeds\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 318,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"control network racks\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 331,
+                "startChar": 0,
+                "endLine": 332,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"rack setup\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"phase deployments\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "\tsharedCost \u003d append(sharedCost, utils.MakeCostReportItem(\"annual maintenance\", v, 0, \"shared\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 382,
+                "endChar": 0
+              },
+              "replacement": "\tout \u003d append(out, utils.MakeCostReportItem(\"dut cost\", v, 0, \"dedicated\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 396,
+                "startChar": 0,
+                "endLine": 397,
+                "endChar": 0
+              },
+              "replacement": "\t\tout \u003d append(out, utils.MakeCostReportItem(\"servo cost\", servoCost, 0, \"dedicated\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 418,
+                "endChar": 0
+              },
+              "replacement": "\treturn utils.MakeCostReportItem(\"cloud\", v, 0, \"cloud\"), nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df37b54_27a7e8d5",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-29T22:48:54Z",
+      "side": 1,
+      "message": "Should category been typed as enum?",
+      "range": {
+        "startLine": 137,
+        "startChar": 106,
+        "endLine": 137,
+        "endChar": 112
+      },
+      "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
