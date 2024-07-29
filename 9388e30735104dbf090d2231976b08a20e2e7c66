@@ -45,6 +45,54 @@
       },
       "revId": "9388e30735104dbf090d2231976b08a20e2e7c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d19cff_7920db41",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-29T09:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9c102d_a3e57b9e",
+      "range": {
+        "startLine": 221,
+        "startChar": 88,
+        "endLine": 221,
+        "endChar": 96
+      },
+      "revId": "9388e30735104dbf090d2231976b08a20e2e7c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "434f5f84_d0ba0496",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-29T09:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583902b9_45f7b4f1",
+      "range": {
+        "startLine": 221,
+        "startChar": 110,
+        "endLine": 221,
+        "endChar": 111
+      },
+      "revId": "9388e30735104dbf090d2231976b08a20e2e7c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
