@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583902b9_45f7b4f1",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-29T08:42:04Z",
+      "side": 1,
+      "message": "Can we use raw string literal to avoid this escape?",
+      "range": {
+        "startLine": 221,
+        "startChar": 110,
+        "endLine": 221,
+        "endChar": 111
+      },
+      "revId": "9388e30735104dbf090d2231976b08a20e2e7c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9c102d_a3e57b9e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-29T08:42:04Z",
+      "side": 1,
+      "message": "Can we leave reference to\nhttps://cloud.google.com/bigquery/docs/gcs-transfer-parameters#load_a_snapshot_of_all_data_into_an_ingestion-time_partitioned_table\naround here as a comment?",
+      "range": {
+        "startLine": 221,
+        "startChar": 88,
+        "endLine": 221,
+        "endChar": 96
+      },
+      "revId": "9388e30735104dbf090d2231976b08a20e2e7c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
