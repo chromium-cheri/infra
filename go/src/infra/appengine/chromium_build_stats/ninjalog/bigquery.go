@@ -218,7 +218,7 @@ func CreateTransferConfig(ctx context.Context, project, table string) (tc *datat
 
 	// ref: https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq
 	params, err := structpb.NewStruct(map[string]interface{}{
-		"data_path_template":              fmt.Sprintf("gs://%s.appspot.com/ninjalog_%s_avro/*", project, table),
+		"data_path_template":              fmt.Sprintf("gs://%s.appspot.com/ninjalog_%s_avro/{run_time|\"%%Y_%%m_%%d\"}*", project, table),
 		"destination_table_name_template": table,
 		"file_format":                     "AVRO",
 		"delete_source_files":             true,
