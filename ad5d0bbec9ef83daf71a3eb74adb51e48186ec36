@@ -16,6 +16,74 @@
       "message": "Hi Otabek,\n\nI messed up git branches of https://chromium-review.googlesource.com/c/infra/infra/+/5721134/13. I have created a new CL with the changes that was approved.  Could you please approve this CL?\n\nRegards\nShijin",
       "revId": "ad5d0bbec9ef83daf71a3eb74adb51e48186ec36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ee5dfd_a41b8f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-30T04:29:17Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "ad5d0bbec9ef83daf71a3eb74adb51e48186ec36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ec73a0_90900626",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-30T04:29:17Z",
+      "side": 1,
+      "message": "nits: no need declare err separate.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e39efbad_1e4ac484",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/bluetooth_execs.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\terr :\u003d retry.LimitCount(ctx, 8, 4*time.Second, func() error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad5d0bbec9ef83daf71a3eb74adb51e48186ec36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
