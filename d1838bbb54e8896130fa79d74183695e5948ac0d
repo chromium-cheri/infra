@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d886c35_b88f80ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-30T09:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f05fe9_edf27de4",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "d1838bbb54e8896130fa79d74183695e5948ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05a76687_25d51a7c",
@@ -38,6 +62,30 @@
       "writtenOn": "2024-07-30T08:57:51Z",
       "side": 1,
       "message": "Include what it looks like after?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "d1838bbb54e8896130fa79d74183695e5948ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e6f899_3b671920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-30T09:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05a76687_25d51a7c",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -62,6 +110,30 @@
       "side": 1,
       "message": "\u003e \"Regenrating\" is a possible misspelling of \"Regenerating\".\n\nPlease fix.",
       "parentUuid": "0e1879e3_8df36b23",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "d1838bbb54e8896130fa79d74183695e5948ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9aa0ec2_7cf7bbad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-30T09:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3025c800_04057b0e",
       "range": {
         "startLine": 22,
         "startChar": 1,
