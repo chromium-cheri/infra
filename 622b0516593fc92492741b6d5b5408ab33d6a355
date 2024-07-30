@@ -16,6 +16,24 @@
       "message": "why do we need it?",
       "revId": "622b0516593fc92492741b6d5b5408ab33d6a355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cfc4dc_be8cd237",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-30T22:58:29Z",
+      "side": 1,
+      "message": "It causes the swarming link returned from batch schedule doesn\u0027t includes all tasks under a given admin-session tag due to st set to now(while most of tasks beside last one were actually created in time \u003c\u003d now).",
+      "parentUuid": "f8d4bb4c_200013b9",
+      "revId": "622b0516593fc92492741b6d5b5408ab33d6a355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
