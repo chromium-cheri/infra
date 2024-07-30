@@ -69,6 +69,24 @@
       "message": "Adding Robbie instead of me, I\u0027m no longer working in this area.",
       "revId": "108302b42d97a41c003fbab6b2530c7a52978ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0533845_308b170e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2024-07-30T16:00:31Z",
+      "side": 1,
+      "message": "I don\u0027t have +2 powers here, the OWNERS lookup says just you and Brian are considered OWNERs!",
+      "parentUuid": "dbdba625_a818b6dc",
+      "revId": "108302b42d97a41c003fbab6b2530c7a52978ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
