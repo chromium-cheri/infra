@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34945a15_34361297",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-30T18:15:00Z",
+      "side": 1,
+      "message": "need to be update and moved close to creation of command.",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 31
+      },
+      "revId": "a3adcee8f9286d704a803534c05c7f373d41d716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f3ade6_588dca32",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-30T18:15:00Z",
+      "side": 1,
+      "message": "need to be update and moved close to creation of command.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 10
+      },
+      "revId": "a3adcee8f9286d704a803534c05c7f373d41d716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
