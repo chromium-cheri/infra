@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34014f4b_252d4903",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-30T04:28:29Z",
+      "side": 1,
+      "message": "\u003e Error return value of `zf.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "1f349a57_04103959",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "878b9c71_392b02f0",
         "filename": "go/src/infra/build/siso/hashfs/state.go",
         "patchSetId": 3
@@ -82,6 +106,30 @@
         "startChar": 3,
         "endLine": 184,
         "endChar": 14
+      },
+      "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe6276a_8d1d9f11",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-30T04:28:29Z",
+      "side": 1,
+      "message": "\u003e Error return value of `zw.SetComment` is not checked\n\nPlease fix.",
+      "parentUuid": "e050de96_167cc2cd",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 0
       },
       "revId": "ddc7766a2be347c3a13fb10127e634639bd88f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
