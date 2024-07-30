@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d50280_b637af3f",
+        "filename": "crdx/packages/log-viewer/src/virtual_tree/logs_tree_node/tree_leaf_node.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T04:18:25Z",
+      "side": 1,
+      "message": "LGTM but why is this needed?",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "78d7171a53c65c60721d2872154f3b652635b6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
