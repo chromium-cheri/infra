@@ -228,6 +228,54 @@
       },
       "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ead535_c2abba71",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-30T18:21:35Z",
+      "side": 1,
+      "message": "In the proto, it is a string. I am okay with making it an enum, but that should be done as a separate CL (and we should update the proto as well). What do you think?\n\n```\n// CostReportItem is a line item within the ultimate CostResult.\n//\n// An item is always a unit of currency and the prototypical item\n// is the result of a database lookup within the cost service.\nmessage CostReportItem {\n    string subtotal_name \u003d 1;\n    double raw_figure \u003d 2;\n    double per_device_figure \u003d 3;\n    // categories are:\n    // - \"dedicated\"\n    // - \"shared\"\n    // - \"cloud\"\n    string category \u003d 4;\n}\n```",
+      "parentUuid": "8df37b54_27a7e8d5",
+      "range": {
+        "startLine": 137,
+        "startChar": 106,
+        "endLine": 137,
+        "endChar": 112
+      },
+      "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975ef64a_ee411f73",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-30T18:21:35Z",
+      "side": 1,
+      "message": "I filed b/356411912 to track this.\n\nHere\u0027s the problem. The numbers that make sense as \"raw figures\" are not actually stored anywhere in the database. We already store numbers normalized to DUTs, so the per-DUT figure really is the raw figure.\n\nLater, I want to take some of these figures, for example the cloud figure, and change it so that we don\u0027t store a figure in the database that is already normalized to DUTs.\n\nBut the RawFigure should not be misleading. We shouldn\u0027t take a figure that isn\u0027t a raw figure and then reconstruct what the raw figure should be.",
+      "parentUuid": "42493367_48d4c72c",
+      "range": {
+        "startLine": 137,
+        "startChar": 73,
+        "endLine": 137,
+        "endChar": 103
+      },
+      "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
