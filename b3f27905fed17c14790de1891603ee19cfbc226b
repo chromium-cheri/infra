@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9569bc9_bed90131",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-30T21:30:12Z",
+      "side": 1,
+      "message": "that is not applicable here as no command is creating here",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 10
+      },
+      "revId": "b3f27905fed17c14790de1891603ee19cfbc226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
