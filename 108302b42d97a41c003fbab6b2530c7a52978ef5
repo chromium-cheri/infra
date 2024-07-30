@@ -34,6 +34,24 @@
       "parentUuid": "3b61d185_c875558d",
       "revId": "108302b42d97a41c003fbab6b2530c7a52978ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdba625_a818b6dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-30T01:07:44Z",
+      "side": 1,
+      "message": "I think maybe it\u0027s because of this:\n\n```\nWARNING: The owner of this change has voted on the Code-Review label. Self-approving a change is not allowed and might prevent it from being submitted.\n```\n\nMaybe try reset your +1 and than +2? Or try re-uploading the CL to avoid the mess I created :(\n(Also fyi Brian has just moved to the source team)",
+      "parentUuid": "d5a1aa2e_72c21930",
+      "revId": "108302b42d97a41c003fbab6b2530c7a52978ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
