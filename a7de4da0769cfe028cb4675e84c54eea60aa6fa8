@@ -16,6 +16,24 @@
       "message": "This is lease ID and not the device ID?\n\nNit: Since this is not a Go error string we can have the sentence start with upper case.",
       "revId": "a7de4da0769cfe028cb4675e84c54eea60aa6fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f681b78_6289f44d",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-07-30T21:46:34Z",
+      "side": 1,
+      "message": "Fixed both 👍",
+      "parentUuid": "e5d4c403_6cbbf7a5",
+      "revId": "a7de4da0769cfe028cb4675e84c54eea60aa6fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
