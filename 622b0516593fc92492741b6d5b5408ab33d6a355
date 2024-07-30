@@ -52,6 +52,24 @@
       "parentUuid": "17cfc4dc_be8cd237",
       "revId": "622b0516593fc92492741b6d5b5408ab33d6a355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b56459_473c7a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-30T23:18:24Z",
+      "side": 1,
+      "message": "Yep, I have included a comment in there.",
+      "parentUuid": "da33a075_1fc631cc",
+      "revId": "622b0516593fc92492741b6d5b5408ab33d6a355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
