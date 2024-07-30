@@ -80,7 +80,7 @@ func startServodOnLocalContainer(ctx context.Context, req *StartServodRequest) e
 	containerStartArgs := []string{"tail", "-f", "/dev/null"}
 	if startServod {
 		containerStartArgs = []string{"bash", "/start_servod.sh"}
-		if dev.IsActive(ctx) {
+		if dev.HasDevOptions(ctx) {
 			exposePorts = append(exposePorts, fmt.Sprintf("%d:%d/tcp", req.Options.GetServodPort(), req.Options.GetServodPort()))
 		}
 	}

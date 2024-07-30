@@ -26,8 +26,10 @@ import (
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/labpack/logger"
 	commonFlags "infra/cros/cmd/paris/internal/cmdlib"
+	"infra/cros/cmd/paris/internal/ctr"
 	"infra/cros/cmd/paris/internal/site"
 	kclient "infra/cros/karte/client"
+	"infra/cros/lib/cipd"
 	"infra/cros/recovery"
 	"infra/cros/recovery/dev"
 	"infra/cros/recovery/karte"
@@ -80,6 +82,7 @@ For now only running in testing mode.`,
 		c.Flags.BoolVar(&c.generateLogFiles, "generate-log-files", false, "Generate log files. Default is no.")
 
 		c.Flags.BoolVar(&c.onlyVerify, "only-verify", false, "Block recovery actions and run only verifiers. Default is no.")
+		c.Flags.BoolVar(&c.logProto, "log-proto", false, "Print proto data of dut. Default is no.")
 		c.Flags.BoolVar(&c.updateInventory, "update-inv", false, "Update UFS at the end execution. Default is no.")
 		c.Flags.BoolVar(&c.showSteps, "steps", false, "Show generated steps. Default is no.")
 		c.Flags.StringVar(&c.taskName, "task-name", "recovery", `What type of task name to use. The default is "recovery".`)
@@ -103,6 +106,7 @@ type localRecoveryRun struct {
 	updateInventory       bool
 	showSteps             bool
 	generateLogFiles      bool
+	logProto              bool
 	taskName              string
 }
 
@@ -131,7 +135,6 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		return errors.Annotate(err, "local recovery").Err()
 	}
 	ctx := cli.GetContext(a, c, env)
-
 	// React to user cancel.
 	ctx, cancel := context.WithCancel(ctx)
 	cs := make(chan os.Signal, 1)
@@ -157,6 +160,30 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		return errors.Annotate(err, "local recovery: create logger").Err()
 	}
 	defer logger.Close()
+	logger.Infof("RootDir: %s", logRoot)
+	cipdInfo := &cipd.Info{
+		Version:       "prod",
+		IsInitialized: false,
+		Path:          logRoot,
+		Package:       "chromiumos/infra/cros-tool-runner/${platform}",
+	}
+	if err := cipdInfo.Initialize(ctx); err != nil {
+		return errors.Annotate(err, "local recovery").Err()
+	}
+	metadataDir := filepath.Join(logRoot, "ctr_metadata")
+	os.RemoveAll(metadataDir)
+	if err := os.MkdirAll(metadataDir, 0755); err != nil {
+		return errors.Annotate(err, "local recovery").Err()
+	}
+	ctrInfo := &ctr.Info{
+		CTRPath:     cipdInfo.Path,
+		MetadataDir: metadataDir,
+	}
+	if err := ctrInfo.Start(ctx); err != nil {
+		return errors.Annotate(err, "local recovery").Err()
+	}
+	defer ctrInfo.Stop(ctx)
+	logger.Infof("CIPD is here: %s", cipdInfo.Path)
 	ctx = setupContextNamespace(ctx, ufsUtil.OSNamespace)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
@@ -189,6 +216,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	params[scopes.ParamKeySwarmingTaskID] = ""
 	params[scopes.ParamKeyBuildbucketID] = ""
 	ctx = scopes.WithParams(ctx, params)
+	options.active = c.logProto
 	ctx = setDevOptions(ctx)
 	access, err := recovery.NewLocalTLWAccess(ic, csac)
 	if err != nil {
@@ -333,14 +361,26 @@ func (l *recoveryLogger) indentString(v string) string {
 	return indent + v
 }
 
-// Local implementation of devOptions.
-type devOptions struct{}
+var options = &devOptions{
+	active:         true,
+	printDUTProtos: true,
+}
 
-func (_ *devOptions) IsActive() bool {
-	return true
+// Local implementation of devOptions.
+type devOptions struct {
+	active         bool
+	printDUTProtos bool
+}
+
+func (d *devOptions) IsActive() bool {
+	return d.active
+}
+
+func (d *devOptions) PrintDUTInfo() bool {
+	return d.printDUTProtos
 }
 
 // setDevOptions sets local development options.
 func setDevOptions(ctx context.Context) context.Context {
-	return dev.WithDevOptions(ctx, &devOptions{})
+	return dev.WithDevOptions(ctx, options)
 }

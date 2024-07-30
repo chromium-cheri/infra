@@ -12,7 +12,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
@@ -148,10 +147,11 @@ func (ei *ExecInfo) GetAccess() tlw.Access {
 func Run(ctx context.Context, ei *ExecInfo) (rErr error) {
 	defer func() {
 		// Recovery from panic if it happened.
-		if r := recover(); r != nil {
-			log.Debugf(ctx, "Received panic: %v", r)
-			rErr = errors.Reason("panic: %v", r).Err()
-		}
+		// uncomment before commit!!
+		// if r := recover(); r != nil {
+		// 	log.Debugf(ctx, "Received panic: %v", r)
+		// 	rErr = errors.Reason("panic: %v", r).Err()
+		// }
 	}()
 	e, ok := knownExecMap[ei.name]
 	if !ok {

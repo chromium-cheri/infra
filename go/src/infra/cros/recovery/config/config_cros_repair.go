@@ -16,6 +16,9 @@ func crosRepairPlan() *Plan {
 }
 
 func crosRepairCriticalActions(isDeployment bool) []string {
+	if true {
+		return []string{"Call servod to download image to USB-key"}
+	}
 	isRepair := !isDeployment
 	var actions []string
 	if isRepair {
