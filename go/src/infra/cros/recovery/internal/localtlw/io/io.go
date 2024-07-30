@@ -138,12 +138,23 @@ func copyToHelper(ctx context.Context, provider ssh.SSHProvider, req *tlw.CopyRe
 	}
 	defer func() { session.Close() }()
 
+	// If file is already compressed then don't run it through tar again as it can add
+	// a lot of extra time with little benefit, instead just cat its contents.
+	var createTarCmd *exec.Cmd
+	var remoteTarReadCmd string
+	if strings.HasSuffix(req.PathSource, ".gz") {
+		createTarCmd = exec.CommandContext(ctx, "cat", req.PathSource)
+		remoteTarReadCmd = fmt.Sprintf("cat > %q", req.PathDestination)
+	} else {
+		createTarCmd = exec.CommandContext(ctx, tarCmd, "-c", "--gzip", "-C", filepath.Dir(req.PathSource), filepath.Base(req.PathSource))
+		remoteTarReadCmd = fmt.Sprintf("%s -x --gzip -C %s", tarCmd, req.PathDestination)
+	}
+
 	// Read the input path on the local machine and create a
 	// compressed tar archive. Then write it to stdout. Here, the '-C'
 	// flag changes the working directory to the location where the
 	// input exists. This ensures that the archive includes paths only
 	// relative to this directory.
-	createTarCmd := exec.CommandContext(ctx, tarCmd, "-c", "--gzip", "-C", filepath.Dir(req.PathSource), filepath.Base(req.PathSource))
 	createTarPipe, err := createTarCmd.StdoutPipe()
 	if err != nil {
 		return errors.Annotate(err, "copy to helper: could not obtain the stdout pipe").Err()
@@ -176,7 +187,6 @@ func copyToHelper(ctx context.Context, provider ssh.SSHProvider, req *tlw.CopyRe
 	// destination path. The '-C' flag changes the current directory
 	// to the destination path, and ensures that the output is placed
 	// there.
-	remoteTarReadCmd := fmt.Sprintf("%s -x --gzip -C %s", tarCmd, req.PathDestination)
 	wg.Add(1)
 	go func() {
 		defer func() { wg.Done() }()
