@@ -22,6 +22,30 @@
       },
       "revId": "a3adcee8f9286d704a803534c05c7f373d41d716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba0b9ea_761f9379",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-07-30T20:46:50Z",
+      "side": 0,
+      "message": "The error still exists, but it was just moved to `L338`, added additional logging on `L314` \u0026 `L328` to note where the file is being downloaded from.",
+      "parentUuid": "3d7d98d0_65a47fc5",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 2
+      },
+      "revId": "a3adcee8f9286d704a803534c05c7f373d41d716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

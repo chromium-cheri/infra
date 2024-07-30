@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "856395bd_46349d67",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-07-30T20:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9223328b_8bbcc8bc",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "5f9181b653b285cc564e22ecffbad9362f72c166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265f60c6_9fda01c6",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-07-30T18:21:00Z",
       "side": 1,
       "message": "can we replace if with\n```\nswitch {\n case strings.HasPrefix(externalDownloadURL, localImagePath):\n    ...\n case strings.HasPrefix(externalDownloadURL, imageBaseGCSPath):\n     ... \n default: \n     return errors.Reason(\"...\").Err()\n}\n```\n\nhaving many level of if is complicated for reading.",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 59
+      },
+      "revId": "5f9181b653b285cc564e22ecffbad9362f72c166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12caa3d8_9a847163",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/reimage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-07-30T20:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "265f60c6_9fda01c6",
       "range": {
         "startLine": 312,
         "startChar": 1,
