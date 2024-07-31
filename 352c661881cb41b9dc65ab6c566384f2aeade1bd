@@ -16,6 +16,24 @@
       "message": "Nit: update this comment?",
       "revId": "352c661881cb41b9dc65ab6c566384f2aeade1bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328a5bdf_9513dd94",
+        "filename": "go/src/infra/cros/recovery/dev/local_dev.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-31T23:21:43Z",
+      "side": 1,
+      "message": "missed. i will update it in future cls.",
+      "parentUuid": "2144ad85_34650b0b",
+      "revId": "352c661881cb41b9dc65ab6c566384f2aeade1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
