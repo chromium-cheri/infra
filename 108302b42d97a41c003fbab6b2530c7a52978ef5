@@ -87,6 +87,24 @@
       "parentUuid": "dbdba625_a818b6dc",
       "revId": "108302b42d97a41c003fbab6b2530c7a52978ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48388945_17259b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-31T01:56:50Z",
+      "side": 1,
+      "message": "You are the owner of the change (See Change Info on the page). This isn\u0027t about OWNERS of the file. My guess (from the warning message) is that because self approval is disallowed, I can\u0027t +2 the change with your +1.\n\nAnyway I have created a new CL so we don\u0027t have to understand how gerrit works: https://chromium-review.googlesource.com/c/infra/infra/+/5751343",
+      "parentUuid": "f0533845_308b170e",
+      "revId": "108302b42d97a41c003fbab6b2530c7a52978ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
