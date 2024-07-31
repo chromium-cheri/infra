@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27826f9_eab2a196",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-07-31T21:42:06Z",
+      "side": 0,
+      "message": "Is this just not populated or the value might differ from the one in dut_topology?",
+      "fixSuggestions": [
+        {
+          "fixId": "a01c0bf7_f5bd52d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Populates the hostname by the DUT topology ID which captures the\n\t\t\t// correct ID of the scheduling unit for multi-dut testing. For\n\t\t\t// single-dut testing, the DUT topology ID is the same as the primary\n\t\t\t// DUT ID.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a37ea4cff8f47461813264f900294accbe1049a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
