@@ -16,6 +16,92 @@
       "message": "LGTM for UFS/Shivas",
       "revId": "6637e3684eae089c25580febf13783d07b9fb54e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073f299f_ae049a8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-07-31T11:53:21Z",
+      "side": 1,
+      "message": "My only suggestion is to make the env variable specific, please. Approving now assuming you will rename before submitting?",
+      "revId": "6637e3684eae089c25580febf13783d07b9fb54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79002a2_f7235acb",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-07-31T11:53:21Z",
+      "side": 1,
+      "message": "make the env var less generic\n\n```suggestion\n\t\tenvVars \u003d append(envVars, fmt.Sprintf(\"SUBRAIL_CONFIG\u003d%s\", subrailConfig))\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 41,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "6637e3684eae089c25580febf13783d07b9fb54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973644db_3a076ead",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/servod_container_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-07-31T11:53:21Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tEnvVar:       []string{\"BOARD\u003dboard\", \"MODEL\u003dmodel\", \"SERIAL\u003dserial\", \"PORT\u003d9999\", \"SUBRAIL_CONFIG\u003drex.xml\", \"DUAL_V4\u003d1\", \"REC_MODE\u003d1\"},\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 88,
+        "endLine": 136,
+        "endChar": 94
+      },
+      "revId": "6637e3684eae089c25580febf13783d07b9fb54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6665ab_6de3f23b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-07-31T11:53:21Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tcontainerEnvVars \u003d append(containerEnvVars, fmt.Sprintf(\"SUBRAIL_CONFIG\u003d%s\", in.GetConfig()))\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 59,
+        "endLine": 199,
+        "endChar": 65
+      },
+      "revId": "6637e3684eae089c25580febf13783d07b9fb54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
