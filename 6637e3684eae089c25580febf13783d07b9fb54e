@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "699cf3ee_ded0e9d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2024-07-31T15:32:45Z",
+      "side": 1,
+      "message": "The subrail config is supposed to be fed in as the --config arg to servod, and so the CONFIG env variable is the correct one to drive that, see https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:src/third_party/hdctools/servo/dockerfiles/start_servod.sh;l\u003d64?q\u003df:start_servod\u0026ct\u003dos",
+      "parentUuid": "073f299f_ae049a8a",
+      "revId": "6637e3684eae089c25580febf13783d07b9fb54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79002a2_f7235acb",
