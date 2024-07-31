@@ -276,6 +276,54 @@
       },
       "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189d3a46_ce1db1a1",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-31T00:40:25Z",
+      "side": 1,
+      "message": "Ack, yea, I think we should update the proto as well.",
+      "parentUuid": "14ead535_c2abba71",
+      "range": {
+        "startLine": 137,
+        "startChar": 106,
+        "endLine": 137,
+        "endChar": 112
+      },
+      "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3dd339_04322a23",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-07-31T00:40:25Z",
+      "side": 1,
+      "message": "From description in b/356411912, it sounds like the \"raw figures\" is the raw value of a cost indicator? How do we plan to use it, and why we need to store it here instead of get the information from indicator itself?",
+      "parentUuid": "975ef64a_ee411f73",
+      "range": {
+        "startLine": 137,
+        "startChar": 73,
+        "endLine": 137,
+        "endChar": 103
+      },
+      "revId": "d504d48a74bbe831c6779abac6c55a1bf23bc29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
