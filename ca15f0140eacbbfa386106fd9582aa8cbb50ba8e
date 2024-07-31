@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4b0b59_407d032c",
+        "filename": "go/src/infra/device_manager/cmd/device_lease_service/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-07-31T22:43:52Z",
+      "side": 1,
+      "message": "Why not use the duration type?",
+      "revId": "ca15f0140eacbbfa386106fd9582aa8cbb50ba8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
