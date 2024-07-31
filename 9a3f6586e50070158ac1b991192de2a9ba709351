@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b334f1a_29c8730c",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-07-31T05:32:53Z",
+      "side": 1,
+      "message": "could we add own header to the file (magic, uncompressed size, etc?)",
+      "revId": "9a3f6586e50070158ac1b991192de2a9ba709351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
