@@ -4,6 +4,7 @@
 # found in the LICENSE file.
 
 import os
+import pathlib
 import tarfile
 import shutil
 import subprocess
@@ -78,7 +79,7 @@ def nmake_windows_builder(init_directory):
       print("second gcc failure for gen_test_char")
 
       os.chdir("./server")
-      os.remove("./gen_test_char.exe")
+      pathlib.Path("./gen_test_char.exe").unlink(missing_ok=True)
       res = os.system(
           "gcc -Wall -O2 -DCROSS_COMPILE gen_test_char.c -s -o gen_test_char")
       print("gcc 2 res  = ", res)
@@ -267,6 +268,9 @@ def get_tools_prefix():
     if path_dir.endswith("tools_prefix"):
       return path_dir
 
+  # pkgbuild doesn't have tools_prefix
+  return os.environ.get("mingw")
+
 
 def add_mingw_to_path():
   tools_prefix = get_tools_prefix()
@@ -397,6 +401,9 @@ def nmake_php(out_dir):
 
 
 def main():
+
+  # Remove the "perl" env which will confuse nmake when picking perl.
+  del os.environ['perl']
 
   os.mkdir("./src")
   os.chdir("./src")
