@@ -22,6 +22,30 @@
       },
       "revId": "e99d9fa65636b1577de4876622a00204069562d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5858d52e_5101b0c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-07-31T21:39:33Z",
+      "side": 1,
+      "message": "I just deleted the function and added that line into the case block.",
+      "parentUuid": "b78256c6_5318f305",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "e99d9fa65636b1577de4876622a00204069562d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
