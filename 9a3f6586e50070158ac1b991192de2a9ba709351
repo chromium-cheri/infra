@@ -16,6 +16,24 @@
       "message": "could we add own header to the file (magic, uncompressed size, etc?)",
       "revId": "9a3f6586e50070158ac1b991192de2a9ba709351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270c532a_e478156e",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-07-31T06:32:35Z",
+      "side": 1,
+      "message": "Yeah.. it\u0027s definitely an interesting idea. I\u0027ll give it a try and will let you know!",
+      "parentUuid": "5b334f1a_29c8730c",
+      "revId": "9a3f6586e50070158ac1b991192de2a9ba709351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
