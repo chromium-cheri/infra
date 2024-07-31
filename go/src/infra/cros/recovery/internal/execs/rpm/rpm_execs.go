@@ -147,6 +147,16 @@ func activeChameleon(info *execs.ExecInfo) (*tlw.Chameleon, error) {
 	return nil, errors.Reason("chameleon: chameleon %q not found", info.GetActiveResource()).Err()
 }
 
+// activeDolos finds active dolos related to the executed plan.
+func activeDolos(info *execs.ExecInfo) (*tlw.Dolos, error) {
+	if c := info.GetChromeos().GetDolos(); c != nil {
+		if c.GetHostname() == info.GetActiveResource() {
+			return c, nil
+		}
+	}
+	return nil, errors.Reason("dolos: dolos %q not found", info.GetActiveResource()).Err()
+}
+
 // deviceHostnameAndRPMOutlet gets device hostname and its RPMOutlet given device type.
 func deviceHostnameAndRPMOutlet(info *execs.ExecInfo, deviceType string) (string, *tlw.RPMOutlet, error) {
 	switch deviceType {
@@ -166,6 +176,15 @@ func deviceHostnameAndRPMOutlet(info *execs.ExecInfo, deviceType string) (string
 			return "", nil, errors.Reason("device hostname and rpmoutlet for %q: not specified", deviceType).Err()
 		}
 		return c.GetName(), c.GetRPMOutlet(), nil
+	case "dolos":
+		c, err := activeDolos(info)
+		if err != nil {
+			return "", nil, errors.Annotate(err, "device hostname and rpmoutlet for %q:", deviceType).Err()
+		}
+		if c.GetRpmOutlet() == nil {
+			return "", nil, errors.Reason("device hostname and rpmoutlet for %q: not specified", deviceType).Err()
+		}
+		return c.GetSerialCable(), c.GetRpmOutlet(), nil
 	default:
 		return "", nil, errors.Reason("device hostname and rpmoutlet: %q incorrect device type", deviceType).Err()
 	}
