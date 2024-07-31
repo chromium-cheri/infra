@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78256c6_5318f305",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-07-31T19:09:12Z",
+      "side": 1,
+      "message": "there is only one dolos so we do not need compare the resource. just return it.\n```\nreturn info.GetChromeos().GetDolos()\n```\n\nno error needed in this case and it can be part of switch.",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "e99d9fa65636b1577de4876622a00204069562d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
