@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acccbc64_30bfe53f",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1501022
+      },
+      "writtenOn": "2024-07-31T12:08:03Z",
+      "side": 1,
+      "message": "why don\u0027t we just extend this root modifiers to contain `out` instead?",
+      "fixSuggestions": [
+        {
+          "fixId": "fbbe6d27_3089c675",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/utils.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\t\"out\",\n"
+            },
+            {
+              "path": "go/src/infra/cmd/package_index/utils.go",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/package_index/utils.go",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0250e2646514952bafd28c9cb3222e99e994a3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
