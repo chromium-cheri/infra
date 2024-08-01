@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188768a9_6154f704",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-08-01T20:04:44Z",
+      "side": 1,
+      "message": "Nit: failed to create...",
+      "range": {
+        "startLine": 103,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88085f9f_adefb41e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Fprintf(a.GetErr(), \"%s: failed to create Scheduke client %s\\n\", host, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c07a7bc77e31012a40489f4c5b1a45fca0c52217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c97275a_7483cd96",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-08-01T20:04:44Z",
+      "side": 1,
+      "message": "Nit: failed to create",
+      "range": {
+        "startLine": 111,
+        "startChar": 32,
+        "endLine": 111,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be7d30b9_117e1849",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Fprintf(a.GetErr(), \"%s: failed to create Scheduke client %s\\n\", host, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c07a7bc77e31012a40489f4c5b1a45fca0c52217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
