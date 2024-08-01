@@ -99575,6 +99575,30 @@ plans:
               exec_name: cros_ping
         - name: Update state (time:'30s')
           exec_name: dolos_determine_and_set_dolos_state
+        - name: Dolos does not needs reboot (ALWAYS_RUN)
+          exec_name: dolos-does-not-need-reboot
+          recoveries:
+            - name: Reboot dolos
+              exec_name: sample_pass
+              dependencies:
+                - name: Set RPM OFF (ALWAYS_RUN)
+                  exec_name: device_rpm_power_off
+                  exec_args:
+                    - device_type:dolos
+                - name: Sleep 35s (Allow to fail) (ALWAYS_RUN)
+                  exec_name: sample_sleep
+                  exec_args:
+                    - sleep:35
+                - name: servo_power_cycle_root_servo
+                  exec_name: servo_power_cycle_root_servo
+                - name: Set RPM ON (ALWAYS_RUN)
+                  exec_name: device_rpm_power_on
+                  exec_args:
+                    - device_type:dolos
+                - name: Sleep 35s (Allow to fail) (ALWAYS_RUN)
+                  exec_name: sample_sleep
+                  exec_args:
+                    - sleep:35
     - name: amt_manager (Allow to fail)
       criticalactions:
         - name: Set AMT state to BROKEN

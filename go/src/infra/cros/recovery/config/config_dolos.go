@@ -13,6 +13,7 @@ func dolosRepairPlan() *Plan {
 		CriticalActions: []string{
 			"Device is sshable",
 			"Update state",
+			"Dolos does not needs reboot",
 		},
 		Actions: map[string]*Action{
 			"Device is pingable": {
@@ -38,6 +39,46 @@ func dolosRepairPlan() *Plan {
 				},
 				RunControl:    RunControl_ALWAYS_RUN,
 				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Set RPM OFF": {
+				ExecName: "device_rpm_power_off",
+				ExecExtraArgs: []string{
+					"device_type:dolos",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Set RPM ON": {
+				ExecName: "device_rpm_power_on",
+				ExecExtraArgs: []string{
+					"device_type:dolos",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Dolos does not needs reboot": {
+				ExecName:   "dolos-does-not-need-reboot",
+				RunControl: RunControl_ALWAYS_RUN,
+				RecoveryActions: []string{
+					"Reboot dolos",
+				},
+			},
+			"Sleep 35s": {
+				ExecName: "sample_sleep",
+				ExecExtraArgs: []string{
+					"sleep:35",
+				},
+				RunControl:             RunControl_ALWAYS_RUN,
+				AllowFailAfterRecovery: true,
+				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Reboot dolos": {
+				Dependencies: []string{
+					"Set RPM OFF",
+					"Sleep 35s",
+					"servo_power_cycle_root_servo",
+					"Set RPM ON",
+					"Sleep 35s",
+				},
+				ExecName: "sample_pass",
 			},
 		},
 	}
