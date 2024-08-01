@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21deae56_1113ec26",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-01T22:17:08Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"io/ioutil\" has been deprecated since Go 1.19: As of Go 1.16, the same functionality is now provided by package [io] or package [os], and those implementations should be preferred in new code. See the specific function documentation for details. \n\nPlease fix.",
+      "parentUuid": "d7fe1ae7_63d0ef9b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "7b2e89446142e17a76692baad785e010d3a6ed36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3982de64_94a49591",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-01T22:17:08Z",
+      "side": 1,
+      "message": "Seems the timeout value is too short in here? Should we increase it accommodate latency flakiness also action like reboot I assume it takes longer?",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83b35fdc_39a3b97c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "\t\tTimeout: 10 * time.Second,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b2e89446142e17a76692baad785e010d3a6ed36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

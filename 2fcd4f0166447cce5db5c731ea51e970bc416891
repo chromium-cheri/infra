@@ -16,6 +16,24 @@
       "message": "As far as I can tell, testing the function would mean splitting it up so we can mock the calls with https://pkg.go.dev/net/http/httptest. I don\u0027t think it makes sense to split the function at the moment. Please let me know if I should keep this and go about it a different way.",
       "revId": "2fcd4f0166447cce5db5c731ea51e970bc416891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b685b17_d68b2d53",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-01T22:17:08Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "c477c110_b22599fe",
+      "revId": "2fcd4f0166447cce5db5c731ea51e970bc416891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
