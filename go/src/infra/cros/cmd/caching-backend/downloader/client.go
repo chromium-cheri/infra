@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"strings"
 
 	"cloud.google.com/go/storage"
 	"google.golang.org/api/option"
@@ -130,7 +132,7 @@ type androidObject struct {
 }
 
 func (c *androidObject) Attrs(ctx context.Context) (*storage.ObjectAttrs, error) {
-	resp, err := c.client.request(ctx, c.path, "json")
+	resp, err := c.client.request(ctx, c.escapeArtifactPath(), "json")
 	if err != nil {
 		return nil, fmt.Errorf("attrs: %w", err)
 	}
@@ -152,7 +154,7 @@ func (c *androidObject) Attrs(ctx context.Context) (*storage.ObjectAttrs, error)
 
 func (c *androidObject) NewReader(ctx context.Context) (io.ReadCloser, error) {
 	// "media" indicates that the response is the raw content of the file.
-	resp, err := c.client.request(ctx, c.path, "media")
+	resp, err := c.client.request(ctx, c.escapeArtifactPath(), "media")
 	if err != nil {
 		return nil, fmt.Errorf("new android reader: %w", err)
 	}
@@ -162,4 +164,14 @@ func (c *androidObject) NewReader(ctx context.Context) (io.ReadCloser, error) {
 func (c *androidObject) NewRangeReader(context.Context, int64, int64) (io.ReadCloser, error) {
 	// Android build API server doesn't support range requests.
 	return nil, nil
+}
+
+// escapeArtifactPath escapes the "/" in the artifact name.
+//
+// For an artifact name including "/", we need to replace it with "%2F" before
+// we request the Android build API server.
+func (c *androidObject) escapeArtifactPath() string {
+	parts := strings.SplitN(c.path, "/", 7)
+	parts[6] = url.QueryEscape(parts[6])
+	return strings.Join(parts, "/")
 }
