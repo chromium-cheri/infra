@@ -51,6 +51,7 @@ func (c *realGSObject) NewRangeReader(ctx context.Context, offset, length int64)
 }
 
 func newRealClient(ctx context.Context, opts ...option.ClientOption) (downloadClient, error) {
+	client, err := storage.NewClient(ctx, opts...)
 	if err != nil {
 		return nil, err
 	}
