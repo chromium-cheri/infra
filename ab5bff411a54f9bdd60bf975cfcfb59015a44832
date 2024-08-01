@@ -104,6 +104,30 @@
       },
       "revId": "ab5bff411a54f9bdd60bf975cfcfb59015a44832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf65aa0_637d9d9f",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-08-01T20:36:17Z",
+      "side": 1,
+      "message": "Following our chat with Bryan, I\u0027ve updated the auth to pull the RPM password from a file.",
+      "parentUuid": "416342be_706e3bad",
+      "range": {
+        "startLine": 186,
+        "startChar": 26,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "ab5bff411a54f9bdd60bf975cfcfb59015a44832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
