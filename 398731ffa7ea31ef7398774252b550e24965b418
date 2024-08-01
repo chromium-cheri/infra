@@ -22,6 +22,30 @@
       },
       "revId": "398731ffa7ea31ef7398774252b550e24965b418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f303b037_aecc56be",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/chromium_bootstrap.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-08-01T00:01:14Z",
+      "side": 1,
+      "message": "We do not. It just means that there hasn\u0027t been a change to the .proto file in a while, so this file hasn\u0027t been generated in a while.",
+      "parentUuid": "74f3c125_1749212b",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "398731ffa7ea31ef7398774252b550e24965b418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
