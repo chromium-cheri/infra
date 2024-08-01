@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9017061a4573453d04a302d4860284b5c6b8a952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53a209d_45e75cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T20:09:06Z",
+      "side": 1,
+      "message": "Consider also splitting custom_builder_metrics field into multiple fields to reduce number of index entries. Instead of one field, have a filed per metric base. \n\nFor example, if all custom metrics are of reportBuildCount kind, it makes little set to populate composite index that sort by \"create_time\" with them, since it will never be queried.",
+      "revId": "9017061a4573453d04a302d4860284b5c6b8a952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36d4169_ad05df40",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T20:09:06Z",
+      "side": 1,
+      "message": "I think create_team needs to be last, since it is being ordered by.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "9017061a4573453d04a302d4860284b5c6b8a952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
