@@ -9,6 +9,7 @@ import (
 	"compress/gzip"
 	"context"
 	"encoding/base64"
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -26,6 +27,7 @@ import (
 	log "github.com/golang/glog"
 	"github.com/klauspost/compress/zstd"
 	"golang.org/x/sync/errgroup"
+	"google.golang.org/protobuf/encoding/protodelim"
 	"google.golang.org/protobuf/proto"
 
 	"infra/build/siso/hashfs/osfs"
@@ -64,17 +66,134 @@ type DataSource interface {
 	Source(digest.Digest, string) digest.Source
 }
 
-func isGzip(b []byte) bool {
-	// Files compressed with gzip always start with the magic bytes 0x1f 0x8b.
-	return len(b) >= 2 && b[0] == 0x1f && b[1] == 0x8b
+const (
+	// delimitedFormatMagicBytes are the magic bytes at the beginning of a HashFS state
+	// file that uses the new delimited format.
+	delimitedFormatMagicBytes uint32 = 0x5150f5df
+
+	// gzipMagicBytes are the magic bytes at the beginning of a gzip-compressed file.
+	gzipMagicBytes uint16 = 0x1f8b
+
+	// zstdMagicBytes are the magic bytes at the beginning of a zstd-compressed file.
+	zstdMagicBytes uint32 = 0x28b52ffd
+)
+
+// byteReadCloser is a wrapper around an io.ReadCloser that also implements the io.ByteReader
+// interface. This is required by the protodelim package, which expects a reader that implements
+// io.Reader as well as io.ByteReader.
+type byteReadCloser struct {
+	rc io.ReadCloser
 }
 
-func isZstd(b []byte) bool {
-	// Files compressed with zstd always start with the magic bytes 0x28 0xb5 0x2f 0xfd.
-	return len(b) >= 4 && b[0] == 0x28 && b[1] == 0xb5 && b[2] == 0x2f && b[3] == 0xfd
+// newByteReader wraps the passed in io.Reader so that it also implements the io.ByteReader
+// interface. This will only result in acceptable performance, if the underlying io.Reader already
+// buffers its output, otherwise a bufio.Reader should be used.
+func newByteReadCloser(rc io.ReadCloser) *byteReadCloser {
+	return &byteReadCloser{rc: rc}
 }
 
-func loadFile(ctx context.Context, fname string) ([]byte, error) {
+// Read reads from the underlying io.Reader.
+func (r byteReadCloser) Read(p []byte) (n int, err error) {
+	return r.rc.Read(p)
+}
+
+// Close closes the underlying io.Reader.
+func (r byteReadCloser) Close() error {
+	return r.rc.Close()
+}
+
+// ReadByte reads a single byte from the underlying io.Reader.
+func (r byteReadCloser) ReadByte() (byte, error) {
+	var buf [1]byte
+	n, err := r.Read(buf[:])
+	if err != nil {
+		return 0, err
+	}
+	if n == 0 {
+		return 0, io.ErrNoProgress
+	}
+	return buf[0], nil
+}
+
+func peekBytes(f *os.File, n int) ([]byte, error) {
+	b := make([]byte, n)
+	pos, err := f.Seek(0, io.SeekCurrent)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := f.ReadAt(b, pos); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+// isDelimitedFormat returns true if `b` is a HashFS state file in the new "delimited" format,
+// as determined by the magic bytes at the beginning of the data (0x5150f5df).
+// If the file is in the delimited format, the function also advances the file pointer by 4 bytes
+// to skip the magic bytes.
+func isDelimitedFormat(f *os.File) (bool, error) {
+	b, err := peekBytes(f, 4)
+	if err != nil {
+		return false, err
+	}
+	res := binary.BigEndian.Uint32(b) == delimitedFormatMagicBytes
+	if res {
+		f.Seek(4, io.SeekCurrent)
+	}
+	return res, nil
+}
+
+// isGzip returns true if `b` is gzip-compressed data, as determined by the magic bytes at the
+// beginning of the data (0x1f 0x8b).
+func isGzip(f *os.File) (bool, error) {
+	b, err := peekBytes(f, 2)
+	return binary.BigEndian.Uint16(b) == gzipMagicBytes, err
+}
+
+// isZstd returns true if `b` is zstd-compressed data, as determined by the magic bytes at the
+// beginning of the data (0x28 0xb5 0x2f 0xfd).
+func isZstd(f *os.File) (bool, error) {
+	b, err := peekBytes(f, 4)
+	return binary.BigEndian.Uint32(b) == zstdMagicBytes, err
+}
+
+// getDecompressor returns a decompressor for the given file. The decompressor is determined by
+// inspecting the magic bytes at the beginning of the file.
+func getDecompressor(ctx context.Context, f *os.File) (*byteReadCloser, error) {
+	ok, err := isGzip(f)
+	if err != nil {
+		return nil, err
+	}
+	if ok {
+		clog.Infof(ctx, "fs_state is gzip compressed")
+		gr, err := gzip.NewReader(f)
+		if err != nil {
+			return nil, err
+		}
+		return newByteReadCloser(gr), nil
+	}
+
+	ok, err = isZstd(f)
+	if err != nil {
+		return nil, err
+	}
+	if ok {
+		clog.Infof(ctx, "fs_state is zstd compressed")
+		zr, err := zstd.NewReader(f)
+		if err != nil {
+			return nil, err
+		}
+		return newByteReadCloser(zr.IOReadCloser()), nil
+	}
+
+	return nil, errors.New("unknown file format, neither gzip nor zstd?")
+}
+
+// Load loads a HashFS's state.
+func Load(ctx context.Context, fname string) (*pb.State, error) {
+	start := time.Now()
+
+	// Open the file.
 	f, err := os.Open(fname)
 	if err != nil {
 		return nil, err
@@ -85,76 +204,65 @@ func loadFile(ctx context.Context, fname string) ([]byte, error) {
 		}
 	}()
 
-	fi, err := f.Stat()
+	isDF, err := isDelimitedFormat(f)
 	if err != nil {
 		return nil, err
 	}
 
-	// The first 4 bytes of the file are enough to determine the compression format.
-	magicBytes := make([]byte, 4)
-	if _, err := io.ReadFull(f, magicBytes); err != nil {
-		return nil, err
-	}
-	if _, err := f.Seek(0, io.SeekStart); err != nil {
+	r, err := getDecompressor(ctx, f)
+	if err != nil {
 		return nil, err
 	}
 
-	var r io.ReadCloser
-	if isZstd(magicBytes) {
-		clog.Infof(ctx, "fs_state is zstd compressed")
-		var zd *zstd.Decoder
-		zd, err = zstd.NewReader(f)
-		if err != nil {
+	// Load the state file.
+	state := &pb.State{}
+	if isDF {
+		clog.Infof(ctx, "fs_state is new delimited format")
+
+		// Read the Header message.
+		header := &pb.Header{}
+		if err := protodelim.UnmarshalFrom(r, header); err != nil {
 			return nil, err
 		}
-		r = zd.IOReadCloser()
-	} else if isGzip(magicBytes) {
-		clog.Infof(ctx, "fs_state is gzip compressed")
-		r, err = gzip.NewReader(f)
-		if err != nil {
-			return nil, err
+
+		if header.SeparatedEntries {
+			for {
+				entry := &pb.Entry{}
+				if err := protodelim.UnmarshalFrom(r, entry); err != nil {
+					if errors.Is(err, io.EOF) {
+						break
+					}
+					return nil, err
+				}
+				state.Entries = append(state.Entries, entry)
+			}
+		} else {
+			err := protodelim.UnmarshalOptions{MaxSize: 2 * 1024 * 1024 * 1024}.UnmarshalFrom(r, state)
+			if err != nil {
+				return nil, err
+			}
 		}
 	} else {
-		return nil, errors.New("unknown compression format, neither gzip nor zstd?")
+		clog.Infof(ctx, "fs_state is old monolithic format")
+		fi, err := f.Stat()
+		if err != nil {
+			return nil, err
+		}
+
+		b := bytes.NewBuffer(make([]byte, 0, fi.Size()))
+		if _, err := io.Copy(b, r); err != nil {
+			return nil, err
+		}
+
+		if err := proto.Unmarshal(b.Bytes(), state); err != nil {
+			return nil, err
+		}
 	}
-
-	// Unfortunately, neither zstd nor gzip are able to provide the uncompressed size
-	// of the data. However, it's a safe assumption that the uncompressed size is at
-	// least as large as the compressed size (and even if not we're only wasting a
-	// few bytes of memory).
-	b := bytes.NewBuffer(make([]byte, 0, fi.Size()))
-
-	if _, err = io.Copy(b, r); err != nil {
-		_ = r.Close()
+	if err := r.Close(); err != nil {
 		return nil, err
 	}
 
-	if err = r.Close(); err != nil {
-		return nil, err
-	}
-
-	return b.Bytes(), nil
-}
-
-// Load loads a HashFS's state.
-func Load(ctx context.Context, fname string) (*pb.State, error) {
-	start := time.Now()
-	b, err := loadFile(ctx, fname)
-	if err != nil {
-		return nil, err
-	}
-	durUncompress := time.Since(start)
-
-	start = time.Now()
-	state := &pb.State{}
-	err = proto.Unmarshal(b, state)
-	if err != nil {
-		return nil, err
-	}
-	durUnmarshal := time.Since(start)
-
-	clog.Infof(ctx, "Load fs state from %s: read/uncompress %s + unmarshal %s = total %s", fname, durUncompress, durUnmarshal, durUncompress+durUnmarshal)
-
+	clog.Infof(ctx, "Load fs state from %s: %s", fname, time.Since(start))
 	return state, nil
 }
 
@@ -433,50 +541,8 @@ func newStateEntry(ent *pb.Entry, ftime time.Time, dataSource DataSource, osfs *
 	return e, entType
 }
 
-func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
-	f, err := os.CreateTemp(filepath.Dir(fname), filepath.Base(fname)+".*")
-	if err != nil {
-		return err
-	}
-	defer func() {
-		if retErr != nil {
-			_ = os.Remove(f.Name())
-		}
-	}()
-	clog.Infof(ctx, "save fs_state in temp %s", f.Name())
-	w, err := zstd.NewWriter(f, zstd.WithEncoderCRC(true), zstd.WithZeroFrames(true))
-	if err != nil {
-		f.Close()
-		return err
-	}
-	if _, err := w.Write(data); err != nil {
-		f.Close()
-		return err
-	}
-	err = w.Close()
-	if err != nil {
-		f.Close()
-		return err
-	}
-	err = f.Close()
-	if err != nil {
-		return err
-	}
-	// save old state in *.0
-	ofname := fname + ".0"
-	if err := os.Remove(ofname); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	if err := os.Rename(fname, ofname); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	err = os.Rename(f.Name(), fname)
-	clog.Infof(ctx, "replace %s: %v", fname, err)
-	return err
-}
-
 // Save persists state in fname.
-func Save(ctx context.Context, fname string, state *pb.State) error {
+func Save(ctx context.Context, fname string, state *pb.State) (retErr error) {
 	defer func() {
 		r := recover()
 		if r == nil {
@@ -503,26 +569,87 @@ func Save(ctx context.Context, fname string, state *pb.State) error {
 		log.Flush()
 		panic(r)
 	}()
+
 	start := time.Now()
-	b, err := proto.Marshal(state)
+
+	// Create a temporary file to write the state to.
+	f, err := os.CreateTemp(filepath.Dir(fname), filepath.Base(fname)+".*")
 	if err != nil {
 		return err
 	}
-	durMarshal := time.Since(start)
+	defer func() {
+		if f != nil {
+			_ = os.Remove(f.Name())
+		}
+	}()
+	clog.Infof(ctx, "save fs_state in temp %s", f.Name())
 
-	start = time.Now()
-	err = saveFile(ctx, fname, b)
-	if err != nil {
+	// Write the delimited format magic bytes to the file.
+	if err := binary.Write(f, binary.BigEndian, delimitedFormatMagicBytes); err != nil {
+		f.Close()
 		return err
 	}
-	durSave := time.Since(start)
 
-	clog.Infof(ctx, "Save fs state to %s: marshal %s + compress/save %s = total %s", fname, durMarshal, durSave, durMarshal+durSave)
+	// Use zstd to compress the written data.
+	w, err := zstd.NewWriter(f, zstd.WithEncoderCRC(true), zstd.WithZeroFrames(true))
+	if err != nil {
+		f.Close()
+		return err
+	}
+
+	// Write a Header message to the file.
+	header := &pb.Header{
+		SeparatedEntries: true,
+	}
+	if _, err := protodelim.MarshalTo(w, header); err != nil {
+		w.Close()
+		f.Close()
+		return err
+	}
+
+	// Marshal the state and write it to the file.
+	if header.SeparatedEntries {
+		for _, ent := range state.Entries {
+			if _, err := protodelim.MarshalTo(w, ent); err != nil {
+				w.Close()
+				f.Close()
+				return err
+			}
+		}
+	} else {
+		if _, err := protodelim.MarshalTo(w, state); err != nil {
+			w.Close()
+			f.Close()
+			return err
+		}
+	}
+
+	// Close the writer and the file.
+	if err := w.Close(); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+
+	// save old state in *.0
+	ofname := fname + ".0"
+	if err := os.Remove(ofname); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	if err := os.Rename(fname, ofname); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	if err := os.Rename(f.Name(), fname); err != nil {
+		return err
+	}
+	f = nil
+	clog.Infof(ctx, "Save fs state to %s: %s", fname, time.Since(start))
 
 	// Journal data are already included in state.
 	// Remove journal file as it is not needed to reconcile in next build.
-	err = os.Remove(fname + ".journal")
-	if !errors.Is(err, fs.ErrNotExist) {
+	if err := os.Remove(fname + ".journal"); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
 	return nil

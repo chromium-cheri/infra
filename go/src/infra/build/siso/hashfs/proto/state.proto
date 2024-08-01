@@ -36,3 +36,10 @@ message Entry {
 message State {
   repeated Entry entries = 1;
 }
+
+message Header {
+  // If separated_entries is true, the Header is followed by Entry messages
+  // that are individually marshaled. If separated_entries is false, the Header
+  // is followed by a single marshaled State message instead.
+  bool separated_entries = 1;
+}

@@ -123,7 +123,7 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 		if err := fsys.SetState(ctx, fstate); err != nil {
 			return nil, err
 		}
-		if reconciled {
+		if reconciled || true {
 			// save fstate to make it base state for next journaling.
 			err := Save(ctx, opt.StateFile, fstate)
 			if err != nil {
