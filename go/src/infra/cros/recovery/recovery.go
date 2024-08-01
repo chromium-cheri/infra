@@ -66,7 +66,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 		defer (func() {
 			taskMetric.UpdateStatus(rErr)
 			if mErr := args.metricSaver(taskMetric); mErr != nil {
-				args.Logger.Errorf("Fail to save task metric: %s", err)
+				args.Logger.Errorf("Fail to save task metric: %s", mErr)
 			}
 		})()
 	}
@@ -74,6 +74,20 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	// Close all created local proxies.
 	defer func() {
 		localproxy.ClosePool()
+	}()
+	ctrInfo, err := prepareCTR(ctx, args)
+	if err != nil {
+		// TODO(b/354790674): make it critical after testing in prod.
+		if dev.IsActive(ctx) {
+			return errors.Annotate(err, "local recovery").Err()
+		} else {
+			log.Errorf(ctx, "Fail to start CTR (not critical): %s", err)
+		}
+	}
+	defer func() {
+		if err := ctrInfo.Stop(ctx); err != nil {
+			log.Errorf(ctx, "Error from CTR stop(not critical): %s", err)
+		}
 	}()
 	// Keep track of failure to run resources.
 	// If one resource fail we still will try to run another one.
