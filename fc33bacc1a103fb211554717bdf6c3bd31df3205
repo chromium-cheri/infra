@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8c0843_ab0c23cd",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-01T17:09:29Z",
+      "side": 1,
+      "message": "\u003e comparing with !\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nPlease fix.",
+      "parentUuid": "bd8d641b_f6d249a7",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "fc33bacc1a103fb211554717bdf6c3bd31df3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
