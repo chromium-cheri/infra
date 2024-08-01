@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3156c375_3536c667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-01T19:50:05Z",
+      "side": 1,
+      "message": "LGTM as Doloe is allowed to fail\n\nplease run `make trees` to update yaml files",
+      "revId": "3c81824621ea3d41c0ad7ad267010a5fe01e65a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
