@@ -100,14 +100,8 @@ type androidClient struct {
 }
 
 // request requests to the Android build API server.
-//
-// "path" is like
-// '{rpc}/{buildid}/{target}/attempts/{attemptid}/artifacts/{artifactsid}'.
-//
-// "alt" specifies what data to return, which can be either: 'json' the metadata
-// in json format (the default); or 'media' the raw file content.
-func (c *androidClient) request(ctx context.Context, path, alt string) (*http.Response, error) {
-	url := fmt.Sprintf("%s/%s?alt=%s", c.server, path, alt)
+func (c *androidClient) request(ctx context.Context, path string) (*http.Response, error) {
+	url := fmt.Sprintf("%s/%s", c.server, path)
 	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
 		return nil, fmt.Errorf("android client request: %w", err)
@@ -130,7 +124,7 @@ type androidObject struct {
 }
 
 func (c *androidObject) Attrs(ctx context.Context) (*storage.ObjectAttrs, error) {
-	resp, err := c.client.request(ctx, c.path, "json")
+	resp, err := c.client.request(ctx, c.metadataPath())
 	if err != nil {
 		return nil, fmt.Errorf("attrs: %w", err)
 	}
@@ -152,7 +146,7 @@ func (c *androidObject) Attrs(ctx context.Context) (*storage.ObjectAttrs, error)
 
 func (c *androidObject) NewReader(ctx context.Context) (io.ReadCloser, error) {
 	// "media" indicates that the response is the raw content of the file.
-	resp, err := c.client.request(ctx, c.path, "media")
+	resp, err := c.client.request(ctx, c.rawContentPath())
 	if err != nil {
 		return nil, fmt.Errorf("new android reader: %w", err)
 	}
@@ -163,3 +157,15 @@ func (c *androidObject) NewRangeReader(context.Context, int64, int64) (io.ReadCl
 	// Android build API server doesn't support range requests.
 	return nil, nil
 }
+
+func (c *androidObject) metadataPath() string {
+  // Android build API server returns the file metadata in json format when
+  // 'alt=media'.
+	return c.path + "?alt=json"
+}
+
+func (c *androidObject) rawContentPath() string {
+  // Android build API server returns the whole file content when 'alt=media'.
+	return c.path + "?alt=media"
+}
+
