@@ -189,6 +189,14 @@ http {
       proxy_pass            http://downloader;
       proxy_cache_key       $request_method$uri$is_args$args;
     }
+    # Android build doesn't support slice downloading.
+    location ~ ^/download/android-build/ {
+        proxy_pass            http://downloader;
+        proxy_cache_valid     200 206 720h;
+        proxy_cache_key       $request_method$uri$is_args$args$slice_range;
+        proxy_set_header      Range $slice_range;
+        proxy_force_ranges    on;
+      }
     location ~ ^/download/ {
         slice 30m;
         proxy_pass            http://downloader;
