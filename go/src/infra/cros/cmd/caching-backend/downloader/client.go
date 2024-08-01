@@ -50,8 +50,8 @@ func (c *gsObject) NewRangeReader(ctx context.Context, offset, length int64) (io
 	return c.object.NewRangeReader(ctx, offset, length)
 }
 
-func newRealClient(ctx context.Context, creds string) (downloadClient, error) {
-	client, err := storage.NewClient(ctx, option.WithCredentialsFile(creds))
+func newRealClient(ctx context.Context, opts ...option.ClientOption) (downloadClient, error) {
+	client, err := storage.NewClient(ctx, opts...)
 	if err != nil {
 		return nil, err
 	}
