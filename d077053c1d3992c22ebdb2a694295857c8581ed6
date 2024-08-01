@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a8c8fa_70d3c999",
+        "filename": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-01T00:29:13Z",
+      "side": 1,
+      "message": "Can you include some example of such friendly names?",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95569bfc_3e1496e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/cost_report.proto",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    //\n    // For example, \"Total cost of a DUT\" or \"Total cost of a DUT per device\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d077053c1d3992c22ebdb2a694295857c8581ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
