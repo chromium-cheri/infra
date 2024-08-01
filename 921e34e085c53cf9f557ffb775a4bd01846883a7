@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d163db_7e25a328",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-08-01T23:05:30Z",
+      "side": 1,
+      "message": "Minor but I don\u0027t think you need to alias it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8abcf41_3a0be56c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/frontend/frontend.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/server\"\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/frontend/frontend.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/frontend/frontend.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "func InstallServices(s *Server, srv *server.Server) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "921e34e085c53cf9f557ffb775a4bd01846883a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb773925_43069a99",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-08-01T23:05:30Z",
+      "side": 1,
+      "message": "I think I see that this implements `grpc.ServiceRegistrar`. Should be okay. How did you test this?",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "921e34e085c53cf9f557ffb775a4bd01846883a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
