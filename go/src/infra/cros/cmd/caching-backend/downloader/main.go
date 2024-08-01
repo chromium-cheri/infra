@@ -152,7 +152,7 @@ func innerMain() error {
 	}
 	defer c.gsClient.close()
 
-	log.Println("starting archive-server...")
+	log.Printf("starting archive-server on %s...", *archiveServerAddress)
 	if err = svr.ListenAndServe(); err != http.ErrServerClosed {
 		log.Fatalf("HTTP server ListenAndServe: %v", err)
 	}
