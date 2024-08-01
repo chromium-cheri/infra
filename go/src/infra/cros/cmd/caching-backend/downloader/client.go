@@ -55,18 +55,18 @@ func newRealClient(ctx context.Context, creds string) (gsClient, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &realGSClient{gsClient: client}, nil
+	return &realDownloadClient{gsClient: client}, nil
 }
 
-type realGSClient struct {
+type realDownloadClient struct {
 	gsClient *storage.Client
 }
 
-func (c *realGSClient) getObject(name *gsObjectName) gsObject {
+func (c *realDownloadClient) getObject(name *gsObjectName) gsObject {
 	return &realGSObject{c.gsClient.Bucket(name.bucket).Object(name.path)}
 }
 
-func (c *realGSClient) close() error {
+func (c *realDownloadClient) close() error {
 	return c.gsClient.Close()
 }
 
