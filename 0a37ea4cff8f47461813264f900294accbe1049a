@@ -34,6 +34,24 @@
       ],
       "revId": "0a37ea4cff8f47461813264f900294accbe1049a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e30a923_b7876336",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-01T00:28:09Z",
+      "side": 0,
+      "message": "The value will be different from the dut_topology id for multi-dut testing.",
+      "parentUuid": "c27826f9_eab2a196",
+      "revId": "0a37ea4cff8f47461813264f900294accbe1049a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
