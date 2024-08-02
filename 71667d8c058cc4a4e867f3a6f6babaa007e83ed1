@@ -16,6 +16,24 @@
       "message": "Normally the common prefix is stripped from the test result artifacts to make the UI more easily understandable.  Is there a reason not to do this here?",
       "revId": "71667d8c058cc4a4e867f3a6f6babaa007e83ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd21614_8408e86c",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-08-02T17:01:03Z",
+      "side": 1,
+      "message": "Thanks, this is a good catch.\n\nAdded the logic to trim the common dir from the files.\n\nThis is an example of a LED run with the new changes: \n\nhttps://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8740699618253739777/test-results\n\nFor comparison, this is the one without the dir trimming logic:\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8740759274461087073/test-results",
+      "parentUuid": "090f3da8_bb2109aa",
+      "revId": "71667d8c058cc4a4e867f3a6f6babaa007e83ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
