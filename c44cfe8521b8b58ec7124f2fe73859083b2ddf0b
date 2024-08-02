@@ -40,6 +40,30 @@
       ],
       "revId": "c44cfe8521b8b58ec7124f2fe73859083b2ddf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b34b0f_361ec0cd",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-08-02T18:51:24Z",
+      "side": 1,
+      "message": "Good catch. it\u0027s not needed.",
+      "parentUuid": "c9f3a70e_748d9e1f",
+      "range": {
+        "startLine": 197,
+        "startChar": 30,
+        "endLine": 197,
+        "endChar": 48
+      },
+      "revId": "c44cfe8521b8b58ec7124f2fe73859083b2ddf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
