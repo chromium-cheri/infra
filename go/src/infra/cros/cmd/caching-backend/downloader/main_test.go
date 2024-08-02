@@ -599,3 +599,31 @@ func (c *fakeGSClient) getObject(name *storageObjectName) storageObject {
 func (*fakeGSClient) close() error {
 	return nil
 }
+
+func TestAndroidObject(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		if url := req.URL.String(); strings.HasSuffix(url, "?alt=json") {
+			rw.Write([]byte("{xx}"))
+		}
+	}))
+	defer server.Close()
+
+	ac := &androidClient{hc: server.Client(), server: "server_url"}
+	ao := &androidObject{client: ac, path: "path"}
+	ctx := context.Background()
+	attr, err := ao.Attrs(ctx)
+	if err != nil {
+		t.Errorf("want nil")
+	}
+	if attr == nil {
+		t.Errorf("want not nil")
+	}
+	rc, err := ao.NewReader(ctx)
+	if err != nil {
+		t.Errorf("want nil")
+	}
+	if rc == nil {
+		t.Errorf("want not nil")
+	}
+
+}
