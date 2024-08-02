@@ -75,6 +75,20 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	defer func() {
 		localproxy.ClosePool()
 	}()
+	ctrInfo, err := prepareCTR(ctx, args)
+	if err != nil {
+		// TODO(b/354790674): make it critical after testing in prod.
+		if dev.IsActive(ctx) {
+			return errors.Annotate(err, "local recovery").Err()
+		} else {
+			log.Errorf(ctx, "Fail to start CTR (not critical): %s", err)
+		}
+	}
+	defer func() {
+		if err := ctrInfo.Stop(ctx); err != nil {
+			log.Errorf(ctx, "Error from CTR stop(not critical): %s", err)
+		}
+	}()
 	// Keep track of failure to run resources.
 	// If one resource fail we still will try to run another one.
 	var errs []error

@@ -401,6 +401,7 @@ func generateTaskConfigs(inputV2 *api.CrosTestRunnerDynamicRequest, platform com
 	return &common_configs.Configs{MainConfigs: mainConfigs}
 }
 
+// Need to move to common
 // GetHwConfigsEnvVars gets all env vars that are required
 // for hw test execution configs.
 func GetHwConfigsEnvVars() []string {
