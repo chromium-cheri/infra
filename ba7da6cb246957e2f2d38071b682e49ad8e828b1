@@ -50,6 +50,30 @@
       ],
       "revId": "ba7da6cb246957e2f2d38071b682e49ad8e828b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd5c705_cadb73a4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-08-02T17:43:57Z",
+      "side": 1,
+      "message": "That\u0027s my bad. It\u0027s an old comment that I forgot to remove after I refactored the code.",
+      "parentUuid": "03a5e814_07415ad1",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 71
+      },
+      "revId": "ba7da6cb246957e2f2d38071b682e49ad8e828b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
