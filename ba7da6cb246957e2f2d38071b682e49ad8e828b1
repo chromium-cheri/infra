@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a5e814_07415ad1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-02T01:17:46Z",
+      "side": 1,
+      "message": "where is this \"media\" used in NewReader? Does NewReader always read the whole rawContent?  \n\nLooks like json is only for attrs and media only for content?",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "05a49f6c_f3af2242",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t// Android build API server returns the whole file content when \u0027alt\u003dmedia\u0027\n\t// is specified.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba7da6cb246957e2f2d38071b682e49ad8e828b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

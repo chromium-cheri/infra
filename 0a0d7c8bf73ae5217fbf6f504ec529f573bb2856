@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf6861b_50a87d34",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-02T01:17:46Z",
+      "side": 1,
+      "message": "nit: maybe can use different message prefix for easier debugging in the future.",
+      "range": {
+        "startLine": 117,
+        "startChar": 26,
+        "endLine": 117,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5cc0933c_cc3ea676",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"android client new request: %w\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/downloader/client.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"android client do request: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a0d7c8bf73ae5217fbf6f504ec529f573bb2856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
