@@ -142,6 +142,9 @@ func getTestPlan(config *suschpb.SchedulerConfig) *requestpb.Request_TestPlan {
 	if config.GetTestArgs() != "" && len(testPlan.GetSuite()) > 0 {
 		testPlan.Suite[0].TestArgs = config.GetTestArgs()
 	}
+	if config.GetEnableAutotestSharding() {
+		testPlan.EnableAutotestSharding = true
+	}
 
 	return testPlan
 }
