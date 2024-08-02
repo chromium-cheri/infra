@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51535cbd_84f2c564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-02T20:37:41Z",
+      "side": 1,
+      "message": "So is b/356753023 an actual bug or WAI?\n\nIs the change needed because it\u0027s a special case that needs to be handled for single tests or it\u0027s a regression due to a recent change in tauto?",
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cceeda2_4669113a",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-02T20:37:41Z",
+      "side": 1,
+      "message": "nit: Autotest -\u003e tauto?",
+      "fixSuggestions": [
+        {
+          "fixId": "c95e8fe0_a860f41c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "\t\t// If tauto only contains one test case, associate all artifacts\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cfd478_c511e582",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-02T20:37:41Z",
+      "side": 1,
+      "message": "is artifactDir ever be \"\"?",
+      "fixSuggestions": [
+        {
+          "fixId": "53e89bf3_0c457301",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\t\tif len(r.Autotest.TestCases) \u003d\u003d 1 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd9f1b1_83ed341e",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-02T20:37:41Z",
+      "side": 1,
+      "message": "nit: add a var to cap the len to min commonDir \u0026 path and use here?",
+      "fixSuggestions": [
+        {
+          "fixId": "3dce1bd8_2b0f3731",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 0
+              },
+              "replacement": "\tminLen :\u003d len(commonDir)\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "\t\tif len(path) \u003c minLen {\n\t\t\tminLen \u003d len(path)\n\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 433,
+                "startChar": 0,
+                "endLine": 434,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor i :\u003d 0; i \u003c minLen; i++ {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
