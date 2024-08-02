@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab0fea4_522fab82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-02T21:40:21Z",
+      "side": 1,
+      "message": "Is there a way to tell when it runs on TRv2 or not? Otherwise users will be confused why it\u0027s populated sometimes but not all the time.",
+      "parentUuid": "6cf498a7_c4b6d47a",
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cceeda2_4669113a",
