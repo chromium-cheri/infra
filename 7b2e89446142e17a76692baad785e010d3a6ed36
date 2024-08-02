@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0bf41a_97138ced",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-08-02T19:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21deae56_1113ec26",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "7b2e89446142e17a76692baad785e010d3a6ed36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3982de64_94a49591",
@@ -62,6 +86,30 @@
           ]
         }
       ],
+      "revId": "7b2e89446142e17a76692baad785e010d3a6ed36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade85bd1_e951358a",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-08-02T19:47:00Z",
+      "side": 1,
+      "message": "Done. Set to `setPowerTimeout` (10s), which is used for the RPM service.",
+      "parentUuid": "3982de64_94a49591",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 34
+      },
       "revId": "7b2e89446142e17a76692baad785e010d3a6ed36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
