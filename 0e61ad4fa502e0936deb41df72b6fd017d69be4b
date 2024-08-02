@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf498a7_c4b6d47a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-08-02T21:18:51Z",
+      "side": 1,
+      "message": "\u003e So is b/356753023 an actual bug or WAI?\n\nIt is somewhat WAI; we were aware of this limitation and noted it in the user guide. Legacy tauto does not capture the test result dir, while TRv2 runs do, so we were hoping that in due time this problem will be solved.\n\nThat said, there are still a large number of builds that run on legacy, and given that we won\u0027t be getting help to address this at the root level (tauto framework itself), so this can help in the transition period.",
+      "parentUuid": "51535cbd_84f2c564",
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cceeda2_4669113a",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30549700_3a1910f8",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-08-02T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cceeda2_4669113a",
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9cfd478_c511e582",
@@ -84,6 +120,24 @@
           ]
         }
       ],
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b892a180_43978698",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-08-02T21:18:51Z",
+      "side": 1,
+      "message": "Yes, it is a flag set by the parent recipe/container that executes the result_adapter binary so it can be empty if not set.",
+      "parentUuid": "c9cfd478_c511e582",
       "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +193,24 @@
           ]
         }
       ],
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b7e28e_3c895275",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-08-02T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcd9f1b1_83ed341e",
       "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
