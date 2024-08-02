@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bc9f73_4dabfb25",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-08-02T12:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d163db_7e25a328",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "revId": "921e34e085c53cf9f557ffb775a4bd01846883a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb773925_43069a99",
@@ -75,6 +99,30 @@
       "writtenOn": "2024-08-01T23:05:30Z",
       "side": 1,
       "message": "I think I see that this implements `grpc.ServiceRegistrar`. Should be okay. How did you test this?",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "921e34e085c53cf9f557ffb775a4bd01846883a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0f6ca6_c00e416b",
+        "filename": "go/src/infra/device_manager/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-08-02T12:22:09Z",
+      "side": 1,
+      "message": "Added more detail to the commit description on how I tested this.\n\n\nCopied here for convenience - LMK if this LGTY: \n\n- Setting up Device Manager local server\n- Called ListDevices from Milo local server and got an empty response \"\n\n)]}\u0027\n{}\n\n- Also used `grpcurl`\n\n$ grpcurl -plaintext -H \"Authorization: Bearer $(gcloud auth print-identity-token)\" localhost:50051 list chromiumos.test.api.DeviceLeaseService\nchromiumos.test.api.DeviceLeaseService.ExtendLease\nchromiumos.test.api.DeviceLeaseService.GetDevice\nchromiumos.test.api.DeviceLeaseService.LeaseDevice\nchromiumos.test.api.DeviceLeaseService.ListDevices\nchromiumos.test.api.DeviceLeaseService.ReleaseDevice",
+      "parentUuid": "cb773925_43069a99",
       "range": {
         "startLine": 55,
         "startChar": 36,
