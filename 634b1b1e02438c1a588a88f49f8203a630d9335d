@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9149b8d8_909530f7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-02T22:40:51Z",
+      "side": 1,
+      "message": "maybe this too? I vaguely remember I added that there too.",
+      "range": {
+        "startLine": 196,
+        "startChar": 63,
+        "endLine": 196,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4902ad5_c461098c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "        proxy_cache_key       $request_method$uri$is_args$args;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "634b1b1e02438c1a588a88f49f8203a630d9335d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
