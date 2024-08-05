@@ -17,7 +17,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -410,41 +409,36 @@ hello world!
 	}
 }
 
-// Test that test IDs are escaped such that
-// ResultDB doesn't reject them as invalid. (See crbug.com/1446084.)
-//
-// After ResultDB starts accepting Unicode printable runes in test IDs,
-// the escaping and this test will stop being needed and should be removed.
-func TestTestID(t *testing.T) {
-	// resultDBTestIDRE is testIDRe copied from https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/test_result.go;l=46;drc=a451504a113a97b75c0f490df0e3850720568ef2.
-	resultDBTestIDRE := regexp.MustCompile(`^[[:print:]]{1,512}$`)
-
+// Test that test IDs are truncated such that
+// ResultDB doesn't reject them as invalid.
+func TestToResultDBTestID(t *testing.T) {
 	for _, tc := range [...]struct {
 		name string
 		in   string
 		want string
 	}{
 		{
-			name: "ASCII only",
-			in:   "TestASCIIOnly",
-			want: "TestASCIIOnly",
+			name: "Too short for truncation",
+			in:   strings.Repeat("a", 512-16),
+			want: strings.Repeat("a", 512-16),
 		},
 		{
-			name: "one printable Unicode rune",
-			in:   "TestVariousDeadlines/5µs",
-			want: "TestVariousDeadlines/5(U+00B5)s",
+			name: "Just long enough to be truncated",
+			in:   strings.Repeat("a", 512-15),
+			want: strings.Repeat("a", 512-16-3) + "...78161ad5d60ffb9a",
 		},
 		{
-			name: "multiple printable Unicode runes",
-			in:   "TestTempDir/äöüéè",
-			want: "TestTempDir/(U+00E4)(U+00F6)(U+00FC)(U+00E9)(U+00E8)",
+			name: "Very long",
+			in:   strings.Repeat("a", 1000),
+			want: strings.Repeat("a", 512-16-3) + "...291e9a6c66994949",
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got := maybeEscape(tc.in)
-			if !resultDBTestIDRE.MatchString(got) {
-				t.Errorf("got %q, doesn't match %q", got, resultDBTestIDRE)
-			} else if got != tc.want {
+			got := toResultDBTestID(tc.in)
+			if len(got) > 512 {
+				t.Errorf("got exceeded max length: %q", got)
+			}
+			if got != tc.want {
 				t.Errorf("got %q, want %q", got, tc.want)
 			}
 		})

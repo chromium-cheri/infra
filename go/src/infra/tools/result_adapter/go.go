@@ -8,6 +8,8 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/sha1"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -15,7 +17,6 @@ import (
 	"sort"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -151,31 +152,6 @@ type TestEvent struct {
 	Test    string
 	Elapsed float64 // seconds
 	Output  string
-}
-
-// maybeEscape returns s unmodified if it consists entirely of ASCII runes,
-// or else with each non-ASCII rune replaced by its hex Unicode code point
-// inside round brackets. For example, "TestNameIsASCII" is returned as is,
-// but "TestSeeሴLater" is escaped to "TestSee(U+1234)Later".
-func maybeEscape(s string) string {
-	for i, r := range s {
-		if r < utf8.RuneSelf {
-			continue
-		}
-		// Rare case: at least one non-ASCII rune, so need to escape.
-		var b strings.Builder
-		b.WriteString(s[:i]) // Fast-forward to first non-ASCII rune.
-		for _, r := range s[i:] {
-			if r < utf8.RuneSelf {
-				b.WriteByte(byte(r))
-			} else {
-				b.WriteString(fmt.Sprintf("(%U)", r))
-			}
-		}
-		return b.String()
-	}
-	// Common case.
-	return s
 }
 
 // PackageRecord represents the results of a single package.
@@ -326,12 +302,8 @@ func (tr *TestRecord) ingest(te *TestEvent) {
 func (tr *TestRecord) toProto(ctx context.Context, packagePassed bool) *sinkpb.TestResult {
 	result := &sinkpb.TestResult{}
 
-	// Test names in Go may contain Unicode printable runes, but
-	// ResultDB currently only allows ASCII printable runes. See crbug.com/1446084.
-	// Work around that by temporarily escaping non-ASCII test names to ASCII.
-	// TODO(crbug.com/1446084): Drop maybeEscape after the ResultDB fix rolls out.
-	testID := fmt.Sprintf("%s.%s", tr.PackageName, maybeEscape(tr.TestName))
-	result.TestId = testID
+	testID := fmt.Sprintf("%s.%s", tr.PackageName, tr.TestName)
+	result.TestId = toResultDBTestID(testID)
 
 	switch tr.Result {
 	case "pass", "bench":
@@ -370,6 +342,21 @@ func (tr *TestRecord) toProto(ctx context.Context, packagePassed bool) *sinkpb.T
 	result.Duration = durationpb.New(time.Duration(int64(tr.Elapsed * float64(time.Second))))
 	result.StartTime = timestamppb.New(tr.Started)
 	return result
+}
+
+// toResultDBTestID converts the given raw test ID into
+// a valid ResultDB test ID. It is assumed testID only contains
+// printable unicode runes.
+func toResultDBTestID(testID string) string {
+	const maxLength = 512 // bytes
+	const hashLength = 8  // bytes
+	// Multiply bytes by 2 to get hex-encoded length.
+	if len(testID) > maxLength-(hashLength*2) {
+		truncatedID := truncateString(testID, maxLength-(hashLength*2))
+		hash := sha1.Sum([]byte(testID))
+		return truncatedID + hex.EncodeToString(hash[:hashLength])
+	}
+	return testID
 }
 
 // GoTestRenderer takes a go test -json event stream and renders it as text.
