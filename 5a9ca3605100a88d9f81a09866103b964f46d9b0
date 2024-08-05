@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e8d893b_c19606e4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-05T17:55:26Z",
+      "side": 1,
+      "message": "I think the reason `runAmtManagerAction` is its own function is to facilitate unit testing: I am not sure we can test `run` directly without using mocks and creating significant additional work.",
+      "parentUuid": "abcddc20_200c2150",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4b5f35e_a93cf612",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-05T16:35:32Z",
       "side": 1,
       "message": "that seems need to be separated\n1) validation move to cleanAndValidateFlags\n2) remove function and add logic to create instance in place where the function is called.",
+      "range": {
+        "startLine": 122,
+        "startChar": 30,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4ea1b4_72235cba",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-05T17:55:26Z",
+      "side": 1,
+      "message": "1) The purpose of the `switch` is to control whether we call `createAmtManager` to create a new peripheral or run the deletion code (part of crrev/c/5762937). I got this by following the examples [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/audio_latency_toolkit.go#131) and [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go#137).\n2) See [this comment](https://chromium-review.googlesource.com/c/infra/infra/+/5738689/comment/abcddc20_200c2150/): `runAmtManagerAction` is a separate function to facilitate testing. If we put everything under `run` it will be hard to test.",
+      "parentUuid": "c4b5f35e_a93cf612",
       "range": {
         "startLine": 122,
         "startChar": 30,
