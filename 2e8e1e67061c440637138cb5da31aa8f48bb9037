@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b984d81_3564aa99",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T17:31:33Z",
+      "side": 1,
+      "message": "I think this should at least print a log message/warning and maybe also have the original input ID added as non-truncated, non-indexed metadata? Otherwise teams could end up with multiple tests which all get silently truncated to the same test ID?\n\nOriginally I was thinking that we should just improve the error message to allow teams with too-long IDs to debug them - I think currently this CL could make the problem worse by introducing spooky action at a distance :/",
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
