@@ -6,7 +6,6 @@ package hashfs
 
 import (
 	"bytes"
-	"compress/gzip"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -25,6 +24,7 @@ import (
 
 	log "github.com/golang/glog"
 	"github.com/klauspost/compress/zstd"
+	"github.com/klauspost/pgzip"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
 
@@ -115,7 +115,7 @@ func loadFile(ctx context.Context, fname string) ([]byte, error) {
 		r = zd.IOReadCloser()
 	} else if isGzip(magicBytes) {
 		clog.Infof(ctx, "fs_state is gzip compressed")
-		r, err = gzip.NewReader(f)
+		r, err = pgzip.NewReader(f)
 		if err != nil {
 			return nil, err
 		}
@@ -460,7 +460,7 @@ func saveFile(ctx context.Context, fname string, data []byte, useZstd bool, comp
 		w, err = zstd.NewWriter(f, opts...)
 	} else {
 		clog.Infof(ctx, "using gzip compression (level %d)", compLevel)
-		w, err = gzip.NewWriterLevel(f, compLevel)
+		w, err = pgzip.NewWriterLevel(f, compLevel)
 	}
 	if err != nil {
 		f.Close()
