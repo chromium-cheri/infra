@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e64546_9247cf70",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1207055
+      },
+      "writtenOn": "2024-08-05T17:01:13Z",
+      "side": 1,
+      "message": "Is it OK to add linux-arm64 target as well? Thx",
+      "range": {
+        "startLine": 1570,
+        "startChar": 17,
+        "endLine": 1570,
+        "endChar": 33
+      },
+      "revId": "5ab051e3a7877e4abb73f0c561c6dd9b889957f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
