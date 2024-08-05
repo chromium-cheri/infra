@@ -99,6 +99,24 @@
       "parentUuid": "11e15007_371b9fc2",
       "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6913ea_70341f87",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-05T19:29:56Z",
+      "side": 1,
+      "message": "\u003e original input ID added as non-truncated, non-indexed metadata? \n\nStated or unstated, there are length limits on all fields... I don\u0027t think there is much value in having a second \"longer test ID\" field as 512 bytes should be more than enough for anything sensible. And then we\u0027d again have the issue of people blowing through the length limit of the \"longer test ID\" field.\n\n\u003e we should just improve the error message to allow teams with too-long IDs to debug them\n\nWe could make rdb stream do a pre-validation and dump the erroneous test ID in the log (or error message?).",
+      "parentUuid": "e3a2f7c8_0b35ccb1",
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
