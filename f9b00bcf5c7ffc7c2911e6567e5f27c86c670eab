@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbc54bb_76a6f46d",
+        "filename": "go/src/infra/build/siso/webui/_steps.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-05T13:00:57Z",
+      "side": 1,
+      "message": "I don\u0027t know where to comment. But when I tested this CL locally, the fields look sortable/selectable, but ignored.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "f9b00bcf5c7ffc7c2911e6567e5f27c86c670eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
