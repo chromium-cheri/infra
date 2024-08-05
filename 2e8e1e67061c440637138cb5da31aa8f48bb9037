@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91fb43d7_33a9641d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-05T19:20:26Z",
+      "side": 1,
+      "message": "Would you like this CL applied to all languages or not at all?\n\n- I think we\u0027d like to keep the ResultDB data model as-is and not support arbitrary test ID lengths.\n- Language-specific test frameworks are not very amenible to change.\n- Result_adapter seems like a good middle-ground and where we have done other work to adapt results to rdb schema (e.g. failure reason extraction).",
+      "parentUuid": "a562c4c9_119c49f5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b984d81_3564aa99",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
