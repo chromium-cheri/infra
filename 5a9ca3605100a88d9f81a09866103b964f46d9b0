@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d257addf_3f030233",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-05T18:58:30Z",
+      "side": 1,
+      "message": "ok. then let move all creation and call UpdateMachineLSE inside the function where we do the testing. (not sure if we need test simple code in this case)\n\nthen just call function `return updateInventory(...) `\n\nand inside\n1) keep the switch\n2) update inventory is everything is good.\n3) schedule deployment task for the DUT.\n\nWhat test cases we try to test in this function?",
+      "parentUuid": "4e8d893b_c19606e4",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4b5f35e_a93cf612",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "1) The purpose of the `switch` is to control whether we call `createAmtManager` to create a new peripheral or run the deletion code (part of crrev/c/5762937). I got this by following the examples [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/audio_latency_toolkit.go#131) and [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go#137).\n2) See [this comment](https://chromium-review.googlesource.com/c/infra/infra/+/5738689/comment/abcddc20_200c2150/): `runAmtManagerAction` is a separate function to facilitate testing. If we put everything under `run` it will be hard to test.",
       "parentUuid": "c4b5f35e_a93cf612",
+      "range": {
+        "startLine": 122,
+        "startChar": 30,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303f22dd_0a7c7502",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-05T18:58:30Z",
+      "side": 1,
+      "message": "1) just switch function does not make a sense (just extra coding) and extra complexity to read. can be done like that (i am ok to keep it as option)\n2) ack.\n\nclosing to continue in another comment.",
+      "parentUuid": "fb4ea1b4_72235cba",
       "range": {
         "startLine": 122,
         "startChar": 30,
