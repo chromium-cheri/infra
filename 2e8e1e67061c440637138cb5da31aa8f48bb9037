@@ -81,6 +81,24 @@
       "parentUuid": "4b984d81_3564aa99",
       "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a2f7c8_0b35ccb1",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-05T19:22:04Z",
+      "side": 1,
+      "message": "I\u0027m quite happy to drop this CL too, was mainly offering it as a quick and still robust fix for your issue as I don\u0027t think it is worth investing too much time into it.",
+      "parentUuid": "11e15007_371b9fc2",
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
