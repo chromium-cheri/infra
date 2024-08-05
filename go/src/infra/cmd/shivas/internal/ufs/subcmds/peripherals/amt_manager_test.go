@@ -47,6 +47,10 @@ func TestAmtManager(t *testing.T) {
 					cmd:  &manageAmtManagerCmd{dutName: "dut", amtHostname: " "},
 					want: []string{errNoHostname},
 				},
+				{
+					cmd:  &manageAmtManagerCmd{mode: actionDelete},
+					want: []string{errDUTMissing},
+				},
 			}
 			for _, tt := range errTests {
 				err := tt.cmd.cleanAndValidateFlags()
@@ -76,6 +80,23 @@ func TestAmtManager(t *testing.T) {
 			_, err := c.runAmtManagerAction()
 			if err != nil {
 				t.Errorf("unable to add  AMT manager: %v; want nil", err)
+			}
+		})
+	})
+
+	t.Run("delete action", func(t *testing.T) {
+		// Valid case
+		c := &manageAmtManagerCmd{
+			dutName: "dut",
+			mode:    actionDelete,
+		}
+		t.Run("valid runAmtManagerAction", func(t *testing.T) {
+			res, err := c.runAmtManagerAction()
+			if err != nil {
+				t.Errorf("unable to delete AMT manager: %v; want nil", err)
+			}
+			if res != nil {
+				t.Errorf("AMT manager not deleted got: %v; want nil", err)
 			}
 		})
 	})

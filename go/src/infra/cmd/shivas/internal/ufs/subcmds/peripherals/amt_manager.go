@@ -24,7 +24,8 @@ import (
 )
 
 var (
-	AddPeripheralAMTCmd = amtManagerCmd(actionAdd)
+	AddPeripheralAMTCmd    = amtManagerCmd(actionAdd)
+	DeletePeripheralAMTCmd = amtManagerCmd(actionDelete)
 )
 
 // amtManagerCmd creates a command for adding, removing or updating AMT details for a DUT.
@@ -123,6 +124,8 @@ func (c *manageAmtManagerCmd) runAmtManagerAction() (*lab.AMTManager, error) {
 	switch c.mode {
 	case actionAdd:
 		return c.createAmtManager()
+	case actionDelete:
+		return nil, nil
 	default:
 		return nil, errors.Reason("unknown action: %d", c.mode).Err()
 	}
@@ -143,10 +146,17 @@ func (c *manageAmtManagerCmd) cleanAndValidateFlags() error {
 	if len(c.dutName) == 0 {
 		errStrs = append(errStrs, errDUTMissing)
 	}
+	if c.mode == actionDelete {
+		return c.checkErrStr(errStrs)
+	}
 	c.amtHostname = strings.TrimSpace(c.amtHostname)
 	if c.amtHostname == "" {
 		errStrs = append(errStrs, errNoHostname)
 	}
+	return c.checkErrStr(errStrs)
+}
+
+func (c *manageAmtManagerCmd) checkErrStr(errStrs []string) error {
 	if len(errStrs) == 0 {
 		return nil
 	}
