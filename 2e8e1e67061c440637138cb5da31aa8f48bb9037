@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a562c4c9_119c49f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T17:32:20Z",
+      "side": 1,
+      "message": "Also - why is this specific to Go test IDs? I believe the bug as filed could happen for any test IDs?\n\nI\u0027m not sure that result_adapter is the right place to handle this",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b984d81_3564aa99",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
