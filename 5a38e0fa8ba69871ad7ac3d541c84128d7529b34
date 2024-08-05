@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adaf4a27_5e3b553f",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-05T20:17:36Z",
+      "side": 1,
+      "message": "This is unfortunate (here and in other indices on `tags`). Looks like we index all of tags just to be able to query \"builder:\u003cname\u003e\" tag. These indices are beefiest by far (~600 GB, where I suspect without \"tags\" they would be ~50 GB, like the rest of composite indices). Most of this index is never queried.\n\nBuilder should have been a dedicated field instead, and the composite index built with it explicitly.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 14
+      },
+      "revId": "5a38e0fa8ba69871ad7ac3d541c84128d7529b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
