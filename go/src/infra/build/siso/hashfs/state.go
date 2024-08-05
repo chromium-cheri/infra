@@ -45,17 +45,22 @@ type IgnoreFunc func(context.Context, string) bool
 
 // Option is an option for HashFS.
 type Option struct {
-	StateFile   string
+	StateFile     string // filename that HashFS saves its state to
+	CompressZstd  bool   // compress fs state using zstd instead of gzip
+	CompressLevel int    // compression level (0 = uncompressed, 1 = fastest, 10 = best)
+	OSFSOption    osfs.Option
+
 	DataSource  DataSource
 	OutputLocal OutputLocalFunc
 	Ignore      IgnoreFunc
-	OSFSOption  osfs.Option
 	CogFS       *cogutil.Client
 }
 
 // RegisterFlags registers flags for the option.
 func (o *Option) RegisterFlags(flagSet *flag.FlagSet) {
 	flagSet.StringVar(&o.StateFile, "fs_state", defaultStateFile, "fs state filename")
+	flagSet.BoolVar(&o.CompressZstd, "fs_state_use_zstd", false, "compress fs state using zstd instead of gzip")
+	flagSet.IntVar(&o.CompressLevel, "fs_state_compression_level", 3, "fs state compression level (0 = uncompressed, 1 = fastest, 10 = best)")
 	o.OSFSOption.RegisterFlags(flagSet)
 }
 
@@ -476,7 +481,7 @@ func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
 }
 
 // Save persists state in fname.
-func Save(ctx context.Context, fname string, state *pb.State) error {
+func Save(ctx context.Context, state *pb.State, fname string, useZstd bool, compLevel int) error {
 	defer func() {
 		r := recover()
 		if r == nil {
