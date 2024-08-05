@@ -45,17 +45,22 @@ type IgnoreFunc func(context.Context, string) bool
 
 // Option is an option for HashFS.
 type Option struct {
-	StateFile   string
+	StateFile     string // filename that HashFS saves its state to
+	CompressZstd  bool   // compress fs state using zstd instead of gzip
+	CompressLevel int    // compression level (0 = uncompressed, 1 = fastest, 10 = best)
+	OSFSOption    osfs.Option
+
 	DataSource  DataSource
 	OutputLocal OutputLocalFunc
 	Ignore      IgnoreFunc
-	OSFSOption  osfs.Option
 	CogFS       *cogutil.Client
 }
 
 // RegisterFlags registers flags for the option.
 func (o *Option) RegisterFlags(flagSet *flag.FlagSet) {
 	flagSet.StringVar(&o.StateFile, "fs_state", defaultStateFile, "fs state filename")
+	flagSet.BoolVar(&o.CompressZstd, "fs_state_use_zstd", false, "compress fs state using zstd instead of gzip")
+	flagSet.IntVar(&o.CompressLevel, "fs_state_compression_level", 3, "fs state compression level (0 = uncompressed, 1 = fastest, 10 = best)")
 	o.OSFSOption.RegisterFlags(flagSet)
 }
 
@@ -433,7 +438,7 @@ func newStateEntry(ent *pb.Entry, ftime time.Time, dataSource DataSource, osfs *
 	return e, entType
 }
 
-func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
+func saveFile(ctx context.Context, fname string, data []byte, useZstd bool, compLevel int) (retErr error) {
 	f, err := os.CreateTemp(filepath.Dir(fname), filepath.Base(fname)+".*")
 	if err != nil {
 		return err
@@ -444,7 +449,19 @@ func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
 		}
 	}()
 	clog.Infof(ctx, "save fs_state in temp %s", f.Name())
-	w, err := zstd.NewWriter(f, zstd.WithEncoderCRC(true), zstd.WithZeroFrames(true))
+	var w io.WriteCloser
+	if useZstd {
+		clog.Infof(ctx, "using zstd compression (level %d)", compLevel)
+		opts := []zstd.EOption{
+			zstd.WithEncoderCRC(true),
+			zstd.WithEncoderLevel(zstd.EncoderLevelFromZstd(compLevel)),
+			zstd.WithZeroFrames(true),
+		}
+		w, err = zstd.NewWriter(f, opts...)
+	} else {
+		clog.Infof(ctx, "using gzip compression (level %d)", compLevel)
+		w, err = gzip.NewWriterLevel(f, compLevel)
+	}
 	if err != nil {
 		f.Close()
 		return err
@@ -476,7 +493,7 @@ func saveFile(ctx context.Context, fname string, data []byte) (retErr error) {
 }
 
 // Save persists state in fname.
-func Save(ctx context.Context, fname string, state *pb.State) error {
+func Save(ctx context.Context, state *pb.State, fname string, useZstd bool, compLevel int) error {
 	defer func() {
 		r := recover()
 		if r == nil {
@@ -511,7 +528,7 @@ func Save(ctx context.Context, fname string, state *pb.State) error {
 	durMarshal := time.Since(start)
 
 	start = time.Now()
-	err = saveFile(ctx, fname, b)
+	err = saveFile(ctx, fname, b, useZstd, compLevel)
 	if err != nil {
 		return err
 	}
