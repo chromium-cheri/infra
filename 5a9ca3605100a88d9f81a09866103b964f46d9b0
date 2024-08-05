@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcddc20_200c2150",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-05T16:35:32Z",
+      "side": 1,
+      "message": "i think better to replace with folloving\n```\nperipherals :\u003d lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()\nswitch c.mode {\ncase actionAdd:\n        peripherals.AmtManager \u003d \u0026lab.AMTManager{\n\t\tHostname: c.amtHostname,\n\t}\ndefault:\n\treturn errors.Reason(\"unknown action: %d\", c.mode).Err()\n}\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b5f35e_a93cf612",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-05T16:35:32Z",
+      "side": 1,
+      "message": "that seems need to be separated\n1) validation move to cleanAndValidateFlags\n2) remove function and add logic to create instance in place where the function is called.",
+      "range": {
+        "startLine": 122,
+        "startChar": 30,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
