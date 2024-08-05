@@ -16,6 +16,24 @@
       "message": "Information question: Does these filters still require the Dockerfile? How is the yaml used?",
       "revId": "90f009ef548522e05e4b53b49b045266045193c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24980b63_8ccc7e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-08-05T19:12:26Z",
+      "side": 1,
+      "message": "This CL is just to move the code over. Dockerfile will come later once its added to the container_uprev service. Yaml gives the instructions to the CIPD builder to create the CIPD packages for these filters",
+      "parentUuid": "b488d3d2_7006e0c1",
+      "revId": "90f009ef548522e05e4b53b49b045266045193c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
