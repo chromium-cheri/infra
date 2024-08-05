@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b8c636_733a2ea0",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-05T06:08:23Z",
+      "side": 1,
+      "message": "Where are these inputs used?",
+      "range": {
+        "startLine": 484,
+        "startChar": 62,
+        "endLine": 484,
+        "endChar": 89
+      },
+      "revId": "fa768a68ad4b38bbcfd0e4ce6f5cc9bdb97cda26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
