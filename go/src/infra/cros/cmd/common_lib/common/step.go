@@ -17,7 +17,8 @@ import (
 func AddLinksToStepSummaryMarkdown(
 	step *build.Step,
 	testhausURL string,
-	gcsLink string) {
+	gcsLink string,
+	botListURL string) {
 
 	links := []string{}
 	if testhausURL != "" {
@@ -25,6 +26,9 @@ func AddLinksToStepSummaryMarkdown(
 	}
 	if gcsLink != "" {
 		links = append(links, fmt.Sprintf("* [Test Artifacts Gcs Link](%s)", gcsLink))
+	}
+	if botListURL != "" {
+		step.SetSummaryMarkdown(fmt.Sprintf("* [Bot list Link](%s)", botListURL))
 	}
 
 	if len(links) > 0 {
