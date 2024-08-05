@@ -31,6 +31,7 @@ require (
 	github.com/bazelbuild/remote-apis v0.0.0-20240215191509-9ff14cecffe5
 	github.com/bazelbuild/remote-apis-sdks v0.0.0-20240603203232-1716b7d0a075
 	github.com/beevik/etree v1.4.0
+	github.com/biogo/hts v1.4.5
 	github.com/bmatcuk/doublestar v1.3.4
 	github.com/cenkalti/backoff/v4 v4.3.0
 	github.com/containerd/cgroups v1.0.4
@@ -133,8 +134,6 @@ require (
 	k8s.io/metrics v0.22.12
 	sigs.k8s.io/yaml v1.3.0
 )
-
-require github.com/klauspost/pgzip v1.2.6 // indirect
 
 require (
 	cloud.google.com/go/auth v0.7.2 // indirect

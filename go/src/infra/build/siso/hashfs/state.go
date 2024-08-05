@@ -6,6 +6,7 @@ package hashfs
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -22,9 +23,9 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/biogo/hts/bgzf"
 	log "github.com/golang/glog"
 	"github.com/klauspost/compress/zstd"
-	"github.com/klauspost/pgzip"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
 
@@ -115,9 +116,17 @@ func loadFile(ctx context.Context, fname string) ([]byte, error) {
 		r = zd.IOReadCloser()
 	} else if isGzip(magicBytes) {
 		clog.Infof(ctx, "fs_state is gzip compressed")
-		r, err = pgzip.NewReader(f)
+		r, err = bgzf.NewReader(f, 0)
 		if err != nil {
-			return nil, err
+			if errors.Is(err, bgzf.ErrNoBlockSize) {
+				// Not a BGZF file, try to read it as a regular gzip file.
+				clog.Infof(ctx, "not bgzf, retrying as regular gzip")
+				f.Seek(0, io.SeekStart)
+				r, err = gzip.NewReader(f)
+				if err != nil {
+					return nil, err
+				}
+			}
 		}
 	} else {
 		return nil, errors.New("unknown compression format, neither gzip nor zstd?")
@@ -460,7 +469,7 @@ func saveFile(ctx context.Context, fname string, data []byte, useZstd bool, comp
 		w, err = zstd.NewWriter(f, opts...)
 	} else {
 		clog.Infof(ctx, "using gzip compression (level %d)", compLevel)
-		w, err = pgzip.NewWriterLevel(f, compLevel)
+		w, err = bgzf.NewWriterLevel(f, compLevel, 8)
 	}
 	if err != nil {
 		f.Close()
