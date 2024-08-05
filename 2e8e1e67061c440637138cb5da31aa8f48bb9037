@@ -39,6 +39,24 @@
       "message": "I think this should at least print a log message/warning and maybe also have the original input ID added as non-truncated, non-indexed metadata? Otherwise teams could end up with multiple tests which all get silently truncated to the same test ID?\n\nOriginally I was thinking that we should just improve the error message to allow teams with too-long IDs to debug them - I think currently this CL could make the problem worse by introducing spooky action at a distance :/",
       "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e15007_371b9fc2",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-05T19:16:51Z",
+      "side": 1,
+      "message": "\u003e Otherwise teams could end up with multiple tests which all get silently truncated to the same test ID?\n\nWith a 64-bit hash, we\u0027d need about 2^32 (4 billion) test IDs with the same 400+ character prefix before we expect to have one collision (birthday problem), assuming non-adversarial test ID source. Chromium, our largest customer, has ~1 million unique test IDs.\n\nWhat is the spooky action at a distance?",
+      "parentUuid": "4b984d81_3564aa99",
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
