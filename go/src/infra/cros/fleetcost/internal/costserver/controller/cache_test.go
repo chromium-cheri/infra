@@ -27,18 +27,18 @@ func TestStoreCachedCostResult(t *testing.T) {
 
 	tf := testsupport.NewFixture(context.Background(), t)
 
-	_, readErr := controller.ReadValidCachedCostResult(tf.Ctx, "fake-hostname")
+	_, _, readErr := controller.ReadValidCachedCostResult(tf.Ctx, "fake-hostname")
 	if !datastore.IsErrNoSuchEntity(readErr) {
 		t.Errorf("unexpected error in empty db: %s", readErr)
 	}
 
 	if err := controller.StoreCachedCostResult(tf.Ctx, "fake-hostname", &models.CostResult{
 		DedicatedCost: 30,
-	}); err != nil {
+	}, nil); err != nil {
 		t.Errorf("unexpected error when filling cache: %s", err)
 	}
 
-	result, readErr := controller.ReadValidCachedCostResult(tf.Ctx, "fake-hostname")
+	result, _, readErr := controller.ReadValidCachedCostResult(tf.Ctx, "fake-hostname")
 	if readErr != nil {
 		t.Errorf("error writing cache record: %s", readErr)
 	}
@@ -56,11 +56,11 @@ func TestReadOldCachedResultIsNotFailure(t *testing.T) {
 	tf := testsupport.NewFixture(context.Background(), t)
 	if err := controller.StoreCachedCostResult(tf.Ctx, "fake-hostname", &models.CostResult{
 		DedicatedCost: 30,
-	}); err != nil {
+	}, nil); err != nil {
 		t.Errorf("unexpected error when filling cache: %s", err)
 	}
 	tf.AdvanceClock(5 * time.Hour)
-	result, err := controller.ReadValidCachedCostResult(tf.Ctx, "fake-hostname")
+	result, _, err := controller.ReadValidCachedCostResult(tf.Ctx, "fake-hostname")
 	if result != nil {
 		t.Errorf("expected result to be nil not %v", result)
 	}
