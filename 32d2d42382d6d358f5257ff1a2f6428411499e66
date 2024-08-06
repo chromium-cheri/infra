@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a20a3b4_e0dcd27a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-06T21:22:31Z",
+      "side": 1,
+      "message": "Add debug messages to log all cases  \n set power by http request pass or fail\n set power by rpm service pass or fail",
+      "revId": "32d2d42382d6d358f5257ff1a2f6428411499e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
