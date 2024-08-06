@@ -22,6 +22,30 @@
       },
       "revId": "5ab051e3a7877e4abb73f0c561c6dd9b889957f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1cc39d_04c5f551",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-06T00:46:30Z",
+      "side": 1,
+      "message": "I think there is no linux-aarch64 prebuilt in pip: https://pypi.org/project/h5py/#files.\nWeirdly they do have linux-aarch64 prebuild in travis but I can\u0027t find where they published those. Is linux-arm64 required? It may take sometime to figure out how to build everything ourselves.",
+      "parentUuid": "81e64546_9247cf70",
+      "range": {
+        "startLine": 1570,
+        "startChar": 17,
+        "endLine": 1570,
+        "endChar": 33
+      },
+      "revId": "5ab051e3a7877e4abb73f0c561c6dd9b889957f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
