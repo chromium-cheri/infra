@@ -46,6 +46,30 @@
       },
       "revId": "5ab051e3a7877e4abb73f0c561c6dd9b889957f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e566156_002ec368",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1207055
+      },
+      "writtenOn": "2024-08-06T17:23:59Z",
+      "side": 1,
+      "message": "We do have linux-arm64 bots that need to run tensorflow lite and h5py is one of its dependency. While it is not a priority right now to have it, it is a nice to have if there is not too much hassle. If that is too much effort to implement it now, please skip linux-arm64. Thx",
+      "parentUuid": "9e1cc39d_04c5f551",
+      "range": {
+        "startLine": 1570,
+        "startChar": 17,
+        "endLine": 1570,
+        "endChar": 33
+      },
+      "revId": "5ab051e3a7877e4abb73f0c561c6dd9b889957f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
