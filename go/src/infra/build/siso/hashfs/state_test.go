@@ -71,7 +71,17 @@ func TestLoadSave(t *testing.T) {
 		t.Errorf("Save(...) missing gzip header, diff -want +got:\n%s", diff)
 	}
 
-	t.Logf("second load (from gzip)")
+	t.Logf("second load (from gzip, zstd is disabled)")
+	loadedState, err = hashfs.Load(ctx, opts)
+	if err != nil {
+		t.Errorf("Load(...)=%v, %v; want nil err", loadedState, err)
+	}
+	if diff := cmp.Diff(savedState, loadedState, protocmp.Transform()); diff != "" {
+		t.Errorf("Load(...) diff -want +got:\n%s", diff)
+	}
+
+	t.Logf("second load (from gzip, zstd is enabled)")
+	opts.CompressZstd = true
 	loadedState, err = hashfs.Load(ctx, opts)
 	if err != nil {
 		t.Errorf("Load(...)=%v, %v; want nil err", loadedState, err)
@@ -81,7 +91,6 @@ func TestLoadSave(t *testing.T) {
 	}
 
 	t.Logf("second save (with zstd)")
-	opts.CompressZstd = true
 	savedState.Entries = append(savedState.Entries, &pb.Entry{
 		Id: &pb.FileID{
 			ModTime: 1674543565,
