@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5a6c3e_2eda9abf",
+        "filename": "go/src/infra/build/siso/hashfs/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-06T05:30:44Z",
+      "side": 1,
+      "message": "test gzip state can be loaded when zstd enabled?",
+      "revId": "3822e585b1d8bfce4c6493d9ef2249678b5bbbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
