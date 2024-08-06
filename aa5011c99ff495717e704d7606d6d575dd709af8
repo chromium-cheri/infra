@@ -16,6 +16,24 @@
       "message": "better to take Option, instead of fname, useZstd, compLevel ?",
       "revId": "aa5011c99ff495717e704d7606d6d575dd709af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fc150c_f55b21dc",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-06T05:20:52Z",
+      "side": 1,
+      "message": "Done! Please let me know if the way I refactored the callers is good style or not. :)",
+      "parentUuid": "9e99a8a5_e099eeac",
+      "revId": "aa5011c99ff495717e704d7606d6d575dd709af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
