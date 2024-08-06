@@ -22,7 +22,7 @@ func TestBuild_MultiOut(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, t.Name(), nil)
-	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 	defer cleanup()
 
 	b, err := build.New(ctx, graph, opt)
@@ -59,10 +59,7 @@ func TestBuild_MultiOut_Remote(t *testing.T) {
 		ds.client = reapitest.New(ctx, t, refake)
 		ds.cache = ds.client.CacheStore()
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
@@ -109,7 +106,7 @@ func TestBuild_MultiOut_Remote(t *testing.T) {
 	if stats.Done != stats.Total {
 		t.Errorf("stats.Done=%d Total=%d", stats.Done, stats.Total)
 	}
-	st, err := hashfs.Load(ctx, hashfs.Option{StateFile: filepath.Join(dir, "out/siso/.siso_fs_state")})
+	st, err := hashfs.Load(ctx, hashfs.NewOptions(hashfs.WithStateFile(filepath.Join(dir, "out/siso/.siso_fs_state"))))
 	if err != nil {
 		t.Errorf("hashfs.Load=%v; want nil err", err)
 	}

@@ -349,12 +349,7 @@ func setupFileState(t *testing.T, topdir, fname string, files map[string]fileSta
 	sort.Slice(state.Entries, func(i, j int) bool {
 		return state.Entries[i].Name < state.Entries[j].Name
 	})
-	opts := hashfs.Option{
-		StateFile:     fname,
-		CompressZstd:  false,
-		CompressLevel: 3,
-	}
-	err := hashfs.Save(ctx, state, opts)
+	err := hashfs.Save(ctx, state, hashfs.NewOptions(hashfs.WithStateFile(fname)))
 	if err != nil {
 		t.Fatal(err)
 	}

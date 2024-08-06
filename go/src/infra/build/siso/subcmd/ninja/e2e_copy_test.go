@@ -26,10 +26,7 @@ func TestBuild_Copy(t *testing.T) {
 
 	ninja := func(t *testing.T, dir string, outputLocal hashfs.OutputLocalFunc) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: outputLocal,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithOutputLocal(outputLocal)))
 		defer cleanup()
 		stats, err := runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 		return stats, err
@@ -108,7 +105,7 @@ func TestBuild_Copy(t *testing.T) {
 			if stats.NoExec != 2 {
 				t.Errorf("stats.NoExec=%d want=2\n%#v", stats.NoExec, stats)
 			}
-			st, err := hashfs.Load(ctx, hashfs.Option{StateFile: filepath.Join(dir, "out/siso/.siso_fs_state")})
+			st, err := hashfs.Load(ctx, hashfs.NewOptions(hashfs.WithStateFile(filepath.Join(dir, "out/siso/.siso_fs_state"))))
 			if err != nil {
 				t.Errorf("hashfs.Load=%v; want nil err", err)
 			}
@@ -147,7 +144,7 @@ func TestBuild_Copy(t *testing.T) {
 			if stats.NoExec != 1 {
 				t.Errorf("stats.NoExec=%d want=1\n%#v", stats.NoExec, stats)
 			}
-			st, err = hashfs.Load(ctx, hashfs.Option{StateFile: filepath.Join(dir, "out/siso/.siso_fs_state")})
+			st, err = hashfs.Load(ctx, hashfs.NewOptions(hashfs.WithStateFile(filepath.Join(dir, "out/siso/.siso_fs_state"))))
 			if err != nil {
 				t.Errorf("hashfs.Load=%v; want nil err", err)
 			}
@@ -184,10 +181,9 @@ func TestBuild_CopyLocalOut(t *testing.T) {
 
 	ninja := func(t *testing.T, dir string) error {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 		_, err := runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 		return err

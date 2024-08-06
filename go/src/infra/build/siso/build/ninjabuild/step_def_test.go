@@ -75,7 +75,7 @@ build target1: __rule target2 | ../../source1 || target3
 		t.Fatal(err)
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -183,7 +183,7 @@ build target1: __rule ../../source1 foo.stamp foo.a
 		t.Fatal(err)
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -308,7 +308,7 @@ build foo.h: __rule | ./protoc
 		t.Fatal(err)
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -393,7 +393,7 @@ build target1: __rule ../../source1.cc target2.h target3.h
 		t.Fatal(err)
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

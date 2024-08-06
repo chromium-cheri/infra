@@ -43,7 +43,7 @@ type ideAnalysisRun struct {
 
 	dir         string
 	fname       string
-	fsopt       *hashfs.Option
+	fsopt       *hashfs.Options
 	depsLogFile string
 	format      string
 }
@@ -71,7 +71,7 @@ func cmdIDEAnalysis() *subcommands.Command {
 func (c *ideAnalysisRun) init() {
 	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory to find build.ninja")
 	c.Flags.StringVar(&c.fname, "f", "build.ninja", "input build filename (relative to -C)")
-	c.fsopt = new(hashfs.Option)
+	c.fsopt = hashfs.NewOptions()
 	c.fsopt.StateFile = ".siso_fs_state"
 	c.fsopt.RegisterFlags(&c.Flags)
 	c.Flags.StringVar(&c.format, "format", "proto", `output format. "proto", "prototext" or "json"`)
@@ -156,7 +156,7 @@ func (c *ideAnalysisRun) analyze(ctx context.Context, args []string) (*pb.IdeAna
 		path: build.NewPath(execRoot, c.dir),
 	}
 	defer analyzer.Close(ctx)
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		return analysis, err
 	}
@@ -168,7 +168,7 @@ func (c *ideAnalysisRun) analyze(ctx context.Context, args []string) (*pb.IdeAna
 		defer func() {
 			clog.Infof(gctx, "hashfs in %s: %v", time.Since(started), finalErr)
 		}()
-		fsstate, err := hashfs.Load(gctx, hashfs.Option{StateFile: c.fsopt.StateFile})
+		fsstate, err := hashfs.Load(gctx, hashfs.NewOptions(hashfs.WithStateFile(c.fsopt.StateFile)))
 		if err != nil {
 			return err
 		}
