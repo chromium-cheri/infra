@@ -25,10 +25,7 @@ func TestBuild_EdgeRule(t *testing.T) {
 
 	ninja := func(t *testing.T, ds dataSource) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
@@ -240,10 +237,7 @@ func TestBuild_EdgeRule_solibs(t *testing.T) {
 
 	ninja := func(t *testing.T, ds dataSource) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
@@ -346,10 +340,7 @@ func TestBuild_EdgeRule_solibs_recursive(t *testing.T) {
 
 	ninja := func(t *testing.T, ds dataSource) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
@@ -453,10 +444,7 @@ func TestBuild_EdgeRule_stamp_solibs(t *testing.T) {
 
 	ninja := func(t *testing.T, ds dataSource) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})

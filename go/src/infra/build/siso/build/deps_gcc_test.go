@@ -54,7 +54,7 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 	}
 	ctx := context.Background()
 	dir := t.TempDir()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -186,7 +186,7 @@ func TestDepsGCCFixCmdInputs_chromeos(t *testing.T) {
 	}
 	ctx := context.Background()
 	dir := t.TempDir()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

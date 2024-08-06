@@ -127,7 +127,7 @@ func TestStepConfigExpandInputs(t *testing.T) {
 	}
 
 	p := build.NewPath(tdir, "out/Default")
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want _, nil", err)
 	}
