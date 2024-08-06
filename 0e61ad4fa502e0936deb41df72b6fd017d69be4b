@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df23683e_5dfeaa6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-06T18:42:56Z",
+      "side": 1,
+      "message": "+zhihuixie@google.com I guess is there a way to track this explicitly without relying on the structure?",
+      "parentUuid": "add0c882_a5c40145",
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cceeda2_4669113a",
