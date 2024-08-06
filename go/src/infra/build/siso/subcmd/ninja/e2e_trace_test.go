@@ -39,10 +39,7 @@ func TestBuild_Trace_remote(t *testing.T) {
 		ds.client = reapitest.New(ctx, t, refake)
 		ds.cache = ds.client.CacheStore()
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		opt.TraceJSON = "siso_trace.json"
@@ -181,9 +178,7 @@ func TestBuild_Trace_reproxy(t *testing.T) {
 		s := reproxytest.NewServer(ctx, t, refake)
 		defer s.Close()
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		opt.ReproxyAddr = s.Addr()
 		opt.TraceJSON = "siso_trace.json"

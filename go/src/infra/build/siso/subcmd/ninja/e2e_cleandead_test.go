@@ -39,9 +39,7 @@ func TestBuild_Cleandead(t *testing.T) {
 
 	ninja := func(t *testing.T, subtool string) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{
 			cleandead: true,
@@ -114,9 +112,7 @@ func TestBuild_CleandeadPreserveNonOut(t *testing.T) {
 
 	ninja := func(t *testing.T, subtool string) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{
 			cleandead: true,

@@ -74,7 +74,10 @@ func (c *importRun) Run(a subcommands.Application, args []string, env subcommand
 		return 1
 	}
 	os.Remove(".siso_last_targets")
-	err = hashfs.Save(ctx, st, hashfs.Option{StateFile: stateFile})
+
+	opts := hashfs.NewOptions()
+	opts.StateFile = stateFile
+	err = hashfs.Save(ctx, st, opts)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to save %s: %v\n", stateFile, err)
 		return 1

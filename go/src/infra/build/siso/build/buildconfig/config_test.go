@@ -49,7 +49,7 @@ func TestConfig(t *testing.T) {
 				t.Errorf(`New(ctx, "@config//main.star", %v, nil)=_, %v; want nil error`, tc.flags, err)
 			}
 
-			fs, err := hashfs.New(ctx, hashfs.Option{})
+			fs, err := hashfs.New(ctx, hashfs.NewOptions())
 			if err != nil {
 				t.Fatalf(`Failed to create hashfs. err=%v`, err)
 			}
@@ -88,7 +88,7 @@ func TestConfigHandler(t *testing.T) {
 		t.Errorf(`New(ctx, "@config//main.star", %v, nil)=_, %v; want nil error`, flags, err)
 	}
 
-	fs, err := hashfs.New(ctx, hashfs.Option{})
+	fs, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatalf(`Failed to create hashfs. err=%v`, err)
 	}
@@ -123,7 +123,7 @@ func TestGNStar(t *testing.T) {
 	if err != nil {
 		t.Fatalf(`New(ctx, "@config//gn_test.star", %v, cfgrepos)=_, %v; want nil error`, flags, err)
 	}
-	hfs, err := hashfs.New(ctx, hashfs.Option{})
+	hfs, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatalf("Failed to create hashfs. err=%v", err)
 	}

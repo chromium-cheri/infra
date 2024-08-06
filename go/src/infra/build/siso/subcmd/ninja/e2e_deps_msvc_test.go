@@ -30,7 +30,7 @@ func TestBuild_DepsMSVC(t *testing.T) {
 	func() {
 		t.Logf("first build")
 		setupFiles(t, dir, t.Name(), nil)
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 
 		b, err := build.New(ctx, graph, opt)
@@ -64,7 +64,7 @@ func TestBuild_DepsMSVC(t *testing.T) {
 	func() {
 		t.Logf("second build")
 		setupFiles(t, dir, t.Name()+"_second", []string{"base/other.h"})
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 
 		b, err := build.New(ctx, graph, opt)
@@ -128,7 +128,7 @@ Note: including file:   ../../base/other.h
 		})
 		defer s.Close()
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		opt.ReproxyAddr = s.Addr()
 
@@ -188,7 +188,7 @@ Note: including file:   ../../base/other2.h
 		})
 		defer s.Close()
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		opt.ReproxyAddr = s.Addr()
 
@@ -234,7 +234,7 @@ func TestBuild_DepsMSVC_fastlocal(t *testing.T) {
 	func() {
 		t.Logf("first build")
 		setupFiles(t, dir, t.Name(), nil)
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		opt.REAPIClient = &reapi.Client{}
 		opt.Limits = testLimits
@@ -270,7 +270,7 @@ func TestBuild_DepsMSVC_fastlocal(t *testing.T) {
 	func() {
 		t.Logf("second build")
 		setupFiles(t, dir, t.Name()+"_second", []string{"base/other.h"})
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		opt.REAPIClient = &reapi.Client{}
 		opt.Limits = testLimits
@@ -311,9 +311,7 @@ func TestBuild_DepsMSVC_InstallerRC(t *testing.T) {
 
 	ninja := func(t *testing.T, dryRun bool) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		opt.DryRun = dryRun
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
@@ -338,7 +336,7 @@ func TestBuild_DepsMSVC_InstallerRC(t *testing.T) {
 	}
 	checkFSState := func(t *testing.T, fname string) bool {
 		t.Helper()
-		st, err := hashfs.Load(ctx, hashfs.Option{StateFile: filepath.Join(dir, "out/siso/.siso_fs_state")})
+		st, err := hashfs.Load(ctx, hashfs.NewOptions(hashfs.StateFile(filepath.Join(dir, "out/siso/.siso_fs_state"))))
 		if err != nil {
 			t.Fatal(err)
 		}
