@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -164,11 +165,30 @@ func (a *Application) UploadCIPDAll(ctx context.Context, pkgs []actions.Package)
 	}
 	defer filesystem.RemoveAll(tmp)
 
+	// Ensure we only upload each package once.
+	var errs []error
+	toBeUpload := make(map[string]actions.Package)
 	for _, pkg := range pkgs {
-		if err = a.uploadCIPD(ctx, clt, tmp, pkg); err != nil {
-			return
+		cipd := pkg.Action.Metadata.GetCipd()
+		if cipd.GetName() == "" || cipd.DisableUpload {
+			continue
+		}
+
+		id := cipd.Name + ":" + pkg.DerivationID
+		if p, ok := toBeUpload[id]; ok {
+			if !proto.Equal(cipd, p.Action.Metadata.Cipd) {
+				logging.Errorf(ctx, "cipd metadata missmatch: %s %s", cipd, p.Action.Metadata.Cipd)
+				errs = append(errs, fmt.Errorf("cipd metadata missmatch for %s", id))
+			}
+		} else {
+			toBeUpload[id] = pkg
 		}
 	}
+
+	for _, pkg := range toBeUpload {
+		errs = append(errs, a.uploadCIPD(ctx, clt, tmp, pkg))
+	}
+	err = errors.Join(errs...)
 
 	return
 }
