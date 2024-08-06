@@ -66,7 +66,7 @@ def init(ctx):
 		}
 	}()
 	path := build.NewPath(dir, "out/siso")
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

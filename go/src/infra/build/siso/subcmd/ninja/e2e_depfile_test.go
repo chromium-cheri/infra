@@ -25,11 +25,10 @@ func TestBuild_Depfile_OutputLocalMinimum(t *testing.T) {
 
 	ninja := func(t *testing.T, ds dataSource) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			DataSource:  ds,
-			OutputLocal: func(context.Context, string) bool { return false }, // minimum
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithDataSource(ds),
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return false }), // minimum
+		))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})

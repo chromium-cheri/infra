@@ -16,7 +16,7 @@ import (
 func TestFilesystemUpdate(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

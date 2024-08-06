@@ -70,11 +70,9 @@ func TestLoadMissingStateFile(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opts := hashfs.Option{
-		StateFile:     filepath.Join(dir, ".siso_fs_state"),
-		CompressZstd:  false,
-		CompressLevel: 3,
-	}
+	opts := hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+	)
 
 	// Handle the case where the state file doesn't exist.
 	t.Logf("initial load (fs state doesn't exist)")
@@ -94,11 +92,9 @@ func TestLoadSaveEmptyState(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opts := hashfs.Option{
-		StateFile:     filepath.Join(dir, ".siso_fs_state"),
-		CompressZstd:  false,
-		CompressLevel: 3,
-	}
+	opts := hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+	)
 
 	// Saving an empty state works.
 	t.Logf("initial save (empty state)")
@@ -142,11 +138,10 @@ func TestLoadSave(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			opts := hashfs.Option{
-				StateFile:     filepath.Join(dir, ".siso_fs_state"),
-				CompressZstd:  useZstd,
-				CompressLevel: 3,
-			}
+			opts := hashfs.NewOptions(
+				hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+				hashfs.CompressZstd(useZstd),
+			)
 
 			// Save a mock state.
 			t.Logf("save with useZstd=%v", opts.CompressZstd)
@@ -222,12 +217,11 @@ func TestBgzfCompatibility(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			opts := hashfs.Option{
-				StateFile:     filepath.Join(dir, ".siso_fs_state"),
-				GzipUsesBgzf:  saveWithBgzf,
-				CompressZstd:  false,
-				CompressLevel: 3,
-			}
+			opts := hashfs.NewOptions(
+				hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+				hashfs.GzipUsesBgzf(saveWithBgzf),
+				hashfs.CompressZstd(false),
+			)
 
 			// Save a mock state.
 			if err := hashfs.Save(ctx, savedState, opts); err != nil {
@@ -258,11 +252,9 @@ func TestState(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opts := hashfs.Option{
-		StateFile:     filepath.Join(dir, ".siso_fs_state"),
-		CompressZstd:  false,
-		CompressLevel: 3,
-	}
+	opts := hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+	)
 
 	hashFS, err := hashfs.New(ctx, opts)
 	if err != nil {
@@ -297,11 +289,9 @@ func TestState_Dir(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opts := hashfs.Option{
-		StateFile:     filepath.Join(dir, ".siso_fs_state"),
-		CompressZstd:  false,
-		CompressLevel: 3,
-	}
+	opts := hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+	)
 
 	hashFS, err := hashfs.New(ctx, opts)
 	if err != nil {
@@ -350,7 +340,7 @@ func createBenchmarkState(tb testing.TB, dir string) *pb.State {
 		}
 	}
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		tb.Fatal(err)
 	}
@@ -374,7 +364,7 @@ func BenchmarkSetState(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		hashFS, err := hashfs.New(ctx, hashfs.Option{})
+		hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -392,11 +382,9 @@ func BenchmarkLoadState(b *testing.B) {
 	ctx := context.Background()
 	st := createBenchmarkState(b, dir)
 
-	opts := hashfs.Option{
-		StateFile:     filepath.Join(dir, ".siso_fs_state"),
-		CompressZstd:  false,
-		CompressLevel: 3,
-	}
+	opts := hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, ".siso_fs_state")),
+	)
 
 	err := hashfs.Save(ctx, st, opts)
 	if err != nil {

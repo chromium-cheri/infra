@@ -19,7 +19,7 @@ func TestDescMSVCDepsAfterRun(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
 
-	hfs, err := hashfs.New(ctx, hashfs.Option{})
+	hfs, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

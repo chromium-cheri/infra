@@ -36,41 +36,109 @@ import (
 	"infra/build/siso/toolsupport/cogutil"
 )
 
-const defaultStateFile = ".siso_fs_state"
-
-// defaultCompressThreads is the default number of threads to use for data
-// compression. Using more than 8 threads is unlikely to provide any benefit
-// due to coordination overhead and contention
-var defaultCompressThreads = min(8, runtime.GOMAXPROCS(0))
-
 // OutputLocalFunc returns true if given fname needs to be on local disk.
 type OutputLocalFunc func(context.Context, string) bool
 
 // IgnoreFunc returns true if given fname should be ignored in hashfs.
 type IgnoreFunc func(context.Context, string) bool
 
-// Option is an option for HashFS.
-type Option struct {
+// Options contains configuration parameters for HashFS.
+type Options struct {
 	StateFile       string // filename that HashFS saves its state to
 	GzipUsesBgzf    bool   // use bgzf for gzip compression
-	CompressZstd    bool   // compress fs state using zstd instead of gzip
 	CompressLevel   int    // compression level (0 = uncompressed, 1 = fastest, 10 = best)
-	CompressThreads int    // number of threads to use for data compression
+	CompressThreads int    // number of threads to use for compression
+	CompressZstd    bool   // compress fs state using zstd instead of gzip
 	OSFSOption      osfs.Option
 
-	DataSource  DataSource
-	OutputLocal OutputLocalFunc
-	Ignore      IgnoreFunc
+	DataSource  DataSource      // the DataSource to use for getting digest sources
+	OutputLocal OutputLocalFunc // function to determine if a file needs to be on the local disk
+	Ignore      IgnoreFunc      // function to determine if a file should be ignored in hashfs
 	CogFS       *cogutil.Client
 }
 
+// Option sets a configuration parameter.
+type Option func(*Options)
+
+// StateFile sets the filename that HashFS loads and saves its state from and to.
+func StateFile(stateFile string) Option {
+	return func(o *Options) {
+		o.StateFile = stateFile
+	}
+}
+
+// GzipUsesBgzf sets whether to use bgzf for gzip compression. The default is true.
+func GzipUsesBgzf(gzipUsesBgzf bool) Option {
+	return func(o *Options) {
+		o.GzipUsesBgzf = gzipUsesBgzf
+	}
+}
+
+// CompressLevel sets the compression level for the state file. The value range depends on the
+// compression algorithm used, and the default is usually the best compromise between speed and
+// compression ratio.
+// For gzip, 0 is uncompressed, 1 is fastest, 3 is the default, and 9 is best.
+// For zstd, 1 is fastest, 3 is the default, and 10 is best.
+func CompressLevel(compressLevel int) Option {
+	return func(o *Options) {
+		o.CompressLevel = compressLevel
+	}
+}
+
+// CompressThreads sets the number of threads to use for compression. The default is the number of
+// GOMAXPROCS, up to a maximum of 8 (since using more than 8 threads is unlikely to provide any
+// benefit due to coordination overhead and contention).
+func CompressThreads(compressThreads int) Option {
+	return func(o *Options) {
+		o.CompressThreads = compressThreads
+	}
+}
+
+// CompressZstd sets whether to use zstd compression instead of gzip. The default is false.
+func CompressZstd(compressZstd bool) Option {
+	return func(o *Options) {
+		o.CompressZstd = compressZstd
+	}
+}
+
+// WithDataSource sets the DataSource to use for getting digest sources. If not set, the HashFS will
+// compute the digest of the file on disk itself.
+func WithDataSource(dataSource DataSource) Option {
+	return func(o *Options) {
+		o.DataSource = dataSource
+	}
+}
+
+// WithOutputLocal sets the OutputLocalFunc to use for determining if a file needs to be on the
+// local disk. If not set, all files are assumed to be needed on the local disk.
+func WithOutputLocal(outputLocal OutputLocalFunc) Option {
+	return func(o *Options) {
+		o.OutputLocal = outputLocal
+	}
+}
+
+// DefaultOpts returns default options for HashFS.
+func NewOptions(options ...Option) *Options {
+	o := &Options{
+		StateFile:       ".siso_fs_state",
+		GzipUsesBgzf:    true,
+		CompressLevel:   3,
+		CompressZstd:    false,
+		CompressThreads: min(8, runtime.GOMAXPROCS(0)),
+	}
+	for _, option := range options {
+		option(o)
+	}
+	return o
+}
+
 // RegisterFlags registers flags for the option.
-func (o *Option) RegisterFlags(flagSet *flag.FlagSet) {
-	flagSet.StringVar(&o.StateFile, "fs_state", defaultStateFile, "fs state filename")
-	flagSet.BoolVar(&o.GzipUsesBgzf, "fs_state_use_bgzf", true, "use bgzf for gzip compression")
-	flagSet.BoolVar(&o.CompressZstd, "fs_state_use_zstd", false, "compress fs state using zstd instead of gzip")
-	flagSet.IntVar(&o.CompressLevel, "fs_state_compression_level", 3, "fs state compression level (0 = uncompressed, 1 = fastest, 10 = best)")
-	flagSet.IntVar(&o.CompressThreads, "fs_state_compression_threads", defaultCompressThreads, "number of threads to use for data compression")
+func (o *Options) RegisterFlags(flagSet *flag.FlagSet) {
+	flagSet.StringVar(&o.StateFile, "fs_state", NewOptions().StateFile, "fs state filename")
+	flagSet.BoolVar(&o.GzipUsesBgzf, "fs_state_use_bgzf", NewOptions().GzipUsesBgzf, "use bgzf for gzip compression")
+	flagSet.BoolVar(&o.CompressZstd, "fs_state_use_zstd", NewOptions().CompressZstd, "compress fs state using zstd instead of gzip")
+	flagSet.IntVar(&o.CompressLevel, "fs_state_compression_level", NewOptions().CompressLevel, "fs state compression level (0 = uncompressed, 1 = fastest, 10 = best)")
+	flagSet.IntVar(&o.CompressThreads, "fs_state_compression_threads", NewOptions().CompressThreads, "fs state compression threads")
 	o.OSFSOption.RegisterFlags(flagSet)
 }
 
@@ -89,7 +157,7 @@ func isZstd(b []byte) bool {
 	return len(b) >= 4 && b[0] == 0x28 && b[1] == 0xb5 && b[2] == 0x2f && b[3] == 0xfd
 }
 
-func loadFile(ctx context.Context, opts Option) ([]byte, error) {
+func loadFile(ctx context.Context, opts *Options) ([]byte, error) {
 	f, err := os.Open(opts.StateFile)
 	if err != nil {
 		return nil, err
@@ -165,7 +233,7 @@ func loadFile(ctx context.Context, opts Option) ([]byte, error) {
 }
 
 // Load loads a HashFS's state.
-func Load(ctx context.Context, opts Option) (*pb.State, error) {
+func Load(ctx context.Context, opts *Options) (*pb.State, error) {
 	start := time.Now()
 	b, err := loadFile(ctx, opts)
 	if err != nil {
@@ -218,7 +286,7 @@ func fromDigest(d digest.Digest) *pb.Digest {
 // SetState sets states to the HashFS.
 func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 	start := time.Now()
-	outputLocal := hfs.opt.OutputLocal
+	outputLocal := hfs.opts.OutputLocal
 	var neq, nnew, nnotexist, nfail, ninvalidate atomic.Int64
 	var dirty atomic.Bool
 	eg, gctx := errgroup.WithContext(ctx)
@@ -246,7 +314,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				ent.Name = strings.TrimPrefix(ent.Name, `\`)
 			}
 			ent.Name = filepath.ToSlash(ent.Name)
-			if hfs.opt.Ignore(ctx, ent.Name) {
+			if hfs.opts.Ignore(ctx, ent.Name) {
 				clog.Infof(ctx, "ignore %s", ent.Name)
 				return nil
 			}
@@ -267,7 +335,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 					return nil
 				}
 
-				e, _ := newStateEntry(ent, time.Time{}, hfs.opt.DataSource, hfs.OS)
+				e, _ := newStateEntry(ent, time.Time{}, hfs.opts.DataSource, hfs.OS)
 				e.cmdhash = h
 				e.action = toDigest(ent.Action)
 				entries[i] = e
@@ -279,7 +347,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				dirty.Store(true)
 				return nil
 			}
-			e, et := newStateEntry(ent, fi.ModTime(), hfs.opt.DataSource, hfs.OS)
+			e, et := newStateEntry(ent, fi.ModTime(), hfs.opts.DataSource, hfs.OS)
 			e.cmdhash = h
 			e.action = toDigest(ent.Action)
 			ftype := "file"
@@ -461,12 +529,7 @@ func newStateEntry(ent *pb.Entry, ftime time.Time, dataSource DataSource, osfs *
 	return e, entType
 }
 
-func saveFile(ctx context.Context, data []byte, opts Option) (retErr error) {
-	compressThreads := opts.CompressThreads
-	if compressThreads == 0 {
-		compressThreads = defaultCompressThreads
-	}
-
+func saveFile(ctx context.Context, data []byte, opts *Options) (retErr error) {
 	f, err := os.CreateTemp(filepath.Dir(opts.StateFile), filepath.Base(opts.StateFile)+".*")
 	if err != nil {
 		return err
@@ -482,7 +545,7 @@ func saveFile(ctx context.Context, data []byte, opts Option) (retErr error) {
 		clog.Infof(ctx, "using zstd compression (level %d)", opts.CompressLevel)
 		opts := []zstd.EOption{
 			zstd.WithEncoderCRC(true),
-			zstd.WithEncoderConcurrency(compressThreads),
+			zstd.WithEncoderConcurrency(opts.CompressThreads),
 			zstd.WithEncoderLevel(zstd.EncoderLevelFromZstd(opts.CompressLevel)),
 			zstd.WithZeroFrames(true),
 		}
@@ -491,7 +554,7 @@ func saveFile(ctx context.Context, data []byte, opts Option) (retErr error) {
 		clog.Infof(ctx, "using gzip compression (level %d)", opts.CompressLevel)
 		if opts.GzipUsesBgzf {
 			clog.Infof(ctx, "using bgzf for faster gzip compression")
-			w, err = bgzf.NewWriterLevel(f, opts.CompressLevel, compressThreads)
+			w, err = bgzf.NewWriterLevel(f, opts.CompressLevel, opts.CompressThreads)
 		} else {
 			w, err = gzip.NewWriterLevel(f, opts.CompressLevel)
 		}
@@ -527,7 +590,7 @@ func saveFile(ctx context.Context, data []byte, opts Option) (retErr error) {
 }
 
 // Save persists state in fname.
-func Save(ctx context.Context, state *pb.State, opts Option) error {
+func Save(ctx context.Context, state *pb.State, opts *Options) error {
 	defer func() {
 		r := recover()
 		if r == nil {
