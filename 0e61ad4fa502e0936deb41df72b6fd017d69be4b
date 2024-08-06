@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "add0c882_a5c40145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-08-06T16:14:12Z",
+      "side": 1,
+      "message": "The directory structures are different which is a clue on which test_runner ran the test. The difference in directory structure also means the file paths change as well making it harder to correlate logs across different test_runner runs.\n\nFor this launch, we can note these limitations without much time investment since the full deprecation of legacy test_runner would get us the uniform structure in TRv2.",
+      "parentUuid": "dab0fea4_522fab82",
+      "revId": "0e61ad4fa502e0936deb41df72b6fd017d69be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cceeda2_4669113a",
