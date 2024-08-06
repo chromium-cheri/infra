@@ -26,6 +26,14 @@ import (
 	"infra/chromium/util"
 )
 
+type PathObject struct {
+	contents string
+}
+
+func File(contents string) *PathObject {
+	return &PathObject{contents: contents}
+}
+
 type Revision struct {
 	// Parent is the commit ID of the parent revision.
 	Parent string
@@ -35,7 +43,7 @@ type Revision struct {
 	// Missing keys will have the same contents as in the parent revision,
 	// if there is one, otherwise the file does not exist at the revision. A
 	// nil value indicates the file does not exist at the revision.
-	Files map[string]*string
+	Files map[string]*PathObject
 }
 
 // Project is the fake data for a gitiles project.
@@ -192,19 +200,19 @@ func (c *Client) DownloadFile(ctx context.Context, request *gitilespb.DownloadFi
 	if err != nil {
 		return nil, err
 	}
-	var contents *string
+	var pathObject *PathObject
 	var ok bool
 	for _, commit := range history {
-		contents, ok = commit.revision.Files[request.Path]
+		pathObject, ok = commit.revision.Files[request.Path]
 		if ok {
 			break
 		}
 	}
-	if contents == nil {
+	if pathObject == nil {
 		return nil, status.Error(codes.NotFound, fmt.Sprintf("unknown file %#v at revision %#v of project %#v on host %#v", request.Path, request.Committish, request.Project, c.hostname))
 	}
 	return &gitilespb.DownloadFileResponse{
-		Contents: *contents,
+		Contents: pathObject.contents,
 	}, nil
 }
 
@@ -215,8 +223,8 @@ func (c *Client) DownloadFile(ctx context.Context, request *gitilespb.DownloadFi
 // instance is created and commits populated with the fake data. This git
 // instance then produces the diff.
 func (c *Client) DownloadDiff(ctx context.Context, request *gitilespb.DownloadDiffRequest, options ...grpc.CallOption) (*gitilespb.DownloadDiffResponse, error) {
-	getFilesFromHistory := func(history []*commit) map[string]string {
-		files := map[string]string{}
+	getFilesFromHistory := func(history []*commit) map[string]PathObject {
+		files := map[string]PathObject{}
 		for i := len(history) - 1; i >= 0; i -= 1 {
 			for path, contents := range history[i].revision.Files {
 				if contents == nil {
@@ -246,6 +254,13 @@ func (c *Client) DownloadDiff(ctx context.Context, request *gitilespb.DownloadDi
 	}
 	git("init")
 
+	writeFiles := func(pathObjects map[string]PathObject) {
+		files := map[string]string{}
+		for path, file := range pathObjects {
+			files[path] = file.contents
+		}
+		util.PanicOnError(testfs.Build(tmp, files))
+	}
 	commit := func(message string) {
 		git("add", ".")
 		git("commit", "--allow-empty", "-m", message)
@@ -254,10 +269,10 @@ func (c *Client) DownloadDiff(ctx context.Context, request *gitilespb.DownloadDi
 	// For computing a diff, the relationship between the two commits isn't actually important.
 	// We'll just create a commit containing the files for the parent or base as appropriate,
 	// then create another commit with the files for committish and get a diff of HEAD vs HEAD^.
-	var baseFiles map[string]string
+	var baseFiles map[string]PathObject
 	if request.Base == "" {
 		baseFiles = getFilesFromHistory(history[1:])
-		util.PanicOnError(testfs.Build(tmp, baseFiles))
+		writeFiles(baseFiles)
 		commit(fmt.Sprintf("parent of committish %s", request.Committish))
 	} else {
 		baseHistory, err := c.getRevisionHistory(request.Project, request.Base)
@@ -265,7 +280,7 @@ func (c *Client) DownloadDiff(ctx context.Context, request *gitilespb.DownloadDi
 			return nil, err
 		}
 		baseFiles := getFilesFromHistory(baseHistory)
-		util.PanicOnError(testfs.Build(tmp, baseFiles))
+		writeFiles(baseFiles)
 		commit(fmt.Sprintf("base %s", request.Base))
 	}
 
@@ -276,7 +291,7 @@ func (c *Client) DownloadDiff(ctx context.Context, request *gitilespb.DownloadDi
 			util.PanicOnError(os.Remove(f))
 		}
 	}
-	util.PanicOnError(testfs.Build(tmp, files))
+	writeFiles(files)
 	commit(fmt.Sprintf("committish %s", request.Committish))
 
 	args := []string{"diff", "HEAD^", "HEAD"}
