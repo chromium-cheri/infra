@@ -32,10 +32,7 @@ func TestBuild_ScanDeps_ClangCL_FI(t *testing.T) {
 		ds.client = reapitest.New(ctx, t, fakere)
 		ds.cache = ds.client.CacheStore()
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:  ".siso_fs_state",
-			DataSource: ds,
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(hashfs.WithDataSource(ds)))
 		defer cleanup()
 		opt.REAPIClient = ds.client
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
