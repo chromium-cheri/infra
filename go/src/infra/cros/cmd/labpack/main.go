@@ -406,7 +406,7 @@ func internalRun(ctx context.Context, in *lab.LabpackInput, metrics metrics.Metr
 		in.InventoryNamespace = ufsUtil.OSNamespace
 	}
 	ctx = setupContextNamespace(ctx, in.InventoryNamespace)
-	ctx, access, err := tlw.NewAccess(ctx, in, ad)
+	ctx, access, err := tlw.NewAccess(ctx, in, ad, logRoot, metrics, lg)
 	if err != nil {
 		return errors.Annotate(err, "internal run").Err()
 	}
