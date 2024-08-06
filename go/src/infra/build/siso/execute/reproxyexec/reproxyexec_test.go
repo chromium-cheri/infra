@@ -51,7 +51,7 @@ func TestRun_Unauthenticated(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -106,7 +106,7 @@ func TestRun_RemoteSuccess(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -217,7 +217,7 @@ func TestRun_LocalFallback(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

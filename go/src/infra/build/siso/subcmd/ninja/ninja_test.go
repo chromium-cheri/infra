@@ -125,7 +125,7 @@ func touchFile(t *testing.T, dir, name string) {
 	}
 }
 
-func setupBuild(ctx context.Context, t *testing.T, dir string, fsopt hashfs.Option) (build.Options, *ninjabuild.Graph, func()) {
+func setupBuild(ctx context.Context, t *testing.T, dir string, fsopt *hashfs.Options) (build.Options, *ninjabuild.Graph, func()) {
 	t.Helper()
 	var cleanups []func()
 	dir, err := filepath.EvalSymlinks(dir)

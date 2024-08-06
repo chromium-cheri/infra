@@ -21,9 +21,7 @@ func TestBuild_PhonyDir(t *testing.T) {
 
 	ninja := func(t *testing.T) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 	}
@@ -76,10 +74,9 @@ func TestBuild_PhonyDirCopyHandler(t *testing.T) {
 
 	ninja := func(t *testing.T) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 	}
@@ -132,10 +129,9 @@ func TestBuild_PhonyDirStampHandler(t *testing.T) {
 
 	ninja := func(t *testing.T) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 	}
@@ -188,10 +184,9 @@ func TestBuild_PhonyDirStampCopyHandler(t *testing.T) {
 
 	ninja := func(t *testing.T) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 	}
@@ -244,10 +239,9 @@ func TestBuild_PhonyStamp(t *testing.T) {
 
 	ninja := func(t *testing.T) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 	}

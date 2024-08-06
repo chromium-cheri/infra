@@ -41,7 +41,7 @@ func TestStamp(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -136,7 +136,7 @@ func TestReadDir(t *testing.T) {
 		"base/version.h":     "",
 	})
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want nil err", err)
 	}
@@ -237,7 +237,7 @@ func TestMkdir(t *testing.T) {
 	})
 
 	ctx := context.Background()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want nil err", err)
 	}
@@ -314,7 +314,7 @@ func TestStat_Race(t *testing.T) {
 	})
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatalf("hashfs.New(...)=_, %v; want nil err", err)
 	}
@@ -355,7 +355,7 @@ func TestStat_Race(t *testing.T) {
 func BenchmarkStat(b *testing.B) {
 	ctx := context.Background()
 	dir := b.TempDir()
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		b.Fatalf("New=%v", err)
@@ -409,7 +409,7 @@ func TestStatAllocs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -458,7 +458,7 @@ func TestStat_IntermediateDir(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -499,7 +499,7 @@ func TestStat_Dir(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -578,7 +578,7 @@ func TestUpdate_FromLocal(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -671,7 +671,7 @@ func TestUpdate_FromLocal_update(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -787,7 +787,7 @@ func TestUpdate_FromLocal_Restat_update(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -880,7 +880,7 @@ func TestUpdate_FromLocal_Restat_noupdate(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -971,7 +971,7 @@ func TestUpdate_FromLocal_Dir(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -1091,7 +1091,7 @@ func TestUpdate_FromLocal_AbsSymlink(t *testing.T) {
 	realfullname := setupFile(t, "cache/xcode/x.app/Info.plist", "")
 	symlinkTarget := filepath.Join(dir2, "cache/xcode")
 	symlinkname := setupSymlink(t, "out/siso/sdk/xcode_links", symlinkTarget)
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -1245,7 +1245,7 @@ func TestUpdate_FromLocal_NonLocalSymlink(t *testing.T) {
 	}
 	t.Logf("symlink relpath: %s", symlinkTarget)
 	symlinkname := setupSymlink(t, "out/siso/sdk/xcode_links", symlinkTarget)
-	opt := hashfs.Option{}
+	opt := hashfs.NewOptions()
 	hfs, err := hashfs.New(ctx, opt)
 	if err != nil {
 		t.Fatalf("New=%v", err)
@@ -1409,7 +1409,7 @@ func TestSymlinkDir(t *testing.T) {
 			setupFile(t, tc.realfile, "")
 			setupSymlink(t, tc.symlink, tc.target)
 			t.Run("SymlinkFirst", func(t *testing.T) {
-				hfs, err := hashfs.New(ctx, hashfs.Option{})
+				hfs, err := hashfs.New(ctx, hashfs.NewOptions())
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -1444,7 +1444,7 @@ func TestSymlinkDir(t *testing.T) {
 			})
 
 			t.Run("SymlinkFileFirst", func(t *testing.T) {
-				hfs, err := hashfs.New(ctx, hashfs.Option{})
+				hfs, err := hashfs.New(ctx, hashfs.NewOptions())
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -1464,7 +1464,7 @@ func TestSymlinkDir(t *testing.T) {
 			})
 
 			t.Run("DirFirst", func(t *testing.T) {
-				hfs, err := hashfs.New(ctx, hashfs.Option{})
+				hfs, err := hashfs.New(ctx, hashfs.NewOptions())
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -1526,7 +1526,7 @@ func TestFlusTohHardlink(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1592,7 +1592,7 @@ func TestXattr(t *testing.T) {
 	file := *xattrTestPath
 	ctx := context.Background()
 	wantDigest := func() digest.Digest {
-		hashFS, err := hashfs.New(ctx, hashfs.Option{})
+		hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1608,11 +1608,10 @@ func TestXattr(t *testing.T) {
 	}()
 	t.Logf("digest of %s/%s = %v", dir, file, wantDigest)
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{
-		OSFSOption: osfs.Option{
-			DigestXattrName: *xattrName,
-		},
-	})
+	opts := hashfs.NewOptions()
+	opts.OSFSOption.DigestXattrName = *xattrName
+
+	hashFS, err := hashfs.New(ctx, opts)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1640,7 +1639,7 @@ func TestRefresh(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1753,7 +1752,7 @@ func setupForFlush(t *testing.T) (*hashfs.HashFS, string) {
 		}
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1823,7 +1822,7 @@ func TestMkdirFlush_mtime(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	hfs, err := hashfs.New(ctx, hashfs.Option{})
+	hfs, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2175,7 +2174,7 @@ func TestEntries_EscapedSymlink(t *testing.T) {
 	}
 	t.Logf("execRoot=%s extDir=%s extRel=%s", execRoot, extDir, extRel)
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}

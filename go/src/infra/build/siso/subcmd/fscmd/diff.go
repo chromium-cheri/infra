@@ -62,7 +62,10 @@ func (c *diffRun) Run(a subcommands.Application, args []string, env subcommands.
 		return 1
 	}
 
-	st, err := hashfs.Load(ctx, hashfs.Option{StateFile: c.stateFile})
+	opts := hashfs.NewOptions()
+	opts.StateFile = c.stateFile
+
+	st, err := hashfs.Load(ctx, opts)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to load %s: %v\n", c.stateFile, err)
 		return 1
@@ -75,7 +78,8 @@ func (c *diffRun) Run(a subcommands.Application, args []string, env subcommands.
 		return st.Entries[i].Id.GetModTime() < st.Entries[j].Id.GetModTime()
 	})
 	stm := hashfs.StateMap(st)
-	stBase, err := hashfs.Load(ctx, hashfs.Option{StateFile: c.stateFileBase})
+	opts.StateFile = c.stateFileBase
+	stBase, err := hashfs.Load(ctx, opts)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to load %s: %v\n", c.stateFileBase, err)
 		return 1

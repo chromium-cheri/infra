@@ -132,7 +132,7 @@ type ninjaCmdRun struct {
 	buildPprof         string
 	// uploadBuildPprof bool
 
-	fsopt             *hashfs.Option
+	fsopt             *hashfs.Options
 	reopt             *reapi.Option
 	reCacheEnableRead bool
 	// reCacheEnableWrite bool
@@ -637,7 +637,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 
 	spin.Start("loading fs state")
 
-	hashFS, err := hashfs.New(ctx, *c.fsopt)
+	hashFS, err := hashfs.New(ctx, c.fsopt)
 	spin.Stop(err)
 	if err != nil {
 		return stats, err
@@ -927,8 +927,7 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.StringVar(&c.traceJSON, "trace_json", "siso_trace.json", "trace JSON filename (relative to -log_dir)")
 	c.Flags.StringVar(&c.buildPprof, "build_pprof", "siso_build.pprof", "build pprof filename (relative to -log_dir)")
 
-	c.fsopt = new(hashfs.Option)
-	c.fsopt.StateFile = ".siso_fs_state"
+	c.fsopt = hashfs.NewOptions()
 	c.fsopt.RegisterFlags(&c.Flags)
 
 	c.reopt = new(reapi.Option)
