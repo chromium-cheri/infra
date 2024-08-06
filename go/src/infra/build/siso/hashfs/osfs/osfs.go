@@ -43,12 +43,13 @@ type Option struct {
 	DigestXattrName string
 }
 
+// RegisterFlags registers flags for osfs.Option.
 func (o *Option) RegisterFlags(flagSet *flag.FlagSet) {
 	var xattrname string
 	if xattr.XATTR_SUPPORTED {
 		xattrname = defaultDigestXattr
 	}
-	flagSet.StringVar(&o.DigestXattrName, "fs_digest_xattr", xattrname, "xatr for sha256 digest")
+	flagSet.StringVar(&o.DigestXattrName, "fs_digest_xattr", xattrname, "xattr for sha256 digest")
 }
 
 // New creates new OSFS.

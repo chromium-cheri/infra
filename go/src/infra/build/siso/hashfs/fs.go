@@ -58,7 +58,7 @@ type NotifyFunc func(context.Context, *FileInfo)
 
 // HashFS is a filesystem for digest hash.
 type HashFS struct {
-	opt       Option
+	opts      *Options
 	directory *directory
 
 	notifies []NotifyFunc
@@ -85,20 +85,20 @@ type HashFS struct {
 }
 
 // New creates a HashFS.
-func New(ctx context.Context, opt Option) (*HashFS, error) {
-	if opt.OutputLocal == nil {
-		opt.OutputLocal = func(context.Context, string) bool { return false }
+func New(ctx context.Context, opts *Options) (*HashFS, error) {
+	if opts.OutputLocal == nil {
+		opts.OutputLocal = func(context.Context, string) bool { return false }
 	}
-	if opt.Ignore == nil {
-		opt.Ignore = func(context.Context, string) bool { return false }
+	if opts.Ignore == nil {
+		opts.Ignore = func(context.Context, string) bool { return false }
 	}
-	if opt.DataSource == nil {
-		opt.DataSource = noDataSource{}
+	if opts.DataSource == nil {
+		opts.DataSource = noDataSource{}
 	}
 	fsys := &HashFS{
-		opt:       opt,
+		opts:      opts,
 		directory: &directory{isRoot: true},
-		OS:        osfs.New(ctx, "fs", opt.OSFSOption),
+		OS:        osfs.New(ctx, "fs", opts.OSFSOption),
 
 		digester: digester{
 			q:    make(chan digestReq, 1000),
@@ -106,16 +106,16 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 			done: make(chan struct{}),
 		},
 	}
-	if opt.StateFile != "" {
+	if opts.StateFile != "" {
 		start := time.Now()
-		journalFile := opt.StateFile + ".journal"
+		journalFile := opts.StateFile + ".journal"
 
-		fstate, err := Load(ctx, opt)
+		fstate, err := Load(ctx, opts)
 		if err != nil {
-			clog.Warningf(ctx, "Failed to load fs state from %s: %v", opt.StateFile, err)
+			clog.Warningf(ctx, "Failed to load fs state from %s: %v", opts.StateFile, err)
 			fstate = &pb.State{}
 		} else {
-			clog.Infof(ctx, "Load fs state from %s: %s", opt.StateFile, time.Since(start))
+			clog.Infof(ctx, "Load fs state from %s: %s", opts.StateFile, time.Since(start))
 		}
 		// if previous build didn't finish properly, journal file
 		// is not removed, so recover last build updates from the journal.
@@ -125,9 +125,9 @@ func New(ctx context.Context, opt Option) (*HashFS, error) {
 		}
 		if reconciled {
 			// save fstate to make it base state for next journaling.
-			err := Save(ctx, fstate, opt)
+			err := Save(ctx, fstate, opts)
 			if err != nil {
-				clog.Errorf(ctx, "Failed to save reconciled fs state in %s: %v", opt.StateFile, err)
+				clog.Errorf(ctx, "Failed to save reconciled fs state in %s: %v", opts.StateFile, err)
 			}
 		}
 		err = os.Remove(journalFile)
@@ -184,7 +184,7 @@ func (hfs *HashFS) SetExecutables(m map[string]bool) {
 func (hfs *HashFS) Close(ctx context.Context) error {
 	clog.Infof(ctx, "fs close")
 	hfs.digester.stop(ctx)
-	if hfs.opt.StateFile == "" {
+	if hfs.opts.StateFile == "" {
 		return nil
 	}
 	hfs.journalMu.Lock()
@@ -199,15 +199,15 @@ func (hfs *HashFS) Close(ctx context.Context) error {
 	if hfs.clean.Load() {
 		return nil
 	}
-	err := Save(ctx, hfs.State(ctx), hfs.opt)
+	err := Save(ctx, hfs.State(ctx), hfs.opts)
 	if err != nil {
-		clog.Errorf(ctx, "Failed to save fs state in %s: %v", hfs.opt.StateFile, err)
-		if rerr := os.Remove(hfs.opt.StateFile); rerr != nil && !errors.Is(rerr, fs.ErrNotExist) {
-			clog.Errorf(ctx, "Failed to remove stale fs state %s: %v", hfs.opt.StateFile, err)
+		clog.Errorf(ctx, "Failed to save fs state in %s: %v", hfs.opts.StateFile, err)
+		if rerr := os.Remove(hfs.opts.StateFile); rerr != nil && !errors.Is(rerr, fs.ErrNotExist) {
+			clog.Errorf(ctx, "Failed to remove stale fs state %s: %v", hfs.opts.StateFile, err)
 		}
 		return err
 	}
-	clog.Infof(ctx, "Saved fs state in %s", hfs.opt.StateFile)
+	clog.Infof(ctx, "Saved fs state in %s", hfs.opts.StateFile)
 	return nil
 }
 
@@ -236,7 +236,7 @@ func (hfs *HashFS) FileSystem(ctx context.Context, dir string) FileSystem {
 
 // DataSource returns DataSource of the HashFS.
 func (hfs *HashFS) DataSource() DataSource {
-	return hfs.opt.DataSource
+	return hfs.opts.DataSource
 }
 
 func needPathClean(names ...string) bool {
@@ -956,7 +956,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 		return entries[i].Name < entries[j].Name
 	})
 
-	if hfs.opt.CogFS != nil {
+	if hfs.opts.CogFS != nil {
 		var updates []merkletree.Entry
 		var updateIdx []int
 		var nFromLocals, nNonFiles int
@@ -976,7 +976,7 @@ func (hfs *HashFS) Update(ctx context.Context, execRoot string, entries []Update
 			updates = append(updates, *ent.Entry)
 		}
 		if len(updates) > 0 {
-			err := hfs.opt.CogFS.BuildfsInsert(ctx, execRoot, updates)
+			err := hfs.opts.CogFS.BuildfsInsert(ctx, execRoot, updates)
 			if err != nil {
 				clog.Warningf(ctx, "cog buildfs insert %d under %s: %v", len(updates), execRoot, err)
 			} else {
@@ -1241,7 +1241,7 @@ func (noDataSource) Source(d digest.Digest, fname string) digest.Source {
 
 // NeedFlush returns whether the fname need to be flushed based on OutputLocal option.
 func (hfs *HashFS) NeedFlush(ctx context.Context, execRoot, fname string) bool {
-	return hfs.opt.OutputLocal(ctx, filepath.ToSlash(filepath.Join(execRoot, fname)))
+	return hfs.opts.OutputLocal(ctx, filepath.ToSlash(filepath.Join(execRoot, fname)))
 }
 
 // Flush flushes cached information for files under execRoot to local disk.
@@ -1498,7 +1498,7 @@ func (e *entry) updateDir(ctx context.Context, hfs *HashFS, dname string) []stri
 		if strings.HasSuffix(name, ".tmp") {
 			continue
 		}
-		if hfs.opt.Ignore(ctx, filepath.Join(dname, name)) {
+		if hfs.opts.Ignore(ctx, filepath.Join(dname, name)) {
 			continue
 		}
 		// update entry in e.directory.

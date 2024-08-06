@@ -39,9 +39,7 @@ func TestBuild_Local_AbsPath(t *testing.T) {
 
 	ninja := func(t *testing.T) (build.Stats, error) {
 		t.Helper()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})
 	}

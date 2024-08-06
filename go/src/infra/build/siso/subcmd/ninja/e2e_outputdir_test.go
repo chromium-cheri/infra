@@ -33,10 +33,9 @@ func TestBuild_OutputDir(t *testing.T) {
 				t.Fatal(err)
 			}
 		}()
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 		opt.ExplainWriter = w
 		return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{})

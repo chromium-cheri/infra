@@ -34,9 +34,7 @@ func TestBuild_GNGen(t *testing.T) {
 	runBuild := func(t *testing.T, s string) (build.Stats, []build.StepMetric, error) {
 		t.Helper()
 		t.Logf("build - %s", s)
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile: ".siso_fs_state",
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 		defer cleanup()
 
 		manifestOpt := opt
@@ -174,9 +172,7 @@ func TestBuild_GNGen(t *testing.T) {
 
 	t.Run("failure_regen", func(t *testing.T) {
 		ninja := func(s string) (build.Stats, error) {
-			opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-				StateFile: ".siso_fs_state",
-			})
+			opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 			defer cleanup()
 			return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{
 				checkFailedTargets: true,
@@ -219,9 +215,7 @@ func TestBuild_GNGen(t *testing.T) {
 
 	t.Run("failure_missing_targets", func(t *testing.T) {
 		ninja := func(s string) (build.Stats, error) {
-			opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-				StateFile: ".siso_fs_state",
-			})
+			opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 			defer cleanup()
 			return runNinja(ctx, "build.ninja", graph, opt, nil, runNinjaOpts{
 				checkFailedTargets: true,

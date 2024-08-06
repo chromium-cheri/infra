@@ -37,9 +37,7 @@ func TestBuild_Restat(t *testing.T) {
 		return err
 	}
 
-	hashfsOpts := hashfs.Option{
-		StateFile: ".siso_fs_state",
-	}
+	hashfsOpts := hashfs.NewOptions()
 
 	func() {
 		t.Logf("first build")
@@ -192,9 +190,7 @@ func TestBuild_RestatMultiout(t *testing.T) {
 		return err
 	}
 
-	hashfsOpts := hashfs.Option{
-		StateFile: ".siso_fs_state",
-	}
+	hashfsOpts := hashfs.NewOptions()
 
 	func() {
 		t.Logf("first build")
@@ -227,7 +223,9 @@ func TestBuild_RestatMultiout(t *testing.T) {
 		}
 	}()
 
-	st, err := hashfs.Load(ctx, hashfs.Option{StateFile: filepath.Join(dir, "out/siso/.siso_fs_state")})
+	st, err := hashfs.Load(ctx, hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, "out/siso/.siso_fs_state")),
+	))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -260,7 +258,9 @@ func TestBuild_RestatMultiout(t *testing.T) {
 		}
 	}()
 
-	nst, err := hashfs.Load(ctx, hashfs.Option{StateFile: filepath.Join(dir, "out/siso/.siso_fs_state")})
+	nst, err := hashfs.Load(ctx, hashfs.NewOptions(
+		hashfs.StateFile(filepath.Join(dir, "out/siso/.siso_fs_state")),
+	))
 	if err != nil {
 		t.Fatal(err)
 	}
