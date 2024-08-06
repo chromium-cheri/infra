@@ -91,7 +91,7 @@ func TestScanDeps(t *testing.T) {
 		},
 	}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -174,7 +174,7 @@ func TestScanDeps_SelfIncludeInCommentAndMacroInclude(t *testing.T) {
 	}
 	inputDeps := map[string][]string{}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -264,7 +264,7 @@ func TestScanDeps_IncludeByDifferentMacroValue(t *testing.T) {
 	}
 
 	inputDeps := map[string][]string{}
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -322,7 +322,7 @@ func TestScanDeps_Framework(t *testing.T) {
 	}
 	inputDeps := map[string][]string{}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -390,7 +390,7 @@ func TestScanDeps_AbsPath(t *testing.T) {
 	}
 	inputDeps := map[string][]string{}
 
-	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	hashFS, err := hashfs.New(ctx, hashfs.NewOptions())
 	if err != nil {
 		t.Fatal(err)
 	}
