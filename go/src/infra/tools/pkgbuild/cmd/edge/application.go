@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -151,6 +152,24 @@ func (a *Application) UploadCIPDAll(ctx context.Context, pkgs []actions.Package)
 	step, ctx := build.StartStep(ctx, "upload packages")
 	defer func() { step.End(err) }()
 
+	// Ensure we only upload each package once.
+	toBeUpload := make(map[string]actions.Package)
+	for _, pkg := range pkgs {
+		cipd := pkg.Action.Metadata.GetCipd()
+		if cipd.GetName() == "" || cipd.DisableUpload {
+			continue
+		}
+
+		id := cipd.Name + ":" + pkg.DerivationID
+		if p, ok := toBeUpload[id]; ok {
+			if !proto.Equal(cipd, p.Action.Metadata.Cipd) {
+				return fmt.Errorf("cipd metadata missmatch: %s %s", cipd, p.Action.Metadata.Cipd)
+			}
+		} else {
+			toBeUpload[id] = pkg
+		}
+	}
+
 	clt, err := client.MakeProvenanceClient(ctx, a.SnoopyService)
 	if err != nil {
 		err = errors.Annotate(err, "failed to create provenance client").Err()
@@ -164,7 +183,7 @@ func (a *Application) UploadCIPDAll(ctx context.Context, pkgs []actions.Package)
 	}
 	defer filesystem.RemoveAll(tmp)
 
-	for _, pkg := range pkgs {
+	for _, pkg := range toBeUpload {
 		if err = a.uploadCIPD(ctx, clt, tmp, pkg); err != nil {
 			return
 		}
