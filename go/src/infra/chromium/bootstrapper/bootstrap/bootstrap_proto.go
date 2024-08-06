@@ -133,8 +133,22 @@ func (x *BootstrapPropertiesProperties_DependencyProject_) validate(v *validator
 	} else {
 		v.validate(d.ConfigRepo, "config_repo")
 	}
-	if d.ConfigRepoPath == "" {
-		v.errorf("${}.config_repo_path is not set")
+	config_repo_locator_set := true
+	switch config_repo_locator := x.DependencyProject.ConfigRepoLocator.(type) {
+	case *BootstrapPropertiesProperties_DependencyProject_ConfigRepoPath:
+		config_repo_locator_set = config_repo_locator.ConfigRepoPath != ""
+
+	case *BootstrapPropertiesProperties_DependencyProject_ConfigRepoSubmodulePath:
+		config_repo_locator_set = config_repo_locator.ConfigRepoSubmodulePath != ""
+
+	case nil:
+		config_repo_locator_set = false
+
+	default:
+		v.errorf("unexpected type for ${}.config_repo_locator: %T", config_repo_locator)
+	}
+	if !config_repo_locator_set {
+		v.errorf("none of the config_repo_locator fields in ${} is set")
 	}
 }
 
