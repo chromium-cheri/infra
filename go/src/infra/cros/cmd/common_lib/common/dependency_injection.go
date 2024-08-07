@@ -173,9 +173,14 @@ func Inject(receiver protoreflect.ProtoMessage, injection_point string, storage 
 		}
 
 		last_part := injection_point_parts[len(injection_point_parts)-1]
+		// Check for Any object.
+		anyType := getAnyTypeIfAvailable(receiving_point, last_part)
 		err = setValue(receiving_point, last_part, injectable)
 		if err != nil {
 			return fmt.Errorf("Failed to inject %s into %s for %s, %s", injection_key, injection_point, getType(receiver), err)
+		}
+		if anyType != "" && getAnyTypeIfAvailable(injectable) == "" {
+			setValue(receiving_point.(map[string]interface{})[last_part], "@type", anyType)
 		}
 	}
 

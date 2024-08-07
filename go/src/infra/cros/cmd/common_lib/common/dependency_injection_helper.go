@@ -38,3 +38,19 @@ func fmtHandler(storage *InjectableStorage, value string) string {
 	}
 	return ResolvePlaceholders(value, lookup)
 }
+
+func getAnyTypeIfAvailable(obj interface{}, steps ...string) (anyType string) {
+	defer func() {
+		if r := recover(); r != nil {
+			anyType = ""
+		}
+	}()
+
+	anyObj, _ := stepThroughInterface(obj, steps)
+
+	if val, ok := anyObj.(map[string]interface{})["@type"]; ok {
+		anyType = val.(string)
+	}
+
+	return
+}
