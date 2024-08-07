@@ -13,7 +13,7 @@ import "google/api/field_behavior.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/chromeos_device_id.proto";
 
 // This proto defines status labels in lab config of a DUT.
-// Next Tag: 31
+// Next Tag: 32
 message DutState {
   ChromeOSDeviceID id = 1;
   PeripheralState servo = 2;
@@ -112,6 +112,9 @@ message DutState {
 
   // State for AMT management.
   PeripheralState amt_manager_state = 30;
+
+  // 3_mic exists on dut
+  HardwareState audio_3_mic = 31;
 }
 
 // Next Tag: 35
@@ -202,7 +205,7 @@ enum PeripheralState {
 
 
 // The states are using for DUT storage and USB-drive on servo.
-// Next Tag: 5
+// Next Tag: 6
 enum HardwareState {
   // keep for all unknown state by default.
   HARDWARE_UNKNOWN = 0;
@@ -216,6 +219,8 @@ enum HardwareState {
   // Hardware is not detected to run verifiers.
   // (used for USB-drive when it expected but not detected on the device)
   HARDWARE_NOT_DETECTED = 4;
+  // Hardware is detected but state is not defined.
+  HARDWARE_DETECTED = 5;
 }
 
 // This proto define common version info we want to record from a device.
