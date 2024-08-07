@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725b5c3f_dd418471",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-07T02:29:22Z",
+      "side": 1,
+      "message": "Do we need to turn on/off this option? \nIs it better to always enable bgzf after this version?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 93
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f1425dd_4bd5a789",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\t\tr, err \u003d bgzf.NewReader(f, 0)\n\t\tif err \u003d\u003d nil {\n\t\t\tclog.Infof(ctx, \"using bgzf for faster gzip decompression\")\n\t\t} else if errors.Is(err, bgzf.ErrNoBlockSize) {\n\t\t\t// bgzf refuses to decompress regular gzip files, so we need to\n\t\t\t// check for this case and retry with a regular gzip reader.\n\t\t\tclog.Infof(ctx, \"not bgzf, retrying as regular gzip\")\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else {\n\t\t\treturn nil, err\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 494,
+                "startChar": 0,
+                "endLine": 500,
+                "endChar": 0
+              },
+              "replacement": "\t\tclog.Infof(ctx, \"using bgzf for faster gzip compression\")\n\t\tw, err \u003d bgzf.NewWriterLevel(f, opts.CompressLevel, compressThreads)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3d9888c446cd5260c6e335adfef22e595ded83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
