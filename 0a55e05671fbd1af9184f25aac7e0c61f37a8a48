@@ -22,6 +22,30 @@
       },
       "revId": "0a55e05671fbd1af9184f25aac7e0c61f37a8a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc1b1c5_ea2ff821",
+        "filename": "go/src/infra/cros/cmd/common_lib/schedulers/scheduke_scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-08-07T22:58:44Z",
+      "side": 0,
+      "message": "it\u0027s an unexpected state, i.e. a test_runner task for a running CTP task should never be cancelled. So we can group it with other unexpected states.",
+      "parentUuid": "9569db53_18efe253",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "0a55e05671fbd1af9184f25aac7e0c61f37a8a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
