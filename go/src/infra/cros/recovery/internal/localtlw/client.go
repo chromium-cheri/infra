@@ -335,10 +335,19 @@ func (c *tlwClient) RunRPMAction(ctx context.Context, req *tlw.RunRPMActionReque
 		State:             s,
 		Type:              t,
 	}
-	if err := rpm.SetPowerState(ctx, rpmReq); err != nil {
-		return errors.Annotate(err, "run rpm action").Err()
+	if err := rpm.SetPowerStateHTTP(ctx, rpmReq); err != nil {
+		log.Warningf(ctx, "SetPowerStateHTTP failed with %s", err.Error())
+	} else {
+		log.Infof(ctx, "SetPowerStateHTTP passed")
+		return nil
 	}
-	return nil
+	if err := rpm.SetPowerState(ctx, rpmReq); err != nil {
+		log.Warningf(ctx, "SetPowerState by RPM service failed with %s", err.Error())
+		return errors.Annotate(err, "run rpm action").Err()
+	} else {
+		log.Infof(ctx, "SetPowerState by RPM service passed")
+		return nil
+	}
 }
 
 // GetCacheUrl provides URL to download requested path to file.
