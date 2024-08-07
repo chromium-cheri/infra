@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1e8918_a3841ae3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-08-07T19:31:42Z",
+      "side": 1,
+      "message": "I think the current solution fallbacks to the `request.user` in case this tag is not present. Could we do something similar?\n\nFor instance this task doesn\u0027t have the `parent_created_by` info: https://chromeos-swarming.appspot.com/task?id\u003d6a3f622aae5a5a10\n\nCould be in a follow up CL if needed",
+      "fixSuggestions": [
+        {
+          "fixId": "79d86449_8c58fe71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 676,
+                "startChar": 0,
+                "endLine": 677,
+                "endChar": 0
+              },
+              "replacement": "\trequester :\u003d getSingleTagValue(build.Tags, \"parent_created_by\") // fallback to request.user if not present\n\tif requester \u003d\u003d \"\" {\n\t\trequester \u003d sk.CftTestRequest.GetUser()\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
