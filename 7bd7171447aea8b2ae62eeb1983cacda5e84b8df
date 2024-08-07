@@ -33,6 +33,24 @@
       "message": "why missing a field will cause cron job to fail? ...",
       "revId": "7bd7171447aea8b2ae62eeb1983cacda5e84b8df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd82b41e_21f6852a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-07T18:36:49Z",
+      "side": 1,
+      "message": "Missing an enum. `invalid value for enum type: \"XXXXXXXX\"`",
+      "parentUuid": "907ba385_eca9f6a9",
+      "revId": "7bd7171447aea8b2ae62eeb1983cacda5e84b8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
