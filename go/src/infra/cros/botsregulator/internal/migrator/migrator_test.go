@@ -100,7 +100,7 @@ func TestComputeBoardModelToState(t *testing.T) {
 							DeviceLse: &ufspb.ChromeOSDeviceLSE{
 								Device: &ufspb.ChromeOSDeviceLSE_Dut{
 									Dut: &chromeosLab.DeviceUnderTest{
-										Hive: "cloudbots",
+										Hive: "cloudbots-large",
 									},
 								},
 							},
@@ -181,7 +181,7 @@ func TestComputeBoardModelToState(t *testing.T) {
 		}
 		want := map[string]*migrationState{
 			"board-1/model-1": {
-				Cloudbots: []string{
+				CloudbotsLarge: []string{
 					"dut-2",
 				},
 				Drone: []string{
@@ -233,7 +233,7 @@ func TestComputeBoardModelToState(t *testing.T) {
 							DeviceLse: &ufspb.ChromeOSDeviceLSE{
 								Device: &ufspb.ChromeOSDeviceLSE_Dut{
 									Dut: &chromeosLab.DeviceUnderTest{
-										Hive: "cloudbots",
+										Hive: "cloudbots-large",
 									},
 								},
 							},
@@ -289,8 +289,10 @@ func TestComputeNextModelState(t *testing.T) {
 		{
 			amount: 1,
 			currentState: &migrationState{
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-1",
+				},
+				CloudbotsLarge: []string{
 					"dut-2",
 				},
 				Drone: []string{
@@ -315,10 +317,12 @@ func TestComputeNextModelState(t *testing.T) {
 				},
 			},
 			want: &migrationState{
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-1",
 					"dut-2",
 					"dut-3",
+				},
+				CloudbotsLarge: []string{
 					"dut-4",
 				},
 			},
@@ -326,8 +330,10 @@ func TestComputeNextModelState(t *testing.T) {
 		{
 			amount: 0,
 			currentState: &migrationState{
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-1",
+				},
+				CloudbotsLarge: []string{
 					"dut-2",
 				},
 				Drone: []string{
@@ -345,10 +351,12 @@ func TestComputeNextModelState(t *testing.T) {
 		{
 			amount: 70,
 			currentState: &migrationState{
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-1",
 					"dut-2",
 					"dut-5",
+				},
+				CloudbotsLarge: []string{
 					"dut-6",
 				},
 				Drone: []string{
@@ -361,9 +369,11 @@ func TestComputeNextModelState(t *testing.T) {
 				},
 			},
 			want: &migrationState{
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-3",
 					"dut-4",
+				},
+				CloudbotsLarge: []string{
 					"dut-7",
 				},
 			},
@@ -395,8 +405,10 @@ func TestComputeNextMigrationSate(t *testing.T) {
 		t.Parallel()
 		bms := map[string]*migrationState{
 			"board-1/model-1": {
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-1",
+				},
+				CloudbotsLarge: []string{
 					"dut-2",
 				},
 				Drone: []string{
@@ -404,7 +416,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				},
 			},
 			"board-1/model-2": {
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-41",
 					"dut-42",
 					"dut-43",
@@ -413,15 +425,19 @@ func TestComputeNextMigrationSate(t *testing.T) {
 					"dut-46",
 					"dut-47",
 					"dut-48",
+				},
+				CloudbotsLarge: []string{
 					"dut-49",
 					"dut-50",
 				},
 			},
 			"board-2/model-4": {
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-61",
 					"dut-62",
 					"dut-63",
+				},
+				CloudbotsLarge: []string{
 					"dut-64",
 				},
 				Drone: []string{
@@ -429,7 +445,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				},
 			},
 			"board-2/model-5": {
-				Cloudbots: []string{
+				CloudbotsLarge: []string{
 					"dut-70",
 				},
 				Drone: []string{
@@ -444,7 +460,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				},
 			},
 			"board-3/model-3": {
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-51",
 					"dut-52",
 					"dut-53",
@@ -460,7 +476,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				},
 			},
 			"board-3/model-6": {
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-81",
 					"dut-82",
 					"dut-83",
@@ -476,7 +492,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				},
 			},
 			"board-3/model-7": {
-				Cloudbots: []string{
+				CloudbotsLarge: []string{
 					"dut-91",
 					"dut-92",
 				},
@@ -512,7 +528,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 		}
 		got := m.ComputeNextMigrationState(context.Background(), bms, cs)
 		want := &migrationState{
-			Cloudbots: []string{
+			CloudbotsSmall: []string{
 				"dut-65",
 				"dut-71",
 				"dut-72",
@@ -521,10 +537,15 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				"dut-75",
 				"dut-76",
 				"dut-77",
-				"dut-78",
 				"dut-93",
 				"dut-94",
 				"dut-95",
+				"dut-91",
+			},
+			CloudbotsLarge: []string{
+				"dut-51",
+				"dut-78",
+				"dut-86",
 			},
 			Drone: []string{
 				"dut-1",
@@ -533,7 +554,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 				"dut-42",
 				"dut-43",
 				"dut-44",
-				"dut-45",
+				"dut-49",
 				"dut-81",
 				"dut-82",
 				"dut-83",
@@ -549,7 +570,7 @@ func TestComputeNextMigrationSate(t *testing.T) {
 	t.Run("Should panic if migrationState keys does no contain ONE '/'", func(t *testing.T) {
 		bms := map[string]*migrationState{
 			"board-1model-1": {
-				Cloudbots: []string{
+				CloudbotsSmall: []string{
 					"dut-1",
 				},
 				Drone: []string{

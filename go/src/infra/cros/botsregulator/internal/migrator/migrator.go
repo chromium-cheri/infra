@@ -30,8 +30,9 @@ const migrationFile = "migration.cfg"
 // Cloudbots shows the machineLSEs with a cloudbots hive.
 // Drone shows the machineLses with a non-cloudbots hive.
 type migrationState struct {
-	Cloudbots []string
-	Drone     []string
+	CloudbotsSmall []string
+	CloudbotsLarge []string
+	Drone          []string
 }
 
 type migrator struct {
@@ -149,7 +150,9 @@ func (m *migrator) ComputeBoardModelToState(ctx context.Context, mcs []*ufspb.Ma
 			}
 			switch lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive() {
 			case "cloudbots":
-				bms[key].Cloudbots = append(bms[key].Cloudbots, stripped)
+				bms[key].CloudbotsSmall = append(bms[key].CloudbotsSmall, stripped)
+			case "cloudbots-large":
+				bms[key].CloudbotsLarge = append(bms[key].CloudbotsLarge, stripped)
 			case "e", "":
 				// e and empty hive are the only values drone-queen captures.
 				// TODO(b/338233053): change to e after backfill.
@@ -196,14 +199,23 @@ func (m *migrator) ComputeNextMigrationState(ctx context.Context, bms map[string
 // RunBatchUpdate calls UFS to update all the hive of the machineLSEs in migration state.
 func (m *migrator) RunBatchUpdate(ctx context.Context, migrationNext *migrationState) error {
 	logging.Infof(ctx, "starting batch update for cloudBots")
-	errs := errors.NewLazyMultiError(len(migrationNext.Cloudbots) + len(migrationNext.Drone))
+	errs := errors.NewLazyMultiError(len(migrationNext.CloudbotsSmall) + len(migrationNext.CloudbotsLarge) + len(migrationNext.Drone))
 	cpt := 0
 	ctx = clients.SetUFSNamespace(ctx, "os")
-	for _, cb := range migrationNext.Cloudbots {
-		req := clients.InitializeUpdateDUTRequest(cb, "cloudbots")
+	for _, cbsmall := range migrationNext.CloudbotsSmall {
+		req := clients.InitializeUpdateDUTRequest(cbsmall, "cloudbots")
 		_, err := m.ufsClient.UpdateMachineLSE(ctx, req)
 		if err != nil {
-			logging.Errorf(ctx, "failed to update machineLSE %s to hive cloudbots: %v", cb, err)
+			logging.Errorf(ctx, "failed to update machineLSE %s to hive cloudbots: %v", cbsmall, err)
+			errs.Assign(cpt, err)
+		}
+		cpt++
+	}
+	for _, cblarge := range migrationNext.CloudbotsLarge {
+		req := clients.InitializeUpdateDUTRequest(cblarge, "cloudbots-large")
+		_, err := m.ufsClient.UpdateMachineLSE(ctx, req)
+		if err != nil {
+			logging.Errorf(ctx, "failed to update machineLSE %s to hive cloudbots-large: %v", cblarge, err)
 			errs.Assign(cpt, err)
 		}
 		cpt++
@@ -227,21 +239,51 @@ func (m *migrator) RunBatchUpdate(ctx context.Context, migrationNext *migrationS
 // These DUTs will get their hive switched further down.
 func computeNextModelState(ctx context.Context, bm string, target int32, currentState, nextState *migrationState) {
 	logging.Infof(ctx, "computeNextModelState: %s with target %d%%", bm, target)
-	totalDUTs := float64(len(currentState.Cloudbots) + len(currentState.Drone))
+	totalDUTs := float64(len(currentState.CloudbotsSmall) + +len(currentState.CloudbotsLarge) + len(currentState.Drone))
 	targetPercentage := float64(target)
-	// Number of CloudBots DUTs for this model expected after this migration iteration.
+	var moveBots []string
+	// Number of CloudBots, Drone, small and Large CloudBots DUTs for this model expected after this migration iteration.
 	cloudbotsAmount := math.Ceil((targetPercentage * totalDUTs) / 100)
-	diff := len(currentState.Cloudbots) - int(cloudbotsAmount)
-	if diff == 0 {
+	droneAmount := totalDUTs - cloudbotsAmount
+	cloudbotsLargeAmount := math.Ceil(cloudbotsAmount * 0.15)
+	cloudbotsSmallAmount := cloudbotsAmount - cloudbotsLargeAmount
+	// Number of surplus DUTS in each category.
+	surplusDrone := float64(len(currentState.Drone)) - droneAmount
+	surplusCloudBotsSmall := float64(len(currentState.CloudbotsSmall)) - cloudbotsSmallAmount
+	surplusCloudBotsLarge := float64(len(currentState.CloudbotsLarge)) - cloudbotsLargeAmount
+	if surplusDrone > 0 {
+		surplusBots := currentState.Drone[:int(surplusDrone)]
+		moveBots = append(moveBots, surplusBots...)
+	}
+	if surplusCloudBotsSmall > 0 {
+		surplusBots := currentState.CloudbotsSmall[:int(surplusCloudBotsSmall)]
+		moveBots = append(moveBots, surplusBots...)
+	}
+	if surplusCloudBotsLarge > 0 {
+		surplusBots := currentState.CloudbotsLarge[:int(surplusCloudBotsLarge)]
+		moveBots = append(moveBots, surplusBots...)
+	}
+	if len(moveBots) == 0 {
 		logging.Infof(ctx, "computeNextModelState: no change for board/model %s; skipping", bm)
-	} else if diff < 0 {
-		ncb := currentState.Drone[:int(math.Abs(float64(diff)))]
-		nextState.Cloudbots = append(nextState.Cloudbots, ncb...)
-		logging.Infof(ctx, "computeNextModelState: adding %v to CloudBots", ncb)
 	} else {
-		nsf := currentState.Cloudbots[:int(math.Abs(float64(diff)))]
-		nextState.Drone = append(nextState.Drone, nsf...)
-		logging.Infof(ctx, "computeNextModelState: adding %v to SFO36", nsf)
+		start := 0
+		if surplusDrone < 0 {
+			nb := moveBots[start : start+int(math.Abs(surplusDrone))]
+			nextState.Drone = append(nextState.Drone, nb...)
+			start += len(nb)
+			logging.Infof(ctx, "computeNextModelState: adding %v to SFO36", nb)
+		}
+		if surplusCloudBotsSmall < 0 {
+			nb := moveBots[start : start+int(math.Abs(surplusCloudBotsSmall))]
+			nextState.CloudbotsSmall = append(nextState.CloudbotsSmall, nb...)
+			start += len(nb)
+			logging.Infof(ctx, "computeNextModelState: adding %v to Small CloudBots", nb)
+		}
+		if surplusCloudBotsLarge < 0 {
+			nb := moveBots[start : start+int(math.Abs(surplusCloudBotsLarge))]
+			nextState.CloudbotsLarge = append(nextState.CloudbotsLarge, nb...)
+			logging.Infof(ctx, "computeNextModelState: adding %v to Large CloudBots", nb)
+		}
 	}
 }
 

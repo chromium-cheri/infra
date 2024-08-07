@@ -215,7 +215,40 @@ func TestMigrate(t *testing.T) {
 									Device: &ufspb.ChromeOSDeviceLSE_Dut{
 										Dut: &chromeosLab.DeviceUnderTest{
 											Hostname: "dut-1",
-											Hive:     "cloudbots",
+											Hive:     "cloudbots-large",
+											Peripherals: &chromeosLab.Peripherals{
+												Chameleon:     &chromeosLab.Chameleon{},
+												Servo:         &chromeosLab.Servo{},
+												Rpm:           &chromeosLab.OSRPM{},
+												Audio:         &chromeosLab.Audio{},
+												Wifi:          &chromeosLab.Wifi{},
+												Touch:         &chromeosLab.Touch{},
+												CameraboxInfo: &chromeosLab.Camerabox{},
+												Dolos:         &chromeosLab.Dolos{},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				UpdateMask: &fieldmaskpb.FieldMask{
+					Paths: []string{"dut.hive"},
+				},
+			}),
+			mockUFS.EXPECT().UpdateMachineLSE(ctxWithNS, &ufsAPI.UpdateMachineLSERequest{
+				MachineLSE: &ufspb.MachineLSE{
+					Name:     "machineLSEs/dut-3",
+					Hostname: "dut-3",
+					Lse: &ufspb.MachineLSE_ChromeosMachineLse{
+						ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+							ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+								DeviceLse: &ufspb.ChromeOSDeviceLSE{
+									Device: &ufspb.ChromeOSDeviceLSE_Dut{
+										Dut: &chromeosLab.DeviceUnderTest{
+											Hostname: "dut-3",
+											Hive:     "cloudbots-large",
 											Peripherals: &chromeosLab.Peripherals{
 												Chameleon:     &chromeosLab.Chameleon{},
 												Servo:         &chromeosLab.Servo{},
