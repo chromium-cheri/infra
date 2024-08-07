@@ -22,6 +22,30 @@
       },
       "revId": "04cf850fcf74e1422522df925ea2c40e925a1668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5fad1c_af6cb5f0",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-07T00:42:01Z",
+      "side": 1,
+      "message": "I\u0027d assume go mod tidy would do that.",
+      "parentUuid": "f4618310_fe388dda",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 9
+      },
+      "revId": "04cf850fcf74e1422522df925ea2c40e925a1668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
