@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfecaae6_a9cdf722",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-07T18:40:52Z",
+      "side": 1,
+      "message": "probably we need update audit configs also.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "754eb837e81b23e0486391464fbf088ae4ee245e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
