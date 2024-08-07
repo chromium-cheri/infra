@@ -22,10 +22,9 @@ func TestBuild_RemovedArtifact(t *testing.T) {
 		t.Logf("first build")
 		setupFiles(t, dir, t.Name(), nil)
 
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 
 		b, err := build.New(ctx, graph, opt)
@@ -54,10 +53,9 @@ func TestBuild_RemovedArtifact(t *testing.T) {
 
 	func() {
 		t.Logf("second build")
-		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
-			StateFile:   ".siso_fs_state",
-			OutputLocal: func(context.Context, string) bool { return true },
-		})
+		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions(
+			hashfs.WithOutputLocal(func(context.Context, string) bool { return true }),
+		))
 		defer cleanup()
 
 		b, err := build.New(ctx, graph, opt)

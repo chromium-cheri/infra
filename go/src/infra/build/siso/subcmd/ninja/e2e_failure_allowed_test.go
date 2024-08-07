@@ -20,7 +20,7 @@ func TestBuild_SwallowFailures(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, t.Name(), nil)
-	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 	t.Cleanup(cleanup)
 	opt.FailuresAllowed = 3
 
@@ -45,7 +45,7 @@ func TestBuild_SwallowFailuresLimit(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, t.Name(), nil)
-	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 	t.Cleanup(cleanup)
 	opt.FailuresAllowed = 11
 
@@ -70,7 +70,7 @@ func TestBuild_KeepGoing(t *testing.T) {
 	dir := t.TempDir()
 
 	setupFiles(t, dir, t.Name(), nil)
-	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{})
+	opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.NewOptions())
 	t.Cleanup(cleanup)
 	opt.FailuresAllowed = 11
 	var metricsBuffer bytes.Buffer

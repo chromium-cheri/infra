@@ -180,7 +180,7 @@ func TestFilesystemSub_SymlinkDir(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	hfs, err := New(ctx, Option{})
+	hfs, err := New(ctx, NewOptions())
 	if err != nil {
 		t.Fatalf("New=%v", err)
 	}
