@@ -22,6 +22,30 @@
       },
       "revId": "5f24c03429bc692e371f497316f491f510e51757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32216d3_21d71e1d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-07T18:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b715d53_45019f85",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "5f24c03429bc692e371f497316f491f510e51757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

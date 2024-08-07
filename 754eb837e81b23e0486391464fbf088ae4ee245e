@@ -46,6 +46,30 @@
       },
       "revId": "754eb837e81b23e0486391464fbf088ae4ee245e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1616230f_7c4b5c61",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-07T18:47:24Z",
+      "side": 1,
+      "message": "Thanks - can you point me to the audit config for Dolos I am not aware.",
+      "parentUuid": "5a476ab9_69731f6c",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "754eb837e81b23e0486391464fbf088ae4ee245e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
