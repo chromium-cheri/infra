@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "304ca9d5_0acef634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T22:22:02Z",
+      "side": 1,
+      "message": "I think DEPS also needs an update (and looks like it is authoritative over gitmodules...)",
+      "revId": "0e342741749a88c4197b98242c84b6efc271f59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2816b9d0_b8a85a44",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 2
