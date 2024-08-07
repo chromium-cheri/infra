@@ -70,6 +70,30 @@
       ],
       "revId": "f3d9888c446cd5260c6e335adfef22e595ded83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144e60d0_4d02843e",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-07T02:45:44Z",
+      "side": 1,
+      "message": "It should be better to always enable it, but I find it useful to be able to toggle it on / off (at least for a while) in order to run benchmarks and test with different configurations. Same for the number of compression threads. It\u0027s possible that we find a better maximum limit than 8 on certain machines, and then we can revise the default setting, but we will never find out if we can\u0027t easily run some benchmarks with different values.\n\nOnce we\u0027re sure that there\u0027s no reason to change the flag, we could remove it and simplify the code and test cases.\n\nBy the way, do you know if it\u0027s possible to mark these kind of flags as \"advanced\"? I think it would be fine to hide these kind of flags from users by default.",
+      "parentUuid": "725b5c3f_dd418471",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 93
+      },
+      "revId": "f3d9888c446cd5260c6e335adfef22e595ded83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
