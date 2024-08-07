@@ -297,6 +297,7 @@ var devUFSState = chromeosLab.DutState{
 	PeripheralBtpeerState:    chromeosLab.PeripheralState_WORKING,
 	AudioLatencyToolkitState: chromeosLab.PeripheralState_WORKING,
 	GpuId:                    "test_gpu_id",
+	Audio_3Mic:               chromeosLab.HardwareState_HARDWARE_DETECTED,
 }
 
 var labstationMachine = ufspb.Machine{
@@ -523,6 +524,7 @@ common {
 			video_acceleration: VIDEO_ACCELERATION_ENC_H264
 			video_acceleration: VIDEO_ACCELERATION_ENC_VP8
 			video_acceleration: VIDEO_ACCELERATION_ENC_VP9
+			audio_3_mic: HARDWARE_DETECTED,
 		}
 		cr50_phase: CR50_PHASE_PVT
 		cts_abi: CTS_ABI_ARM
@@ -746,6 +748,7 @@ common {
 			telephony: ""
 			touchpad: false
 			touchscreen: false
+			audio_3_mic: HARDWARE_DETECTED
 		}
 		cr50_phase: CR50_PHASE_PVT
 		cr50_ro_keyid: "prod"

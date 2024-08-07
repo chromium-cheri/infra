@@ -604,6 +604,11 @@ func setGpuId(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	c.GpuId = &(s.GpuId)
 }
 
+func setAudio3Mic(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
+	c := l.GetCapabilities()
+	c.Audio_3Mic = setHardwareState(s.GetAudio_3Mic())
+}
+
 func setHardwareState(s chromeosLab.HardwareState) *inventory.HardwareState {
 	target := inventory.HardwareState_HARDWARE_UNKNOWN
 	if s != chromeosLab.HardwareState_HARDWARE_UNKNOWN {
@@ -640,6 +645,7 @@ func setDutState(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	}
 	setCr50Configs(l, s)
 	setGpuId(l, s)
+	setAudio3Mic(l, s)
 }
 
 // TODO(echoyang@): Add CBX branding
