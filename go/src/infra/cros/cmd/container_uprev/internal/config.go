@@ -85,21 +85,21 @@ type UprevConfig struct {
 // GetConfigs returns the uprev configs.
 func GetConfigs() []*UprevConfig {
 	return []*UprevConfig{
-		{
-			Name: "provision-filter",
-			CIPDPackages: []*CIPDPackage{
-				NewCIPDPackage("chromiumos/infra/ctpv2-filters/provision-filter/${platform}"),
-			},
-			Resources: []string{
-				"provision-filter-q.txt",
-			},
-		},
-		{
-			Name: "firmware-filter",
-			CIPDPackages: []*CIPDPackage{
-				NewCIPDPackage("chromiumos/infra/ctpv2-filters/firmware-filter/${platform}"),
-			},
-		},
+		// {
+		// 	Name: "provision-filter",
+		// 	CIPDPackages: []*CIPDPackage{
+		// 		NewCIPDPackage("chromiumos/infra/ctpv2-filters/provision-filter/${platform}"),
+		// 	},
+		// 	Resources: []string{
+		// 		"provision-filter-q.txt",
+		// 	},
+		// },
+		// {
+		// 	Name: "firmware-filter",
+		// 	CIPDPackages: []*CIPDPackage{
+		// 		NewCIPDPackage("chromiumos/infra/ctpv2-filters/firmware-filter/${platform}"),
+		// 	},
+		// },
 		{
 			Name: "foil-filter",
 			CIPDPackages: []*CIPDPackage{

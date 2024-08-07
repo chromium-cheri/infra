@@ -624,6 +624,7 @@ func DefaultDynamicTestTaskWrapper(containerImageKey string) DynamicTaskBuilder 
 							},
 						},
 						ContainerImageKey: containerImageKey,
+						Network: "adb-network",
 					},
 				},
 				Task: &api.CrosTestRunnerDynamicRequest_Task_Test{

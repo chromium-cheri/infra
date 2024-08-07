@@ -100,6 +100,44 @@ func (a *Args) NewBBRequest(b *buildbucket_pb.BuilderID) (*buildbucket_pb.Schedu
 			"cft_is_enabled": {
 				Kind: &structpb.Value_BoolValue{BoolValue: a.CFTIsEnabled},
 			},
+			"$chromeos/cros_test_runner": {
+				Kind: &structpb.Value_StructValue{
+					StructValue: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"version": {
+								Kind: &structpb.Value_StructValue{
+									StructValue: &structpb.Struct{
+										Fields: map[string]*structpb.Value{
+											"cipd_label": {
+												Kind: &structpb.Value_StringValue{StringValue: "cdelagarza-test"},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"$chromeos/cros_tool_runner": {
+				Kind: &structpb.Value_StructValue{
+					StructValue: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"version": {
+								Kind: &structpb.Value_StructValue{
+									StructValue: &structpb.Struct{
+										Fields: map[string]*structpb.Value{
+											"cipd_label": {
+												Kind: &structpb.Value_StringValue{StringValue: "cdelagarza-test"},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 

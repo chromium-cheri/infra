@@ -6,6 +6,7 @@ package commands
 
 import (
 	"context"
+	"strings"
 )
 
 // DockerExec represents `docker exec`.
@@ -19,5 +20,19 @@ type DockerExec struct {
 func (c *DockerExec) Execute(ctx context.Context) (string, string, error) {
 	args := []string{"exec", c.Name}
 	args = append(args, c.ExecCommand...)
+	return execute(ctx, dockerCmd, args)
+}
+
+type DockerInspect struct {
+	Name   string
+	Format string
+}
+
+func (c *DockerInspect) Execute(ctx context.Context) (string, string, error) {
+	args := []string{"inspect"}
+	if strings.TrimSpace(c.Format) != "" {
+		args = append(args, "-f", c.Format)
+	}
+	args = append(args, c.Name)
 	return execute(ctx, dockerCmd, args)
 }
