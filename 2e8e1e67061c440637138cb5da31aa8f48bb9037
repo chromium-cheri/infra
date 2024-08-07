@@ -135,6 +135,24 @@
       "parentUuid": "2e6913ea_70341f87",
       "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b046d298_22996163",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T12:55:44Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "b26e09e3_1d0bd007",
+      "revId": "2e8e1e67061c440637138cb5da31aa8f48bb9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
