@@ -34,6 +34,47 @@
       ],
       "revId": "8d4c1a72b7b46660892fd18b4de0892404c7827b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7d515d_d7f6eb00",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-07T05:35:22Z",
+      "side": 1,
+      "message": "I see the option pattern is used only in tests, but in the real usage. \n\nCan this code also use the option pattern somehow?\n```\nopts :\u003d hashfs.NewOptions(\n  hashfs.WithFoo(),\n  hashfs.WithBar(),\n  ...\n)\n```",
+      "range": {
+        "startLine": 930,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "957f46c9_5a78f42f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 930,
+                "startChar": 0,
+                "endLine": 932,
+                "endChar": 0
+              },
+              "replacement": "\tc.fsopt \u003d hashfs.NewOptions(\n\t\thashfs.WithCacheDir(c.cacheDir),\n\t\thashfs.WithLocalCacheEnable(c.localCacheEnable),\n\t\thashfs.WithCacheEnableRead(c.cacheEnableRead),\n\t)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d4c1a72b7b46660892fd18b4de0892404c7827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
