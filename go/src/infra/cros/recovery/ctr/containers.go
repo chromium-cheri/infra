@@ -6,11 +6,9 @@ package ctr
 
 import (
 	"context"
-	"fmt"
 
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/recovery/internal/log"
 )
@@ -63,8 +61,6 @@ type ContainerInfo struct {
 }
 
 func (c *infoImpl) GetContainer(ctx context.Context, req *testapi.StartTemplatedContainerRequest) (_ BaseContainer, rErr error) {
-	step, ctx := build.StartStep(ctx, fmt.Sprintf("Get container %s", req.GetName()))
-	defer func() { step.End(rErr) }()
 	if req.GetName() == "" {
 		return nil, errors.Reason("get container: invalid request").Err()
 	} else if c.ctr.CtrClient == nil {

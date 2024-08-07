@@ -9,7 +9,6 @@ import (
 	"os"
 	"path/filepath"
 
-	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/cmd/common_lib/common"
@@ -18,13 +17,6 @@ import (
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/scopes"
 )
-
-// Info describes abilities of CTR service.
-type Info interface {
-	Stop(ctx context.Context) error
-	GetContainer(ctx context.Context, req *testapi.StartTemplatedContainerRequest) (BaseContainer, error)
-	IsUp() bool
-}
 
 const (
 	// TODO(otabek): Switch to prod when finish testing of ADB.
@@ -42,6 +34,7 @@ func Init(ctx context.Context, rootDir string) (Info, error) {
 		ctr:            nil,
 		rootDir:        rootDir,
 		containerCache: make(map[string]BaseContainer),
+		networkCache:   make(map[string]Network),
 	}
 	if metadataDir, err := i.createDir(metadateDirName); err != nil {
 		return nil, errors.Annotate(err, "new CTR").Err()
@@ -91,6 +84,7 @@ type infoImpl struct {
 
 	// All container need to be listed here to be sure they closed or use started one if needed.
 	containerCache map[string]BaseContainer
+	networkCache   map[string]Network
 }
 
 // Stop stops CTR service.
@@ -102,13 +96,19 @@ func (c *infoImpl) Stop(ctx context.Context) error {
 	log.Infof(ctx, "Try to stop CTR service...")
 	for _, v := range c.containerCache {
 		if err := v.Stop(ctx, true); err != nil {
-			errs = append(errs, errors.Annotate(err, "stop container").Err())
+			errs = append(errs, errors.Annotate(err, "stop").Err())
+		}
+	}
+	for _, v := range c.networkCache {
+		if err := v.Close(ctx, true); err != nil {
+			errs = append(errs, errors.Annotate(err, "stop").Err())
 		}
 	}
 	if len(errs) != 0 {
 		return errors.NewMultiError(errs...)
 	}
 	c.containerCache = nil
+	c.networkCache = nil
 
 	if err := c.ctr.StopCTRServer(ctx); err != nil {
 		return errors.Annotate(err, "stop CTR").Err()

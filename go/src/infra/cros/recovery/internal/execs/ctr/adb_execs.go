@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package stableversion
+package ctr
 
 import (
 	"context"
@@ -21,8 +21,13 @@ func startADBContainer(ctx context.Context, info *execs.ExecInfo) error {
 	if !ok {
 		return errors.Reason("start adb container").Err()
 	}
+	networkName := fmt.Sprintf(networkPrefix, info.GetDut().Name)
+	containerName := fmt.Sprintf(adbContainerPrefix, info.GetDut().Name)
+	if _, err := ctrInfo.GetNetwork(ctx, networkName); err != nil {
+		return errors.Annotate(err, "start adb container").Err()
+	}
 	req := &testapi.StartTemplatedContainerRequest{
-		Name:           fmt.Sprintf("adb-%s", info.GetDut().Name),
+		Name:           containerName,
 		ContainerImage: "us-docker.pkg.dev/cros-registry/test-services/adb-base:prod",
 		Template: &testapi.Template{
 			Container: &testapi.Template_Generic{
@@ -39,8 +44,8 @@ func startADBContainer(ctx context.Context, info *execs.ExecInfo) error {
 				},
 			},
 		},
-		Network: "", //common.ContainerDefaultNetwork,
-		// ArtifactDir: c.artifactsDir,
+		Network: networkName,
+		// ArtifactDir: c.artifactsDir, defined below in the call.
 	}
 	if _, err := ctrInfo.GetContainer(ctx, req); err != nil {
 		return errors.Annotate(err, "start adb container").Err()
