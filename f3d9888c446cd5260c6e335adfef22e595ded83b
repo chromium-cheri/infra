@@ -94,6 +94,71 @@
       },
       "revId": "f3d9888c446cd5260c6e335adfef22e595ded83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96484ea_c026591c",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-07T03:31:22Z",
+      "side": 1,
+      "message": "Ok, let\u0027s keep the implementation for now.\nI\u0027m not aware of hidings certain flags as \"advanced\".",
+      "parentUuid": "144e60d0_4d02843e",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 93
+      },
+      "revId": "f3d9888c446cd5260c6e335adfef22e595ded83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb7fff3_20ae08a5",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-07T03:31:22Z",
+      "side": 1,
+      "message": "nit: you can include compressThreads in the log.",
+      "range": {
+        "startLine": 495,
+        "startChar": 58,
+        "endLine": 495,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee32c03c_cd2bf062",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 495,
+                "startChar": 0,
+                "endLine": 496,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclog.Infof(ctx, \"using bgzf for faster gzip compression (threads\u003d%d)\", compressThreads)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3d9888c446cd5260c6e335adfef22e595ded83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
