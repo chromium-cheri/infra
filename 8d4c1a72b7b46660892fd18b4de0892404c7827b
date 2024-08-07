@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26309d16_b42fb708",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-07T05:24:51Z",
+      "side": 1,
+      "message": "nit: `defaultOpts :\u003d NewOptions()` to not repeat NewOptions for each flag.",
+      "fixSuggestions": [
+        {
+          "fixId": "3a18ab1f_6eb32c92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/state.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\tdefaultOpts :\u003d NewOptions()\n\tflagSet.StringVar(\u0026o.StateFile, \"fs_state\", defaultOpts.StateFile, \"fs state filename\")\n\tflagSet.BoolVar(\u0026o.GzipUsesBgzf, \"fs_state_use_bgzf\", defaultOpts.GzipUsesBgzf, \"use bgzf for gzip compression\")\n\tflagSet.BoolVar(\u0026o.CompressZstd, \"fs_state_use_zstd\", defaultOpts.CompressZstd, \"compress fs state using zstd instead of gzip\")\n\tflagSet.IntVar(\u0026o.CompressLevel, \"fs_state_compression_level\", defaultOpts.CompressLevel, \"fs state compression level (0 \u003d uncompressed, 1 \u003d fastest, 10 \u003d best)\")\n\tflagSet.IntVar(\u0026o.CompressThreads, \"fs_state_compression_threads\", defaultOpts.CompressThreads, \"fs state compression threads\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d4c1a72b7b46660892fd18b4de0892404c7827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
