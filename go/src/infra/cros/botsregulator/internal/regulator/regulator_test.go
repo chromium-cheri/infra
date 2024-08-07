@@ -62,6 +62,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 			}
 			dbs := []*apipb.BotInfo{
 				{
+					BotId: "crossk-dut-1",
 					Dimensions: []*apipb.StringListPair{
 						{
 							Key:   "dut_name",
@@ -70,6 +71,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					},
 				},
 				{
+					BotId: "cloudbots-e2-small-dut-5",
 					Dimensions: []*apipb.StringListPair{
 						{
 							Key:   "dut_name",
@@ -78,11 +80,13 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					},
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, sus)
+			dutIDMap := r.DutMapFromBots(dbs)
+			got := r.ConsolidateAvailableDUTs(context.Background(), "cloudbots-e2-small", dutIDMap, lses, sus)
 			want := []string{
 				"su-1",
 				"su-2",
 				"dut-4",
+				"dut-5",
 			}
 			if diff := cmp.Diff(want, got, trans); diff != "" {
 				t.Errorf("mismatch (-want +got):\n%s", diff)
@@ -101,7 +105,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					Name: "machineLSEs/dut-1",
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), nil, lses, sus)
+			got := r.ConsolidateAvailableDUTs(context.Background(), "cloudbots", nil, lses, sus)
 			want := []string{
 				"su-1",
 			}
@@ -116,7 +120,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					Name: "machineLSEs/dut-1",
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), nil, lses, nil)
+			got := r.ConsolidateAvailableDUTs(context.Background(), "cloudbots", nil, lses, nil)
 			want := []string{
 				"dut-1",
 			}
@@ -136,6 +140,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 			}
 			dbs := []*apipb.BotInfo{
 				{
+					BotId: "crossk-dut-1",
 					Dimensions: []*apipb.StringListPair{
 						{
 							Key:   "dut_name",
@@ -144,6 +149,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					},
 				},
 				{
+					BotId: "crossk-dut-2",
 					Dimensions: []*apipb.StringListPair{
 						{
 							Key:   "dut_name",
@@ -152,7 +158,8 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					},
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, nil)
+			dutIDMap := r.DutMapFromBots(dbs)
+			got := r.ConsolidateAvailableDUTs(context.Background(), "cloudbots-e2-small", dutIDMap, lses, nil)
 			want := []string{
 				"dut-3",
 			}
@@ -175,6 +182,7 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 			}
 			dbs := []*apipb.BotInfo{
 				{
+					BotId: "crossk-su-1",
 					Dimensions: []*apipb.StringListPair{
 						{
 							Key:   "dut_name",
@@ -189,7 +197,8 @@ func TestConsolidateAvailableDUTs(t *testing.T) {
 					MachineLSEs: []string{"dut-1", "dut-2"},
 				},
 			}
-			got := r.ConsolidateAvailableDUTs(context.Background(), dbs, lses, sus)
+			dutIDMap := r.DutMapFromBots(dbs)
+			got := r.ConsolidateAvailableDUTs(context.Background(), "cloudbots-e2", dutIDMap, lses, sus)
 			want := []string{
 				"dut-3",
 			}
