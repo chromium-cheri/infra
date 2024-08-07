@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0b6ee4_5768d498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-07T20:50:08Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "b6f35e80562935ec9cf64b972faf65a469786c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b9ab04_36841a16",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-07T20:50:08Z",
+      "side": 1,
+      "message": "Would just return a `CachedCostResultEntity` make it a bit more clear? Right now you have two return args that will either be valid or nil at exact same time.",
+      "range": {
+        "startLine": 34,
+        "startChar": 70,
+        "endLine": 34,
+        "endChar": 108
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2df769dc_91dd5811",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "func ReadValidCachedCostResult(ctx context.Context, hostname string) (*entities.CachedCostResultEntity, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.Annotate(err, \"error looking up cached cost result\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn entity, nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/cache.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6f35e80562935ec9cf64b972faf65a469786c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
