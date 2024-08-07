@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994b2dd0_0f12251a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-07T18:31:15Z",
+      "side": 1,
+      "message": "This is the sync that is missing in UFS and leads to the dumper job crashing",
+      "revId": "7bd7171447aea8b2ae62eeb1983cacda5e84b8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
