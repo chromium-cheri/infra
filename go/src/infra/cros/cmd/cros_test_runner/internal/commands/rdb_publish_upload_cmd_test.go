@@ -307,6 +307,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						"parent_task_id":    "parentId1",
 						"branch-trigger":    "DEV",
 						"bug_id":            "1234",
+						"parent_created_by": "user:chrome-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
 					},
 				},
 				ProjectTrackerMetadata: &artifactpb.ProjectTrackerMetadata{
@@ -337,6 +338,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						Branch:          "main",
 						MainBuilderName: "main-release",
 						Channel:         "DEV",
+						Requester:       "user:chrome-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
 					},
 					LogsInfo: []*configpb.StoragePath{
 						{
@@ -377,6 +379,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 				{Key: "parent_task_id", Value: "parentId1"},
 				{Key: "branch-trigger", Value: "DEV"},
 				{Key: "bug_id", Value: "1234"},
+				{Key: "parent_created_by", Value: "user:chrome-ci-builder@chops-service-accounts.iam.gserviceaccount.com"},
 			},
 			CreateTime: createTime,
 			Infra: &bbpb.BuildInfra{Swarming: &bbpb.BuildInfra_Swarming{
