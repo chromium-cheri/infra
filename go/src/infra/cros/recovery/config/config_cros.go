@@ -14,24 +14,24 @@ func setAllowFail(p *Plan, allowFail bool) *Plan {
 func CrosRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
+			PlanDolos,
 			PlanServo,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
 			PlanCrOS,
 			PlanChameleon,
 			PlanHMR,
-			PlanDolos,
 			PlanAMT,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
+			PlanDolos:         setAllowFail(dolosRepairPlan(), true),
 			PlanServo:         setAllowFail(servoRepairPlan(), true),
 			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
 			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
 			PlanHMR:           setAllowFail(hmrRepairPlan(), true),
-			PlanDolos:         setAllowFail(dolosRepairPlan(), true),
 			PlanAMT:           setAllowFail(amtRepairPlan(), true),
 			PlanClosing:       setAllowFail(crosClosePlan(), true),
 		}}
@@ -41,6 +41,7 @@ func CrosRepairConfig() *Configuration {
 func CrosRepairWithDeepRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
+			PlanDolos,
 			PlanServoDeepRepair,
 			PlanCrOSDeepRepair,
 			PlanServo,
@@ -49,11 +50,11 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 			PlanCrOS,
 			PlanChameleon,
 			PlanHMR,
-			PlanDolos,
 			PlanAMT,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
+			PlanDolos:          setAllowFail(dolosRepairPlan(), true),
 			PlanServoDeepRepair: setAllowFail(deepRepairServoPlan(), true),
 			// We allow CrOSDeepRepair to fail(so the task continue) as some of actions in it may result to a later normal repair success.
 			PlanCrOSDeepRepair: setAllowFail(deepRepairCrosPlan(), true),
@@ -63,7 +64,6 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 			PlanBluetoothPeer:  setAllowFail(btpeerRepairPlan(), true),
 			PlanWifiRouter:     setAllowFail(wifiRouterRepairPlan(), true),
 			PlanHMR:            setAllowFail(hmrRepairPlan(), true),
-			PlanDolos:          setAllowFail(dolosRepairPlan(), true),
 			PlanAMT:            setAllowFail(amtRepairPlan(), true),
 			PlanClosing:        setAllowFail(crosClosePlan(), true),
 		}}
@@ -73,24 +73,24 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 func CrosDeployConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
+			PlanDolos,
 			PlanServo,
 			PlanCrOS,
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
 			PlanHMR,
-			PlanDolos,
 			PlanAMT,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
+			PlanDolos:         setAllowFail(dolosRepairPlan(), true),
 			PlanServo:         setAllowFail(servoRepairPlan(), false),
 			PlanCrOS:          setAllowFail(crosDeployPlan(), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
 			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
 			PlanHMR:           setAllowFail(hmrRepairPlan(), true),
-			PlanDolos:         setAllowFail(dolosRepairPlan(), true),
 			PlanAMT:           setAllowFail(amtRepairPlan(), true),
 			PlanClosing:       setAllowFail(crosClosePlan(), true),
 		},

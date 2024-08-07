@@ -31,6 +31,9 @@ func dolosRepairPlan() *Plan {
 			"Update state": {
 				ExecName:    "dolos_determine_and_set_dolos_state",
 				ExecTimeout: &durationpb.Duration{Seconds: 30},
+				RecoveryActions: []string{
+					"Reboot dolos",
+				},
 			},
 			"Set dolos state:NO_SSH": {
 				ExecName: "dolos_set_dolos_state",
