@@ -63,6 +63,30 @@
       },
       "revId": "3f1e1a7ffd77721ae8f48f46a6d493cd29b43920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1415de_2914e169",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T22:07:40Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/issues/67948",
+      "parentUuid": "a1aa1334_7173aa24",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "3f1e1a7ffd77721ae8f48f46a6d493cd29b43920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
