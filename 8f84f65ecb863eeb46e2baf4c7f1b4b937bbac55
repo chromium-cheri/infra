@@ -134,6 +134,24 @@
       "parentUuid": "97c3738b_232ba950",
       "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61de984d_fad50913",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-08T21:47:53Z",
+      "side": 1,
+      "message": "here is example to remove files is created and not valid today https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/config/config_cros_closing.go;l\u003d32\n\n\nhee update peripheral states in case something is missed https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/config/config_cros.go;l\u003d104",
+      "parentUuid": "5821ce2a_f6fc90d3",
+      "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
