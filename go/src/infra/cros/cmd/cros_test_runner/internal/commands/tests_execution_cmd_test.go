@@ -121,6 +121,7 @@ func TestTestsExecutionCmd_UpdateSKSuccess(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(sk.TestResponses, ShouldNotBeNil)
 		So(sk.TkoPublishSrcDir, ShouldNotBeNil)
+		So(sk.TestResultForRdb, ShouldNotBeNil)
 		So(sk.TestResponses, ShouldEqual, wantTestResp)
 		So(sk.TkoPublishSrcDir, ShouldEqual, wantTkoPublishSrcDir)
 	})
