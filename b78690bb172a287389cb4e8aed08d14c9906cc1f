@@ -106,6 +106,24 @@
       "parentUuid": "2d7f2517_72eb9c25",
       "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df7b32b_2dbdf1f3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-08-08T16:08:23Z",
+      "side": 1,
+      "message": "Got it. Using the `user` tag sgtm. Thanks for verifying the data!",
+      "parentUuid": "e9d88081_ef7b2099",
+      "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
