@@ -70,6 +70,24 @@
       "parentUuid": "9fe4c9c4_5a693e77",
       "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7f2517_72eb9c25",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-08T03:58:18Z",
+      "side": 1,
+      "message": "\u003e  Is it infeasible to get the request.user here?\n\nYes, the `request.user` is not available in the upstream.\n\n---\n\nI went through the bugs again and compared several test run examples. I believe the `user` tag is more accurate than the `parent_created_by` tag.\n\nThe `user` tag indicates the requester for the current build (e.g. test_runner) while the `parent_created_by` tag indicates the requester for the parent build (e.g. CTP build).\n\nFor instance, the [LED run](https://chromeos-swarming.appspot.com/task?id\u003d6b4553ad3f6bc010\u0026o\u003dtrue\u0026w\u003dtrue) that I triggered before had the `user` tag with my email and the `parent_created_by` tag with a service account which also listed in the [parent build](https://chromeos-swarming.appspot.com/task?id\u003d6b196fc2e0a7e810\u0026o\u003dtrue\u0026w\u003dtrue).\n\nThe [manual scheduled job filter](http://cs/h/chromium/infra/infra_superproject/+/main:data/config/configs/cros-test-analytics/config.cfg?l\u003d1343-1349) requested in the original bug aims to filter out emails ended with `@google.com`. Thus, as my example shown above, we should capture the `user` tag first, and then falls back to the `parent_created_by` when the `user` tag is missing.\n\nFeel free to let me know if you have any concern.",
+      "parentUuid": "fbc456cf_51b3071f",
+      "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
