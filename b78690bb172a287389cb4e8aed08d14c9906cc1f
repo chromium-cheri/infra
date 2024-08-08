@@ -88,6 +88,24 @@
       "parentUuid": "fbc456cf_51b3071f",
       "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d88081_ef7b2099",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-08T04:08:23Z",
+      "side": 1,
+      "message": "Added an additional [example](https://chromeos-swarming.appspot.com/task?id\u003d6a65773b8153c810\u0026o\u003dtrue\u0026w\u003dtrue) without the `user` tag for my conclusion above. If users run LED for a CTP build directly, the `user` tag will be missing in the test_runner build, and the `parent_created_by` tag points to the user who ran the CTP build.\n\nMy example in the previous comment above is because I ran LED for a test_runner build directly, so the `user` tag was populated with my email.",
+      "parentUuid": "2d7f2517_72eb9c25",
+      "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
