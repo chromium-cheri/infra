@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dcca91_8fe1a9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-08T19:08:44Z",
+      "side": 1,
+      "message": "Just checking, I don\u0027t see mask handling on [UFS side](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/controller/labstation.go#249) get updated yet, do you plan to do that in a separate CL?",
+      "revId": "a4675d7b2e34be32ad86068bef5afc8e8be36d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
