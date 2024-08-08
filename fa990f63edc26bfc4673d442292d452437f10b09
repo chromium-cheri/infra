@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb2e03d_80188154",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-08-08T23:58:19Z",
+      "side": 1,
+      "message": "Not sure if we need this or not in the new scheme of things (or what does it mean by a build to be inaccessible?)\nThis was added in https://chromium-review.googlesource.com/c/infra/infra/+/1887856",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fcebce8c_87cbe16d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
