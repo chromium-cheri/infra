@@ -53,7 +53,6 @@ func dolosRepairPlan() *Plan {
 			},
 			"Update state": {
 				ExecName:    "dolos_determine_and_set_dolos_state",
-				ExecTimeout: &durationpb.Duration{Seconds: 30},
 			},
 			"Set dolos state:NO_SSH": {
 				ExecName: "dolos_set_dolos_state",
@@ -112,7 +111,6 @@ func dolosRepairPlan() *Plan {
 			"Power cycle root servo": {
 				ExecName:    "servo_power_cycle_root_servo",
 				RunControl:  RunControl_ALWAYS_RUN,
-				ExecTimeout: &durationpb.Duration{Seconds: 45},
 				RecoveryActions: []string{
 					"Set RPM ON",
 				},
