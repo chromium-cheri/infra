@@ -69,6 +69,24 @@
       "parentUuid": "dd82b41e_21f6852a",
       "revId": "7bd7171447aea8b2ae62eeb1983cacda5e84b8df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34df99d5_2ce31323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-08-08T00:15:46Z",
+      "side": 1,
+      "message": "should the mashal itself ignore non-existing field? cc Gregory here as I feel we had this issue before and Gregory has experience. (open this for discussion)",
+      "parentUuid": "7cb8fb21_805f989d",
+      "revId": "7bd7171447aea8b2ae62eeb1983cacda5e84b8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
