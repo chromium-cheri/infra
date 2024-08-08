@@ -52,6 +52,24 @@
       "parentUuid": "3e1e8918_a3841ae3",
       "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc456cf_51b3071f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-08-08T03:00:23Z",
+      "side": 1,
+      "message": "The requester field is used to distinguish \"manually scheduled jobs\" so I think ideally we tag LED tests with the account of the googler that triggered them. It is expected that there would be only a few of them per day. Is it infeasible to get the `request.user` here?\n\nI used `parent_created_by` as recommended by Eunice in b/349196409#comment4 and confirmed by Jard in b/349196409#comment14. Feel free to use `user` if it has more useful info",
+      "parentUuid": "9fe4c9c4_5a693e77",
+      "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
