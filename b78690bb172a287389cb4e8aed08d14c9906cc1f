@@ -34,6 +34,24 @@
       ],
       "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe4c9c4_5a693e77",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-08T02:02:32Z",
+      "side": 1,
+      "message": "I looked into that example. There was no build request corresponding to that swarming task. It seems Chris triggered that swarming task directly based on my LED run, so I think this scenario is pretty rare. I also checked the swarming BQ data and there were several data points that have the `request.user` but not `parent_created_by`. \n\nIn addition, there is no `user` info in the swarming data structure, so not sure how the swarming BQ table got this info. Thus, I think we could ignore this case unless there is a need for such a tiny data set.\n\nQuery: http://gpaste/4799725088014336\nResult: https://screenshot.googleplex.com/63gk8xTKAPDpBoX.png\n\n---\n\nAnother question: There are `parent_created_by` and `user` fields in the `tags` field, and they have different values. Why did we choose the first one instead of the other one at the first place?\n\nExample: https://chromeos-swarming.appspot.com/task?id\u003d6a3eee699ed5b010\u0026o\u003dtrue\u0026w\u003dtrue",
+      "parentUuid": "3e1e8918_a3841ae3",
+      "revId": "b78690bb172a287389cb4e8aed08d14c9906cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
