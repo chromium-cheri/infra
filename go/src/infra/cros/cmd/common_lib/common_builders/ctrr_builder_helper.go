@@ -366,7 +366,6 @@ func BuildPostProcessContainerRequest(identifier string, deps []*api.DynamicDep)
 // BuildPostProcessRequest constructs a PostProcessRequest with provided dependencies.
 func BuildPostProcessRequest(dynamicID string) *api.PostTestTask {
 	dutServer := common.NewPrimaryDeviceIdentifier().GetCrosDutServer()
-	testResult, _ := anypb.New(&artifact.TestResult{})
 	return &api.PostTestTask{
 		ServiceAddress: &labapi.IpEndpoint{},
 		StartUpRequest: &api.PostTestStartUpRequest{},
@@ -383,7 +382,6 @@ func BuildPostProcessRequest(dynamicID string) *api.PostTestTask {
 					},
 				},
 			},
-			TestResult: testResult,
 		},
 		DynamicIdentifier: dynamicID,
 		DynamicDeps: []*api.DynamicDep{

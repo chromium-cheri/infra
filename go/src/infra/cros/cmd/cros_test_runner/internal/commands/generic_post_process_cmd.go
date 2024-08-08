@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 
+	"google.golang.org/protobuf/types/known/anypb"
+
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -93,6 +95,11 @@ func (cmd *GenericPostProcessCmd) extractDepsFromHwTestStateKeeper(
 
 	if err := common.InjectDependencies(cmd.PostProcessRequest, sk.Injectables, cmd.PostProcessRequest.DynamicDeps); err != nil {
 		logging.Infof(ctx, "Warning: cmd: %q failed to inject some dependencies, %s", cmd.GetCommandType(), err)
+	}
+
+	// For non-dynamic. Sets the processed test result from the storage.
+	if cmd.PostProcessRequest.RunActivitiesRequest != nil && cmd.PostProcessRequest.RunActivitiesRequest.TestResult == nil && sk.TestResultForRdb != nil {
+		cmd.PostProcessRequest.RunActivitiesRequest.TestResult, _ = anypb.New(sk.TestResultForRdb)
 	}
 
 	cmd.Identifier = cmd.PostProcessRequest.GetDynamicIdentifier()
