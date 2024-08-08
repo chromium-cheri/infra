@@ -9,8 +9,9 @@ import (
 	"runtime"
 	"testing"
 
-	. "github.com/smartystreets/goconvey/convey"
-
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
 )
 
@@ -18,38 +19,38 @@ func TestMetrics(t *testing.T) {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
 
-	Convey("Uptime", t, func() {
-		So(updateUptimeMetrics(c), ShouldBeNil)
-		So(uptime.Get(c), ShouldBeGreaterThan, 0)
+	ftt.Run("Uptime", t, func(t *ftt.Test) {
+		assert.That(t, updateUptimeMetrics(c), should.ErrLikeError(nil))
+		assert.That(t, uptime.Get(c), should.BeGreaterThan(int64(0)))
 	})
 
-	Convey("CPU", t, func() {
+	ftt.Run("CPU", t, func(t *ftt.Test) {
 		if !cgoEnabled && runtime.GOOS == "darwin" {
 			t.Skip("Requires CGO_ENABLED=1 on Mac")
 		}
 
-		So(updateCPUMetrics(c), ShouldBeNil)
-		So(cpuCount.Get(c), ShouldBeGreaterThan, 0)
+		assert.That(t, updateCPUMetrics(c), should.ErrLikeError(nil))
+		assert.That(t, cpuCount.Get(c), should.BeGreaterThan(int64(0)))
 
 		// Small fudge factor because sometimes this isn't exact.
 		const aBitLessThanZero = -0.001
 		const oneHundredAndABit = 100.001
 
 		v := cpuTime.Get(c, "user")
-		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
-		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
+		assert.That(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
+		assert.That(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
 
 		v = cpuTime.Get(c, "system")
-		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
-		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
+		assert.That(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
+		assert.That(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
 
 		v = cpuTime.Get(c, "idle")
-		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
-		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
+		assert.That(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
+		assert.That(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
 	})
 
-	Convey("Disk", t, func() {
-		So(updateDiskMetrics(c), ShouldBeNil)
+	ftt.Run("Disk", t, func(t *ftt.Test) {
+		assert.That(t, len(updateDiskMetrics(c)), should.Equal(0))
 
 		// A disk mountpoint that should always be present.
 		path := "/"
@@ -59,11 +60,11 @@ func TestMetrics(t *testing.T) {
 
 		free := diskFree.Get(c, path)
 		total := diskTotal.Get(c, path)
-		So(free, ShouldBeLessThanOrEqualTo, total)
+		assert.That(t, free, should.BeLessThanOrEqual(total))
 
 		iFree := inodesFree.Get(c, path)
 		iTotal := inodesTotal.Get(c, path)
-		So(iFree, ShouldBeLessThanOrEqualTo, iTotal)
+		assert.That(t, iFree, should.BeLessThanOrEqual(iTotal))
 
 		// Try to get a device from reported metrics. There might be multiple
 		// devices reported, pick the one that has Non-Zero value for verification.
@@ -74,26 +75,26 @@ func TestMetrics(t *testing.T) {
 				break
 			}
 		}
-		So(device, ShouldNotEqual, "")
+		assert.That(t, device, should.NotEqual(""))
 
-		So(diskRead.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskReadCount.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskReadTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWrite.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWriteCount.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWriteTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
+		assert.That(t, diskRead.Get(c, device), should.BeGreaterThan(int64(0)))
+		assert.That(t, diskReadCount.Get(c, device), should.BeGreaterThan(int64(0)))
+		assert.That(t, diskReadTimeSpent.Get(c, device), should.BeGreaterThan(int64(0)))
+		assert.That(t, diskWrite.Get(c, device), should.BeGreaterThan(int64(0)))
+		assert.That(t, diskWriteCount.Get(c, device), should.BeGreaterThan(int64(0)))
+		assert.That(t, diskWriteTimeSpent.Get(c, device), should.BeGreaterThan(int64(0)))
 	})
 
-	Convey("Memory", t, func() {
-		So(updateMemoryMetrics(c), ShouldBeNil)
+	ftt.Run("Memory", t, func(t *ftt.Test) {
+		assert.That(t, updateMemoryMetrics(c), should.ErrLikeError(nil))
 
 		free := memFree.Get(c)
 		total := memTotal.Get(c)
-		So(free, ShouldBeLessThanOrEqualTo, total)
+		assert.That(t, free, should.BeLessThanOrEqual(total))
 	})
 
-	Convey("Network", t, func() {
-		So(updateNetworkMetrics(c), ShouldBeNil)
+	ftt.Run("Network", t, func(t *ftt.Test) {
+		assert.That(t, updateNetworkMetrics(c), should.ErrLikeError(nil))
 
 		// A network interface that should always be present.
 		iface := "lo"
@@ -107,27 +108,27 @@ func TestMetrics(t *testing.T) {
 		netDown.Get(c, iface)
 	})
 
-	Convey("Process", t, func() {
-		So(updateProcessMetrics(c), ShouldBeNil)
-		So(procCount.Get(c), ShouldBeGreaterThan, 0)
+	ftt.Run("Process", t, func(t *ftt.Test) {
+		assert.That(t, updateProcessMetrics(c), should.ErrLikeError(nil))
+		assert.That(t, procCount.Get(c), should.BeGreaterThan(int64(0)))
 
 		if runtime.GOOS != "windows" {
-			So(loadAverage.Get(c, 1), ShouldBeGreaterThan, 0)
-			So(loadAverage.Get(c, 5), ShouldBeGreaterThan, 0)
-			So(loadAverage.Get(c, 15), ShouldBeGreaterThan, 0)
+			assert.That(t, loadAverage.Get(c, 1), should.BeGreaterThan(float64(0)))
+			assert.That(t, loadAverage.Get(c, 5), should.BeGreaterThan(float64(0)))
+			assert.That(t, loadAverage.Get(c, 15), should.BeGreaterThan(float64(0)))
 		}
 	})
 
-	Convey("Unix time", t, func() {
-		So(updateUnixTimeMetrics(c), ShouldBeNil)
-		So(unixTime.Get(c), ShouldBeGreaterThan, int64(1257894000000))
+	ftt.Run("Unix time", t, func(t *ftt.Test) {
+		assert.That(t, updateUnixTimeMetrics(c), should.ErrLikeError(nil))
+		assert.That(t, unixTime.Get(c), should.BeGreaterThan(int64(1257894000000)))
 	})
 
-	Convey("OS information", t, func() {
-		So(updateOSInfoMetrics(c), ShouldBeNil)
+	ftt.Run("OS information", t, func(t *ftt.Test) {
+		assert.That(t, updateOSInfoMetrics(c), should.ErrLikeError(nil))
 
-		So(osName.Get(c, ""), ShouldNotEqual, "")
-		So(osVersion.Get(c, ""), ShouldNotEqual, "")
-		So(osArch.Get(c), ShouldNotEqual, "")
+		assert.That(t, osName.Get(c, ""), should.NotEqual(""))
+		assert.That(t, osVersion.Get(c, ""), should.NotEqual(""))
+		assert.That(t, osArch.Get(c), should.NotEqual(""))
 	})
 }
