@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2feac2f_af8b0a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-08T14:14:25Z",
+      "side": 1,
+      "message": "Using the example of [pasit host](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go) I moved",
+      "revId": "1fd43c3d5529b6594a94ff639919712b72db730b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9878f7e_151c9174",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-08T14:14:25Z",
+      "side": 1,
+      "message": "Using the example of [pasit host](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go) I moved all of the action-specific logic to `cleanAndValidateFlags` where we use `amtObj` to track the object we want to use as the `peripherals.AMTManager` in `run`.\n\nThis has the effect of always adding a new AMT manager if the correct flags are specified, regardless of what was present before. This precludes the need to implement update and also precludes the requirement that the AMT manager be deleted before it can be updated via add.",
+      "parentUuid": "d257addf_3f030233",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "5a9ca3605100a88d9f81a09866103b964f46d9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4b5f35e_a93cf612",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
         "patchSetId": 4
