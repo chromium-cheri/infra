@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a033427_93592094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-08T21:57:25Z",
+      "side": 1,
+      "message": "is it avala",
+      "revId": "b598e84e06281a96159e1dae6682ea5303aafc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e587b1_0b732a7b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-08T21:57:25Z",
+      "side": 1,
+      "message": "that command is not available on guado, so we need include case for that.",
+      "revId": "b598e84e06281a96159e1dae6682ea5303aafc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
