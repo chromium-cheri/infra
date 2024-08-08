@@ -110,6 +110,13 @@ func (cmd *TestsExecutionCmd) updateHwTestStateKeeper(
 
 	if cmd.TestResponses != nil {
 		sk.TestResponses = cmd.TestResponses
+
+		// For non-dynamic. Sets the processed test result into the storage.
+		rdbTestResult, err := constructTestResultFromStateKeeper(ctx, sk)
+		if err != nil {
+			return errors.Annotate(err, "Cmd %q failed to construct update: TestResultForRdb", cmd.GetCommandType()).Err()
+		}
+		sk.TestResultForRdb = rdbTestResult
 	}
 	if cmd.TkoPublishSrcDir != "" {
 		sk.TkoPublishSrcDir = cmd.TkoPublishSrcDir
