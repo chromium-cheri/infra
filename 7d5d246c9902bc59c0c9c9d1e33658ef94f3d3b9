@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433f2eba_7cf17abe",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-08T18:27:20Z",
+      "side": 1,
+      "message": "nits: you can just remove it as default is 60.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a02c4f4e_48cc3f39",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_dolos.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tExecName: \"dolos_determine_and_set_dolos_state\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d5d246c9902bc59c0c9c9d1e33658ef94f3d3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
