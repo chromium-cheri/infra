@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "373a4118_1ebf6b1a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-08T18:44:28Z",
+      "side": 1,
+      "message": "Now when we run delete the new AMT will be nil type, so the log message will output useful information.",
+      "parentUuid": "8a483bd3_6908e78f",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63eacb73_80e4484b",
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "the plan executed only if the host is present. the state need to be as part of closing plan.",
       "parentUuid": "26708f00_3b1f0946",
+      "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5821ce2a_f6fc90d3",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-08T18:44:28Z",
+      "side": 1,
+      "message": "Can you point me to an example of another peripheral doing this, if you think it is still needed?",
+      "parentUuid": "97c3738b_232ba950",
       "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
