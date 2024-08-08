@@ -91,9 +91,14 @@ func (cmd *GenericPostProcessCmd) extractDepsFromHwTestStateKeeper(
 		return fmt.Errorf("cmd: %q missing dependency: PostProcessRequest", cmd.GetCommandType())
 	}
 
+	sk.Injectables.LoadInjectables()
 	if err := common.InjectDependencies(cmd.PostProcessRequest, sk.Injectables, cmd.PostProcessRequest.DynamicDeps); err != nil {
 		logging.Infof(ctx, "Warning: cmd: %q failed to inject some dependencies, %s", cmd.GetCommandType(), err)
 	}
+
+	// if err := common.Inject(cmd.PostProcessRequest.RunActivitiesRequest.TestResult, "", sk.Injectables, common.NewTaskIdentifier(common.CrosTest).GetRpcResponse("rdbTestResultAnyProto")); err != nil {
+	// 	logging.Infof(ctx, "Failed to inject into PostProcessRequest.RunActivitiesRequest.TestResult, %s", err)
+	// }
 
 	cmd.Identifier = cmd.PostProcessRequest.GetDynamicIdentifier()
 	if cmd.Identifier == "" {
