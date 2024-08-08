@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b2927b_4e0bd722",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-08T02:29:36Z",
+      "side": 1,
+      "message": "Can we add some collect some metrics in here like this [example](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/components/cros/usb/usb.go#67), so we can use karte to see how this new method goes?",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dce38bdd_f9c1a24c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/tsmon/field\"\n\t\"go.chromium.org/luci/common/tsmon/metric\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "var (\n\trpmSetPowerStateCount \u003d metric.NewCounter(\n\t\t\"chromeos/recovery/rpm/set_power_state_count\",\n\t\t\"The number of attempts to set power state of RPM outlet\",\n\t\tnil,\n\t\tfield.Bool(\"success\"),\n\t\tfield.String(\"rpm_type\"),\n\t\tfield.String(\"action\"),\n\t)\n)\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "\t\trpmSetPowerStateCount.Add(ctx, 1, false, t.String(), s.String())\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 341,
+                "endChar": 0
+              },
+              "replacement": "\t\trpmSetPowerStateCount.Add(ctx, 1, true, t.String(), s.String())\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "\t\trpmSetPowerStateCount.Add(ctx, 1, false, t.String(), s.String())\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 348,
+                "endChar": 0
+              },
+              "replacement": "\t\trpmSetPowerStateCount.Add(ctx, 1, true, t.String(), s.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a01656356e5da302c0dda02589f62042e27c8a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59bf267_f4e03fbe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-08T02:29:36Z",
+      "side": 1,
+      "message": "No need else here?",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9be26831_44d2afdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 347,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Infof(ctx, \"SetPowerState by RPM service passed\")\n\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a01656356e5da302c0dda02589f62042e27c8a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
