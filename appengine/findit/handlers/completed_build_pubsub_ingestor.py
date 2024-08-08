@@ -31,14 +31,22 @@ class CompletedBuildPubsubIngestor(BaseHandler):
     try:
       envelope = self.request.get_json(force=True)
       version = envelope['message']['attributes'].get('version')
-      if version and version != 'v1':
-        logging.info('Ignoring versions other than v1')
+      if version and (version != 'v1' and version != 'v2'):
+        logging.info('Ignoring versions other than v1 & v2')
         return
-      build_id = envelope['message']['attributes']['build_id']
-      build = json.loads(base64.b64decode(envelope['message']['data']))['build']
-      status = build['status']
-      parameters_json = json.loads(build['parameters_json'])
-      builder_name = parameters_json['builder_name']
+      if version == 'v1':
+        build_id = envelope['message']['attributes']['build_id']
+        build = json.loads(base64.b64decode(
+            envelope['message']['data']))['build']
+        status = build['status']
+        parameters_json = json.loads(build['parameters_json'])
+        builder_name = parameters_json['builder_name']
+      else:
+        build_id = envelope['message']['attributes']['build_id']
+        build = json.loads(base64.b64decode(
+            envelope['message']['data']))['build']
+        status = build['status']
+        builder_name = build['builder']['builder']
     except (ValueError, KeyError) as e:
       # Ignore requests with invalid message.
       logging.debug('build_id: %r', build_id)
