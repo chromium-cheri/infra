@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12802c05_abe66561",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-08-08T17:17:36Z",
+      "side": 1,
+      "message": "I completely forgot about Karte metrics. Added.",
+      "parentUuid": "b3b2927b_4e0bd722",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "a01656356e5da302c0dda02589f62042e27c8a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59bf267_f4e03fbe",
@@ -139,6 +163,30 @@
           ]
         }
       ],
+      "revId": "a01656356e5da302c0dda02589f62042e27c8a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad313152_21b60330",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-08-08T17:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e59bf267_f4e03fbe",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 9
+      },
       "revId": "a01656356e5da302c0dda02589f62042e27c8a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
