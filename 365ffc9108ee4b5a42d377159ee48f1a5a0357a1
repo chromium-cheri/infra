@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b73f427_b43c47f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-09T02:37:03Z",
+      "side": 1,
+      "message": "I still don\u0027t fully understand the requirement of IDE query after reading the discussion in http://b/356800064. \nBut I got the point of this CL. So LGTM.",
+      "revId": "365ffc9108ee4b5a42d377159ee48f1a5a0357a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
