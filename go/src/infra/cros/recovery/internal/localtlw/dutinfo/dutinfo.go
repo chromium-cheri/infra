@@ -610,6 +610,9 @@ func getUFSLabDataFromSpecs(dut *tlw.Dut) *ufsAPI.ChromeOsRecoveryData_LabData {
 				labData.SimInfos = append(labData.SimInfos, simInfo)
 			}
 		}
+		if c := ch.GetDolos(); c != nil {
+			labData.GetDolos().UsbSerialCable = c.GetSerialUsb()
+		}
 		labData.RoVpdMap = ch.GetRoVpdMap()
 		labData.Cbi = ch.GetCbi()
 		labData.AudioboxJackpluggerState = convertAudioBoxJackPluggerStateToUFS(ch.GetChameleon().GetAudioboxjackpluggerstate())
