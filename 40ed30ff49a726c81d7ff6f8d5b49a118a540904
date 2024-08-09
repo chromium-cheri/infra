@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab48cdb_459229f6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T06:36:24Z",
+      "side": 1,
+      "message": "In that case we don\u0027t need to add this redundant field, I created https://chromium-review.googlesource.com/c/infra/infra/+/5775624, where you will be able to get dolos state from UFS via `shivas dutstate -dolos $hostname`",
+      "parentUuid": "51bd82cb_efefd6dc",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efaa7a3c_c44940fb",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 5
