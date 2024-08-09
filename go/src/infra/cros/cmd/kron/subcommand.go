@@ -61,7 +61,7 @@ func main() {
 		common.Stderr.Println("please run kron auth-login")
 		os.Exit(1)
 	}
-
+	// fffsfd
 	s := &kronApplication{
 		getApplication(opts),
 		common.Stdout,
