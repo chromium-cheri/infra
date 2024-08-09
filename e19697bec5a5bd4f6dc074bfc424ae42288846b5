@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ac97ad_8346895a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T18:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9471953_a20ff271",
+      "revId": "e19697bec5a5bd4f6dc074bfc424ae42288846b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f7c375_718f04e8",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-08-09T06:31:42Z",
       "side": 1,
       "message": "Seems you don\u0027t need this? The existing `serial_usb` field is already writing to `dolos.SerialUsb`.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 4,
+        "endLine": 1896,
+        "endChar": 32
+      },
+      "revId": "e19697bec5a5bd4f6dc074bfc424ae42288846b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616e95c8_c89c114f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T18:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f7c375_718f04e8",
       "range": {
         "startLine": 1896,
         "startChar": 4,
