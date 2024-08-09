@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61a069b_54c36f76",
+        "filename": "go/src/infra/cros/recovery/ctr/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc77a20_0b2ae34f",
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c7abdc_8dde6176",
@@ -67,6 +85,30 @@
       "side": 1,
       "message": "\u003e ST1021: comment on exported type Network should be of the form \"Network ...\" (with optional leading article)\n\nPlease fix.",
       "parentUuid": "7253a7f2_44ae5341",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee09e4c4_01b9b2b8",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c7abdc_8dde6176",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -128,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ce9613_473d25ff",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e53554_bd825812",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb9946e_055e431a",
@@ -159,6 +225,24 @@
           ]
         }
       ],
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5778b34f_39370bf7",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb9946e_055e431a",
       "revId": "8f75e7852034a22341d3e35558995f62951d153e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7064b76e_5b982867",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "05649b9c_821d60e6",
+      "range": {
+        "startLine": 34,
+        "startChar": 49,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0236a6ac_3f4a9409",
@@ -255,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6902bb3e_3a69917a",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "wanted to keep close to result type, moved to common place.",
+      "parentUuid": "0236a6ac_3f4a9409",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e6f4dd_bf920df3",
@@ -269,6 +401,30 @@
       "side": 1,
       "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
       "parentUuid": "90b4298a_1ec7a2cd",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3bf4c0_1793b3dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T06:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e6f4dd_bf920df3",
       "range": {
         "startLine": 5,
         "startChar": 0,
