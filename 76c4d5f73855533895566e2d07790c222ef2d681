@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986a7787_a8a705c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T05:03:36Z",
+      "side": 1,
+      "message": "SGTM % a question and nit",
+      "revId": "76c4d5f73855533895566e2d07790c222ef2d681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6153cfed_491a25f0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T05:03:36Z",
+      "side": 1,
+      "message": "Just to confirm that `/usr/bin/doloscmd get-status --uartname $serial` works for both type of serial?\n\nalso a super nit, would it be cleaner in this way?:\n```\nserial :\u003d dolos.GetSerialUsb()\nif serial \u003d\u003d \"\" {\n    serial \u003d dolos.GetSerialCable()\n}\n\noutput, err :\u003d run(ctx, info.GetExecTimeout(), fmt.Sprintf(dolosGetStatusCmdGlob, serial))\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9effefec_f95db9cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\tserial :\u003d dolos.GetSerialUsb()\n\tif serial \u003d\u003d \"\" {\n\t\tserial \u003d dolos.GetSerialCable()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\tcommand :\u003d fmt.Sprintf(dolosGetStatusCmdGlob, serial)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76c4d5f73855533895566e2d07790c222ef2d681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
