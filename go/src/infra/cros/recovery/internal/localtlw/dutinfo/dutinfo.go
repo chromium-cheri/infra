@@ -652,6 +652,7 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 	state.FwEcTarget = ""
 	state.GpuId = ""
 	state.AmtManagerState = ufslab.PeripheralState_UNKNOWN
+	state.DolosSerialUsb = ""
 
 	// Update states for present components.
 	if chromeos := dut.GetChromeos(); chromeos != nil {
@@ -708,6 +709,7 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		}
 		if dolos := chromeos.GetDolos(); dolos != nil {
 			state.DolosState = convertDolosStateToUFS(dolos.GetState())
+			state.DolosSerialUsb = dolos.GetSerialUsb()
 		}
 		for _, btph := range chromeos.GetBluetoothPeers() {
 			if btph.GetState() == tlw.BluetoothPeer_WORKING {

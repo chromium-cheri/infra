@@ -229,6 +229,9 @@ func UpdateDutStateWithMasks(ctx context.Context, maskSet map[string]bool, ds *c
 		if _, err := state.UpdateDutStates(ctx, []*chromeosLab.DutState{newDs}); err != nil {
 			return errors.Annotate(err, "Unable to update dut state for %s", newDs.GetId().GetValue()).Err()
 		}
+		if maskSet["dut_state.dolos_serial_usb"] {
+			newDs.DolosSerialUsb = ds.GetDolosSerialUsb()
+		}
 		hc.LogDutStateChanges(oldDs, newDs)
 		return hc.SaveChangeEvents(ctx)
 	}
