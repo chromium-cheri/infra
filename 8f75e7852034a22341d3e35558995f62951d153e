@@ -1,0 +1,282 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c890806_85bfbbbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "Just wondering if it is possible to break this CL into smaller ones?",
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc77a20_0b2ae34f",
+        "filename": "go/src/infra/cros/recovery/ctr/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "Is Info a good name?",
+      "fixSuggestions": [
+        {
+          "fixId": "aa4766d4_cadbc35d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/info.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "// ServiceInfo describes abilities of CTR service.\ntype ServiceInfo interface {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c7abdc_8dde6176",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "\u003e ST1021: comment on exported type Network should be of the form \"Network ...\" (with optional leading article)\n\nPlease fix.",
+      "parentUuid": "7253a7f2_44ae5341",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e53554_bd825812",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "queit?",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "550920e6_9551e371",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/network.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\tClose(ctx context.Context, doItQuiet bool) error\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/ctr/network.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "func (c *networkImpl) Close(ctx context.Context, doItQuiet bool) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb9946e_055e431a",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "plz fix",
+      "fixSuggestions": [
+        {
+          "fixId": "9ed3831a_ca7416e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/network.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "// Close stops network and mark it as closed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05649b9c_821d60e6",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "where is this used?",
+      "range": {
+        "startLine": 34,
+        "startChar": 49,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "152ad02c_0c3e49cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/network.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\tClose(ctx context.Context) error\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/ctr/network.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "func (c *networkImpl) Close(ctx context.Context) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0236a6ac_3f4a9409",
+        "filename": "go/src/infra/cros/recovery/ctr/network.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "why is infoImpl GetNetwork here not in info.go?",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22253ee7_1c7fe6fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/network.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "// GetNetwork find or create requested network. The function is not thread safe.\nfunc (c *infoImpl) GetNetwork(ctx context.Context, name string) (Network, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e6f4dd_bf920df3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T04:04:38Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "90b4298a_1ec7a2cd",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "8f75e7852034a22341d3e35558995f62951d153e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
