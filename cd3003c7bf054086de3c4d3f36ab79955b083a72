@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb72b4b_a411a31a",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-09T23:32:24Z",
+      "side": 1,
+      "message": "go mod tidy noise? separate CL?",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320c8fdf_2d070220",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-09T23:32:24Z",
+      "side": 1,
+      "message": "Needs documentation",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a5f5e1_bd18cdff",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-09T23:32:24Z",
+      "side": 1,
+      "message": "why these unused flags? comment please",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef4508c_046a904a",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-09T23:32:24Z",
+      "side": 1,
+      "message": "unintended double flag definition?",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9f5119_ccfa722c",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-09T23:32:24Z",
+      "side": 1,
+      "message": "It\u0027s kinda odd to have a Go program essentially just shell out to Git.  I don\u0027t suppose there\u0027s a native Go impl we can use?",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52eb799_bc605b7b",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-09T23:32:24Z",
+      "side": 1,
+      "message": "is it possible to break this up somehow to allow for a go test-able example, to show off the output format/behavior/etc to a casual reader?",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
