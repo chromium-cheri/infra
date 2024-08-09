@@ -170,6 +170,24 @@
       "parentUuid": "61de984d_fad50913",
       "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0c81f4_567d5d91",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-09T16:30:09Z",
+      "side": 1,
+      "message": "ack. i think this cl is good to merge. paris part we can talk separately.",
+      "parentUuid": "a828f771_b86a372f",
+      "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
