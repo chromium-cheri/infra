@@ -3,6 +3,166 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5727d37_c0f05f82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T00:29:10Z",
+      "side": 1,
+      "message": "Could you add test for this?",
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302988f8_aa7f4e63",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T00:29:10Z",
+      "side": 1,
+      "message": "given this change, I assume you\u0027ll reuse the same handler for your new Pubsub topic?",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8931b1b_d3b87524",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "      if version and version !\u003d \u0027v2\u0027:\n        logging.info(\u0027Ignoring versions other than v2\u0027)\n"
+            },
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "      build_id \u003d envelope[\u0027message\u0027][\u0027attributes\u0027][\u0027build_id\u0027]\n      build \u003d json.loads(base64.b64decode(\n          envelope[\u0027message\u0027][\u0027data\u0027]))[\u0027build\u0027]\n      status \u003d build[\u0027status\u0027]\n      builder_name \u003d build[\u0027builder\u0027][\u0027builder\u0027]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6254cd_80ff45ff",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T00:29:10Z",
+      "side": 1,
+      "message": "There\u0027s no build_id in [Buildbucket v2 Pubsub attributes](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/tasks/notification.go;l\u003d250;drc\u003d23016d8283913130ecb47d674cc1c2afff628af9).\n\nYou should extract the build_id from the build",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df641627_bd880d67",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        build_id \u003d envelope[\u0027message\u0027][\u0027attributes\u0027][\u0027id\u0027]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c85bf3_ce4fe691",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T00:29:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest you to convert build from the json format into a buildbucket_pb.BuildsV2PubSub proto for easy access.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f39b6d68_81f57918",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "from common.base_handler import BaseHandler\nfrom common.base_handler import Permission\n"
+            },
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "        build \u003d json.loads(base64.b64decode(envelope[\u0027message\u0027][\u0027data\u0027]))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfb2e03d_80188154",
         "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
         "patchSetId": 2
@@ -38,6 +198,30 @@
           ]
         }
       ],
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41dcd2d2_c82d3973",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T00:29:10Z",
+      "side": 1,
+      "message": "I think this is to filter out the builds that Findit doesn\u0027t have permission to read.\n\nYou won\u0027t need it any more, since in v2 you should add configuration so you only receive the builds you care about, instead of everything.",
+      "parentUuid": "dfb2e03d_80188154",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 14
+      },
       "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
