@@ -72,9 +72,14 @@ func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateAct
 		logging.Errorf(ctx, "Error converting action: %s", err)
 		return nil, errors.Annotate(err, "create action").Err()
 	}
-	if err := PutActionEntities(ctx, actionEntity); err != nil {
-		logging.Errorf(ctx, "error writing action: %s", err)
-		return nil, errors.Annotate(err, "writing action to datastore").Err()
+	if req.GetAction().GetStoragePolicy().String() == "SKIP" {
+		logging.Infof(ctx, "Skipping writing action to datastore")
+	} else {
+		logging.Infof(ctx, "Writing action to datastore")
+		if err := PutActionEntities(ctx, actionEntity); err != nil {
+			logging.Errorf(ctx, "error writing action: %s", err)
+			return nil, errors.Annotate(err, "writing action to datastore").Err()
+		}
 	}
 
 	switch client {
@@ -119,10 +124,9 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 		return nil, errors.Annotate(err, "writing action to datastore").Err()
 	}
 
-	switch client {
-	case nil:
-		logging.Infof(ctx, "skipping insert to BigQuery")
-	default:
+	doInsert := client != nil && req.GetObservation().GetStoragePolicy().String() != "SKIP"
+
+	if doInsert {
 		valueSaver := observationEntity.ConvertToValueSaver()
 		logging.Infof(ctx, "beginning to insert record to bigquery")
 		if err := client.Put(ctx, k.GetProjectID(), "entities", "observations", []bigquery.ValueSaver{valueSaver}); err != nil {
