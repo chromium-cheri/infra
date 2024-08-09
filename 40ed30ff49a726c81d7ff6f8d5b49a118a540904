@@ -1,0 +1,138 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b01329_c8a90d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T04:53:26Z",
+      "side": 1,
+      "message": "Just to confirm I understand it correctly, we plan to use `dolosFirmwareVersion` field to instruct expected firmware, but not use it to record current firmware version?",
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e395d8c_9205af6d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T04:53:26Z",
+      "side": 1,
+      "message": "fix copy/paste error, should be `\u0026c.dolosFirmwareVersion`",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c265fb8d_e0fb069d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.dolosFirmwareVersion, \"dolos-firmware-version\", \"\", \"\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b665207_dd8da2d1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T04:53:26Z",
+      "side": 1,
+      "message": "Any context what this status will be used for?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e09d8e06_322984aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  // Dolos status, e.g. \"WORKING\", \"FAILED\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efaa7a3c_c44940fb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T04:53:26Z",
+      "side": 1,
+      "message": "Seems we\u0027re missing the actual update in [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/controller/dut.go#957)",
+      "fixSuggestions": [
+        {
+          "fixId": "f879663d_a329dfdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 973,
+                "startChar": 0,
+                "endLine": 973,
+                "endChar": 0
+              },
+              "replacement": "\tcase \"dut.dolos.firmware.version\":\n\t\toldDolos.FwVersion \u003d newDolos.GetFwVersion()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
