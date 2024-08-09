@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aebab7d_f2ab6965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T05:31:03Z",
+      "side": 1,
+      "message": "Correct - and if current !\u003d expected we will do a firmware update.\nI guess we can populate it back to UFS in the case that the value is empty - but that would just be during deploy",
+      "parentUuid": "71b01329_c8a90d80",
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e395d8c_9205af6d",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547fecfd_b84b10cd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T05:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e395d8c_9205af6d",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 37
+      },
       "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51bd82cb_efefd6dc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dolos.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T05:31:03Z",
+      "side": 1,
+      "message": "For the moment probably just so I can do a mini pipeline/dashboard in a spreadsheet so I can iterate on things a bit quicker than the plx pipeline.",
+      "parentUuid": "5b665207_dd8da2d1",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efaa7a3c_c44940fb",
@@ -131,6 +197,24 @@
           ]
         }
       ],
+      "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570301e6_50956330",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T05:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efaa7a3c_c44940fb",
       "revId": "40ed30ff49a726c81d7ff6f8d5b49a118a540904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
