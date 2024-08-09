@@ -1893,6 +1893,7 @@ message ChromeOsRecoveryData {
   message Dolos {
     string serial_usb = 1;
     string fw_version = 2;
+    string usb_serial_cable = 3;
   }
 
 message ModemInfo {
