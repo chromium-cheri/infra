@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496c185b_3f54d9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T04:34:37Z",
+      "side": 1,
+      "message": "I think instead of update it through dut_state, we\u0027d update it as labData, see [here](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto#1927) and [Dolos proto](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto#1893) in labData, given all change in UFS already [in place](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/controller/machine_lse.go#2013) all you need is to include Dolos info in [getUFSLabDataFromSpecs](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go#557).",
+      "revId": "a23dc8d9f709c61be52dca483eae42f7f9cf9139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
