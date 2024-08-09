@@ -229,9 +229,9 @@ func handleBootstrapError(ctx context.Context, bootstrapErr error, getStream get
 	}
 
 	if bootstrap.PatchRejected.In(bootstrapErr) {
-		build.Status = buildbucketpb.Status_FAILURE
 		build.SummaryMarkdown = "<pre>Patch failure: See build stderr log. Try rebasing?</pre>"
 		build.Output = &buildbucketpb.Build_Output{
+			Status: buildbucketpb.Status_FAILURE,
 			Properties: &structpb.Struct{
 				Fields: map[string]*structpb.Value{
 					"failure_type": structpb.NewStringValue("PATCH_FAILURE"),
@@ -239,8 +239,10 @@ func handleBootstrapError(ctx context.Context, bootstrapErr error, getStream get
 			},
 		}
 	} else {
-		build.Status = buildbucketpb.Status_INFRA_FAILURE
 		build.SummaryMarkdown = fmt.Sprintf("<pre>%s</pre>", bootstrapErr)
+		build.Output = &buildbucketpb.Build_Output{
+			Status: buildbucketpb.Status_INFRA_FAILURE,
+		}
 	}
 
 	logging.Infof(ctx, "updating build with failure details")
