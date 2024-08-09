@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c17eea_8c258815",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-08-09T22:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ceba911_cb52055d",
+      "range": {
+        "startLine": 50,
+        "startChar": 58,
+        "endLine": 51,
+        "endChar": 73
+      },
+      "revId": "4dd505c63f7a5d5df0fb448fe22934d8addf59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b6c56f_2507c330",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-26T22:45:13Z",
       "side": 1,
       "message": "Is there a way to find this out? I can pretty easily get from CIPD label to a commit, but how do I know what CIPD version is in the docker container?",
+      "range": {
+        "startLine": 55,
+        "startChar": 53,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "4dd505c63f7a5d5df0fb448fe22934d8addf59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3b9a0c_29aa3e13",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-08-09T22:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b6c56f_2507c330",
       "range": {
         "startLine": 55,
         "startChar": 53,
