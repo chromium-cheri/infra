@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fb8d30_1526b80f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T05:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986a7787_a8a705c9",
+      "revId": "76c4d5f73855533895566e2d07790c222ef2d681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6153cfed_491a25f0",
@@ -93,6 +111,30 @@
       "side": 1,
       "message": "Good catch no they need different params, I made a new Glob and changed things.\n\nThanks for catching my goof\n\nI think for now it\u0027s best to keep it as a full if/else since the commands are different.\n\nI am probably going to have to come back to this to perhaps figure out when to invalidate the cache.",
       "parentUuid": "6153cfed_491a25f0",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 70
+      },
+      "revId": "76c4d5f73855533895566e2d07790c222ef2d681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172decc6_835dff5f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-09T05:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602a2013_e9db1632",
       "range": {
         "startLine": 70,
         "startChar": 0,
