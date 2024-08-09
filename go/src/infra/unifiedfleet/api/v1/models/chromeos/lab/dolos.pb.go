@@ -73,7 +73,7 @@ func (DolosHWMajorRevision) EnumDescriptor() ([]byte, []int) {
 	return file_infra_unifiedfleet_api_v1_models_chromeos_lab_dolos_proto_rawDescGZIP(), []int{0}
 }
 
-// Next Tag: 7
+// Next Tag: 8
 type Dolos struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

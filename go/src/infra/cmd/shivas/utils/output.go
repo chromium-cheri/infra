@@ -1541,6 +1541,7 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 			fmt.Fprintf(tw, "\tfirmware version:\t%s\n", dolos.GetFwVersion())
 			fmt.Fprintf(tw, "\trpm host\t%s\n", dolos.GetRpm().GetPowerunitName())
 			fmt.Fprintf(tw, "\trpm outlet\t%s\n", dolos.GetRpm().GetPowerunitOutlet())
+			fmt.Fprintf(tw, "\tstatus\t%s\n", dolos.Status)
 		} else {
 			fmt.Fprintf(tw, "Dolos: None\n")
 		}
