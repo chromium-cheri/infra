@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd056fa_62d807dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-08-09T17:07:29Z",
+      "side": 1,
+      "message": "Passing recipe execution: https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/4032/infra\nFailing recipe executuon: https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/4033/infra\n\nFailing bootstrap w/ https://crrev.com/c/5766345 applied (look at `Build Logs` section on `Infra` tab) \nw/o change: https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/3986/infra\nw/ change: https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/4034/infra",
+      "revId": "2e1b35dfaf25d504b0e4629867b1ac626776d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
