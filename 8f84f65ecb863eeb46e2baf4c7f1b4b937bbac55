@@ -152,6 +152,24 @@
       "parentUuid": "5821ce2a_f6fc90d3",
       "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a828f771_b86a372f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-08-09T15:59:50Z",
+      "side": 1,
+      "message": "The `Remove request to reboot if servo is good` action currently only applies if the [DUT is a chromebook](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/config/config_cros_closing.go;l\u003d34). I will open a separate CL that removes that requirement so the action can run on Flex DUTs with working servo as well.\n\nFor the second link you are saying that I need to add a critical action to the closing plan that updates the AMT manager peripheral state, correct? Is there a reason we do not do this for every peripheral?\n\nIt would be nice to have shivas perform the state update but the code needed to check the state lives in PARIS currently.",
+      "parentUuid": "61de984d_fad50913",
+      "revId": "8f84f65ecb863eeb46e2baf4c7f1b4b937bbac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
