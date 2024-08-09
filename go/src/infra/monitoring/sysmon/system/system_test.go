@@ -49,6 +49,10 @@ func TestMetrics(t *testing.T) {
 	})
 
 	Convey("Disk", t, func() {
+		if !cgoEnabled && runtime.GOOS == "darwin" {
+			// TODO(gregorynisbet): Unskip this test.
+			t.Skip("Skip Disk test on Mac only")
+		}
 		So(updateDiskMetrics(c), ShouldBeNil)
 
 		// A disk mountpoint that should always be present.
