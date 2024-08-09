@@ -25,6 +25,7 @@ type regulator struct {
 	swarmingClient clients.SwarmingClient
 	ufsClient      clients.UFSClient
 	botConfigs     []string
+	zone           string
 }
 
 func NewRegulator(ctx context.Context, opts *RegulatorOptions) (*regulator, error) {
@@ -51,6 +52,7 @@ func NewRegulator(ctx context.Context, opts *RegulatorOptions) (*regulator, erro
 		swarmingClient: sc,
 		ufsClient:      uc,
 		botConfigs:     bcfgs,
+		zone:           opts.Zone,
 	}, nil
 }
 
@@ -95,12 +97,26 @@ func (r *regulator) ListAllSchedulingUnits(ctx context.Context) ([]*ufspb.Schedu
 	return sus, nil
 }
 
-// ListAllDroneBots returns list of running Drone Swarming bots.
-func (r *regulator) ListAllDroneBots(ctx context.Context, botConfig, ufsZone string) ([]*apipb.BotInfo, error) {
+// ListAllBotConfigsBots returns list of running swarming bots belong to regulator botconfigs.
+func (r *regulator) ListAllRunningBots(ctx context.Context) ([]*apipb.BotInfo, error) {
+	var allBots []*apipb.BotInfo
+	for _, c := range r.botConfigs {
+		bots, err := r.listRunningBots(ctx, c, r.zone)
+		if err != nil {
+			return nil, err
+		} else {
+			allBots = append(allBots, bots...)
+		}
+	}
+	return allBots, nil
+}
+
+// listRunningBots returns running Swarming bots with given regulator botconfigs and zone.
+func (r *regulator) listRunningBots(ctx context.Context, botConfig, ufsZone string) ([]*apipb.BotInfo, error) {
 	cursor := ""
 	var bots []*apipb.BotInfo
+	logging.Infof(ctx, "listRunningBots: botConfig: %s, ufsZone: %s, bots: %v\n", botConfig, ufsZone, len(bots))
 	for {
-		// TODO(b/328810743): The botsRequest dimensions should be derived from flag options to support Satlab flow.
 		resp, err := r.swarmingClient.ListBots(ctx, &apipb.BotsRequest{
 			Limit:  1000,
 			Cursor: cursor,
