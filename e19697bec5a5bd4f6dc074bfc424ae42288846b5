@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9471953_a20ff271",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T06:31:42Z",
+      "side": 1,
+      "message": "This will run into nil pointer, you\u0027ll need\n```\nlabData.Dolos \u003d \u0026ufsAPI.ChromeOsRecoveryData_Dolos {\n    SerialUsb: c.GetSerialUsb(),\n    FwVersion: c.GetFwVersion(),\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "fa8f5363_f80f5ec0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlabData.Dolos \u003d \u0026ufsAPI.ChromeOsRecoveryData_Dolos{\n\t\t\t\tUsbSerialCable: c.GetSerialUsb(),\n\t\t\t\tFwVersion:      c.GetFwVersion(),\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e19697bec5a5bd4f6dc074bfc424ae42288846b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f7c375_718f04e8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-09T06:31:42Z",
+      "side": 1,
+      "message": "Seems you don\u0027t need this? The existing `serial_usb` field is already writing to `dolos.SerialUsb`.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 4,
+        "endLine": 1896,
+        "endChar": 32
+      },
+      "revId": "e19697bec5a5bd4f6dc074bfc424ae42288846b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
