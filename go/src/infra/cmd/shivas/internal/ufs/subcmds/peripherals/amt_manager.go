@@ -116,6 +116,8 @@ func (c *manageAmtManagerCmd) run(a subcommands.Application, args []string, env 
 	return err
 }
 
+const errNoAmtHostname = "'-amt-hostname' is required"
+
 // cleanAndValidateFlags returns and error with the results of all validations.
 func (c *manageAmtManagerCmd) cleanAndValidateFlags() error {
 	var errStrs []string
@@ -128,7 +130,7 @@ func (c *manageAmtManagerCmd) cleanAndValidateFlags() error {
 	case actionAdd:
 		c.amtHostname = strings.TrimSpace(c.amtHostname)
 		if c.amtHostname == "" {
-			errStrs = append(errStrs, errNoHostname)
+			errStrs = append(errStrs, errNoAmtHostname)
 		}
 		c.amtObj = &lab.AMTManager{Hostname: c.amtHostname}
 	case actionDelete:
