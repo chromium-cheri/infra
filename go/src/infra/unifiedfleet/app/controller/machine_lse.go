@@ -2197,6 +2197,7 @@ func updateRecoveryPeripheralDolos(ctx context.Context, p *chromeosLab.Periphera
 	}
 	dolos.SerialUsb = labData.GetDolos().GetSerialUsb()
 	dolos.FwVersion = labData.GetDolos().GetFwVersion()
+	dolos.SerialUsb = labData.GetDolos().GetUsbSerialCable()
 }
 
 // extractServoComponents extracts servo components based on servo-topology.
