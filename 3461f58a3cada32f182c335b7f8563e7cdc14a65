@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cfe244_b365bf4a",
+        "filename": "recipes/recipe_modules/secret_manager/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2024-08-10T00:46:07Z",
+      "side": 1,
+      "message": "Make sense. Done.",
+      "parentUuid": "496a2516_280f802d",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "3461f58a3cada32f182c335b7f8563e7cdc14a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65bf9262_b86c6a4e",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-08-06T22:51:17Z",
       "side": 1,
       "message": "You can encode this in the python script itself if it\u0027s only gonna be used by one script: https://chromium.googlesource.com/infra/infra/+/main/doc/users/vpython.md#embedded-specification",
+      "revId": "3461f58a3cada32f182c335b7f8563e7cdc14a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd345d1_0d75b7d5",
+        "filename": "recipes/recipe_modules/secret_manager/resources/.vpython3",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2024-08-10T00:46:07Z",
+      "side": 1,
+      "message": "Given the size, I think it is better to keep the spec in another file.",
+      "parentUuid": "65bf9262_b86c6a4e",
       "revId": "3461f58a3cada32f182c335b7f8563e7cdc14a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
