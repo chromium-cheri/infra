@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a4a31e_86ae51f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-11T06:24:34Z",
+      "side": 1,
+      "message": "I manually patched two dev hosts with the new code, and the tasks ran fine:\n* build3-h9 on cgroup v2: https://chromium-swarm-dev.appspot.com/task?id\u003d6b5879c4fcc25710\n* build2-h9 on cgroup v1: https://chromium-swarm-dev.appspot.com/task?id\u003d6b58e59195d12d10\n\nWill double verify again on dev env after the CL lands",
+      "revId": "faf4bf06d9478de65c93effc1262601b025562d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
