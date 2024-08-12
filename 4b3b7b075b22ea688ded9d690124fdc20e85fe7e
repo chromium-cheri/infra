@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ac1b46_e34aaa50",
+        "filename": "go/src/infra/cros/karte/api/storage_policy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-12T16:30:15Z",
+      "side": 1,
+      "message": "what does default mean in this case? i think based on http://go/aip/126 it need to be `UNSPECIFIED` \n\nbut still better to describe how it will be treated by service.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62d9b200_75bf04d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/karte/api/storage_policy.proto",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "    // UNSPECIFIED is treated as STORE.\n    UNSPECIFIED \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b3b7b075b22ea688ded9d690124fdc20e85fe7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
