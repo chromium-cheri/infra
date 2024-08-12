@@ -16,6 +16,29 @@
       "message": "friendly ping~",
       "revId": "e49cccf26b87358ab2dbf781aad59942c9eb208f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb309d01_862a4ca9",
+        "filename": "recipes/recipe_modules/secret_manager/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T21:14:53Z",
+      "side": 1,
+      "message": "You\u0027re encoding() as utf8 in the script, then decoding as ascii here. Should prob use the same",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "e49cccf26b87358ab2dbf781aad59942c9eb208f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
