@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a894be_709cc3e5",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "changed",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674d2567_53298e9c",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "grant the container access",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f247da9_adcd6b5e",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "all devices of a given",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d22c1a_a2c8e591",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "This",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967934ab_460c8c3c",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "What happens when this env var is unset? IIRC, prev all devices would show up under `adb devices` in a container with it unset, but only one of them would be \"available\".\n\nWith this CL, I worry that failure mode would get worse, and all devices would be available.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a6f601_f88ccd7b",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "This is redundant?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

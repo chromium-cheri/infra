@@ -16,6 +16,24 @@
       "message": "I manually patched two dev hosts with the new code, and the tasks ran fine:\n* build3-h9 on cgroup v2: https://chromium-swarm-dev.appspot.com/task?id\u003d6b5879c4fcc25710\n* build2-h9 on cgroup v1: https://chromium-swarm-dev.appspot.com/task?id\u003d6b58e59195d12d10\n\nWill double verify again on dev env after the CL lands",
       "revId": "faf4bf06d9478de65c93effc1262601b025562d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8b77bb_05916fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-12T17:32:04Z",
+      "side": 1,
+      "message": "I would also test this by rebooting a device in one task, and booting a device into fastboot in another task. And in both cases, make sure the device shows back up as expected inside the task.",
+      "parentUuid": "72a4a31e_86ae51f6",
+      "revId": "faf4bf06d9478de65c93effc1262601b025562d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
