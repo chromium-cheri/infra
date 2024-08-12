@@ -124,6 +124,24 @@
       "parentUuid": "79653e9c_2bec8ef2",
       "revId": "9d9d532dadc098b14e6b80692a9223184019e832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801ebd77_d607ef6e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-12T20:41:55Z",
+      "side": 1,
+      "message": "delete should work without errors, if you getting errors then file a bug.",
+      "parentUuid": "137c2026_9c5ea501",
+      "revId": "9d9d532dadc098b14e6b80692a9223184019e832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
