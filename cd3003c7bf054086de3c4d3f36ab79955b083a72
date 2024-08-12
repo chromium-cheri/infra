@@ -101,6 +101,41 @@
       "message": "is it possible to break this up somehow to allow for a go test-able example, to show off the output format/behavior/etc to a casual reader?",
       "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec117b21_379a60d6",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-12T21:59:40Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f52eb799_bc605b7b",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40466ce_bcdc3ce7",
+        "filename": "go/src/infra/tools/git-number/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-12T21:59:40Z",
+      "side": 1,
+      "message": "Does opening `.git` dir work? should it be git.PlainOpen(string(bytes.TrimSpace(root)) instead?",
+      "revId": "cd3003c7bf054086de3c4d3f36ab79955b083a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
