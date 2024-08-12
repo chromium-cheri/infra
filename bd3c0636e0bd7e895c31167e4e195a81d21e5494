@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7888ee_684153e0",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a894be_709cc3e5",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674d2567_53298e9c",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28420e6c_0a3d3f62",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f247da9_adcd6b5e",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987f45ca_f89dbadf",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674d2567_53298e9c",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d22c1a_a2c8e591",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-12T17:32:04Z",
       "side": 1,
       "message": "This",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cac5081_cd4620f8",
+        "filename": "infra/services/android_docker/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52d22c1a_a2c8e591",
       "range": {
         "startLine": 36,
         "startChar": 38,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b75ef9a_10095efd",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "adb still defaults to its own non-libusb implementation on linux until [Feb 2024 version](https://developer.android.com/tools/releases/platform-tools#3500_february_2024)\n\nSince the current adb on the android host is much older, unsetting this env is a no-op on our hosts at the moment.\n\nHowever, I tried the latest adb (which defaults to libusb) on hosts with and without the patch. Both failed with error `failed to claim adb interface: LIBUSB_ERROR_BUSY`. Guess this is expected as the `libusb1` we use is holding the connection? It could be an issue when we roll the adb. But is probably out of this CL\u0027s scope.",
+      "parentUuid": "967934ab_460c8c3c",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5a6f601_f88ccd7b",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 3
@@ -129,6 +249,30 @@
       "writtenOn": "2024-08-12T17:32:04Z",
       "side": 1,
       "message": "This is redundant?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06019104_309ff5ba",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "Ah, yes. Removed it.",
+      "parentUuid": "f5a6f601_f88ccd7b",
       "range": {
         "startLine": 111,
         "startChar": 4,

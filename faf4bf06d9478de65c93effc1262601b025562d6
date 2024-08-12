@@ -34,6 +34,24 @@
       "parentUuid": "72a4a31e_86ae51f6",
       "revId": "faf4bf06d9478de65c93effc1262601b025562d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4acd8427_0d8e0805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-12T20:16:29Z",
+      "side": 1,
+      "message": "Tried both cases and devices shows back up as expected:\n\n[build3-h9--device4](https://chromium-swarm-dev.appspot.com/bot?id\u003dbuild3-h9--device4) with cgroup v2: https://screenshot.googleplex.com/73JBqzk5Ec7DWER\n\n[build2-h9--device3](https://chromium-swarm-dev.appspot.com/bot?id\u003dbuild2-h9--device3) with cgroup v1: https://screenshot.googleplex.com/4b3cupdyjvXKxUy",
+      "parentUuid": "3f8b77bb_05916fc2",
+      "revId": "faf4bf06d9478de65c93effc1262601b025562d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
