@@ -260,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70f8079_154b7629",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-08-13T20:06:35Z",
+      "side": 1,
+      "message": "Yeah, I agree. I will create a ticket as a reminder.",
+      "parentUuid": "c2cfdd6d_c2079d37",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a6f601_f88ccd7b",
