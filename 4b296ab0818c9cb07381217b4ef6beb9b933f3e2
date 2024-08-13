@@ -16,6 +16,23 @@
       "message": "Hi Garry, I am trying to add a label called `audio_3_mic`, but may I know if I can add a new hardware state with `HARDWARE_DETECTED`? It might be confusing with `HARDWARE_NORMAL`, its because I needed a state where the device is detected, but its healthness is not known.",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d77232_115dbb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T18:46:26Z",
+      "side": 1,
+      "message": "the same question like in https://crrev.com/c/5767003",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
