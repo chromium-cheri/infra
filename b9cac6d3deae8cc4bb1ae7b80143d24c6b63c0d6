@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d3cf82_5217f4a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T22:26:04Z",
+      "side": 1,
+      "message": "moved to runDolosCommand and added prefix",
+      "parentUuid": "aee828a7_a8a16991",
+      "range": {
+        "startLine": 163,
+        "startChar": 16,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "b9cac6d3deae8cc4bb1ae7b80143d24c6b63c0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5582c4a6_0cdd5481",
@@ -73,6 +97,24 @@
           ]
         }
       ],
+      "revId": "b9cac6d3deae8cc4bb1ae7b80143d24c6b63c0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acdc891_2561a89f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T22:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5582c4a6_0cdd5481",
       "revId": "b9cac6d3deae8cc4bb1ae7b80143d24c6b63c0d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
