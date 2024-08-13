@@ -16,6 +16,47 @@
       "message": "Hi Garry should I make a new CL for the protobuf version change? The only relavant change here is at here http://crrev/c/5767003/0..2 and some nit changes in http://crrev/c/5767003/3..4",
       "revId": "f2718533948eb1c13c2d09de65daaa7e075f2193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18551ee_34f2621c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T18:45:50Z",
+      "side": 1,
+      "message": "yes, please.",
+      "parentUuid": "857730cc_eb6ca7ba",
+      "revId": "f2718533948eb1c13c2d09de65daaa7e075f2193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989511ce_fdbf900d",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T18:45:50Z",
+      "side": 1,
+      "message": "is it 3rd-mic or 3-mics status?\n\nif 3rd - then update name\nif 3-mics - update state, will we create new label for 2nd or 4th?",
+      "range": {
+        "startLine": 447,
+        "startChar": 25,
+        "endLine": 447,
+        "endChar": 36
+      },
+      "revId": "f2718533948eb1c13c2d09de65daaa7e075f2193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
