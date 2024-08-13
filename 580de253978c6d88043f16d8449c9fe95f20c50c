@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7ed36ccf_fe33325b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-08-13T17:58:00Z",
+      "side": 1,
+      "message": "Yup.",
+      "parentUuid": "21566299_9c4691f6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa899157_c756d71f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9143dc_ffb6a091",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap_proto.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-08-13T17:58:00Z",
+      "side": 1,
+      "message": "It can happen in multiple cases: nil for x.DependencyProject.ConfigRepoLocator.(type) or either of the supported types if they are set to an empty string.",
+      "parentUuid": "8f9d642f_0f72ee95",
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c589f7_919bcd77",
@@ -88,6 +130,24 @@
       "writtenOn": "2024-08-13T17:42:24Z",
       "side": 1,
       "message": "Why not just switch on dependency.ConfigRepoLocator.(type) like above? Is there likely to be a third type of locator or case where mightBeRef wouldn\u0027t return a constant?",
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b2c9f4_cea1107b",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-08-13T17:58:00Z",
+      "side": 1,
+      "message": "Since I was encapsulating locator logic into types, it made sense to encapsulate everything that was locator-specific. Then if a new locator gets added in the future, the implementation actually has to indicate whether the revision it returns might be a ref rather than getting a potentially incorrect default value.",
+      "parentUuid": "f7c589f7_919bcd77",
       "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
