@@ -36,6 +36,10 @@ plans:
                       exec_name: cros_ping
                 - name: Is Dolos present
                   exec_name: dolos_is_enabled
+        - name: Initialize firmware version (ALWAYS_RUN)
+          exec_name: dolos_initialize_fwversion
+        - name: Update firmware if required (ALWAYS_RUN)
+          exec_name: dolos_update_firmware_if_required
         - name: Update state
           exec_name: dolos_determine_and_set_dolos_state
         - name: Dolos does not needs reboot

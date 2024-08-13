@@ -19,10 +19,11 @@ import (
 )
 
 const (
-	// User the doloscmd to query the Dolos status.
-	dolosFindUartCmdGlob       = "/usr/bin/doloscmd find-uartname --serial %s"
-	dolosGetStatusCableCmdGlob = "/usr/bin/doloscmd get-status --serial %s"
-	dolosGetStatusUsbCmdGlob   = "/usr/bin/doloscmd get-status --uartname %s"
+	dolosCmd             = "/usr/bin/doloscmd "
+	dolosSubCmdGetStatus = "get-status"
+	dolosSubCmdVersion   = "version"
+	dolosSubCmdFwUpdate  = "firmware-update"
+	dolosSubCmdFindUart  = "find-uart"
 )
 
 func isEnabledForTestbedExec(ctx context.Context, info *execs.ExecInfo) error {
@@ -41,10 +42,12 @@ func isUartnameCachedExec(ctx context.Context, info *execs.ExecInfo) error {
 
 func updateUartNameExec(ctx context.Context, info *execs.ExecInfo) error {
 	dolos := info.GetChromeos().GetDolos()
-	run := info.NewRunner(dolos.GetHostname())
-	output, err := run(ctx, info.GetExecTimeout(), fmt.Sprintf(dolosFindUartCmdGlob, dolos.GetSerialCable()))
+
+	dolos.SerialUsb = ""
+
+	output, err := runDolosCommand(ctx, info, dolos, dolosSubCmdFindUart)
 	if err != nil {
-		return errors.Annotate(err, "update dolos UART: fail to read data").Err()
+		return errors.Annotate(err, "unable to get dolos UART").Err()
 	}
 
 	var decoded FindUartNameResponse
@@ -65,28 +68,19 @@ func determineAndSetStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	previousState := dolos.GetState()
 	dolos.State = tlw.Dolos_DOLOS_UNKNOWN
 
-	run := info.NewRunner(dolos.GetHostname())
-	command := ""
-
-	if dolos.GetSerialUsb() != "" {
-		command = fmt.Sprintf(dolosGetStatusUsbCmdGlob, dolos.GetSerialUsb())
-	} else {
-		command = fmt.Sprintf(dolosGetStatusCableCmdGlob, dolos.GetSerialCable())
-	}
-	output, err := run(ctx, info.GetExecTimeout(), command)
+	output, err := runDolosCommand(ctx, info, dolos, dolosSubCmdGetStatus)
 	if err != nil {
-		return errors.Annotate(err, "determine dolos state").Err()
+		return errors.Annotate(err, "unable to get dolos status").Err()
 	}
-
 	var decoded GetStatusResponse
 	err = protojson.Unmarshal([]byte(output), &decoded)
 	if err != nil {
 		return errors.Annotate(err, "determine dolos state").Err()
 	}
 
-	newState := decoded.Status.String()
+	newState := decoded.GetStatus()
 	log.Debugf(ctx, "Previous dolos state: %s", previousState)
-	if v, ok := tlw.Dolos_State_value[newState]; ok {
+	if v, ok := tlw.Dolos_State_value[newState.String()]; ok {
 		dolos.State = tlw.Dolos_State(v)
 		log.Infof(ctx, "Set dolos state to be: %s", newState)
 		return nil
@@ -127,6 +121,82 @@ func dolosDoesNotNeedsRebootExec(ctx context.Context, info *execs.ExecInfo) erro
 	return nil
 }
 
+// determineAndSetStateExec calculate the current Dolos state and update UFS.
+func fillEmptyFirmwareVersionExec(ctx context.Context, info *execs.ExecInfo) error {
+
+	dolos := info.GetChromeos().GetDolos()
+
+	if dolos.FwVersion != "" {
+		return nil
+	}
+
+	output, err := runDolosCommand(ctx, info, dolos, dolosSubCmdVersion)
+	if err != nil {
+		return errors.Annotate(err, "unable to determine dolos version").Err()
+	}
+
+	var decoded GetVersionResponse
+	err = protojson.Unmarshal([]byte(output), &decoded)
+	if err != nil {
+		return errors.Annotate(err, "determine dolos version").Err()
+	}
+
+	dolos.FwVersion = decoded.GetVersion()
+	log.Infof(ctx, "Set dolos version to be: %s", dolos.FwVersion)
+
+	return nil
+}
+
+// determineAndSetStateExec calculate the current Dolos state and update UFS.
+func updateDolosFirmwareIfNecessaryExec(ctx context.Context, info *execs.ExecInfo) error {
+
+	dolos := info.GetChromeos().GetDolos()
+
+	// This should never happen but just in case there is no version set.
+	if dolos.FwVersion == "" {
+		return fillEmptyFirmwareVersionExec(ctx, info)
+	}
+
+	output, err := runDolosCommand(ctx, info, dolos, dolosSubCmdVersion)
+	if err != nil {
+		return errors.Annotate(err, "unable to determine dolos version").Err()
+	}
+
+	var decoded GetVersionResponse
+	err = protojson.Unmarshal([]byte(output), &decoded)
+	if err != nil {
+		return errors.Annotate(err, "determine dolos version").Err()
+	}
+	fwVersion := decoded.GetVersion()
+
+	if dolos.FwVersion != fwVersion {
+		log.Infof(ctx, "Update dolos firmware from %s to %s", fwVersion, dolos.FwVersion)
+		output, err := runDolosCommand(ctx, info, dolos, fmt.Sprintf("update-firmware --firmware_version %s ", dolos.FwVersion))
+		if err != nil {
+			return errors.Annotate(err, "unable to determine dolos version").Err()
+		}
+		log.Infof(ctx, output)
+	} else {
+		log.Infof(ctx, "No firmware update required")
+		return nil
+	}
+	return nil
+}
+
+func runDolosCommand(ctx context.Context, info *execs.ExecInfo, dolos *tlw.Dolos, dolosSubCommand string) (string, error) {
+	run := info.NewRunner(dolos.GetHostname())
+	command := dolosCmd
+
+	if dolos.GetSerialUsb() != "" {
+		command += dolosSubCommand + " --uartname " + dolos.GetSerialUsb()
+	} else {
+		command += dolosSubCommand + " --serial " + dolos.GetSerialCable()
+	}
+
+	output, err := run(ctx, info.GetExecTimeout(), command)
+	return output, err
+}
+
 func init() {
 	execs.Register("dolos_does_not_need_reboot", dolosDoesNotNeedsRebootExec)
 	execs.Register("dolos_determine_and_set_dolos_state", determineAndSetStateExec)
@@ -134,4 +204,6 @@ func init() {
 	execs.Register("dolos_is_uartname_cached", isUartnameCachedExec)
 	execs.Register("dolos_is_enabled", isEnabledForTestbedExec)
 	execs.Register("dolos_update_uartname_cache", updateUartNameExec)
+	execs.Register("dolos_update_firmware_if_required", updateDolosFirmwareIfNecessaryExec)
+	execs.Register("dolos_initialize_fwversion", fillEmptyFirmwareVersionExec)
 }
