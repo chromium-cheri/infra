@@ -34,6 +34,24 @@
       "parentUuid": "5cd93e31_af3e00d8",
       "revId": "5a0f2df4e25ef76358c2ad664ab519135f11b608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0983c8c4_e931519f",
+        "filename": "go/src/infra/cros/recovery/ctr/containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T22:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7410c6d1_b1f7b204",
+      "revId": "5a0f2df4e25ef76358c2ad664ab519135f11b608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
