@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece0b161_6c155e6f",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T21:14:02Z",
+      "side": 1,
+      "message": "ok. you try to set version in UFS if is it not set before and second action to check if version is old.\n\nI think we need actions for:\n1) fw version is up-today - verify action\n  - that will update UFS is it is empty\n  - if UFS knows about version then compare with what we have on the device\n2) update FW version- recovery version for verifier.\n  - update the version from available version on the host.\n  - open question: what if local version does not match to the version on the host?\n\n\nnits: no need set `RunControl_ALWAYS_RUN` as action runs once per plan run and then they will be reset.",
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183d7727_e9eb33cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T21:14:02Z",
+      "side": 1,
+      "message": "is it available version on the host of verion of the dolos?\n\ni think in this case we want to be sure that version on the host is match to required version as if not we will reflash fw of the dolos.",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132f20cc_474df7c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T21:14:02Z",
+      "side": 1,
+      "message": "just wonder if we can move ths function to component package and add function for each command we expose on dolos cli. in this way it will more readable and more maintainable +testable",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b766e9_2c0f734f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T21:14:02Z",
+      "side": 1,
+      "message": "nits: please use full name or separate it from another like `dolos_initialize_fw_version` or `dolos_initialize_firmwareversion` or `dolos_initialize_firmware_version`",
+      "range": {
+        "startLine": 206,
+        "startChar": 17,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
