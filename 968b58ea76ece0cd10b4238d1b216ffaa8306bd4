@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd2c9794_e4769920",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T21:39:26Z",
+      "side": 1,
+      "message": "Yes - all firmware builds will be public and the updater binary / firmware will be downloaded at update time.\n\nAll DUT\u0027s / reworked before deployment and as part of that re-work/test flow with dolos the dolos firmware will be updated, so there is not the same concept of having to update firmware to the latest because the device has been sitting on the shelf for X years like servo.",
+      "parentUuid": "9d603893_7eeccb82",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "132f20cc_474df7c5",
         "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
         "patchSetId": 5
