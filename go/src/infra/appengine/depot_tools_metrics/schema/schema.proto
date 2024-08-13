@@ -199,4 +199,7 @@ message Metrics {
 
   // The environment variables that depot_tools cares about.
   repeated EnvVar env_vars = 19;
+
+  // Whether the experimental new auth workflow is enabled.
+  bool new_auth_enabled = 20;
 }
