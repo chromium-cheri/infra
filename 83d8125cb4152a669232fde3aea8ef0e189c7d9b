@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1dbf8a5_63cd658a",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-13T22:05:44Z",
+      "side": 1,
+      "message": "iirc, there are 2 types of new auth flow: one using sso and one using luci-auth when sso is not an option. So should this field be an enum to record different type of auth config user is using?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "83d8125cb4152a669232fde3aea8ef0e189c7d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
