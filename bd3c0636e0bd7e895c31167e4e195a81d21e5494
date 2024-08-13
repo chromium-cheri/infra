@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2cfdd6d_c2079d37",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-08-13T19:16:13Z",
+      "side": 1,
+      "message": "Presumably they\u0027ll eventually deprecate the old method and remove any ability to opt-out. In which case this will break. Best keep that in mind.",
+      "parentUuid": "7b75ef9a_10095efd",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "bd3c0636e0bd7e895c31167e4e195a81d21e5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5a6f601_f88ccd7b",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 3
