@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d603893_7eeccb82",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T21:35:37Z",
+      "side": 1,
+      "message": "so, that is version on the host. ok that is for update the version bu update UFS store. ack.\n\n\ndoes the logic on line 172 does download file from cloud?",
+      "parentUuid": "f5a4d481_81c622b8",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "132f20cc_474df7c5",
         "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
         "patchSetId": 5
