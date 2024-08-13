@@ -8,6 +8,8 @@ package crosskylabadmin.fleet;
 
 option go_package = "infra/appengine/crosskylabadmin/api/fleet/v1;fleet";
 
+import "go.chromium.org/chromiumos/infra/proto/src/lab_platform/stable_version.proto";
+import "google/api/field_behavior.proto";
 
 // Inventory service helps manage ChromeOS DUTs.
 service Inventory {
@@ -15,6 +17,9 @@ service Inventory {
   //
   // There is intentionally no RPC for overwriting the stable version with arbitrary content.
   rpc GetStableVersion(GetStableVersionRequest) returns (GetStableVersionResponse);
+
+  // GetRecoveryVersion reads the recovery version for a particular board/model/host.
+  rpc GetRecoveryVersion(GetRecoveryVersionRequest) returns (GetRecoveryVersionResponse);
 
   // SetSatlabStableVersion sets the stable version value (for which CrOSSkylabAdmin is the source of truth),
   // for satlab devices only.
@@ -65,6 +70,18 @@ message GetStableVersionResponse {
     //
     // This value is intended to be informational, and either logged or presented to an end user.
     string reason = 5;
+}
+
+message GetRecoveryVersionRequest {
+  // Name of device listed in inventory.
+  string device_name = 1;
+  string board = 2 [(google.api.field_behavior) = REQUIRED];
+  string model = 3 [(google.api.field_behavior) = REQUIRED];
+  string pool = 4;
+}
+
+message GetRecoveryVersionResponse {
+  lab_platform.StableVersion version = 1;
 }
 
 // SatlabBoardAndModelStrategy is a combination of keys that define a stable version entry for Satlab
