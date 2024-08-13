@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "21566299_9c4691f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-08-13T17:42:24Z",
+      "side": 1,
+      "message": "This just for git dependencies right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa899157_c756d71f",
@@ -14,6 +37,57 @@
       "writtenOn": "2024-08-13T17:27:36Z",
       "side": 1,
       "message": "Led builds w/ this patch applied:\nw/o change to $bootstrap/properties property: https://ci.chromium.org/ui/p/chrome/builders/try.shadow/linux-chromeos-compile-chrome/5/infra\nw/ change to $bootstrap/properties property: https://ci.chromium.org/ui/p/chrome/builders/try.shadow/linux-chromeos-compile-chrome/6/infra\n\nIn the `properties` log of the `bootstrapped properties` step for both, the `id` for the `chrome/src-internal` commit in `$build/chromium_bootstrap` \u003e `commits` is correctly `11141c5ffd7e982736ab897c9ba45468e4569aed`",
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64db501_670abbf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-08-13T17:42:24Z",
+      "side": 1,
+      "message": "lgtm, just some nitty questions",
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9d642f_0f72ee95",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap_proto.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-08-13T17:42:24Z",
+      "side": 1,
+      "message": "nit: why not just put the v.errorf here into the only case where it triggers?",
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c589f7_919bcd77",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-08-13T17:42:24Z",
+      "side": 1,
+      "message": "Why not just switch on dependency.ConfigRepoLocator.(type) like above? Is there likely to be a third type of locator or case where mightBeRef wouldn\u0027t return a constant?",
       "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
