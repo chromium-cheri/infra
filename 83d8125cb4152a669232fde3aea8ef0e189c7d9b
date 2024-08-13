@@ -22,6 +22,30 @@
       },
       "revId": "83d8125cb4152a669232fde3aea8ef0e189c7d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958e8d70_e4ed2e11",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-13T23:04:16Z",
+      "side": 1,
+      "message": "that\u0027s a bit tricky to gather due to how the depot_tools metrics instrumentation works now.  Either we run the SSO detection code again in the metric collections, which is a little expensive, or we somehow plumb the value through to the metrics collector, which is impossible right now.",
+      "parentUuid": "a1dbf8a5_63cd658a",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "83d8125cb4152a669232fde3aea8ef0e189c7d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
