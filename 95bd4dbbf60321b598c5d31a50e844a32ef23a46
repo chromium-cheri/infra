@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0a7aa0_11283fd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-13T09:25:41Z",
+      "side": 1,
+      "message": "Hi Garry, this CL is the same for crrev/v/5767002. There is an update in protobuf version, and the last patchset shows the changes due to the protobuf version change.",
+      "revId": "95bd4dbbf60321b598c5d31a50e844a32ef23a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
