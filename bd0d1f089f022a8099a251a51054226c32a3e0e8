@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a20266_accc3e77",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:53:01Z",
+      "side": 1,
+      "message": "Any reason why we are removing this?",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "bd0d1f089f022a8099a251a51054226c32a3e0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
