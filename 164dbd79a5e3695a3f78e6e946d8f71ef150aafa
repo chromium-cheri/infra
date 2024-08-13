@@ -16,6 +16,29 @@
       "message": "@cdelagarza@google.com Chris, could you please take a look at this CL when you\u0027re available?",
       "revId": "164dbd79a5e3695a3f78e6e946d8f71ef150aafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37ab741_0301c132",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/generic_post_process_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-08-13T16:28:36Z",
+      "side": 1,
+      "message": "Should be unnecessary. Non-dynamic for post-process is still using the dynamic setup. So all that is needed is it set the cros-test_rdbTestResult in the dynamic storage. The Dynamic Dependency from https://crrev.com/c/5782794 will be sufficient to run this.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "164dbd79a5e3695a3f78e6e946d8f71ef150aafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
