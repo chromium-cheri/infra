@@ -202,6 +202,23 @@ func AppendTags(tags []*pb.StringPair, key string, value string) []*pb.StringPai
 	return append(tags, pbutil.StringPair(key, truncateString(value, maxTagValueBytes)))
 }
 
+// AppendTagsIfKeyIsMissing appends a new tag to the tag slice if both key and
+// value are not empty and there is no existing entry for the key.
+// The tag value will be truncated to the first 256 bytes.
+func AppendTagsIfKeyIsMissing(tags []*pb.StringPair, key string, value string) []*pb.StringPair {
+	if key == "" || value == "" {
+		return tags
+	}
+
+	for _, tag := range tags {
+		if tag.Key == key {
+			return tags
+		}
+	}
+
+	return append(tags, pbutil.StringPair(key, truncateString(value, maxTagValueBytes)))
+}
+
 // SortTags sorts the tags slice lexicographically by key, then value.
 func SortTags(tags []*pb.StringPair) []*pb.StringPair {
 	if len(tags) == 0 {

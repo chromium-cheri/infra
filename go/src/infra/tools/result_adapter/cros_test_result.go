@@ -275,6 +275,12 @@ func genTestResultTags(ctx context.Context, testRun *artifactpb.TestRun, testInv
 					tags = AppendTags(tags, convertTagKey(k), v)
 				}
 			}
+
+			if labelPool, ok := schedulingArgs["label-pool"]; ok {
+				// "label-pool" might have been populated from the swarming info
+				// present in primaryExecInfo.
+				tags = AppendTagsIfKeyIsMissing(tags, convertTagKey("label-pool"), labelPool)
+			}
 		}
 
 		// Set default account ID as Google ID from Testhaus
